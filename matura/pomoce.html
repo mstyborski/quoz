@@ -40,7 +40,7 @@ svg.pl{width:100%;height:auto;display:block;background:var(--card);border-radius
 .ctl .bt button{width:32px;height:32px;border-radius:9px;border:1.5px solid var(--acc);background:var(--acc2);color:var(--acc);font-size:18px;line-height:1;cursor:pointer}
 input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .ca{color:var(--acc)} .cp{color:var(--lv4)} .cq{color:#b0761a} .cb{color:var(--lv4)}
-.fx{font-size:1.35em;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;margin:6px 0 10px;line-height:1.4}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding-bottom:2px}.fx{font-size:1.35em;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;margin:6px 0 10px;line-height:1.4}
 .fx b{font-weight:700}
 .fx .katex,.mx .katex{font-size:1.08em}
 .mxa .katex{font-size:1.04em}
@@ -102,7 +102,7 @@ if(Q.get('emb'))document.body.classList.add('emb');
 if(Q.get('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('calm');
 const CALM=()=>document.body.classList.contains('calm');
 const M=document.getElementById('M');
-const TOOLS=[['przedzialy','Przedziały'],['horner','Schemat Hornera'],['bezout','Tw. Bézouta'],['pascal','Trójkąt Pascala'],['newton','Dwumian Newtona'],['kombi','Kombinatoryka'],['bernoulli','Schemat Bernoulliego'],['srednie','Średnie'],['prawd','Prawdopodobieństwo'],['calk','Prawd. całkowite'],['oczek','Wartość oczekiwana'],['ciagi','Ciągi'],['kartezjusz','Układ kartezjański'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['wektor','Przesuwanie o wektor'],['symetrie','Symetrie'],['okrag','Równanie okręgu'],['okregi','Położenie okręgów'],['tryg','Funkcje trygonometryczne'],['sinusy','Tw. sinusów'],['kosinusy','Tw. cosinusów'],['redukcyjne','Wzory redukcyjne'],['granica','Granica funkcji'],['pochodna','Pochodna'],['bryly','Bryły'],['cavalieri','Zasada Cavalieriego'],['kulen','Kule n-wymiarowe']];
+const TOOLS=[['przedzialy','Przedziały'],['horner','Schemat Hornera'],['bezout','Tw. Bézouta'],['pascal','Trójkąt Pascala'],['newton','Dwumian Newtona'],['kombi','Kombinatoryka'],['bernoulli','Schemat Bernoulliego'],['srednie','Średnie'],['prawd','Prawdopodobieństwo'],['calk','Prawd. całkowite'],['oczek','Wartość oczekiwana'],['ciagi','Ciągi'],['kartezjusz','Układ kartezjański'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['viete','Wzory Viète’a'],['wektor','Przesuwanie o wektor'],['symetrie','Symetrie'],['okrag','Równanie okręgu'],['okregi','Położenie okręgów'],['tryg','Funkcje trygonometryczne'],['sinusy','Tw. sinusów'],['kosinusy','Tw. cosinusów'],['redukcyjne','Wzory redukcyjne'],['granica','Granica funkcji'],['pochodna','Pochodna'],['bryly','Bryły'],['cavalieri','Zasada Cavalieriego'],['kulen','Kule n-wymiarowe']];
 let timers=[];const clearT=()=>{timers.forEach(t=>{clearInterval(t);cancelAnimationFrame(t)});timers=[]};
 
 // ---------- liczby ----------
@@ -994,8 +994,44 @@ function tKulen(){const S={n:5};
    <details><summary>Wzory dla n = 1…8</summary>${tab}<div class="mut">Ogólnie: ${KX('V_{2k}=\\frac{\\pi^k}{k!}R^{2k}')}, ${KX('V_{2k+1}=\\frac{2^{k+1}\\pi^k}{(2k+1)!!}R^{2k+1}')}, gdzie ${KX('(2k+1)!!=1\\cdot3\\cdot5\\cdots(2k+1)')}.</div></details>`}
  bindCtl(M,S,draw);draw()}
 
+// =================== WZORY VIÈTE’A ===================
+// wielomian o współczynnikach cs (od najwyższej potęgi) w LaTeX-u; ułamki dziesiętne z przecinkiem
+function texPoly(cs){const n=cs.length-1;let s='';cs.forEach((c,i)=>{if(Math.abs(c)<1e-9)return;const p=n-i,a=Math.abs(c),num=F(a).replace(',','{,}');
+ s+=(c<0?(s?'-':'-'):(s?'+':''))+(p&&Math.abs(a-1)<1e-9?'':num)+(p?'x'+(p>1?'^{'+p+'}':''):'')});return s||'0'}
+const tn=v=>F(v).replace('−','-').replace(',','{,}');
+function tViete(){const S={x1:-1,x2:3,a:1,r1:-1,r2:1,r3:2};
+ M.innerHTML=`<div class="card"><h1>Wzory Viète’a</h1><div class="mut">Jeżeli równanie ${KX('ax^2+bx+c=0')} (${KX('a\\ne0')}) ma pierwiastki ${KX('x_1')} i ${KX('x_2')} (czyli ${KX('\\Delta\\ge0')}; przy ${KX('\\Delta=0')} jest ${KX('x_1=x_2')}), to</div>
+ <div class="fx">${KX('x_1+x_2=-\\frac{b}{a},\\quad\\ x_1\\cdot x_2=\\frac{c}{a}',1)}</div>
+ <div class="mut">Skąd to wiadomo? Trójmian o pierwiastkach ${KX('x_1')}, ${KX('x_2')} ma postać iloczynową. Wystarczy wymnożyć nawiasy i porównać współczynniki:</div>
+ <div class="fx" style="font-size:1.1em">${KX('\\begin{aligned}&a(x-x_1)(x-x_2)\\\\ &=ax^2-a(x_1+x_2)x+ax_1x_2\\end{aligned}',1)}</div></div>
+ <div class="lay"><div class="card"><div id="pl"></div>${ctl('x1','x₁',-5,5,0.5,S.x1,'ca')}${ctl('x2','x₂',-5,5,0.5,S.x2,'cp')}${ctl('a','a',-2,2,0.5,S.a,'cq')}</div><div class="card" id="info"></div></div>
+ <div class="card"><h2>Ciekawostka: równania trzeciego i wyższych stopni</h2><div class="mut">Ten sam pomysł działa dla każdego wielomianu. Dla równania ${KX('ax^3+bx^2+cx+d=0')} o pierwiastkach ${KX('x_1,x_2,x_3')} wymnażamy ${KX('a(x-x_1)(x-x_2)(x-x_3)')} i otrzymujemy:</div>
+ <div class="fx">${KX('\\begin{gathered}x_1+x_2+x_3=-\\frac{b}{a}\\\\ x_1x_2+x_1x_3+x_2x_3=\\frac{c}{a}\\\\ x_1x_2x_3=-\\frac{d}{a}\\end{gathered}',1)}</div>
+ <div class="lay"><div>${ctl('r1','x₁',-3,3,0.5,S.r1,'ca')}${ctl('r2','x₂',-3,3,0.5,S.r2,'cp')}${ctl('r3','x₃',-3,3,0.5,S.r3,'cq')}</div><div id="cub"></div></div>
+ <div class="mut" style="margin-top:8px">Ogólnie: dla ${KX('a_nx^n+a_{n-1}x^{n-1}+\\ldots+a_1x+a_0=0')} suma iloczynów pierwiastków branych po ${KX('k')} jest równa ${KX('(-1)^k\\,\\frac{a_{n-k}}{a_n}')}. Znaki na przemian: suma pierwiastków ma minus, suma iloczynów par – plus, suma iloczynów trójek – minus i tak dalej. Pierwiastki mogą być przy tym liczbami zespolonymi, ale to już matematyka po maturze.</div></div>
+ <div class="card bio"><div class="em">FV</div><div><h2>Kim był François Viète?</h2><p><b>François Viète</b> <span class="wym">[czyt. fransua wjet]</span> <b>(1540–1603)</b> – francuski prawnik i doradca królewski, matematyk z zamiłowania. Jako pierwszy konsekwentnie oznaczał literami nie tylko niewiadome, ale też dane w zadaniu. Dzięki temu można było pisać wzory ogólne, takie jak te powyżej. Dla króla Henryka IV łamał szyfry hiszpańskiej korespondencji.</p><p>Zależności między pierwiastkami a współczynnikami Viète opisał dla pierwiastków dodatnich. W pełnej, ogólnej postaci podał je Albert Girard <span class="wym">[czyt. albér żirar]</span> w 1629 r.</p><p class="mut">Viète jako pierwszy zapisał też liczbę π jako nieskończony iloczyn: ${KX('\\frac{2}{\\pi}=\\frac{\\sqrt2}{2}\\cdot\\frac{\\sqrt{2+\\sqrt2}}{2}\\cdot\\frac{\\sqrt{2+\\sqrt{2+\\sqrt2}}}{2}\\cdots')}</p></div></div>`;
+ const P=plane({x0:-6,x1:6,y0:-8,y1:8,W:420});
+ function draw(){let {x1,x2,a}=S;if(Math.abs(a)<1e-9){a=S.a=0.5;setCtl('a',0.5,S)}
+  const b=-a*(x1+x2),c=a*x1*x2,f=x=>a*x*x+b*x+c,s=x1+x2,p=x1*x2,D=b*b-4*a*c;
+  let g=P.fn(f,'c1');[[x1,'var(--lv3)'],[x2,'var(--lv4)']].forEach(([x,col])=>{g+=P.dot([x,0],col,6.5)});
+  g+=P.txt([x1,0],'x₁',x1<=x2?-8:8,-10,x1<=x2?'end':'start')+P.txt([x2,0],'x₂',x2>x1?8:-8,-10,x2>x1?'start':'end');
+  document.getElementById('pl').innerHTML=P.svg(g);
+  const L=[];
+  L.push(`<li>${KX('x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2')} = <b>${F(s*s-2*p)}</b></li>`);
+  if(Math.abs(p)>1e-9)L.push(`<li>${KX('\\frac1{x_1}+\\frac1{x_2}=\\frac{x_1+x_2}{x_1x_2}')} = <b>${F(s/p,3)}</b></li>`);
+  L.push(`<li>${KX('|x_1-x_2|=\\frac{\\sqrt\\Delta}{|a|}')} = <b>${F(Math.abs(x1-x2))}</b></li>`);
+  L.push(`<li>${KX('x_1^3+x_2^3=(x_1+x_2)^3-3x_1x_2(x_1+x_2)')} = <b>${F(s**3-3*p*s)}</b></li>`);
+  const zn=p<0?'Iloczyn jest ujemny, więc pierwiastki mają <b>różne znaki</b>.':Math.abs(p)<1e-9?'Iloczyn jest równy 0, więc jednym z pierwiastków jest 0.':s>0?'Iloczyn i suma są dodatnie, więc <b>oba pierwiastki są dodatnie</b>.':s<0?'Iloczyn jest dodatni, a suma ujemna, więc <b>oba pierwiastki są ujemne</b>.':'Iloczyn dodatni i suma 0 – taka para nie istnieje wśród liczb rzeczywistych.';
+  document.getElementById('info').innerHTML=`<div class="fx">${KX('f(x)='+texPoly([a,b,c]))}</div>
+   <div class="fx">${KX('x_1+x_2='+tn(s)+'\\qquad -\\tfrac{b}{a}='+tn(-b/a))}</div><div class="fx">${KX('x_1x_2='+tn(p)+'\\qquad \\tfrac{c}{a}='+tn(c/a))}</div>
+   <div class="okm">${zn}</div><div class="mut" style="margin-top:6px">Wyrażenia, które często pojawiają się w zadaniach – każde liczymy z sumy i iloczynu, bez wyznaczania pierwiastków:</div><ul class="props">${L.join('')}</ul>
+   <div class="note">W zadaniach z parametrem najpierw sprawdź warunek ${KX('\\Delta\\ge0')} (albo ${KX('\\Delta\\gt0')}, gdy pierwiastki mają być różne). Wzory Viète’a opisują pierwiastki, które istnieją. Teraz ${KX('\\Delta='+tn(D))}.</div>`;
+  const {r1,r2,r3}=S,e1=r1+r2+r3,e2=r1*r2+r1*r3+r2*r3,e3=r1*r2*r3;
+  document.getElementById('cub').innerHTML=`<div class="fx">${KX('(x-x_1)(x-x_2)(x-x_3)='+texPoly([1,-e1,e2,-e3]))}</div><ul class="props"><li>${KX('x_1+x_2+x_3='+tn(e1))}</li><li>${KX('x_1x_2+x_1x_3+x_2x_3='+tn(e2))}</li><li>${KX('x_1x_2x_3='+tn(e3))}</li></ul>`}
+ bindCtl(M,S,draw);draw()}
+
 // ---------- nawigacja ----------
-const VIEWS={prawd:tPrawd,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,cavalieri:tCavalieri,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi};
+const VIEWS={viete:tViete,prawd:tPrawd,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,cavalieri:tCavalieri,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi};
 function route(){clearT();const k=(location.hash||'#pascal').slice(1);const v=VIEWS[k]?k:'pascal';
  document.getElementById('tabs').innerHTML=TOOLS.map(([id,n])=>`<button class="${id===v?'on':''}" data-t="${id}">${n}</button>`).join('');
  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t});VIEWS[v]();scrollTo(0,0);try{if(parent!==window)parent.postMessage({pomTab:v},location.origin)}catch(e){}}

@@ -288,7 +288,7 @@ with sync_playwright() as p:
     pg.evaluate("flush()"); pg.wait_for_timeout(1500)
     pr = sheet('Pomoce')[1:]
     ok(any(r[3] >= 2 and r[4] == 'zadanie' and str(r[5]).startswith('P') for r in pr) and not any(r[3] < 2 for r in pr), 'statystyki pomocy: czas na ostatnim narzędziu, źródło „zadanie”, numer zadania; krótkie otwarcia (<2 s) pominięte')
-    pg.evaluate("go('pomoce')"); ok(pg.locator('.ptile').count() == 28, 'zakładka Pomoce: 28 narzędzi')
+    pg.evaluate("go('pomoce')"); ok(pg.locator('.ptile').count() == 29, 'zakładka Pomoce: 29 narzędzi')
     # --- pomiar: Rasch, kalibracja, powtórki, zakładka Metoda (dane syntetyczne w pamięci strony, bez zapisu) ---
     pg.goto(BASE + '/matura/'); pg.wait_for_selector('[data-q="1"]')
     m = pg.evaluate('''()=>{const keep=S.attempts;const ref=REF().slice(0,30);const d=ymd(new Date(Date.now()-3*864e5));
