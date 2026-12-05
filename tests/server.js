@@ -83,6 +83,8 @@ function makeEnv(fx) {
   return env;
 }
 
+if (require.main !== module) { module.exports = { makeEnv }; return; }   // tests/obciazenie_test.js używa samego mocka usług
+
 let env;
 function load() {
   const fx = JSON.parse(fs.readFileSync(FIX, 'utf8'));

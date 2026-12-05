@@ -76,6 +76,8 @@ ok(r['fin']['pts'] == 20 and r['fin']['max'] == 20 and r['fin']['answered'] == 1
 ok(save(att, 'tokentoken1', [{'i': 0, 'ans': 0}])['fin']['pts'] == 20, 'zmiana po zakończeniu niczego nie zmienia')
 ok(api({'type': 'start', 'alb': '111', 'name': 'Jan Kowalski', 'tok': 'innytelefon1', 'code': code}).get('error') == 'done', 'zakończony test nie startuje ponownie')
 ok(api({'type': 'resume', 'att': att, 'tok': 'zlytoken0000'})['ok'] == 0, 'wznowienie z cudzym tokenem odrzucone')
+ok(not [x for x in sheet('Odpowiedzi')[1:] if x[2] == att], 'żądania uczestnika nie piszą do arkusza (zapis paczkami)')
+host('state')   # panel prowadzącego przenosi oznaczone próby do arkusza
 A = [x for x in sheet('Próby')[1:] if x[1] == att][0]
 ok(A[6] == 20 and A[8] == 2 and A[9] == 4 and A[10] == 'done' and A[11] == '15/15' and A[12] == 'przez uczestnika', 'karta Próby: punkty, wyjścia, odpowiedzi, sposób zakończenia')
 N = [x for x in sheet('Odpowiedzi')[1:] if x[2] == att]
@@ -92,6 +94,7 @@ for q in r['run']['qs']:
     its.append({'i': q['i'], 'ans': a})
 r = save(att2, 'tokentoken2', its, fin=1)
 ok(r['fin']['pts'] == 14 and r['fin']['answered'] == 14, 'brak 0 pkt, błędne 0 pkt, połowa pól liczbowych 1 z 2 pkt (wynik 14)')
+host('state')
 N2 = [x for x in sheet('Odpowiedzi')[1:] if x[2] == att2]
 ok(N2[0][8] == '(brak)' and ' ; ' in N2[11][8], 'zapis brakującej i liczbowej odpowiedzi')
 

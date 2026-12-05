@@ -58,4 +58,9 @@ MARKED=<ścieżka do marked.min.js> KATEX=<katalog katex/dist> python3 tests/e2e
 ```
 GS=test/apps_script.gs FIX=tests/test_fixture.json node tests/server.js 8792   # http://localhost:8792/test/  (#host; PIN 1213)
 KATEX=<katalog katex/dist> python3 tests/e2e_test.py http://localhost:8792 [katalog_na_zrzuty]   # test limitu czasu uruchamia drugi mock na porcie 8793
+node tests/obciazenie_test.js [65]   # symulacja kolokwium: wywołania usług Google na żądanie i kompletność kart (bez mocka HTTP)
 ```
+
+Żądania uczestników Q Testu nie piszą do arkusza. Karty Próby, Odpowiedzi i Wyniki uzupełnia paczkami panel prowadzącego
+(przy każdym odświeżeniu, co 8 s), menu arkusza, a gdy panel jest zamknięty, jedno żądanie uczestnika co 90 s. Testy, które
+czytają arkusz po działaniach uczestnika, najpierw wywołują `host('state')`.

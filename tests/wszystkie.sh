@@ -29,6 +29,8 @@ run() { local name=$1 url=$2; echo "=== $name"
   curl -s "$url/__reset" >/dev/null 2>&1; }
 for m in $MODS; do for t in ${TESTS[$m]}; do run $t http://localhost:${PORT[$m]}; done; done
 [[ " $MODS " == *" v2 "* ]] && run e2e_security http://localhost:8787
+if [[ " $MODS " == *" test "* ]]; then echo "=== obciazenie_test"
+  if node tests/obciazenie_test.js; then SUMMARY+=("ok    obciazenie_test"); else SUMMARY+=("BŁĄD  obciazenie_test"); FAIL=1; fi; fi
 
 echo; printf '%s\n' "${SUMMARY[@]}"
 [[ $FAIL == 0 ]] && echo "Wszystkie testy zaliczone." || echo "Są błędy – szczegóły wyżej, logi mocków w /tmp/quoz_mock_*.log."

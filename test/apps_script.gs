@@ -32,8 +32,11 @@ var SETDEF = [
 ];
 var GRACE_MS = 8000;   // zapas na opóźnienie sieci przy ostatniej sekundzie testu
 // Wydajność przy dużej grupie (65+ osób): ustawienia i pytania idą z pamięci podręcznej (unieważnianej przy edycji arkusza
-// i przy zmianach z panelu), blokada obejmuje tylko stan próby w ScriptProperties, a zapisy do arkusza dzieją się po jej zwolnieniu.
-var CFG_TTL = 30, QS_TTL = 120, RES_EVERY_MS = 45000;
+// i przy zmianach z panelu), blokada obejmuje tylko stan próby w ScriptProperties. Żądania uczestników w ogóle nie piszą do
+// arkusza: start i zakończenie próby zostawiają znacznik W|r|<id> albo W|d|<id>, a karty Próby, Odpowiedzi i Wyniki
+// uzupełnia paczkami flushWrites_ (panel prowadzącego co kilka sekund, menu arkusza, a awaryjnie co FLUSH_EVERY_MS
+// jedno z żądań uczestników). Paczka ma własną blokadę dokumentu, więc nie wstrzymuje zapisów odpowiedzi.
+var CFG_TTL = 30, QS_TTL = 120, RES_EVERY_MS = 45000, FLUSH_EVERY_MS = 90000;
 function cache_() { return CacheService.getScriptCache(); }
 function cget_(k) { try { var v = cache_().get(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
 function cput_(k, o, ttl) { try { var v = JSON.stringify(o); if (v.length < 95000) cache_().put(k, v, ttl); } catch (e) {} }
@@ -46,6 +49,7 @@ function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).se
 function clean_(s, n) { return String(s === undefined || s === null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n); }
 function akey_(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }        // numer albumu / kod
 function withLock_(fn) { var l = LockService.getScriptLock(); l.waitLock(20000); try { return fn(); } finally { l.releaseLock(); } }
+function withDocLock_(fn) { var l = LockService.getDocumentLock(); l.waitLock(25000); try { return fn(); } finally { l.releaseLock(); } }
 function props_() { return PropertiesService.getScriptProperties(); }
 function newId_() { return 't' + Date.now().toString(36).slice(-6) + Math.random().toString(36).slice(2, 6); }
 function newCode_() { var a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', o = ''; for (var i = 0; i < 4; i++) o += a.charAt(Math.floor(Math.random() * a.length)); return o; }
@@ -175,17 +179,25 @@ function roster_() {
   s.getRange(2, 1, s.getLastRow() - 1, 2).getValues().forEach(function (r) { var k = akey_(r[0]); if (k) m[k] = clean_(r[1], 60); });
   return m;
 }
-function attRow_(id) {
-  var s = sh_(ATT), last = s.getLastRow(); if (last < 2) return 0;
-  var ids = s.getRange(2, 2, last - 1, 1).getValues();
-  for (var i = ids.length - 1; i >= 0; i--) if (String(ids[i][0]) === id) return i + 2;
-  return 0;
-}
-function writeAtt_(a) {
-  var row = attRow_(a.id), s = sh_(ATT);
-  var v = [a.sess, a.id, a.alb, a.name, new Date(a.start), a.end ? new Date(a.end) : '', round2_(a.pts), a.max, a.lv || 0, Math.round((a.lms || 0) / 1000), a.state,
+function attVals_(a) {
+  return [a.sess, a.id, a.alb, a.name, new Date(a.start), a.end ? new Date(a.end) : '', round2_(a.pts), a.max, a.lv || 0, Math.round((a.lms || 0) / 1000), a.state,
     a.pos.filter(answered_).length + '/' + a.pos.length, a.why === 'czas' ? 'koniec czasu' : (a.why ? 'przez uczestnika' : '')];
-  if (row) s.getRange(row, 1, 1, v.length).setValues(qsecRows_([v])); else s.appendRow(qsecRow_(v));
+}
+function writeAtt_(a) { writeAtts_([a]); }
+// Wiele prób naraz: istniejące wiersze (po identyfikatorze) nadpisuje jednym zapisem bloku, nowe dopisuje jednym zapisem.
+function writeAtts_(list) {
+  if (!list.length) return;
+  var s = sh_(ATT), last = s.getLastRow(), at = {}, add = [], upd = {};
+  if (last >= 2) s.getRange(2, 2, last - 1, 1).getValues().forEach(function (r, i) { at[String(r[0])] = i + 2; });
+  list.forEach(function (a) { var v = attVals_(a); if (at[a.id]) upd[at[a.id]] = v; else { add.push(v); at[a.id] = -1; } });
+  var rs = Object.keys(upd).map(Number);
+  if (rs.length) {
+    var lo = Math.min.apply(null, rs), hi = Math.max.apply(null, rs);
+    var blk = s.getRange(lo, 1, hi - lo + 1, AHEAD.length).getValues();
+    rs.forEach(function (r) { blk[r - lo] = upd[r]; });
+    s.getRange(lo, 1, blk.length, AHEAD.length).setValues(qsecRows_(blk));
+  }
+  if (add.length) s.getRange(last + 1, 1, add.length, AHEAD.length).setValues(qsecRows_(add));
 }
 // Termin próby: start + suma czasów wylosowanych pytań (kolumna Czas). Odpowiedzi można zmieniać do terminu.
 function deadline_(a) { return a.start + a.total * 1000; }
@@ -210,7 +222,7 @@ function answered_(p) { return p.ans !== null && p.ans !== undefined; }
 // Ocena wszystkich odpowiedzi i zapis do kart Odpowiedzi i Próby (raz, przy zakończeniu).
 function finish_(a, why) {
   if (a.state !== 'run') return;
-  var tot = 0, rows = [];
+  var tot = 0;
   a.pos.forEach(function (p, i) {
     var q = qById_(p.row), got = 0, txt = '(brak)';
     if (!q) txt = '(pytanie usunięte)';
@@ -220,21 +232,59 @@ function finish_(a, why) {
     } else if (answered_(p)) {
       var orig = p.perm[p.ans]; txt = 'ABCD'.charAt(orig); if (orig === q.c) got = q.pts;
     }
-    p.got = round2_(got); tot += p.got;
-    rows.push([new Date(), a.sess, a.id, a.alb, a.name, i + 1, p.row, q ? q.ver : '', txt, p.got, q ? q.pts : 0, p.at ? round2_((p.at - a.start) / 1000) : '', a.lv || 0]);
+    p.got = round2_(got); tot += p.got; p.txt = txt; p.ver = q ? q.ver : ''; p.mx = q ? q.pts : 0;
   });
   a.pts = round2_(tot); a.state = 'done'; a.end = Date.now(); a.why = why;
-  LATER.push(function () { var s = sh_(ANS); s.getRange(s.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(qsecRows_(rows)); writeAtt_(a); });
-  LATER.push(function () { resultsSoon_(); });
+  mark_('d', a.id);
+}
+function ansRows_(a) {
+  return a.pos.map(function (p, i) {
+    return [new Date(a.end), a.sess, a.id, a.alb, a.name, i + 1, p.row, p.ver === undefined ? '' : p.ver, p.txt === undefined ? '(brak)' : p.txt,
+      p.got || 0, p.mx || 0, p.at ? round2_((p.at - a.start) / 1000) : '', a.lv || 0];
+  });
 }
 // Zapisy do arkusza odkładane na po zwolnieniu blokady (kolejność zachowana).
 var LATER = [];
 function later_() { var fs = LATER; LATER = []; fs.forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); }
-// Karta Wyniki przepisuje się w całości, więc nie przy każdym zakończonym teście: najwyżej co RES_EVERY_MS,
-// a zaległe odświeżenie robi panel prowadzącego (odpytuje serwer co kilka sekund) albo menu arkusza.
+
+// ---------- zapis do arkusza paczkami ----------
+// Znacznik W|r|<id> (próba rozpoczęta) albo W|d|<id> (zakończona) ustawia się pod blokadą skryptu razem ze stanem próby.
+function mark_(kind, id) { props_().setProperty('W|' + kind + '|' + id, '1'); try { cache_().put('wq_p', '1', 21600); } catch (e) {} }
+// Przenosi oznaczone próby do kart Próby i Odpowiedzi: jeden odczyt kolumny identyfikatorów, jeden zapis zmienionych
+// wierszy i jeden dopisek nowych. wait = false: gdy paczkę robi już inne wywołanie, wraca od razu (-1).
+function flushWrites_(wait) {
+  var pr = props_(), has = function (k) { return k.indexOf('W|') === 0; };
+  if (!pr.getKeys().some(has)) { try { cache_().remove('wq_p'); } catch (e) {} return 0; }
+  var l = LockService.getDocumentLock(); if (!l.tryLock(wait ? 25000 : 0)) return -1;
+  var n = 0;
+  try {
+    var keys = pr.getKeys().filter(has), ids = {}, done = [], rows = [];
+    keys.forEach(function (k) { var p = k.split('|'); ids[p[2]] = 1; if (p[1] === 'd') done.push(p[2]); });
+    var atts = Object.keys(ids).map(getA_).filter(function (a) { return a; }), byId = {};
+    atts.forEach(function (a) { byId[a.id] = a; });
+    done.forEach(function (id) { var a = byId[id]; if (a && a.state === 'done') rows = rows.concat(ansRows_(a)); });
+    if (rows.length) { var s = sh_(ANS); s.getRange(s.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(qsecRows_(rows)); }
+    writeAtts_(atts);
+    keys.forEach(function (k) { pr.deleteProperty(k); });
+    if (done.length) pr.setProperty('RES_DIRTY', '1');
+    n = keys.length;
+  } finally { l.releaseLock(); }
+  try { cache_().put('wq_at', String(Date.now()), 21600); } catch (e) {}
+  return n;
+}
+// Awaryjnie, gdy panel prowadzącego jest zamknięty: najwyżej raz na FLUSH_EVERY_MS paczkę robi jedno żądanie uczestnika.
+function flushSoon_() {
+  try {
+    var c = cache_(); if (!c.get('wq_p')) return;
+    if (Date.now() - Number(c.get('wq_at') || 0) < FLUSH_EVERY_MS) return;
+    c.put('wq_at', String(Date.now()), 21600);
+    if (flushWrites_(false) >= 0) resultsSoon_();
+  } catch (e) { console.error(e); }
+}
+// Karta Wyniki przepisuje się w całości, więc najwyżej co RES_EVERY_MS (panel prowadzącego odświeża ją przy każdej paczce).
 function resultsSoon_() {
-  var pr = props_(), last = Number(pr.getProperty('RES_AT') || 0);
-  if (Date.now() - last < RES_EVERY_MS) { pr.setProperty('RES_DIRTY', '1'); return; }
+  var pr = props_(); if (!pr.getProperty('RES_DIRTY')) return;
+  if (Date.now() - Number(pr.getProperty('RES_AT') || 0) < RES_EVERY_MS) return;
   pr.setProperty('RES_AT', String(Date.now())); pr.deleteProperty('RES_DIRTY');
   writeResults_(cfg_());
 }
@@ -272,7 +322,7 @@ function start_(d, c) {
       return { row: q.row, perm: q.kind === 'choice' ? (c.shuffle ? shuffled_(q.o.length, rnd) : q.o.map(function (x, k) { return k; })) : [] };
     });
     var a = { id: id, sess: c.sess, alb: alb, name: name, tok: tok, start: Date.now(), end: 0, total: total, pos: pos, pts: 0, max: round2_(max), lv: 0, lms: 0, state: 'run' };
-    putA_(a); pr.setProperty(ukey_(c.sess, alb), id); LATER.push(function () { writeAtt_(a); });
+    putA_(a); pr.setProperty(ukey_(c.sess, alb), id); mark_('r', id);
     return { ok: 1, att: id, run: runOut_(a) };
   });
 }
@@ -352,7 +402,7 @@ function hostState_(c) {
   var sm = summary_(c), list = attempts_(c.sess), fin = 0;
   list.forEach(function (a) { if (expired_(a)) withLock_(function () { var x = getA_(a.id); if (x && expired_(x)) { finish_(x, 'czas'); putA_(x); fin++; } }); });
   if (fin) list = attempts_(c.sess);
-  later_();
+  later_(); try { flushWrites_(false); } catch (e) { console.error(e); }
   var pr = props_(); if (pr.getProperty('RES_DIRTY')) { pr.deleteProperty('RES_DIRTY'); pr.setProperty('RES_AT', String(Date.now())); try { writeResults_(c); } catch (e) {} }
   list = list.map(function (a) {
     return { alb: a.alb, name: a.name, i: a.pos.filter(answered_).length, n: a.pos.length, pts: a.pts, max: a.max, lv: a.lv || 0, lms: Math.round((a.lms || 0) / 1000),
@@ -374,6 +424,7 @@ function host_(d, c) {
   } else if (cmd === 'code') {
     setCfg_('Kod dostępu (puste = bez kodu)', d.off ? '' : newCode_());
   } else if (cmd === 'session') {           // nowy termin: nowe próby, poprzednie zostają w arkuszu
+    flushWrites_(true);
     withLock_(function () {
       var pr = props_(), old = c.sess;
       pr.getKeys().forEach(function (k) { if (k.indexOf('U|') === 0 && k.indexOf('U|' + old + '|') !== 0) { var id = pr.getProperty(k); pr.deleteProperty('A|' + id); pr.deleteProperty(k); } });
@@ -382,12 +433,13 @@ function host_(d, c) {
     });
   } else if (cmd === 'reset') {             // zezwól na ponowny start (bieżąca próba zostaje w arkuszu jako anulowana)
     var alb = akey_(d.alb);
+    flushWrites_(true);                     // odpowiedzi zakończonej próby trafiają do arkusza przed jej usunięciem
     withLock_(function () {
       var pr = props_(), id = pr.getProperty(ukey_(c.sess, alb)); if (!id) return;
-      var a = getA_(id); if (a) { a.state = 'void'; a.end = Date.now(); LATER.push(function () { writeAtt_(a); }); }
+      var a = getA_(id); if (a) { a.state = 'void'; a.end = Date.now(); LATER.push(function () { withDocLock_(function () { writeAtt_(a); }); }); }
       pr.deleteProperty('A|' + id); pr.deleteProperty(ukey_(c.sess, alb));
     });
-  } else if (cmd === 'results') { props_().setProperty('RES_AT', String(Date.now())); props_().deleteProperty('RES_DIRTY'); writeResults_(c); }
+  } else if (cmd === 'results') { flushWrites_(true); props_().setProperty('RES_AT', String(Date.now())); props_().deleteProperty('RES_DIRTY'); writeResults_(c); }
   else if (cmd !== 'state') return { ok: 0, error: 'cmd' };
   return hostState_(cfg_());
 }
@@ -414,6 +466,7 @@ function doPostApp_(e) {
   else if (t === 'host') out = host_(d, c);
   else out = { ok: 0, error: 'type' };
   later_();   // zapisy do arkusza po zwolnieniu blokady
+  if (t !== 'host') flushSoon_();
   return json_(out);
 }
 
@@ -447,7 +500,7 @@ function checkQuestions() {
     ', łączny czas: ' + Math.floor(sm.time / 60) + ' min ' + (sm.time % 60) + ' s, maksimum: ' + sm.max + ' pkt.' + (warn.length ? '\n\nUwagi:\n' + warn.join('\n') : '') +
     '\n\nWiersz jest pomijany, gdy brak treści, Nr, poprawnej odpowiedzi (A–D) albo wartości liczbowej.');
 }
-function refreshResults() { cdrop_(); props_().deleteProperty('RES_DIRTY'); writeResults_(cfg_()); }
+function refreshResults() { cdrop_(); flushWrites_(true); props_().deleteProperty('RES_DIRTY'); writeResults_(cfg_()); }
 
 // ---------- kopia zapasowa (wspólna dla rodziny QUOZ) ----------
 var BK_KEEP = 8;

@@ -148,7 +148,7 @@ function startScreen(err){
   ls("alb",alb);if(nm)ls("nm",nm);var b=this;b.disabled=true;$("er").textContent="";
   postJ({type:"start",alb:alb,name:nm,code:cd,tok:TOK}).then(function(r){
    if(r.ok){ATT=r.att;ls("att",ATT);LV=0;LMS=0;ls("lv",0);ls("lms",0);ls("pend",null);if(r.fin)finish(r.fin);else run(r.run);return}
-   b.disabled=false;var m={code:"Nieprawidłowy kod dostępu.",roster:"Tego numeru albumu nie ma na liście uczestników.",name:"Podaj imię i nazwisko.",alb:"Podaj numer albumu.",taken:"Test na ten numer albumu został już rozpoczęty na innym urządzeniu. Zgłoś się do prowadzącego.",done:"Test na ten numer albumu został już zakończony.",noq:"Test nie ma jeszcze pytań."}[r.error];
+   b.disabled=false;var m={code:"Nieprawidłowy kod dostępu.",roster:"Tego numeru albumu nie ma na liście uczestników.",name:"Podaj imię i nazwisko.",alb:"Podaj numer albumu.",taken:"Test na ten numer albumu został już rozpoczęty na innym urządzeniu. Zgłoś się do prowadzącego.",done:"Test na ten numer albumu został już zakończony.",noq:"Test nie ma jeszcze pytań."}[r.error];if(r.busy)m="Serwer jest chwilowo zajęty. Spróbuj ponownie za kilka sekund.";
    if(r.win){CFG.win=r.win;startScreen(winText(r.win));return}$("er").textContent=m||"Nie udało się rozpocząć testu.";
   }).catch(function(){b.disabled=false;$("er").textContent="Brak połączenia z serwerem. Spróbuj ponownie."})};
 }
@@ -191,7 +191,7 @@ function flush(fin){
  clearTimeout(flushT);if(flushing){if(fin)finishing=true;return}
  var keys=Object.keys(PEND);if(!keys.length&&!fin)return;
  flushing=true;var items=keys.map(function(k){return{i:+k,ans:R.ans[+k]}});
- postJ({type:"save",att:ATT,tok:TOK,items:items,finish:fin?1:0,lv:LV,lms:LMS}).then(function(r){flushing=false;tries=0;
+ postJ({type:"save",att:ATT,tok:TOK,items:items,finish:fin?1:0,lv:LV,lms:LMS}).then(function(r){if(!r.ok&&r.busy)throw new Error("busy");flushing=false;tries=0;
   if(!r.ok){if(r.error==="void"){forget();leaveWatch(false);clearInterval(tmr);show(brand()+'<h1 class="big">Próba anulowana</h1><div class="msg">Prowadzący zezwolił na ponowny start. Odśwież stronę i rozpocznij test od nowa.</div><p><button class="btn" onclick="boot()">Odśwież</button></p>');return}forget();boot();return}
   keys.forEach(function(k){if(JSON.stringify(R.ans[+k])===JSON.stringify(items.filter(function(x){return x.i===+k})[0].ans))delete PEND[k]});savePend();
   if(r.fin){finish(r.fin);return}
@@ -271,7 +271,7 @@ function csv(){var s=HS,n=s.sum.n,rows=[["Nr albumu","Imię i nazwisko","Start",
 /* ===================== START ===================== */
 // Wznowienie: z serwera, a bez sieci z kopii w przeglądarce (pytania bez kluczy, termin, niewysłane zmiany).
 function cachedRun(){try{var c=JSON.parse(ls("run")||"null");return c&&c.att===ATT?c:null}catch(e){return null}}
-function resumeOrCache(){postJ({type:"resume",att:ATT,tok:TOK,lv:LV,lms:LMS}).then(function(r){if(r.ok){if(r.fin)finish(r.fin);else run(r.run)}else{forget();startScreen()}})
+function resumeOrCache(){postJ({type:"resume",att:ATT,tok:TOK,lv:LV,lms:LMS}).then(function(r){if(!r.ok&&r.busy)throw new Error("busy");if(r.ok){if(r.fin)finish(r.fin);else run(r.run)}else{forget();startScreen()}})
  .catch(function(){var c=cachedRun();if(c){run({qs:c.qs,ans:c.ans,total:c.total,end:c.end,left:0});tries=1;svInfo();flushT=setTimeout(function(){flush()},1500);return}
   show(brand()+'<div class="msg">Brak połączenia z serwerem. Twoja próba jest zapisana; czas biegnie dalej.</div><p><button class="btn" onclick="boot()">Spróbuj ponownie</button></p>')})}
 function boot(){
