@@ -339,7 +339,7 @@ Są dwa powody. Pierwszy: quiz ma być ćwiczeniem bez stresu, a samo przypomina
 Pytania, na które odpowiesz źle, wrócą po dwóch dniach w powtórkach jako zwykłe zadania.
 :::
 
-**Dane i przejrzystość.** Arkusz przechowuje wyłącznie próby, samooceny, pominięcia, pulę i ustawienia ucznia. Treść zadań jest publiczna w repozytorium. Uczeń zna wszystkie zbierane sygnały i ich cel (zakładka „Metoda”). Sygnał nie jest oceną szkolną. Dane ucznia widzą tylko jego prowadzący i autor Q Matury.
+**Dane i przejrzystość.** Arkusz przechowuje wyłącznie próby, samooceny, pominięcia, pulę i ustawienia ucznia. Treść zadań jest publiczna w repozytorium. Uczeń zna wszystkie zbierane sygnały i ich cel (zakładka „Jak to działa”). Sygnał nie jest oceną szkolną. Dane ucznia widzą tylko jego prowadzący i autor Q Matury.
 
 :::uczen motywacja
 ### Dlaczego nie ma rankingu

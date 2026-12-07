@@ -129,7 +129,7 @@
     'Zmierz się z poziomem rozszerzonym': '発展レベルに挑戦', 'Pula tygodnia': '今週の問題', 'Sesja zakończona': 'セッション終了',
     'Rozumiesz, tylko się pomyliłeś?': '分かっていたのに、うっかり？', 'Spotkania': '面談', 'Spotkania i konsultacje': '面談と相談',
     'Statystyki zbiorcze': '統計', 'Aktywność tygodniowa': '週間の活動', 'Najtrudniejsze zadania': '最も難しい問題',
-    'Czego uczniowie potrzebują': '生徒に必要なこと', 'Agenda (wg priorytetu)': '議題（優先順）', 'Baza zadań CKE': 'CKE問題集',
+    'Czego uczniowie potrzebują': '生徒に必要なこと', 'Agenda (wg priorytetu)': '議題（優先順）', 'Baza zadań CKE': 'CKE問題集', 'Baza zadań': '問題集', 'Jak to działa': '使い方',
     'Błędy bez zgłoszenia': '未報告のミス', 'Dodaj ucznia': '生徒を追加', 'Nauczyciele': '先生', 'Grupy nauczycieli': '先生のグループ',
     'Załóż konto nauczyciela': '先生のアカウントを作成', 'Tryb konsultacji': '相談モード', 'Ustawienia domyślne': '初期設定',
     'Ustawienia puli tygodnia': '今週の問題の設定', 'Sygnały diagnostyczne': '診断シグナル',
