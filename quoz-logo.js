@@ -15,6 +15,15 @@
      "#0F2A43": "#FFFFFF"
     }
    },
+   "misa": {
+    "h": "<rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#8C3B33\"/><circle cx=\"32\" cy=\"32\" r=\"28.5\" fill=\"none\" stroke=\"#E9C47D\" stroke-width=\"1.1\" opacity=\".7\"/><circle cx=\"31\" cy=\"30\" r=\"17\" fill=\"none\" stroke=\"#FBF3E4\" stroke-width=\"8\"/>",
+    "t": "<path d=\"M38 38L50 50\" stroke=\"#E9C47D\" stroke-width=\"9\" stroke-linecap=\"round\"/>",
+    "m": {
+     "#E8742B": "#E9C47D",
+     "#F4F1EA": "#FBF3E4",
+     "#0F2A43": "#8C3B33"
+    }
+   },
    "japonia": {
     "h": "<rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#B5525F\"/><rect x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"9\" fill=\"none\" stroke=\"#FFF8F4\" stroke-width=\"1.1\" opacity=\".7\"/><path d=\"M20.5 43.4A17 17 0 1 1 41.5 43.4\" fill=\"none\" stroke=\"#FFF8F4\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M39.0 45.0A17 17 0 0 1 22.5 44.7\" fill=\"none\" stroke=\"#FFF8F4\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".85\"/>",
     "t": "<path d=\"M38 38L50 50\" stroke=\"#FFF8F4\" stroke-width=\"9\" stroke-linecap=\"round\"/>",
@@ -53,7 +62,7 @@
    }
   };
   var RE = /^<rect width="64" height="64" rx="14" fill="#0F2A43"(?:\/>|><\/rect>)<circle cx="31" cy="30" r="17" fill="none" stroke="#F4F1EA" stroke-width="8"(?:\/>|><\/circle>)([\s\S]*?)<path d="M38 38 L50 50" stroke="#E8742B" stroke-width="9" stroke-linecap="round"(?:\/>|><\/path>)$/;
-  function skin() { var h = document.documentElement, k = h.getAttribute('data-qskin'); if (!k) { var th = h.getAttribute('data-theme'); if (th === 'japonia' || th === 'brazylia') k = th; } return S[k] ? k : ''; }
+  function skin() { var h = document.documentElement, k = h.getAttribute('data-qskin'); if (!k) { var th = h.getAttribute('data-theme'); if (th === 'japonia' || th === 'brazylia' || th === 'misa') k = th; } return S[k] ? k : ''; }
   // wnętrze znaku (bez kafelka, kręgu i ogonka) albo null, gdy to nie znak rodziny Q
   function glyph(inner) { var m = RE.exec(String(inner).trim()); return m ? m[1] : null; }
   function make(k, g) {

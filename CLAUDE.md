@@ -23,7 +23,7 @@ Rodzina narzędzi dla grup i do nauki pod `https://mstyborski.github.io/quoz/` (
 | `matura/` | Q Matura (kurs maturalny z matematyki) | `matura/apps_script.gs` |
 | `profil/` | profil i skórki użytkownika | – |
 
-Wspólne pliki w katalogu głównym: `quoz-config.js` (adresy serwerów w jednym miejscu), `quoz-nav.js`, `quoz-logo.js`, `quoz-profil.js`, `quoz-swieta.js` (motyw świąteczny), `quoz-japonia.js` (skórka Japonia z tłumaczeniami), `haptyka.js`. Biblioteki zewnętrzne leżą w `vendor/` (KaTeX, marked, qrcode, xlsx, część fontów). Nowych bibliotek nie ładuj z CDN, tylko dodaj do `vendor/`. Fonty stron są jeszcze częściowo z Google Fonts – do przeniesienia do `vendor/fonts` przy migracji.
+Wspólne pliki w katalogu głównym: `quoz-config.js` (adresy serwerów w jednym miejscu), `quoz-nav.js`, `quoz-logo.js`, `quoz-profil.js`, `quoz-swieta.js` (motyw świąteczny), `quoz-japonia.js` (skórka Japonia z tłumaczeniami), `quoz-misa.js` (skórka Misa tybetańska z „Minutą oddechu”, na razie tylko w Q Maturze), `haptyka.js`. Biblioteki zewnętrzne leżą w `vendor/` (KaTeX, marked, qrcode, xlsx, część fontów). Nowych bibliotek nie ładuj z CDN, tylko dodaj do `vendor/`. Fonty stron są jeszcze częściowo z Google Fonts – do przeniesienia do `vendor/fonts` przy migracji.
 
 Architektura, kontrakt API, model bezpieczeństwa i plan migracji: `docs/ARCHITEKTURA.md`. Każdy moduł ma osobny projekt Apps Script i osobny arkusz Google w folderze „Q” na Dysku właściciela.
 
