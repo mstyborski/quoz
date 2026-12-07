@@ -90,6 +90,13 @@ body.emb footer{display:none}
 .quad{fill:var(--acc);opacity:.07}
 .score{font-weight:700;color:var(--acc)}
 .sol{fill:none;stroke:var(--ink);stroke-width:1.8} .dim{stroke:var(--lv4);stroke-width:1.6;stroke-dasharray:4 3}
+.pz #pl svg{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;cursor:grab}
+.pz .ed{stroke:var(--ink);stroke-width:2;fill:none;stroke-linejoin:round} .pz .hid{stroke:var(--mut);stroke-width:1.4;stroke-dasharray:5 5;fill:none}
+.pz .tr{stroke:var(--lv3);stroke-width:3;fill:var(--lv3);fill-opacity:.16;stroke-linejoin:round} .pz .aux{stroke:var(--lv3);stroke-width:1.6;stroke-dasharray:4 4;fill:none}
+.pz .ang{stroke:var(--lv4);stroke-width:2.2;fill:none} .pz .ra{stroke:var(--ink);stroke-width:1.3;fill:none}
+.pz .vl{font-size:15px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.pz .ln{font-size:14px;fill:var(--lv3);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px} .pz .an{font-size:14px;fill:var(--lv4);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.pz ol{margin:6px 0 0;padding-left:1.3em} .pz ol li{margin:4px 0}
 </style></head>
 <body>
 <header id="tabs"></header>
@@ -102,7 +109,7 @@ if(Q.get('emb'))document.body.classList.add('emb');
 if(Q.get('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('calm');
 const CALM=()=>document.body.classList.contains('calm');
 const M=document.getElementById('M');
-const TOOLS=[['przedzialy','Przedziały'],['horner','Schemat Hornera'],['bezout','Tw. Bézouta'],['pascal','Trójkąt Pascala'],['newton','Dwumian Newtona'],['kombi','Kombinatoryka'],['bernoulli','Schemat Bernoulliego'],['srednie','Średnie'],['prawd','Prawdopodobieństwo'],['calk','Prawd. całkowite'],['oczek','Wartość oczekiwana'],['ciagi','Ciągi'],['kartezjusz','Układ kartezjański'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['viete','Wzory Viète’a'],['wektor','Przesuwanie o wektor'],['symetrie','Symetrie'],['okrag','Równanie okręgu'],['okregi','Położenie okręgów'],['tryg','Funkcje trygonometryczne'],['sinusy','Tw. sinusów'],['kosinusy','Tw. cosinusów'],['redukcyjne','Wzory redukcyjne'],['granica','Granica funkcji'],['pochodna','Pochodna'],['bryly','Bryły'],['cavalieri','Zasada Cavalieriego'],['kulen','Kule n-wymiarowe']];
+const TOOLS=[['przedzialy','Przedziały'],['horner','Schemat Hornera'],['bezout','Tw. Bézouta'],['pascal','Trójkąt Pascala'],['newton','Dwumian Newtona'],['kombi','Kombinatoryka'],['bernoulli','Schemat Bernoulliego'],['srednie','Średnie'],['prawd','Prawdopodobieństwo'],['calk','Prawd. całkowite'],['oczek','Wartość oczekiwana'],['ciagi','Ciągi'],['kartezjusz','Układ kartezjański'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['viete','Wzory Viète’a'],['wektor','Przesuwanie o wektor'],['symetrie','Symetrie'],['okrag','Równanie okręgu'],['okregi','Położenie okręgów'],['tryg','Funkcje trygonometryczne'],['sinusy','Tw. sinusów'],['kosinusy','Tw. cosinusów'],['redukcyjne','Wzory redukcyjne'],['granica','Granica funkcji'],['pochodna','Pochodna'],['bryly','Bryły'],['przekroje','Z bryły na płaszczyznę'],['cavalieri','Zasada Cavalieriego'],['kulen','Kule n-wymiarowe']];
 let timers=[];const clearT=()=>{timers.forEach(t=>{clearInterval(t);cancelAnimationFrame(t)});timers=[]};
 
 // ---------- liczby ----------
@@ -1030,8 +1037,52 @@ function tViete(){const S={x1:-1,x2:3,a:1,r1:-1,r2:1,r3:2};
   document.getElementById('cub').innerHTML=`<div class="fx">${KX('(x-x_1)(x-x_2)(x-x_3)='+texPoly([1,-e1,e2,-e3]))}</div><ul class="props"><li>${KX('x_1+x_2+x_3='+tn(e1))}</li><li>${KX('x_1x_2+x_1x_3+x_2x_3='+tn(e2))}</li><li>${KX('x_1x_2x_3='+tn(e3))}</li></ul>`}
  bindCtl(M,S,draw);draw()}
 
+// ---------- stereometria: z bryły na płaszczyznę ----------
+function tPrzekroje(){const T={
+ sciana:{n:'Wysokość ściany bocznej',p:['S','O','M'],o:'Trójkąt SOM leży w płaszczyźnie, która przechodzi przez wysokość ostrosłupa i środek krawędzi podstawy. Kąt przy wierzchołku M to kąt nachylenia ściany bocznej do płaszczyzny podstawy.'},
+ krawedz:{n:'Krawędź boczna',p:['S','O','C'],o:'Trójkąt SOC leży w płaszczyźnie przekątnej podstawy. Kąt przy wierzchołku C to kąt nachylenia krawędzi bocznej do płaszczyzny podstawy.'},
+ bok:{n:'Ściana boczna',p:['S','B','C'],o:'Ściana boczna jest trójkątem równoramiennym. Jej wysokość SM wyznaczamy z trójkąta SOM, a pole ściany jest potrzebne do pola powierzchni bocznej.'}};
+ const S={k:'sciana',a:6,h:4,phi:.55,t:0};let raf=0;
+ M.innerHTML=`<div class="card"><h1>Z bryły na płaszczyznę</h1><div class="mut">Prawie każde zadanie ze stereometrii sprowadza się do jednego płaskiego trójkąta, zwykle prostokątnego. Wybierz trójkąt w ostrosłupie prawidłowym czworokątnym, obróć bryłę palcem i wyciągnij trójkąt na płaszczyznę. Dalej wystarczy twierdzenie Pitagorasa albo trygonometria.</div></div>
+ <div class="lay pz"><div class="card"><div class="chips" id="pk">${Object.entries(T).map(([k,o])=>`<button class="chip" data-k="${k}">${o.n}</button>`).join('')}</div><div id="pl"></div><div class="chips"><button class="btn" id="go"></button></div>${ctl('a','a',2,8,1,S.a,'ca')}${ctl('h','H',2,10,1,S.h,'cp')}<div class="mut">Obracaj bryłę, przesuwając palcem po rysunku w bok.</div></div>
+ <div class="card"><h2 id="tt"></h2><div class="mut" id="op"></div><div id="info"></div><h2 style="margin-top:14px">Metoda w czterech krokach</h2><ol><li>Zapisz, czego szukasz: odcinka, kąta, pola albo objętości.</li><li>Znajdź płaszczyznę, w której leży szukana wielkość i dwie wielkości znane. Często przechodzi ona przez wysokość bryły.</li><li>Narysuj ten trójkąt osobno, płasko, i podpisz boki.</li><li>Rozwiąż zadanie na płaszczyźnie: twierdzenie Pitagorasa, funkcje trygonometryczne, podobieństwo.</li></ol></div></div>`;
+ const el=.38,L=(p,q,c)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" class="${c}"/>`;
+ function draw(){const a=S.a,H=S.h,h2=a/2,d2=a*Math.SQRT2/2,hs=Math.hypot(H,h2),b=Math.hypot(H,d2),k=S.k;
+  const V={A:[-h2,0,-h2],B:[h2,0,-h2],C:[h2,0,h2],D:[-h2,0,h2],S:[0,H,0],O:[0,0,0],M:[h2,0,0]},s=Math.min(200/Math.max(a*.95,H),31),Q={};
+  for(const n in V){const[x,y,z]=V[n],xr=x*Math.cos(S.phi)+z*Math.sin(S.phi),zr=-x*Math.sin(S.phi)+z*Math.cos(S.phi);Q[n]=[170+s*xr,295-s*(y*Math.cos(el)+zr*Math.sin(el)),zr]}
+  const back=['A','B','C','D'].reduce((m,n)=>Q[n][2]>Q[m][2]?n:m,'A');let g='';
+  [['A','B'],['B','C'],['C','D'],['D','A'],['S','A'],['S','B'],['S','C'],['S','D']].forEach(([u,w])=>g+=L(Q[u],Q[w],u===back||w===back?'hid':'ed'));
+  g+=L(Q.S,Q.O,'aux')+L(Q.O,k==='krawedz'?Q.C:Q.M,'aux');
+  const Fl=k==='sciana'?{S:[0,H],O:[0,0],M:[h2,0]}:k==='krawedz'?{S:[0,H],O:[0,0],C:[d2,0]}:{B:[-h2,0],C:[h2,0],S:[0,hs],M:[0,0]};
+  const xs=Object.values(Fl).map(p=>p[0]),ys=Object.values(Fl).map(p=>p[1]),fs=Math.min(190/(Math.max(...xs)-Math.min(...xs)),250/(Math.max(...ys)-Math.min(...ys))),ox=k==='bok'?520:425,FP={};
+  for(const n in Fl)FP[n]=[ox+fs*Fl[n][0],330-fs*Fl[n][1]];
+  const t=S.t,e=t<.5?2*t*t:1-Math.pow(2-2*t,2)/2,I=n=>[Q[n][0]+(FP[n][0]-Q[n][0])*e,Q[n][1]+(FP[n][1]-Q[n][1])*e],tk=T[k].p;
+  g+=`<polygon points="${tk.map(n=>Q[n][0]+','+Q[n][1]).join(' ')}" class="tr" style="opacity:${t>0?.35:1}"/>`;
+  if(t>0){g+=`<polygon points="${tk.map(n=>I(n).join(',')).join(' ')}" class="tr"/>`;if(k==='bok')g+=L(I('S'),I('M'),'aux')}
+  ['A','B','C','D','S','O','M'].forEach(n=>{const p=Q[n];g+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" style="fill:var(--ink)"/><text class="vl" x="${p[0]+(n==='S'?8:6)}" y="${p[1]+(n==='S'?-6:16)}">${n}</text>`});
+  if(t>=1){const W=n=>FP[n],mid=(u,w,dx,dy,x)=>`<text class="ln" x="${(W(u)[0]+W(w)[0])/2+dx}" y="${(W(u)[1]+W(w)[1])/2+dy}" text-anchor="middle">${x}</text>`;
+   tk.forEach(n=>g+=`<text class="vl" x="${W(n)[0]+(n==='S'?8:n==='O'||n==='B'?-16:6)}" y="${W(n)[1]+(n==='S'?-4:18)}">${n}</text>`);
+   if(k!=='bok'){const R=W('O'),q=10,end=k==='sciana'?'M':'C',P=W(end),an=Math.atan2(H,k==='sciana'?h2:d2),rr=34;
+    g+=`<path class="ra" d="M${R[0]+q} ${R[1]}V${R[1]-q}H${R[0]}"/><path class="ang" d="M${P[0]-rr} ${P[1]}A${rr} ${rr} 0 0 1 ${P[0]-rr*Math.cos(an)} ${P[1]-rr*Math.sin(an)}"/><text class="an" x="${P[0]-rr-22}" y="${P[1]-8}">${k==='sciana'?'α':'β'}</text>`;
+    g+=mid('S','O',-28,4,'H = '+F(H))+mid('O',end,0,22,k==='sciana'?'a/2 = '+F(h2):'a√2/2 ≈ '+F(d2))+mid('S',end,30,-6,k==='sciana'?'h':'b')}
+   else{const R=W('M'),q=9;g+=`<path class="ra" d="M${R[0]+q} ${R[1]}V${R[1]-q}H${R[0]}"/>`+mid('B','C',0,22,'a = '+F(a))+mid('S','M',14,0,'h')}}
+  document.getElementById('pl').innerHTML=`<svg viewBox="0 0 640 380" role="img" aria-label="Ostrosłup z wyróżnionym trójkątem i ten sam trójkąt narysowany płasko">${g}</svg>`;
+  document.querySelectorAll('#pk .chip').forEach(x=>x.classList.toggle('on',x.dataset.k===k));
+  document.getElementById('tt').textContent=T[k].n;document.getElementById('op').textContent=T[k].o;
+  document.getElementById('go').textContent=t>=1?'Wróć do bryły':'Wyciągnij trójkąt na płaszczyznę';
+  const deg=x=>F(x*180/Math.PI,1);
+  document.getElementById('info').innerHTML=k==='sciana'?`<div class="fx">${KX('h^2=H^2+\\left(\\tfrac a2\\right)^2')}</div><ul class="props"><li>h = √(${F(H*H)} + ${F(h2*h2)}) ≈ <b class="ca">${F(hs)}</b></li><li>tg α = H : a/2 ≈ ${F(H/h2)}, więc α ≈ <b class="cp">${deg(Math.atan2(H,h2))}°</b></li></ul>`
+   :k==='krawedz'?`<div class="fx">${KX('b^2=H^2+\\left(\\tfrac{a\\sqrt2}{2}\\right)^2')}</div><ul class="props"><li>b = √(${F(H*H)} + ${F(a*a/2)}) ≈ <b class="ca">${F(b)}</b></li><li>tg β = H : (a√2/2) ≈ ${F(H/d2)}, więc β ≈ <b class="cp">${deg(Math.atan2(H,d2))}°</b></li></ul>`
+   :`<div class="fx">${KX('P_{\\triangle SBC}=\\tfrac12\\,a\\,h')}</div><ul class="props"><li>h ≈ ${F(hs)} (z trójkąta SOM)</li><li>pole ściany ≈ <b class="ca">${F(a*hs/2)}</b></li><li>pole powierzchni bocznej ≈ <b class="cp">${F(2*a*hs)}</b></li></ul>`}
+ function run(to){cancelAnimationFrame(raf);const st=performance.now(),fr=S.t;const step=n=>{S.t=CALM()?to:fr+(to-fr)*Math.min(1,(n-st)/900);draw();if(S.t!==to){raf=requestAnimationFrame(step);timers.push(raf)}};raf=requestAnimationFrame(step);timers.push(raf)}
+ document.querySelectorAll('#pk .chip').forEach(x=>x.onclick=()=>{S.k=x.dataset.k;S.t=0;draw()});
+ document.getElementById('go').onclick=()=>run(S.t>=1?0:1);
+ bindCtl(M,S,draw);
+ const pl=document.getElementById('pl');let dx=null;pl.onpointerdown=e=>{dx=e.clientX};pl.onpointermove=e=>{if(dx===null)return;S.phi+=(e.clientX-dx)*.012;dx=e.clientX;draw()};pl.onpointerup=pl.onpointerleave=pl.onpointercancel=()=>dx=null;
+ draw()}
+
 // ---------- nawigacja ----------
-const VIEWS={viete:tViete,prawd:tPrawd,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,cavalieri:tCavalieri,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi};
+const VIEWS={viete:tViete,prawd:tPrawd,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,przekroje:tPrzekroje,cavalieri:tCavalieri,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi};
 function route(){clearT();const k=(location.hash||'#pascal').slice(1);const v=VIEWS[k]?k:'pascal';
  document.getElementById('tabs').innerHTML=TOOLS.map(([id,n])=>`<button class="${id===v?'on':''}" data-t="${id}">${n}</button>`).join('');
  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t});VIEWS[v]();scrollTo(0,0);try{if(parent!==window)parent.postMessage({pomTab:v},location.origin)}catch(e){}}
