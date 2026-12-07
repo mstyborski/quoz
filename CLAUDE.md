@@ -31,6 +31,7 @@ Architektura, kontrakt API, model bezpieczeństwa i plan migracji: `docs/ARCHITE
 
 - QUOZ zaczął się jako quiz dla grup (sekcja żeglarska PG), teraz służy też do zajęć ze studentami (Q Test, Q Pytania, Q Fiszki) i do kursu maturalnego (Q Matura). Branding neutralny, logo „Q”; każdy moduł ma własną ikonę w rodzinie Q.
 - Q Matura: cotygodniowe zajęcia z maturzystami (poziom podstawowy i rozszerzony, matura maj 2027). Uczniowie logują się kodem (logowanie Google przygotowane, wyłączone). Docelowo konta nauczycieli z własnymi uczniami; właściciel widzi wszystko i statystyki zbiorcze. Baza zadań ma być jak największa.
+- Motto Q Matury (decyzja właściciela, 2026-12-07): **„Nie zadania, a wyzwania!”**. To świadomy wyjątek od zasady unikania sloganów. Widnieje na ekranie logowania, w karcie powitalnej na Starcie, w „Jak to działa” i na kafelku strony głównej QUOZ.
 - Quiz ABCD w Q Maturze jest celowo oddzielony od pomiaru i raportu nauczyciela. Ankieta uczniów jest schowana w Ustawieniach, aplikacja nigdy o nią nie prosi.
 - Q Fiszki: dostęp tylko dla osób dopuszczonych przez właściciela.
 - Plany: własna domena, instalowanie modułów jako aplikacji na telefonie (Q Matura ma już manifest i ikony), profil i skórki wspólne dla całego QUOZ.
