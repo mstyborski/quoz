@@ -473,6 +473,8 @@ with sync_playwright() as p:
     pg.evaluate("go('opow')"); pg.wait_for_selector('details.opv'); pg.click('details.opv[data-id="PR-2025-05-6"] summary'); pg.wait_for_selector('details.opv[data-id="PR-2025-05-6"] .opow .katex')
     ok('Rozwiązania-opowieści' in pg.inner_text('main') and pg.locator('details.opv').count() >= 3 and 'Zapis skrócony' in pg.inner_text('details.opv[data-id="PR-2025-05-6"]'), 'właściciel: zakładka Opowieści z listą i podglądem opowieści')
     if SHOTS: pg.screenshot(path=os.path.join(SHOTS, 'matura_opowiesci.png'), full_page=True)
+    pg.click('details.opv[data-id="PP-2025-06-14.2-B"] summary'); pg.wait_for_selector('details.opv[data-id="PP-2025-06-14.2-B"] .opow')
+    ok('arytmetyczny' in pg.inner_text('details.opv[data-id="PP-2025-06-14.2-B"]'), 'zakładka Opowieści pokazuje stwierdzenia zadania P/F')
     pg.click('details.opv[data-id="PP-2026-06-32"] summary'); pg.wait_for_selector('details.opv[data-id="PP-2026-06-32"] .ruch input')
     rv = pg.evaluate("""()=>{const r=document.querySelector('details.opv[data-id="PP-2026-06-32"] .ruch'),i=r.querySelector('input');const out=[];
       for(const v of ['0.5','1','1.5']){i.value=v;i.dispatchEvent(new Event('input'));out.push(r.querySelector('.r-pv').textContent)}return out.join('|')+'|'+r.querySelectorAll('.r-tr circle').length}""")
