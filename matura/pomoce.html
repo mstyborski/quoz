@@ -97,6 +97,23 @@ body.emb footer{display:none}
 .pz .vl{font-size:15px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 .pz .ln{font-size:14px;fill:var(--lv3);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px} .pz .an{font-size:14px;fill:var(--lv4);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px}
 .pz ol{margin:6px 0 0;padding-left:1.3em} .pz ol li{margin:4px 0}
+.kr .kg{stroke:color-mix(in srgb,var(--acc) 20%,var(--line));stroke-width:1}
+.kr .ka{stroke:var(--ink);stroke-width:1.8;fill:none} .kr .kar{fill:var(--ink)} .kr .kbr{stroke:var(--mut);stroke-width:1.3;fill:none}
+.kr .kt{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round} .kr .kti{font-style:italic;font-size:15px} .kr .ksub{fill:var(--mut);font-size:12px}
+.kr .kc{stroke:var(--acc);stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.kr .kgh{stroke:var(--mut);stroke-width:2.2;fill:none;stroke-dasharray:7 5;opacity:.85} .kr .kgt{stroke-width:1.4}
+.kr .kas{stroke:var(--lv4);stroke-width:2;stroke-dasharray:8 6}
+.kr .kv{stroke:var(--lv3);stroke-width:2.4;fill:none} .kr .kvh{stroke:var(--lv3);stroke-width:2.4;fill:none;stroke-linecap:round}
+.kr .kp{fill:var(--lv4);stroke:var(--card);stroke-width:1.5} .kr .khl{fill:none;stroke:var(--ok);stroke-width:3}
+.kr .kl{font-size:12.5px;font-weight:700;fill:var(--lv4);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round} .kr .kgl{fill:var(--mut)} .kr .kvl{fill:var(--lv3)}
+.kr .dr{stroke-dasharray:1;animation:kdraw 1.2s ease-in-out backwards} @keyframes kdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.kr .fi{animation:kfade .4s ease-out backwards} @keyframes kfade{from{opacity:0}}
+.kr .po{animation:kpop .4s ease-out backwards;transform-box:fill-box;transform-origin:center} @keyframes kpop{from{transform:scale(0);opacity:0}}
+.kr{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)} @media (max-width:760px){.kr{grid-template-columns:1fr}}
+.kbt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px} .kbt .btn{min-height:44px;flex:1 1 auto} .kbt .btn:disabled{opacity:.4;cursor:default}
+.kdots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px} .kdot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--mut);font:inherit;font-size:.9em;cursor:pointer}
+.kdot.done{border-color:var(--acc);color:var(--acc)} .kdot.on{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700}
+.kbt .btn:not(.sec),#kg .chip.on{color:var(--card)} #kc .katex-html{white-space:nowrap}
 </style></head>
 <body>
 <header id="tabs"></header>
@@ -109,7 +126,7 @@ if(Q.get('emb'))document.body.classList.add('emb');
 if(Q.get('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('calm');
 const CALM=()=>document.body.classList.contains('calm');
 const M=document.getElementById('M');
-const TOOLS=[['przedzialy','Przedziały'],['horner','Schemat Hornera'],['bezout','Tw. Bézouta'],['pascal','Trójkąt Pascala'],['newton','Dwumian Newtona'],['kombi','Kombinatoryka'],['bernoulli','Schemat Bernoulliego'],['srednie','Średnie'],['prawd','Prawdopodobieństwo'],['calk','Prawd. całkowite'],['oczek','Wartość oczekiwana'],['ciagi','Ciągi'],['kartezjusz','Układ kartezjański'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['viete','Wzory Viète’a'],['wektor','Przesuwanie o wektor'],['symetrie','Symetrie'],['okrag','Równanie okręgu'],['okregi','Położenie okręgów'],['tryg','Funkcje trygonometryczne'],['sinusy','Tw. sinusów'],['kosinusy','Tw. cosinusów'],['redukcyjne','Wzory redukcyjne'],['granica','Granica funkcji'],['pochodna','Pochodna'],['bryly','Bryły'],['przekroje','Z bryły na płaszczyznę'],['cavalieri','Zasada Cavalieriego'],['kulen','Kule n-wymiarowe']];
+const TOOLS=[['przedzialy','Przedziały'],['horner','Schemat Hornera'],['bezout','Tw. Bézouta'],['pascal','Trójkąt Pascala'],['newton','Dwumian Newtona'],['kombi','Kombinatoryka'],['bernoulli','Schemat Bernoulliego'],['srednie','Średnie'],['prawd','Prawdopodobieństwo'],['calk','Prawd. całkowite'],['oczek','Wartość oczekiwana'],['ciagi','Ciągi'],['kartezjusz','Układ kartezjański'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['viete','Wzory Viète’a'],['wektor','Przesuwanie o wektor'],['symetrie','Symetrie'],['okrag','Równanie okręgu'],['okregi','Położenie okręgów'],['tryg','Funkcje trygonometryczne'],['kratka','Wykresy w kratce'],['sinusy','Tw. sinusów'],['kosinusy','Tw. cosinusów'],['redukcyjne','Wzory redukcyjne'],['granica','Granica funkcji'],['pochodna','Pochodna'],['bryly','Bryły'],['przekroje','Z bryły na płaszczyznę'],['cavalieri','Zasada Cavalieriego'],['kulen','Kule n-wymiarowe']];
 let timers=[];const clearT=()=>{timers.forEach(t=>{clearInterval(t);cancelAnimationFrame(t)});timers=[]};
 
 // ---------- liczby ----------
@@ -1081,10 +1098,125 @@ function tPrzekroje(){const T={
  const pl=document.getElementById('pl');let dx=null;pl.onpointerdown=e=>{dx=e.clientX};pl.onpointermove=e=>{if(dx===null)return;S.phi+=(e.clientX-dx)*.012;dx=e.clientX;draw()};pl.onpointerup=pl.onpointerleave=pl.onpointercancel=()=>dx=null;
  draw()}
 
+// =================== WYKRESY W KRATCE (etapy jak w zeszycie) ===================
+// Rysunek w jednostkach kratki: sx, sy – ile kratek na jednostkę osi; kx, ky – widoczny zakres w kratkach.
+// Każdy etap to lista elementów: axes, ticks, asym, vec, pts, curve, ghost, hl. Bieżący etap jest animowany (CSS),
+// wcześniejsze stoją nieruchomo. W trybie spokojnym animacje są wyłączone, a rysunek od razu pełny.
+const PI=Math.PI,L2=Math.log2;
+const TRX=[[-6,'−π'],[-3,'−π/2'],[3,'π/2'],[6,'π'],[9,'3π/2'],[12,'2π']];
+const KT=t=>KX(t);
+function trygBase(yk){return {sx:6/PI,sy:2,kx:[-7,14],ky:[-yk,yk],ticks:{x:TRX.map(([k,l])=>[k*PI/6,l]),y:(yk>4?[-3,-2,-1,1,2,3]:[-1,1]).map(v=>[v,F(v)]),sub:[PI/6,'π/6']}}}
+const fr2=v=>{const s=v<0?'−':'',a=Math.abs(v);return s+(Math.abs(a-.5)<1e-9?'½':Math.abs(a-.25)<1e-9?'¼':Math.abs(a-1.5)<1e-9?'3/2':Math.abs(a-2.5)<1e-9?'5/2':Math.abs(a-.125)<1e-9?'⅛':F(a))};
+const kpl=(x,y)=>`(${fr2(x)}, ${fr2(y)})`;
+const intTicks=(a,b)=>{const r=[];for(let v=Math.ceil(a);v<=Math.floor(b);v++)if(v)r.push([v,F(v)]);return r};
+const KR={
+ sin:{g:'t',lab:'sin x',tex:'y=\\sin x',...trygBase(3),f:Math.sin,st:[
+  {t:'Układ współrzędnych',e:[{k:'axes'}],c:`Osie prowadzimy po liniach kratki. Najpierw planujemy miejsce: na osi ${KT('x')} potrzebny jest przedział od ${KT('-\\pi')} do ${KT('2\\pi')}, czyli 18 kratek, a na osi ${KT('y')} wystarczą trzy kratki w górę i trzy w dół.`},
+  {t:'Podziałka',e:[{k:'ticks'}],c:`Jedna kratka na osi ${KT('x')} odpowiada ${KT('\\frac{\\pi}{6}')}. Trzy kratki to ${KT('\\frac{\\pi}{2}')}, sześć kratek to ${KT('\\pi')}, a dwanaście – ${KT('2\\pi')}. Na osi ${KT('y')} jednostką są dwie kratki, więc ${KT('\\frac12')} to dokładnie jedna kratka. Przy takiej skali najważniejsze punkty wykresu wypadają w węzłach kratki.`},
+  {t:'Miejsca zerowe i wartości skrajne',e:[{k:'pts',p:[[0,0,'(0, 0)'],[PI/2,1,'(π/2, 1)'],[PI,0,'(π, 0)'],[3*PI/2,-1,'(3π/2, −1)'],[2*PI,0,'(2π, 0)']]}],c:`Zaznaczamy punkty znane z okręgu jednostkowego: ${KT('\\sin0=0')}, ${KT('\\sin\\frac{\\pi}{2}=1')}, ${KT('\\sin\\pi=0')}, ${KT('\\sin\\frac{3\\pi}{2}=-1')}, ${KT('\\sin2\\pi=0')}. Na kratce wygląda to tak: co trzy kratki na przemian punkt na osi, dwie kratki w górę, punkt na osi, dwie kratki w dół.`},
+  {t:'Punkty pomocnicze',e:[{k:'pts',p:[[PI/6,.5,'(π/6, ½)'],[5*PI/6,.5,'(5π/6, ½)'],[7*PI/6,-.5,'(7π/6, −½)'],[11*PI/6,-.5,'(11π/6, −½)']]}],c:`Z równości ${KT('\\sin\\frac{\\pi}{6}=\\frac12')} dostajemy punkt ${KT('\\left(\\frac{\\pi}{6},\\frac12\\right)')}: jedna kratka w prawo i jedna w górę. Symetria wykresu daje kolejne: ${KT('\\left(\\frac{5\\pi}{6},\\frac12\\right)')}, ${KT('\\left(\\frac{7\\pi}{6},-\\frac12\\right)')} i ${KT('\\left(\\frac{11\\pi}{6},-\\frac12\\right)')}. Te punkty pokazują, jak szybko wykres się wznosi: na pierwszej kratce o całą kratkę, a na dwóch następnych łącznie tylko o jedną.`},
+  {t:'Łączymy punkty',e:[{k:'curve',d:[[0,2*PI]]}],c:`Prowadzimy gładką linię przez wszystkie punkty. Przy miejscach zerowych wykres jest najbardziej stromy, a przy szczycie i przy dnie łagodnie zaokrąglony, bez ostrzy i bez płaskich odcinków. Tak powstaje jedna fala sinusoidy.`},
+  {t:'Okresowość',e:[{k:'curve',d:[[-PI-.6,0],[2*PI,14*PI/6+.1]]}],c:`Sinus jest funkcją okresową o okresie ${KT('2\\pi')}, czyli dwunastu kratek. Wykres na całej osi powstaje przez przesuwanie narysowanej fali o 12 kratek w prawo i w lewo.`,s:[`${KT('D=\\mathbb{R}')}, zbiór wartości ${KT('\\langle-1,1\\rangle')}`,`miejsca zerowe ${KT('x=k\\pi')}, gdzie ${KT('k\\in\\mathbb{Z}')}`,`funkcja nieparzysta: wykres jest symetryczny względem początku układu`]}]},
+ cos:{g:'t',lab:'cos x',tex:'y=\\cos x',...trygBase(3),f:Math.cos,st:[
+  {t:'Układ współrzędnych',e:[{k:'axes'}],c:`Układ rysujemy tak samo jak dla sinusa: na osi ${KT('x')} od ${KT('-\\pi')} do ${KT('2\\pi')}, czyli 18 kratek, na osi ${KT('y')} po trzy kratki w górę i w dół.`},
+  {t:'Podziałka',e:[{k:'ticks'}],c:`Jedna kratka na osi ${KT('x')} to ${KT('\\frac{\\pi}{6}')}, trzy kratki to ${KT('\\frac{\\pi}{2}')}. Na osi ${KT('y')} jednostką są dwie kratki, więc ${KT('\\frac12')} to jedna kratka.`},
+  {t:'Miejsca zerowe i wartości skrajne',e:[{k:'pts',p:[[0,1,'(0, 1)'],[PI/2,0,'(π/2, 0)'],[PI,-1,'(π, −1)'],[3*PI/2,0,'(3π/2, 0)'],[2*PI,1,'(2π, 1)']]}],c:`${KT('\\cos0=1')}, ${KT('\\cos\\frac{\\pi}{2}=0')}, ${KT('\\cos\\pi=-1')}, ${KT('\\cos\\frac{3\\pi}{2}=0')}, ${KT('\\cos2\\pi=1')}. Wykres cosinusa zaczyna się na osi ${KT('y')}, dwie kratki nad początkiem układu, a nie w samym początku, jak wykres sinusa.`},
+  {t:'Punkty pomocnicze',e:[{k:'pts',p:[[PI/3,.5,'(π/3, ½)'],[2*PI/3,-.5,'(2π/3, −½)'],[4*PI/3,-.5,'(4π/3, −½)'],[5*PI/3,.5,'(5π/3, ½)']]}],c:`Z równości ${KT('\\cos\\frac{\\pi}{3}=\\frac12')} dostajemy punkt ${KT('\\left(\\frac{\\pi}{3},\\frac12\\right)')}: dwie kratki w prawo i jedna w górę. Podobnie ${KT('\\left(\\frac{2\\pi}{3},-\\frac12\\right)')}, ${KT('\\left(\\frac{4\\pi}{3},-\\frac12\\right)')} i ${KT('\\left(\\frac{5\\pi}{3},\\frac12\\right)')}.`},
+  {t:'Łączymy punkty',e:[{k:'curve',d:[[0,2*PI]]}],c:`Łączymy punkty gładką linią. Wierzchołki fali w ${KT('0')} i ${KT('2\\pi')} oraz dno w ${KT('\\pi')} są zaokrąglone, a najbardziej stromo wykres biegnie przy miejscach zerowych.`},
+  {t:'Okresowość i związek z sinusem',e:[{k:'curve',d:[[-PI-.6,0],[2*PI,14*PI/6+.1]]},{k:'ghost',f:Math.sin,d:[[-PI-.6,14*PI/6+.1]],lab:'y = sin x',at:[9*PI/6+.15,-1.25]}],c:`Okres jest ten sam: ${KT('2\\pi')}, czyli dwanaście kratek. Porównajmy z sinusem (linia przerywana): wykres cosinusa to wykres sinusa przesunięty o ${KT('\\frac{\\pi}{2}')}, czyli o trzy kratki w lewo, bo ${KT('\\cos x=\\sin\\left(x+\\frac{\\pi}{2}\\right)')}.`,s:[`${KT('D=\\mathbb{R}')}, zbiór wartości ${KT('\\langle-1,1\\rangle')}`,`miejsca zerowe ${KT('x=\\frac{\\pi}{2}+k\\pi')}, gdzie ${KT('k\\in\\mathbb{Z}')}`,`funkcja parzysta: wykres jest symetryczny względem osi ${KT('y')}`]}]},
+ tg:{g:'t',lab:'tg x',tex:'y=\\operatorname{tg} x',...trygBase(7),f:Math.tan,st:[
+  {t:'Układ współrzędnych',e:[{k:'axes'}],c:`Wartości tangensa rosną bez ograniczeń, dlatego na osi ${KT('y')} zostawiamy więcej miejsca: po siedem kratek w górę i w dół. Na osi ${KT('x')}, jak poprzednio, od ${KT('-\\pi')} do ${KT('2\\pi')}.`},
+  {t:'Podziałka',e:[{k:'ticks'}],c:`Skala jest taka sama jak dla sinusa i cosinusa: jedna kratka na osi ${KT('x')} to ${KT('\\frac{\\pi}{6}')}, a jednostką na osi ${KT('y')} są dwie kratki.`},
+  {t:'Asymptoty',e:[{k:'asym',x:[-PI/2,PI/2,3*PI/2]}],c:`Tangens jest ilorazem ${KT('\\frac{\\sin x}{\\cos x}')}, więc nie istnieje tam, gdzie ${KT('\\cos x=0')}: w punktach ${KT('-\\frac{\\pi}{2}')}, ${KT('\\frac{\\pi}{2}')} i ${KT('\\frac{3\\pi}{2}')}. Rysujemy w nich przerywane pionowe proste, czyli asymptoty. Wykres będzie się do nich zbliżał, ale żadnej nie przetnie.`},
+  {t:'Punkty',e:[{k:'pts',p:[[0,0,'(0, 0)'],[PI/4,1,'(π/4, 1)'],[-PI/4,-1,'(−π/4, −1)'],[PI/3,Math.sqrt(3),'(π/3, √3)'],[-PI/3,-Math.sqrt(3),'(−π/3, −√3)']]}],c:`${KT('\\operatorname{tg}0=0')} i ${KT('\\operatorname{tg}\\frac{\\pi}{4}=1')}: półtorej kratki w prawo i dwie w górę. Dalej ${KT('\\operatorname{tg}\\frac{\\pi}{3}=\\sqrt3\\approx1{,}73')}, czyli prawie trzy i pół kratki w górę. Po lewej stronie zera punkty są symetryczne względem początku układu, bo tangens jest funkcją nieparzystą.`},
+  {t:'Łączymy punkty',e:[{k:'curve',d:[[-PI/2+.005,PI/2-.005]]}],c:`Łączymy punkty jedną gładką krzywą. Im bliżej asymptoty, tym bardziej krzywa się do niej przytula: przy lewej opada w dół, przy prawej wznosi się w górę. W zerze zmienia wygięcie: z lewej strony jest wygięta w dół, z prawej w górę.`},
+  {t:'Okresowość',e:[{k:'curve',d:[[-PI-.6,-PI/2-.005],[PI/2+.005,3*PI/2-.005],[3*PI/2+.005,14*PI/6+.1]]}],c:`Okres tangensa to ${KT('\\pi')}, czyli sześć kratek. Kolejne gałęzie są kopiami pierwszej przesuniętymi o sześć kratek, a między każdymi dwiema sąsiednimi asymptotami leży dokładnie jedna gałąź.`,s:[`${KT('D=\\mathbb{R}\\setminus\\left\\{\\frac{\\pi}{2}+k\\pi:k\\in\\mathbb{Z}\\right\\}')}`,`zbiór wartości ${KT('\\mathbb{R}')}, miejsca zerowe ${KT('x=k\\pi')}`,`funkcja rosnąca w każdym przedziale ${KT('\\left(-\\frac{\\pi}{2}+k\\pi,\\frac{\\pi}{2}+k\\pi\\right)')}`]}]},
+ h1:homo(2,1,1,'\\frac{x+1}{x-1}','(x+1)/(x−1)','\\frac{(x-1)+2}{x-1}=1+\\frac{2}{x-1}',[-7,11],[-7,11],[.5,1,2,4]),
+ h2:homo(-1,1,2,'\\frac{2x-3}{x-1}','(2x−3)/(x−1)','\\frac{2(x-1)-1}{x-1}=2-\\frac{1}{x-1}',[-6,10],[-4,10],[.5,1,2]),
+ e2:expo(2),eh:expo(.5),l2:loga(2),lh:loga(.5)};
+function homo(a,p,q,tx,lab,kan,kx,ky,rel){const f=x=>a/(x-p)+q,P=[];
+ rel.forEach(d=>{P.push([p+d,q+a/d]);P.push([p-d,q-a/d])});const pts=P.filter(([x,y])=>x*2>kx[0]&&x*2<kx[1]&&y*2>ky[0]&&y*2<ky[1]).map(([x,y])=>[x,y,kpl(x,y)]);
+ const z=p-a/q; // miejsce zerowe: a/(x−p) = −q, czyli x = p − a/q
+ const y0=f(0),dodat=a>0;
+ return {g:'h',lab,tex:'f(x)='+tx,sx:2,sy:2,kx,ky,f,ticks:{x:intTicks(kx[0]/2+.3,kx[1]/2-.3),y:intTicks(ky[0]/2+.3,ky[1]/2-.3)},st:[
+  {t:'Układ współrzędnych',e:[{k:'axes'}],c:`Na obu osiach przyjmujemy jednostkę równą dwóm kratkom. Wtedy połowa jednostki to jedna kratka i punkty o współrzędnych ${KT('\\frac12')} wypadają w węzłach kratki.`},
+  {t:'Podziałka',e:[{k:'ticks'}],c:`Liczby ${KT('1, 2, 3, \\ldots')} zaznaczamy co dwie kratki, na obu osiach jednakowo.`},
+  {t:'Postać kanoniczna',e:[{k:'vec',to:[p,q]}],c:`Zanim zaczniemy rysować, zapisujemy wzór w postaci ${KT('f(x)=\\frac{a}{x-p}+q')}: ${KT(tx+'='+kan)}. Stąd ${KT('a='+a)}, ${KT('p='+p)}, ${KT('q='+q)}. Wykres jest więc hiperbolą ${KT('y='+(a<0?'-':'')+'\\frac{'+Math.abs(a)+'}{x}')} przesuniętą o wektor ${KT('\\vec u=['+p+','+q+']')}.`},
+  {t:'Asymptoty',e:[{k:'asym',x:[p],y:[q]}],c:`Dziedziną jest ${KT('\\mathbb{R}\\setminus\\{'+p+'\\}')}, bo mianownik nie może być zerem. Prosta ${KT('x='+p)} jest asymptotą pionową. Prosta ${KT('y='+q)} jest asymptotą poziomą: dla dużych ${KT('|x|')} ułamek ${KT('\\frac{'+a+'}{x-'+p+'}')} jest bliski zera, więc ${KT('f(x)')} jest bliskie ${KT(String(q))}.`},
+  {t:'Punkty',e:[{k:'pts',p:pts}],c:`Punkt przecięcia asymptot ${KT('('+p+','+q+')')} traktujemy jak nowy początek układu i odmierzamy od niego punkty hiperboli ${KT('y='+(a<0?'-':'')+'\\frac{'+Math.abs(a)+'}{x}')}: ${KT(rel.map(d=>'\\left('+(d===.5?'\\frac12':d)+','+(a/d===.5?'\\frac12':a/d===-.5?'-\\frac12':a/d)+'\\right)').join(',\\ \\ '))} oraz punkty do nich symetryczne względem środka ${KT('('+p+','+q+')')}. Ponieważ ${KT('a'+(dodat?'>':'<')+'0')}, gałęzie leżą w ćwiartkach ${dodat?'prawej górnej i lewej dolnej':'lewej górnej i prawej dolnej'} wyznaczonych przez asymptoty.`},
+  {t:'Łączymy punkty',e:[{k:'curve',d:[[kx[0]/2-.5,p-.001],[p+.001,kx[1]/2+.5]]}],c:`Rysujemy dwie gałęzie. Każda zbliża się do obu asymptot, ale żadnej z nich nie dotyka. Gałęzi nie łączymy ze sobą: w punkcie ${KT('x='+p)} funkcja nie jest określona.`},
+  {t:'Sprawdzenie',e:[{k:'hl',p:[[0,y0,'f(0) = '+fr2(y0)],[z,0,'('+fr2(z)+', 0)']]}],c:`Na koniec sprawdzamy punkty przecięcia z osiami: ${KT('f(0)='+(y0===1.5?'\\frac32':y0))}, a ${KT('f(x)=0')} dla ${KT('x='+(z===1.5?'\\frac32':z))}. Oba punkty leżą na narysowanej krzywej, więc rysunek zgadza się ze wzorem.`,s:[`${KT('D=\\mathbb{R}\\setminus\\{'+p+'\\}')}, zbiór wartości ${KT('\\mathbb{R}\\setminus\\{'+q+'\\}')}`,`asymptoty: ${KT('x='+p)} i ${KT('y='+q)}`,`funkcja ${dodat?'malejąca':'rosnąca'} w każdym z przedziałów ${KT('(-\\infty,'+p+')')} i ${KT('('+p+',\\infty)')}`]}]}}
+function expo(b){const up=b>1,f=x=>Math.pow(b,x),bt=up?'2':'\\left(\\frac12\\right)',xs=[-2,-1,0,1,2],P=xs.map(x=>[x,f(x),kpl(x,f(x))]);
+ const tab=`<table style="border-collapse:collapse;margin:6px 0">${['x','y'].map((r,i)=>`<tr><th style="padding:2px 8px;border-right:1.5px solid var(--ink)">${KT(r)}</th>${xs.map(x=>`<td style="padding:2px 8px;text-align:center">${KT(i?(f(x)<1?'\\frac{1}{'+1/f(x)+'}':String(f(x))):String(x))}</td>`).join('')}</tr>`).join('')}</table>`;
+ const kx=[-9,9],ky=[-2,10],other=x=>Math.pow(1/b,x);
+ return {g:'w',lab:up?'2ˣ':'(½)ˣ',tex:'f(x)='+bt+'^x',sx:2,sy:2,kx,ky,f,ticks:{x:intTicks(-4,4),y:intTicks(-.7,4.7)},st:[
+  {t:'Układ współrzędnych',e:[{k:'axes'}],c:`Jednostką na obu osiach są dwie kratki. Wartości funkcji wykładniczej są dodatnie i szybko rosną, dlatego nad osią ${KT('x')} zostawiamy znacznie więcej miejsca niż pod nią.`},
+  {t:'Podziałka',e:[{k:'ticks'}],c:`Liczby zaznaczamy co dwie kratki. Jedna kratka to ${KT('\\frac12')}, a pół kratki to ${KT('\\frac14')}.`},
+  {t:'Tabela wartości i punkty',e:[{k:'pts',p:P}],c:`Liczymy kilka wartości:${tab}Punkt ${KT('(0,1)')} leży na wykresie każdej funkcji wykładniczej, bo ${KT('a^0=1')}. ${up?'Krok o jedną jednostkę w prawo podwaja wartość, a krok w lewo zmniejsza ją o połowę.':'Krok o jedną jednostkę w prawo zmniejsza wartość o połowę, a krok w lewo ją podwaja.'}`},
+  {t:'Asymptota',e:[{k:'asym',y:[0]}],c:`${up?'Dla coraz mniejszych':'Dla coraz większych'} ${KT('x')} wartości maleją o połowę przy każdym kroku, ale zawsze pozostają dodatnie. Wykres zbliża się do osi ${KT('x')} ${up?'z lewej':'z prawej'} strony, lecz jej nie dotyka: prosta ${KT('y=0')} jest asymptotą poziomą.`},
+  {t:'Łączymy punkty',e:[{k:'curve',d:[[kx[0]/2-.5,kx[1]/2+.5]]}],c:`Łączymy punkty gładką krzywą, która ${up?'po lewej przylega coraz bliżej do osi, a po prawej wznosi się coraz stromiej':'po lewej opada coraz stromiej, a po prawej przylega coraz bliżej do osi'}. Funkcja jest ${up?'rosnąca, bo podstawa 2 jest większa od 1':'malejąca, bo podstawa leży w przedziale '+KT('(0,1)')}.`},
+  {t:'Porównanie',e:[{k:'ghost',f:other,d:[[kx[0]/2-.5,kx[1]/2+.5]],lab:up?'y = (½)ˣ':'y = 2ˣ',at:[up?-2.35:2.35,4.6]}],c:`Linia przerywana to wykres ${KT(up?'y=\\left(\\frac12\\right)^x=2^{-x}':'y=2^x')}. Oba wykresy są symetryczne względem osi ${KT('y')}, bo ${KT('\\left(\\frac12\\right)^x=2^{-x}')}. Funkcja wykładnicza o podstawie większej od 1 rośnie, a o podstawie z przedziału ${KT('(0,1)')} maleje.`,s:[`${KT('D=\\mathbb{R}')}, zbiór wartości ${KT('(0,\\infty)')}`,`asymptota pozioma ${KT('y=0')}, punkt ${KT('(0,1)')} na wykresie`,`funkcja ${up?'rosnąca':'malejąca'}`]}]}}
+function loga(b){const up=b>1,f=x=>Math.log(x)/Math.log(b),bt=up?'2':'\\frac12',xs=[.25,.5,1,2,4],P=xs.map(x=>[x,f(x),kpl(x,f(x))]);
+ const lt=x=>x===.25?'\\frac14':x===.5?'\\frac12':String(x);
+ const kx=[-6,11],ky=[-6,10];
+ return {g:'w',lab:up?'log₂x':'log½x',tex:'f(x)=\\log_{'+bt+'}x',sx:2,sy:2,kx,ky,f,ticks:{x:intTicks(-2.7,5.2),y:intTicks(-2.7,4.7)},st:[
+  {t:'Układ współrzędnych',e:[{k:'axes'}],c:`Logarytm jest określony tylko dla liczb dodatnich, więc wykres leży na prawo od osi ${KT('y')}. Jednostką na obu osiach są dwie kratki.`},
+  {t:'Podziałka',e:[{k:'ticks'}],c:`Liczby zaznaczamy co dwie kratki. Argumenty ${KT('\\frac12')} i ${KT('\\frac14')} to jedna kratka i pół kratki od początku układu.`},
+  {t:'Asymptota',e:[{k:'asym',x:[0]}],c:`Dziedziną funkcji jest przedział ${KT('(0,\\infty)')}. Gdy ${KT('x')} zbliża się do zera, wartości logarytmu ${up?'maleją':'rosną'} bez ograniczeń, więc oś ${KT('y')}, czyli prosta ${KT('x=0')}, jest asymptotą pionową.`},
+  {t:'Punkty',e:[{k:'pts',p:P}],c:`${KT(xs.map(x=>'\\log_{'+bt+'}'+lt(x)+'='+(f(x)===0?0:f(x))).join(',\\quad '))}. Najwygodniej wybierać argumenty, które są potęgami podstawy. Punkt ${KT('(1,0)')} leży na wykresie każdej funkcji logarytmicznej, bo ${KT('a^0=1')}.`},
+  {t:'Łączymy punkty',e:[{k:'curve',d:[[.004,kx[1]/2+.5]]}],c:`Łączymy punkty gładką krzywą. Przy osi ${KT('y')} krzywa biegnie bardzo stromo ${up?'w dół':'w górę'} i przytula się do asymptoty, a na prawo od punktu ${KT('(1,0)')} ${up?'rośnie':'maleje'} coraz wolniej. Funkcja jest ${up?'rosnąca, bo podstawa jest większa od 1':'malejąca, bo podstawa leży w przedziale '+KT('(0,1)')}.`},
+  {t:'Związek z funkcją wykładniczą',e:[{k:'ghost',f:x=>x,d:[[kx[0]/2-.5,kx[1]/2+.5]],lab:'y = x',at:[3.6,4.3],thin:1},{k:'ghost',f:x=>Math.pow(b,x),d:[[kx[0]/2-.5,kx[1]/2+.5]],lab:up?'y = 2ˣ':'y = (½)ˣ',at:up?[.8,3.6]:[-2.9,4.6]}],c:`Wykres ${KT('y=\\log_{'+bt+'}x')} jest symetryczny do wykresu ${KT('y='+(up?'2':'\\left(\\frac12\\right)')+'^x')} (linia przerywana) względem prostej ${KT('y=x')}. Logarytm o podstawie ${KT(bt)} i potęgowanie liczby ${KT(bt)} to działania odwrotne: ${up?`punkt ${KT('(2,1)')} leży na jednym wykresie, a punkt ${KT('(1,2)')} na drugim`:`punkt ${KT('\\left(\\frac12,1\\right)')} leży na jednym wykresie, a punkt ${KT('\\left(1,\\frac12\\right)')} na drugim`}.`,s:[`${KT('D=(0,\\infty)')}, zbiór wartości ${KT('\\mathbb{R}')}`,`asymptota pionowa ${KT('x=0')}, miejsce zerowe ${KT('x=1')}`,`funkcja ${up?'rosnąca':'malejąca'}`]}]}}
+const KGR=[['t','Trygonometryczne',['sin','cos','tg']],['h','Homograficzna',['h1','h2']],['w','Wykładnicza i logarytmiczna',['e2','eh','l2','lh']]];
+function tKratka(start){const S={f:start||'sin',i:0,play:false};let tm=0;
+ M.innerHTML=`<div class="card"><h1>Wykres w kratce, krok po kroku</h1><div class="mut">Tak rysujemy wykres w zeszycie: układ współrzędnych, podziałka, punkty charakterystyczne i dopiero na końcu gładka krzywa. Przechodź przez etapy przyciskami albo odtwórz całość.</div>
+ <div id="kg">${KGR.map(([g,n,L])=>`<div style="margin-top:6px"><div class="mut" style="font-size:.8em">${n}</div><div class="chips">${L.map(k=>`<button class="chip" data-f="${k}">${KX(KR[k].tex.replace(/^[yf](\(x\))?=/,''))}</button>`).join('')}</div></div>`).join('')}</div></div>
+ <div class="lay kr"><div class="card"><div class="fx" id="kw" style="margin:0 0 6px"></div><div id="pl"></div>
+ <div class="kbt"><button class="btn sec" id="kb" aria-label="Poprzedni etap">◀ Wstecz</button><button class="btn" id="kn" aria-label="Następny etap">Dalej ▶</button><button class="btn sec" id="kp"></button></div></div>
+ <div class="card"><div class="kdots" id="kd"></div><h2 id="kt"></h2><div id="kc"></div></div></div>`;
+ const c=26;
+ function svg(anim){const o=KR[S.f],[x0,x1]=o.kx,[y0,y1]=o.ky,W=(x1-x0)*c,H=(y1-y0)*c,X=k=>+((k-x0)*c).toFixed(1),Y=k=>+((y1-k)*c).toFixed(1),vx=v=>X(v*o.sx),vy=v=>Y(v*o.sy);
+  let g='';for(let k=Math.ceil(x0);k<=x1;k++)g+=`<line class="kg" x1="${X(k)}" y1="0" x2="${X(k)}" y2="${H}"/>`;for(let k=Math.ceil(y0);k<=y1;k++)g+=`<line class="kg" x1="0" y1="${Y(k)}" x2="${W}" y2="${Y(k)}"/>`;
+  let t=0,fg='';const xl=v=>o.g==='t'?((TRX.find(([k])=>k===Math.round(v*6/PI))||[0,F(v)])[1]):fr2(v);
+  const polys=(f,d)=>{const out=[];d.forEach(([a,b])=>{const N=320;let cur=[];for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=f(x),ky=y*o.sy;if(!isFinite(y)||ky>y1+1.5||ky<y0-1.5){if(cur.length>1)out.push(cur);cur=[];continue}cur.push([vx(x),vy(y)])}if(cur.length>1)out.push(cur)});return out.map(p=>'M'+p.map(q=>q.join(' ')).join('L'))};
+  for(let s=0;s<=S.i;s++){const cur=s===S.i,an=anim&&cur;o.st[s].e.forEach(e=>{
+   const a=(cls,dur)=>{const r=an?` style="animation-duration:${dur}s;animation-delay:${t.toFixed(2)}s"`:'';return {c:an?' '+cls:'',s:r}};
+   if(e.k==='axes'){let q=a('dr',.8);g+=`<path class="ka${q.c}" pathLength="1"${q.s} d="M0 ${Y(0)}H${W-3}"/>`;if(an)t+=.8;q=a('fi',.3);g+=`<path class="kar${q.c}"${q.s} d="M${W-1} ${Y(0)}l-10 -5v10z"/><text class="kt kti${q.c}"${q.s} x="${W-8}" y="${Y(0)-9}" text-anchor="end">x</text>`;
+    q=a('dr',.8);g+=`<path class="ka${q.c}" pathLength="1"${q.s} d="M${X(0)} ${H}V3"/>`;if(an)t+=.8;q=a('fi',.3);g+=`<path class="kar${q.c}"${q.s} d="M${X(0)} 1l-5 10h10z"/><text class="kt kti${q.c}"${q.s} x="${X(0)+9}" y="14">y</text><text class="kt${q.c}"${q.s} x="${X(0)-5}" y="${Y(0)+15}" text-anchor="end">0</text>`;if(an)t+=.3}
+   else if(e.k==='ticks'){const T=o.ticks;T.x.forEach(([v,l])=>{const q=a('fi',.3);g+=`<g class="${q.c.trim()}"${q.s}><line class="ka" x1="${vx(v)}" y1="${Y(0)-5}" x2="${vx(v)}" y2="${Y(0)+5}"/><text class="kt" x="${vx(v)}" y="${Y(0)+19}" text-anchor="middle">${l}</text></g>`;if(an)t+=.18});
+    T.y.forEach(([v,l])=>{const q=a('fi',.3);g+=`<g class="${q.c.trim()}"${q.s}><line class="ka" x1="${X(0)-5}" y1="${vy(v)}" x2="${X(0)+5}" y2="${vy(v)}"/><text class="kt" x="${X(0)-9}" y="${vy(v)+4}" text-anchor="end">${l}</text></g>`;if(an)t+=.12});
+    if(T.sub&&cur){const q=a('fi',.4);g+=`<g class="${q.c.trim()}"${q.s}><path class="kbr" d="M${X(0)+2} ${Y(0)-6}q0 -5 5 -5h${c-14}q5 0 5 5"/><text class="kt ksub" x="${X(.5)}" y="${Y(0)-15}" text-anchor="middle">${T.sub[1]}</text></g>`;if(an)t+=.4}}
+   else if(e.k==='asym'){(e.x||[]).forEach(v=>{const q=a('fi',.5);g+=`<line class="kas${q.c}"${q.s} x1="${vx(v)}" y1="0" x2="${vx(v)}" y2="${H}"/>`+(cur?`<text class="kl kas2${q.c}"${q.s} x="${vx(v)+5}" y="${Y(y1-1.4)}">x = ${xl(v)}</text>`:'');if(an)t+=.45});
+    (e.y||[]).forEach(v=>{const q=a('fi',.5);g+=`<line class="kas${q.c}"${q.s} x1="0" y1="${vy(v)}" x2="${W}" y2="${vy(v)}"/>`+(cur?`<text class="kl kas2${q.c}"${q.s} x="${W-6}" y="${vy(v)-7}" text-anchor="end">y = ${fr2(v)}</text>`:'');if(an)t+=.45})}
+   else if(e.k==='vec'){const q=a('dr',.9);const[px,py]=[vx(e.to[0]),vy(e.to[1])],ang=Math.atan2(py-Y(0),px-X(0));
+    g+=`<g${cur?'':' opacity=".45"'}><path class="kv${q.c}" pathLength="1"${q.s} d="M${X(0)} ${Y(0)}L${px} ${py}"/>`;if(an)t+=.9;const q3=a('fi',.3);g+=`<path class="kvh${q3.c}"${q3.s} d="M${px} ${py}l${(-11*Math.cos(ang-.4)).toFixed(1)} ${(-11*Math.sin(ang-.4)).toFixed(1)}M${px} ${py}l${(-11*Math.cos(ang+.4)).toFixed(1)} ${(-11*Math.sin(ang+.4)).toFixed(1)}"/><circle class="${q3.c.trim()}"${q3.s} cx="${px}" cy="${py}" r="4" style="fill:var(--lv3)"/>`+(cur?`<text class="kl kvl${q3.c}"${q3.s} x="${px+8}" y="${py-8}">(${e.to[0]}, ${e.to[1]})</text>`:'')+'</g>';if(an)t+=.3}
+   else if(e.k==='pts'||e.k==='hl'){e.p.forEach(([x,y,l])=>{const q=a('po',.4),px=vx(x),py=vy(y),hl=e.k==='hl';fg+=`<circle class="${hl?'khl':'kp'}${q.c}"${q.s} cx="${px}" cy="${py}" r="${hl?7:4.6}"/>`;
+     if(cur&&l){const up=y>=0,lx=px+(x<0?-7:7),ly=py+(up?-10:20);fg+=`<text class="kl${q.c}"${q.s} x="${lx}" y="${ly}" text-anchor="${x<0?'end':'start'}">${l}</text>`}if(an)t+=.38})}
+   else if(e.k==='curve'){polys(o.f,e.d).forEach(d=>{const q=a('dr',1.5);g+=`<path class="kc${q.c}" pathLength="1"${q.s} d="${d}"/>`;if(an)t+=1.5})}
+   else if(e.k==='ghost'){polys(e.f,e.d).forEach(d=>{const q=a('fi',.8);g+=`<path class="kgh${e.thin?' kgt':''}${q.c}"${q.s} d="${d}"/>`});const q=a('fi',.8);if(e.lab)g+=`<text class="kl kgl${q.c}"${q.s} x="${vx(e.at[0])}" y="${vy(e.at[1])}">${e.lab}</text>`;if(an)t+=.8}
+  })}
+  S.dur=t;return `<svg class="pl ksvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wykres funkcji ${o.tex.replace(/\\/g,'')}, etap ${S.i+1}"><defs><clipPath id="kcl"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#kcl)">${g}${fg}</g></svg>`}
+ function draw(anim){const o=KR[S.f],n=o.st.length,st=o.st[S.i];
+  document.getElementById('pl').innerHTML=svg(anim&&!CALM());
+  document.getElementById('kw').innerHTML=KX(o.tex);
+  document.getElementById('kt').textContent=`Etap ${S.i+1} z ${n}: ${st.t}`;
+  document.getElementById('kc').innerHTML=`<p style="margin:0 0 6px">${st.c}</p>`+(st.s?`<div class="okm"><b>Własności</b><ul class="props">${st.s.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'');
+  document.getElementById('kd').innerHTML=o.st.map((x,j)=>`<button class="kdot${j===S.i?' on':j<S.i?' done':''}" data-i="${j}" aria-label="Etap ${j+1}: ${x.t}">${j+1}</button>`).join('');
+  document.getElementById('kd').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{stop();S.i=+b.dataset.i;draw(false)});
+  document.getElementById('kb').disabled=S.i===0;document.getElementById('kn').disabled=S.i===n-1;
+  document.getElementById('kp').textContent=S.play?'⏸ Zatrzymaj':S.i===n-1?'↺ Odtwórz od początku':'▶ Odtwórz całość';
+  document.querySelectorAll('#kg [data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===S.f))}
+ function stop(){S.play=false;clearTimeout(tm)}
+ function next(){const n=KR[S.f].st.length;if(S.i<n-1){S.i++;draw(true)}if(S.play){if(S.i>=n-1){S.play=false;draw(false);return}tm=setTimeout(next,(CALM()?3500:S.dur*1000+3200));timers.push(tm)}}
+ document.getElementById('kn').onclick=()=>{stop();next()};
+ document.getElementById('kb').onclick=()=>{stop();if(S.i>0){S.i--;draw(false)}};
+ document.getElementById('kp').onclick=()=>{if(S.play){stop();draw(false);return}S.play=true;S.i=0;draw(true);tm=setTimeout(next,(CALM()?3500:S.dur*1000+3200));timers.push(tm)};
+ document.querySelectorAll('#kg [data-f]').forEach(b=>b.onclick=()=>{stop();S.f=b.dataset.f;S.i=0;draw(true)});
+ draw(true)}
+
 // ---------- nawigacja ----------
-const VIEWS={viete:tViete,prawd:tPrawd,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,przekroje:tPrzekroje,cavalieri:tCavalieri,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi};
+const VIEWS={kratka:()=>tKratka('sin'),kratkah:()=>tKratka('h1'),kratkaw:()=>tKratka('e2'),viete:tViete,prawd:tPrawd,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,przekroje:tPrzekroje,cavalieri:tCavalieri,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi};
 function route(){clearT();const k=(location.hash||'#pascal').slice(1);const v=VIEWS[k]?k:'pascal';
- document.getElementById('tabs').innerHTML=TOOLS.map(([id,n])=>`<button class="${id===v?'on':''}" data-t="${id}">${n}</button>`).join('');
+ document.getElementById('tabs').innerHTML=TOOLS.map(([id,n])=>`<button class="${id===v||id==='kratka'&&v.startsWith('kratka')?'on':''}" data-t="${id}">${n}</button>`).join('');
  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t});VIEWS[v]();scrollTo(0,0);try{if(parent!==window)parent.postMessage({pomTab:v},location.origin)}catch(e){}}
 addEventListener('hashchange',route);route();
 </script>

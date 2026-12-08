@@ -362,12 +362,21 @@ with sync_playwright() as p:
     fr.locator('header [data-t="kulen"]').click(); fr.locator('#n').evaluate("e=>{e.value=5;e.oninput()}")
     ok('5,2638' in fr.locator('#info').inner_text(), 'kule n-wymiarowe: V₅(1) ≈ 5,2638')
     fr.locator('header [data-t="bryly"]').click(); fr.locator('#bk [data-k="stozek"]').click(); ok('trzy razy' in fr.locator('#info').inner_text(), 'bryły: stożek a walec – czynnik ⅓')
+    fr.locator('header [data-t="kratka"]').click(); fr.locator('#kd [data-i]').first.wait_for()
+    ok(fr.locator('#kd [data-i]').count() == 6 and 'Etap 1 z 6' in fr.locator('#kt').inner_text(), 'wykres w kratce: sinus w sześciu etapach')
+    for _ in range(4): fr.locator('#kn').click()
+    ok('Łączymy punkty' in fr.locator('#kt').inner_text() and fr.locator('#pl path.kc').count() == 1 and fr.locator('#pl circle.kp').count() == 9, 'wykres w kratce: po czterech krokach dziewięć punktów i krzywa')
+    fr.locator('#kb').click(); ok(fr.locator('#pl path.kc').count() == 0, 'wykres w kratce: przycisk „Wstecz” cofa etap')
+    fr.locator('#kg [data-f="tg"]').click(); fr.locator('#kd [data-i="2"]').click(); ok(fr.locator('#pl line.kas').count() == 3, 'wykres w kratce: tangens z trzema asymptotami')
+    fr.locator('#kg [data-f="h1"]').click(); fr.locator('#kd [data-i="6"]').click()
+    ok('f(0) = −1' in fr.locator('#pl').inner_text() and fr.locator('#pl path.kc').count() == 2, 'wykres w kratce: hiperbola, dwie gałęzie i sprawdzenie f(0)')
+    ok(pg.evaluate("['VII.R2','V.13','V.14'].every((k,i)=>TASKS.filter(t=>t.wym_szczegolowe.includes(k)).every(t=>pomFor(t).some(o=>o.id===['kratka','kratkah','kratkaw'][i])))"), 'pomoce „w kratce” przy zadaniach z wykresami sin/cos/tg, homograficznej, wykładniczej i logarytmicznej')
     pg.wait_for_timeout(2300)
     pg.click('#pomx'); ok(pg.locator('.sheet.pom').count() == 0, 'okno pomocy zamyka się, zadanie zostaje')
     pg.evaluate("flush()"); pg.wait_for_timeout(1500)
     pr = sheet('Pomoce')[1:]
     ok(any(r[3] >= 2 and r[4] == 'zadanie' and str(r[5]).startswith('P') for r in pr) and not any(r[3] < 2 for r in pr), 'statystyki pomocy: czas na ostatnim narzędziu, źródło „zadanie”, numer zadania; krótkie otwarcia (<2 s) pominięte')
-    pg.evaluate("go('pomoce')"); ok(pg.locator('.ptile').count() == 30, 'zakładka Pomoce: 30 narzędzi')
+    pg.evaluate("go('pomoce')"); ok(pg.locator('.ptile').count() == 33, 'zakładka Pomoce: 33 narzędzia')
     # --- pomiar: Rasch, kalibracja, powtórki, zakładka Metoda (dane syntetyczne w pamięci strony, bez zapisu) ---
     pg.goto(BASE + '/matura/'); pg.wait_for_selector('[data-q="1"]')
     m = pg.evaluate('''()=>{const keep=S.attempts;const ref=REF().slice(0,30);const d=ymd(new Date(Date.now()-3*864e5));

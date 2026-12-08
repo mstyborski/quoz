@@ -708,6 +708,9 @@ const POM=[
  {id:'bernoulli',e:'🪙',n:'Schemat Bernoulliego',d:'k sukcesów w n próbach, histogram rozkładu',c:['XII.R1','XII.R2'],k:'Bernoull|w (\\d+|n) (rzutach|próbach)',s:['XII']},
  {id:'srednie',e:'⚖️',n:'Średnie',d:'Arytmetyczna, ważona, geometryczna, harmoniczna, mediana',c:['XII.2'],k:'średni',s:['XII','VI']},
  {id:'tryg',e:'🌀',n:'Funkcje trygonometryczne',d:'Okrąg jednostkowy, znaki w ćwiartkach, wykresy',c:['VII.1','VII.2','VII.R6'],k:'',s:[]},
+ {id:'kratka',e:'✏️',n:'Wykresy funkcji trygonometrycznych w kratce',d:'Sinus, cosinus i tangens rysowane etapami jak w zeszycie: π/2 to trzy kratki',c:['VII.R2'],k:'wykres\\w* funkcji[^.]*\\\\(sin|cos|operatorname\\{tg\\})',s:['VII','V']},
+ {id:'kratkah',e:'〽️',n:'Wykres funkcji homograficznej w kratce',d:'Postać kanoniczna, asymptoty, punkty i dwie gałęzie hiperboli, etap po etapie',c:['V.13'],k:'homograf|hiperbol',s:['V']},
+ {id:'kratkaw',e:'⤴️',n:'Wykresy funkcji wykładniczej i logarytmicznej w kratce',d:'Tabela wartości, asymptota, punkty i krzywa; symetria względem prostej y = x',c:['V.14'],k:'wykładnicz|logarytmiczn|wykres\\w* funkcji[^.]*(\\^\\{?x|\\\\log)',s:['V']},
  {id:'sinusy',e:'🔺',n:'Twierdzenie sinusów',d:'a / sin α = 2R z okręgiem opisanym',c:['VII.R5','VIII.R2'],k:'okręgu opisanego|twierdzeni\\w* sinusów',s:['VII','VIII']},
  {id:'kosinusy',e:'📐',n:'Twierdzenie cosinusów',d:'a² = b² + c² − 2bc cos α; związek z Pitagorasem',c:['VII.3'],k:'cosinusów',s:['VII','VIII']},
  {id:'granica',e:'🎯',n:'Granica funkcji',d:'Ciągi argumentów (Heine) i pas ε–δ; granice jednostronne i asymptoty',c:['XIII.R1'],k:'granic\\w* funkcji|\\\\lim_\\{x',s:['XIII','V']},
@@ -725,8 +728,9 @@ const POM=[
  {id:'pascal',e:'🔺',n:'Trójkąt Pascala',d:'Symbol Newtona w trójkącie, Pascal',c:['XI','II.R5'],k:'Newton|binom',s:['II','XI','XII']}];
 // skórka „Misa tybetańska”: symbole w stylu papierowych makiet górskich (../matura/symbole.js) zamiast emoji
 const pomIc=id=>{const v=window.QSym?QSym(id):'';return v?`<span class="ms">${v}</span>`:''};
+// przy zadaniu pokazujemy najwyżej dwie pomoce; rysowanie wykresu w kratce ma pierwszeństwo
 function pomFor(t){const codes=t.wym_szczegolowe.map(c=>c.replace(/^SP-/,'')),dz=new Set(codes.map(c=>c.split('.')[0]));const txt=(t.tresc||'')+' '+(t.wstep||'');
- return POM.filter(o=>codes.some(c=>o.c.some(x=>x[0]==='='?c===x.slice(1):x.includes('.')?c===x:c.split('.')[0]===x))||(o.k&&o.s.some(z=>dz.has(z))&&new RegExp(o.k,'i').test(txt))).slice(0,2)}
+ return POM.filter(o=>codes.some(c=>o.c.some(x=>x[0]==='='?c===x.slice(1):x.includes('.')?c===x:c.split('.')[0]===x))||(o.k&&o.s.some(z=>dz.has(z))&&new RegExp(o.k,'i').test(txt))).sort((a,b)=>/^kratka/.test(b.id)-/^kratka/.test(a.id)).slice(0,2)}
 const pomHTML=t=>{const L=pomFor(t);return L.length?`<div class="pomL nofocus">🎛️ <b>Pomoc dydaktyczna:</b>${L.map(o=>`<button class="pomb" data-pom="${o.id}" data-src="zadanie" data-tid="${t.id}">${o.e} ${o.n}</button>`).join('')}</div>`:''};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pom]');if(b){e.preventDefault();pomoc(b.dataset.pom,b.dataset.src||'menu',b.dataset.tid||'')}});
 function pomoc(id,src='menu',tid=''){const d=document.createElement('div');d.className='sheet pom';const calm=document.body.classList.contains('calm')||(S&&S.settings&&S.settings.calm);
