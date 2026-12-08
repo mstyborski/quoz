@@ -26,7 +26,7 @@
     // Q Matura: wybrana skórka „Święta” daje ozdoby niezależnie od przełącznika prowadzącego
     if (!on() && h.getAttribute('data-theme') !== 'swieta') return false;
     if (p.xmas === false) return false;
-    if (/^(japonia|misa)$/.test(h.getAttribute('data-qskin') || h.getAttribute('data-theme') || '')) return false;   // własna scena skórki
+    if (/^(japonia|misa|alhambra)$/.test(h.getAttribute('data-qskin') || h.getAttribute('data-theme') || '')) return false;   // własna scena skórki
     return h.getAttribute('data-qskin') !== 'kontrast' && h.getAttribute('data-theme') !== 'kontrast';
   }
   function set(v) {

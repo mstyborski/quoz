@@ -1,6 +1,8 @@
 // QUOZ: skórka „Misa tybetańska”: ciepłe kolory piasku i mosiądzu, Himalaje o zmierzchu, misa na poduszce,
 // z której powoli rozchodzą się kręgi dźwięku, i sznur kolorowych chorągiewek. Skórka ma pomagać stresującym się
 // uczniom: QMisa.breathe() otwiera „Minutę oddechu” (wdech 4 s, wydech 6 s, sześć oddechów) z cichym dźwiękiem misy.
+// Tę samą Minutę oddechu mają skórki „Alhambra” (kropla spadająca na taflę na początku każdego wdechu, zieleń zellige)
+// i „Japonia” (rin, świątynna czarka, na początku i na końcu); kolory i dźwięk dobiera profil PROF według skórki strony.
 // Działa sama: pojawia się, gdy strona ma skórkę misa (QUOZ: html[data-qskin=misa], Q Matura: html[data-theme=misa]),
 // i znika po zmianie skórki. Spokojny tryb zatrzymuje ruch. Paletę ustawia CSS modułu; ten plik dodaje grafikę.
 (function () {
@@ -83,14 +85,14 @@
     '.qm-br .bx{background:#fffbf4;color:#2f2a26;border-radius:22px;max-width:400px;width:100%;padding:20px 18px 16px;text-align:center;box-shadow:0 12px 40px rgba(60,40,20,.3)}',
     '.qm-br h2{margin:0 0 6px;font-size:1.25em}.qm-br p{margin:6px 0;color:#6e645b;font-size:.95em;line-height:1.45}',
     '.qm-br .st{position:relative;width:220px;height:220px;margin:10px auto 6px}',
-    '.qm-br .ci{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f3d79a,#c9973e 60%,#9a6a2c);transform:scale(.55);box-shadow:0 0 0 10px rgba(201,151,62,.15),0 0 0 22px rgba(201,151,62,.08)}',
-    '.qm-br .lb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:1.3em;color:#3d2a14}',
+    '.qm-br .ci{position:absolute;inset:0;border-radius:50%;background:var(--qc);transform:scale(.55);box-shadow:0 0 0 10px var(--qh),0 0 0 22px var(--qh2)}',
+    '.qm-br .lb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:1.3em;color:var(--qt)}',
     '.qm-br .lb small{font-weight:400;font-size:.62em;margin-top:2px}',
-    '.qm-br .pg{height:6px;border-radius:3px;background:#efe5d6;overflow:hidden;margin:8px 0 2px}.qm-br .pg i{display:block;height:100%;width:0;background:' + MAROON + '}',
+    '.qm-br .pg{height:6px;border-radius:3px;background:#efe5d6;overflow:hidden;margin:8px 0 2px}.qm-br .pg i{display:block;height:100%;width:0;background:var(--qa)}',
     '.qm-br .rw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}',
-    '.qm-br button{font:inherit;min-height:44px;border-radius:999px;padding:10px 18px;cursor:pointer;border:1.5px solid ' + MAROON + ';background:#fff;color:' + MAROON + '}',
-    '.qm-br button.pr{background:' + MAROON + ';color:#fff}',
-    '.qm-br input{accent-color:' + MAROON + ';width:20px;height:20px}.qm-br label{display:flex;gap:8px;align-items:center;justify-content:center;font-size:.9em;color:#6e645b;margin-top:8px}'
+    '.qm-br button{font:inherit;min-height:44px;border-radius:999px;padding:10px 18px;cursor:pointer;border:1.5px solid var(--qa);background:#fff;color:var(--qa)}',
+    '.qm-br button.pr{background:var(--qa);color:#fff}',
+    '.qm-br input{accent-color:var(--qa);width:20px;height:20px}.qm-br label{display:flex;gap:8px;align-items:center;justify-content:center;font-size:.9em;color:#6e645b;margin-top:8px}'
   ].join('\n');
 
   // dźwięk misy: kilka niesharmonicznych tonów z długim wygasaniem i lekkim dudnieniem (Web Audio, tylko po dotknięciu)
@@ -107,7 +109,39 @@
     if (gest) try { var s = AC.createBufferSource(); s.buffer = AC.createBuffer(1, 1, 22050); s.connect(AC.destination); s.start(0); } catch (e) {}
     return AC;
   }
-  function play(vol) {
+  // wspólny łagodny pogłos (kropla i rin): szum o wykładniczo gasnącej obwiedni jako odpowiedź impulsowa
+  function bus() {
+    if (AC.qBus) return AC.qBus;
+    var b = AC.createGain(), hp = AC.createBiquadFilter(), lp = AC.createBiquadFilter(), cv = AC.createConvolver(), wet = AC.createGain();
+    hp.type = 'highpass'; hp.frequency.value = 180; lp.type = 'lowpass'; lp.frequency.value = 5200;
+    var sr = AC.sampleRate, n = Math.round(sr * 2.6), ir = AC.createBuffer(2, n, sr);
+    for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch), v = 0; for (var i = 0; i < n; i++) { v = .82 * v + .18 * (Math.random() * 2 - 1); d[i] = v * Math.exp(-i / (sr * .55)); } }
+    cv.buffer = ir; wet.gain.value = .9;
+    b.connect(hp); hp.connect(lp); lp.connect(AC.destination); lp.connect(cv); cv.connect(wet); wet.connect(AC.destination);
+    return (AC.qBus = b);
+  }
+  // kropla spadająca na taflę: krótki ton, którego wysokość szybko rośnie (rezonans pęcherzyka powietrza)
+  function drop(vol) {
+    var t = AC.currentTime + .03, o = AC.createOscillator(), g = AC.createGain(), tau = .03;
+    o.type = 'sine'; o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(900 * 1.65, t + tau * 3);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .003); g.gain.setTargetAtTime(0, t + .003, tau);
+    o.connect(g); g.connect(bus()); o.start(t); o.stop(t + tau * 10 + .05);
+  }
+  // rin: czysty ton czarki z kilkoma wyższymi tonami; pary lekko rozstrojone dają falowanie
+  function rin(vol) {
+    var t = AC.currentTime + .03, out = AC.createGain(); out.gain.value = vol; out.connect(bus());
+    [[1, 1, 9], [2.71, .42, 5], [5.18, .16, 2.4], [8.4, .05, 1.1]].forEach(function (p) {
+      [0, 1.3].forEach(function (db) {
+        var o = AC.createOscillator(), g = AC.createGain();
+        o.type = 'sine'; o.frequency.value = 740 * p[0] + db;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p[1] / 2, t + .004); g.gain.setTargetAtTime(0, t + .004, p[2] / 4);
+        o.connect(g); g.connect(out); o.start(t); o.stop(t + p[2] * 1.6 + .1);
+      });
+    });
+  }
+  function play(vol, kind) {
+    if (kind === 'kropla') { try { drop(vol || .16); } catch (e) {} return; }
+    if (kind === 'rin') { try { rin(vol || .16); } catch (e) {} return; }
     try {
       var t = AC.currentTime + .03, out = AC.createGain(); out.gain.value = vol || .14; out.connect(AC.destination);
       [[1, 1, 7], [2.76, .45, 5], [5.4, .18, 3.2], [8.9, .07, 2]].forEach(function (p) {
@@ -121,19 +155,29 @@
     } catch (e) {}
   }
   // gest: true, gdy wywołanie pochodzi bezpośrednio z dotknięcia (wtedy wolno utworzyć kontekst od nowa)
-  function ring(vol, gest) {
+  function ring(vol, gest, kind) {
     try {
       if (!ctx(gest)) return;
-      if (AC.state === 'running') return play(vol);
+      if (AC.state === 'running') return play(vol, kind);
       var a = AC, done = false;
-      var go = function () { if (!done && a === AC && a.state === 'running') { done = true; play(vol); } };
+      var go = function () { if (!done && a === AC && a.state === 'running') { done = true; play(vol, kind); } };
       var pr = res(a); if (pr) pr.then(go, function () {});
       setTimeout(go, 150); setTimeout(go, 500);
     } catch (e) {}
   }
   // każde dotknięcie przywraca uśpiony kontekst, żeby dźwięk na końcu „Minuty oddechu” (bez gestu) też zabrzmiał
   document.addEventListener('click', function () { if (AC && AC.state !== 'running' && AC.state !== 'closed') res(AC); }, true);
-  var SKEY = 'quoz_misa_dzwiek';
+  // profile „Minuty oddechu”: kolory koła i przycisków, dźwięk i chwila, w której brzmi (start, wdech, koniec)
+  var PROF = {
+    misa: { k: 'quoz_misa_dzwiek', snd: 'misa', at: { start: .14, end: .12 }, lab: 'Dźwięk misy na początku i na końcu', ring: 'kręgiem',
+      css: '--qa:#8c3b33;--qt:#3d2a14;--qc:radial-gradient(circle at 40% 35%,#f3d79a,#c9973e 60%,#9a6a2c);--qh:rgba(201,151,62,.15);--qh2:rgba(201,151,62,.08)' },
+    alhambra: { k: 'quoz_alhambra_dzwiek', snd: 'kropla', at: { inhale: .16 }, lab: 'Dźwięk kropli na początku wdechu', ring: 'kręgiem na wodzie',
+      css: '--qa:#2e6b65;--qt:#14302d;--qc:radial-gradient(circle at 40% 35%,#e9f2ee,#8fc3b6 55%,#2e6b65);--qh:rgba(46,107,101,.14);--qh2:rgba(195,154,79,.12)' },
+    japonia: { k: 'quoz_japonia_dzwiek', snd: 'rin', at: { start: .16, end: .14 }, lab: 'Dźwięk rin na początku i na końcu', ring: 'kręgiem',
+      css: '--qa:#a9485a;--qt:#4a2430;--qc:radial-gradient(circle at 40% 35%,#fdeef0,#eba3ae 58%,#b5627a);--qh:rgba(181,98,122,.14);--qh2:rgba(181,98,122,.07)' }
+  };
+  function prof() { var h = document.documentElement, k = h.getAttribute('data-qskin') || h.getAttribute('data-theme'); return PROF[k] || PROF.misa; }
+  var SKEY = PROF.misa.k;
   function soundOn() { try { return localStorage.getItem(SKEY) !== '0'; } catch (e) { return true; } }
 
   var brEl = null, brT = 0;
@@ -141,12 +185,14 @@
   function esc(e) { if (e.key === 'Escape') closeBr(); }
   function breathe() {
     closeBr(); style();
-    var IN = 4000, OUT = 6000, N = 6, still = calm();
-    brEl = document.createElement('div'); brEl.className = 'qm-br';
+    var IN = 4000, OUT = 6000, N = 6, still = calm(), P = prof();
+    SKEY = P.k;
+    var snd = function (when, gest) { if (cb.checked && P.at[when]) ring(P.at[when], gest, P.snd); };
+    brEl = document.createElement('div'); brEl.className = 'qm-br'; brEl.style.cssText = P.css;
     brEl.innerHTML = '<div class="bx" role="dialog" aria-modal="true" aria-labelledby="qm-bt"><h2 id="qm-bt">Minuta oddechu</h2>' +
-      '<p>Wolniejszy wydech pomaga ciału się uspokoić. Oddychaj razem z kręgiem: wdech przez 4 sekundy, wydech przez 6. Sześć oddechów trwa około minuty.</p>' +
+      '<p>Wolniejszy wydech pomaga ciału się uspokoić. Oddychaj razem z ' + P.ring + ': wdech przez 4 sekundy, wydech przez 6. Sześć oddechów trwa około minuty.</p>' +
       '<div class="st"><div class="ci"></div><div class="lb" aria-live="polite"><span>Gotowe?</span><small></small></div></div><div class="pg"><i></i></div>' +
-      '<label><input type="checkbox" ' + (soundOn() ? 'checked' : '') + '> Dźwięk misy na początku i na końcu</label>' +
+      '<label><input type="checkbox" ' + (soundOn() ? 'checked' : '') + '> ' + P.lab + '</label>' +
       '<div class="rw"><button class="pr" data-a="go">Zaczynam</button><button data-a="x">Zamknij</button></div></div>';
     document.body.appendChild(brEl);
     var ci = brEl.querySelector('.ci'), lb = brEl.querySelector('.lb span'), sm = brEl.querySelector('.lb small'), pg = brEl.querySelector('.pg i'), cb = brEl.querySelector('input'), go = brEl.querySelector('[data-a=go]');
@@ -158,12 +204,13 @@
     function phase(i, inhale) {
       if (!brEl) return;
       if (i >= N) {
-        if (cb.checked) ring(.12);
+        snd('end');
         ci.style.transition = 'transform 1.5s ease'; ci.style.transform = 'scale(.55)';
         lb.textContent = 'Gotowe'; sm.textContent = 'Możesz zacząć od jednego zadania.';
         go.textContent = 'Jeszcze raz'; go.hidden = false; return;
       }
       var d = inhale ? IN : OUT;
+      if (inhale) snd('inhale');
       lb.textContent = inhale ? 'Wdech' : 'Wydech'; sm.textContent = 'oddech ' + (i + 1) + ' z ' + N;
       if (!still) { ci.style.transition = 'transform ' + d + 'ms ease-in-out'; ci.style.transform = inhale ? 'scale(1)' : 'scale(.55)'; }
       else ci.style.opacity = inhale ? '1' : '.7';
@@ -172,7 +219,8 @@
     }
     go.onclick = function () {
       go.hidden = true; pg.style.transition = 'none'; pg.style.width = '0';
-      if (cb.checked) ring(.14, true);
+      snd('start', true);
+      if (P.at.inhale && cb.checked) ctx(true);
       brT = setTimeout(function () { phase(0, true); }, 600);
     };
   }
