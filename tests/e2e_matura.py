@@ -132,6 +132,21 @@ pr = [m for m in ak['meet'] if m['st'] == 'prośba']
 ok(len(pr) == 1 and pr[0]['date'] == D(10) and pr[0]['dur'] == 60, 'uczeń prosi o spotkanie (czas jak ostatnio)')
 ok(api({'type': 'meet', 'code': 'ABC-234', 'op': 'cancel', 'id': pr[0]['id']})['ok'] and not [m for m in api(dict(OW, op='meetings'))['meetings'] if m['st'] == 'prośba'], 'uczeń wycofuje prośbę')
 api(dict(OW, op='set', code='ABC-234', mv=False)); api(dict(OW, op='meetSet', id=mf['id'], **{'del': 1}))
+# --- usuwanie ucznia ---
+du = api(dict(OW, op='add', name='Do Usunięcia'))['code']
+api({'type': 'sync', 'code': du, 'items': [{'k': 'attempt', 'uid': 'd1', 'id': 'PP-2026-05-1', 'p': 1, 'pkt': 1}, {'k': 'attempt', 'uid': 'd2', 'id': 'PP-2026-05-2', 'p': 0, 'pkt': 1},
+    {'k': 'feel', 'uid': 'd3', 'id': 'PP-2026-05-2', 'f': 'talk', 'r': [], 'p': 0, 'pkt': 1}, {'k': 'skip', 'uid': 'd4', 'id': 'PP-2026-05-7', 'typ': 'otwarte'},
+    {'k': 'pom', 'uid': 'd5', 't': 'pochodna', 's': 30}]})
+api(dict(OW, op='meetAdd', code=du, date=D(5), time='15:00', dur=30))
+cnt = lambda: {n: len([r for r in sheet(n)[1:] if str(r[0]).replace('-', '') == du.replace('-', '')]) for n in ['Uczniowie', 'Próby', 'Zgłoszenia', 'Zdarzenia', 'Pomoce', 'Spotkania']}
+before, other = cnt(), len([r for r in sheet('Próby')[1:] if r[0] == 'ABC-234'])
+ok(all(before.values()), 'uczeń do usunięcia ma dane we wszystkich kartach (%s)' % before)
+ok(api(dict(T, pin=TPIN, op='delStudent', code=du, confirm=du))['ok'] == 0, 'nauczyciel nie usuwa cudzego ucznia')
+ok(api(dict(OW, op='delStudent', code=du))['ok'] == 0 and api(dict(OW, op='delStudent', code=du, confirm='ABC-234'))['ok'] == 0, 'usunięcie wymaga wpisania kodu tego ucznia')
+dr = api(dict(OW, op='delStudent', code=du, confirm=du.replace('-', '').lower()))
+ok(dr['ok'] and dr['removed']['Próby'] == 2 and not [x for x in dr['students'] if x['code'] == du] and not [m for m in dr['meetings'] if m['code'] == du], 'właściciel usuwa ucznia: lista i spotkania bez niego')
+ok(not any(cnt().values()) and len([r for r in sheet('Próby')[1:] if r[0] == 'ABC-234']) == other, 'po usunięciu nie zostaje żaden wiersz ucznia, dane innych bez zmian')
+ok(api({'type': 'login', 'code': du})['ok'] == 0, 'usunięty uczeń nie może się zalogować')
 
 if not MARKED:
     print('pominięto test interfejsu (brak MARKED)'); sys.exit(0)
@@ -406,6 +421,17 @@ with sync_playwright() as p:
     pg.evaluate("go('opow')"); pg.wait_for_selector('details.opv'); pg.click('details.opv[data-id="PR-2025-05-6"] summary'); pg.wait_for_selector('details.opv[data-id="PR-2025-05-6"] .opow .katex')
     ok('Rozwiązania-opowieści' in pg.inner_text('main') and pg.locator('details.opv').count() >= 3 and 'Zapis skrócony' in pg.inner_text('details.opv[data-id="PR-2025-05-6"]'), 'właściciel: zakładka Opowieści z listą i podglądem opowieści')
     if SHOTS: pg.screenshot(path=os.path.join(SHOTS, 'matura_opowiesci.png'), full_page=True)
+    # usunięcie ucznia z panelu: eksport danych, potwierdzenie kodem, powrót do listy
+    ux = api({'type': 'admin', 'pin': '1213', 'op': 'add', 'name': 'Uczeń Próbny'})['code']
+    pg.evaluate("ROSTER=null;go('lista')"); pg.wait_for_selector('[data-c="%s"]' % ux); pg.click('[data-c="%s"]' % ux); pg.wait_for_selector('#dane')
+    with pg.expect_download() as dl: pg.click('#exp')
+    ex = json.load(open(dl.value.path()))
+    ok(ex['uczen']['kod'] == ux and ex['uczen']['imie'] == 'Uczeń Próbny' and 'stan' in ex, 'eksport danych ucznia do pliku JSON')
+    pg.click('#del'); ok(pg.is_visible('#delbox') and pg.is_disabled('#delgo'), 'usunięcie: ostrzeżenie, przycisk zablokowany do wpisania kodu')
+    pg.fill('#delc', 'ABC-234'); ok(pg.is_disabled('#delgo'), 'cudzy kod nie odblokowuje usunięcia')
+    if SHOTS: pg.fill('#delc', ux[:3]); pg.locator('#dane').screenshot(path=os.path.join(SHOTS, 'matura_usun_ucznia.png'))
+    pg.fill('#delc', ux.lower()); pg.click('#delgo'); pg.wait_for_selector('#delok')
+    ok(pg.locator('[data-c="%s"]' % ux).count() == 0 and 'Uczeń Próbny' in pg.inner_text('#delok'), 'po usunięciu lista bez ucznia i komunikat')
     ok(not errs, 'brak błędów JavaScript: %s' % errs)
     b.close()
 print('Q Matura: wszystkie testy zaliczone')

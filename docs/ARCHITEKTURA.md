@@ -38,7 +38,7 @@ kontraktem i wpisania jego adresu w `quoz-config.js`.
 | pytania | `config`, `state` | `ask`, `vote`, `withdraw`, `host`, `pub`, `ans`, `hid`, `pend`, `del` | (polecenia prowadzącego jako `type`) |
 | fiszki | `config` | `login`, `load`, `sync`, `admin` | `load`, `access`, `uset`, `gadd`, `gset`, `import`, `quizcats`, `stats` |
 | test | `config` | `start`, `resume`, `save`, `ping`, `host` | (polecenia jako `cmd` w `host`) |
-| matura | `config` | `login`, `sync`, `admin`, `survey`, `meet` | `load`, `student`, `add`, `set`, `defaults`, `discussed`, `addTeacher`, `setTeacher`, `meetAdd`, `meetSet`, `stats`, `survey` |
+| matura | `config` | `login`, `sync`, `admin`, `survey`, `meet` | `load`, `student`, `add`, `set`, `defaults`, `discussed`, `delStudent`, `addTeacher`, `setTeacher`, `meetAdd`, `meetSet`, `stats`, `survey` |
 
 \* `gpsubmit` i `claim` zapisują dane mimo metody GET (zgodność wsteczna). Na nowym serwerze warto przyjmować je
 także jako POST, a GET wycofać po zmianie stron.

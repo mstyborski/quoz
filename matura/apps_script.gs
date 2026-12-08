@@ -331,6 +331,17 @@ function smeet_(d) {
     return { ok: 1, meet: smeets_(u) };
   });
 }
+// usuwa podane wiersze karty, od dołu, łącząc sąsiednie wiersze w jeden zakres (mniej wywołań arkusza)
+// Arkusz Google nie pozwala usunąć wszystkich wierszy pod nagłówkiem, więc w razie potrzeby najpierw dokłada pusty wiersz.
+function delRows_(s, rows) {
+  rows = rows.slice().sort(function (a, b) { return b - a; });
+  if (rows.length && s.getMaxRows() <= rows.length + 1) s.insertRowsAfter(s.getMaxRows(), 1);
+  for (var i = 0; i < rows.length;) {
+    var j = i; while (j + 1 < rows.length && rows[j + 1] === rows[j] - 1) j++;
+    s.deleteRows(rows[j], j - i + 1); i = j + 1;
+  }
+  return rows.length;
+}
 function meetRow_(me, id) { return rows_(MEET, MHEAD).filter(function (r) { return String(r[9]) === String(id); })[0]; }
 function admin_(d, c) {
   var me = who_(d, c); if (me.error) return { ok: 0, error: me.error };
@@ -421,6 +432,19 @@ function admin_(d, c) {
       var key = ckey_(d.code), ids = (d.ids || []).map(tid_), fs = sh_(FEEL), k = 0;
       rows_(FEEL, FHEAD, key).forEach(function (r) { if (ids.indexOf(tid_(r[1])) >= 0) { fs.getRange(r.row, 10).setValue(qsecCell_('TAK')); k++; } });
       return { ok: 1, marked: k };
+    }
+    // Usunięcie ucznia (prawo do usunięcia danych): wiersz z karty Uczniowie oraz wszystkie jego wiersze z kart Próby, Zgłoszenia,
+    // Zdarzenia, Pomoce i Spotkania. Ankieta jest anonimowa i nie ma powiązania z uczniem, więc zostaje bez zmian.
+    // Zabezpieczenie: żądanie musi powtórzyć kod ucznia w polu confirm. Dane zostają jeszcze w kopiach zapasowych (BK_KEEP tygodni).
+    if (op === 'delStudent') {
+      var ux = users_().filter(function (x) { return x.key === ckey_(d.code); })[0]; if (!ux || !mine_(me, ux)) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
+      if (ckey_(d.confirm) !== ux.key) return { ok: 0, error: 'Aby usunąć ucznia, wpisz jego kod.' };
+      var gone = {};
+      [[ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [POMS, PHEAD], [MEET, MHEAD]].forEach(function (x) {
+        gone[x[0]] = delRows_(sh_(x[0]), rows_(x[0], x[1], ux.key).map(function (r) { return r.row; }));
+      });
+      delRows_(sh_(USERS), [ux.row]);
+      return { ok: 1, removed: gone, students: roster_(c, me), meetings: meets_(me) };
     }
     return { ok: 0, error: 'Nieznana operacja' };
   });
