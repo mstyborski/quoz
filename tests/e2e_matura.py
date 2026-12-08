@@ -156,6 +156,16 @@ with sync_playwright() as p:
     ok('Ola Testowa' in pg.inner_text('main'), 'uczeń zalogowany, ekran startowy')
     ok(pg.evaluate("[guessG('Ola Testowa'),guessG('Kuba Nowak'),guessG('Jan Kowal'),guessG('Noemi Lis')].join()") == 'f,m,m,f', 'forma gramatyczna zgadywana z imienia')
     ok(pg.evaluate("gx('Rozumiem, ale pomyliłem się')+'|'+gx('nie pominąłeś',false)+'|'+gx('nie zdałem',false)") == 'Rozumiem, ale pomyliłam się|nie pominęłaś|nie zdałem', 'formy żeńskie (cytaty w 1. osobie bez zmian)')
+    # zakreślacz w opowieści: zaznaczenie → kolor → zapis na urządzeniu → po ponownym otwarciu zakreślenie wraca
+    hl = pg.evaluate("""async()=>{const t={id:'T-hl',opowiesc:'Mamy wykazać, że liczba $7^n$ dzieli się przez $19$. To kończy dowód.',rozwiazanie:'x'};
+      const box=document.createElement('div');box.id='hlt';box.innerHTML=solHTML(t);document.querySelector('main').appendChild(box);rend(box);
+      const p=box.querySelector('.opow p'),tx=p.firstChild,r=document.createRange();r.setStart(tx,5);r.setEnd(p.lastChild,3);
+      const s=getSelection();s.removeAllRanges();s.addRange(r);await new Promise(f=>setTimeout(f,80));
+      const b=document.querySelector('.hlbar.on .hlb.c1');if(!b)return 'brak paska';b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}));
+      const m1=[...box.querySelectorAll('mark.qhl.c1')].map(m=>m.textContent).join('|');
+      box.innerHTML=solHTML(t);rend(box);const m2=[...box.querySelectorAll('mark.qhl.c1')].length,k=box.querySelectorAll('mark.qhl .katex').length;
+      box.querySelector('.hlclr').click();const m3=box.querySelectorAll('mark.qhl').length;box.remove();return [m1.slice(0,30),m2,k,m3].join(';')}""")
+    ok(hl.startswith('wykazać') and hl.endswith(';0') and int(hl.split(';')[1]) >= 2 and int(hl.split(';')[2]) >= 1, 'zakreślacz: zakreślenie z wzorami zapisane i odtworzone, usuwanie działa (%s)' % hl)
     pg.wait_for_timeout(1600)
     ok(len(re.findall(r'PP-20\d\d-\d\dS?-', sheet('Uczniowie')[1][9])) == 6, 'pula tygodnia wylosowana i zapisana na serwerze (6 zadań)')
     pg.click('[data-q="1"]'); pg.wait_for_selector('#tc')

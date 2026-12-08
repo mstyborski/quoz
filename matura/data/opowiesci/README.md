@@ -26,3 +26,7 @@ Jeden plik na arkusz: `matura/data/opowiesci/<ID arkusza>.md`. Każde zadanie za
 - Długość: zadanie zamknięte zwykle 80–200 słów, otwarte do około 400.
 
 Ogólne zasady języka Q Matury: `matura/data/podrecznik.md`, rozdział 10.1.
+
+## Zakreślacz
+
+Uczeń może zaznaczyć dowolny fragment opowieści i zakreślić go jednym z trzech kolorów (żółty, zielony, różowy), podkreślić albo zetrzeć gumką; wzór KaTeX zakreśla się zawsze w całości. Zakreślenia zapisują się na urządzeniu ucznia (`localStorage`, klucz `qm_hl_<kod>_<id zadania>`) i wracają przy kolejnym otwarciu rozwiązania. Zapis zawiera skrót treści opowieści: po zmianie tekstu stare zakreślenia są pomijane, żeby nie trafiły w złe miejsce. Kod: `matura/zakreslacz.js`.
