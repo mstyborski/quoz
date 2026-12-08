@@ -96,6 +96,37 @@
     U.inp.addEventListener('input', draw); draw();
   };
 
+  // PR-2024-12-5: społeczność 1000 osób jako siatka 25 × 40 kosteczek; przyciski podświetlają zbiory z zadania
+  // B – wyższe wykształcenie (350 osób, pierwsze 14 wierszy), A – dobrze zna niemiecki (245 w B i 260 poza B)
+  F['spolecznosc-1000'] = el => {
+    const C = 25, R = 40, s = 12, W = C * s, H = R * s;
+    let cells = '';
+    for (let i = 0; i < 1000; i++) {
+      const b = i < 350, a = b ? i < 245 : i - 350 < 260;
+      cells += `<rect x="${(i % C) * s + 1}" y="${Math.floor(i / C) * s + 1}" width="${s - 2}" height="${s - 2}" rx="2" class="${b ? 'qB' : 'qN'} ${a ? 'qA' : 'qX'}"/>`;
+    }
+    const M = [
+      ['all', 'Wszyscy', 'Każda kosteczka to jedna osoba ze społeczności liczącej <b>1000</b> osób.'],
+      ['B', 'Wyższe wykształcenie', 'Wyższe wykształcenie ma <b>350</b> osób, czyli $P(B)=0{,}35$.'],
+      ['A', 'Zna niemiecki', 'Niemiecki zna <b>245 + 260 = 505</b> osób, czyli $P(A)=0{,}505$.'],
+      ['AB', 'Jedno i drugie', 'Wyższe wykształcenie i znajomość niemieckiego ma <b>245</b> osób, czyli $P(A\\cap B)=0{,}245$.'],
+      ['war', 'Wiemy, że zna niemiecki', 'Losujemy tylko spośród <b>505</b> osób znających niemiecki. Wyższe wykształcenie ma <b>245</b> z nich: $P(B\\,|\\,A)=\\frac{245}{505}\\approx0{,}49$.']
+    ];
+    el.innerHTML = `<div class="rchips">${M.map(([k, n]) => `<button type="button" class="chip" data-m="${k}">${n}</button>`).join('')}</div>
+      <svg class="rfig rgrid" viewBox="0 0 ${W} ${H}" role="img" aria-label="Społeczność 1000 osób: siatka 25 na 40">${cells}
+      <line x1="0" y1="${14 * s}" x2="${W}" y2="${14 * s}" class="r-sep"/></svg>
+      <div class="rout"></div><div class="mut rnote">Górne 14 wierszy to osoby z wyższym wykształceniem, dolne 26 – bez niego.</div>`;
+    const svg = el.querySelector('svg'), out = el.querySelector('.rout');
+    const set = k => {
+      svg.setAttribute('data-m', k);
+      el.querySelectorAll('[data-m]').forEach(b => b.tagName === 'BUTTON' && b.classList.toggle('on', b.dataset.m === k));
+      out.innerHTML = M.find(m => m[0] === k)[2];
+      if (window.renderMathInElement) renderMathInElement(out, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+    };
+    el.querySelectorAll('button[data-m]').forEach(b => b.onclick = () => set(b.dataset.m));
+    set('all');
+  };
+
   window.QRuch = {
     F,
     // „@ruch nazwa” → miejsce na rysunek (przed parsowaniem Markdown)

@@ -431,6 +431,10 @@ with sync_playwright() as p:
     rv = pg.evaluate("""()=>{const r=document.querySelector('details.opv[data-id="PP-2026-06-32"] .ruch'),i=r.querySelector('input');const out=[];
       for(const v of ['0.5','1','1.5']){i.value=v;i.dispatchEvent(new Event('input'));out.push(r.querySelector('.r-pv').textContent)}return out.join('|')+'|'+r.querySelectorAll('.r-tr circle').length}""")
     ok(rv == '7,25|7,00|7,25|3', 'ruchomy rysunek w opowieści: suwak zmienia pole trójkąta i zostawia ślady prób (%s)' % rv)
+    pg.click('details.opv[data-id="PR-2024-12-5"] summary'); pg.wait_for_selector('details.opv[data-id="PR-2024-12-5"] .ruch button[data-m="war"]')
+    sp = pg.evaluate("""()=>{const r=document.querySelector('details.opv[data-id="PR-2024-12-5"] .ruch');r.querySelector('button[data-m="war"]').click();
+      const g=r.querySelector('svg');return [g.querySelectorAll('rect').length,g.querySelectorAll('rect.qA').length,g.querySelectorAll('rect.qA.qB').length,g.dataset.m,r.querySelector('.rout').textContent.includes('505')].join('|')}""")
+    ok(sp == '1000|505|245|war|true', 'społeczność 1000 osób: siatka 25×40 i podświetlenie warunku (%s)' % sp)
     # usunięcie ucznia z panelu: eksport danych, potwierdzenie kodem, powrót do listy
     ux = api({'type': 'admin', 'pin': '1213', 'op': 'add', 'name': 'Uczeń Próbny'})['code']
     pg.evaluate("ROSTER=null;go('lista')"); pg.wait_for_selector('[data-c="%s"]' % ux); pg.click('[data-c="%s"]' % ux); pg.wait_for_selector('#dane')
