@@ -667,10 +667,10 @@ function vStart(){ensurePool();const f=forecast(),st=streak(),s=S.settings;const
  const bp=document.getElementById('bPool');if(bp)bp.onclick=()=>session(S.pool.ids.filter(id=>!(S.attempts[id]||[]).some(a=>a.d>=S.pool.since)).map(i=>byId[i]),'Pula tygodnia');
  M.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>session(pick(+b.dataset.q,{offline:document.getElementById('off').checked}),'Szybka sesja'))}
 // ---------- pomoce dydaktyczne (matura/pomoce.html, ładowane dopiero po otwarciu) ----------
-// c: kody wymagań (bez kropki = cały dział), k: wzorzec w treści, s: działy, w których wzorzec obowiązuje
+// c: kody wymagań (bez kropki = cały dział, „=” na początku = dokładnie ten kod), k: wzorzec w treści, s: działy, w których wzorzec obowiązuje
 const POM=[
  {id:'liniowa',e:'📈',n:'Funkcja liniowa',d:'Suwaki a i b: nachylenie, przesunięcie, miejsce zerowe',c:['V.5','V.6','IX.1','IX.2'],k:'liniow',s:['V','III','IX']},
- {id:'kwadratowa',e:'⛰️',n:'Funkcja kwadratowa',d:'Postać kanoniczna: jak p i q przesuwają wierzchołek',c:['V.7','V.8','V.9','V.10','V.11','III.R5'],k:'kwadratow|parabol',s:['V','III']},
+ {id:'kwadratowa',e:'⛰️',n:'Funkcja kwadratowa',d:'Postać kanoniczna i iloczynowa: wierzchołek, miejsca zerowe, oś symetrii',c:['III.4','V.7','V.8','V.9','V.10','V.11','III.R5','=XIII'],k:'kwadratow|parabol',s:['V','III']},
  {id:'viete',e:'🔗',n:'Wzory Viète’a',d:'Suma i iloczyn pierwiastków; analogiczne wzory dla równań wyższych stopni',c:['III.R3'],k:'Vi[eè]te|x_1 ?\\+ ?x_2|x_1 ?(\\cdot ?)?x_2',s:['III','V']},
  {id:'wektor',e:'↗️',n:'Przesuwanie o wektor',d:'Wykresy f(x − p) + q dla kilku funkcji',c:['V.12','IX.R3'],k:'przesun|wektor',s:['V','IX']},
  {id:'okrag',e:'⭕',n:'Równanie okręgu',d:'Środek, promień, postać ogólna, punkt względem okręgu',c:['IX.4','IX.R4'],k:'równani\\w* okręgu|okrąg o równaniu',s:['IX','VIII']},
@@ -702,7 +702,7 @@ const POM=[
 // skórka „Misa tybetańska”: symbole w stylu papierowych makiet górskich (../matura/symbole.js) zamiast emoji
 const pomIc=id=>{const v=window.QSym?QSym(id):'';return v?`<span class="ms">${v}</span>`:''};
 function pomFor(t){const codes=t.wym_szczegolowe.map(c=>c.replace(/^SP-/,'')),dz=new Set(codes.map(c=>c.split('.')[0]));const txt=(t.tresc||'')+' '+(t.wstep||'');
- return POM.filter(o=>codes.some(c=>o.c.some(x=>x.includes('.')?c===x:c.split('.')[0]===x))||(o.k&&o.s.some(z=>dz.has(z))&&new RegExp(o.k,'i').test(txt))).slice(0,2)}
+ return POM.filter(o=>codes.some(c=>o.c.some(x=>x[0]==='='?c===x.slice(1):x.includes('.')?c===x:c.split('.')[0]===x))||(o.k&&o.s.some(z=>dz.has(z))&&new RegExp(o.k,'i').test(txt))).slice(0,2)}
 const pomHTML=t=>{const L=pomFor(t);return L.length?`<div class="pomL nofocus">🎛️ <b>Pomoc dydaktyczna:</b>${L.map(o=>`<button class="pomb" data-pom="${o.id}" data-src="zadanie" data-tid="${t.id}">${o.e} ${o.n}</button>`).join('')}</div>`:''};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pom]');if(b){e.preventDefault();pomoc(b.dataset.pom,b.dataset.src||'menu',b.dataset.tid||'')}});
 function pomoc(id,src='menu',tid=''){const d=document.createElement('div');d.className='sheet pom';const calm=document.body.classList.contains('calm')||(S&&S.settings&&S.settings.calm);

@@ -322,6 +322,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("SES.title")=='Logarytmy', 'link #temat= otwiera zestaw tematyczny')
     # --- pomoce dydaktyczne ---
     ok('kwadratowa' in pg.evaluate("pomFor(TASKS.find(t=>t.wym_szczegolowe.includes('V.8'))).map(o=>o.id)") and 'liniowa' in pg.evaluate("pomFor(TASKS.find(t=>t.wym_szczegolowe.includes('V.5'))).map(o=>o.id)"), 'pomoce przypisane do zadań według wymagań')
+    ok(pg.evaluate("['III.4','XIII'].every(k=>TASKS.filter(t=>t.wym_szczegolowe.includes(k)).every(t=>pomFor(t).some(o=>o.id==='kwadratowa')))"), 'pomoc „Funkcja kwadratowa” przy nierównościach kwadratowych i optymalizacji')
     pg.evaluate("session([TASKS.find(t=>t.wym_szczegolowe.includes('V.8'))],'x')"); pg.wait_for_selector('#tc .pomb[data-pom="kwadratowa"]')
     pg.click('#tc .pomb[data-pom="kwadratowa"]'); pg.wait_for_selector('.sheet.pom iframe'); fr = pg.frame_locator('.sheet.pom iframe')
     fr.locator('#p').wait_for(); fr.locator('#p').fill('-2'); fr.locator('#p').dispatch_event('input')
