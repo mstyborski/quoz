@@ -40,7 +40,8 @@
     "$\\sqrt[3]{-64}=-4$, $\\sqrt[3]{27}=3$, $\\sqrt[5]{-32}=-2$."
    ],
    "rozwiazanie": "Licznik: $-4+3=-1$, mianownik: $-2$, więc liczba jest równa $\\tfrac{-1}{-2}=\\tfrac12$.",
-   "latwosc_est": 0.73
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy obliczyć wartość ułamka, w którym występują trzy pierwiastki: dwa w liczniku i jeden w mianowniku. Każdy z nich okaże się liczbą całkowitą, więc droga jest krótka. Najpierw rozpoznamy kolejno wszystkie pierwiastki, uważając na znaki, a potem wykonamy jedno dzielenie.\n\nZacznijmy od licznika. Pierwiastek trzeciego stopnia z liczby $-64$ to liczba, której sześcian jest równy $-64$. Jest nią $-4$, ponieważ $(-4)^3=-64$. Pierwiastek nieparzystego stopnia z liczby ujemnej istnieje i jest ujemny: znak minus przechodzi przez trzecią potęgę bez zmian. Podobnie $\\sqrt[3]{27}=3$, ponieważ $3^3=27$. Licznik jest więc równy $-4+3=-1$.\n\nW mianowniku stoi pierwiastek piątego stopnia z liczby $-32$. Ponieważ $2^5=32$, a piąta potęga, tak samo jak trzecia, zachowuje znak liczby, mamy $\\sqrt[5]{-32}=-2$.\n\nPozostaje podzielić licznik przez mianownik:\n$$\\frac{-1}{-2}=\\frac12.$$\nIloraz dwóch liczb ujemnych jest dodatni, zatem poprawna jest odpowiedź C.\n\nZ tego zadania warto zapamiętać prostą regułę. Potęga o wykładniku nieparzystym zachowuje znak liczby, dlatego pierwiastek nieparzystego stopnia można obliczyć także z liczby ujemnej. Z potęgą parzystą jest inaczej: $(-2)^4$ i $2^4$ dają tę samą liczbę $16$, więc pierwiastek czwartego stopnia z liczby ujemnej nie istnieje."
   },
   {
    "id": "PP-2026-06-2",
@@ -180,7 +181,8 @@
     "Wyłącz $7^n$ przed nawias i oblicz $1+7+49$."
    ],
    "rozwiazanie": "$7^n+7^{n+1}+7^{n+2}=7^n(1+7+49)=57\\cdot7^n=19\\cdot3\\cdot7^n$. Ponieważ $3\\cdot7^n$ jest liczbą całkowitą, liczba jest podzielna przez $19$.",
-   "latwosc_est": 0.41
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy wykazać, że liczba $7^n+7^{n+1}+7^{n+2}$ dzieli się przez $19$ dla każdej liczby całkowitej $n\\ge0$. Nie sprawdzimy wszystkich wartości $n$ po kolei, bo jest ich nieskończenie wiele. Potrzebny jest argument, który zadziała od razu dla każdego $n$. Najprościej będzie zapisać naszą liczbę w postaci iloczynu, w którym jednym z czynników jest $19$, a drugim liczba całkowita.\n\nPrzyjrzyjmy się składnikom. Każdy z nich jest potęgą siódemki, a najmniejszy wykładnik to $n$. W każdym składniku ukrywa się więc czynnik $7^n$, bo z praw działań na potęgach $7^{n+1}=7^n\\cdot7$ oraz $7^{n+2}=7^n\\cdot7^2$. Wyłączmy ten wspólny czynnik przed nawias:\n$$\\begin{aligned}7^n+7^{n+1}+7^{n+2}&=7^n\\left(1+7+49\\right)\\\\&=7^n\\cdot57.\\end{aligned}$$\n\nCzęść zależna od $n$ oddzieliła się od części stałej. W nawiasie została zwykła liczba $57$, taka sama dla każdego $n$, i to w niej trzeba szukać dziewiętnastki. Rzeczywiście, $57=3\\cdot19$, a stąd\n$$7^n+7^{n+1}+7^{n+2}=19\\cdot\\left(3\\cdot7^n\\right).$$\n\nPonieważ $n\\ge0$, liczba $3\\cdot7^n$ jest całkowita. Nasza liczba jest zatem iloczynem liczby $19$ i liczby całkowitej, czyli dzieli się przez $19$. To kończy dowód.\n\nTen sam pomysł przydaje się w wielu zadaniach o podzielności. Gdy składniki sumy różnią się tylko wykładnikiem potęgi, wyłączamy przed nawias potęgę o najmniejszym wykładniku, a o podzielności rozstrzyga liczba, która zostaje w nawiasie."
   },
   {
    "id": "PP-2026-06-6",

@@ -63,6 +63,8 @@ button.o{border:1.5px solid var(--line);background:var(--card);color:var(--ink);
 .pf .b button{width:40px;height:36px;margin-left:4px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
 .pf .b button.sel{background:var(--acc);color:#fff}
 .fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.95em}
+.opow p{margin:.55em 0;line-height:1.6}.opow .katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.skrot{margin-top:10px;padding:8px 12px;border-left:3px solid var(--acc);background:var(--acc2);border-radius:0 8px 8px 0;font-size:.93em}.skrot p{margin:.2em 0}.skrot-t{font-weight:700;font-size:.85em;letter-spacing:.02em;color:var(--acc);margin-bottom:2px}
 .fb.g{background:var(--okb)} .fb.r{background:var(--nob)}
 .smt{margin:2px 0}.smf{display:grid;gap:6px;margin-top:6px}
 .mst{font-size:.86em;margin-top:3px;color:var(--mut)}.mst.ok{color:var(--ok)}.mst.need{color:var(--ink);background:var(--acc2);border-radius:8px;padding:6px 8px}.mst .chip{margin:3px 2px 0 0}.mt.need{background:linear-gradient(90deg,var(--acc2),transparent 60%)}.mdate.ask{background:var(--warn)!important}
@@ -578,7 +580,8 @@ function startTopic(id){let ids,name;if(id.startsWith('w:')){const c=id.slice(2)
  if(!ids.length)return go('cwicz');session(pick(Math.min(8,ids.length),{ids}),name)}
 // ---------- Wybrane wzory (broszura CKE) ----------
 function wzFind(v){v=v.toLowerCase();return WZ.hasla.filter(h=>(h.t+' '+(h.kw||'')+' '+WZ.dzialy.find(d=>d.nr===h.dz).nazwa).toLowerCase().includes(v))}
-function solHTML(t){const H=t.hint||(t.arkusz==='PP-2026-05'?HINTS[t.nr]:null);if(!H||!H.length||(t.rozwiazanie||'').length>=90)return md(t.rozwiazanie);return '<ol class="steps">'+H.map(h=>'<li>'+md(h)+'</li>').join('')+'<li><b>'+md(t.rozwiazanie)+'</b></li></ol>'}
+// rozwiązanie-opowieść (pełne zdania, data/opowiesci) i pod nim zapis skrócony; zadania bez opowieści jak dotąd
+function solHTML(t){if(t.opowiesc)return `<div class="opow">${md(t.opowiesc)}</div><div class="skrot"><div class="skrot-t">Zapis skrócony</div>${md(t.rozwiazanie||'')}</div>`;const H=t.hint||(t.arkusz==='PP-2026-05'?HINTS[t.nr]:null);if(!H||!H.length||(t.rozwiazanie||'').length>=90)return md(t.rozwiazanie);return '<ol class="steps">'+H.map(h=>'<li>'+md(h)+'</li>').join('')+'<li><b>'+md(t.rozwiazanie)+'</b></li></ol>'}
 function wzCrop(seg,full){const R=1638/1158,x0=full?0:.085,x1=full?1:.925,f=x1-x0;return seg.map(([p,a,b])=>`<div class="crop" style="padding-top:${((b-a)*R/f*100).toFixed(2)}%"><img decoding="async" alt="Wybrane wzory, strona ${p}" src="wzory/s${String(p).padStart(2,'0')}.webp" style="width:${(100/f).toFixed(2)}%;margin-left:-${(x0/f*100).toFixed(2)}%;margin-top:-${(a*R/f*100).toFixed(2)}%"></div>`).join('')}
 function wzory(o={}){if(!WZ)return;let sel=o.id||null,q=o.q||'';const dz=new Set(o.codes?o.codes.flatMap(c=>WZ.wym[c.replace(/^SP-/,'').split('.')[0]]||[]):[]);
  const el=document.createElement('div');el.className='modal';document.body.appendChild(el);const close=()=>el.remove();el.onclick=e=>{if(e.target===el)close()};
@@ -684,7 +687,7 @@ function qzShow(){const t=QZ.list[QZ.i];document.body.classList.remove('focus');
  const c=document.getElementById('qzc');c.querySelectorAll('button.o').forEach(b=>b.onclick=()=>{if(c.dataset.done)return;c.dataset.done=1;clearInterval(qzShow.tm);const k=b.dataset.k,ok=k===t.poprawna,sec=(Date.now()-t0)/1000;
   c.querySelectorAll('button.o').forEach(x=>{if(x.dataset.k===t.poprawna)x.classList.add('ok')});if(!ok)b.classList.add('no');if(window.qHaptic)qHaptic(ok?'ok':'no');if(ok)chime();
   const bonus=ok?Math.round(50*Math.max(0,1-sec/QZT)):0;if(ok){QZ.pts+=100+bonus;QZ.ok++;QZ.str++;QZ.best=Math.max(QZ.best,QZ.str)}else{QZ.str=0;QZ.wrong.push(t.id)}
-  const dg=!ok&&t.bledy&&t.bledy[k];document.getElementById('qzf').innerHTML=`<div class="fb ${ok?'g':'r'}">${ok?`Dobrze! +100${bonus?` +${bonus} za szybkość`:''}${QZ.str>=3?` · 🔥 seria ${QZ.str}`:''}`:`Poprawna odpowiedź: <b>${t.poprawna}</b>.`}${dg?`<br><span class="diag">Prawdopodobny błąd:</span> ${mdi(dg)}`:''}</div><details style="margin-top:8px"><summary>Rozwiązanie</summary>${md(t.rozwiazanie||'')}</details><button class="btn" id="qzn" style="margin-top:10px">${QZ.i+1<QZ.list.length?'Dalej →':'Wynik'}</button>`;rend(document.getElementById('qzf'));
+  const dg=!ok&&t.bledy&&t.bledy[k];document.getElementById('qzf').innerHTML=`<div class="fb ${ok?'g':'r'}">${ok?`Dobrze! +100${bonus?` +${bonus} za szybkość`:''}${QZ.str>=3?` · 🔥 seria ${QZ.str}`:''}`:`Poprawna odpowiedź: <b>${t.poprawna}</b>.`}${dg?`<br><span class="diag">Prawdopodobny błąd:</span> ${mdi(dg)}`:''}</div><details style="margin-top:8px"><summary>Rozwiązanie</summary>${t.opowiesc?solHTML(t):md(t.rozwiazanie||'')}</details><button class="btn" id="qzn" style="margin-top:10px">${QZ.i+1<QZ.list.length?'Dalej →':'Wynik'}</button>`;rend(document.getElementById('qzf'));
   document.getElementById('qzn').onclick=()=>{QZ.i++;QZ.i<QZ.list.length?qzShow():qzEnd()}})}
 function qzEnd(){const q=qzLoad(),td=today(),rec=QZ.pts>q.best;QZ.list.forEach(t=>{q.last[t.id]=td;if(QZ.wrong.includes(t.id))q.err[t.id]=Date.now();else delete q.err[t.id]});q.games++;if(rec)q.best=QZ.pts;qzSave(q);
  M.innerHTML=`<div class="card hero"><h2>${rec?'🏆 Nowy rekord!':'Koniec quizu'}</h2><div style="font-size:1.8em;font-weight:800">${QZ.pts} pkt</div><div>${QZ.ok} / ${QZ.list.length} poprawnych · najdłuższa seria: ${QZ.best} 🔥 · rekord: ${q.best}</div></div>

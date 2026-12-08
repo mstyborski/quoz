@@ -46,7 +46,7 @@ def math_segments(s):
 
 def texts(t):
     """Wszystkie pola tekstowe zadania, w których może być LaTeX."""
-    for k in ('tresc', 'wstep', 'rozwiazanie', 'odpowiedz'):
+    for k in ('tresc', 'wstep', 'rozwiazanie', 'opowiesc', 'odpowiedz'):
         if isinstance(t.get(k), str): yield k, t[k]
     for k, v in (t.get('opcje') or {}).items():
         if not v.lstrip().startswith('<svg'): yield f'opcje.{k}', v
@@ -99,6 +99,22 @@ def check_task(t, ark, WYM, seen):
     if t.get('rysunek') and not t['rysunek'].lstrip().startswith('<svg'): err(tid, 'rysunek musi być SVG')
 
 
+def opowiesci():
+    """Rozwiązania-opowieści z matura/data/opowiesci/<ARKUSZ>.md: sekcje „## <id zadania>”, treść w Markdown z KaTeX."""
+    out = {}
+    for fp in sorted(glob.glob(os.path.join(DATA, 'opowiesci', '*.md'))):
+        if os.path.basename(fp) == 'README.md': continue
+        cur = None
+        for line in open(fp, encoding='utf-8').read().splitlines():
+            m = re.match(r'^##\s+(\S+)\s*$', line)
+            if m:
+                cur = m.group(1)
+                if cur in out: err(cur, 'opowieść zapisana dwa razy')
+                out[cur] = []
+            elif cur: out[cur].append(line)
+    return {k: '\n'.join(v).strip() for k, v in out.items() if '\n'.join(v).strip()}
+
+
 def katex_check(items):
     """Renderuje wszystkie wzory w KaTeX (node + vendor/katex); zwraca listę błędów."""
     js = r"""
@@ -117,12 +133,23 @@ def main():
     if 'tasks' in core:  # stary format (jeden plik): przenieś zadania do plików arkuszy
         sys.exit('content.json zawiera jeszcze zadania; najpierw podziel go narzędziem podziel.py')
     files = sorted(glob.glob(os.path.join(DATA, 'arkusze', '*.json')))
+    OPOW = opowiesci()
     seen, sheets, rows, mathq, hashes = set(), [], [], [], {}
     topic_re = [(tp['id'], re.compile(tp['k'], re.I) if tp.get('k') else None) for tp in TOPICS]
     for fp in files:
         raw = open(fp, 'rb').read()
         doc = json.loads(raw)
         meta, tasks = doc['arkusz'], doc['tasks']
+        zm = False   # dołącz opowieści (źródło: data/opowiesci/*.md) do pliku arkusza
+        for t in tasks:
+            o = OPOW.pop(t.get('id'), None)
+            if t.get('opowiesc') != o:
+                zm = True
+                if o: t['opowiesc'] = o
+                else: t.pop('opowiesc', None)
+        if zm:
+            raw = json.dumps(doc, ensure_ascii=False, indent=1).encode('utf-8')
+            if not ONLY_CHECK: open(fp, 'wb').write(raw)
         ark = os.path.basename(fp)[:-5]
         if meta.get('id') != ark: err(ark, f'arkusz.id {meta.get("id")} ≠ nazwa pliku')
         hashes[ark] = h8(raw)
@@ -140,6 +167,7 @@ def main():
             rows.append([t['id'], t['arkusz'], t['poziom'], t['nr'], t['typ'], t['pkt'], t.get('wym_ogolne') or [],
                          t['wym_szczegolowe'], t.get('latwosc_cke'), t.get('blizniak_od'), tp, t.get('latwosc_est')])
         if meta.get('pkt') and pk != meta['pkt']: warn(ark, f'suma punktów {pk} ≠ {meta["pkt"]} z nagłówka arkusza')
+    for k in OPOW: err(k, 'opowieść do nieistniejącego zadania (data/opowiesci)')
     errors.extend(katex_check(mathq))
     sheets.sort(key=lambda m: (m.get('kolejnosc', 99), m['id']))
     print(f'Arkusze: {len(files)}, zadania: {len(rows)}, wzory sprawdzone w KaTeX: {len(mathq)}')

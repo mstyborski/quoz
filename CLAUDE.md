@@ -63,6 +63,7 @@ Q Matura będzie przechowywać dane osobowe uczniów i nauczycieli, w tym osób 
 - Przy trudnych do wymówienia obcych nazwiskach dodawaj wymowę: „Descartes [czyt. dekart]”.
 - Wzory w materiałach dydaktycznych zapisujemy w LaTeX (KaTeX).
 - Formy zależne od płci ucznia dobiera aplikacja; nie pisz form „zrobiłeś/aś”.
+- **Rozwiązania jako matematyczne opowiadanie** (decyzja właściciela, 2026-12-08). Każde zadanie Q Matury ma obok zapisu skróconego (`rozwiazanie`, kilka precyzyjnych linii) pełne rozwiązanie opowiedziane zdaniami (`opowiesc`): na początku kilka zdań o tym, co mamy znaleźć i jaką drogą do tego dojdziemy, potem kroki z uzasadnieniem, odpowiedź pełnym zdaniem, nieobowiązkowo skojarzenie lub reguła do zapamiętania. Narrator w 1. os. l. mn. („zauważmy”), bez fabuły i ozdobników, każdy wzór wpleciony w zdanie. Pliki `matura/data/opowiesci/<arkusz>.md`, zasady w `matura/data/opowiesci/README.md`. Nowe zadania i bliźniaki dostają opowieść od razu.
 
 ## Testy
 
@@ -82,7 +83,7 @@ Wszystkie testy jednym poleceniem: `bash tests/wszystkie.sh` (albo tylko wybrane
 - Arkusz CKE dodaje się skryptem `matura/narzedzia/arkusze/<ID>.py` (klasa `Arkusz` z `wspolne.py`), a bliźniaki skryptem `<ID>_B.py` (klasa `Blizniaki`, sufiks `-B`). Każdy skrypt kończy się **asercjami sprawdzającymi wszystkie wyniki** – bez nich zadanie nie wchodzi do bazy.
 - Identyfikatory: `PP-RRRR-MM`, `PR-RRRR-MM`; sufiks `S` – formuła 2015, `X` – dawny arkusz II (przed 2005), `P` w miejscu miesiąca – arkusz przykładowy.
 - Typy zadań: `wybor` (opcje, poprawna, `bledy` z diagnozą każdego dystraktora), `krotka` (luki przez `luka()`), `otwarte` (schemat punktowania, 2 podpowiedzi, rozwiązanie, odpowiedź). Wymagania (`wym`) według podstawy z 2024 r.; zadanie spoza podstawy dostaje uwagę „Zagadnienie spoza podstawy programowej z 2024 r.” i najbliższe wymaganie.
-- Kolejność po dodaniu arkusza: skrypt arkusza → skrypt bliźniaków → `python3 matura/narzedzia/latwosc.py` → `python3 matura/narzedzia/buduj.py` → testy. `buduj.py` sprawdza kody wymagań, KaTeX i schematy; brakujący kod wymagania dopisz do `wym` w `content.json`.
+- Kolejność po dodaniu arkusza: skrypt arkusza → skrypt bliźniaków → opowieści w `data/opowiesci/<ID>.md` → `python3 matura/narzedzia/latwosc.py` → `python3 matura/narzedzia/buduj.py` → testy. `buduj.py` sprawdza kody wymagań, KaTeX i schematy; brakujący kod wymagania dopisz do `wym` w `content.json`.
 - Łatwości: `latwosc_cke` (sprawozdania CKE, tylko sesje majowe) albo `latwosc_est` (model „przez podobieństwo” z `latwosc.py`).
 - PDF-y arkuszy: `pdftotext` gubi pierwiastki i ułamki. Wątpliwe miejsca sprawdzaj w kluczu albo na obrazie strony (`pdftoppm`). Pliki wejściowe trzymaj w `wejscie/` (folder jest w `.gitignore`).
 - Ciekawostki leżą bezpośrednio w `content.json` (`ciekawostki`), z przypisanym działem `dz`.

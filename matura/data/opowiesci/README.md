@@ -1,0 +1,28 @@
+# Rozwiązania jako matematyczne opowiadanie
+
+Każde zadanie Q Matury ma dwa rozwiązania, które się uzupełniają. **Zapis skrócony** (pole `rozwiazanie` w skrypcie arkusza) to kilka linii jak w klasycznym podręczniku: same przekształcenia, pełna precyzja. **Opowieść** (pole `opowiesc`, ten katalog) prowadzi ucznia przez to samo rozumowanie pełnymi zdaniami, tak jak opowiedziałby je nauczyciel przy tablicy. Opowieść nie zastępuje precyzji, tylko ją objaśnia: każdy wzór z zapisu skróconego pojawia się w niej we właściwym miejscu.
+
+Myśl przewodnia właściciela: rozwiązanie z matematyki powinno się czytać jak opowiadanie. Język jest równie ważny jak matematyka.
+
+## Plik i format
+
+Jeden plik na arkusz: `matura/data/opowiesci/<ID arkusza>.md`. Każde zadanie zaczyna się nagłówkiem `## <id zadania>` (np. `## PR-2025-05-6`, bliźniak `## PR-2025-05-6-B`). Tekst to Markdown ze wzorami KaTeX (`$…$` w tekście, `$$…$$` w osobnym wierszu). Skrypt `buduj.py` dołącza opowieści do plików `data/arkusze/<ID>.json`, sprawdza identyfikatory i wzory. Zadanie bez opowieści pokazuje jak dotąd sam zapis skrócony.
+
+## Budowa opowieści
+
+1. **Wprowadzenie** – kilka zdań: co mamy znaleźć lub wykazać, z czego skorzystamy i jaką drogą do tego dojdziemy (etapy).
+2. **Droga** – kolejne kroki w akapitach. Przy każdym kroku słowo o tym, dlaczego go robimy. Ważne obliczenia jako wzory wyświetlane, zawsze wplecione w zdanie, z interpunkcją.
+3. **Rozstrzygnięcia** – przypadki odrzucone z uzasadnieniem; uwagi o tym, co egzaminator wymaga zapisać.
+4. **Odpowiedź** – pełnym zdaniem, w słowach polecenia.
+5. **Na koniec (nieobowiązkowo)** – jedno lub dwa zdania skojarzenia, reguły do zapamiętania albo sprawdzenia sensu wyniku.
+
+## Język
+
+- Narrator mówi w pierwszej osobie liczby mnogiej: „zauważmy”, „mamy”, „policzmy”. Dzięki temu nie trzeba form zależnych od płci ucznia.
+- Pełne, proste zdania; spójniki rozumowania („ponieważ”, „zatem”, „stąd”, „wtedy”) w miejsce strzałek i skrótów.
+- Bez fabuły i bez ozdobnych metafor. Skojarzenia są mile widziane, gdy pomagają zrozumieć lub zapamiętać (symetria równań, reguła znaku przy potędze nieparzystej).
+- Bez sloganów i sztucznych przeciwstawień; komunikat opisuje matematykę, nie ocenia ucznia.
+- Polska typografia: cudzysłów „…”, półpauza –, przecinek dziesiętny `{,}` we wzorach, wymowa trudnych nazwisk w nawiasie: Viète [czyt. wiet].
+- Długość: zadanie zamknięte zwykle 80–200 słów, otwarte do około 400.
+
+Ogólne zasady języka Q Matury: `matura/data/podrecznik.md`, rozdział 10.1.
