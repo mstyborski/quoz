@@ -220,6 +220,11 @@ with sync_playwright() as p:
     # --- panel prowadzącego ---
     pg.goto(BASE + '/matura/#admin'); pg.wait_for_selector('#pin'); pg.fill('#pin', '1213'); pg.click('#go')
     pg.wait_for_selector('[data-c="ABC-234"]')
+    ok(pg.evaluate("(()=>{const d='2020-01-01',L=[{date:d,time:'',dur:15},{date:d,time:'13:45',dur:60},{date:d,time:'09:00',dur:30}].sort(mSort);return L.map(m=>m.time||'-').join()+'|'+(mEnd(L[0])<mEnd(L[1]))+'|'+mEndHM(L[1])+'|'+mWhen(L[1],'')})()") == '09:00,13:45,-|true|14:45|śr. 1 sty 2020, 13:45', 'oś spotkań: kolejność według godziny, spotkanie bez godziny na końcu dnia')
+    pg.evaluate("window._v=view;window._m=ROSTER.meetings;ROSTER.meetings=[{id:'x1',code:'ABC-234',name:'Ola',date:todayISO(),time:'00:00',dur:15,kind:'spotkanie'},{id:'x2',code:'ABC-234',name:'Ola',date:todayISO(),time:'',dur:15,kind:'konsultacje'}];go('pulpit')"); pg.wait_for_selector('#pSp')
+    tl = pg.locator('.tln').first.inner_html()
+    ok(tl.index('ev past') < tl.index('nowln') < tl.index('data-tset="x2"'), 'pulpit: minione dziś spotkanie nad kreską „teraz”, spotkanie bez godziny pod nią z przyciskiem „ustal godzinę”')
+    pg.evaluate("ROSTER.meetings=window._m;go(window._v)"); pg.wait_for_selector('[data-c="ABC-234"]')
     ok('Baza zadań' not in pg.inner_text('main') and 'Linki do tematów' not in pg.inner_text('main'), 'karta Uczniowie bez bazy zadań')
     pg.click('#nav [data-v="baza"], #nav button:has-text("Baza zadań")'); pg.wait_for_timeout(400)
     ok('Baza zadań' in pg.inner_text('main') and 'Linki do tematów' in pg.inner_text('main') and pg.locator('main table tr').count() > 2, 'baza zadań CKE i linki do tematów w osobnej pozycji menu')

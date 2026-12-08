@@ -177,6 +177,11 @@ details{margin-top:8px} details.przypis{margin:10px 0;padding:8px 12px;border-le
 .az.dn{border-color:var(--ok)}.az.on{background:var(--acc);border-color:var(--acc);color:#fff}.az.on small{color:inherit;opacity:.9}[data-theme=noc] .az.on{color:#0b1719}
 .warm{background:var(--acc2);border-radius:12px;padding:10px 12px;margin:10px 0;line-height:1.45}.warm-c{border-left:5px solid var(--ok)}
 .pit{border-top:1px solid var(--line);padding:8px 0}.pfl{font-weight:700;margin:14px 0 4px}
+.tln .ev.past{opacity:.62;font-size:.92em}.tln .ev.past:before{background:var(--line);border-color:var(--line)}.tln .ev.past .when{color:var(--mut)}
+.nowln{position:relative;margin:2px 0 16px -26px;height:22px}.nowln:before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--acc);border-radius:2px}
+.nowln:after{content:"";position:absolute;left:3px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--card)}
+.nowln span{position:absolute;left:28px;top:0;background:var(--acc);color:var(--card);font-size:.74em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:22px;padding:0 10px;border-radius:999px}
+.tln .tset{display:inline-block;margin:4px 4px 0 0}.tln .tc.lnk{margin:0;border:1px solid var(--acc);padding:1px 9px;text-decoration:none;background:none;cursor:pointer;font:inherit;font-size:.82em;color:var(--acc);border-color:var(--acc)}
 .tln .when{font-size:.8em;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
 .tln .tc{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:.82em;margin:4px 4px 0 0}.tln .tc.w{border-color:var(--warn);color:var(--warn)}.tln .tc.r{border-color:var(--no);color:var(--no)}.tln .tc.g{border-color:var(--ok);color:var(--ok)}
 .steps{counter-reset:s;list-style:none;padding:0;margin:6px 0 0}.steps li{counter-increment:s;padding:8px 0 8px 36px;position:relative;border-top:1px solid var(--line)}.steps li:first-child{border-top:0}
@@ -477,7 +482,7 @@ function days(){return Math.max(0,Math.ceil((EXAM-new Date())/864e5))}
 // ---------- oś czasu ucznia: następne kroki i droga do matury ----------
 function isoAdd(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function tlStudent(){const s=S.settings,t0=today(),RV=reviews(),d7=isoAdd(-7),A=[].concat(...Object.values(S.attempts||{})).filter(a=>a&&a.d>=d7),dn=new Set(A.map(a=>a.d)).size;
- const meets=(S.mv?(S.meet||[]):[]).filter(m=>m.date>=t0).sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1),st=[],Z=pathState();
+ const mAll=(S.mv?(S.meet||[]):[]).filter(m=>m.date>=t0&&m.st!=='prośba').sort(mSort),now=Date.now(),mPast=mAll.filter(m=>mEnd(m)<=now),meets=mAll.filter(m=>mEnd(m)>now),st=[],Z=pathState();
  if(Z&&Z.todo.length){const it=Z.todo[0];st.push(`<b>${Z.late.length?'Ścieżka: część do nadrobienia':'Ścieżka na dziś'}</b> · ${itemName(it)} · ${itemMeta(it)}<br><button class="btn" data-tl="path" data-i="${it.i}" style="margin-top:6px">${it.n?'Dokończ':'Zacznij'}</button>${Z.late.length?'':' <button class="btn sec" data-tl="later" style="margin-top:6px">Dziś nie dam rady</button>'}`)}
  else if(Z&&Z.weekDone)st.push(`<b>Plan tygodnia na ścieżce zrobiony.</b><br><span class="mut">Teraz ćwicz to, na co masz ochotę: zadania z dowolnego arkusza, opowieści albo quiz.</span>`);
  if(RV.length){const k=Math.min(5,RV.length);st.push(`<b>${k} ${pl(k,'powtórka','powtórki','powtórek')} na dziś</b> · ok. ${k*3} min<br><button class="btn" data-tl="rev" style="margin-top:6px">Powtórz</button>`)}
@@ -486,8 +491,10 @@ function tlStudent(){const s=S.settings,t0=today(),RV=reviews(),d7=isoAdd(-7),A=
  if(st.length<3)st.push(`<b>Jedno zadanie z tematu do poprawy</b> · ok. 3 min<br><button class="btn${st.length?' sec':''}" data-tl="one" style="margin-top:6px">Jedno zadanie</button>`);
  const ev=[];
  if(A.length)ev.push(['done','Ostatnie 7 dni',`${A.length} ${pl(A.length,'rozwiązanie','rozwiązania','rozwiązań')} w ${dn} ${pl(dn,'dniu','dniach','dniach')}`]);
+ mPast.forEach(m=>ev.push(['past',`Dziś, ${m.time}–${mEndHM(m)}`,(m.kind==='konsultacje'?'Konsultacje':'Spotkanie z prowadzącym')+' · odbyło się']));
+ ev.push(['nowln']);
  ev.push(['now','Dziś, '+mDay(t0),Z&&Z.todo.length?'Ścieżka: '+itemName(Z.todo[0],1)+(RV.length?` · ${RV.length} ${pl(RV.length,'powtórka','powtórki','powtórek')}`:''):RV.length?`${RV.length} ${pl(RV.length,'powtórka czeka','powtórki czekają','powtórek czeka')}`:'Nic zaległego. Wystarczy jedno zadanie.']);
- const fut=[];meets.slice(0,3).forEach(m=>fut.push([m.date+(m.time||''),'',mDay(m.date)+(m.time?', '+m.time:''),(m.kind==='konsultacje'?'Konsultacje':'Spotkanie z prowadzącym')+(m.dur?' · '+hm(m.dur):'')]));
+ const fut=[];meets.slice(0,3).forEach(m=>fut.push([m.date+(m.time||'~'),m.time&&mT(m)<=now?'now':'',mWhen(m,''),(m.kind==='konsultacje'?'Konsultacje':'Spotkanie z prowadzącym')+(m.dur?' · '+hm(m.dur):'')+(m.time?'':' · godzinę poda prowadzący')]));
  if(S.mode==='kurs'&&S.pool&&S.pool.lesson>=t0&&!meets.some(m=>m.date===S.pool.lesson))fut.push([S.pool.lesson,'',mDay(S.pool.lesson),'Termin puli tygodnia (najbliższa lekcja)']);
  if(Z&&Z.U.length){Z.U.filter(it=>it.date>t0).slice(0,3).forEach(it=>fut.push([it.date,'',mDay(it.date),'Ścieżka: '+itemName(it,1)]));if(Z.P.e>=t0)fut.push([Z.P.e+'~','',mDay(Z.P.e),`Termin ścieżki: ${Z.P.a.length} ${pl(Z.P.a.length,'arkusz','arkusze','arkuszy')}`])}
  fut.sort((a,b)=>a[0]<b[0]?-1:1).forEach(x=>ev.push([x[1],x[2],x[3]]));
@@ -495,7 +502,7 @@ function tlStudent(){const s=S.settings,t0=today(),RV=reviews(),d7=isoAdd(-7),A=
  ev.push(['big','Środa 5 maja 2027, 9:00'+cd(days()),'<b>Matura z matematyki, poziom podstawowy</b>']);
  if(LVL()==='PR'){const n=Math.max(0,Math.ceil((new Date('2027-05-11T09:00:00')-new Date())/864e5));ev.push(['big','Wtorek 11 maja 2027, 9:00'+cd(n),'<b>Poziom rozszerzony</b>'])}
  return `<div class="card" id="tlc"><h2>Następne kroki</h2><ol class="steps">${st.slice(0,3).map(x=>`<li>${x}</li>`).join('')}</ol>
- <h2 style="margin-top:14px">Twoja droga do matury</h2><div class="tln">${ev.map(([c,w,t])=>`<div class="ev ${c}"><div class="when">${esc(w)}</div>${t}</div>`).join('')}</div>
+ <h2 style="margin-top:14px">Twoja droga do matury</h2><div class="tln">${ev.map(([c,w,t])=>c==='nowln'?nowLine():`<div class="ev ${c}"><div class="when">${esc(w)}</div>${t}</div>`).join('')}</div>
  <div class="mut" style="margin-top:10px">${Z?'':'Możesz <button class="lnk" data-tl="newpath">ułożyć własną ścieżkę arkuszy</button>: wybierasz liczbę arkuszy i termin, a plan pojawi się tutaj. '}Plan działów i próby generalne pojawią się tutaj, gdy ustali je prowadzący.</div></div>`}
 function bindTl(){const c=document.getElementById('tlc');if(!c)return;c.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{const k=b.dataset.tl;
  if(k==='rev')session(reviews().slice(0,5).map(x=>x.t),'Powtórki');else if(k==='path')startItem(+b.dataset.i);else if(k==='later')laterSheet();else if(k==='newpath')pathForm();else if(k==='pool'){const p=document.getElementById('bPool');if(p)p.click()}else{const q=document.querySelector('[data-q="1"]');if(q)q.click()}})}
@@ -1053,13 +1060,17 @@ function daysAgo(st){if(!st)return 1e9;return Math.round((new Date(todayISO()+'T
 function vPulpit(){S=null;document.documentElement.dataset.theme=adminTheme();nav();if(!ROSTER){M.innerHTML='<div class="card">Wczytuję…</div>';adm({op:'load'}).then(d=>{if(d.ok){ROSTER=d;vPulpit()}});return}
  const R=ROSTER,own=ME&&ME.role==='owner',t0=todayISO(),all=R.students||[],mine=own?all.filter(u=>!u.teacher):all,byC={};all.forEach(u=>byC[u.code]=u);
  const mc=new Set(mine.map(u=>u.code)),t14=(()=>{const d=new Date();d.setDate(d.getDate()+14);return d.toISOString().slice(0,10)})();
- const up=(R.meetings||[]).filter(m=>mc.has(m.code)&&m.date>=t0&&m.date<=t14).slice(0,6),wk=up.filter(m=>daysAgo(m.date+' ')>=-7).length;
+ const now=Date.now(),cand=(R.meetings||[]).filter(m=>mc.has(m.code)&&m.date>=t0&&m.date<=t14).sort(mSort);
+ const past=cand.filter(m=>mEnd(m)<=now),up=cand.filter(m=>mEnd(m)>now).slice(0,6),wk=up.filter(m=>daysAgo(m.date+' ')>=-7).length;
  const hr=new Date().getHours(),hi=hr<18?'Dzień dobry':'Dobry wieczór',nm=ME&&ME.role==='teacher'?', '+esc(ME.name):'';
  const ST={'pasuje':['g','potwierdzone'],'nie pasuje':['r','termin nie pasuje'],'do wyboru':['w','uczeń wybiera termin'],'prośba':['w','prośba ucznia']};
  let h=`<div class="card hero"><h2>${hi}${nm}</h2><div class="mut">${esc(mDay(t0))} · ${mine.length} ${pl(mine.length,'uczeń','uczniów','uczniów')} · ${wk} ${pl(wk,'spotkanie','spotkania','spotkań')} w najbliższym tygodniu</div>${adminTheme()==='misa'&&window.QMisa?'<button class="qm-start" onclick="QMisa.breathe()">◎ Minuta oddechu</button>':''}</div>`;
- h+=`<div class="card"><h2>Najbliższe spotkania</h2>${up.length?`<div class="tln">${up.map((m,i)=>{const u=byC[m.code]||{},s=ST[m.st];return `<div class="ev ${i?'':'now'}"><div class="when">${esc(mDay(m.date))}${m.time?', '+esc(m.time):''}${m.dur?' · '+hm(m.dur):''}${m.kind==='konsultacje'?' · konsultacje':''}</div><b>${esc(m.name||u.name||m.code)}</b>${u.level?' · '+esc(u.level):''}<br>
-  ${s?`<span class="tc ${s[0]}">${s[1]}</span>`:''}<span class="tc">${u.attempts||0} ${pl(u.attempts||0,'rozwiązanie','rozwiązania','rozwiązań')}</span>${u.open?`<span class="tc w">${u.open} do omówienia</span>`:''}<span class="tc ${daysAgo(u.last)>=7?'r':''}">${u.attempts&&u.last?'ostatnio '+relDay(u.last):'brak rozwiązań'}</span>
-  <br><button class="btn sec" data-c="${esc(m.code)}" style="margin-top:6px">Raport przed spotkaniem</button></div>`}).join('')}</div>`:'<div class="mut">W najbliższych dwóch tygodniach nie ma zaplanowanych spotkań.</div>'}<button class="btn sec" id="pSp" style="margin-top:10px">Wszystkie spotkania</button></div>`;
+ const who=m=>{const u=byC[m.code]||{};return `<b>${esc(m.name||u.name||m.code)}</b>${u.level?' · '+esc(u.level):''}`},kd=m=>m.kind==='konsultacje'?' · konsultacje':'';
+ const pastH=past.map(m=>`<div class="ev past"><div class="when">Dziś, ${esc(m.time)}–${mEndHM(m)}${kd(m)}</div>${who(m)} <span class="mut">· odbyło się</span> <button class="lnk" data-c="${esc(m.code)}">raport</button></div>`).join('');
+ const upH=up.map((m,i)=>{const u=byC[m.code]||{},s=ST[m.st];return `<div class="ev ${i?'':'now'}"><div class="when">${esc(mWhen(m,' · godzina nieustalona'))}${m.dur?' · '+hm(m.dur):''}${kd(m)}</div>${who(m)}<br>
+  ${m.time?'':`<span class="tset"><button class="tc lnk" data-tset="${esc(m.id)}">ustal godzinę</button></span>`}${s?`<span class="tc ${s[0]}">${s[1]}</span>`:''}<span class="tc">${u.attempts||0} ${pl(u.attempts||0,'rozwiązanie','rozwiązania','rozwiązań')}</span>${u.open?`<span class="tc w">${u.open} do omówienia</span>`:''}<span class="tc ${daysAgo(u.last)>=7?'r':''}">${u.attempts&&u.last?'ostatnio '+relDay(u.last):'brak rozwiązań'}</span>
+  <br><button class="btn sec" data-c="${esc(m.code)}" style="margin-top:6px">Raport przed spotkaniem</button></div>`}).join('');
+ h+=`<div class="card"><h2>Najbliższe spotkania</h2>${past.length||up.length?`<div class="tln">${pastH}${nowLine()}${upH||'<div class="ev quiet"><span class="mut">Do końca dwóch tygodni nie ma już zaplanowanych spotkań.</span></div>'}</div>`:'<div class="mut">W najbliższych dwóch tygodniach nie ma zaplanowanych spotkań.</div>'}<button class="btn sec" id="pSp" style="margin-top:10px">Wszystkie spotkania</button></div>`;
  const ord=mine.slice().sort((a,b)=>daysAgo(a.last)-daysAgo(b.last));
  h+=`<div class="card"><h2>Co się dzieje u uczniów</h2>${ord.length?`<div class="tln">${ord.slice(0,30).map(u=>{const d=daysAgo(u.last),cls=!u.attempts?'quiet':d>=7?'alert':d<=1?'done':'';
   const w=!u.attempts?'jeszcze bez rozwiązań':d>=7?d+' '+pl(d,'dzień','dni','dni')+' bez aktywności':'aktywność '+relDay(u.last);
@@ -1071,7 +1082,13 @@ function vPulpit(){S=null;document.documentElement.dataset.theme=adminTheme();na
   <button class="btn sec" id="pSt" style="margin-top:10px">Statystyki zbiorcze</button></div>`}
  M.innerHTML=h;
  M.querySelectorAll('[data-c]').forEach(a=>a.onclick=e=>{e.preventDefault();openStudent(a.dataset.c)});
+ M.querySelectorAll('[data-tset]').forEach(b=>b.onclick=()=>{const w=b.parentNode,id=b.dataset.tset;w.innerHTML=`<input type="time" step="900" aria-label="Godzina spotkania" style="padding:4px 6px;border-radius:8px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--ink)"> <button class="btn" style="padding:5px 12px">Zapisz</button> `;
+  const i=w.querySelector('input');i.focus();w.querySelector('button').onclick=e=>{if(!i.value)return i.focus();e.target.disabled=true;adm({op:'meetSet',id,time:i.value}).then(d=>{if(d&&d.ok){R.meetings=d.meetings;vPulpit()}else e.target.disabled=false})}});
+ // kreska „teraz” przesuwa się sama: gdy któreś spotkanie się skończy, pulpit rysuje się od nowa
+ clearInterval(window.pTick);window.pTick=setInterval(()=>{if(!document.getElementById('pSp'))return clearInterval(window.pTick);if(up.some(m=>mEnd(m)<=Date.now())&&!M.querySelector('.tset input'))vPulpit()},60000);
  document.getElementById('pSp').onclick=()=>go('spot');const ps=document.getElementById('pSt');if(ps)ps.onclick=()=>go('stat')}
+// godzina na kresce „teraz” (pulpit i oś ucznia)
+setInterval(()=>document.querySelectorAll('.nowln').forEach(x=>{const t=nowHM();x.setAttribute('aria-label','Teraz, '+t);x.firstChild.textContent='Teraz · '+t}),30000);
 function vLista(){S=null;document.documentElement.dataset.theme=adminTheme();nav();if(!ROSTER){M.innerHTML='<div class="card">Wczytuję…</div>';adm({op:'load'}).then(d=>{if(d.ok){ROSTER=d;vLista()}});return}
  const R=ROSTER,own=ME&&ME.role==='owner',TS=R.teachers||[];const tsel=(v,a)=>`<select ${a} style="padding:6px;border-radius:8px"><option value="" ${!v?'selected':''}>MSt</option>${TS.map(t=>`<option value="${esc(t.login)}" ${v===t.login?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`;
  let h=`<div class="card"><h2>${R.title||'Q Matura'} · uczniowie</h2><div class="mut">${ME&&ME.role==='teacher'?'Zalogowano jako <b>'+esc(ME.name)+'</b>. ':''}Kliknij ucznia, aby zobaczyć raport przed spotkaniem.</div>${own&&TS.length?`<div style="margin-top:8px">Pokaż: <select id="tf" style="padding:6px;border-radius:8px"><option value="*">wszystkich</option><option value="" ${TF===''?'selected':''}>moich (właściciel)</option>${TS.map(t=>`<option value="${esc(t.login)}" ${TF===t.login?'selected':''}>${esc(t.name)}</option>`).join('')}</select></div>`:''}`;
@@ -1150,6 +1167,12 @@ function bindSMeet(){const el=document.getElementById('smc');if(!el)return;const
 const DURS=[15,30,45,60,90],DOW=['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'];
 const mDay=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?d:`${DOW[x.getDay()]} ${x.getDate()} ${['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'][x.getMonth()]} ${x.getFullYear()}`};
 const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+// oś spotkań: początek i koniec w ms; spotkanie bez godziny trwa do końca dnia i stoi na końcu swojego dnia
+const mT=m=>new Date(m.date+'T'+(m.time||'23:59')+':00').getTime(),mEnd=m=>m.time?mT(m)+(m.dur||60)*6e4:new Date(m.date+'T23:59:59').getTime();
+const mSort=(a,b)=>mT(a)-mT(b)||(a.time?0:1)-(b.time?0:1);
+const mEndHM=m=>new Date(mEnd(m)).toTimeString().slice(0,5),mWhen=(m,miss)=>m.time&&mT(m)<=Date.now()&&Date.now()<mEnd(m)?`Trwa teraz, ${m.time}–${mEndHM(m)}`:(m.date===todayISO()?'Dziś':mDay(m.date))+(m.time?', '+m.time:miss);
+const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const nowLine=()=>`<div class="nowln" role="separator" aria-label="Teraz, ${nowHM()}"><span>Teraz · ${nowHM()}</span></div>`;
 const hm=m=>m>=60?`${Math.floor(m/60)} h${m%60?' '+(m%60)+' min':''}`:m+' min';
 // terminy do ustalenia z uczniem: „RRRR-MM-DD GG:MM”
 const slotTxt=x=>mDay(x.slice(0,10))+(x.slice(11)?', '+x.slice(11):'');
