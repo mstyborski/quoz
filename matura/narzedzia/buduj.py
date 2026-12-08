@@ -20,7 +20,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DATA = os.path.join(ROOT, 'matura', 'data')
 ONLY_CHECK = '--sprawdz' in sys.argv
 TYPES = {'wybor', 'pf', 'uzupelnij', 'krotka', 'otwarte'}
-KAT_COLS = ['id', 'arkusz', 'poziom', 'nr', 'typ', 'pkt', 'wym_ogolne', 'wym_szczegolowe', 'latwosc_cke', 'blizniak_od', 'tp', 'latwosc_est']
+KAT_COLS = ['id', 'arkusz', 'poziom', 'nr', 'typ', 'pkt', 'wym_ogolne', 'wym_szczegolowe', 'latwosc_cke', 'blizniak_od', 'tp', 'latwosc_est', 'op']
 errors, warns = [], []
 
 
@@ -165,7 +165,7 @@ def main():
             txt = (t.get('tresc') or '') + ' ' + (t.get('wstep') or '')
             tp = [tid for tid, rx in topic_re if rx and rx.search(txt)]
             rows.append([t['id'], t['arkusz'], t['poziom'], t['nr'], t['typ'], t['pkt'], t.get('wym_ogolne') or [],
-                         t['wym_szczegolowe'], t.get('latwosc_cke'), t.get('blizniak_od'), tp, t.get('latwosc_est')])
+                         t['wym_szczegolowe'], t.get('latwosc_cke'), t.get('blizniak_od'), tp, t.get('latwosc_est'), 1 if t.get('opowiesc') else None])
         if meta.get('pkt') and pk != meta['pkt']: warn(ark, f'suma punktów {pk} ≠ {meta["pkt"]} z nagłówka arkusza')
     for k in OPOW: err(k, 'opowieść do nieistniejącego zadania (data/opowiesci)')
     errors.extend(katex_check(mathq))
