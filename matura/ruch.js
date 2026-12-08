@@ -127,6 +127,80 @@
     set('all');
   };
 
+  // wykres „ślady prób”: każda wartość suwaka zostawia kropkę (jak w kwadrat-def); o = {x0,x1,y0,y1,xt:[...],yt:[...],xl,yl}
+  function slady(o) {
+    const gx = x => 34 + (x - o.x0) / (o.x1 - o.x0) * 250, gy = y => 100 - (y - o.y0) / (o.y1 - o.y0) * 90;
+    const t = (v, d) => (o.fmt ? o.fmt(v) : pl(v, d || 0).replace(/,0+$/, ''));
+    const html = `<svg class="rgr" viewBox="0 0 300 120" role="img" aria-label="Ślady prób">
+      <line x1="34" y1="100" x2="290" y2="100" class="r-ax"/><line x1="34" y1="8" x2="34" y2="100" class="r-ax"/>
+      ${o.xt.map(x => `<path d="M${gx(x)} 100v4" class="r-ax"/><text x="${gx(x)}" y="114" text-anchor="middle">${t(x)}</text>`).join('')}
+      ${o.yt.map(y => `<path d="M30 ${gy(y)}h4" class="r-ax"/><text x="2" y="${gy(y) + 4}">${t(y)}</text>`).join('')}
+      <text x="290" y="96" text-anchor="end" class="${o.rom ? '' : 'i'}">${o.xl}</text><text x="40" y="14" class="${o.rom ? '' : 'i'}">${o.yl}</text>
+      <g class="r-tr"></g><circle class="r-now" r="5"/></svg><div class="mut rnote">Na wykresie zostają ślady Twoich prób.</div>`;
+    let svg = null; const seen = new Set();
+    return {
+      html,
+      bind(el) { svg = el.querySelector('.rgr') },
+      add(x, y) {
+        const k = x.toFixed(3);
+        if (!seen.has(k)) { seen.add(k); const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', gx(x)); c.setAttribute('cy', gy(y)); c.setAttribute('r', 3); svg.querySelector('.r-tr').appendChild(c) }
+        const n = svg.querySelector('.r-now'); n.setAttribute('cx', gx(x)); n.setAttribute('cy', gy(y));
+      }
+    };
+  }
+
+  // PR-2025-05-12.2: przekrój osiowy stożka; ramiona trójkąta są styczne do półokręgu o promieniu 5 (odległość środka podstawy od tworzącej)
+  F['stozek-5'] = el => {
+    const S = 11.5, X = x => 150 + x * S, Y = y => 176 - y * S;
+    const G = slady({ x0: 5, x1: 14, y0: 300, y1: 900, xt: [5, 8, 11, 14], yt: [300, 600, 900], xl: 'h', yl: 'V' });
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 190" role="img" aria-label="Przekrój osiowy stożka i półokrąg o promieniu 5">
+      <path d="M${X(-5)},${Y(0)} A${5 * S},${5 * S} 0 0 1 ${X(5)},${Y(0)}" class="r-arc"/>
+      <polygon class="r-t" points=""/><polygon class="r-o" points=""/><line class="r-h" x1="${X(0)}" y1="${Y(0)}"/><line class="r-d"/>
+      <circle cx="${X(0)}" cy="${Y(0)}" r="3.5" class="r-pt"/><text class="r-lh i"></text><text class="r-l5">5</text><text class="r-lr i"></text></svg>
+      <label class="rsl"><span>Przesuń suwak: wysokość <i>h</i> = <b class="r-hv"></b></span>
+      <input type="range" min="5.5" max="14" step="0.1" value="7" aria-label="wysokość stożka h"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const h = +inp.value, r = 5 * h / Math.sqrt(h * h - 25), V = Math.PI / 3 * r * r * h, L2 = r * r + h * h;
+      const P = [h * h / L2 * r, h - h * h / L2 * h];               // spodek prostopadłej z O na tworzącą
+      const pts = [[-r, 0], [r, 0], [0, h]].map(p => X(p[0]) + ',' + Y(p[1])).join(' ');
+      q('.r-t').setAttribute('points', pts); q('.r-o').setAttribute('points', pts);
+      const ln = (c, a, b) => { const e = q(c); e.setAttribute('x1', X(a[0])); e.setAttribute('y1', Y(a[1])); e.setAttribute('x2', X(b[0])); e.setAttribute('y2', Y(b[1])) };
+      ln('.r-h', [0, 0], [0, h]); ln('.r-d', [0, 0], P);
+      const tx = (c, x, y, s) => { const e = q(c); e.setAttribute('x', x); e.setAttribute('y', y); e.textContent = s };
+      tx('.r-lh', X(0) - 14, Y(h * 0.78), 'h'); tx('.r-l5', X(P[0] / 2) + 2, Y(P[1] / 2) + 14, '5'); tx('.r-lr', X(-r / 2), Y(0) + 13, 'r');
+      q('.r-hv').textContent = pl(h, 1);
+      q('.rout').innerHTML = `Promień podstawy <i>r</i> ≈ <b>${pl(r, 2)}</b>, objętość <i>V</i> ≈ <b>${pl(V, 1)}</b>`;
+      G.add(h, V);
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
+  // PR-2022-12-7: przeciętny koszt litra oleju K(x) przy produkcji 480 + x litrów dziennie
+  F['olejarnia'] = el => {
+    const K = x => (22 * x * x - 621.5 * x + 23430) / (480 + x);
+    const G = slady({ x0: 480, x1: 530, y0: 30, y1: 90, xt: [480, 505, 530], yt: [30, 60, 90], xl: 'litry', yl: 'zł za litr', rom: 1 });
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 150" role="img" aria-label="Zbiornik z dzienną produkcją oleju">
+      <rect x="110" y="12" width="80" height="120" rx="10" class="r-sq"/><rect class="r-oil" x="112" width="76" rx="8"/>
+      <text class="r-lv" x="200" y="0"></text><text x="20" y="40" class="r-cap">dzienna</text><text x="20" y="56" class="r-cap">produkcja</text></svg>
+      <label class="rsl"><span>Przesuń suwak: produkcja = <b class="r-pv"></b> litrów dziennie</span>
+      <input type="range" min="480" max="530" step="1" value="500" aria-label="dzienna produkcja w litrach"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const l = +inp.value, x = l - 480, k = K(x), hgt = 20 + (l - 480) / 50 * 96;
+      const o = q('.r-oil'); o.setAttribute('y', 130 - hgt); o.setAttribute('height', hgt);
+      const t = q('.r-lv'); t.setAttribute('y', 134 - hgt); t.textContent = l + ' l';
+      q('.r-pv').textContent = l;
+      q('.rout').innerHTML = `Przeciętny koszt jednego litra: <b>${pl(k, 2)}&nbsp;zł</b>`;
+      G.add(l, k);
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   window.QRuch = {
     F,
     // „@ruch nazwa” → miejsce na rysunek (przed parsowaniem Markdown)
