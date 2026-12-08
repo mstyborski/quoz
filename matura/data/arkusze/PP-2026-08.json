@@ -461,7 +461,8 @@
     "$m^2+6m+9=0$ – rozpoznaj wzór skróconego mnożenia."
    ],
    "rozwiazanie": "$f(0)=m^2+6m=-9$, więc $m^2+6m+9=(m+3)^2=0$ i $m=-3$.",
-   "latwosc_est": 0.63
+   "latwosc_est": 0.63,
+   "opowiesc": "Mamy znaleźć taką wartość parametru $m$, aby wykres funkcji $f(x)=5x+m^2+6m$ przecinał oś $Oy$ w punkcie $(0,-9)$. Parametr nie zmienia nachylenia prostej, bo współczynnik przy $x$ jest stały i równy $5$. Zmienia tylko wyraz wolny, czyli miejsce, w którym prosta przecina oś $Oy$. Zobaczmy to najpierw na rysunku.\n\n@ruch prosta-m\n\nPrzesuwając suwak, przesuwamy prostą w górę i w dół, a jej nachylenie się nie zmienia. Spróbujmy trafić w zaznaczony punkt $(0,-9)$. Warto zwrócić uwagę na to, jak nisko potrafi zejść punkt przecięcia z osią $Oy$. Czy można zejść poniżej $-9$?\n\n---\n\nRysunek podpowiada drogę. Wykres przecina oś $Oy$ w punkcie $(0,f(0))$, więc wystarczy zażądać, aby $f(0)=-9$. Otrzymamy równanie z niewiadomą $m$ i je rozwiążemy.\n\nObliczmy wartość funkcji dla $x=0$: składnik $5x$ znika i zostaje $f(0)=m^2+6m$. Warunek zadania daje więc równanie\n$$m^2+6m=-9,$$\nczyli\n$$m^2+6m+9=0.$$\nLewa strona to wzór skróconego mnożenia na kwadrat sumy: $m^2+6m+9=(m+3)^2$. Równanie $(m+3)^2=0$ ma jedno rozwiązanie, $m=-3$.\n\n---\n\nWykres funkcji $f$ przecina oś $Oy$ w punkcie $(0,-9)$ dla $m=-3$. Teraz rozumiemy też to, co pokazał rysunek. Wyraz wolny $m^2+6m=(m+3)^2-9$ nigdy nie jest mniejszy od $-9$. Liczba $-9$ jest więc najniższym punktem, do którego może zejść prosta, i osiąga go tylko przy jednej wartości parametru."
   },
   {
    "id": "PP-2026-08-13.1",

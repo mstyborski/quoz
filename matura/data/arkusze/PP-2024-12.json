@@ -588,7 +588,8 @@
     "Podstawa $6\\gt 1$."
    ],
    "rozwiazanie": "$f(36)=2$; podstawa większa od $1$ – rosnąca.",
-   "latwosc_est": 0.85
+   "latwosc_est": 0.85,
+   "opowiesc": "Mamy ocenić dwa stwierdzenia o funkcji $f(x)=\\log_6x$: jedno dotyczy jej wartości dla argumentu $36$, drugie monotoniczności. W obu przypadkach wystarczy pamiętać, czym jest logarytm. Liczba $\\log_6x$ to wykładnik potęgi, do której trzeba podnieść $6$, aby otrzymać $x$.\n\n---\n\nZacznijmy od wartości $f(36)=\\log_636$. Pytamy, do jakiej potęgi trzeba podnieść $6$, aby otrzymać $36$. Ponieważ $6^2=36$, mamy $\\log_636=2$. Wartość funkcji dla argumentu $36$ jest więc równa $2$, zatem pierwsze stwierdzenie jest fałszywe. Liczba $6$ jest tu podstawą logarytmu i łatwo ją pomylić z wynikiem.\n\nTeraz monotoniczność. Funkcja logarytmiczna $y=\\log_ax$ jest rosnąca, gdy jej podstawa $a$ jest większa od $1$, a malejąca, gdy $0<a<1$. Tutaj $a=6>1$, więc funkcja $f$ jest rosnąca i drugie stwierdzenie jest prawdziwe. Można to też zobaczyć na kilku wartościach: $\\log_61=0$, $\\log_66=1$, $\\log_636=2$. Większym argumentom odpowiadają większe wartości.\n\n---\n\nPierwsze stwierdzenie jest fałszywe, a drugie prawdziwe. Warto zapamiętać prostą myśl: gdy logarytm jest liczbą naturalną, mówi on, ile razy podstawa występuje jako czynnik. Liczba $36$ to iloczyn dwóch szóstek, więc $\\log_636=2$."
   },
   {
    "id": "PP-2024-12-14",
