@@ -94,12 +94,22 @@
   ].join('\n');
 
   // dźwięk misy: kilka niesharmonicznych tonów z długim wygasaniem i lekkim dudnieniem (Web Audio, tylko po dotknięciu)
+  // iOS Safari: kontekst po zablokowaniu ekranu, rozmowie lub powrocie do aplikacji z ekranu głównego bywa w stanie
+  // „interrupted” albo „suspended” i sam nie wraca. Przy dotknięciu wznawiamy go, a gdy nie działa, tworzymy nowy;
+  // krótki cichy bufor odtworzony w geście odblokowuje wyjście dźwięku.
   var AC = null;
-  function ring(vol) {
+  function res(a) { try { var p = a.resume(); if (p && p.then) { p.catch(function () {}); return p; } } catch (e) {} return null; }
+  function ctx(gest) {
+    var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    if (AC && (AC.state === 'closed' || (gest && AC.state !== 'running'))) { try { AC.close(); } catch (e) {} AC = null; }
+    if (!AC) AC = new C();
+    if (AC.state !== 'running') res(AC);
+    if (gest) try { var s = AC.createBufferSource(); s.buffer = AC.createBuffer(1, 1, 22050); s.connect(AC.destination); s.start(0); } catch (e) {}
+    return AC;
+  }
+  function play(vol) {
     try {
-      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-      if (AC.state === 'suspended') AC.resume();
-      var t = AC.currentTime, out = AC.createGain(); out.gain.value = vol || .14; out.connect(AC.destination);
+      var t = AC.currentTime + .03, out = AC.createGain(); out.gain.value = vol || .14; out.connect(AC.destination);
       [[1, 1, 7], [2.76, .45, 5], [5.4, .18, 3.2], [8.9, .07, 2]].forEach(function (p) {
         [-.6, .6].forEach(function (det) {
           var o = AC.createOscillator(), g = AC.createGain();
@@ -110,6 +120,19 @@
       });
     } catch (e) {}
   }
+  // gest: true, gdy wywołanie pochodzi bezpośrednio z dotknięcia (wtedy wolno utworzyć kontekst od nowa)
+  function ring(vol, gest) {
+    try {
+      if (!ctx(gest)) return;
+      if (AC.state === 'running') return play(vol);
+      var a = AC, done = false;
+      var go = function () { if (!done && a === AC && a.state === 'running') { done = true; play(vol); } };
+      var pr = res(a); if (pr) pr.then(go, function () {});
+      setTimeout(go, 150); setTimeout(go, 500);
+    } catch (e) {}
+  }
+  // każde dotknięcie przywraca uśpiony kontekst, żeby dźwięk na końcu „Minuty oddechu” (bez gestu) też zabrzmiał
+  document.addEventListener('click', function () { if (AC && AC.state !== 'running' && AC.state !== 'closed') res(AC); }, true);
   var SKEY = 'quoz_misa_dzwiek';
   function soundOn() { try { return localStorage.getItem(SKEY) !== '0'; } catch (e) { return true; } }
 
@@ -149,7 +172,7 @@
     }
     go.onclick = function () {
       go.hidden = true; pg.style.transition = 'none'; pg.style.width = '0';
-      if (cb.checked) ring(.14);
+      if (cb.checked) ring(.14, true);
       brT = setTimeout(function () { phase(0, true); }, 600);
     };
   }
