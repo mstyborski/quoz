@@ -235,6 +235,16 @@ body.calm .drawer .pane,body.calm .drawer .scrim{animation:none}
 .ptile{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer}
 .ptile b{display:block;font-size:1.05em;margin:4px 0 2px}
 .ptile .e{font-size:1.6em}
+.ptile .ms{display:none}
+/* skórka misa: dwie kolumny także na telefonie, sam tytuł, symbol liniowy w mosiężnym kręgu */
+[data-theme=misa] .pgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+@media (max-width:420px){[data-theme=misa] .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+[data-theme=misa] .ptile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:10px 6px 9px;border-radius:16px;border-color:#eadcc4;text-align:center;min-width:0}
+[data-theme=misa] .ptile :is(.e,.mut){display:none}
+[data-theme=misa] .ptile b{margin:0;font-size:.93em;line-height:1.25;font-weight:600;hyphens:auto}
+[data-theme=misa] .ptile .ms{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;color:#8c3b33;background:radial-gradient(circle,#fffaf0 0 55%,#f6e7c8 100%);box-shadow:inset 0 0 0 1.5px #c9973e,inset 0 0 0 4px #fffaf0,inset 0 0 0 5px rgba(201,151,62,.35)}
+[data-theme=misa] .ptile .ms svg{width:24px;height:24px}
+[data-theme=misa] .ptile:hover{border-color:#c9973e}
 @media (max-width:600px){.sheet.pom{align-items:stretch}.sheet.pom .box{height:100vh;height:100dvh;max-height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top)}}
 .pomh{position:sticky;top:0;background:var(--card);z-index:2}
 .ciek{border-left:5px solid var(--lv4)}
@@ -505,6 +515,39 @@ const POM=[
  {id:'redukcyjne',e:'〰️',n:'Wzory redukcyjne',d:'Przesuwanie wykresów sin, cos, tg',c:['VII.R2','VII.R3'],k:'(90|180|270)° ?[−+-]|redukc',s:['VII']},
  {id:'kartezjusz',e:'🧭',n:'Układ kartezjański',d:'Współrzędne punktu, ćwiartki, Kartezjusz',c:['IX'],k:'układzie współrzędnych',s:['V','IX']},
  {id:'pascal',e:'🔺',n:'Trójkąt Pascala',d:'Symbol Newtona w trójkącie, Pascal',c:['XI','II.R5'],k:'Newton|binom',s:['II','XI','XII']}];
+// skórka „Misa tybetańska”: liniowe symbole pomocy w mosiężnym kręgu (zamiast emoji)
+const POM_IC={
+ liniowa:'<path d="M4 3v17h17"/><path d="M6 17L19 6"/>',
+ kwadratowa:'<path d="M3 18h18"/><path d="M5 4Q12 26 19 4"/><circle cx="12" cy="15" r="1.3"/>',
+ viete:'<path d="M3 15h18"/><circle cx="7.5" cy="15" r="1.7"/><circle cx="16.5" cy="15" r="1.7"/><path d="M7.5 11.5q4.5-7 9 0"/>',
+ wektor:'<rect x="3" y="14" width="6" height="6" rx="1"/><rect x="15" y="4" width="6" height="6" rx="1" stroke-dasharray="1.8 1.8"/><path d="M9 14l5.5-4.5"/><path d="M11.4 9.2l3.1.3-.4 3.1"/>',
+ okrag:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1"/><path d="M12 12l6-6"/>',
+ okregi:'<circle cx="9" cy="12" r="6"/><circle cx="16.5" cy="12" r="4.5"/>',
+ symetrie:'<path d="M12 2.5v19" stroke-dasharray="2 2.2"/><path d="M9.5 6L4 17h5.5z"/><path d="M14.5 6L20 17h-5.5z"/>',
+ newton:'<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M14 4v16M4 14h16"/>',
+ przedzialy:'<path d="M2 14h20"/><path d="M8.5 10H7v8h1.5"/><path d="M7 14h8" stroke-width="3.2"/><circle cx="16.5" cy="14" r="1.8" style="fill:var(--card)"/>',
+ horner:'<path d="M3 13h18M7 4v16"/><path d="M10 17l3-7M15 17l3-7"/>',
+ bezout:'<path d="M3 14h18"/><path d="M4 5c3 15 6 15 9 9s5-9 7-4"/><circle cx="13" cy="14" r="1.7"/>',
+ kombi:'<circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/><path d="M5.8 7l5.4 10M12.8 7l5.4 10M18 7L6 17"/>',
+ bernoulli:'<path d="M3 20h18"/><path d="M5 20v-2M8 20v-6M11 20v-11M14 20v-11M17 20v-6M20 20v-2" stroke-width="2.2"/>',
+ srednie:'<path d="M3 20h18"/><path d="M6.5 20v-6M12 20v-13M17.5 20v-8" stroke-width="3.2"/><path d="M3 11h18" stroke-dasharray="1.8 1.8"/>',
+ tryg:'<circle cx="12" cy="12" r="8"/><path d="M2.5 12h19M12 2.5v19"/><path d="M12 12l5.7-5.7v5.7"/>',
+ sinusy:'<circle cx="12" cy="12" r="9"/><path d="M5 17.6L12 3l7 14.6z"/>',
+ kosinusy:'<path d="M3 19h18L9 5z"/><path d="M6.5 19A3.5 3.5 0 0 0 4.4 15.8"/>',
+ granica:'<path d="M17.5 3v18" stroke-dasharray="2 2.2"/><path d="M3 19c7 0 11-3 13-15"/><path d="M3 21h18"/>',
+ bryly:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/>',
+ przekroje:'<path d="M12 3L4 17l6 3.5 10-4.5z"/><path d="M12 3l-2 17.5"/><path d="M12 3v13.6l8-.6" stroke-dasharray="1.6 1.6"/>',
+ cavalieri:'<ellipse cx="12" cy="5" rx="7" ry="2"/><path d="M5 5v14M19 5v14"/><path d="M5 19a7 2 0 0 0 14 0"/><path d="M5 5l7 14 7-14"/>',
+ kulen:'<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="8.5" ry="3.2"/><ellipse cx="12" cy="12" rx="3.2" ry="8.5"/>',
+ pochodna:'<path d="M4 19Q12 3 20 19"/><path d="M3 18L13 8"/><circle cx="8" cy="13" r="1.5"/>',
+ ciagi:'<path d="M3 21h18"/><circle cx="5" cy="18" r="1.5"/><circle cx="9.5" cy="15.5" r="1.5"/><circle cx="14" cy="11.5" r="1.5"/><circle cx="18.5" cy="5" r="1.5"/>',
+ prawd:'<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="15.5" cy="15.5" r="1"/>',
+ calk:'<circle cx="4" cy="12" r="1.6"/><path d="M5.5 11L13 5.5M5.5 13l7.5 5.5"/><path d="M13 5.5l7-2.5M13 5.5l7 3M13 18.5l7-3M13 18.5l7 2.5"/>',
+ oczek:'<path d="M3 15h18"/><path d="M12 15l-2.5 5h5z"/><path d="M5 15v-3M8.5 15v-6M12 15v-8M15.5 15v-6M19 15v-3"/>',
+ redukcyjne:'<path d="M2 12c2.5-8 5.5-8 8 0s5.5 8 8 0"/><path d="M6 12c2.5-8 5.5-8 8 0s5.5 8 8 0" stroke-dasharray="1.5 1.8"/>',
+ kartezjusz:'<path d="M12 2v20M2 12h20"/><path d="M12 6h5v6" stroke-dasharray="1.6 1.8"/><circle cx="17" cy="6" r="1.6"/>',
+ pascal:'<circle cx="12" cy="4" r="1.3"/><circle cx="9.5" cy="9" r="1.3"/><circle cx="14.5" cy="9" r="1.3"/><circle cx="7" cy="14" r="1.3"/><circle cx="12" cy="14" r="1.3"/><circle cx="17" cy="14" r="1.3"/><circle cx="4.5" cy="19" r="1.3"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="14.5" cy="19" r="1.3"/><circle cx="19.5" cy="19" r="1.3"/>'};
+const pomIc=id=>`<span class="ms" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${POM_IC[id]||''}</svg></span>`;
 function pomFor(t){const codes=t.wym_szczegolowe.map(c=>c.replace(/^SP-/,'')),dz=new Set(codes.map(c=>c.split('.')[0]));const txt=(t.tresc||'')+' '+(t.wstep||'');
  return POM.filter(o=>codes.some(c=>o.c.some(x=>x.includes('.')?c===x:c.split('.')[0]===x))||(o.k&&o.s.some(z=>dz.has(z))&&new RegExp(o.k,'i').test(txt))).slice(0,2)}
 const pomHTML=t=>{const L=pomFor(t);return L.length?`<div class="pomL nofocus">🎛️ <b>Pomoc dydaktyczna:</b>${L.map(o=>`<button class="pomb" data-pom="${o.id}" data-src="zadanie" data-tid="${t.id}">${o.e} ${o.n}</button>`).join('')}</div>`:''};
@@ -518,7 +561,7 @@ function pomoc(id,src='menu',tid=''){const d=document.createElement('div');d.cla
  const onMsg=e=>{if(e.source===f.contentWindow&&e.data&&typeof e.data.pomTab==='string'&&e.data.pomTab!==tr.cur){tick();tr.cur=e.data.pomTab}};
  const onVis=()=>{tick();tr.hid=document.visibilityState==='hidden'};addEventListener('message',onMsg);document.addEventListener('visibilitychange',onVis);
  const close=()=>{tick();removeEventListener('message',onMsg);document.removeEventListener('visibilitychange',onVis);Object.entries(tr.acc).forEach(([t,sec])=>{if(sec>=2&&/^[a-z]{2,20}$/.test(t))push({k:'pom',t,s:Math.round(sec),src,id:tid||undefined})});d.remove();document.removeEventListener('keydown',esc)},esc=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc);d.querySelector('#pomx').onclick=close;d.onclick=e=>{if(e.target===d)close()}}
-function vPomoce(){M.innerHTML=`<div class="card"><h2>Pomoce dydaktyczne</h2><p class="mut" style="margin:0 0 10px">Interaktywne animacje do samodzielnego odkrywania. Te same narzędzia pojawiają się przy pasujących zadaniach jako „Pomoc dydaktyczna”.</p><div class="pgrid">${POM.map(o=>`<button class="ptile" data-pom="${o.id}" data-src="menu"><span class="e">${o.e}</span><b>${o.n}</b><span class="mut">${o.d}</span></button>`).join('')}</div></div>`}
+function vPomoce(){M.innerHTML=`<div class="card"><h2>Pomoce dydaktyczne</h2><p class="mut" style="margin:0 0 10px">Interaktywne animacje do samodzielnego odkrywania. Te same narzędzia pojawiają się przy pasujących zadaniach jako „Pomoc dydaktyczna”.</p><div class="pgrid">${POM.map(o=>`<button class="ptile" data-pom="${o.id}" data-src="menu" title="${o.d}"><span class="e">${o.e}</span>${pomIc(o.id)}<b>${o.n.replace(/ (\S) /g,' $1\u00a0').replace('Prawdopodobieństwo','Prawdopodo\u00adbieństwo')}</b><span class="mut">${o.d}</span></button>`).join('')}</div></div>`}
 // ---------- dobre rady i ciekawostki ----------
 function radaFor(t){const txt=(t.tresc||'')+' '+(t.wstep||'');const hit=r=>{const re=r.k?new RegExp(r.k,'i'):null;const byCode=t.wym_szczegolowe.some(c=>r.c.some(p=>c===p||c.replace(/^SP-/,'').split('.')[0]===p));return r.k?re.test(txt)&&(byCode||r.id==='tryg-wykres'):byCode};
  const R=RADY.filter(hit);return R.find(r=>r.k)||R[0]||null}
