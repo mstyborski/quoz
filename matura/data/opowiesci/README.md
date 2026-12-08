@@ -6,7 +6,7 @@ Myśl przewodnia właściciela: rozwiązanie z matematyki powinno się czytać j
 
 ## Plik i format
 
-Jeden plik na arkusz: `matura/data/opowiesci/<ID arkusza>.md`. Każde zadanie zaczyna się nagłówkiem `## <id zadania>` (np. `## PR-2025-05-6`, bliźniak `## PR-2025-05-6-B`). Tekst to Markdown ze wzorami KaTeX (`$…$` w tekście, `$$…$$` w osobnym wierszu). Skrypt `buduj.py` dołącza opowieści do plików `data/arkusze/<ID>.json`, sprawdza identyfikatory i wzory. Zadanie bez opowieści pokazuje jak dotąd sam zapis skrócony.
+Jeden plik na arkusz: `matura/data/opowiesci/<ID arkusza>.md`. Każde zadanie zaczyna się nagłówkiem `## <id zadania>` (np. `## PR-2025-05-6`, bliźniak `## PR-2025-05-6-B`). Tekst to Markdown ze wzorami KaTeX (`$…$` w tekście, `$$…$$` w osobnym wierszu). Skrypt `buduj.py` dołącza opowieści do plików `data/arkusze/<ID>.json`, sprawdza identyfikatory i wzory. Zadanie bez opowieści pokazuje jak dotąd sam zapis skrócony. Linia z samymi trzema łącznikami `---` (z pustym wierszem przed i po) oddziela kolejne fragmenty opowieści. Aplikacja pokazuje ją jako krótką, bladą kreskę i nieco większy odstęp: czytelnik czuje przejście do następnego etapu, choć nic nie przyciąga uwagi. Bez numerów kroków i bez słów „Krok 1”.
 
 ## Budowa opowieści
 
@@ -23,6 +23,7 @@ Jeden plik na arkusz: `matura/data/opowiesci/<ID arkusza>.md`. Każde zadanie za
 - Bez fabuły i bez ozdobnych metafor. Skojarzenia są mile widziane, gdy pomagają zrozumieć lub zapamiętać (symetria równań, reguła znaku przy potędze nieparzystej).
 - Bez sloganów i sztucznych przeciwstawień; komunikat opisuje matematykę, nie ocenia ucznia.
 - Polska typografia: cudzysłów „…”, półpauza –, przecinek dziesiętny `{,}` we wzorach, wymowa trudnych nazwisk w nawiasie: Viète [czyt. wiet].
+- Wzór wyświetlany musi zmieścić się na ekranie telefonu (około 300 px): jedna równość w wierszu, dłuższe przekształcenia w `aligned` z łamaniem `\\`.
 - Długość: zadanie zamknięte zwykle 80–200 słów, otwarte do około 400.
 
 Ogólne zasady języka Q Matury: `matura/data/podrecznik.md`, rozdział 10.1.

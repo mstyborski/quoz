@@ -156,6 +156,12 @@ with sync_playwright() as p:
     ok('Ola Testowa' in pg.inner_text('main'), 'uczeń zalogowany, ekran startowy')
     ok(pg.evaluate("[guessG('Ola Testowa'),guessG('Kuba Nowak'),guessG('Jan Kowal'),guessG('Noemi Lis')].join()") == 'f,m,m,f', 'forma gramatyczna zgadywana z imienia')
     ok(pg.evaluate("gx('Rozumiem, ale pomyliłem się')+'|'+gx('nie pominąłeś',false)+'|'+gx('nie zdałem',false)") == 'Rozumiem, ale pomyliłam się|nie pominęłaś|nie zdałem', 'formy żeńskie (cytaty w 1. osobie bez zmian)')
+    # opowieści: każdy wzór wyświetlany mieści się na wąskim telefonie (360 px)
+    pg.set_viewport_size({'width': 360, 'height': 800})
+    ov = pg.evaluate("""async()=>{const L=TASKS.filter(t=>t.op);await need(L.map(t=>t.id));const out=[],box=document.createElement('div');box.className='card';document.querySelector('main').appendChild(box);
+      for(const x of L){const t=byId[x.id];box.innerHTML=solHTML(t);rend(box);box.querySelectorAll('.opow .katex-display').forEach(e=>{if(e.scrollWidth>e.clientWidth+1)out.push(t.id)})}box.remove();return [L.length,out]}""")
+    pg.set_viewport_size({'width': 420, 'height': 900})
+    ok(ov[0] >= 6 and not ov[1], 'opowieści (%d): wzory mieszczą się na telefonie %s' % (ov[0], ov[1]))
     # zakreślacz w opowieści: zaznaczenie → kolor → zapis na urządzeniu → po ponownym otwarciu zakreślenie wraca
     hl = pg.evaluate("""async()=>{const t={id:'T-hl',opowiesc:'Mamy wykazać, że liczba $7^n$ dzieli się przez $19$. To kończy dowód.',rozwiazanie:'x'};
       const box=document.createElement('div');box.id='hlt';box.innerHTML=solHTML(t);document.querySelector('main').appendChild(box);rend(box);
