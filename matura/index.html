@@ -152,6 +152,22 @@ details{margin-top:8px} details.przypis{margin:10px 0;padding:8px 12px;border-le
 [data-theme=misa] .tile{border-radius:18px}
 [data-theme=misa] body:not(.font-a) :is(h1,h2){font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:700;letter-spacing:.005em}
 .qm-start{margin-top:8px;background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(243,215,154,.7);border-radius:999px;padding:8px 14px;font:inherit;font-size:.95em;min-height:44px;cursor:pointer}
+.atl{--ppb:#e4f3ea;--ppl:#c5e3d1;--ppt:#24593f;--prb:#ede7f8;--prl:#d6cbef;--prt:#46377a;position:relative;padding-left:16px}
+.atl:before{content:"";position:absolute;left:4px;top:10px;bottom:14px;width:2px;background:var(--line);border-radius:1px}
+.atl .ay{position:relative;font-weight:800;font-size:1.05em;margin:14px 0 6px;color:var(--ink)}.atl .ay:first-child{margin-top:2px}
+.atl .ay:before{content:"";position:absolute;left:-16px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--acc)}
+.atl .as{position:relative;display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px;align-items:start;margin:0 0 10px}
+.atl .as:before{content:"";position:absolute;left:-14px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--card);border:2px solid var(--mut);box-sizing:content-box}
+.atl .am{padding-top:9px;font-weight:600;font-size:.92em;line-height:1.2;color:var(--acc)}.atl .am small{display:block;font-weight:400;font-size:.8em;color:var(--mut);margin-top:2px}
+.atl .at{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;gap:8px}.atl .ak.pp{grid-column:1}.atl .ak.pr{grid-column:2}.atl.one .at{grid-template-columns:1fr}.atl.one .ak{grid-column:1}
+.atl .ak{min-height:56px;min-width:0;padding:8px 10px;hyphens:manual;border-radius:14px;border:1.5px solid var(--ppl);background:var(--ppb);color:var(--ppt);font:inherit;font-weight:600;font-size:.9em;line-height:1.2;text-align:left;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.atl .ak.pr{border-color:var(--prl);background:var(--prb);color:var(--prt)}
+.atl .ak small{display:block;font-weight:400;font-size:.8em;opacity:.85;margin-top:2px}
+.atl .ak:hover{box-shadow:0 3px 10px rgba(0,0,0,.08)}.atl .ak:active{transform:scale(.97)}.atl .ak:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[data-theme=noc] .atl{--ppb:#1a3328;--ppl:#2e5845;--ppt:#bfe9d1;--prb:#272340;--prl:#463d6e;--prt:#dcd2f7}
+[data-theme=misa] .atl{--ppb:#e6f0ea;--ppl:#c7ddd2;--ppt:#245f5b;--prb:#f7e7df;--prl:#ebcdbf;--prt:#7e3730}
+[data-theme=misa] .atl .ak{border-radius:18px}[data-theme=misa] .atl .ay{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+@media (max-width:360px){.atl .as{grid-template-columns:74px minmax(0,1fr)}.atl .ak{padding:8px 9px;font-size:.88em}}
 .tln{position:relative;margin:8px 0 0;padding-left:26px}.tln:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
 .tln .ev{position:relative;margin:0 0 14px}.tln .ev:last-child{margin-bottom:0}.tln .ev:before{content:"";position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2.5px solid var(--acc);box-sizing:border-box}
 .tln .ev.now:before{background:var(--acc)}.tln .ev.done:before{background:var(--ok);border-color:var(--ok)}.tln .ev.big:before{width:16px;height:16px;left:-24px;top:3px;background:var(--warn);border-color:var(--warn)}.tln .ev.alert:before{border-color:var(--no)}.tln .ev.quiet:before{border-color:var(--line)}
@@ -576,13 +592,22 @@ function slipSheet(cb){const d=document.createElement('div');d.className='sheet'
  H.addEventListener('pointerdown',down);H.addEventListener('pointerup',up);H.addEventListener('pointerleave',up);H.addEventListener('pointercancel',up);
  H.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!t0){down(e)}});H.addEventListener('keyup',up);
  d.querySelector('#slno').onclick=()=>fin(null);d.onclick=e=>{if(e.target===d)fin(null)}}
+// oś czasu arkuszy: rok → sesja (miesiąc) → kafelki poziomów
+function arkTL(ark){const ses={},rodz=n=>/diagnost/i.test(n)?'diagnostyczna':/próbn/i.test(n)?'próbna':/poprawk/i.test(n)?'poprawkowa':'';
+ ark.forEach(a=>{const[,r,m0]=a.id.split('-'),m=m0.replace(/[SX]$/,''),k=r+'-'+(m==='P'?'00':m);(ses[k]=ses[k]||{r,m,rodz:rodz(a.nazwa||''),a:[]}).a.push(a)});
+ let y='',h=`<div class="atl${ark.some(a=>a.poziom==='PR')?'':' one'}">`;
+ Object.keys(ses).sort().reverse().forEach(k=>{const z=ses[k];if(z.r!==y){y=z.r;h+=`<div class="ay">${y}</div>`}
+  z.a.sort((p,q)=>(p.poziom>q.poziom)-(p.poziom<q.poziom)||(/[SX]$/.test(p.id))-(/[SX]$/.test(q.id)));
+  h+=`<div class="as"><div class="am">${z.m==='P'?'arkusz<small>przykładowy</small>':MS[z.m]||z.m}${z.rodz?`<small>${z.rodz}</small>`:''}</div><div class="at">${z.a.map(a=>{const f=/S$/.test(a.id)?'formuła 2015':/X$/.test(a.id)?'arkusz II':'';
+   return `<button class="ak ${a.poziom==='PR'?'pr':'pp'}" data-ark="${a.id}" title="${(a.nazwa||'')} · 180 minut">poziom ${a.poziom==='PR'?'rozszerzony':'podstawowy'}${f?`<small>${f}</small>`:''}</button>`}).join('')}</div></div>`});
+ return h+'</div>'}
 function vCwicz(){const prOK=LVL()==='PR',ark=ARKS.filter(a=>a.poziom==='PP'||prOK);
- let h=`<div class="card"><h2>Ćwicz</h2><div class="row"><button class="btn" id="w">Słabe strony (5)</button>${ark.map(a=>`<button class="btn sec" data-ark="${a.id}">Cały arkusz ${a.poziom==='PR'?'PR ':''}${arkN(a.id)} (180 min)</button>`).join('')}</div></div>
+ let h=`<div class="card"><h2>Ćwicz</h2><div class="row"><button class="btn" id="w">Słabe strony (5)</button></div></div>${ark.length?`<div class="card"><h2>Arkusze maturalne</h2>${arkTL(ark)}</div>`:''}
  <div class="card"><h2>Czego chcesz poćwiczyć?</h2><input id="tq" placeholder="np. twierdzenie sinusów, logarytmy, ciąg geometryczny, okrąg…" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--ink)"><div id="tl" class="chips"></div><div id="tw" class="mut" style="margin-top:8px"></div></div>`;
  if(!prOK)h+=`<div class="card"><h2>Zmierz się z poziomem rozszerzonym</h2><p class="mut">Dla chętnych: zadanie z matury rozszerzonej. Nie wpływa na Twoją prognozę z poziomu podstawowego.</p><button class="btn sec" id="prc">Wyzwanie PR – 1 zadanie</button></div>`;
  h+=`<div class="card"><h2>Wybierz dział</h2><div class="map">`;
  Object.entries(DZ).forEach(([k,v])=>{const ts=MYT().filter(t=>t.wym_szczegolowe.some(c=>c.split('.')[0]===k));if(ts.length)h+=`<button class="tile" data-dz="${k}" style="cursor:pointer;text-align:left;font:inherit;color:inherit"><b>${v}</b><span class="mut">${ts.length} zad.</span></button>`});
- M.innerHTML=h+'</div></div>';document.getElementById('w').onclick=()=>session(pick(5),'Słabe strony');M.querySelectorAll('[data-ark]').forEach(b=>b.onclick=()=>session(TASKS.filter(t=>CKE(t)&&t.arkusz===b.dataset.ark),'Arkusz '+arkN(b.dataset.ark)));
+ M.innerHTML=h+'</div></div>';document.getElementById('w').onclick=()=>session(pick(5),'Słabe strony');M.querySelectorAll('[data-ark]').forEach(b=>b.onclick=()=>session(TASKS.filter(t=>CKE(t)&&t.arkusz===b.dataset.ark),'Arkusz '+arkN(b.dataset.ark)+' · poziom '+(b.dataset.ark.startsWith('PR')?'rozszerzony':'podstawowy')));
  M.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>session(pick(10,{ids:MYT().filter(t=>t.wym_szczegolowe.some(c=>c.split('.')[0]===b.dataset.dz)).map(t=>t.id)}),DZ[b.dataset.dz]));
  const pc=document.getElementById('prc');if(pc)pc.onclick=()=>session(pick(1,{ids:TASKS.filter(t=>t.poziom==='PR'&&CKE(t)).map(t=>t.id)}),'Wyzwanie PR');
  const q=document.getElementById('tq'),draw=()=>{const v=q.value.trim().toLowerCase();const L=topicList(v);document.getElementById('tl').innerHTML=L.slice(0,v?30:40).map(o=>`<button class="chip" data-tp="${o.id}">${o.n} <span class="mut">(${o.ids.length})</span></button>`).join('')||'<span class="mut">Nic nie znalazłem – spróbuj innego słowa albo wybierz dział poniżej.</span>';

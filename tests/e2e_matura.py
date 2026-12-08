@@ -263,6 +263,11 @@ with sync_playwright() as p:
     ok(any(r[1] == 'PP-2025-05-1' and r[3] == 'Rozumiem, pomyłka' and r[4] == 'rachunek' for r in sheet('Zgłoszenia')[1:]), 'pomyłka zapisana na serwerze z rodzajem')
     # --- wzory, tematy, wyzwanie PR, wylogowanie ucznia ---
     pg.goto(BASE + '/matura/'); pg.wait_for_selector('[data-q="1"]'); pg.wait_for_timeout(600)
+    pg.evaluate("go('cwicz')")
+    at = pg.evaluate("[document.querySelectorAll('.atl .ak.pp').length,document.querySelectorAll('.atl .ak.pr').length,document.querySelectorAll('.atl .ay').length,document.querySelector('main').innerText.includes('Cały arkusz'),document.querySelector('.atl .ak.pp').innerText.split('\\n')[0]]")
+    ok(at[0] >= 5 and at[1] == 0 and at[2] >= 2 and not at[3] and at[4] == 'poziom podstawowy', 'Ćwicz: arkusze na osi czasu jako kafelki poziomów, uczeń PP bez kafelków PR %s' % at)
+    pg.click('.atl .ak[data-ark="PP-2025-05"]'); pg.wait_for_selector('#tc')
+    ok(pg.evaluate("SES.list.length>0&&SES.list.every(t=>t.arkusz==='PP-2025-05')"), 'kafelek arkusza otwiera zadania tego arkusza')
     pg.evaluate("go('cwicz')"); pg.fill('#tq', 'sinus'); pg.wait_for_timeout(200)
     ok(pg.locator('[data-tp="sinusow"]').count() == 1 and pg.locator('[data-wz]').count() >= 1, 'wyszukiwarka tematów znajduje „twierdzenie sinusów” i hasło we wzorach')
     pg.click('[data-tp="sinusow"]'); pg.wait_for_selector('#tc')
