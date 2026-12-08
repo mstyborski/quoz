@@ -39,6 +39,9 @@ class Sheet {
   }
   appendRow(v) { this.put(this.getLastRow() + 1, 1, ''); this.getRange(this.getLastRow() + 1, 1, 1, v.length).setValues([v]); return this; }
   deleteRow(r) { this.d.splice(r - 1, 1); return this; }
+  deleteRows(r, n) { this.d.splice(r - 1, n); return this; }
+  getMaxRows() { return this.d.length; }
+  insertRowsAfter(r, n) { this.d.splice(r, 0, ...Array.from({ length: n }, () => [])); return this; }
   insertRowAfter(r) { this.d.splice(r, 0, []); return this; }
   setFrozenRows() { return this; }
   setName(n) { this.name = n; return this; }

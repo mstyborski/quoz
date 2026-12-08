@@ -41,6 +41,8 @@ Zdarzenia czekają w kolejce w przeglądarce i są wysyłane paczkami z identyfi
 
 Lista uczniów z liczbą prób i otwartych zgłoszeń, dodawanie uczniów, blokada, domyślna data lekcji i wielkość puli. Raport ucznia: sygnały diagnostyczne (kalibracja, tempo, drabinka podpowiedzi, powtarzający się błąd, retencja, transfer, unikanie) z interpretacją i propozycją interwencji, agenda zgłoszeń według priorytetu z kartą przygotowania merytorycznego dla każdego wymagania, ustawienie daty lekcji i nowej puli, oznaczanie zgłoszeń jako omówione. Karta „Pomiar”: umiejętność θ z modelu Rascha z błędem standardowym, zakres prognozy 80%, szansa na ≥ 30% (tylko dla prowadzącego), zaległe powtórki, kalibracja pewności (krzywa, miara Briera, indeks pewności).
 
+Karta „Dane ucznia” na końcu raportu: pobranie wszystkich danych ucznia w pliku JSON (prawo dostępu do danych) i usunięcie ucznia (prawo do usunięcia danych). Usunięcie wymaga wpisania kodu ucznia i kasuje jego wiersze z kart Uczniowie, Próby, Zgłoszenia, Zdarzenia, Pomoce i Spotkania; anonimowa Ankieta zostaje. Nauczyciel usuwa tylko swoich uczniów, co sprawdza serwer. Dane pozostają jeszcze w cotygodniowych kopiach zapasowych, dopóki te nie zostaną zastąpione nowszymi (8 tygodni).
+
 ## Metodologia
 
 `matura/data/podrecznik.md` to podręcznik metodologiczny prowadzącego (zakładka „Podręcznik” w panelu): diagnoza zadanie po zadaniu (analityka uczenia się) i katalog sygnałów, kalibracja pewności, model pomiaru Rascha, dobór zadań w strefie najbliższego rozwoju, powtórki rozłożone (2/5/12 dni), interwencje, etyka danych, plan badawczy i bibliografia. Bloki `:::uczen <id>` … `:::` są jednocześnie treścią zakładki ucznia „Metoda” (jedno źródło); prowadzący widzi je w ramce i ma podgląd zakładki ucznia.
