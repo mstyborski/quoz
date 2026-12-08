@@ -191,6 +191,10 @@ Zadanie za $n$ punktów traktujemy jako $n$ niezależnych prób o tej samej trud
 
 Podpowiedź zmniejsza wartość dowodową wyniku. Punkty uzyskane po $h$ podpowiedziach liczymy z wagą $\max(0{,}4;\ 1-0{,}3h)$. Do pomiaru wchodzi ostatnia próba danego zadania, bo opisuje bieżący stan wiedzy.
 
+Wagę wyniku zmienia też sposób, w jaki zadanie trafiło do ucznia. Arkusz rozwiązywany w całości i po kolei (próba generalna albo część ścieżki arkuszy) ma wagę 1, bo uczeń nie wybiera zadań i dostaje pełny przekrój działów. Zadania wybrane z arkusza samodzielnie mają wagę $0{,}5$: uczniowie sięgają zwykle po to, co znają i lubią, więc taki wynik przeszacowuje umiejętność. Zadanie rozwiązane dopiero po przeczytaniu opowieści ma wagę $0{,}25$. Mniejsza waga zmniejsza informację Fishera, więc zakres prognozy się poszerza. Uczeń widzi to wprost: w oknie arkusza („z połową wagi”), w nagłówku sesji ćwiczeniowej i na ekranie startowym, gdy co najmniej jedna czwarta punktów w pomiarze pochodzi z wyboru. Tryb próby zapisuje się na serwerze w kolumnie „Tryb” arkusza „Próby”.
+
+**Ścieżka arkuszy.** Uczeń sam deklaruje, ile pełnych arkuszy rozwiąże do wybranego dnia, w częściach po około 45 minut albo w całości (180 minut), i w które dni tygodnia chce pracować. Aplikacja wybiera arkusze jeszcze nierozwiązane (najpierw formuła 2023, nowsze, sesje majowe) i rozkłada części równomiernie na dni pracy. Gdy część czeka dłużej niż do swojego dnia, aplikacja nie upomina, tylko proponuje nadrobienie jednej części albo nowy rozkład od jutra. Przycisk „Dziś nie dam rady” przesuwa dzisiejszą część, a uczeń dostaje dobre słowo i jedną praktyczną wskazówkę. Po wykonaniu planu tygodnia aplikacja zachęca do swobodnego ćwiczenia, lektury opowieści i quizu. Ścieżka jest zapisana w ustawieniach ucznia.
+
 ### 5.4. Estymacja
 
 Umiejętność szacujemy metodą maksymalnego prawdopodobieństwa a posteriori (MAP) z rozkładem a priori $\theta\sim N(0;\ \tau^2)$, $\tau=1{,}2$. Rozkład a priori stabilizuje oszacowanie przy kilku zadaniach i ściąga je ku przeciętnej, dopóki dane nie mówią inaczej. Maksymalizujemy
@@ -222,6 +226,8 @@ gdzie $\theta_{30}$ wyznacza się metodą bisekcji. Tej liczby **nie pokazujemy 
 Prognoza na ekranie startowym szacuje, jaki wynik prawdopodobnie uzyskasz na maturze przy obecnym stanie wiedzy. Opiera się na Twoich rozwiązaniach i na danych CKE o tym, jaki odsetek maturzystów rozwiązał każde zadanie. Rozwiązanie zadania, z którym rocznik miał kłopot, podnosi prognozę bardziej niż rozwiązanie zadania łatwego.
 
 Pod prognozą widzisz **prawdopodobny zakres**, np. „52–64%”. Po kilku zadaniach jest on szeroki, bo danych jest jeszcze mało. Każde kolejne zadanie go zawęża. Zakres liczymy za pomocą **modelu Rascha** [czyt. rasz]. Modele z tej samej rodziny stosuje się w badaniach międzynarodowych, takich jak PISA.
+
+Najwięcej o Twoim przygotowaniu mówią arkusze rozwiązywane w całości i po kolei, bo wtedy, tak jak na maturze, nie wybierasz zadań. Zadania wybrane z arkusza samodzielnie liczą się do prognozy z połową wagi, bo wszyscy chętniej sięgamy po to, co już znamy. Zadanie rozwiązane po przeczytaniu opowieści liczy się w jednej czwartej. Takie ćwiczenie jest bardzo cenne dla nauki, tylko mniej mówi o wyniku w maju, dlatego zakres prognozy robi się wtedy szerszy.
 
 Prognoza opisuje stan na dziś i zmienia się razem z Twoją pracą.
 :::

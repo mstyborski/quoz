@@ -11,7 +11,9 @@
 var SET = 'Sterowanie', USERS = 'Uczniowie', ATT = 'Próby', FEEL = 'Zgłoszenia', EV = 'Zdarzenia', TCH = 'Nauczyciele', MEET = 'Spotkania', POMS = 'Pomoce', ANK = 'Ankieta';
 var UHEAD = ['Kod', 'Imię i nazwisko', 'Poziom', 'Tryb', 'Aktywny', 'E-mail Google (na później)', 'Utworzono', 'Ostatnia aktywność', 'Data lekcji (puste = domyślna)', 'Pula (nie edytuj)', 'Pula od', 'Ustawienia (nie edytuj)', 'Uwagi', 'Nauczyciel (login; puste = właściciel)', 'Widzi spotkania (TAK/NIE)'];
 var THEAD = ['Login', 'Imię i nazwisko', 'PIN', 'Aktywny', 'E-mail', 'Utworzono', 'Ostatnie logowanie', 'Data lekcji (domyślna)', 'Liczba zadań w puli', 'Uwagi'];
-var AHEAD = ['Kod', 'Zadanie', 'Data', 'Znacznik czasu', 'Punkty', 'Maks.', 'Czas rozwiązywania (s)', 'Podpowiedzi', 'Wykryty błąd', 'Id (nie zmieniaj)', 'Pewność (1–3)'];
+var AHEAD = ['Kod', 'Zadanie', 'Data', 'Znacznik czasu', 'Punkty', 'Maks.', 'Czas rozwiązywania (s)', 'Podpowiedzi', 'Wykryty błąd', 'Id (nie zmieniaj)', 'Pewność (1–3)', 'Tryb'];
+// tryb próby: cały arkusz po kolei (pełna waga w prognozie), zadania wybrane przez ucznia, zadanie rozwiązane po przeczytaniu opowieści
+var TRYB = { a: 'arkusz po kolei', w: 'wybór ucznia', r: 'po opowieści' };
 // Pewność dopisana za kolumną Id (zgodność ze starszymi arkuszami): 1 = zgaduję, 2 = raczej tak, 3 = na pewno, puste = nie pytano
 var AUID = 9;
 var FHEAD = ['Kod', 'Zadanie', 'Data', 'Odczucie', 'Powody', 'Notatka ucznia', 'Punkty', 'Maks.', 'Wykryty błąd', 'Omówione', 'Id (nie zmieniaj)'];
@@ -68,7 +70,7 @@ function ensure_() {
     [[USERS, UHEAD], [ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [TCH, THEAD], [MEET, MHEAD], [POMS, PHEAD], [ANK, ANKHEAD]].forEach(function (x) {
       if (!sh_(x[0])) { s = ss.insertSheet(x[0]); s.getRange(1, 1, 1, x[1].length).setValues(qsecRows_([x[1]])); s.setFrozenRows(1); }
     });
-    // starsze arkusze: dopisz brakujące nagłówki nowych kolumn (nauczyciel, pewność, widoczność i ustalanie spotkań)
+    // starsze arkusze: dopisz brakujące nagłówki nowych kolumn (nauczyciel, pewność, tryb próby, widoczność i ustalanie spotkań)
     [[USERS, UHEAD], [ATT, AHEAD], [MEET, MHEAD]].forEach(function (x) {
       var g = sh_(x[0]).getRange(1, 1, 1, x[1].length), v = g.getValues()[0];
       if (v.some(function (c) { return !c; })) g.setValues(qsecRows_([x[1].map(function (h, i) { return v[i] || h; })]));
@@ -130,7 +132,7 @@ function state_(u, c) {
   rows_(ATT, AHEAD, u.key).forEach(function (r) {
     var id = tid_(r[1]); if (!id) return;
     var d = day_(r[2]); days[d] = 1;
-    (attempts[id] = attempts[id] || []).push({ p: Number(r[4]) || 0, d: d, ts: Number(r[3]) || 0, dt: Number(r[6]) || null, h: Number(r[7]) || 0, diag: String(r[8] || '') || null, c: Number(r[10]) || 0 });
+    (attempts[id] = attempts[id] || []).push({ p: Number(r[4]) || 0, d: d, ts: Number(r[3]) || 0, dt: Number(r[6]) || null, h: Number(r[7]) || 0, diag: String(r[8] || '') || null, c: Number(r[10]) || 0, tr: Object.keys(TRYB).filter(function (k) { return TRYB[k] === r[11]; })[0] || null });
   });
   Object.keys(attempts).forEach(function (k) { attempts[k].sort(function (a, b) { return a.ts - b.ts; }); });
   rows_(FEEL, FHEAD, u.key).forEach(function (r) {
@@ -166,7 +168,7 @@ function sync_(d, c) {
       var uid = clean_(it.uid, 40), id = tid_(it.id), day = day_(it.d) || today;
       if (!uid || seen[uid]) return;
       if (it.k === 'attempt' && id) {
-        A.push([u.code, id, day, Number(it.ts) || now.getTime(), Math.max(0, Number(it.p) || 0), Math.max(1, Number(it.pkt) || 1), Number(it.dt) || '', Math.max(0, Math.min(3, Number(it.h) || 0)), clean_(it.diag, 300), uid, Math.max(0, Math.min(3, Math.round(Number(it.c) || 0))) || '']);
+        A.push([u.code, id, day, Number(it.ts) || now.getTime(), Math.max(0, Number(it.p) || 0), Math.max(1, Number(it.pkt) || 1), Number(it.dt) || '', Math.max(0, Math.min(3, Number(it.h) || 0)), clean_(it.diag, 300), uid, Math.max(0, Math.min(3, Math.round(Number(it.c) || 0))) || '', (TRYB.hasOwnProperty(String(it.tr)) ? TRYB[it.tr] : '')]);
       } else if (it.k === 'feel' && id && FEELS[it.f]) {
         var row = [u.code, id, day, FEELS[it.f], (it.r || []).map(function (x) { return clean_(x, 20); }).join('; '), clean_(it.note, 300), Number(it.p) || 0, Math.max(1, Number(it.pkt) || 1), clean_(it.diag, 300), 'NIE', uid];
         var old = frows.filter(function (r) { return tid_(r[1]) === id; })[0];
