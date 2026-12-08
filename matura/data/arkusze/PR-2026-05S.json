@@ -661,6 +661,688 @@
    ],
    "rozwiazanie": "$P'(x)=\\dfrac{6x^2(x^2-16)-4x^4}{(x^2-16)^2}=\\dfrac{2x^2(x^2-48)}{(x^2-16)^2}$. W $(4,10\\rangle$: $P'<0$ dla $x<4\\sqrt3$, $P'>0$ dla $x>4\\sqrt3$ – minimum w $x=4\\sqrt3$. $P(4\\sqrt3)=\\dfrac{2\\cdot192\\sqrt3}{32}=12\\sqrt3$ m².",
    "latwosc_est": 0.43
+  },
+  {
+   "id": "PR-2026-05S-1-B",
+   "blizniak_od": "PR-2026-05S-1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 1 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=x^2-3$. W układzie współrzędnych $(x,y)$ styczna do wykresu tej funkcji w punkcie $(1,-2)$ przecina oś $Ox$ w punkcie",
+   "opcje": {
+    "A": "$(-2,0)$",
+    "B": "$(1,0)$",
+    "C": "$(2,0)$",
+    "D": "$(3,0)$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Styczna ma równanie $y=2x-4$; wynik $-2$ to błąd znaku przy rozwiązywaniu równania $2x-4=0$.",
+    "B": "To rzut punktu styczności na oś $Ox$, a nie punkt przecięcia stycznej z tą osią.",
+    "D": "Współczynnik kierunkowy stycznej to $f'(1)=2$, a nie $1$."
+   },
+   "hint": [
+    "Współczynnik kierunkowy stycznej w $x_0$ to $f'(x_0)$.",
+    "$f'(x)=2x$; styczna: $y=f'(1)(x-1)-2$."
+   ],
+   "rozwiazanie": "$f'(1)=2$, styczna $y=2(x-1)-2=2x-4$; dla $y=0$: $x=2$, więc punkt $(2,0)$.",
+   "opowiesc": "Mamy znaleźć punkt, w którym styczna do paraboli $y=x^2-3$ w punkcie $(1,-2)$ przecina oś $Ox$. Potrzebujemy równania stycznej, a do niego współczynnika kierunkowego, który daje pochodna.\n\nPochodna funkcji to $f'(x)=2x$, więc $f'(1)=2$. Styczna przechodzi przez punkt $(1,-2)$ i ma współczynnik kierunkowy $2$:\n$$y=2(x-1)-2=2x-4.$$\nPunkt przecięcia z osią $Ox$ ma drugą współrzędną równą zeru. Z równania $2x-4=0$ dostajemy $x=2$.\n\nStyczna przecina oś $Ox$ w punkcie $(2,0)$, czyli poprawna jest odpowiedź C. Łatwo pomylić ten punkt z punktem $(1,0)$, leżącym tuż pod punktem styczności, ale styczna jest nachylona i trafia w oś dalej."
+  },
+  {
+   "id": "PR-2026-05S-2-B",
+   "blizniak_od": "PR-2026-05S-2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 2 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "VI.R1",
+    "VI.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Iloraz tego ciągu jest równy $\\left(-\\frac12\\right)$, a suma wszystkich wyrazów tego ciągu jest równa $4$.\n\nPierwszy wyraz tego ciągu jest równy",
+   "opcje": {
+    "A": "$2$",
+    "B": "$\\tfrac83$",
+    "C": "$6$",
+    "D": "$(-2)$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Przyjęto $1-q=\\tfrac12$, a tymczasem $1-\\left(-\\tfrac12\\right)=\\tfrac32$.",
+    "B": "Podzielono przez $1-q$ zamiast pomnożyć: $a_1=S(1-q)$.",
+    "D": "Pomnożono sumę przez iloraz $q$ zamiast przez $1-q$."
+   },
+   "hint": [
+    "Suma szeregu geometrycznego ($|q|<1$): $S=\\dfrac{a_1}{1-q}$.",
+    "$1-q=1+\\tfrac12=\\tfrac32$."
+   ],
+   "rozwiazanie": "$4=\\dfrac{a_1}{3/2}\\Rightarrow a_1=4\\cdot\\tfrac32=6$.",
+   "opowiesc": "Mamy znaleźć pierwszy wyraz ciągu geometrycznego, gdy znamy iloraz i sumę wszystkich wyrazów. Wzór na sumę łączy te trzy wielkości, więc wystarczy go odwrócić.\n\nIloraz $q=-\\frac12$ spełnia warunek $|q|<1$, dlatego suma istnieje i jest równa $S=\\frac{a_1}{1-q}$. Mianownik to $1-\\left(-\\frac12\\right)=\\frac32$, więc\n$$4=\\frac{a_1}{\\frac32},\\qquad a_1=4\\cdot\\frac32=6.$$\n\nPierwszy wyraz jest równy $6$, czyli poprawna jest odpowiedź C. Najczęstszy błąd to zgubienie minusa przy ilorazie: wtedy mianownik wynosi $\\frac12$, a wynik $2$. Ciąg $6,\\,-3,\\,\\frac32,\\,\\dots$ pokazuje, dlaczego suma jest mniejsza od pierwszego wyrazu: co drugi wyraz ją zmniejsza."
+  },
+  {
+   "id": "PR-2026-05S-3-B",
+   "blizniak_od": "PR-2026-05S-3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 3 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "III.R4",
+    "II.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Najmniejszą liczbą naturalną $n$ spełniającą nierówność\n$$\\left|\\frac{3n+1}{2n-1}-\\frac32\\right|<\\frac{1}{50}$$\njest",
+   "opcje": {
+    "A": "$14$",
+    "B": "$63$",
+    "C": "$64$",
+    "D": "$126$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Zgubiono licznik: różnica jest równa $\\tfrac{5}{2(2n-1)}$, a nie $\\tfrac{1}{2(2n-1)}$.",
+    "B": "Dla $n=63$: $4n-2=250$, a nierówność jest ostra, więc nie zachodzi.",
+    "D": "Zgubiono czynnik $2$ w mianowniku: różnica to $\\tfrac{5}{2(2n-1)}$."
+   },
+   "hint": [
+    "Sprowadź różnicę do wspólnego mianownika: wyjdzie $\\dfrac{5}{2(2n-1)}$.",
+    "$\\dfrac{5}{4n-2}<\\dfrac1{50}\\Leftrightarrow4n-2>250$."
+   ],
+   "rozwiazanie": "$\\left|\\dfrac{2(3n+1)-3(2n-1)}{2(2n-1)}\\right|=\\dfrac{5}{4n-2}<\\dfrac1{50}\\Leftrightarrow4n>252\\Leftrightarrow n>63$. Najmniejsza: $n=64$.",
+   "opowiesc": "Mamy znaleźć najmniejszą liczbę naturalną $n$, dla której ułamek $\\frac{3n+1}{2n-1}$ różni się od $\\frac32$ o mniej niż $\\frac1{50}$. Najpierw obliczymy tę różnicę, potem rozwiążemy prostą nierówność.\n\nSprowadzamy różnicę do wspólnego mianownika:\n$$\\begin{aligned}\\frac{3n+1}{2n-1}-\\frac32&=\\frac{2(3n+1)-3(2n-1)}{2(2n-1)}\\\\&=\\frac{5}{4n-2}.\\end{aligned}$$\nDla liczb naturalnych ten ułamek jest dodatni, więc wartość bezwzględną możemy pominąć. Nierówność $\\frac{5}{4n-2}<\\frac1{50}$ jest równoważna nierówności $4n-2>250$, czyli $n>63$.\n\nNajmniejszą taką liczbą jest $64$, czyli poprawna jest odpowiedź C. Liczba $63$ nie wystarcza, bo dla niej różnica jest równa dokładnie $\\frac1{50}$, a nierówność jest ostra."
+  },
+  {
+   "id": "PR-2026-05S-4-B",
+   "blizniak_od": "PR-2026-05S-4",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 4 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "4",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Liczby $x$ oraz $y$ są takimi dodatnimi liczbami rzeczywistymi, że $x\\cdot y\\ne1$ i $x\\ne1$ oraz $\\log_{x\\cdot y}y=2027$.\n\nLiczba $\\log_x(x\\cdot y)$ jest równa",
+   "opcje": {
+    "A": "$(-2026)$",
+    "B": "$\\tfrac1{2026}$",
+    "C": "$\\left(-\\tfrac1{2026}\\right)$",
+    "D": "$2026$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Odwrócony wynik: $\\log_x(xy)=\\tfrac{1}{\\log_{xy}x}$, a $\\log_{xy}x=1-2027$.",
+    "B": "Znak: $\\log_{xy}x=1-2027=-2026<0$.",
+    "D": "$\\log_{xy}x+\\log_{xy}y=1$, więc $\\log_{xy}x=-2026$, a szukana liczba to odwrotność tej wartości."
+   },
+   "hint": [
+    "$\\log_{xy}x+\\log_{xy}y=\\log_{xy}(xy)=1$.",
+    "$\\log_x(xy)=\\dfrac{1}{\\log_{xy}x}$."
+   ],
+   "rozwiazanie": "$\\log_{xy}x=1-2027=-2026$, więc $\\log_x(xy)=\\dfrac{1}{-2026}$.",
+   "opowiesc": "Mamy obliczyć $\\log_x(xy)$, znając $\\log_{xy}y$. Oba logarytmy łączy jedna obserwacja: logarytmy liczb $x$ i $y$ przy podstawie $xy$ sumują się do jedynki.\n\nRzeczywiście, $\\log_{xy}x+\\log_{xy}y=\\log_{xy}(xy)=1$. Skoro $\\log_{xy}y=2027$, to\n$$\\log_{xy}x=1-2027=-2026.$$\nSzukany logarytm ma podstawę i liczbę logarytmowaną zamienione miejscami, więc jest odwrotnością tej wartości:\n$$\\log_x(xy)=\\frac{1}{\\log_{xy}x}=-\\frac{1}{2026}.$$\n\nPoprawna jest odpowiedź C. Warto pamiętać, że zamiana miejscami podstawy i liczby logarytmowanej daje odwrotność, a nie liczbę przeciwną."
+  },
+  {
+   "id": "PR-2026-05S-5-B",
+   "blizniak_od": "PR-2026-05S-5",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 5 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "VI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "5",
+   "typ": "krotka",
+   "pkt": 2,
+   "tresc": "Ciąg $(a_n)$ jest określony wzorem rekurencyjnym\n$$\\begin{cases}a_1=\\sqrt3\\\\ a_{n+1}=\\dfrac{6}{a_n}\\end{cases}\\quad\\text{dla każdej liczby naturalnej } n\\ge1.$$\n**Oblicz piętnasty wyraz tego ciągu.** Wpisz kolejno pierwszą, drugą oraz trzecią cyfrę po przecinku nieskończonego rozwinięcia dziesiętnego otrzymanego wyniku.",
+   "luki": [
+    {
+     "etykieta": "Trzy cyfry po przecinku:",
+     "odpowiedz": "732",
+     "akceptowane": [
+      "732",
+      "1,732"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "464": "To cyfry liczby $2\\sqrt3\\approx3{,}464$, czyli wyrazów o numerach parzystych; $a_{15}$ ma numer nieparzysty.",
+     "3,464": "Sprawdź: wyrazy o numerach nieparzystych są równe $\\sqrt3$."
+    }
+   },
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne cyfry: $7$, $3$, $2$ ($a_{15}=\\sqrt3\\approx1{,}732$)."
+    }
+   ],
+   "hint": [
+    "Oblicz kilka pierwszych wyrazów: $a_2=\\tfrac{6}{\\sqrt3}=2\\sqrt3$, $a_3=\\ldots$",
+    "Ciąg jest okresowy: wyrazy o numerach nieparzystych są równe $\\sqrt3$, o parzystych $2\\sqrt3$."
+   ],
+   "rozwiazanie": "$a_1=\\sqrt3$, $a_2=2\\sqrt3$, $a_3=\\sqrt3$, … – wyrazy o numerach nieparzystych są równe $\\sqrt3\\approx1{,}7320$. Cyfry: $7$, $3$, $2$.",
+   "opowiesc": "Mamy obliczyć piętnasty wyraz ciągu określonego rekurencyjnie. Liczenie czternastu kolejnych kroków byłoby żmudne, dlatego obliczymy kilka pierwszych wyrazów i poszukamy regularności.\n\nMamy $a_1=\\sqrt3$ oraz $a_2=\\frac{6}{\\sqrt3}=2\\sqrt3$. Następnie $a_3=\\frac{6}{2\\sqrt3}=\\frac{3}{\\sqrt3}=\\sqrt3$, czyli wracamy do początku. Każdy kolejny wyraz powstaje z poprzedniego przez dzielenie liczby $6$, więc dwa kroki z rzędu prowadzą do punktu wyjścia:\n$$a_{n+2}=\\frac{6}{a_{n+1}}=\\frac{6}{6/a_n}=a_n.$$\nWyrazy o numerach nieparzystych są równe $\\sqrt3$, a o numerach parzystych $2\\sqrt3$.\n\nLiczba $15$ jest nieparzysta, więc $a_{15}=\\sqrt3\\approx1{,}7320$. Pierwsze trzy cyfry po przecinku to $7$, $3$, $2$."
+  },
+  {
+   "id": "PR-2026-05S-6-B",
+   "blizniak_od": "PR-2026-05S-6",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 6 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.1",
+    "XI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Ze zbioru siedmiu liczb $\\{1,2,3,4,5,6,7\\}$ losujemy bez zwracania siedem razy po jednej liczbie. Wylosowane liczby ustawiamy w ciąg zgodnie z kolejnością losowania.\n\n**Oblicz prawdopodobieństwo zdarzenia $A$ polegającego na tym, że wylosowane liczby utworzą ciąg, w którym iloczyn każdych trzech kolejnych wyrazów będzie liczbą podzielną przez $3$. Wynik podaj w postaci nieskracalnego ułamka zwykłego.**",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $P(A)=\\tfrac{1}{7}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wyznaczenie trzech możliwych par miejsc dla liczb $3$ i $6$: $\\{2,5\\}$, $\\{3,5\\}$, $\\{3,6\\}$, oraz $|\\Omega|=7!$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis $|\\Omega|=7!$ albo stwierdzenie, że każda trójka kolejnych wyrazów musi zawierać $3$ lub $6$."
+    }
+   ],
+   "odpowiedz": "$\\frac17$",
+   "hint": [
+    "Iloczyn jest podzielny przez $3$ tylko wtedy, gdy wśród trzech liczb jest $3$ lub $6$.",
+    "Jeśli $3$ i $6$ stoją na miejscach $p<q$, to $p\\le3$, $q\\ge5$ i $q-p\\le3$. Wypisz takie pary."
+   ],
+   "rozwiazanie": "$|\\Omega|=7!$. Wielokrotności $3$ to tylko $3$ i $6$; każda z pięciu trójek kolejnych miejsc musi zawierać jedną z nich. Dla miejsc $p<q$: $p\\le3$, $q\\ge5$, $q-p\\le3$, więc $\\{p,q\\}\\in\\{\\{2,5\\},\\{3,5\\},\\{3,6\\}\\}$. $|A|=3\\cdot2\\cdot5!=720$, $P(A)=\\dfrac{720}{5040}=\\dfrac17$.",
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że w losowym ustawieniu liczb od $1$ do $7$ iloczyn każdych trzech kolejnych wyrazów dzieli się przez $3$. Iloczyn dzieli się przez $3$ tylko wtedy, gdy któryś czynnik się przez $3$ dzieli. W naszym zbiorze takie są tylko dwie liczby, $3$ i $6$. Zadanie sprowadza się więc do pytania, na których miejscach mogą stać te dwie liczby.\n\n---\n\nWszystkich ustawień jest $|\\Omega|=7!=5040$. Trójek kolejnych miejsc jest pięć: od $1$ do $3$, od $2$ do $4$, i tak dalej, aż do trójki od $5$ do $7$. Każda z nich musi zawierać miejsce liczby $3$ albo liczby $6$.\n\nNiech te liczby stoją na miejscach $p<q$. Pierwsza trójka wymusza $p\\le3$, a ostatnia $q\\ge5$. Środkowe trójki nie mogą trafić w lukę między $p$ i $q$, a to oznacza, że $q-p\\le3$. Sprawdzamy wszystkie możliwości: pasują tylko pary miejsc $\\{2,5\\}$, $\\{3,5\\}$ oraz $\\{3,6\\}$. Na przykład para $\\{1,4\\}$ odpada, bo trójka od $5$ do $7$ nie zawiera żadnej z tych liczb.\n\n---\n\nDla każdej z trzech par liczby $3$ i $6$ możemy ustawić na $2$ sposoby, a pozostałe pięć liczb na $5!=120$ sposobów. Zatem $|A|=3\\cdot2\\cdot120=720$ i\n$$P(A)=\\frac{720}{5040}=\\frac17.$$\nSzukane prawdopodobieństwo jest równe $\\frac17$. W wersji z ośmioma liczbami z arkusza pasowała tylko jedna para miejsc. Przy siedmiu liczbach luka do zapełnienia jest krótsza, więc możliwości jest więcej."
+  },
+  {
+   "id": "PR-2026-05S-7-B",
+   "blizniak_od": "PR-2026-05S-7",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 7 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "II.1",
+    "II.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że dla każdej dodatniej liczby rzeczywistej $x$ i dla każdej dodatniej liczby rzeczywistej $y$ prawdziwa jest nierówność**\n$$\\frac xy+\\frac yx\\le\\frac{x^2}{y^2}+\\frac{y^2}{x^2}$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie, np. doprowadzenie do $(x-y)^2(x^2+xy+y^2)\\ge0$ z uzasadnieniem."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Doprowadzenie do postaci $x^4+y^4-x^3y-xy^3\\ge0$ i rozkład na czynniki (bez pełnego uzasadnienia)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pomnożenie przez $x^2y^2>0$: $x^3y+xy^3\\le x^4+y^4$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Pomnóż obie strony przez $x^2y^2>0$.",
+    "$x^4-x^3y+y^4-xy^3=x^3(x-y)-y^3(x-y)$."
+   ],
+   "rozwiazanie": "Mnożąc przez $x^2y^2>0$: $x^3y+xy^3\\le x^4+y^4\\Leftrightarrow(x-y)(x^3-y^3)\\ge0\\Leftrightarrow(x-y)^2(x^2+xy+y^2)\\ge0$, co jest prawdą, bo $(x-y)^2\\ge0$ i $x^2+xy+y^2>0$.",
+   "opowiesc": "Mamy wykazać nierówność dla dodatnich liczb $x$ i $y$. Pozbędziemy się ułamków, przeniesiemy wszystko na jedną stronę i rozłożymy wyrażenie na czynniki, których znak łatwo ocenić.\n\n---\n\nMnożymy obie strony przez $x^2y^2$. Ta liczba jest dodatnia, więc kierunek nierówności się nie zmienia:\n$$x^3y+xy^3\\le x^4+y^4.$$\nPrzenosimy wszystko na prawą stronę i grupujemy wyrazy parami:\n$$\\begin{aligned}&x^4-x^3y+y^4-xy^3\\\\&=x^3(x-y)-y^3(x-y)\\\\&=(x-y)\\left(x^3-y^3\\right).\\end{aligned}$$\nRóżnicę sześcianów rozkładamy wzorem skróconego mnożenia: $x^3-y^3=(x-y)\\left(x^2+xy+y^2\\right)$. Otrzymujemy\n$$(x-y)^2\\left(x^2+xy+y^2\\right)\\ge0.$$\n\n---\n\nPierwszy czynnik jest kwadratem, więc jest nieujemny. Drugi jest dodatni, bo $x$ i $y$ są dodatnie. Iloczyn jest zatem nieujemny, a to kończy dowód. Równość zachodzi tylko dla $x=y$, wtedy obie strony są równe $2$."
+  },
+  {
+   "id": "PR-2026-05S-8-B",
+   "blizniak_od": "PR-2026-05S-8",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 8 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.11",
+    "IX.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Punkty $K$ i $L$ są środkami – odpowiednio – boków $AB$ i $BC$ kwadratu $ABCD$ o boku długości $a$. Punkt $M$ jest takim punktem na boku $BC$, że odcinki $DK$ i $KM$ są prostopadłe. Odcinek $AL$ przecina odcinki $DK$ oraz $DM$ w punktach – odpowiednio – $P$ oraz $Q$ (zobacz rysunek).\n\n**Wykaż, że $|DQ|=a$.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 250\" width=\"260\" height=\"250\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"30,220 220,220 220,30 30,30\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"30\" y1=\"30\" x2=\"125\" y2=\"220\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"125\" y1=\"220\" x2=\"220\" y2=\"172.5\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"30\" x2=\"220\" y2=\"172.5\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"220\" x2=\"220\" y2=\"125\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"106\" cy=\"182\" r=\"2.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"182\" cy=\"144\" r=\"2.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"20\" y=\"234\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"230\" y=\"234\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"230\" y=\"26\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"20\" y=\"26\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"125\" y=\"236\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">K</text><text x=\"232\" y=\"129\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">L</text><text x=\"232\" y=\"178.5\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">M</text><text x=\"102\" y=\"200\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">P</text><text x=\"176\" y=\"136\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">Q</text><text x=\"18\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">a</text></svg>",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie (np. w układzie współrzędnych: $M=\\left(a,\\tfrac a4\\right)$, $Q=\\left(\\tfrac45a,\\tfrac25a\\right)$ i obliczenie $|DQ|$)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wyznaczenie położenia $M$ ($|BM|=\\tfrac a4$) i równań prostych $AL$ oraz $DM$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wyznaczenie $|BM|=\\tfrac a4$ (np. z podobieństwa trójkątów $DAK$ i $KBM$)."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Umieść kwadrat w układzie: $A=(0,0)$, $B=(a,0)$, $C=(a,a)$, $D=(0,a)$.",
+    "Z $DK\\perp KM$ wyznacz $M=\\left(a,\\tfrac a4\\right)$; potem punkt przecięcia prostych $AL$ i $DM$."
+   ],
+   "rozwiazanie": "$K=\\left(\\tfrac a2,0\\right)$, $M=(a,m)$: $\\overrightarrow{KD}\\cdot\\overrightarrow{KM}=-\\tfrac{a^2}4+am=0\\Rightarrow m=\\tfrac a4$. $AL:\\ y=\\tfrac x2$, $DM:\\ y=a-\\tfrac34x$, stąd $Q=\\left(\\tfrac45a,\\tfrac25a\\right)$ i $|DQ|=\\sqrt{\\tfrac{16}{25}a^2+\\tfrac9{25}a^2}=a$.",
+   "opowiesc": "Mamy wykazać, że odcinek $DQ$ ma długość boku kwadratu. Na rysunku jest wiele prostych i punktów przecięcia, dlatego najpewniejszą drogą będzie układ współrzędnych. Najpierw wyznaczymy położenie punktu $M$ z warunku prostopadłości, potem punkt $Q$ jako przecięcie dwóch prostych, a na końcu obliczymy długość odcinka.\n\n---\n\nUmieśćmy kwadrat tak, aby $A=(0,0)$, $B=(a,0)$, $C=(a,a)$, $D=(0,a)$. Wtedy $K=\\left(\\frac a2,0\\right)$ i $L=\\left(a,\\frac a2\\right)$, a punkt $M$ ma współrzędne $(a,m)$. Odcinki $DK$ i $KM$ są prostopadłe, więc iloczyn skalarny wektorów $\\overrightarrow{KD}=\\left(-\\frac a2,a\\right)$ i $\\overrightarrow{KM}=\\left(\\frac a2,m\\right)$ jest równy zeru:\n$$-\\tfrac{a^2}{4}+am=0,\\qquad m=\\tfrac a4.$$\n\n---\n\nProsta $AL$ przechodzi przez początek układu i punkt $\\left(a,\\frac a2\\right)$, więc ma równanie $y=\\frac x2$. Prosta $DM$ przechodzi przez $(0,a)$ i $\\left(a,\\frac a4\\right)$, więc ma równanie $y=a-\\frac34x$. Przyrównujemy prawe strony:\n$$\\tfrac x2=a-\\tfrac34x,\\qquad x=\\tfrac45a.$$\nStąd $Q=\\left(\\frac45a,\\frac25a\\right)$.\n\nDługość odcinka $DQ$ to\n$$|DQ|=\\sqrt{\\tfrac{16}{25}a^2+\\tfrac{9}{25}a^2}=a,$$\nco należało wykazać. Trójkąt $ADQ$ jest więc równoramienny. Pojawiła się też znana trójka $3,4,5$: przesunięcia $\\frac45a$ i $\\frac35a$ tworzą z odcinkiem $DQ$ trójkąt egipski."
+  },
+  {
+   "id": "PR-2026-05S-9-B",
+   "blizniak_od": "PR-2026-05S-9",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 9 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.5",
+    "VI.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dany jest ciąg arytmetyczny $(a_n)$ o skończonej liczbie wyrazów. Liczba wyrazów tego ciągu jest większa od $6$. Pierwszy wyraz tego ciągu jest równy $3$, a ostatni wyraz tego ciągu jest równy $(-2019)$. Drugi, trzeci i szósty wyraz tego ciągu tworzą – w podanej kolejności – ciąg geometryczny.\n\n**Oblicz sumę wszystkich wyrazów ciągu $(a_n)$.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $S=-340\\,704$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie $r=-6$ i liczby wyrazów $n=338$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $r=-6$ (z odrzuceniem $r=0$)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie $(3+2r)^2=(3+r)(3+5r)$."
+    }
+   ],
+   "odpowiedz": "$-340\\,704$",
+   "hint": [
+    "$a_2=3+r$, $a_3=3+2r$, $a_6=3+5r$; warunek ciągu geometrycznego: $a_3^2=a_2a_6$.",
+    "Odrzuć $r=0$; z $3+(n-1)r=-2019$ wyznacz $n$."
+   ],
+   "rozwiazanie": "$(3+2r)^2=(3+r)(3+5r)\\Rightarrow r^2+6r=0$. $r=0$ odpada (ostatni wyraz byłby równy $3$), więc $r=-6$. $3-6(n-1)=-2019\\Rightarrow n=338>6$. $S=\\tfrac{3-2019}{2}\\cdot338=-1008\\cdot338=-340\\,704$.",
+   "opowiesc": "Mamy obliczyć sumę wszystkich wyrazów skończonego ciągu arytmetycznego. Do wzoru na sumę potrzebujemy pierwszego wyrazu, ostatniego wyrazu i liczby wyrazów. Pierwszy i ostatni znamy, więc brakuje tylko liczby wyrazów. Wyznaczymy ją z różnicy ciągu, którą z kolei daje warunek ciągu geometrycznego.\n\n---\n\nWyrazy, o których mówi treść, to $a_2=3+r$, $a_3=3+2r$ oraz $a_6=3+5r$. Tworzą ciąg geometryczny, więc kwadrat środkowego jest równy iloczynowi skrajnych:\n$$(3+2r)^2=(3+r)(3+5r).$$\nPo rozwinięciu: $9+12r+4r^2=9+18r+5r^2$, czyli $r^2+6r=0$. Stąd $r=0$ lub $r=-6$. Różnicę $r=0$ odrzucamy, bo wtedy wszystkie wyrazy byłyby równe $3$, a ostatni ma być równy $-2019$. Zostaje $r=-6$.\n\n---\n\nOstatni wyraz daje równanie na liczbę wyrazów $n$:\n$$3-6(n-1)=-2019,$$\nskąd $n-1=337$, czyli $n=338$.\nLiczba wyrazów jest większa od $6$, zgodnie z treścią. Suma jest równa\n$$\\begin{aligned}S&=\\frac{3+(-2019)}{2}\\cdot338\\\\&=-1008\\cdot338=-340\\,704.\\end{aligned}$$\nSuma wszystkich wyrazów ciągu wynosi $-340\\,704$."
+  },
+  {
+   "id": "PR-2026-05S-10-B",
+   "blizniak_od": "PR-2026-05S-10",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie**\n$$\\cos(6x)+2\\cos(2x)=0$$",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawne rozwiązanie: $x=\\tfrac{\\pi}{4}+\\tfrac{k\\pi}{2}$ lub $x=\\tfrac{\\pi}{6}+\\tfrac{k\\pi}{2}$ lub $x=-\\tfrac{\\pi}{6}+\\tfrac{k\\pi}{2}$, $k\\in\\mathbb Z$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie równań $\\cos2x=0$ i $\\cos2x=\\pm\\tfrac12$ z jednym błędem (np. niepełny zbiór)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Doprowadzenie do $\\cos2x\\,(4\\cos^22x-1)=0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zastosowanie wzoru $\\cos3t=4\\cos^3t-3\\cos t$ (dla $t=2x$)."
+    }
+   ],
+   "odpowiedz": "$x=\\frac\\pi4+\\frac{k\\pi}2$ lub $x=\\pm\\frac\\pi6+\\frac{k\\pi}2$",
+   "hint": [
+    "Podstaw $t=2x$: $\\cos3t+2\\cos t=0$.",
+    "$\\cos3t=4\\cos^3t-3\\cos t$."
+   ],
+   "rozwiazanie": "Dla $t=2x$: $4\\cos^3t-3\\cos t+2\\cos t=\\cos t(4\\cos^2t-1)=0$. $\\cos t=0\\Rightarrow x=\\tfrac\\pi4+\\tfrac{k\\pi}{2}$; $\\cos t=\\pm\\tfrac12\\Rightarrow t=\\pm\\tfrac\\pi3+k\\pi\\Rightarrow x=\\pm\\tfrac{\\pi}{6}+\\tfrac{k\\pi}{2}$, $k\\in\\mathbb Z$.",
+   "opowiesc": "Mamy rozwiązać równanie, w którym występują cosinusy kątów $6x$ i $2x$. Kąt $6x$ jest trzy razy większy od kąta $2x$, dlatego wprowadzimy pomocniczą zmienną $t=2x$ i skorzystamy ze wzoru na cosinus kąta potrojonego. Otrzymamy równanie wielomianowe z jedną funkcją, $\\cos t$.\n\n---\n\nPo podstawieniu $t=2x$ równanie ma postać $\\cos3t+2\\cos t=0$. Wzór $\\cos3t=4\\cos^3t-3\\cos t$ prowadzi do\n$$4\\cos^3t-\\cos t=0,$$\nczyli\n$$\\cos t\\left(4\\cos^2t-1\\right)=0.$$\nMamy więc $\\cos t=0$ albo $\\cos t=\\frac12$, albo $\\cos t=-\\frac12$.\n\n---\n\nPierwsze równanie daje $t=\\frac\\pi2+k\\pi$, czyli $x=\\frac\\pi4+\\frac{k\\pi}2$. Dwa pozostałe można zapisać razem: $\\cos^2t=\\frac14$ zachodzi dla $t=\\pm\\frac\\pi3+k\\pi$, a stąd $x=\\pm\\frac\\pi6+\\frac{k\\pi}2$.\n\nRozwiązaniami równania są liczby $x=\\frac\\pi4+\\frac{k\\pi}2$, $x=\\frac\\pi6+\\frac{k\\pi}2$ oraz $x=-\\frac\\pi6+\\frac{k\\pi}2$, gdzie $k\\in\\mathbb Z$. Na końcu wracamy od $t$ do $x$ i dzielimy przez $2$ także okres, więc w rozwiązaniu pojawia się $\\frac{k\\pi}{2}$."
+  },
+  {
+   "id": "PR-2026-05S-11-B",
+   "blizniak_od": "PR-2026-05S-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.3",
+    "VII.3",
+    "VIII.10"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "W ostrosłupie prawidłowym trójkątnym $ABCS$ podstawa $ABC$ jest trójkątem równobocznym. Długość okręgu opisanego na podstawie $ABC$ jest równa $8\\pi$, a cosinus kąta między krawędziami bocznymi $SB$ i $SC$ jest równy $\\frac35$.\n\n**Oblicz długość krawędzi podstawy $ABC$ oraz cosinus kąta między ścianami bocznymi $SAC$ i $SBC$ tego ostrosłupa.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawne wyniki: $|AB|=4\\sqrt3$, $\\cos\\varphi=\\tfrac{3}{8}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie wysokości ścian bocznych poprowadzonych na krawędź $SC$: $\\tfrac{24}{\\sqrt{15}}=\\tfrac{8\\sqrt{15}}{5}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie krawędzi bocznej $|SC|=2\\sqrt{15}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie krawędzi podstawy $a=4\\sqrt3$."
+    }
+   ],
+   "odpowiedz": "$a=4\\sqrt3$, $\\cos\\varphi=\\frac38$",
+   "hint": [
+    "$R=4$, $a=R\\sqrt3$; krawędź boczną $b$ daje twierdzenie cosinusów w trójkącie $SBC$.",
+    "Kąt między ścianami to kąt $AEB$, gdzie $E$ – spodek wysokości z $A$ (i z $B$) na $SC$."
+   ],
+   "rozwiazanie": "$2\\pi R=8\\pi\\Rightarrow R=4$, $a=R\\sqrt3=4\\sqrt3$. W $\\triangle SBC$: $a^2=2b^2\\left(1-\\tfrac35\\right)\\Rightarrow48=\\tfrac45b^2\\Rightarrow b=2\\sqrt{15}$. Wysokość ściany z $S$ na $AC$: $\\sqrt{b^2-\\tfrac{a^2}{4}}=4\\sqrt3$, pole ściany $24$, więc $|AE|=|BE|=\\tfrac{2\\cdot24}{b}=\\tfrac{24}{\\sqrt{15}}$, $|AE|^2=\\tfrac{192}{5}$. $\\cos\\sphericalangle AEB=\\dfrac{2\\cdot\\frac{192}5-48}{2\\cdot\\frac{192}5}=\\dfrac{3}{8}$.",
+   "opowiesc": "Mamy obliczyć krawędź podstawy ostrosłupa i cosinus kąta między dwiema ścianami bocznymi. Krawędź podstawy wyznaczymy od razu z promienia okręgu opisanego. Do kąta między ścianami potrzebujemy trójkąta, w którym ten kąt leży. Utworzą go dwie wysokości ścian $SAC$ i $SBC$ opuszczone na wspólną krawędź $SC$ oraz krawędź $AB$.\n\n---\n\nDługość okręgu to $2\\pi R=8\\pi$, więc $R=4$. W trójkącie równobocznym $a=R\\sqrt3$, zatem $a=4\\sqrt3$ i $a^2=48$.\n\nKrawędź boczną $b$ obliczymy z twierdzenia cosinusów w trójkącie $SBC$, w którym $|SB|=|SC|=b$:\n$$a^2=2b^2-2b^2\\cdot\\tfrac35=\\tfrac45b^2.$$\nStąd $b^2=60$, czyli $b=2\\sqrt{15}$.\n\n---\n\nWysokość ściany $SAC$ poprowadzona z $S$ na krawędź $AC$ ma długość $\\sqrt{b^2-\\frac{a^2}{4}}=\\sqrt{60-12}=4\\sqrt3$, więc pole ściany jest równe $\\frac12\\cdot4\\sqrt3\\cdot4\\sqrt3=24$. To samo pole policzymy z wysokością $AE$ opuszczoną na krawędź $SC$, co daje $|AE|=\\frac{2\\cdot24}{b}=\\frac{24}{\\sqrt{15}}$ i $|AE|^2=\\frac{192}{5}$. Z symetrii $|BE|=|AE|$.\n\n---\n\nKąt $\\varphi$ między ścianami to kąt $AEB$. Z twierdzenia cosinusów w trójkącie $AEB$:\n$$\\cos\\varphi=\\frac{2\\cdot\\frac{192}{5}-48}{2\\cdot\\frac{192}{5}}=\\frac{144/5}{384/5}=\\frac38.$$\nKrawędź podstawy ma długość $4\\sqrt3$, a cosinus kąta między ścianami bocznymi jest równy $\\frac38$. Ten kąt ma około $68^\\circ$. Dla porównania: w bardzo wysokim ostrosłupie kąt między ścianami bocznymi zbliża się do $60^\\circ$, a w bardzo płaskim do $180^\\circ$, więc nasz ostrosłup jest raczej wysoki."
+  },
+  {
+   "id": "PR-2026-05S-12-B",
+   "blizniak_od": "PR-2026-05S-12",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.2",
+    "IX.4",
+    "IX.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "W układzie współrzędnych $(x,y)$ punkty $A=(2,-3)$ oraz $B=(6,-1)$ są wierzchołkami trójkąta $ABC$, w którym $|CA|=|CB|$. Jedno z ramion trójkąta $ABC$ zawiera się w prostej o równaniu $7x+y-11=0$. Na boku $AC$ tego trójkąta obrano taki punkt $M$, że $|AM|:|MC|=2:3$.\n\n**Wyznacz równanie okręgu, który ma środek w punkcie $M$ i przechodzi przez punkt $C$.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $\\left(x-\\tfrac85\\right)^2+\\left(y+\\tfrac15\\right)^2=18$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Wyznaczenie $M=\\left(\\tfrac85,-\\tfrac15\\right)$ (lub promienia $|MC|=3\\sqrt2$) przy poprawnym $C$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wyznaczenie $C=(1,4)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie symetralnej $AB$: $2x+y-6=0$ i stwierdzenie, że ramię $AC$ leży na danej prostej."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Stwierdzenie, że $A$ leży na prostej $7x+y-11=0$ (a $B$ nie), albo równanie symetralnej $AB$."
+    }
+   ],
+   "odpowiedz": "$\\left(x-\\frac85\\right)^2+\\left(y+\\frac15\\right)^2=18$",
+   "hint": [
+    "Sprawdź, który z punktów $A$, $B$ leży na prostej $7x+y-11=0$ – to wskazuje ramię.",
+    "$C$ leży na symetralnej odcinka $AB$; $M=A+\\tfrac25\\overrightarrow{AC}$."
+   ],
+   "rozwiazanie": "$A$ spełnia równanie prostej, $B$ nie – więc ramię $AC$ leży na $7x+y-11=0$. Symetralna $AB$: $2x+y-6=0$. Przecięcie: $C=(1,4)$. $M=A+\\tfrac25\\overrightarrow{AC}=\\left(\\tfrac85,-\\tfrac15\\right)$, $r=|MC|=\\tfrac35|AC|=\\tfrac35\\cdot5\\sqrt2=3\\sqrt2$. Okrąg: $\\left(x-\\tfrac85\\right)^2+\\left(y+\\tfrac15\\right)^2=18$.",
+   "opowiesc": "Mamy wyznaczyć równanie okręgu o środku $M$, który przechodzi przez $C$. Potrzebujemy więc punktów $M$ i $C$. Punkt $C$ znajdziemy jako przecięcie dwóch prostych: prostej zawierającej ramię i symetralnej podstawy $AB$. Najpierw jednak musimy ustalić, które ramię leży na danej prostej.\n\n---\n\nPodstawmy współrzędne punktów do równania $7x+y-11=0$. Dla $A$ mamy $14-3-11=0$, więc $A$ leży na prostej. Dla $B$ mamy $42-1-11=30\\ne0$, więc $B$ na niej nie leży. Prosta zawiera zatem ramię $AC$.\n\nPunkt $C$ jest równo oddalony od $A$ i $B$, więc leży na symetralnej odcinka $AB$. Ta symetralna przechodzi przez środek $(4,-2)$ i jest prostopadła do wektora $\\overrightarrow{AB}=(4,2)$, co daje równanie $2x+y-6=0$. Rozwiązujemy układ:\n$$\\begin{cases}7x+y=11\\\\2x+y=6\\end{cases}$$\nOdejmując równania, mamy $5x=5$, czyli $x=1$ i $y=4$. Zatem $C=(1,4)$.\n\n---\n\nPunkt $M$ dzieli bok $AC$ w stosunku $2:3$, więc leży w $\\frac25$ drogi od $A$ do $C$:\n$$\\begin{aligned}M&=A+\\tfrac25\\overrightarrow{AC}=(2,-3)+\\tfrac25(-1,7)\\\\&=\\left(\\tfrac85,-\\tfrac15\\right).\\end{aligned}$$\nPromień okręgu to $|MC|=\\frac35|AC|$. Ponieważ $|AC|=\\sqrt{1+49}=5\\sqrt2$, mamy $r=3\\sqrt2$ i $r^2=18$.\n\nSzukany okrąg ma równanie\n$$\\left(x-\\tfrac85\\right)^2+\\left(y+\\tfrac15\\right)^2=18.$$"
+  },
+  {
+   "id": "PR-2026-05S-13-B",
+   "blizniak_od": "PR-2026-05S-13",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Wyznacz wszystkie rzeczywiste wartości parametru $m$, gdzie $m\\ne0$, dla których funkcja kwadratowa $f$ określona wzorem**\n$$f(x)=m^2x^2-4mx-m+4$$\n**ma dwa różne miejsca zerowe $x_1$ oraz $x_2$ należące do przedziału $(0,3)$.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $m\\in(1,4)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Rozwiązanie wszystkich warunków z jednym błędem rachunkowym lub bez wyznaczenia części wspólnej."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie warunków $\\Delta>0$ ($m>0$) oraz $f(3)>0$ ($m<\\tfrac49$ lub $m>1$)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapis wszystkich warunków: $\\Delta>0$, $0<x_w<3$, $f(0)>0$, $f(3)>0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $\\Delta=4m^3$ i rozwiązanie $\\Delta>0$."
+    }
+   ],
+   "odpowiedz": "$m\\in(1,4)$",
+   "hint": [
+    "Warunki: $\\Delta>0$, wierzchołek w $(0,3)$, $f(0)>0$ i $f(3)>0$ (bo $a=m^2>0$).",
+    "$\\Delta=4m^3$, $x_w=\\tfrac2m$, $f(0)=4-m$, $f(3)=9m^2-13m+4$."
+   ],
+   "rozwiazanie": "$\\Delta=16m^2-4m^2(4-m)=4m^3>0\\Rightarrow m>0$. $x_w=\\tfrac2m\\in(0,3)\\Rightarrow m>\\tfrac23$. $f(0)=4-m>0\\Rightarrow m<4$. $f(3)=9m^2-13m+4=(9m-4)(m-1)>0\\Rightarrow m<\\tfrac49$ lub $m>1$. Część wspólna: $m\\in(1,4)$.",
+   "opowiesc": "Mamy znaleźć wartości parametru $m$, dla których parabola $y=m^2x^2-4mx-m+4$ przecina oś $Ox$ w dwóch różnych punktach, i to oba leżą w przedziale $(0,3)$. Współczynnik przy $x^2$ jest równy $m^2>0$, więc ramiona paraboli są skierowane w górę. Taka parabola ma oba miejsca zerowe w przedziale $(0,3)$ dokładnie wtedy, gdy spełnione są cztery warunki: wyróżnik jest dodatni, wierzchołek leży nad przedziałem $(0,3)$, a w obu końcach przedziału funkcja ma wartości dodatnie. Rozwiążemy każdy warunek osobno, a potem weźmiemy część wspólną.\n\n---\n\nWyróżnik jest równy\n$$\\Delta=16m^2-4m^2(4-m)=4m^3,$$\nwięc $\\Delta>0$ dla $m>0$. Pierwsza współrzędna wierzchołka to $x_w=\\frac{4m}{2m^2}=\\frac2m$. Dla $m>0$ warunek $0<\\frac2m<3$ oznacza $m>\\frac23$.\n\n---\n\nW lewym końcu przedziału mamy $f(0)=4-m$, więc $f(0)>0$ dla $m<4$. W prawym końcu\n$$\\begin{aligned}f(3)&=9m^2-12m-m+4\\\\&=9m^2-13m+4.\\end{aligned}$$\nPierwiastki tego trójmianu to $\\frac49$ i $1$, więc $f(3)=(9m-4)(m-1)>0$ dla $m<\\frac49$ lub $m>1$.\n\n---\n\nCzęść wspólną wyznaczamy krok po kroku. Warunki $m>0$ i $m>\\frac23$ dają razem $m>\\frac23$. Warunek $f(3)>0$ zawęża to do $m>1$, a $f(0)>0$ ucina przedział z prawej strony w punkcie $4$. Szukany zbiór to $m\\in(1,4)$.\n\nDla sprawdzenia weźmy $m=2$. Funkcja $f(x)=4x^2-8x+2$ ma miejsca zerowe $1\\pm\\frac{\\sqrt2}{2}$, czyli około $0{,}29$ i $1{,}71$. Obie liczby leżą w przedziale $(0,3)$."
+  },
+  {
+   "id": "PR-2026-05S-14-B",
+   "blizniak_od": "PR-2026-05S-14",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1",
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "14",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "W czworokącie $ABCD$ są dane: $|AB|=10$, $|AD|=12$ oraz $|\\sphericalangle BAD|=120^\\circ$. W ten czworokąt wpisano okrąg oraz na tym czworokącie opisano okrąg (zobacz rysunek).\n\n**Oblicz długości boków $BC$ i $CD$ oraz pole czworokąta $ABCD$.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 300\" width=\"330\" height=\"300\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><circle cx=\"197.5\" cy=\"174.8\" r=\"104.6\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"188\" cy=\"202.2\" r=\"65.8\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><polygon points=\"150,268 245,268 269.4,98.8 93,169.3\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M150 268 L140 250.7 A20 20 0 0 1 170 268 Z\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"167\" y=\"243.6\" text-anchor=\"middle\" font-size=\"13\">120°</text><text x=\"136\" y=\"282\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"253\" y=\"284\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"281.4\" y=\"98.8\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"81\" y=\"167.3\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"197.5\" y=\"284\" text-anchor=\"middle\" font-size=\"14\">10</text><text x=\"107.5\" y=\"222.6\" text-anchor=\"middle\" font-size=\"14\">12</text></svg>",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Poprawne wyniki: $|BC|=18$, $|CD|=20$, $P=120\\sqrt3$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Obliczenie $|BC|=18$ i $|CD|=20$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Równanie z jedną niewiadomą, np. $x^2+2x+4=364$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Zapis $|BD|^2=364$, $|\\sphericalangle BCD|=60^\\circ$ i $|CD|=|BC|+2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Dwa z warunków: $|BD|^2=364$, $|\\sphericalangle BCD|=60^\\circ$, $|AB|+|CD|=|AD|+|BC|$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jeden z tych warunków."
+    }
+   ],
+   "odpowiedz": "$|BC|=18$, $|CD|=20$, $P=120\\sqrt3$",
+   "hint": [
+    "Czworokąt wpisany w okrąg: $|\\sphericalangle BCD|=180^\\circ-120^\\circ$; opisany na okręgu: $|AB|+|CD|=|AD|+|BC|$.",
+    "Policz $|BD|^2$ z twierdzenia cosinusów w obu trójkątach $ABD$ i $BCD$."
+   ],
+   "rozwiazanie": "$|BD|^2=100+144+120=364$. $|\\sphericalangle C|=60^\\circ$, $|CD|=|BC|+2=x+2$: $364=x^2+(x+2)^2-x(x+2)=x^2+2x+4\\Rightarrow x=18$. $|BC|=18$, $|CD|=20$. $P=\\tfrac12\\cdot10\\cdot12\\cdot\\tfrac{\\sqrt3}{2}+\\tfrac12\\cdot18\\cdot20\\cdot\\tfrac{\\sqrt3}{2}=30\\sqrt3+90\\sqrt3=120\\sqrt3$.",
+   "opowiesc": "Mamy obliczyć dwa brakujące boki i pole czworokąta, który jest jednocześnie wpisany w okrąg i opisany na okręgu. Każda z tych własności daje jedną informację. Z okręgu opisanego wynika, że przeciwległe kąty sumują się do $180^\\circ$. Z okręgu wpisanego wynika, że sumy przeciwległych boków są równe. Połączymy obie informacje przez przekątną $BD$, którą obliczymy dwa razy, z dwóch trójkątów.\n\n---\n\nW trójkącie $ABD$ z twierdzenia cosinusów, pamiętając, że $\\cos120^\\circ=-\\frac12$:\n$$|BD|^2=100+144+120=364.$$\nCzworokąt jest wpisany w okrąg, więc $|\\sphericalangle BCD|=180^\\circ-120^\\circ=60^\\circ$. Jest też opisany na okręgu, więc $|AB|+|CD|=|AD|+|BC|$, czyli $10+|CD|=12+|BC|$. Oznaczmy $|BC|=x$, wtedy $|CD|=x+2$.\n\n---\n\nTwierdzenie cosinusów w trójkącie $BCD$ daje drugie wyrażenie na $|BD|^2$:\n$$\\begin{aligned}364&=x^2+(x+2)^2-x(x+2)\\\\&=x^2+2x+4.\\end{aligned}$$\nRównanie $x^2+2x-360=0$ ma pierwiastki $18$ i $-20$. Długość boku jest dodatnia, więc $|BC|=18$ i $|CD|=20$.\n\n---\n\nPole czworokąta to suma pól trójkątów $ABD$ i $BCD$. Sinusy kątów $120^\\circ$ i $60^\\circ$ są równe $\\frac{\\sqrt3}{2}$, więc\n$$\\begin{aligned}P&=\\tfrac12\\cdot10\\cdot12\\cdot\\tfrac{\\sqrt3}2+\\tfrac12\\cdot18\\cdot20\\cdot\\tfrac{\\sqrt3}2\\\\&=30\\sqrt3+90\\sqrt3=120\\sqrt3.\\end{aligned}$$\nBoki mają długości $|BC|=18$ i $|CD|=20$, a pole czworokąta jest równe $120\\sqrt3$."
+  },
+  {
+   "id": "PR-2026-05S-15.1-B",
+   "blizniak_od": "PR-2026-05S-15.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 15.1 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R5",
+    "VIII.10"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "15.1",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**a) Wykaż, że pole $P$ (wyrażone w metrach kwadratowych) trójkątnego klombu o podstawie długości $x$ metrów jest określone wzorem**\n$$P(x)=\\frac{x^3}{x^2-4}$$",
+   "wstep": "W projekcie parku zaplanowano klomb w kształcie trójkąta równoramiennego o podstawie długości $x$ metrów nieprzekraczającej $5$ metrów. Na tym klombie ma się znaleźć oczko wodne w kształcie koła o średnicy $2$ metrów, które ma być styczne do każdego z boków trójkątnego klombu (zobacz rysunek). Projektantowi zależy, aby przy tak ustalonej wielkości oczka wodnego pole klombu było najmniejsze.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 230\" width=\"300\" height=\"230\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"63.4,200 236.6,200 150,50\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><circle cx=\"150\" cy=\"150\" r=\"50\" fill=\"#e6e6e6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"100\" y1=\"150\" x2=\"200\" y2=\"150\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"150\" y=\"144\" text-anchor=\"middle\" font-size=\"12\">2 m</text><text x=\"150\" y=\"218\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text></svg>",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne wyprowadzenie wzoru."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wyznaczenie wysokości $h=\\dfrac{2x^2}{x^2-4}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis zależności, np. $\\tfrac12xh=1\\cdot\\left(\\tfrac x2+c\\right)$ i $c^2=h^2+\\tfrac{x^2}{4}$ ($c$ – ramię)."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Pole trójkąta $=r\\cdot p$ ($p$ – połowa obwodu, $r=1$) oraz $P=\\tfrac12xh$.",
+    "Ramię $c$: z $\\tfrac12xh=\\tfrac x2+c$ wyznacz $c$ i wstaw do $c^2=h^2+\\tfrac{x^2}4$."
+   ],
+   "rozwiazanie": "$\\tfrac12xh=\\tfrac x2+c\\Rightarrow c=\\tfrac{x(h-1)}{2}$. Z $c^2=h^2+\\tfrac{x^2}{4}$: $x^2(h-1)^2=4h^2+x^2\\Rightarrow x^2h^2-2x^2h=4h^2\\Rightarrow h(x^2-4)=2x^2$, $h=\\dfrac{2x^2}{x^2-4}$. $P=\\tfrac12xh=\\dfrac{x^3}{x^2-4}$.",
+   "opowiesc": "Mamy wykazać wzór na pole trójkątnego klombu w zależności od długości podstawy $x$. Oczko wodne jest kołem wpisanym w trójkąt, a jego promień jest równy $1$. Skorzystamy z dwóch wzorów na pole trójkąta: z promieniem okręgu wpisanego i z wysokością. Porównanie ich da związek między ramieniem a wysokością, a twierdzenie Pitagorasa pozwoli wyrazić wysokość przez $x$.\n\n---\n\nOznaczmy wysokość opuszczoną na podstawę przez $h$, a ramię przez $c$. Pole trójkąta jest równe iloczynowi promienia okręgu wpisanego i połowy obwodu, więc\n$$\\tfrac12xh=1\\cdot\\left(\\tfrac x2+c\\right),\\qquad c=\\tfrac{x(h-1)}{2}.$$\nWysokość dzieli trójkąt równoramienny na dwa trójkąty prostokątne o przyprostokątnych $h$ i $\\frac x2$, więc $c^2=h^2+\\frac{x^2}{4}$.\n\n---\n\nWstawiamy wyznaczone $c$ i mnożymy przez $4$:\n$$x^2(h-1)^2=4h^2+x^2.$$\nPo rozwinięciu wyrazy $x^2$ się redukują i zostaje $x^2h^2-2x^2h=4h^2$. Dzielimy przez $h>0$ i otrzymujemy $h\\left(x^2-4\\right)=2x^2$, czyli\n$$h=\\frac{2x^2}{x^2-4}.$$\nStąd pole jest równe\n$$P(x)=\\tfrac12xh=\\frac{x^3}{x^2-4},$$\nco należało wykazać. Mianownik przypomina, że podstawa musi być dłuższa niż $2$ metry. Krótsza podstawa nie zmieściłaby oczka wodnego o średnicy $2$ metrów."
+  },
+  {
+   "id": "PR-2026-05S-15.2-B",
+   "blizniak_od": "PR-2026-05S-15.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 15.2 (matura PR formuła 2015, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R5",
+    "XIII.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "15.2",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**b) Pole $P$ trójkątnego klombu o podstawie długości $x$ metrów jest określone wzorem $P(x)=\\dfrac{x^3}{x^2-4}$ dla każdego $x\\in(2,5\\rangle$. Wyznacz długość $x$ podstawy trójkątnego klombu, dla której pole tego klombu jest najmniejsze. Oblicz to najmniejsze pole.**",
+   "wstep": "W projekcie parku zaplanowano klomb w kształcie trójkąta równoramiennego o podstawie długości $x$ metrów nieprzekraczającej $5$ metrów. Na tym klombie ma się znaleźć oczko wodne w kształcie koła o średnicy $2$ metrów, które ma być styczne do każdego z boków trójkątnego klombu (zobacz rysunek). Projektantowi zależy, aby przy tak ustalonej wielkości oczka wodnego pole klombu było najmniejsze.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 230\" width=\"300\" height=\"230\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"63.4,200 236.6,200 150,50\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><circle cx=\"150\" cy=\"150\" r=\"50\" fill=\"#e6e6e6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"100\" y1=\"150\" x2=\"200\" y2=\"150\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"150\" y=\"144\" text-anchor=\"middle\" font-size=\"12\">2 m</text><text x=\"150\" y=\"218\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text></svg>",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawne wyniki: $x=2\\sqrt3$ m, $P_{\\min}=3\\sqrt3$ m²."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Uzasadnienie minimum (znak pochodnej) dla $x=2\\sqrt3$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wyznaczenie miejsca zerowego pochodnej $x=2\\sqrt3$ w dziedzinie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie pochodnej $P'(x)=\\dfrac{x^2(x^2-12)}{(x^2-4)^2}$."
+    }
+   ],
+   "odpowiedz": "$x=2\\sqrt3$ m, $P=3\\sqrt3$ m²",
+   "hint": [
+    "Pochodna ilorazu: $\\left(\\tfrac uv\\right)'=\\tfrac{u'v-uv'}{v^2}$.",
+    "$P'(x)=\\dfrac{x^2(x^2-12)}{(x^2-4)^2}$ – zbadaj znak w $(2,5\\rangle$."
+   ],
+   "rozwiazanie": "$P'(x)=\\dfrac{3x^2(x^2-4)-2x^4}{(x^2-4)^2}=\\dfrac{x^2(x^2-12)}{(x^2-4)^2}$. W $(2,5\\rangle$: $P'<0$ dla $x<2\\sqrt3$, $P'>0$ dla $x>2\\sqrt3$ – minimum w $x=2\\sqrt3$. $P(2\\sqrt3)=\\dfrac{24\\sqrt3}{8}=3\\sqrt3$ m².",
+   "opowiesc": "Mamy znaleźć długość podstawy, przy której pole klombu jest najmniejsze. Wzór na pole już znamy, więc zbadamy monotoniczność funkcji $P$ za pomocą pochodnej w przedziale $(2,5\\rangle$.\n\n---\n\nZe wzoru na pochodną ilorazu\n$$\\begin{aligned}P'(x)&=\\frac{3x^2\\left(x^2-4\\right)-x^3\\cdot2x}{\\left(x^2-4\\right)^2}\\\\&=\\frac{x^2\\left(x^2-12\\right)}{\\left(x^2-4\\right)^2}.\\end{aligned}$$\nMianownik i czynnik $x^2$ są dodatnie, więc znak pochodnej zależy od $x^2-12$. W naszym przedziale pochodna jest ujemna dla $x<2\\sqrt3$ i dodatnia dla $x>2\\sqrt3$. Liczba $2\\sqrt3\\approx3{,}46$ należy do przedziału $(2,5\\rangle$.\n\n---\n\nFunkcja $P$ maleje na $\\left(2,2\\sqrt3\\right]$ i rośnie na $\\left[2\\sqrt3,5\\right]$, więc najmniejszą wartość przyjmuje dla $x=2\\sqrt3$:\n$$P\\left(2\\sqrt3\\right)=\\frac{24\\sqrt3}{12-4}=3\\sqrt3.$$\nPole klombu jest najmniejsze, gdy podstawa ma długość $2\\sqrt3$ metra, i wynosi wtedy $3\\sqrt3$ m². Dla tej podstawy wysokość jest równa $3$, a ramię $\\sqrt{9+3}=2\\sqrt3$, więc najmniejszy klomb jest trójkątem równobocznym. Spośród trójkątów opisanych na danym kole najmniejsze pole ma właśnie trójkąt równoboczny."
   }
  ]
 }

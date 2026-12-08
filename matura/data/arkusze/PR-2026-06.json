@@ -599,6 +599,610 @@
    ],
    "rozwiazanie": "$P'(a)=\\frac{8-2a^2}{4a^2}<0$ dla $a<-2$ i $>0$ dla $-2<a<0$, więc minimum w $a=-2$ ($P=4$). Prosta: $y=-2(x-1)+2=-2x+4$.",
    "latwosc_est": 0.43
+  },
+  {
+   "id": "PR-2026-06-1-B",
+   "blizniak_od": "PR-2026-06-1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 1 (matura PR, czerwiec 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.9",
+    "I.R"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-06",
+   "nr": "1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Dane są liczby rzeczywiste $a$ oraz $b$:\n$$a=25^{\\frac12\\log_5 48-2\\log_5 2},\\qquad b=\\log_3 4\\cdot\\log_2 7\\cdot\\log_7 27 .$$\n**Oblicz wartość ilorazu** $\\dfrac{a}{2b}$. Wynik zapisz w postaci $2^k$, gdzie $k\\in\\mathbb Z$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny wynik: $2^{-2}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $a=\\frac{48}{16}=3$ (wzory na logarytm potęgi i różnicę logarytmów) albo obliczenie $b=6$ (zamiana podstawy logarytmu)."
+    }
+   ],
+   "odpowiedz": "$2^{-2}$",
+   "hint": [
+    "$25^{x}=5^{2x}$, więc $a=5^{\\log_5 48-4\\log_5 2}=5^{\\log_5\\frac{48}{16}}$.",
+    "Zamień podstawy w $b$ na $2$: $\\log_3 4=\\frac{2}{\\log_2 3}$, $\\log_7 27=\\frac{\\log_2 27}{\\log_2 7}$."
+   ],
+   "rozwiazanie": "$a=5^{\\log_5 3}=3$, $b=\\frac{2}{\\log_2 3}\\cdot3\\log_2 3=6$, $\\frac{a}{2b}=\\frac{3}{12}=\\frac14=2^{-2}$.",
+   "opowiesc": "Mamy obliczyć iloraz $\\dfrac{a}{2b}$, a obie liczby są zapisane za pomocą logarytmów. Najpierw uprościmy wykładnik potęgi $a$, tak aby podstawa potęgi i podstawa logarytmu były takie same. Potem w iloczynie $b$ zamienimy wszystkie logarytmy na logarytmy o jednej podstawie i zobaczymy, że prawie wszystko się skróci.\n\n---\n\nZauważmy, że $25=5^2$, więc\n$$a=5^{\\log_5 48-4\\log_5 2}.$$\nLiczba $4\\log_5 2$ to $\\log_5 2^4=\\log_5 16$, a różnica logarytmów to logarytm ilorazu. Wykładnik jest zatem równy $\\log_5\\frac{48}{16}=\\log_5 3$, a stąd $a=5^{\\log_5 3}=3$.\n\n---\n\nW iloczynie $b$ przejdźmy do logarytmów o podstawie $2$. Mamy $\\log_3 4=\\frac{2}{\\log_2 3}$, a iloczyn $\\log_2 7\\cdot\\log_7 27$ jest równy $\\log_2 27=3\\log_2 3$, bo siódemka „przechodzi” z podstawy jednego logarytmu do liczby logarytmowanej drugiego. Stąd\n$$b=\\frac{2}{\\log_2 3}\\cdot3\\log_2 3=6.$$\n\nIloraz jest więc równy $\\frac{3}{12}=\\frac14$, czyli $2^{-2}$. Szukana wartość to $2^{-2}$, a zatem $k=-2$."
+  },
+  {
+   "id": "PR-2026-06-2-B",
+   "blizniak_od": "PR-2026-06-2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 2 (matura PR, czerwiec 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XI.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-06",
+   "nr": "2",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Rozważamy wszystkie dziewięciocyfrowe kody, które spełniają jednocześnie następujące warunki:\n\n- na pierwszym miejscu kodu znajduje się cyfra $4$,\n- cyfra $0$ występuje w kodzie dokładnie dwa razy,\n- cyfra $6$ występuje dokładnie dwa razy,\n- pozostałe cyfry kodu są parami różnymi liczbami nieparzystymi.\n\n**Oblicz liczbę wszystkich takich kodów.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $50\\,400$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapis liczby kodów, np. $\\binom82\\cdot\\binom62\\cdot5\\cdot4\\cdot3\\cdot2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Liczba ustawień zer i szóstek: $\\binom82\\cdot\\binom62$ albo liczba ustawień cyfr nieparzystych: $5\\cdot4\\cdot3\\cdot2$."
+    }
+   ],
+   "odpowiedz": "$50\\,400$",
+   "hint": [
+    "Pierwsza pozycja jest zajęta przez $4$; zostaje $8$ pozycji: $2$ zera, $2$ szóstki i $4$ różne cyfry nieparzyste.",
+    "Wybierz miejsca dla zer ($\\binom82$), potem dla szóstek ($\\binom62$), a pozostałe cztery obsadź wariacją $5\\cdot4\\cdot3\\cdot2$."
+   ],
+   "rozwiazanie": "$\\binom82\\cdot\\binom62\\cdot5\\cdot4\\cdot3\\cdot2=28\\cdot15\\cdot120=50\\,400$.",
+   "opowiesc": "Mamy policzyć dziewięciocyfrowe kody o ściśle określonym składzie. Pierwsza cyfra jest ustalona, więc cała praca dotyczy pozostałych ośmiu miejsc. Na nich muszą się znaleźć dwa zera, dwie szóstki i cztery różne cyfry nieparzyste. Policzymy to etapami: najpierw wybierzemy miejsca dla zer, potem dla szóstek, a na końcu obsadzimy pozostałe miejsca.\n\n---\n\nMiejsca dla dwóch zer wybieramy spośród ośmiu na $\\binom82=28$ sposobów. Zera są jednakowe, dlatego liczy się tylko zbiór miejsc, a nie kolejność. Dla dwóch szóstek zostaje sześć miejsc, więc mamy $\\binom62=15$ możliwości.\n\nNa czterech wolnych miejscach stawiamy różne cyfry nieparzyste, a tych jest pięć: $1,3,5,7,9$. Tu kolejność ma znaczenie, więc liczymy wariacje bez powtórzeń: $5\\cdot4\\cdot3\\cdot2=120$.\n\n---\n\nZgodnie z regułą mnożenia wszystkich kodów jest\n$$28\\cdot15\\cdot120=50\\,400.$$\nTakich kodów jest $50\\,400$. Wynik można sprawdzić inaczej: wybieramy cztery cyfry nieparzyste na $5$ sposobów, a potem ustawiamy osiem znaków, wśród których dwa są zerami i dwa szóstkami, na $\\frac{8!}{2!\\cdot2!}=10\\,080$ sposobów. Otrzymujemy tę samą liczbę."
+  },
+  {
+   "id": "PR-2026-06-3-B",
+   "blizniak_od": "PR-2026-06-3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 3 (matura PR, czerwiec 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-06",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{ax^2+x}{x+1}$ dla każdej liczby rzeczywistej $x\\ne-1$.\n\n**Wyznacz wszystkie wartości $a$, dla których pochodna funkcji $f$ w punkcie $x=a$ jest równa $\\left(-\\frac12a\\right)$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $a=-2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie z niewiadomą $a$, np. $\\frac{(2a^2+1)(a+1)-(a^3+a)}{(a+1)^2}=-\\frac12a$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pochodna: $f'(x)=\\frac{(2ax+1)(x+1)-(ax^2+x)}{(x+1)^2}$."
+    }
+   ],
+   "odpowiedz": "$a=-2$",
+   "hint": [
+    "Pochodna ilorazu: $f'(x)=\\frac{ax^2+2ax+1}{(x+1)^2}$.",
+    "Podstaw $x=a$, pomnóż przez $2(a+1)^2$ i rozłóż wielomian $3a^3+6a^2+a+2$ przez grupowanie."
+   ],
+   "rozwiazanie": "$\\frac{a^3+2a^2+1}{(a+1)^2}=-\\frac a2\\iff3a^3+6a^2+a+2=0\\iff(3a^2+1)(a+2)=0$, $a\\ne-1$, więc $a=-2$.",
+   "opowiesc": "Mamy znaleźć takie $a$, dla których pochodna funkcji $f$ w punkcie $x=a$ jest równa $-\\frac12a$. Litera $a$ występuje tu w dwóch rolach: jest współczynnikiem we wzorze funkcji i zarazem punktem, w którym liczymy pochodną. Najpierw obliczymy pochodną dla dowolnego $x$, potem podstawimy $x=a$ i rozwiążemy otrzymane równanie wielomianowe.\n\n---\n\nZe wzoru na pochodną ilorazu mamy\n$$\\begin{aligned}f'(x)&=\\frac{(2ax+1)(x+1)-(ax^2+x)}{(x+1)^2}\\\\&=\\frac{ax^2+2ax+1}{(x+1)^2}.\\end{aligned}$$\nDla $x=a$ licznik jest równy $a^3+2a^2+1$, więc warunek z treści przyjmuje postać\n$$\\frac{a^3+2a^2+1}{(a+1)^2}=-\\frac a2 .$$\n\n---\n\nPamiętamy, że $a\\ne-1$, bo inaczej punkt $x=a$ nie należałby do dziedziny. Mnożymy obie strony przez $2(a+1)^2$ i porządkujemy:\n$$3a^3+6a^2+a+2=0.$$\nGrupujemy wyrazy: $3a^2(a+2)+(a+2)=0$, czyli $(3a^2+1)(a+2)=0$. Pierwszy czynnik jest zawsze dodatni, więc jedynym rozwiązaniem jest $a=-2$, a ono spełnia warunek $a\\ne-1$.\n\nSzukana wartość to $a=-2$. Dla sprawdzenia: $f'(x)=\\frac{-2x^2-4x+1}{(x+1)^2}$, więc $f'(-2)=1$, a $-\\frac12\\cdot(-2)$ to także $1$."
+  },
+  {
+   "id": "PR-2026-06-4-B",
+   "blizniak_od": "PR-2026-06-4",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 4 (matura PR, czerwiec 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "II.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-06",
+   "nr": "4",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że** dla każdej liczby rzeczywistej $x$ i dla każdej liczby rzeczywistej $y$ prawdziwa jest nierówność\n$$xy+2x+2y\\le x^2+y^2+4 .$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawne przekształcenia i pełne rozumowanie."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać, z której wynika teza, np. $0\\le(x-y)^2+(x-2)^2+(y-2)^2$, albo analiza znaku wyróżnika $\\Delta=-3(y-2)^2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pomnożenie przez $2$ i postać z co najmniej jednym z kwadratów $(x-y)^2$, $(x-2)^2$, $(y-2)^2$, albo trójmian względem $x$ z wyróżnikiem $\\Delta=-3y^2+12y-12$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Pomnóż obie strony przez $2$ i przenieś wszystko na jedną stronę.",
+    "Szukaj sumy trzech kwadratów: $(x-y)^2+(x-2)^2+(y-2)^2$."
+   ],
+   "rozwiazanie": "$2x^2+2y^2+8-2xy-4x-4y=(x-y)^2+(x-2)^2+(y-2)^2\\ge0$, co kończy dowód.",
+   "opowiesc": "Mamy wykazać nierówność, która ma zachodzić dla wszystkich liczb rzeczywistych $x$ i $y$. Przeniesiemy wszystko na jedną stronę i pokażemy, że otrzymane wyrażenie jest sumą kwadratów. Suma kwadratów nie może być ujemna, a to wystarczy do zakończenia dowodu.\n\n---\n\nNierówność jest równoważna nierówności\n$$x^2+y^2+4-xy-2x-2y\\ge0.$$\nPomnóżmy ją przez $2$. Ten zabieg pozwala każdy iloczyn $xy$, $x$, $y$ wpisać w osobny kwadrat:\n$$\\begin{aligned}&2x^2+2y^2+8-2xy-4x-4y\\\\&=(x-y)^2+(x-2)^2+(y-2)^2.\\end{aligned}$$\nŁatwo to sprawdzić, rozwijając prawą stronę: $x^2-2xy+y^2$, $x^2-4x+4$ oraz $y^2-4y+4$ dają razem lewą stronę.\n\n---\n\nKażdy z trzech kwadratów jest nieujemny, więc ich suma też jest nieujemna. Wyjściowa nierówność jest więc prawdziwa dla wszystkich liczb rzeczywistych $x$ i $y$, co należało wykazać. Przy okazji widzimy, kiedy zachodzi równość: wszystkie trzy kwadraty muszą być równe zeru, czyli $x=y=2$."
+  },
+  {
+   "id": "PR-2026-06-5-B",
+   "blizniak_od": "PR-2026-06-5",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 5 (matura PR, czerwiec 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.11",
+    "VIII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-06",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Odcinek $CD$ jest wysokością trójkąta równoramiennego $ABC$, w którym $|AC|=|BC|$. Prosta $p$ jest prostopadła do boku $AC$ i przecina ten bok w punkcie $M$. Ta prosta przecina wysokość $CD$ w punkcie $K$ różnym od $D$ (zobacz rysunek).\n\n**Wykaż, że** $|\\sphericalangle CBK|=|\\sphericalangle KDM|$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 240\" width=\"280\" height=\"240\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"30,210 250,210 140,25\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"140\" y1=\"25\" x2=\"140\" y2=\"210\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"250\" y1=\"210\" x2=\"140\" y2=\"95\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"140\" y1=\"210\" x2=\"109.2\" y2=\"76.7\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"140\" y1=\"95\" x2=\"109.2\" y2=\"76.7\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"140\" y1=\"95\" x2=\"173.8\" y2=\"115.1\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"20\" y=\"224\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"260\" y=\"224\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"140\" y=\"17\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"140\" y=\"226\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"128\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">K</text><text x=\"97.2\" y=\"74.7\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">M</text><text x=\"181.8\" y=\"111.1\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">p</text></svg>",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$|\\sphericalangle KBC|=|\\sphericalangle KAC|$ oraz uzasadnienie, że na czworokącie $ADKM$ można opisać okrąg, albo okrąg na $ADKM$ i $|\\sphericalangle KAM|=|\\sphericalangle KDM|$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$|\\sphericalangle KBC|=|\\sphericalangle KAC|$ albo uzasadnienie, że na czworokącie $ADKM$ można opisać okrąg."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$CD$ jest osią symetrii trójkąta, a $K$ leży na niej: $|\\sphericalangle KBC|=|\\sphericalangle KAC|$.",
+    "Kąty $ADK$ i $AMK$ są proste, więc na czworokącie $ADKM$ można opisać okrąg; porównaj kąty wpisane oparte na łuku $KM$."
+   ],
+   "rozwiazanie": "Z symetrii $|\\sphericalangle KBC|=|\\sphericalangle KAM|$. Kąty $ADK$ i $AMK$ są proste, więc $ADKM$ jest wpisany w okrąg o średnicy $AK$, a kąty $KDM$ i $KAM$ są oparte na tym samym łuku. Stąd $|\\sphericalangle CBK|=|\\sphericalangle KAM|=|\\sphericalangle KDM|$.",
+   "opowiesc": "Mamy wykazać, że dwa kąty, położone w różnych miejscach rysunku, są równe. Zbudujemy między nimi most z trzeciego kąta, $KAM$. Najpierw z symetrii trójkąta równoramiennego pokażemy, że kąt $CBK$ jest równy kątowi $KAM$. Potem wykażemy, że czworokąt $ADKM$ można wpisać w okrąg, i wykorzystamy równość kątów wpisanych.\n\n---\n\nWysokość $CD$ trójkąta równoramiennego jest jego osią symetrii. Symetria względem tej prostej zamienia punkty $A$ i $B$, a punkty $C$ i $K$ pozostawia na miejscu, bo leżą na osi. Kąt $CBK$ przechodzi więc na kąt $CAK$, a ten jest tym samym kątem co $KAM$, bo punkt $M$ leży na boku $AC$. Zatem\n$$|\\sphericalangle CBK|=|\\sphericalangle KAM|.$$\n\n---\n\nTeraz spójrzmy na czworokąt $ADKM$. Kąt $ADK$ jest prosty, bo $CD$ jest wysokością, a kąt $AMK$ jest prosty, bo prosta $p$ jest prostopadła do $AC$. Oba wierzchołki $D$ i $M$ widzą odcinek $AK$ pod kątem prostym, więc leżą na okręgu o średnicy $AK$. Na czworokącie $ADKM$ można zatem opisać okrąg.\n\nW tym okręgu kąty $KDM$ i $KAM$ są wpisane i oparte na tym samym łuku $KM$, więc są równe. Łącząc obie równości, otrzymujemy\n$$|\\sphericalangle CBK|=|\\sphericalangle KAM|=|\\sphericalangle KDM|,$$\nco należało wykazać.\n\nWarto zapamiętać ten sposób myślenia: dwa kąty proste oparte na jednym odcinku to sygnał, że w rysunku ukrywa się okrąg."
+  },
+  {
+   "id": "PR-2026-06-6-B",
+   "blizniak_od": "PR-2026-06-6",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 6 (matura PR, czerwiec 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-06",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Żarówki sprzedawane w pewnym sklepie pochodzą z trzech fabryk: $\\mathcal F_1$, $\\mathcal F_2$, $\\mathcal F_3$. Stosunek liczby żarówek dostarczonych przez fabryki $\\mathcal F_1$, $\\mathcal F_2$ oraz $\\mathcal F_3$ jest – odpowiednio – równy $1:3:4$. Wadliwych jest $6\\%$ żarówek z fabryki $\\mathcal F_1$, $4\\%$ – z fabryki $\\mathcal F_2$ i $3\\%$ – z fabryki $\\mathcal F_3$.\n\n**Oblicz prawdopodobieństwo zdarzenia polegającego na tym, że żarówka losowo wybrana w tym sklepie pochodzi z fabryki $\\mathcal F_1$, jeśli wiadomo, że jest wadliwa.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $\\frac15$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie $P(B)=\\frac{0{,}30}{8}=0{,}0375$ (prawdopodobieństwo całkowite)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$P(A_i)=\\frac18,\\frac38,\\frac48$ oraz $P(B|A_i)=0{,}06;\\ 0{,}04;\\ 0{,}03$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Prawdopodobieństwa $P(A_1),P(A_2),P(A_3)$ albo $P(B|A_1),P(B|A_2),P(B|A_3)$."
+    }
+   ],
+   "odpowiedz": "$\\frac15$",
+   "hint": [
+    "$P(A_1)=\\frac18$, $P(A_2)=\\frac38$, $P(A_3)=\\frac48$; $B$ – żarówka wadliwa.",
+    "Prawdopodobieństwo całkowite daje $P(B)$, a wzór Bayesa: $P(A_1|B)=\\frac{P(A_1)P(B|A_1)}{P(B)}$."
+   ],
+   "rozwiazanie": "$P(B)=\\frac18\\cdot0{,}06+\\frac38\\cdot0{,}04+\\frac48\\cdot0{,}03=\\frac{0{,}30}{8}$, $P(A_1|B)=\\frac{0{,}06/8}{0{,}30/8}=\\frac15$.",
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że żarówka pochodzi z fabryki $\\mathcal F_1$, jeśli wiemy już, że jest wadliwa. To prawdopodobieństwo warunkowe, w którym warunkiem jest skutek, a pytamy o przyczynę. Najpierw policzymy, jaka część wszystkich żarówek jest wadliwa, korzystając ze wzoru na prawdopodobieństwo całkowite. Potem wzór Bayesa [czyt. bejsa] powie nam, jaki udział w tych wadliwych żarówkach ma fabryka $\\mathcal F_1$.\n\n---\n\nOznaczmy przez $A_1$, $A_2$, $A_3$ zdarzenia, że żarówka pochodzi z odpowiedniej fabryki, a przez $B$ zdarzenie, że jest wadliwa. Stosunek $1:3:4$ daje razem $8$ części, więc\n$$P(A_1)=\\tfrac18,\\ \\ P(A_2)=\\tfrac38,\\ \\ P(A_3)=\\tfrac48 .$$\nPrawdopodobieństwo całkowite to suma iloczynów:\n$$\\begin{aligned}P(B)&=\\tfrac18\\cdot0{,}06+\\tfrac38\\cdot0{,}04+\\tfrac48\\cdot0{,}03\\\\&=\\tfrac{0{,}06+0{,}12+0{,}12}{8}=\\tfrac{0{,}30}{8}.\\end{aligned}$$\n\n---\n\nWzór Bayesa daje\n$$P(A_1|B)=\\frac{\\frac{0{,}06}{8}}{\\frac{0{,}30}{8}}=\\frac{0{,}06}{0{,}30}=\\frac15 .$$\nSzukane prawdopodobieństwo jest równe $\\frac15$.\n\nWynik dobrze jest porównać z $P(A_1)=\\frac18$. Fabryka $\\mathcal F_1$ dostarcza najmniej żarówek, ale ma największy odsetek wadliwych, dlatego wśród wadliwych jej udział rośnie do jednej piątej."
+  },
+  {
+   "id": "PR-2026-06-7-B",
+   "blizniak_od": "PR-2026-06-7",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 7 (matura PR, czerwiec 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-06",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Nieskończony ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Suma wszystkich wyrazów tego ciągu jest równa $2$. Suma sześcianów wszystkich wyrazów ciągu $(a_n)$ jest równa $24$.\n\n**Wyznacz wzór ogólny na $n$-ty wyraz ciągu $(a_n)$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $a_n=3\\cdot\\left(-\\frac12\\right)^{n-1}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie równania z jedną niewiadomą $q$ (lub $a_1$)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie z jedną niewiadomą, np. $\\frac{[2(1-q)]^3}{1-q^3}=24$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$a_1=2(1-q)$ albo układ $\\frac{a_1}{1-q}=2$, $\\frac{a_1^3}{1-q^3}=24$."
+    }
+   ],
+   "uwagi": [
+    "Rozwiązanie oparte na sumie $n$ początkowych wyrazów zamiast sumy szeregu: 0 pkt."
+   ],
+   "odpowiedz": "$a_n=3\\cdot\\left(-\\frac12\\right)^{n-1}$",
+   "hint": [
+    "Sześciany wyrazów tworzą ciąg geometryczny o ilorazie $q^3$; obie sumy istnieją, bo $|q|<1$.",
+    "Podstaw $a_1=2(1-q)$ i skróć $1-q^3=(1-q)(1+q+q^2)$."
+   ],
+   "rozwiazanie": "$\\frac{8(1-q)^3}{1-q^3}=24\\Rightarrow(1-q)^2=3(1+q+q^2)\\Rightarrow2q^2+5q+2=0$, $q=-\\frac12$ ($q=-2$ odpada), $a_1=3$.",
+   "opowiesc": "Mamy wyznaczyć wzór ogólny ciągu geometrycznego, gdy znamy sumę wszystkich jego wyrazów i sumę sześcianów wszystkich wyrazów. Wystarczy znaleźć pierwszy wyraz $a_1$ i iloraz $q$. Z pierwszej sumy wyrazimy $a_1$ przez $q$, wstawimy to do drugiej sumy i otrzymamy równanie z jedną niewiadomą.\n\n---\n\nSuma nieskończonego ciągu geometrycznego istnieje tylko dla $|q|<1$ i jest równa $\\frac{a_1}{1-q}$. Z warunku $\\frac{a_1}{1-q}=2$ mamy $a_1=2(1-q)$. Sześciany wyrazów, czyli $a_1^3,\\ a_1^3q^3,\\ a_1^3q^6,\\dots$, też tworzą ciąg geometryczny, tym razem o ilorazie $q^3$, więc\n$$\\frac{a_1^3}{1-q^3}=24.$$\n\n---\n\nPodstawiamy $a_1=2(1-q)$ i korzystamy z rozkładu $1-q^3=(1-q)(1+q+q^2)$:\n$$\\frac{8(1-q)^3}{(1-q)(1+q+q^2)}=24.$$\nPo skróceniu przez $8(1-q)$, które nie jest zerem, otrzymujemy $(1-q)^2=3(1+q+q^2)$, a po uporządkowaniu\n$$2q^2+5q+2=0.$$\nPierwiastki to $q=-\\frac12$ oraz $q=-2$. Drugi odrzucamy, bo dla $|q|\\ge1$ suma wszystkich wyrazów nie istnieje. Dla $q=-\\frac12$ mamy $a_1=2\\cdot\\frac32=3$.\n\n---\n\nSzukany wzór to $a_n=3\\cdot\\left(-\\frac12\\right)^{n-1}$. Sprawdźmy: suma jest równa $\\frac{3}{3/2}=2$, a suma sześcianów $\\frac{27}{9/8}=24$. Ciąg ma postać $3,\\,-\\frac32,\\,\\frac34,\\,\\dots$, więc wyrazy na przemian powiększają i pomniejszają sumę."
+  },
+  {
+   "id": "PR-2026-06-8-B",
+   "blizniak_od": "PR-2026-06-8",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 8 (matura PR, czerwiec 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.5",
+    "VI.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-06",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Trzywyrazowy ciąg $(x,y,z)$ jest geometryczny. Jeżeli w tym ciągu pomniejszymy trzeci wyraz o $12$, a pozostałe wyrazy pozostawimy bez zmian, to otrzymamy ciąg arytmetyczny. Jeżeli drugi i trzeci wyraz tak otrzymanego ciągu arytmetycznego pomniejszymy o $3$, to otrzymamy nowy ciąg geometryczny.\n\n**Oblicz $x$, $y$ oraz $z$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $(3,9,27)$ oraz $\\left(\\frac13,\\frac73,\\frac{49}{3}\\right)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie $q=3$ i $q=7$ albo równanie z jedną niewiadomą $x$ (lub $y$, $z$) i jego rozwiązanie z jednym błędem."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie z jedną niewiadomą, np. $3x^2-10x+3=0$, albo układ dwóch niezależnych równań z dwiema niewiadomymi."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Układ równań wynikający z warunków zadania."
+    }
+   ],
+   "uwagi": [
+    "Przyjęcie $y=\\sqrt{xz}$: co najwyżej 3 pkt.",
+    "Pomylenie ciągu geometrycznego z arytmetycznym: 0 pkt."
+   ],
+   "odpowiedz": "$(3,9,27)$ lub $\\left(\\frac13,\\frac73,\\frac{49}3\\right)$",
+   "hint": [
+    "Zapisz trzy warunki: $y^2=xz$, $2y=x+z-12$, $(y-3)^2=x(z-15)$.",
+    "Odejmij pierwsze równanie od trzeciego: $-6y+9=-15x$, czyli $y=\\frac{5x+3}{2}$; potem $z=4x+15$."
+   ],
+   "rozwiazanie": "$y=\\frac{5x+3}2$, $z=4x+15$, $\\left(\\frac{5x+3}2\\right)^2=x(4x+15)\\iff9x^2-30x+9=0\\iff3x^2-10x+3=0$, $x=3$ lub $x=\\frac13$. Oba ciągi spełniają warunki: $(3,9,27)$ i $\\left(\\frac13,\\frac73,\\frac{49}3\\right)$.",
+   "opowiesc": "Mamy znaleźć trzy liczby $x$, $y$, $z$, które tworzą ciąg geometryczny, a po dwóch opisanych zmianach dają ciąg arytmetyczny i nowy ciąg geometryczny. Każdy z trzech warunków zapiszemy jako równanie. Potem z układu trzech równań wyeliminujemy dwie niewiadome i otrzymamy równanie kwadratowe z jedną niewiadomą.\n\n---\n\nCiąg $(x,y,z)$ jest geometryczny, więc $y^2=xz$. Ciąg $(x,\\,y,\\,z-12)$ jest arytmetyczny, więc wyraz środkowy jest średnią arytmetyczną sąsiednich: $2y=x+z-12$. Ciąg $(x,\\,y-3,\\,z-15)$ jest geometryczny, więc $(y-3)^2=x(z-15)$.\n\nOdejmijmy pierwsze równanie od trzeciego. Kwadraty $y^2$ i iloczyny $xz$ się zredukują i zostanie\n$$-6y+9=-15x,\\quad\\text{czyli}\\quad y=\\frac{5x+3}{2}.$$\nZ równania ciągu arytmetycznego mamy wtedy $z=2y-x+12=4x+15$.\n\n---\n\nWstawiamy obie zależności do warunku $y^2=xz$:\n$$\\left(\\frac{5x+3}{2}\\right)^2=x(4x+15).$$\nPo pomnożeniu przez $4$ i uporządkowaniu otrzymujemy $9x^2-30x+9=0$, czyli $3x^2-10x+3=0$. Stąd $x=3$ lub $x=\\frac13$.\n\nDla $x=3$ mamy $y=9$ i $z=27$. Dla $x=\\frac13$ mamy $y=\\frac73$ i $z=\\frac{49}{3}$. Sprawdźmy drugi przypadek, bo ułamki łatwo pomylić: ciąg $\\left(\\frac13,\\frac73,\\frac{13}3\\right)$ jest arytmetyczny o różnicy $2$, a ciąg $\\left(\\frac13,-\\frac23,\\frac43\\right)$ jest geometryczny o ilorazie $-2$.\n\n---\n\nWarunki zadania spełniają dwie trójki: $(3,9,27)$ oraz $\\left(\\frac13,\\frac73,\\frac{49}3\\right)$."
+  },
+  {
+   "id": "PR-2026-06-9-B",
+   "blizniak_od": "PR-2026-06-9",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 9 (matura PR, czerwiec 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-06",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Pole czworokąta $ABCD$ wpisanego w okrąg jest równe $44$. Boki $AB$ i $BC$ są prostopadłe, a ponadto $|AB|=5$ oraz $|BC|=12$.\n\n**Oblicz obwód tego czworokąta.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $32$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie z jedną niewiadomą, np. $c^2+\\left(\\frac{28}c\\right)^2=169$, albo $(c+d)^2=225$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Układ $\\frac12cd=14$ oraz $c^2+d^2=169$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pole trójkąta $ACD$ równe $14$ i zauważenie, że trójkąt $ACD$ jest prostokątny."
+    }
+   ],
+   "odpowiedz": "$32$",
+   "hint": [
+    "Kąt $ABC$ jest prosty i wpisany, więc $AC$ jest średnicą; kąt $ADC$ też jest prosty.",
+    "$P_{ABC}=30$, więc $P_{ACD}=14$: $cd=28$ i $c^2+d^2=|AC|^2=169$. Policz $(c+d)^2$."
+   ],
+   "rozwiazanie": "$|AC|=13$, $cd=28$, $(c+d)^2=169+56=225$, $c+d=15$. Obwód: $5+12+15=32$.",
+   "opowiesc": "Mamy obliczyć obwód czworokąta wpisanego w okrąg, gdy znamy jego pole i dwa boki tworzące kąt prosty. Kluczowa obserwacja dotyczy właśnie tego kąta: kąt wpisany prosty jest oparty na średnicy. Dzięki temu przekątna $AC$ podzieli czworokąt na dwa trójkąty prostokątne. Z pierwszego obliczymy przekątną i pole, a z drugiego, nie wyznaczając boków osobno, od razu ich sumę.\n\n---\n\nKąt $ABC$ jest prosty i wpisany w okrąg, więc $AC$ jest średnicą. Z twierdzenia Pitagorasa\n$$|AC|^2=5^2+12^2=169,$$\nwięc $|AC|=13$.\nKąt $ADC$ jest oparty na tej samej średnicy, więc też jest prosty. Oznaczmy $|CD|=c$ i $|DA|=d$.\n\n---\n\nPole trójkąta $ABC$ jest równe $\\frac12\\cdot5\\cdot12=30$, więc na trójkąt $ACD$ przypada $44-30=14$. Stąd $\\frac12cd=14$, czyli $cd=28$. Z twierdzenia Pitagorasa w trójkącie $ACD$ mamy $c^2+d^2=169$.\n\nNie musimy znać $c$ i $d$ osobno, bo w obwodzie występuje tylko ich suma:\n$$\\begin{aligned}(c+d)^2&=c^2+d^2+2cd\\\\&=169+56=225.\\end{aligned}$$\nPonieważ $c+d>0$, mamy $c+d=15$.\n\nObwód czworokąta jest równy $5+12+15=32$. Same długości $c$ i $d$ są niewymierne, $\\frac{15\\pm\\sqrt{113}}{2}$, a mimo to obwód jest liczbą całkowitą. Wzór skróconego mnożenia pozwolił ominąć ten rachunek."
+  },
+  {
+   "id": "PR-2026-06-10-B",
+   "blizniak_od": "PR-2026-06-10",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10 (matura PR, czerwiec 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-06",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie**\n$$\\sin(2x)+\\cos x-\\sin x=\\frac12 .$$\nZapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $x=\\frac\\pi3+2k\\pi$, $x=-\\frac\\pi3+2k\\pi$, $x=-\\frac\\pi6+2k\\pi$, $x=\\frac{7\\pi}6+2k\\pi$, $k\\in\\mathbb Z$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie w $\\mathbb R$ jednego z równań: $\\cos x=\\frac12$ albo $\\sin x=-\\frac12$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Alternatywa: $\\cos x=\\frac12$ lub $\\sin x=-\\frac12$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zastosowanie wzoru na $\\sin2x$: $2\\sin x\\cos x+\\cos x-\\sin x=\\frac12$."
+    }
+   ],
+   "odpowiedz": "$x=\\pm\\frac\\pi3+2k\\pi\\ \\vee\\ x=-\\frac\\pi6+2k\\pi\\ \\vee\\ x=\\frac{7\\pi}6+2k\\pi$",
+   "hint": [
+    "Rozpisz $\\sin2x=2\\sin x\\cos x$ i przenieś $\\frac12$ na lewą stronę.",
+    "Grupuj: $\\cos x(2\\sin x+1)-\\frac12(2\\sin x+1)=0$."
+   ],
+   "rozwiazanie": "$\\left(\\cos x-\\frac12\\right)(2\\sin x+1)=0$, więc $\\cos x=\\frac12$ albo $\\sin x=-\\frac12$.",
+   "opowiesc": "Mamy rozwiązać równanie trygonometryczne, w którym występują $\\sin2x$, $\\sin x$ i $\\cos x$. Wzór na sinus kąta podwojonego sprowadzi wszystko do funkcji kąta $x$. Potem pogrupujemy wyrazy tak, aby lewa strona stała się iloczynem, i rozwiążemy dwa proste równania.\n\n---\n\nZapisujemy $\\sin2x=2\\sin x\\cos x$ i przenosimy $\\frac12$ na lewą stronę:\n$$2\\sin x\\cos x+\\cos x-\\sin x-\\tfrac12=0.$$\nZ dwóch pierwszych wyrazów wyłączamy $\\cos x$, a z dwóch ostatnich $-\\frac12$:\n$$\\cos x\\,(2\\sin x+1)-\\tfrac12\\,(2\\sin x+1)=0.$$\nWspólny czynnik $2\\sin x+1$ daje postać iloczynową\n$$\\left(\\cos x-\\tfrac12\\right)(2\\sin x+1)=0.$$\n\n---\n\nIloczyn jest równy zeru, gdy jeden z czynników jest zerem. Równanie $\\cos x=\\frac12$ ma rozwiązania $x=\\frac\\pi3+2k\\pi$ oraz $x=-\\frac\\pi3+2k\\pi$. Równanie $\\sin x=-\\frac12$ ma rozwiązania $x=-\\frac\\pi6+2k\\pi$ oraz $x=\\frac{7\\pi}6+2k\\pi$, gdzie $k\\in\\mathbb Z$.\n\nRozwiązaniami równania są więc liczby $x=\\pm\\frac\\pi3+2k\\pi$, $x=-\\frac\\pi6+2k\\pi$ oraz $x=\\frac{7\\pi}6+2k\\pi$, gdzie $k\\in\\mathbb Z$. Grupowanie zadziałało, bo po wyłączeniu $\\cos x$ z pierwszej pary i $-\\frac12$ z drugiej w obu nawiasach zostało to samo wyrażenie $2\\sin x+1$. Warto szukać takich par, zanim sięgnie się po trudniejsze metody."
+  },
+  {
+   "id": "PR-2026-06-11-B",
+   "blizniak_od": "PR-2026-06-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (matura PR, czerwiec 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R3",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-06",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Wyznacz wszystkie wartości parametru $m$, dla których równanie** $$x^2+mx-m=0$$ **ma dwa różne rozwiązania rzeczywiste $x_1$ oraz $x_2$ spełniające warunek**\n$$x_1^4+x_2^4+4\\cdot x_1^3\\cdot x_2^3\\ge8 .$$\nZapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $m\\in(-\\infty,-4)\\cup\\left[\\sqrt2,+\\infty\\right)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Rozwiązanie nierówności $m^4+2m^2-8\\ge0$: $m\\in\\left(-\\infty,-\\sqrt2\\right]\\cup\\left[\\sqrt2,+\\infty\\right)$ oraz warunku $\\Delta>0$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Nierówność z niewiadomą $m$, np. $[m^2+2m]^2-2m^2-4m^3\\ge8$, oraz $\\Delta>0$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać do wzorów Viète’a: $[(x_1+x_2)^2-2x_1x_2]^2-2(x_1x_2)^2+4(x_1x_2)^3\\ge8$ oraz $\\Delta>0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Rozwiązanie warunku $\\Delta>0$: $m\\in(-\\infty,-4)\\cup(0,+\\infty)$."
+    }
+   ],
+   "uwagi": [
+    "Trzy etapy jak w schemacie CKE do oryginału: $\\Delta>0$ (1 pkt), warunek z pierwiastkami (3 pkt), część wspólna (1 pkt). Warunek $\\Delta\\ge0$ zamiast $\\Delta>0$: 0 pkt za I etap."
+   ],
+   "odpowiedz": "$m\\in(-\\infty,-4)\\cup\\left[\\sqrt2,+\\infty\\right)$",
+   "hint": [
+    "Dwa różne pierwiastki: $\\Delta=m^2+4m>0$.",
+    "$x_1^4+x_2^4=\\big((x_1+x_2)^2-2x_1x_2\\big)^2-2(x_1x_2)^2$; podstaw $x_1+x_2=-m$, $x_1x_2=-m$."
+   ],
+   "rozwiazanie": "$\\Delta>0\\iff m\\in(-\\infty,-4)\\cup(0,\\infty)$. Warunek: $(m^2+2m)^2-2m^2-4m^3\\ge8\\iff m^4+2m^2-8\\ge0\\iff(m^2-2)(m^2+4)\\ge0\\iff|m|\\ge\\sqrt2$. Część wspólna: $(-\\infty,-4)\\cup\\left[\\sqrt2,\\infty\\right)$.",
+   "opowiesc": "Mamy znaleźć wszystkie wartości parametru $m$, dla których równanie kwadratowe ma dwa różne rozwiązania, a te spełniają nierówność z czwartymi i trzecimi potęgami. Droga ma trzy etapy. Najpierw warunek na wyróżnik. Potem nierówność z treści zapiszemy przez sumę i iloczyn rozwiązań, czyli wzory Viète’a [czyt. wieta]. Na końcu wyznaczymy część wspólną obu zbiorów.\n\n---\n\nWyróżnik jest równy $\\Delta=m^2+4m=m(m+4)$. Jest dodatni dla $m<-4$ lub $m>0$.\n\n---\n\nZ wzorów Viète’a mamy $x_1+x_2=-m$ oraz $x_1x_2=-m$. Sumę czwartych potęg zapisujemy przez te wielkości w dwóch krokach:\n$$\\begin{aligned}x_1^4+x_2^4&=\\left(x_1^2+x_2^2\\right)^2-2(x_1x_2)^2\\\\&=\\left(m^2+2m\\right)^2-2m^2,\\end{aligned}$$\nbo $x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2=m^2+2m$. Składnik $4x_1^3x_2^3$ to $4(-m)^3=-4m^3$. Po rozwinięciu\n$$\\begin{aligned}&m^4+4m^3+4m^2-2m^2-4m^3\\\\&=m^4+2m^2,\\end{aligned}$$\nwięc nierówność przyjmuje postać $m^4+2m^2-8\\ge0$. Podstawiając $t=m^2$, rozkładamy ją na czynniki:\n$$\\left(m^2-2\\right)\\left(m^2+4\\right)\\ge0.$$\nDrugi czynnik jest zawsze dodatni, więc nierówność zachodzi dokładnie wtedy, gdy $m^2\\ge2$, czyli $m\\le-\\sqrt2$ lub $m\\ge\\sqrt2$.\n\n---\n\nPozostaje część wspólna ze zbiorem $(-\\infty,-4)\\cup(0,+\\infty)$. Z lewej strony zostaje cały przedział $(-\\infty,-4)$, bo $-4<-\\sqrt2$. Z prawej strony zostaje $\\left[\\sqrt2,+\\infty\\right)$.\n\nSzukane wartości parametru tworzą zbiór $m\\in(-\\infty,-4)\\cup\\left[\\sqrt2,+\\infty\\right)$. Zwróćmy uwagę na różne nawiasy: $-4$ wypada, bo wtedy rozwiązanie jest tylko jedno, a $\\sqrt2$ należy do zbioru, bo nierówność z treści jest nieostra."
+  },
+  {
+   "id": "PR-2026-06-12-B",
+   "blizniak_od": "PR-2026-06-12",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12 (matura PR, czerwiec 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.2",
+    "X.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-06",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Ostrosłup prawidłowy czworokątny $ABCDS$ o podstawie $ABCD$ ma objętość równą $12\\sqrt3$. Ten ostrosłup przecięto płaszczyzną $\\pi$, która:\n\n- jest prostopadła do ściany bocznej $CDS$,\n- przechodzi przez środek $K$ krawędzi $AD$ oraz środek $L$ krawędzi $BC$,\n- przecina krawędź $CS$ w punkcie $M$ oraz krawędź $DS$ w punkcie $N$,\n- tworzy z płaszczyzną podstawy kąt o mierze $60^\\circ$.\n\nPrzekrój $KLMN$ jest trapezem równoramiennym.\n\n**Oblicz pole trapezu $KLMN$.** Zapisz obliczenia.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 260\" width=\"300\" height=\"260\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polyline points=\"40,215 200,215 260,160\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"40\" y1=\"215\" x2=\"100\" y2=\"160\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"100\" y1=\"160\" x2=\"260\" y2=\"160\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"40\" y1=\"215\" x2=\"150\" y2=\"25\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"200\" y1=\"215\" x2=\"150\" y2=\"25\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"260\" y1=\"160\" x2=\"150\" y2=\"25\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"100\" y1=\"160\" x2=\"150\" y2=\"25\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><polygon points=\"70,187.5 230,187.5 177.5,58.8 137.5,58.8\" fill=\"#e6e6e6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><text x=\"30\" y=\"229\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"208\" y=\"229\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"272\" y=\"164\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"88\" y=\"160\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"150\" y=\"17\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">S</text><text x=\"58\" y=\"189.5\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">K</text><text x=\"242\" y=\"193.5\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">L</text><text x=\"189.5\" y=\"58.8\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">M</text><text x=\"125.5\" y=\"56.8\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">N</text></svg>",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $\\frac{45}{8}$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Obliczenie $a=6$ oraz $|MN|=\\frac14a=\\frac32$ i wysokości trapezu $\\frac a4=\\frac32$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie $a=6$ oraz jednej z wielkości: $|MN|$ albo wysokości trapezu."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie krawędzi podstawy $a=6$ (albo $|MN|$ i wysokości trapezu w zależności od $a$)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wysokość ostrosłupa w zależności od krawędzi podstawy: $H=\\frac{a\\sqrt3}{6}$."
+    }
+   ],
+   "odpowiedz": "$\\frac{45}{8}$",
+   "hint": [
+    "Narysuj przekrój przez $S$, środek $P$ odcinka $KL$ i środek $Q$ krawędzi $CD$: płaszczyzna $\\pi$ to prosta $PR\\perp SQ$, nachylona pod kątem $60^\\circ$.",
+    "W trójkącie $PQR$ kąt przy $Q$ ma $30^\\circ$, więc ściana boczna jest nachylona pod kątem $30^\\circ$: $H=\\frac a2\\operatorname{tg}30^\\circ=\\frac{a\\sqrt3}6$."
+   ],
+   "rozwiazanie": "$V=\\frac13a^2\\cdot\\frac{a\\sqrt3}6=12\\sqrt3\\Rightarrow a=6$. $|PR|=\\frac a2\\sin30^\\circ=\\frac32$, $|QR|=\\frac a2\\cos30^\\circ$, $|QS|=\\frac{a}{2\\cos30^\\circ}$, więc $\\frac{|SR|}{|SQ|}=1-\\cos^230^\\circ=\\frac14$ i $|MN|=\\frac32$. $P=\\frac12\\left(6+\\frac32\\right)\\cdot\\frac32=\\frac{45}8$.",
+   "opowiesc": "Mamy obliczyć pole przekroju ostrosłupa prawidłowego czworokątnego płaszczyzną opisaną kilkoma warunkami. Rysunek przestrzenny jest skomplikowany, dlatego sprowadzimy zadanie do jednej płaskiej figury: przekroju ostrosłupa płaszczyzną, która przechodzi przez wierzchołek $S$ i jest prostopadła do krawędzi $CD$. W tym trójkącie zobaczymy wysokość trapezu i stosunek jego podstaw. Najpierw jednak z objętości wyznaczymy krawędź podstawy.\n\n---\n\nNiech $O$ będzie środkiem podstawy, $Q$ środkiem krawędzi $CD$, a $a$ długością krawędzi podstawy. Odcinek $KL$ przechodzi przez $O$ i jest równoległy do $CD$. Płaszczyzna $\\pi$ jest prostopadła do ściany $CDS$, więc w trójkącie $SOQ$ wyznacza prostą $OR$ prostopadłą do $SQ$, gdzie $R$ leży na $SQ$. Kąt między płaszczyzną $\\pi$ a podstawą to kąt $ROQ$, równy $60^\\circ$.\n\nW trójkącie prostokątnym $ORQ$ kąt przy $R$ jest prosty, więc kąt przy $Q$ ma $30^\\circ$. To jest kąt nachylenia ściany bocznej do podstawy. Stąd wysokość ostrosłupa\n$$H=\\tfrac a2\\operatorname{tg}30^\\circ=\\tfrac{a\\sqrt3}{6}.$$\n\n---\n\nObjętość daje równanie\n$$\\tfrac13a^2\\cdot\\tfrac{a\\sqrt3}{6}=12\\sqrt3,$$\nczyli $a^3=216$ i $a=6$. Dalej $|OQ|=3$.\n\nWysokość trapezu to odcinek $OR$, bo $OR$ jest prostopadły do $KL$ i do $MN$. W trójkącie $ORQ$ mamy\n$$\\begin{aligned}|OR|&=|OQ|\\sin30^\\circ=\\tfrac32,\\\\|QR|&=|OQ|\\cos30^\\circ=\\tfrac{3\\sqrt3}{2}.\\end{aligned}$$\nWysokość ściany bocznej to $|SQ|=\\frac{|OQ|}{\\cos30^\\circ}=2\\sqrt3$. Punkt $R$ dzieli ją tak, że $|SR|=2\\sqrt3-\\frac{3\\sqrt3}{2}=\\frac{\\sqrt3}{2}$, czyli $\\frac{|SR|}{|SQ|}=\\frac14$.\n\n---\n\nOdcinek $MN$ jest równoległy do $CD$, więc trójkąty $SMN$ i $SCD$ są podobne w skali $\\frac{|SR|}{|SQ|}=\\frac14$. Stąd $|MN|=\\frac14\\cdot6=\\frac32$. Pole trapezu jest równe\n$$P=\\tfrac12\\left(6+\\tfrac32\\right)\\cdot\\tfrac32=\\tfrac{45}{8}.$$\nPole trapezu $KLMN$ wynosi $\\frac{45}{8}$. Cała trudność polegała na znalezieniu jednego trójkąta, $SOQ$, w którym widać wszystkie potrzebne odcinki."
+  },
+  {
+   "id": "PR-2026-06-13.1-B",
+   "blizniak_od": "PR-2026-06-13.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13.1 (matura PR, czerwiec 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "IX.1",
+    "IX.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-06",
+   "nr": "13.1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wykaż, że** pole $P$ trójkąta $ABC$ w zależności od współczynnika kierunkowego $a$ prostej $AB$ jest określone wzorem $$P(a)=\\frac{-4a^2+12a-9}{2a}.$$",
+   "wstep": "W kartezjańskim układzie współrzędnych $(x,y)$ rozważamy wszystkie trójkąty prostokątne $ABC$, w których $C=(0,0)$, wierzchołek $B$ leży na dodatniej półosi $Oy$, wierzchołek $A$ leży na dodatniej półosi $Ox$, natomiast bok $AB$ jest zawarty w prostej przechodzącej przez punkt $K=(2,3)$.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wyznaczenie $x_A=\\frac{2a-3}{a}$ oraz $y_B=3-2a$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Prosta przez $K$: $y=a(x-2)+3$. Znajdź jej punkty przecięcia z osiami.",
+    "$B=(0,\\,3-2a)$, $A=\\left(\\frac{2a-3}{a},\\,0\\right)$; pole to połowa iloczynu przyprostokątnych."
+   ],
+   "rozwiazanie": "$P=\\frac12\\cdot\\frac{2a-3}{a}\\cdot(3-2a)=\\frac{-(2a-3)^2}{2a}=\\frac{-4a^2+12a-9}{2a}$ (przy czym $a<0$).",
+   "opowiesc": "Mamy wykazać wzór na pole trójkąta $ABC$ w zależności od współczynnika kierunkowego $a$ prostej $AB$. Trójkąt ma kąt prosty w początku układu, więc jego pole to połowa iloczynu przyprostokątnych, czyli współrzędnych punktów $A$ i $B$. Napiszemy równanie prostej przez $K$, znajdziemy jej punkty przecięcia z osiami i pomnożymy.\n\n---\n\nProsta o współczynniku kierunkowym $a$ przechodząca przez $K=(2,3)$ ma równanie $y=a(x-2)+3$. Dla $x=0$ otrzymujemy $y=3-2a$, więc $B=(0,\\,3-2a)$. Dla $y=0$ mamy $a(x-2)=-3$, czyli $x=\\frac{2a-3}{a}$, więc $A=\\left(\\frac{2a-3}{a},\\,0\\right)$. Obie współrzędne mają być dodatnie, a to wymaga $a<0$.\n\n---\n\nPole trójkąta jest równe\n$$\\begin{aligned}P&=\\tfrac12\\cdot\\tfrac{2a-3}{a}\\cdot(3-2a)\\\\&=\\tfrac{-(2a-3)^2}{2a}=\\tfrac{-4a^2+12a-9}{2a},\\end{aligned}$$\nco należało wykazać. Licznik jest ujemny, mianownik też, więc pole wychodzi dodatnie, jak należy."
+  },
+  {
+   "id": "PR-2026-06-13.2-B",
+   "blizniak_od": "PR-2026-06-13.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13.2 (matura PR, czerwiec 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R4",
+    "XIII.R5",
+    "XIII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-06",
+   "nr": "13.2",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Funkcja $P$ jest określona wzorem $P(a)=\\dfrac{-4a^2+12a-9}{2a}$ dla $a\\in(-\\infty,0)$.\n\n**Wyznacz równanie prostej zawierającej przeciwprostokątną $AB$ tego z rozważanych trójkątów, który ma najmniejsze pole.** Zapisz obliczenia.",
+   "wstep": "W kartezjańskim układzie współrzędnych $(x,y)$ rozważamy wszystkie trójkąty prostokątne $ABC$, w których $C=(0,0)$, wierzchołek $B$ leży na dodatniej półosi $Oy$, wierzchołek $A$ leży na dodatniej półosi $Ox$, natomiast bok $AB$ jest zawarty w prostej przechodzącej przez punkt $K=(2,3)$.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Uzasadnienie minimum dla $a=-\\frac32$ i równanie prostej: $y=-\\frac32x+6$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Uzasadnienie (np. badanie monotoniczności), że $P$ przyjmuje wartość najmniejszą dla $a=-\\frac32$, albo nierówność między średnimi z warunkiem równości."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie miejsca zerowego pochodnej: $a=-\\frac32$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pochodna funkcji $P$, np. $P'(a)=\\frac{-8a^2+18}{4a^2}$, albo zapis nierówności między średnimi liczb $-2a$ i $-\\frac9{2a}$."
+    }
+   ],
+   "uwagi": [
+    "Pochodna ilorazu liczona jako iloraz pochodnych: 0 pkt.",
+    "Brak uzasadnienia, że w $a=-\\frac32$ jest wartość najmniejsza: co najwyżej 2 pkt."
+   ],
+   "odpowiedz": "$y=-\\frac32x+6$",
+   "hint": [
+    "$P(a)=-2a+6-\\frac9{2a}$; licz pochodną albo użyj nierówności między średnimi dla dodatnich $-2a$ i $-\\frac9{2a}$.",
+    "$P'(a)=-2+\\frac9{2a^2}$; zbadaj znak w $(-\\infty,0)$."
+   ],
+   "rozwiazanie": "$P'(a)=\\frac{9-4a^2}{2a^2}<0$ dla $a<-\\frac32$ i $>0$ dla $-\\frac32<a<0$, więc minimum w $a=-\\frac32$ ($P=12$). Prosta: $y=-\\frac32(x-2)+3=-\\frac32x+6$.",
+   "opowiesc": "Mamy znaleźć prostą, która wraz z osiami układu wyznacza trójkąt o najmniejszym polu. Wzór na pole w zależności od współczynnika $a$ już znamy. Zbadamy jego monotoniczność za pomocą pochodnej, znajdziemy minimum i napiszemy równanie prostej.\n\n---\n\nNajpierw rozdzielmy ułamek na sumę prostszych składników:\n$$P(a)=-2a+6-\\frac{9}{2a}.$$\nTeraz pochodna jest prosta:\n$$P'(a)=-2+\\frac{9}{2a^2}=\\frac{9-4a^2}{2a^2}.$$\nMianownik jest dodatni, więc znak pochodnej zależy od licznika. W przedziale $(-\\infty,0)$ licznik zeruje się dla $a=-\\frac32$, jest ujemny dla $a<-\\frac32$ i dodatni dla $-\\frac32<a<0$.\n\n---\n\nFunkcja $P$ maleje na $\\left(-\\infty,-\\frac32\\right]$ i rośnie na $\\left[-\\frac32,0\\right)$, więc najmniejszą wartość przyjmuje w punkcie $a=-\\frac32$. Ta wartość to $P\\left(-\\frac32\\right)=3+6+3=12$.\n\nProsta zawierająca przeciwprostokątną ma równanie $y=-\\frac32(x-2)+3$, czyli\n$$y=-\\tfrac32x+6.$$\nSzukana prosta to $y=-\\frac32x+6$. Przecina osie w punktach $(4,0)$ i $(0,6)$, a punkt $K=(2,3)$ jest środkiem odcinka $AB$. Tak jest zawsze w tym zadaniu: najmniejszy trójkąt powstaje wtedy, gdy dany punkt dzieli przeciwprostokątną na połowy."
   }
  ]
 }
