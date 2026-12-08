@@ -29,7 +29,7 @@
         if (c.nodeType === 3) { if (c.data.length) { out.push({ n: c, b, len: c.data.length }); b += c.data.length } }
         else if (c.nodeType === 1) {
           if (c.classList.contains('katex')) { out.push({ n: c, b, len: 1, atom: 1 }); b += 1 }
-          else if (!c.classList.contains('hlhint')) walk(c);
+          else if (!c.classList.contains('hlhint') && !c.classList.contains('ruch')) walk(c);
         }
       }
     })(el);

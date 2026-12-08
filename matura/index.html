@@ -63,7 +63,14 @@ button.o{border:1.5px solid var(--line);background:var(--card);color:var(--ink);
 .pf .b button{width:40px;height:36px;margin-left:4px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
 .pf .b button.sel{background:var(--acc);color:#fff}
 .fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.95em}
-.opow p{margin:.55em 0;line-height:1.6}.opow hr{border:0;height:1px;width:44px;margin:1.15em auto;background:var(--line);opacity:.9}.opow .katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.opow p{margin:.55em 0;line-height:1.6}.ruch{margin:.8em 0 1em;padding:10px 10px 8px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.rfig{display:block;width:100%;max-width:300px;margin:0 auto;touch-action:pan-y}.rfig text,.rgr text{font:15px 'Cambria Math','Times New Roman',serif;fill:var(--ink)}.rfig text.i,.rgr text.i{font-style:italic}
+.r-sq{fill:none;stroke:var(--ink);stroke-width:2}.r-t{fill:var(--acc);opacity:.28}.r-o{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}.r-c polygon{fill:var(--mut);opacity:.08}
+.r-pE,.r-pF{fill:var(--acc);stroke:var(--card);stroke-width:2}
+.rsl{display:block;margin:8px 4px 0}.rsl span{display:block;font-size:.95em}.rsl input{width:100%;height:36px;accent-color:var(--acc);margin:2px 0 0}
+.rout{margin:2px 4px 6px;font-size:1.05em}.rgr{display:block;width:100%;max-width:340px;margin:0 auto}.rgr text{font-size:12px;fill:var(--mut)}
+.r-ax{stroke:var(--mut);stroke-width:1}.r-tr circle{fill:var(--acc);opacity:.55}.r-now{fill:none;stroke:var(--acc);stroke-width:2.5}.rnote{font-size:.8em;text-align:center;margin-top:2px}
+.opow hr{border:0;height:1px;width:44px;margin:1.15em auto;background:var(--line);opacity:.9}.opow .katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .skrot{margin-top:10px;padding:8px 12px;border-left:3px solid var(--acc);background:var(--acc2);border-radius:0 8px 8px 0;font-size:.93em}.skrot p{margin:.2em 0}.skrot-t{font-weight:700;font-size:.85em;letter-spacing:.02em;color:var(--acc);margin-bottom:2px}
 mark.qhl{color:inherit;border-radius:3px;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 mark.qhl.c1{background:rgba(255,212,0,.5)}mark.qhl.c2{background:rgba(70,200,110,.38)}mark.qhl.c3{background:rgba(255,100,170,.33)}
@@ -259,7 +266,7 @@ body.calm .drawer .pane,body.calm .drawer .scrim{animation:none}
 @media (max-width:600px){.sheet.pom{align-items:stretch}.sheet.pom .box{height:100vh;height:100dvh;max-height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top)}}
 .pomh{position:sticky;top:0;background:var(--card);z-index:2}
 .ciek{border-left:5px solid var(--lv4)}
-</style><script src="../haptyka.js"></script><script src="../quoz-swieta.js"></script><script src="../quoz-japonia.js"></script><script src="../quoz-misa.js"></script><script src="symbole.js"></script><script src="zakreslacz.js"></script><script src="../quoz-logo.js"></script></head>
+</style><script src="../haptyka.js"></script><script src="../quoz-swieta.js"></script><script src="../quoz-japonia.js"></script><script src="../quoz-misa.js"></script><script src="symbole.js"></script><script src="zakreslacz.js"></script><script src="ruch.js"></script><script src="../quoz-logo.js"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="crayon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.4" result="d"/><feComposite in="d" in2="t" operator="in" result="c"/><feBlend in="d" in2="c" mode="multiply"/></filter>
@@ -395,7 +402,7 @@ function poolDone(){if(!S.pool)return 0;return S.pool.ids.filter(id=>(S.attempts
 // ---------- render pomocnicze ----------
 function md(s){const k=[];s=s.replace(/\$\$[\s\S]+?\$\$|\$[^$]+?\$/g,m=>{k.push(m);return '@@'+(k.length-1)+'@@'});return gx(marked.parse(s),false).replace(/@@(\d+)@@/g,(_,i)=>k[i])}
 function mdi(s){const k=[];s=s.replace(/\$\$[\s\S]+?\$\$|\$[^$]+?\$/g,m=>{k.push(m);return '@@'+(k.length-1)+'@@'});return gx(marked.parseInline(s),false).replace(/@@(\d+)@@/g,(_,i)=>k[i])}
-function rend(el){renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});if(window.QHL){QHL.user(CODE);QHL.mount(el)}}
+function rend(el){renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});if(window.QRuch)QRuch.mount(el);if(window.QHL){QHL.user(CODE);QHL.mount(el)}}
 const norm=s=>s.replace(/\s/g,'').replace(/[−–]/g,'-').toUpperCase().replace(/</g,'[').replace(/>/g,']').replace('.',',');
 const M=document.getElementById('main');
 // dźwięk dobrej odpowiedzi: dwa miękkie tony sinusoidalne (kwinta E5–H5), cicho i krótko; Web Audio bez plików.
@@ -591,7 +598,7 @@ function startTopic(id){let ids,name;if(id.startsWith('w:')){const c=id.slice(2)
 function wzFind(v){v=v.toLowerCase();return WZ.hasla.filter(h=>(h.t+' '+(h.kw||'')+' '+WZ.dzialy.find(d=>d.nr===h.dz).nazwa).toLowerCase().includes(v))}
 // rozwiązanie-opowieść (pełne zdania, data/opowiesci) i pod nim zapis skrócony; zadania bez opowieści jak dotąd
 function hsh(s){let h=5381;for(let i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
-function solHTML(t){if(t.opowiesc)return `<div class="opow" data-hl="${t.id}" data-h="${hsh(t.opowiesc)}">${md(t.opowiesc)}</div><div class="skrot"><div class="skrot-t">Zapis skrócony</div>${md(t.rozwiazanie||'')}</div>`;const H=t.hint||(t.arkusz==='PP-2026-05'?HINTS[t.nr]:null);if(!H||!H.length||(t.rozwiazanie||'').length>=90)return md(t.rozwiazanie);return '<ol class="steps">'+H.map(h=>'<li>'+md(h)+'</li>').join('')+'<li><b>'+md(t.rozwiazanie)+'</b></li></ol>'}
+function solHTML(t){if(t.opowiesc)return `<div class="opow" data-hl="${t.id}" data-h="${hsh(t.opowiesc)}">${md(window.QRuch?QRuch.prep(t.opowiesc):t.opowiesc)}</div><div class="skrot"><div class="skrot-t">Zapis skrócony</div>${md(t.rozwiazanie||'')}</div>`;const H=t.hint||(t.arkusz==='PP-2026-05'?HINTS[t.nr]:null);if(!H||!H.length||(t.rozwiazanie||'').length>=90)return md(t.rozwiazanie);return '<ol class="steps">'+H.map(h=>'<li>'+md(h)+'</li>').join('')+'<li><b>'+md(t.rozwiazanie)+'</b></li></ol>'}
 function wzCrop(seg,full){const R=1638/1158,x0=full?0:.085,x1=full?1:.925,f=x1-x0;return seg.map(([p,a,b])=>`<div class="crop" style="padding-top:${((b-a)*R/f*100).toFixed(2)}%"><img decoding="async" alt="Wybrane wzory, strona ${p}" src="wzory/s${String(p).padStart(2,'0')}.webp" style="width:${(100/f).toFixed(2)}%;margin-left:-${(x0/f*100).toFixed(2)}%;margin-top:-${(a*R/f*100).toFixed(2)}%"></div>`).join('')}
 function wzory(o={}){if(!WZ)return;let sel=o.id||null,q=o.q||'';const dz=new Set(o.codes?o.codes.flatMap(c=>WZ.wym[c.replace(/^SP-/,'').split('.')[0]]||[]):[]);
  const el=document.createElement('div');el.className='modal';document.body.appendChild(el);const close=()=>el.remove();el.onclick=e=>{if(e.target===el)close()};

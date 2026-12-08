@@ -31,3 +31,7 @@ Ogólne zasady języka Q Matury: `matura/data/podrecznik.md`, rozdział 10.1.
 ## Zakreślacz
 
 Uczeń może zaznaczyć dowolny fragment opowieści i zakreślić go jednym z trzech kolorów (żółty, zielony, różowy), podkreślić albo zetrzeć gumką; wzór KaTeX zakreśla się zawsze w całości. Zakreślenia zapisują się na urządzeniu ucznia (`localStorage`, klucz `qm_hl_<kod>_<id zadania>`) i wracają przy kolejnym otwarciu rozwiązania. Zapis zawiera skrót treści opowieści: po zmianie tekstu stare zakreślenia są pomijane, żeby nie trafiły w złe miejsce. Kod: `matura/zakreslacz.js`.
+
+## Ruchome rysunki
+
+Wiersz `@ruch <nazwa>` (sam, z pustymi wierszami wokół) wstawia w opowieść ruchomy rysunek z suwakiem, jak w GeoGebrze. Uczeń zaczyna od poruszania rysunkiem i obserwowania, a dopiero potem liczy; tekst przed rysunkiem zachęca do doświadczenia i stawia pytania, a zakończenie wraca do tego, co uczeń zobaczył. Rysunki są w `matura/ruch.js` (rejestr `QRuch.F`), a `buduj.py` sprawdza, czy podana nazwa istnieje. Pierwszy rysunek: `kwadrat-def` (PP-2026-06, zad. 32) – trójkąt w kwadracie i wykres, na którym zostają ślady prób ucznia.

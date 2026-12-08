@@ -133,7 +133,7 @@ def main():
     if 'tasks' in core:  # stary format (jeden plik): przenieś zadania do plików arkuszy
         sys.exit('content.json zawiera jeszcze zadania; najpierw podziel go narzędziem podziel.py')
     files = sorted(glob.glob(os.path.join(DATA, 'arkusze', '*.json')))
-    OPOW = opowiesci()
+    OPOW = opowiesci(); OPOW_ALL = dict(OPOW)
     seen, sheets, rows, mathq, hashes = set(), [], [], [], {}
     topic_re = [(tp['id'], re.compile(tp['k'], re.I) if tp.get('k') else None) for tp in TOPICS]
     for fp in files:
@@ -168,6 +168,10 @@ def main():
                          t['wym_szczegolowe'], t.get('latwosc_cke'), t.get('blizniak_od'), tp, t.get('latwosc_est'), 1 if t.get('opowiesc') else None])
         if meta.get('pkt') and pk != meta['pkt']: warn(ark, f'suma punktów {pk} ≠ {meta["pkt"]} z nagłówka arkusza')
     for k in OPOW: err(k, 'opowieść do nieistniejącego zadania (data/opowiesci)')
+    ruch_js = open(os.path.join(ROOT, 'matura', 'ruch.js'), encoding='utf-8').read()   # ruchome rysunki „@ruch nazwa”
+    for tid, txt in OPOW_ALL.items():
+        for n in re.findall(r'^@ruch\s+([\w-]+)\s*$', txt, re.M):
+            if f"F['{n}']" not in ruch_js: err(tid, f'nieznany ruchomy rysunek @ruch {n} (matura/ruch.js)')
     errors.extend(katex_check(mathq))
     sheets.sort(key=lambda m: (m.get('kolejnosc', 99), m['id']))
     print(f'Arkusze: {len(files)}, zadania: {len(rows)}, wzory sprawdzone w KaTeX: {len(mathq)}')
