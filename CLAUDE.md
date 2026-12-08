@@ -39,7 +39,7 @@ Architektura, kontrakt API, model bezpieczeństwa i plan migracji: `docs/ARCHITE
 ## Zasady stałe
 
 - **Commity bezpośrednio na `main`**, bez gałęzi i PR. Wiadomość commita po polsku, zaczyna się od nazwy modułu, np. „Q Matura: …”, „QUOZ: …”.
-- **Wersje Apps Script.** Każda zmiana pliku `*/apps_script.gs` wymaga ręcznego wdrożenia przez właściciela. Wtedy zawsze podaj gotowy do wklejenia opis wersji: `vX.Y · RRRR-MM-DD · opis · skrót commita`. Każdy moduł ma własną numerację. Q Matura: wdrożona v1.9 (commit 8ce8079), **v1.10** przygotowana w commicie dbd3400 (usuwanie ucznia; po potwierdzeniu wdrożenia następna to v1.11). Q Test: wdrożona v1.3, **v1.4** przygotowana w commicie a08c9a9 (po potwierdzeniu wdrożenia następna to v1.5). Numerów pozostałych modułów nie znamy – zapytaj przy pierwszym wdrożeniu i dopisz je tutaj.
+- **Wersje Apps Script.** Każda zmiana pliku `*/apps_script.gs` wymaga ręcznego wdrożenia przez właściciela. Wtedy zawsze podaj gotowy do wklejenia opis wersji: `vX.Y · RRRR-MM-DD · opis · skrót commita`. Każdy moduł ma własną numerację. Q Matura: wdrożona v1.9 (commit 8ce8079), **v1.10** przygotowana (usuwanie ucznia w dbd3400, kolumna „Tryb” w „Próbach” dla ścieżki arkuszy; po potwierdzeniu wdrożenia następna to v1.11). Q Test: wdrożona v1.3, **v1.4** przygotowana w commicie a08c9a9 (po potwierdzeniu wdrożenia następna to v1.5). Numerów pozostałych modułów nie znamy – zapytaj przy pierwszym wdrożeniu i dopisz je tutaj.
 - **Plik .gs do skopiowania.** Przy każdej zmianie `*/apps_script.gs` w projekcie Claude (wątki) skopiuj gotowy plik do plików projektu jako `apps-script/<moduł>_v<X.Y>.gs` (np. `q-test_v1.4.gs`) i dołącz go do odpowiedzi razem z opisem wersji.
 - **Zmiany tylko w HTML/JS/danych** wchodzą same po pushu (GitHub Pages). Powiedz wprost, że wdrożenie Apps Script nie jest potrzebne.
 - **Bezpieczeństwo.** Repozytorium jest publiczne: żadnych prawdziwych PIN-ów, kodów uczniów, nazwisk ani danych. PIN 1213 istnieje wyłącznie w danych testowych. Prawdziwe PIN-y mają co najmniej 8 cyfr i żyją tylko w arkuszach. Uprawnienia sprawdza serwer, nie interfejs.
@@ -87,6 +87,7 @@ Wszystkie testy jednym poleceniem: `bash tests/wszystkie.sh` (albo tylko wybrane
 - Łatwości: `latwosc_cke` (sprawozdania CKE, tylko sesje majowe) albo `latwosc_est` (model „przez podobieństwo” z `latwosc.py`).
 - PDF-y arkuszy: `pdftotext` gubi pierwiastki i ułamki. Wątpliwe miejsca sprawdzaj w kluczu albo na obrazie strony (`pdftoppm`). Pliki wejściowe trzymaj w `wejscie/` (folder jest w `.gitignore`).
 - Ciekawostki leżą bezpośrednio w `content.json` (`ciekawostki`), z przypisanym działem `dz`.
+- Tryby pracy z arkuszem (decyzja właściciela, 2026-12-08): „Próba generalna” (cały arkusz po kolei, 180 minut) i część ścieżki mają w prognozie wagę 1, zadania wybrane samodzielnie 0,5, zadanie rozwiązane po przeczytaniu opowieści 0,25 (`TRW`, pole próby `tr`). Uczeń musi wyraźnie widzieć, że wybór obniża wartość diagnostyczną. Ścieżka arkuszy (`S.settings.path`) rozkłada zadeklarowaną liczbę arkuszy na dni do terminu; przy odkładaniu tylko ciepłe słowa i wskazówki, bez upominania.
 
 ## Do zrobienia / otwarte sprawy
 
