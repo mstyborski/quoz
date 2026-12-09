@@ -9,7 +9,7 @@
 //    (docs/ARCHITEKTURA.md, sekcja „Nagłówki”), a ten fragment zostaje jako druga linia obrony.
 (function () {
   window.QUOZ_API = window.QUOZ_API || {
-    v2: '',        // Quiz, Głosowanie i opinie, motyw świąteczny
+    v2: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qquiz', // Quiz, Głosowanie i opinie, motyw świąteczny
     impo: '',      // Q Impo
     pytania: '',   // Q Pytania
     fiszki: '',    // Q Fiszki
