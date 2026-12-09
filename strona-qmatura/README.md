@@ -6,7 +6,7 @@ Podgląd: https://mstyborski.github.io/quoz/strona-qmatura/
 
 ## Pliki
 
-- `index.html` – strona główna, `regulamin.html` i `prywatnosc.html` – miejsca na dokumenty prawne.
+- `index.html` – krótka strona główna (decyzja właściciela 2026-12-09, po pokazaniu strony maturzystce: na pierwszy rzut oka minimum informacji): nagłówek z mottem i przyciskiem, cztery wyróżniki prowadzące do szczegółów, cena, pięć pytań. `jak-to-dziala.html` – wszystko dla chętnych: metoda, nagrania, zasady, skórki, jak zacząć, nauczyciele i szkoły, rodzice. `regulamin.html` i `prywatnosc.html` – miejsca na dokumenty prawne.
 - `konfiguracja.js` – jedyne miejsce do zmian przed publikacją: cena, cena promocyjna i jej termin, adres płatności, adres aplikacji, kontakt, przełącznik wersji roboczej.
 - `strona.js` – wstawia wartości z konfiguracji, odlicza dni do matury, prowadzi napis w Minucie oddechu.
 - `styl.css` – paleta skórki Misa tybetańska, tryb nocny według ustawień systemu.
@@ -16,7 +16,7 @@ Podgląd: https://mstyborski.github.io/quoz/strona-qmatura/
 
 ## Skórki
 
-Misa (domyślna), Morze, Niebieska (`daltonizm`, paleta Okabe–Ito), Stokrotki, Japonia, Alhambra. Skórkę ustawia `skora` w `konfiguracja.js`; w wersji roboczej można ją podejrzeć adresem `?skora=stokrotki` albo przełącznikiem u dołu strony. Kolory i dekoracje są w `styl.css` (bloki `html[data-skora=…]`, dekoracje `.dek-<skórka>` w `index.html`).
+Misa (domyślna), Morze, Niebieska (`daltonizm`, paleta Okabe–Ito), Stokrotki, Japonia, Alhambra. Skórkę ustawia `skora` w `konfiguracja.js`; w wersji roboczej można ją podejrzeć adresem `?skora=stokrotki` albo przełącznikiem u dołu strony. Kolory i dekoracje są w `styl.css` (bloki `html[data-skora=…]`, dekoracje `.dek-<skórka>` w `index.html` i `jak-to-dziala.html`).
 
 Nagrania odtwarza się skryptem Playwright na mocku Q Matury (CDP screencast, potem ffmpeg); przy zmianie wyglądu aplikacji warto je nagrać ponownie.
 

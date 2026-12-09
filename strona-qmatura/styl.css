@@ -357,3 +357,22 @@ html[data-skora=stokrotki] .cytat{font-family:"Caveat Brush",cursive;font-size:1
 }
 @keyframes graf-plyn{to{stroke-dashoffset:-14}}
 @keyframes graf-puls{50%{opacity:.75}}
+
+/* strona główna: wyróżniki, podstrona „Jak działa” */
+.wyrozniki-sekcja{padding:56px 0 24px}
+.wyr-tyt{text-align:center;margin-bottom:24px}
+.wyrozniki{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:980px){.wyrozniki{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.wyrozniki{grid-template-columns:1fr;gap:12px}}
+.wyroznik{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;color:var(--ink);text-decoration:none;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+.wyroznik:hover,.wyroznik:focus-visible{transform:translateY(-2px);border-color:var(--acc)}
+.wyroznik svg{width:34px;height:34px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
+.wyroznik h3{font-size:1.15rem;margin:0 0 6px}
+.wyroznik p{margin:0 0 12px;color:var(--mut);font-size:.98rem;flex:1}
+.wyroznik .wiecej{color:var(--acc);font-weight:600;font-size:.92rem}
+.wyroznik .wiecej::after{content:" →"}
+.glebiej{text-align:center;margin-top:22px}
+.cennik.jedna{grid-template-columns:minmax(0,440px);justify-content:center}
+.hero-mala .wrap{grid-template-columns:1fr;padding-top:56px;padding-bottom:72px}
+.hero .spis{margin-top:18px;color:var(--hero-mut)}
+.hero .spis a{color:var(--hero-h)}

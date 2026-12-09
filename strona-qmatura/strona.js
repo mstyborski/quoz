@@ -17,7 +17,7 @@
   var mt = d.querySelector('meta[name=theme-color]'); if (mt) mt.content = TC[sk];
   all('[data-sk]', function (e) { if (e.getAttribute('data-sk') === sk) { e.classList.add('on'); e.setAttribute('aria-current', 'true'); } });
   // linki do dokumentów zachowują wybraną skórkę
-  if (/[?&]skora=/.test(location.search)) all('a[href$=".html"]', function (e) { e.href = e.getAttribute('href') + '?skora=' + sk; });
+  if (/[?&]skora=/.test(location.search)) all('a[href]', function (e) { var h = e.getAttribute('href'), m = h.match(/^([\w-]+\.html)(#.*)?$/); if (m) e.href = m[1] + '?skora=' + sk + (m[2] || ''); });
 
   // termin dostępu i adres aplikacji
   if (C.dostepDo) all('[data-dostep]', function (e) { e.textContent = C.dostepDo; });
