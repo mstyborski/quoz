@@ -643,7 +643,8 @@
     "Co dobę mnożymy przez $0{,}88$.",
     "Szukaj najmniejszego $t$ z $0{,}88^t\\lt0{,}5$."
    ],
-   "rozwiazanie": "$m(5)=5\\cdot0{,}5277\\approx2{,}64$, $m(6)=5\\cdot0{,}4644\\approx2{,}32\\lt2{,}5$: po $6$ dobach."
+   "rozwiazanie": "$m(5)=5\\cdot0{,}5277\\approx2{,}64$, $m(6)=5\\cdot0{,}4644\\approx2{,}32\\lt2{,}5$: po $6$ dobach.",
+   "opowiesc": "Mamy zapisać wzór funkcji opisującej masę substancji i ustalić, po ilu dobach masa spadnie poniżej połowy. Ubytek $12\\%$ na dobę oznacza, że po każdej dobie zostaje $88\\%$ masy z poprzedniego dnia. Masa jest więc ciągiem geometrycznym o ilorazie $0{,}88$, a potem wystarczy policzyć kilka kolejnych wartości.\n\n---\n\nPo jednej dobie zostaje $5\\cdot0{,}88$ grama, po dwóch $5\\cdot0{,}88^2$ i tak dalej. Zatem\n$$m(t)=5\\cdot0{,}88^t.$$\n\n---\n\nSzukamy najmniejszego $t$, dla którego $m(t)\\lt2{,}5$, czyli $0{,}88^t\\lt0{,}5$. Obliczamy kolejne potęgi:\n$$0{,}88^5\\approx0{,}528,\\qquad0{,}88^6\\approx0{,}464.$$\nStąd $m(5)\\approx2{,}64$ g, a $m(6)\\approx2{,}32$ g.\n\n---\n\nOdpowiedź: $m(t)=5\\cdot0{,}88^t$, a masa po raz pierwszy będzie mniejsza od $2{,}5$ grama po $6$ pełnych dobach.\n\nTen sam wynik daje logarytm: $t\\gt\\frac{\\log0{,}5}{\\log0{,}88}\\approx5{,}4$. Pół doby przewagi nad piątką wystarcza, żeby przechylić szalę na szóstkę."
   },
   {
    "id": "PR-2023-05-2-B",
@@ -681,7 +682,8 @@
     "Schemat Bernoullego, $n=6$.",
     "Pięć albo sześć sukcesów."
    ],
-   "rozwiazanie": "$6\\cdot\\frac1{243}\\cdot\\frac23+\\frac1{729}=\\frac{12+1}{729}=\\frac{13}{729}$."
+   "rozwiazanie": "$6\\cdot\\frac1{243}\\cdot\\frac23+\\frac1{729}=\\frac{12+1}{729}=\\frac{13}{729}$.",
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że Ania wygra co najmniej pięć z sześciu partii. Partie traktujemy jako niezależne próby Bernoulliego [czyt. bernulego] z prawdopodobieństwem sukcesu $\\frac13$. Zdarzenie rozpada się na dwa przypadki: dokładnie pięć wygranych i sześć wygranych.\n\n---\n\nDokładnie pięć wygranych: przegraną partię wybieramy na $6$ sposobów, więc\n$$6\\cdot\\left(\\tfrac13\\right)^5\\cdot\\tfrac23=\\frac{12}{729}.$$\n\nSześć wygranych:\n$$\\left(\\tfrac13\\right)^6=\\frac1{729}.$$\n\n---\n\nDodajemy:\n$$P=\\frac{12+1}{729}=\\frac{13}{729}.$$\n\nOdpowiedź: prawdopodobieństwo wygrania przez Anię co najmniej pięciu partii wynosi $\\frac{13}{729}$.\n\n---\n\nTo niecałe dwa procent. Jeśli Ania jednak tego dokona, Basia ma prawo zaproponować zmianę gry."
   },
   {
    "id": "PR-2023-05-3-B",
@@ -720,7 +722,8 @@
     "$x^2+3x=x^2+x+2$.",
     "$f'(1)=\\frac{5\\cdot4-4\\cdot3}{16}$."
    ],
-   "rozwiazanie": "$x_0=1$, $f'(1)=\\frac12$, styczna $y=\\frac12(x-1)+1$."
+   "rozwiazanie": "$x_0=1$, $f'(1)=\\frac12$, styczna $y=\\frac12(x-1)+1$.",
+   "opowiesc": "Mamy znaleźć pierwszą współrzędną punktu $P$ i równanie stycznej w tym punkcie. Współrzędną $x_0$ wyznaczymy z równania $f(x_0)=1$. Współczynnik kierunkowy stycznej to wartość pochodnej w punkcie $x_0$, a pochodną obliczymy ze wzoru na pochodną ilorazu.\n\n---\n\nMianownik $x^2+x+2$ jest zawsze dodatni, bo jego wyróżnik jest ujemny. Równanie $f(x_0)=1$ możemy więc pomnożyć przez mianownik:\n$$x_0^2+3x_0=x_0^2+x_0+2,$$\nskąd $2x_0=2$ i $x_0=1$.\n\n---\n\nPochodna:\n$$f'(x)=\\frac{\\begin{aligned}&(2x+3)\\left(x^2+x+2\\right)\\\\&\\ -\\left(x^2+3x\\right)(2x+1)\\end{aligned}}{\\left(x^2+x+2\\right)^2}.$$\nW punkcie $x=1$:\n$$f'(1)=\\frac{5\\cdot4-4\\cdot3}{16}=\\frac12.$$\n\n---\n\nStyczna przechodzi przez punkt $(1,1)$ i ma współczynnik kierunkowy $\\frac12$:\n$$y=\\tfrac12(x-1)+1=\\tfrac12x+\\tfrac12.$$\n\nOdpowiedź: $x_0=1$, a styczna ma równanie $y=\\frac12x+\\frac12$.\n\n---\n\nPochodną w jednym punkcie warto liczyć, wstawiając liczby od razu do wzoru. Upraszczanie całego licznika przed podstawieniem to dobra okazja do pomyłki i żadna korzyść."
   },
   {
    "id": "PR-2023-05-4-B",
@@ -758,7 +761,8 @@
     "Grupuj: $x^2(x-y)-y^2(x-y)$.",
     "$(x-y)^2(x+y)\\le0$, a $x+y=6$."
    ],
-   "rozwiazanie": "$(x-y)^2(x+y)=6(x-y)^2\\le0$, więc $x=y=3$."
+   "rozwiazanie": "$(x-y)^2(x+y)=6(x-y)^2\\le0$, więc $x=y=3$.",
+   "opowiesc": "Mamy wykazać, że z podanych warunków wynika $x=y=3$. Przeniesiemy wszystko na jedną stronę nierówności i rozłożymy wyrażenie na czynniki. Pojawi się czynnik $x+y$, którego wartość znamy, i kwadrat, który nie może być ujemny.\n\n---\n\nNierówność zapisujemy jako\n$$x^3-x^2y-xy^2+y^3\\le0.$$\nGrupujemy wyrazy:\n$$\\begin{aligned}&x^2(x-y)-y^2(x-y)\\\\&\\quad=(x-y)\\left(x^2-y^2\\right)\\\\&\\quad=(x-y)^2(x+y).\\end{aligned}$$\n\n---\n\nPonieważ $x+y=6$, nierówność przyjmuje postać\n$$6(x-y)^2\\le0.$$\nKwadrat liczby rzeczywistej jest nieujemny, więc ta nierówność zachodzi tylko wtedy, gdy $x-y=0$.\n\n---\n\nZatem $x=y$, a z warunku $x+y=6$ wynika $x=y=3$, co należało wykazać.\n\nNierówność z treści wygląda groźnie, ale okazuje się bardzo wymagająca: dopuszcza tylko jedną parę liczb."
   },
   {
    "id": "PR-2023-05-5-B",
@@ -796,7 +800,8 @@
     "$|AB|=6$, $|BD|=3\\sqrt3$.",
     "Pole trójkąta $KBL$ podzielone odcinkiem $BN$."
    ],
-   "rozwiazanie": "$|BN|=\\frac2{\\sqrt3+1}=\\sqrt3-1$, $|ND|=3\\sqrt3-\\sqrt3+1=2\\sqrt3+1$."
+   "rozwiazanie": "$|BN|=\\frac2{\\sqrt3+1}=\\sqrt3-1$, $|ND|=3\\sqrt3-\\sqrt3+1=2\\sqrt3+1$.",
+   "opowiesc": "Mamy wykazać, że odcinek $ND$ ma długość $2\\sqrt3+1$. Najpierw wyznaczymy wysokość $BD$ z trójkąta $ABD$, potem odcinek $BN$ z twierdzenia sinusów w małym trójkącie $BKN$. Szukana długość to różnica tych dwóch odcinków.\n\n---\n\nW trójkącie prostokątnym $ABD$ kąt przy $A$ ma $60^\\circ$, a $|AD|=3$. Zatem\n$$|BD|=|AD|\\operatorname{tg}60^\\circ=3\\sqrt3,$$\na kąt $ABD$ ma $30^\\circ$.\n\n---\n\nTrójkąt $BKL$ jest prostokątny i równoramienny, więc kąt $BKL$ ma $45^\\circ$. W trójkącie $BKN$ kąty przy $B$ i $K$ mają $30^\\circ$ i $45^\\circ$, a kąt przy $N$ ma $105^\\circ$. Z twierdzenia sinusów\n$$|BN|=\\frac{|BK|\\sin45^\\circ}{\\sin105^\\circ}=\\frac{\\frac{\\sqrt2}2}{\\frac{\\sqrt6+\\sqrt2}4}.$$\n\n---\n\nUpraszczamy:\n$$\\begin{aligned}|BN|&=\\frac{2\\sqrt2}{\\sqrt6+\\sqrt2}=\\frac2{\\sqrt3+1}\\\\&=\\sqrt3-1.\\end{aligned}$$\nZatem\n$$|ND|=3\\sqrt3-\\left(\\sqrt3-1\\right)=2\\sqrt3+1,$$\nco należało wykazać.\n\n---\n\nWartość $\\sin105^\\circ=\\sin(60^\\circ+45^\\circ)=\\frac{\\sqrt6+\\sqrt2}4$ warto mieć pod ręką. Kąty $15^\\circ$, $75^\\circ$ i $105^\\circ$ pojawiają się wszędzie tam, gdzie spotykają się kąty $45^\\circ$ i $60^\\circ$."
   },
   {
    "id": "PR-2023-05-6-B",
@@ -834,7 +839,8 @@
     "$2\\sin\\alpha\\cos\\beta=\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)$.",
     "Wyrazy z $\\sin8x$ się skracają."
    ],
-   "rozwiazanie": "$-2\\sin2x=\\sqrt3$, $2x=-\\frac\\pi3+2k\\pi$ lub $2x=\\frac{4\\pi}3+2k\\pi$."
+   "rozwiazanie": "$-2\\sin2x=\\sqrt3$, $2x=-\\frac\\pi3+2k\\pi$ lub $2x=\\frac{4\\pi}3+2k\\pi$.",
+   "opowiesc": "Mamy rozwiązać równanie, w którym iloczyn sinusa i cosinusa stoi obok sinusa kąta $8x$. Iloczyn zamienimy na sumę wzorem $2\\sin\\alpha\\cos\\beta=\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)$. Pojawi się $\\sin8x$, który skróci się z prawą stroną.\n\n---\n\nZe wzoru na iloczyn:\n$$\\begin{aligned}4\\sin3x\\cos5x&=2\\left(\\sin8x+\\sin(-2x)\\right)\\\\&=2\\sin8x-2\\sin2x.\\end{aligned}$$\nRównanie przyjmuje postać\n$$2\\sin8x-2\\sin2x=2\\sin8x+\\sqrt3,$$\nczyli\n$$\\sin2x=-\\frac{\\sqrt3}2.$$\n\n---\n\nSinus przyjmuje wartość $-\\frac{\\sqrt3}2$ dla kątów $-\\frac\\pi3$ i $\\frac{4\\pi}3$ oraz kątów od nich odległych o wielokrotność $2\\pi$:\n$$2x=-\\frac\\pi3+2k\\pi\\quad\\vee\\quad2x=\\frac{4\\pi}3+2k\\pi.$$\n\n---\n\nOdpowiedź: $x=-\\frac\\pi6+k\\pi$ lub $x=\\frac{2\\pi}3+k\\pi$, gdzie $k\\in\\mathbb Z$.\n\nSkładnik $\\sin8x$ wygląda na najtrudniejszą część zadania, a znika w drugim wierszu. Autorzy lubią takie zasłony dymne."
   },
   {
    "id": "PR-2023-05-7-B",
@@ -877,7 +883,8 @@
     "Policz boki trójkąta $SBH$ i jego pole (np. z $\\sin\\sphericalangle BHS$).",
     "$h_H=\\frac{2P}{|SB|}$."
    ],
-   "rozwiazanie": "$P=\\frac12\\cdot6\\sqrt3\\cdot3\\sqrt2\\cdot\\frac1{\\sqrt3}=9\\sqrt2$, $h_H=\\frac{18\\sqrt2}{3\\sqrt6}=2\\sqrt3$."
+   "rozwiazanie": "$P=\\frac12\\cdot6\\sqrt3\\cdot3\\sqrt2\\cdot\\frac1{\\sqrt3}=9\\sqrt2$, $h_H=\\frac{18\\sqrt2}{3\\sqrt6}=2\\sqrt3$.",
+   "opowiesc": "Mamy obliczyć wysokość trójkąta $SBH$ opuszczoną z wierzchołka $H$. Najprościej zrobić to przez pole: wysokość to podwojone pole podzielone przez bok $SB$. Pole obliczymy sprytnie, zauważając, że $S$ jest środkiem przekątnej $AH$ ściany $ADHE$.\n\n---\n\nPunkt $S$ jest środkiem odcinka $AH$. Trójkąty $ABS$ i $SBH$ mają wspólny wierzchołek $B$ i równe podstawy $AS$ i $SH$ na jednej prostej, więc mają równe pola. Pole trójkąta $SBH$ to połowa pola trójkąta $ABH$.\n\n---\n\nKrawędź $AB$ jest prostopadła do ściany $ADHE$, więc także do odcinka $AH$. Trójkąt $ABH$ jest prostokątny:\n$$P_{ABH}=\\tfrac12\\cdot6\\cdot6\\sqrt2=18\\sqrt2,$$\na więc $P_{SBH}=9\\sqrt2$.\n\n---\n\nBok $SB$ obliczamy z trójkąta prostokątnego $ABS$, w którym $|AS|=3\\sqrt2$:\n$$|SB|=\\sqrt{36+18}=3\\sqrt6.$$\nWysokość z wierzchołka $H$:\n$$h_H=\\frac{2\\cdot9\\sqrt2}{3\\sqrt6}=\\frac6{\\sqrt3}=2\\sqrt3.$$\n\nOdpowiedź: wysokość trójkąta $SBH$ poprowadzona z wierzchołka $H$ ma długość $2\\sqrt3$.\n\n---\n\nZamiast liczyć trzy boki trójkąta i stosować twierdzenie cosinusów, wystarczyło dostrzec połowę trójkąta prostokątnego. Sześcian bywa łaskawy dla tych, którzy patrzą na niego z różnych stron."
   },
   {
    "id": "PR-2023-05-8-B",
@@ -919,7 +926,8 @@
     "$\\frac{|AB|}{\\sin45^\\circ}=\\frac{6}{1/3}$.",
     "Warunek opisania na okręgu: $|AB|+|CD|=|BC|+|AD|$."
    ],
-   "rozwiazanie": "$|AB|=18\\cdot\\frac{\\sqrt2}2=9\\sqrt2$, obwód $2(9\\sqrt2+7)$."
+   "rozwiazanie": "$|AB|=18\\cdot\\frac{\\sqrt2}2=9\\sqrt2$, obwód $2(9\\sqrt2+7)$.",
+   "opowiesc": "Mamy obliczyć obwód czworokąta opisanego na okręgu. W takim czworokącie sumy przeciwległych boków są równe, więc obwód to podwojona suma $|AB|+|CD|$. Bok $CD$ znamy, a bok $AB$ wyznaczymy z twierdzenia sinusów w trójkącie $ABC$.\n\n---\n\nW trójkącie $ABC$ kąt przy wierzchołku $C$ ma $45^\\circ$, a kąt przy $A$ ma sinus $\\frac13$. Z twierdzenia sinusów\n$$\\frac{|AB|}{\\sin45^\\circ}=\\frac{|BC|}{\\sin\\sphericalangle BAC}=\\frac6{\\frac13}=18.$$\n\n---\n\nStąd\n$$|AB|=18\\cdot\\frac{\\sqrt2}2=9\\sqrt2.$$\n\n---\n\nObwód czworokąta opisanego na okręgu:\n$$L=2\\left(|AB|+|CD|\\right)=2\\left(9\\sqrt2+7\\right).$$\n\nOdpowiedź: obwód czworokąta jest równy $18\\sqrt2+14$.\n\n---\n\nDługości boku $AD$ nie znamy i nie musimy jej znać. Warunek opisania na okręgu załatwił ją za nas."
   },
   {
    "id": "PR-2023-05-9-B",
@@ -962,7 +970,8 @@
     "$\\sqrt{(x-1)^2}=|x-1|$.",
     "Punkty podziału: $-3$ i $1$."
    ],
-   "rozwiazanie": "$|x-1|+|x+3|\\lt7$: $x\\lt-3$: $x\\gt-\\frac92$; środek: $4\\lt7$; $x\\ge1$: $x\\lt\\frac52$."
+   "rozwiazanie": "$|x-1|+|x+3|\\lt7$: $x\\lt-3$: $x\\gt-\\frac92$; środek: $4\\lt7$; $x\\ge1$: $x\\lt\\frac52$.",
+   "opowiesc": "Mamy rozwiązać nierówność z pierwiastkami. Pod każdym pierwiastkiem kryje się kwadrat dwumianu, a pierwiastek z kwadratu to wartość bezwzględna. Otrzymamy nierówność z dwoma modułami i rozwiążemy ją w trzech przedziałach.\n\n---\n\nPonieważ $x^2-2x+1=(x-1)^2$ i $x^2+6x+9=(x+3)^2$, nierówność przyjmuje postać\n$$|x-1|+|x+3|\\lt7.$$\n\n---\n\nDla $x\\lt-3$: $-2x-2\\lt7$, czyli $x\\gt-\\frac92$.\n\nDla $-3\\le x\\lt1$: lewa strona jest równa $4$, a $4\\lt7$, więc cały przedział spełnia nierówność.\n\nDla $x\\ge1$: $2x+2\\lt7$, czyli $x\\lt\\frac52$.\n\n---\n\nOdpowiedź: $x\\in\\left(-\\frac92,\\frac52\\right)$.\n\nNierówność ma prostą interpretację: suma odległości punktu $x$ od liczb $1$ i $-3$ ma być mniejsza od $7$. Odległość między tymi liczbami to $4$, więc punkt może wyjść poza nie o $\\frac32$ w każdą stronę."
   },
   {
    "id": "PR-2023-05-10-B",
@@ -1004,7 +1013,8 @@
     "Bok $K_2$: przyprostokątne $\\frac a3$ i $\\frac{2a}3$.",
     "$L=\\frac{4a}{1-q}$."
    ],
-   "rozwiazanie": "$q=\\frac{\\sqrt5}3$, $L=\\frac{4a}{1-\\frac{\\sqrt5}3}=\\frac{12a}{3-\\sqrt5}=3(3+\\sqrt5)a$."
+   "rozwiazanie": "$q=\\frac{\\sqrt5}3$, $L=\\frac{4a}{1-\\frac{\\sqrt5}3}=\\frac{12a}{3-\\sqrt5}=3(3+\\sqrt5)a$.",
+   "opowiesc": "Mamy obliczyć sumę obwodów nieskończenie wielu kwadratów wpisanych jeden w drugi. Obwody tworzą ciąg geometryczny, więc potrzebujemy jego pierwszego wyrazu i ilorazu. Iloraz to stosunek boku nowego kwadratu do boku poprzedniego.\n\n---\n\nWierzchołki nowego kwadratu dzielą boki poprzedniego w stosunku $1:2$, czyli na odcinki $\\frac a3$ i $\\frac{2a}3$. Bok nowego kwadratu jest przeciwprostokątną trójkąta o takich przyprostokątnych:\n$$\\sqrt{\\tfrac{a^2}9+\\tfrac{4a^2}9}=\\frac{\\sqrt5}3a.$$\nIloraz ciągu wynosi $q=\\frac{\\sqrt5}3$, a ponieważ $\\sqrt5\\lt3$, mamy $|q|\\lt1$.\n\n---\n\nPierwszy wyraz to obwód $4a$. Suma:\n$$\\begin{aligned}L&=\\frac{4a}{1-\\frac{\\sqrt5}3}=\\frac{12a}{3-\\sqrt5}\\\\&=\\frac{12a\\left(3+\\sqrt5\\right)}{4}.\\end{aligned}$$\n\nOdpowiedź: suma obwodów wszystkich kwadratów jest równa $3\\left(3+\\sqrt5\\right)a$.\n\n---\n\nTo około $15{,}7a$, czyli niecałe cztery obwody pierwszego kwadratu. Kwadraty maleją dość wolno, bo $\\frac{\\sqrt5}3\\approx0{,}75$."
   },
   {
    "id": "PR-2023-05-11-B",
@@ -1051,7 +1061,8 @@
     "$x_1+x_2=-2$, $x_1x_2=-\\frac{m-4}{m-1}$.",
     "$x_1^3+x_2^3=-8+6x_1x_2$."
    ],
-   "rozwiazanie": "$\\Delta=\\frac{4(2m-5)}{m-1}\\gt0$; $\\frac{m-7}{m-1}\\lt0\\iff m\\in(1,7)$. Część wspólna: $\\left(\\frac52,7\\right)$."
+   "rozwiazanie": "$\\Delta=\\frac{4(2m-5)}{m-1}\\gt0$; $\\frac{m-7}{m-1}\\lt0\\iff m\\in(1,7)$. Część wspólna: $\\left(\\frac52,7\\right)$.",
+   "opowiesc": "Mamy wyznaczyć wartości parametru $m$, dla których równanie ma dwa różne pierwiastki, a suma ich sześcianów jest większa od $-11$. Zapiszemy warunek dodatniego wyróżnika, a sumę sześcianów wyrazimy przez sumę i iloczyn pierwiastków ze wzorów Viète’a [czyt. wieta].\n\n---\n\nWyróżnik:\n$$\\Delta=4+\\frac{4(m-4)}{m-1}=\\frac{4(2m-5)}{m-1}.$$\nJest dodatni, gdy licznik i mianownik mają ten sam znak, czyli dla $m\\lt1$ lub $m\\gt\\frac52$.\n\n---\n\nZe wzorów Viète’a $x_1+x_2=-2$ i $x_1x_2=-\\frac{m-4}{m-1}$. Suma sześcianów:\n$$\\begin{aligned}x_1^3+x_2^3&=(x_1+x_2)^3-3x_1x_2(x_1+x_2)\\\\&=-8-\\frac{6(m-4)}{m-1}.\\end{aligned}$$\n\n---\n\nWarunek $-8-\\frac{6(m-4)}{m-1}\\gt-11$ daje $\\frac{m-4}{m-1}\\lt\\frac12$, a po sprowadzeniu do wspólnego mianownika\n$$\\frac{m-7}{2(m-1)}\\lt0,$$\nczyli $m\\in(1,7)$.\n\n---\n\nCzęść wspólna z warunkiem na wyróżnik to $m\\in\\left(\\frac52,7\\right)$.\n\nOdpowiedź: $m\\in\\left(\\frac52,7\\right)$."
   },
   {
    "id": "PR-2023-05-12.1-B",
@@ -1087,7 +1098,8 @@
     "$16^{\\log_2x}=(2^{\\log_2x})^4$.",
     "$\\log_3\\sqrt8=\\frac32\\log_32$, $\\log_29=2\\log_23$."
    ],
-   "rozwiazanie": "$x^4+\\frac32\\cdot2\\cdot\\log_32\\cdot\\log_23\\cdot x^2-10x=x^4+3x^2-10x$."
+   "rozwiazanie": "$x^4+\\frac32\\cdot2\\cdot\\log_32\\cdot\\log_23\\cdot x^2-10x=x^4+3x^2-10x$.",
+   "opowiesc": "Mamy wykazać, że skomplikowany wzór funkcji upraszcza się do wielomianu. Pierwszy składnik uprościmy, zapisując $16$ jako potęgę dwójki. W drugim zamienimy pierwiastek i dziewiątkę na potęgi i skorzystamy z tego, że $\\log_32\\cdot\\log_23=1$.\n\n---\n\nPonieważ $16=2^4$, mamy\n$$16^{\\log_2x}=\\left(2^{\\log_2x}\\right)^4=x^4.$$\n\n---\n\nWspółczynnik przy $x^2$:\n$$\\begin{aligned}&\\log_3\\sqrt8\\cdot\\log_29\\\\&\\quad=\\tfrac32\\log_32\\cdot2\\log_23\\\\&\\quad=3\\log_32\\cdot\\log_23=3.\\end{aligned}$$\n\n---\n\nZatem $f(x)=x^4+3x^2-10x$ dla każdej liczby dodatniej $x$, co należało wykazać.\n\nIloczyn $\\log_ab\\cdot\\log_ba=1$ to logarytmiczny odpowiednik iloczynu liczby i jej odwrotności. Wystarczy go raz zauważyć, żeby potem rozpoznawać go od pierwszego spojrzenia."
   },
   {
    "id": "PR-2023-05-12.2-B",
@@ -1131,7 +1143,8 @@
     "$f'(x)=4x^3+6x-10$.",
     "$2x^3+3x-5=(x-1)(2x^2+2x+5)$."
    ],
-   "rozwiazanie": "$f'\\lt0$ na $(0,1)$, $f'\\gt0$ dla $x\\gt1$; $f(1)=-6$."
+   "rozwiazanie": "$f'\\lt0$ na $(0,1)$, $f'\\gt0$ dla $x\\gt1$; $f(1)=-6$.",
+   "opowiesc": "Mamy obliczyć najmniejszą wartość funkcji $f(x)=x^4+3x^2-10x$ dla $x\\gt0$. Obliczymy pochodną, znajdziemy jej miejsca zerowe i zbadamy znak.\n\n---\n\nPochodna:\n$$\\begin{aligned}f'(x)&=4x^3+6x-10\\\\&=2\\left(2x^3+3x-5\\right).\\end{aligned}$$\nLiczba $1$ jest pierwiastkiem, bo $2+3-5=0$. Po podzieleniu przez $x-1$:\n$$f'(x)=2(x-1)\\left(2x^2+2x+5\\right).$$\n\n---\n\nTrójmian $2x^2+2x+5$ ma ujemny wyróżnik, więc jest zawsze dodatni. Znak pochodnej zależy tylko od $x-1$: na przedziale $(0,1)$ pochodna jest ujemna, a dla $x\\gt1$ dodatnia. Funkcja ma więc w punkcie $1$ najmniejszą wartość.\n\n---\n\nObliczamy ją:\n$$f(1)=1+3-10=-6.$$\n\nOdpowiedź: najmniejsza wartość funkcji $f$ jest równa $-6$."
   },
   {
    "id": "PR-2023-05-13-B",
@@ -1182,7 +1195,8 @@
     "$A=(1,0)$, $B=(2,1)$; prosta $AB$ jest nachylona pod kątem $45^\\circ$.",
     "Nachylenie $AC$: $\\frac{1+\\frac12}{1-\\frac12}=3$."
    ],
-   "rozwiazanie": "$AC$: $y=3x-3$; z okręgiem: $5x^2-12x+7=0$, $x=\\frac75$ (bo $x=1$ to $A$). $C=\\left(\\frac75,\\frac65\\right)$."
+   "rozwiazanie": "$AC$: $y=3x-3$; z okręgiem: $5x^2-12x+7=0$, $x=\\frac75$ (bo $x=1$ to $A$). $C=\\left(\\frac75,\\frac65\\right)$.",
+   "opowiesc": "Mamy znaleźć punkt $C$ na okręgu o średnicy $AB$. Najpierw wyznaczymy punkty $A$ i $B$ jako punkty wspólne prostej i paraboli. Potem zauważymy, że prosta $l$ jest nachylona do osi $Ox$ pod kątem $45^\\circ$, więc prosta $AC$ tworzy z osią kąt $45^\\circ+\\alpha$. Jej współczynnik kierunkowy obliczymy ze wzoru na tangens sumy, a punkt $C$ znajdziemy jako drugi punkt wspólny prostej $AC$ i okręgu.\n\n---\n\nWstawiamy $y=x-1$ do równania paraboli: $x-1=2x^2-5x+3$, czyli $x^2-3x+2=0$. Pierwiastki to $1$ i $2$, więc $A=(1,0)$ i $B=(2,1)$. Okrąg o średnicy $AB$ ma środek $\\left(\\frac32,\\frac12\\right)$ i promień $\\frac{\\sqrt2}2$.\n\n---\n\nPunkt $C$ leży nad prostą $l$, więc prosta $AC$ jest bardziej stroma niż $l$. Jej współczynnik kierunkowy to\n$$\\operatorname{tg}\\left(45^\\circ+\\alpha\\right)=\\frac{1+\\frac12}{1-\\frac12}=3,$$\na równanie $y=3x-3$.\n\n---\n\nWstawiamy to do równania okręgu:\n$$\\left(x-\\tfrac32\\right)^2+\\left(3x-\\tfrac72\\right)^2=\\tfrac12,$$\nczyli $5x^2-12x+7=0$. Pierwiastek $x=1$ odpowiada punktowi $A$, więc $C$ ma pierwszą współrzędną $\\frac75$ i drugą $\\frac{21}5-3=\\frac65$.\n\nOdpowiedź: $C=\\left(\\frac75,\\frac65\\right)$.\n\n---\n\nSprawdzenie z twierdzenia Talesa: kąt $ACB$ powinien być prosty. Wektory $\\overrightarrow{CA}=\\left[-\\frac25,-\\frac65\\right]$ i $\\overrightarrow{CB}=\\left[\\frac35,-\\frac15\\right]$ mają iloczyn skalarny $-\\frac6{25}+\\frac6{25}=0$. Zgadza się."
   }
  ]
 }
