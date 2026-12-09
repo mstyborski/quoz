@@ -50,7 +50,8 @@
     "Funkcja jest ciągła w punkcie, gdy granica jest równa wartości."
    ],
    "rozwiazanie": "$\\lim\\limits_{x\\to1}f(x)=1=f(1)$; $\\lim\\limits_{x\\to2}f(x)=2\\ne3=f(2)$.",
-   "latwosc_est": 0.4
+   "latwosc_est": 0.4,
+   "opowiesc": "Mamy sprawdzić, czy funkcja jest ciągła w dwóch punktach, w których jej wzór zmienia się w osobne przypisanie. W każdym z nich porównamy granicę funkcji z jej wartością. Najpierw jednak przyjrzymy się mianownikowi, bo rozkład na czynniki zapowiada duże uproszczenie.\n\n---\n\nMianownik rozkłada się tak: $x^2-3x+2=(x-1)(x-2)$. Dla $x\\ne1$ i $x\\ne2$ możemy więc skrócić ułamek:\n$$f(x)=\\frac{x(x-1)(x-2)}{(x-1)(x-2)}=x.$$\nPoza dwoma wyróżnionymi punktami funkcja $f$ jest po prostu funkcją $y=x$.\n\n---\n\nW punkcie $x=1$:\n$$\\lim_{x\\to1}f(x)=\\lim_{x\\to1}x=1=f(1).$$\nGranica jest równa wartości, więc funkcja jest ciągła w punkcie $1$.\n\n---\n\nW punkcie $x=2$:\n$$\\lim_{x\\to2}f(x)=\\lim_{x\\to2}x=2,$$\na $f(2)=3$. Granica jest różna od wartości, więc funkcja nie jest ciągła w punkcie $2$.\n\n---\n\nOdpowiedź: funkcja $f$ jest ciągła w punkcie $x=1$ i nie jest ciągła w punkcie $x=2$.\n\nWykresem jest prosta $y=x$, z której w punkcie $(2,2)$ wyjęto punkt i odłożono go piętro wyżej, do $(2,3)$. W punkcie $1$ autorzy zadania odłożyli go z powrotem na miejsce."
   },
   {
    "id": "PR-2003-05X-13",
@@ -88,7 +89,8 @@
     "$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$; niezależność: $P(A\\cap B)=P(A)\\cdot P(B)$."
    ],
    "rozwiazanie": "$P(B)=\\frac14$, $P(A\\cap B)=\\frac12+\\frac14-\\frac58=\\frac18=P(A)P(B)$.",
-   "latwosc_est": 0.28
+   "latwosc_est": 0.28,
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo iloczynu zdarzeń i sprawdzić, czy zdarzenia są niezależne. Prawdopodobieństwo zdarzenia $B$ odczytamy z prawdopodobieństwa zdarzenia przeciwnego, iloczyn obliczymy ze wzoru na prawdopodobieństwo sumy, a niezależność sprawdzimy z definicji.\n\n---\n\nPonieważ $P(B')=\\frac34$, mamy\n$$P(B)=1-\\frac34=\\frac14.$$\n\n---\n\nZe wzoru $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$ wynika, że\n$$P(A\\cap B)=\\frac12+\\frac14-\\frac58=\\frac18.$$\n\n---\n\nZdarzenia $A$ i $B$ są niezależne, gdy $P(A\\cap B)=P(A)\\cdot P(B)$. Tutaj\n$$\\begin{aligned}P(A)\\cdot P(B)&=\\frac12\\cdot\\frac14=\\frac18\\\\&=P(A\\cap B).\\end{aligned}$$\n\nOdpowiedź: $P(A\\cap B)=\\frac18$, a zdarzenia $A$ i $B$ są niezależne.\n\n---\n\nNiezależności nie widać na pierwszy rzut oka, ale można ją sobie wyobrazić: wśród wyników sprzyjających $A$ zdarzenie $B$ zajmuje tę samą czwartą część, co w całej przestrzeni zdarzeń elementarnych. Wiedza o tym, że zaszło $A$, niczego nie zmienia w szansach na $B$."
   },
   {
    "id": "PR-2003-05X-14",
@@ -134,7 +136,8 @@
     "Środek jednokładności to punkt przecięcia prostych $AD$ i $BC$."
    ],
    "rozwiazanie": "$AD$: $y=0$; $BC$: $y=2x-2$; przecięcie $(1,0)$. Sprawdzenie: $(1,0)-2\\cdot[-3,0]=(7,0)=D$.",
-   "latwosc_est": 0.37
+   "latwosc_est": 0.37,
+   "opowiesc": "Mamy znaleźć środek jednokładności, która przeprowadza odcinek $AB$ na odcinek $CD$. Najważniejsze jest ustalenie, który z punktów $C$, $D$ jest obrazem punktu $A$. Skala jest ujemna, więc obraz odcinka jest „odwrócony”. Gdy już to ustalimy, środek jednokładności znajdziemy jako punkt wspólny prostych łączących punkty z ich obrazami.\n\n---\n\nWektor $\\overrightarrow{AB}=[2,-2]$, a wektor $\\overrightarrow{CD}=[4,-4]=2\\cdot\\overrightarrow{AB}$. Gdyby obrazem punktu $A$ był punkt $C$, skala byłaby równa $2$, czyli dodatnia. Przy skali ujemnej obrazem punktu $A$ jest więc punkt $D$, a obrazem punktu $B$ punkt $C$. Wtedy $\\overrightarrow{DC}=-2\\cdot\\overrightarrow{AB}$, czyli $k=-2$.\n\n---\n\na) Prosta przechodząca przez $A=(-2,0)$ i $D=(7,0)$ to oś $Ox$, czyli prosta $y=0$.\n\nb) Prosta przechodząca przez $B=(0,-2)$ i $C=(3,4)$ ma współczynnik kierunkowy $\\frac{4-(-2)}{3-0}=2$ i przecina oś $Oy$ w punkcie $-2$. Jej równanie to $y=2x-2$.\n\n---\n\nc) Środek jednokładności leży na obu tych prostych. Podstawiając $y=0$ do drugiego równania, dostajemy $x=1$. Środkiem jest punkt $O=(1,0)$.\n\nSprawdzenie: $O+(-2)\\cdot\\overrightarrow{OA}=(1,0)-2\\cdot[-3,0]=(7,0)=D$.\n\nOdpowiedź: a) $y=0$, b) $y=2x-2$, c) środkiem jednokładności jest punkt $(1,0)$.\n\n---\n\nKto połączy $A$ z $C$, a $B$ z $D$, też dostanie punkt przecięcia, tyle że środek jednokładności o skali $2$. Jednokładność o skali dodatniej również przeprowadza $AB$ na $CD$, ale nie jest tą, o którą pytano."
   },
   {
    "id": "PR-2003-05X-15",
@@ -184,7 +187,8 @@
     "Potem $h$ odejmuje $2$: przesunięcie w dół; asymptota $y=-2$."
    ],
    "rozwiazanie": "$f\\circ g$: $y=\\left(\\frac12\\right)^x$; $h\\circ f\\circ g$: $y=\\left(\\frac12\\right)^x-2$ (miejsce zerowe $x=-1$).",
-   "latwosc_est": 0.46
+   "latwosc_est": 0.46,
+   "opowiesc": "Mamy naszkicować trzy wykresy, z których każdy powstaje z poprzedniego przez proste przekształcenie. Najpierw wyznaczymy wzory złożeń, pamiętając, że w zapisie $f\\circ g$ najpierw działa $g$, a potem $f$. Potem rozpoznamy, jakie przekształcenia wykresu odpowiadają tym wzorom.\n\n---\n\na) Wykres funkcji $f(x)=2^x$ przechodzi przez punkty $(0,1)$, $(1,2)$ i $\\left(-1,\\frac12\\right)$. Funkcja jest rosnąca, a dla $x\\to-\\infty$ wykres zbliża się do osi $Ox$.\n\n---\n\nb) Złożenie:\n$$(f\\circ g)(x)=f(-x)=2^{-x}=\\left(\\tfrac12\\right)^x.$$\nWykres powstaje z wykresu $f$ przez symetrię względem osi $Oy$. Funkcja jest malejąca i również przechodzi przez punkt $(0,1)$.\n\n---\n\nc) Złożenie:\n$$(h\\circ f\\circ g)(x)=h\\left(2^{-x}\\right)=2^{-x}-2.$$\nWykres powstaje z wykresu z punktu b) przez przesunięcie o $2$ w dół. Asymptotą poziomą staje się prosta $y=-2$, wykres przecina oś $Oy$ w punkcie $-1$, a oś $Ox$ w punkcie $-1$, bo $2^{-x}=2$ dla $x=-1$.\n\n---\n\nOdpowiedź: $(f\\circ g)(x)=2^{-x}$, $(h\\circ f\\circ g)(x)=2^{-x}-2$.\n\nWykres z punktu c) przechodzi przez punkt $(-1,0)$ i przez punkt $(0,-1)$. To przypadek, ale miły dla oka: oba punkty przecięcia z osiami leżą w tej samej odległości od początku układu."
   },
   {
    "id": "PR-2003-05X-16",
@@ -231,7 +235,8 @@
     "Trafione $4$: $\\binom54\\binom{37}1$; trafione $5$: $1$."
    ],
    "rozwiazanie": "$\\frac{5\\cdot37+1}{850\\,668}=\\frac{186}{850\\,668}\\approx0{,}0002186\\approx0{,}00022$.",
-   "latwosc_est": 0.42
+   "latwosc_est": 0.42,
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że w grze liczbowej trafimy co najmniej cztery z pięciu liczb. Wszystkie zestawy pięciu liczb spośród $42$ są jednakowo prawdopodobne, więc policzymy je kombinacjami. Wyniki sprzyjające rozbijemy na dwa przypadki: dokładnie cztery trafienia i pięć trafień.\n\n---\n\nLiczba wszystkich możliwych losowań to liczba pięcioelementowych podzbiorów zbioru $42$ liczb:\n$$\\binom{42}5=850\\,668.$$\n\n---\n\nDokładnie cztery trafienia: cztery liczby wybieramy spośród pięciu wylosowanych, na $\\binom54=5$ sposobów, a piątą spośród $37$ niewylosowanych. Daje to $5\\cdot37=185$ zakładów.\n\nPięć trafień: jeden zakład.\n\n---\n\nPrawdopodobieństwo jest równe\n$$\\frac{186}{850\\,668}\\approx0{,}0002186.$$\n\nOdpowiedź: prawdopodobieństwo trafienia co najmniej czterech liczb wynosi w zaokrągleniu $0{,}00022$.\n\n---\n\nTo mniej więcej jedna szansa na cztery i pół tysiąca. Grając raz w tygodniu, czekalibyśmy na taką wygraną średnio prawie dziewięćdziesiąt lat. Warto o tym pomyśleć przy kolejnej kumulacji."
   },
   {
    "id": "PR-2003-05X-17",
@@ -278,7 +283,8 @@
     "Podstaw $t=\\sin x\\in[-1,1]$: $2t^2-5t+2=0$."
    ],
    "rozwiazanie": "$t=\\frac12$ (bo $t=2$ odpada), więc $\\sin x=\\frac12$.",
-   "latwosc_est": 0.3
+   "latwosc_est": 0.3,
+   "opowiesc": "Mamy rozwiązać równanie, w którym występują jednocześnie sinus i kwadrat cosinusa. Z jedynki trygonometrycznej zastąpimy $\\cos^2x$ wyrażeniem $1-\\sin^2x$ i otrzymamy równanie kwadratowe względem $\\sin x$. Rozwiążemy je przez podstawienie, pamiętając, że sinus przyjmuje tylko wartości z przedziału $\\langle-1,1\\rangle$.\n\n---\n\nPo podstawieniu $\\cos^2x=1-\\sin^2x$ równanie przyjmuje postać\n$$2-2\\sin^2x+5\\sin x-4=0,$$\nczyli\n$$2\\sin^2x-5\\sin x+2=0.$$\n\n---\n\nOznaczmy $t=\\sin x$, gdzie $t\\in\\langle-1,1\\rangle$. Równanie $2t^2-5t+2=0$ ma wyróżnik $9$ i pierwiastki $t=2$ oraz $t=\\frac12$. Wartość $2$ odrzucamy, bo sinus nie może być większy od $1$.\n\n---\n\nPozostaje równanie $\\sin x=\\frac12$. W przedziale $\\langle0,2\\pi)$ spełniają je liczby $\\frac\\pi6$ i $\\frac{5\\pi}6$, a pozostałe rozwiązania otrzymujemy, dodając wielokrotności okresu.\n\nOdpowiedź: $x=\\frac\\pi6+2k\\pi$ lub $x=\\frac{5\\pi}6+2k\\pi$, gdzie $k\\in\\mathbb Z$.\n\n---\n\nPierwiastek $t=2$ jest prawdziwym rozwiązaniem równania kwadratowego, tylko sinus nie ma do niego dostępu. Dlatego przy każdym podstawieniu warto od razu zapisać, jakie wartości może przyjmować nowa niewiadoma."
   },
   {
    "id": "PR-2003-05X-18",
@@ -327,7 +333,8 @@
     "Pochodna zmienia znak tylko w $x=3$ (z ujemnego na dodatni); w $x=0$ jest zero, ale bez zmiany znaku."
    ],
    "rozwiazanie": "$f'(0)=0$, styczna $y=\\frac58$. $f'\\le0$ na $(-3,3]$, $f'\\gt0$ na $(3,4)$: minimum $f(3)=-1$, które jest też najmniejszą wartością.",
-   "latwosc_est": 0.42
+   "latwosc_est": 0.42,
+   "opowiesc": "Mamy na podstawie wykresu pochodnej i kilku wartości funkcji wyznaczyć styczną, ekstremum i najmniejszą wartość. Wykres pochodnej mówi nam dwie rzeczy: jej wartość w punkcie to współczynnik kierunkowy stycznej, a jej znak decyduje o tym, gdzie funkcja rośnie, a gdzie maleje. Wartości z tabeli posłużą do dokończenia rachunków.\n\n---\n\na) Z wykresu odczytujemy $f'(0)=0$. Styczna w punkcie o odciętej $0$ jest więc pozioma i przechodzi przez punkt $\\left(0,f(0)\\right)=\\left(0,\\frac58\\right)$. Jej równanie to\n$$y=\\frac58.$$\n\n---\n\nb) Pochodna jest niedodatnia na przedziale $(-3,3\\rangle$ i dodatnia na przedziale $(3,4)$. W punkcie $0$ wykres pochodnej tylko dotyka osi $Ox$ i nie zmienia znaku, więc funkcja nie ma tam ekstremum. W punkcie $3$ pochodna zmienia znak z ujemnego na dodatni, więc funkcja ma tam minimum lokalne równe $f(3)=-1$.\n\n---\n\nc) Funkcja maleje na przedziale $(-3,3\\rangle$ i rośnie na przedziale $\\langle3,4)$. Żadna wartość nie może być więc mniejsza od $f(3)$.\n\nOdpowiedź: a) styczna ma równanie $y=\\frac58$; b) funkcja ma minimum równe $-1$ dla $x=3$; c) najmniejsza wartość funkcji to $-1$.\n\n---\n\nPunkt $x=0$ jest pułapką tego zadania. Pozioma styczna kusi, żeby ogłosić ekstremum, ale funkcja tylko na moment przestaje maleć, a potem maleje dalej."
   },
   {
    "id": "PR-2003-05X-19",
@@ -369,7 +376,8 @@
     "Funkcja wykładnicza jest różnowartościowa i przyjmuje tylko wartości dodatnie."
    ],
    "rozwiazanie": "$g(x)=a^{x-1}$ jest różnowartościowa, $g(\\mathbb R)=(0,+\\infty)$.",
-   "latwosc_est": 0.61
+   "latwosc_est": 0.61,
+   "opowiesc": "Mamy ustalić, ile rozwiązań ma równanie $f(x-1)=m$, gdzie $f$ jest funkcją wykładniczą. Wystarczą dwie własności takiej funkcji: przyjmuje tylko wartości dodatnie, każdą dokładnie raz. Przesunięcie argumentu o $1$ żadnej z tych własności nie zmienia.\n\n---\n\nFunkcja wykładnicza ma wzór $f(x)=a^x$, gdzie $a\\gt0$ i $a\\ne1$. Rozważmy funkcję $g(x)=f(x-1)=a^{x-1}$. Jej wykres to wykres $f$ przesunięty o $1$ w prawo, więc $g$ ma ten sam zbiór wartości, przedział $(0,\\infty)$, i tak samo jak $f$ jest różnowartościowa.\n\n---\n\nLiczba rozwiązań równania $g(x)=m$ to liczba punktów wspólnych wykresu $g$ z poziomą prostą $y=m$.\n\nDla $m\\le0$ prosta leży na osi $Ox$ lub pod nią, a wykres $g$ w całości nad osią, więc równanie nie ma rozwiązań.\n\nDla $m\\gt0$ liczba $m$ należy do zbioru wartości funkcji $g$ i, wobec różnowartościowości, jest przyjmowana dokładnie raz. Równanie ma jedno rozwiązanie, $x=1+\\log_am$.\n\n---\n\nOdpowiedź: dla $m\\le0$ równanie nie ma rozwiązań, a dla $m\\gt0$ ma dokładnie jedno rozwiązanie."
   },
   {
    "id": "PR-2003-05X-20",
@@ -418,7 +426,8 @@
     "Krok: $\\frac32k^2+\\frac12k+(3k+2)=\\frac32(k+1)^2+\\frac12(k+1)$."
    ],
    "rozwiazanie": "$\\frac32k^2+\\frac72k+2=\\frac32(k^2+2k+1)+\\frac12k+\\frac12$ – teza dla $k+1$; na mocy zasady indukcji równość zachodzi dla każdego $n\\ge1$.",
-   "latwosc_est": 0.52
+   "latwosc_est": 0.52,
+   "opowiesc": "Mamy udowodnić wzór na sumę $n$ początkowych wyrazów ciągu $2,5,8,\\ldots$ metodą indukcji matematycznej. Dowód indukcyjny ma dwa kroki: sprawdzamy wzór dla $n=1$, a potem pokazujemy, że jeśli jest prawdziwy dla pewnego $k$, to jest prawdziwy także dla $k+1$. Te dwa kroki działają jak pierwsze pchnięcie i reguła przewracania kostek domina.\n\n---\n\nDla $n=1$ lewa strona to $2$, a prawa $\\frac32+\\frac12=2$. Wzór jest prawdziwy.\n\n---\n\nZałóżmy, że dla pewnej liczby całkowitej dodatniej $k$\n$$2+5+\\ldots+(3k-1)=\\frac32k^2+\\frac12k.$$\nMamy wykazać, że\n$$\\begin{aligned}&2+5+\\ldots+(3k+2)\\\\&\\quad=\\tfrac32(k+1)^2+\\tfrac12(k+1).\\end{aligned}$$\n\n---\n\nSuma $k+1$ wyrazów to suma $k$ wyrazów powiększona o wyraz $3(k+1)-1=3k+2$. Z założenia indukcyjnego\n$$\\begin{aligned}&\\tfrac32k^2+\\tfrac12k+3k+2\\\\&\\quad=\\tfrac32k^2+\\tfrac72k+2.\\end{aligned}$$\nPrawa strona tezy po wymnożeniu daje\n$$\\begin{aligned}&\\tfrac32\\left(k^2+2k+1\\right)+\\tfrac12k+\\tfrac12\\\\&\\quad=\\tfrac32k^2+\\tfrac72k+2.\\end{aligned}$$\nObie strony są równe, więc teza jest prawdziwa.\n\n---\n\nNa mocy zasady indukcji matematycznej wzór zachodzi dla każdej liczby całkowitej dodatniej $n$, co należało udowodnić.\n\nTen sam wzór daje w jednej linijce suma ciągu arytmetycznego: $\\frac{2+(3n-1)}2\\cdot n=\\frac{3n^2+n}2$. Zadanie wymagało jednak indukcji, a polecenia na maturze traktuje się poważnie."
   },
   {
    "id": "PR-2003-05X-21",
@@ -474,7 +483,8 @@
     "Bryła to stożek o wysokości $4$ bez stożka o wysokości $1$ (wspólna podstawa o promieniu $4\\sqrt3$); powierzchnia – dwie powierzchnie boczne."
    ],
    "rozwiazanie": "$V=\\frac13\\pi\\cdot48\\cdot(4-1)=48\\pi$; $P=\\pi\\cdot4\\sqrt3\\cdot8+\\pi\\cdot4\\sqrt3\\cdot7=60\\sqrt3\\,\\pi$.",
-   "latwosc_est": 0.29
+   "latwosc_est": 0.29,
+   "opowiesc": "Mamy obliczyć objętość i pole powierzchni bryły powstałej przez obrót trójkąta wokół boku $BC$. Najpierw ustalimy, jak ta bryła wygląda: punkt $A$ zakreśli okrąg, którego promieniem jest odległość $A$ od prostej $BC$. Okaże się, że spodek tej wysokości leży poza odcinkiem $BC$, więc bryła to stożek z wydrążonym mniejszym stożkiem.\n\n---\n\nNiech $H$ będzie rzutem punktu $A$ na prostą $BC$. W trójkącie prostokątnym $AHC$ z kątem $60^\\circ$ przy wierzchołku $C$:\n$$|AH|=8\\sin60^\\circ=4\\sqrt3,$$ $$|CH|=8\\cos60^\\circ=4.$$\nPonieważ $|CH|=4\\gt3=|BC|$, punkt $H$ leży na przedłużeniu boku $CB$ za punktem $B$, w odległości $1$ od $B$.\n\n---\n\nPodczas obrotu trójkąt $AHC$ zakreśla stożek o wysokości $4$ i promieniu podstawy $4\\sqrt3$, a trójkąt $AHB$ stożek o wysokości $1$ i tym samym promieniu. Nasza bryła to większy stożek bez mniejszego, więc\n$$V=\\tfrac13\\pi\\cdot48\\cdot4-\\tfrac13\\pi\\cdot48\\cdot1=48\\pi.$$\n\n---\n\nPowierzchnię bryły tworzą dwie powierzchnie boczne stożków: zewnętrzna o tworzącej $|AC|=8$ i wewnętrzna o tworzącej $|AB|$. Z twierdzenia cosinusów\n$$|AB|^2=64+9-2\\cdot8\\cdot3\\cdot\\tfrac12=49,$$\nczyli $|AB|=7$. Pole powierzchni całkowitej:\n$$\\begin{aligned}P&=\\pi\\cdot4\\sqrt3\\cdot8+\\pi\\cdot4\\sqrt3\\cdot7\\\\&=60\\sqrt3\\,\\pi.\\end{aligned}$$\n\n---\n\nOdpowiedź: objętość bryły wynosi $48\\pi$, a pole jej powierzchni całkowitej $60\\sqrt3\\,\\pi$.\n\nBryła przypomina stożek, któremu ktoś wyjadł spód łyżeczką. Podstawy nie ma wcale, dlatego do pola wchodzą tylko dwie powierzchnie boczne."
   },
   {
    "id": "PR-2003-05X-22",
@@ -525,7 +535,8 @@
     "$\\log_3\\frac u2=\\frac12\\log_3u\\iff\\frac u2=\\sqrt u$."
    ],
    "rozwiazanie": "$u^2=4u$, $u\\gt0$: $u=4$, $x=3^4=81$ ($x=1$ odpada, bo poza dziedziną).",
-   "latwosc_est": 0.43
+   "latwosc_est": 0.43,
+   "opowiesc": "Mamy rozwiązać równanie, w którym logarytmy są zagnieżdżone, a do tego mają różne podstawy. Sprowadzimy wszystko do podstawy $3$, oznaczymy $u=\\log_3x$ i dostaniemy proste równanie z pierwiastkiem. Najpierw jednak dziedzina, bo przy logarytmie z logarytmu łatwo ją przeoczyć.\n\n---\n\nWewnętrzne logarytmy wymagają $x\\gt0$, a zewnętrzne $\\log_9x\\gt0$ i $\\log_3x\\gt0$. Wszystkie warunki sprowadzają się do $x\\gt1$, czyli $u\\gt0$.\n\n---\n\nPonieważ $9=3^2$, mamy $\\log_9x=\\frac12\\log_3x=\\frac u2$ oraz $\\log_9u=\\frac12\\log_3u$. Równanie przyjmuje postać\n$$\\log_3\\frac u2=\\frac12\\log_3u=\\log_3\\sqrt u.$$\n\n---\n\nFunkcja logarytmiczna jest różnowartościowa, więc $\\frac u2=\\sqrt u$. Po podniesieniu do kwadratu otrzymujemy $u^2=4u$, czyli $u=0$ lub $u=4$. Wartość $u=0$ nie należy do dziedziny, zostaje $u=4$, a więc\n$$\\log_3x=4,\\qquad x=3^4=81.$$\n\nOdpowiedź: rozwiązaniem równania jest $x=81$.\n\n---\n\nSprawdzenie: $\\log_981=2$ i $\\log_32$ po lewej, a $\\log_381=4$ i $\\log_94=\\log_32$ po prawej. Obie strony są równe, choć żadna z nich nie jest ładną liczbą. Czasem to wystarczy."
   },
   {
    "id": "PR-2003-05X-12-B",
