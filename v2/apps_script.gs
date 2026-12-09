@@ -1431,7 +1431,7 @@ function traffic_(days) {
   return { ok: 1, days: out };
 }
 
-// ===== QUOZ: Quiz w bazie Supabase (od v… – patrz CLAUDE.md) =====
+// ===== QUOZ: Quiz w bazie Supabase (od v3.0) =====
 // Po przeniesieniu (menu „QUOZ: przenieś dane do bazy”) Quiz, Głosowania i Grand Prix działają na serwerze QUOZ
 // (supabase/functions/qquiz). Ustawienia, pytania i tematy redaguje się w panelu aplikacji (#admin); ten arkusz:
 // – co 5 minut pobiera raport (wyniki, historia, pseudonimy, kopia pytań i tematów po zmianie w panelu),
