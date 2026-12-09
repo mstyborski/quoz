@@ -65,7 +65,16 @@ jobs:
         run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
       - name: Migracje bazy
         if: steps.cfg.outputs.ok == '1'
-        run: supabase db push --linked -p "$SUPABASE_DB_PASSWORD" --yes
+        # Bezpośredni adres bazy ma tylko IPv6, a maszyny GitHuba go nie mają.
+        # Gdy połączenie bezpośrednie zawiedzie, łączymy się przez pooler (IPv4) we Frankfurcie.
+        run: |
+          supabase db push --linked -p "$SUPABASE_DB_PASSWORD" --yes && exit 0
+          PW=$(python3 -c 'import os,urllib.parse;print(urllib.parse.quote(os.environ["SUPABASE_DB_PASSWORD"],safe=""))')
+          for h in aws-1-eu-central-1 aws-0-eu-central-1; do
+            echo "Próba przez pooler $h"
+            supabase db push --db-url "postgresql://postgres.$SUPABASE_PROJECT_ID:$PW@$h.pooler.supabase.com:5432/postgres" --yes && exit 0
+          done
+          exit 1
       - name: Serwery modułów (Edge Functions)
         if: steps.cfg.outputs.ok == '1'
         run: supabase functions deploy --project-ref "$SUPABASE_PROJECT_ID" --use-api --yes
