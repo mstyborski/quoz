@@ -40,6 +40,8 @@
       all('[data-promo-etykieta]', function (e) { e.textContent = txt; e.hidden = false; });
     }
   }
+  if (C.cenaKod) all('[data-cena-kod]', function (e) { e.textContent = zl(C.cenaKod); });
+  if (C.cenaMiejsce) all('[data-cena-miejsce]', function (e) { e.textContent = zl(C.cenaMiejsce); });
   if (C.zakupUrl) all('[data-kup]', function (e) { e.href = C.zakupUrl; e.removeAttribute('aria-disabled'); e.textContent = 'Kup dostęp'; });
   else all('[data-kup]', function (e) { e.addEventListener('click', function (ev) { ev.preventDefault(); }); });
 

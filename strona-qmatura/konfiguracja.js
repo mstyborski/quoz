@@ -14,6 +14,10 @@ window.QM_STRONA = {
   // ostatni dzień ceny promocyjnej w formacie RRRR-MM-DD; po tym dniu strona sama pokaże cenę regularną
   promoDo: null,
 
+  // dostęp dla nauczycieli: cena dla ucznia z kodem nauczyciela i cena jednego miejsca w pakiecie (złote); null = do ustalenia
+  cenaKod: null,
+  cenaMiejsce: null,
+
   // adres strony płatności (np. Stripe Checkout albo własny endpoint po migracji); pusty = przycisk nieaktywny
   zakupUrl: '',
   // adres aplikacji, do którego prowadzi „Mam już dostęp”
