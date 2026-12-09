@@ -71,6 +71,14 @@ KATEX=<katalog katex/dist> python3 tests/e2e_test.py http://localhost:8792 [kata
 node tests/obciazenie_test.js [65]   # symulacja kolokwium: wywołania usług Google na żądanie i kompletność kart (bez mocka HTTP)
 ```
 
+Ten sam test na serwerze Supabase, razem z kolokwium 65 osób naraz przez HTTP i współpracą z arkuszem (przeniesienie,
+publikacja, raport):
+
+```
+bash tests/supabase/uruchom.sh qtest          # serwer tests/supabase/serwer_qtest.ts na 8795, e2e_test.py, obciazenie_qtest.js, qtest_arkusz_test.js
+bash tests/supabase/uruchom.sh qtest serwer   # tylko baza i serwer: http://localhost:8795/test/
+```
+
 Żądania uczestników Q Testu nie piszą do arkusza. Karty Próby, Odpowiedzi i Wyniki uzupełnia paczkami panel prowadzącego
 (przy każdym odświeżeniu, co 8 s), menu arkusza, a gdy panel jest zamknięty, jedno żądanie uczestnika co 90 s. Testy, które
 czytają arkusz po działaniach uczestnika, najpierw wywołują `host('state')`.
