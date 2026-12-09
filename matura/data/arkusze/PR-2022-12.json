@@ -604,7 +604,8 @@
     "$\\log_{49}8=\\frac{3\\log_72}{2}$.",
     "$\\sqrt[4]{25}=5^{\\frac12}$."
    ],
-   "rozwiazanie": "Licznik $\\frac32$, mianownik $\\frac12$; wynik $3$."
+   "rozwiazanie": "Licznik $\\frac32$, mianownik $\\frac12$; wynik $3$.",
+   "opowiesc": "Mamy obliczyć wartość ilorazu, w którym występują logarytmy o trzech różnych podstawach. Licznik uprościmy, zapisując $49$ i $8$ jako potęgi, a potem korzystając ze wzoru na zmianę podstawy. Mianownik uprościmy, zapisując pierwiastek jako potęgę piątki.\n\n---\n\nPonieważ $49=7^2$ i $8=2^3$, mamy\n$$\\log_{49}8=\\frac{3\\log_72}{2}=\\frac32\\cdot\\frac1{\\log_27}.$$\nLicznik jest więc równy\n$$\\log_27\\cdot\\frac32\\cdot\\frac1{\\log_27}=\\frac32.$$\n\n---\n\nMianownik: $\\sqrt[4]{25}=5^{\\frac24}=5^{\\frac12}$, więc $\\log_5\\sqrt[4]{25}=\\frac12$.\n\n---\n\nWartość wyrażenia:\n$$\\frac{\\frac32}{\\frac12}=3.$$\n\nOdpowiedź: wyrażenie jest równe $3$."
   },
   {
    "id": "PR-2022-12-2.1-B",
@@ -639,7 +640,8 @@
     "Miejsca zerowe: $x^2-8x+12=0$, czyli $2$ i $6$.",
     "Oblicz $g(5)$ i $g(7)$."
    ],
-   "rozwiazanie": "$g(6)=0$, $g(5)=\\frac32$, $g(7)=\\frac52$."
+   "rozwiazanie": "$g(6)=0$, $g(5)=\\frac32$, $g(7)=\\frac52$.",
+   "opowiesc": "Mamy wyznaczyć zbiór wartości funkcji $g$ na przedziale $[5,7]$. Funkcja $g$ to wartość bezwzględna funkcji kwadratowej. Znajdziemy miejsca zerowe tej funkcji, zobaczymy, gdzie w przedziale $g$ maleje, a gdzie rośnie, i obliczymy wartości w punktach kluczowych.\n\n---\n\nFunkcja pod modułem ma postać\n$$-\\tfrac12x^2+4x-6=-\\tfrac12(x-2)(x-6).$$\nJej miejsca zerowe to $2$ i $6$, a wierzchołek leży w punkcie $x=4$.\n\n---\n\nW przedziale $[5,7]$ funkcja $g$ przyjmuje wartość $0$ w punkcie $6$. Na odcinku $[5,6]$ maleje od $g(5)=\\frac32$ do zera, a na odcinku $[6,7]$ rośnie od zera do $g(7)=\\left|-\\frac52\\right|=\\frac52$.\n\n---\n\nNajmniejsza wartość w przedziale to $0$, a największa to większa z liczb $\\frac32$ i $\\frac52$.\n\nOdpowiedź: zbiorem wartości funkcji $g$ w przedziale $[5,7]$ jest przedział $\\left[0,\\frac52\\right]$."
   },
   {
    "id": "PR-2022-12-2.2-B",
@@ -675,7 +677,8 @@
     "$g(4)=2$ (wierzchołek), $g(0)=6$ – ale $0$ nie jest dodatnie.",
     "Dla $c\\in(2,6)$ prosta $y=c$ przecina wykres w $(0,2)$ i za $x=6$."
    ],
-   "rozwiazanie": "$c=0$: dwa; $c\\in(0,2)$: cztery; $c=2$: trzy; $c\\in(2,6)$: dwa; $c\\ge6$: jedno."
+   "rozwiazanie": "$c=0$: dwa; $c\\in(0,2)$: cztery; $c=2$: trzy; $c\\in(2,6)$: dwa; $c\\ge6$: jedno.",
+   "opowiesc": "Mamy wyznaczyć wartości parametru $m$, dla których równanie $g(x)=|m|$ ma dokładnie dwa rozwiązania dodatnie. Oznaczmy $c=|m|\\ge0$. Liczba rozwiązań to liczba punktów wspólnych wykresu $g$ dla $x\\gt0$ z poziomą prostą $y=c$. Odczytamy ją z kształtu wykresu.\n\n---\n\nDla $x\\gt0$ wykres $g$ wygląda tak: na przedziale $(0,2)$ maleje od $g(0)=6$ do zera, na $(2,4)$ rośnie do $g(4)=2$, na $(4,6)$ maleje do zera, a dla $x\\gt6$ rośnie nieograniczenie.\n\n---\n\nLiczymy punkty wspólne z prostą $y=c$:\n\ndla $c=0$ są dwa: $x=2$ i $x=6$;\n\ndla $c\\in(0,2)$ są cztery, po jednym na każdym z czterech odcinków monotoniczności;\n\ndla $c=2$ są trzy, w tym wierzchołek $x=4$;\n\ndla $c\\in(2,6)$ są dwa: jeden na $(0,2)$ i jeden na prawo od $6$;\n\ndla $c\\ge6$ jest jeden, na prawo od $6$.\n\n---\n\nDwa rozwiązania dodatnie otrzymujemy dla $|m|=0$ lub $|m|\\in(2,6)$.\n\nOdpowiedź: $m\\in(-6,-2)\\cup\\{0\\}\\cup(2,6)$.\n\n---\n\nWartość $c=6$ jest graniczna, bo $g(0)=6$, a zero nie jest liczbą dodatnią. Dla $c=6$ wykres dotyka prostej w punkcie $x=0$, ale to rozwiązanie się nie liczy."
   },
   {
    "id": "PR-2022-12-3-B",
@@ -713,7 +716,8 @@
     "$x^3+y^3-x^2y-xy^2=(x+y)(x-y)^2$.",
     "$4xy-2x^2-2y^2=-2(x-y)^2$."
    ],
-   "rozwiazanie": "Różnica stron: $(x-y)^2(x+y-2)\\ge0$."
+   "rozwiazanie": "Różnica stron: $(x-y)^2(x+y-2)\\ge0$.",
+   "opowiesc": "Mamy wykazać nierówność przy założeniu $x+y\\ge2$. Przeniesiemy wszystko na jedną stronę i pogrupujemy wyrazy. Sześciany utworzą wyrażenie z czynnikiem $x+y$, a reszta kwadrat różnicy. Oba fragmenty będą miały wspólny czynnik $(x-y)^2$.\n\n---\n\nRóżnica lewej i prawej strony:\n$$x^3+y^3-xy(x+y)-2\\left(x^2-2xy+y^2\\right).$$\nZe wzoru na sumę sześcianów\n$$\\begin{aligned}&x^3+y^3-xy(x+y)\\\\&\\quad=(x+y)\\left(x^2-2xy+y^2\\right)\\\\&\\quad=(x+y)(x-y)^2.\\end{aligned}$$\n\n---\n\nZatem cała różnica to\n$$\\begin{aligned}&(x+y)(x-y)^2-2(x-y)^2\\\\&\\quad=(x-y)^2(x+y-2).\\end{aligned}$$\n\n---\n\nPierwszy czynnik jest nieujemny jako kwadrat, a drugi jest nieujemny z założenia. Ich iloczyn jest nieujemny, więc lewa strona nierówności jest nie mniejsza od prawej, co należało wykazać.\n\nZałożenie $x+y\\ge2$ pasuje do rozkładu jak klucz do zamka. Kto zobaczył w treści dwójkę, mógł się domyślić, że gdzieś pojawi się czynnik $x+y-2$."
   },
   {
    "id": "PR-2022-12-4-B",
@@ -751,7 +755,8 @@
     "$n=20$, $p=0{,}05$, $k\\in\\{0,1\\}$.",
     "$P=0{,}95^{19}(0{,}95+1)$."
    ],
-   "rozwiazanie": "$1{,}95\\cdot0{,}95^{19}\\approx0{,}74$."
+   "rozwiazanie": "$1{,}95\\cdot0{,}95^{19}\\approx0{,}74$.",
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że wśród dwudziestu żarówek będzie co najwyżej jedna wadliwa. Wybór każdej żarówki traktujemy jako niezależną próbę z prawdopodobieństwem sukcesu, czyli wady, równym $0{,}05$. „Co najwyżej jedna” to zero albo jedna wadliwa.\n\n---\n\nŻadna wadliwa: $0{,}95^{20}$.\n\nDokładnie jedna wadliwa: $20\\cdot0{,}05\\cdot0{,}95^{19}=0{,}95^{19}$.\n\n---\n\nSuma:\n$$\\begin{aligned}P&=0{,}95^{19}\\left(0{,}95+1\\right)\\\\&=1{,}95\\cdot0{,}95^{19}\\approx0{,}74.\\end{aligned}$$\n\nOdpowiedź: prawdopodobieństwo, że wśród wybranych żarówek będzie co najwyżej jedna wadliwa, wynosi około $0{,}74$.\n\n---\n\nIloczyn $20\\cdot0{,}05$ jest równy dokładnie $1$, dlatego drugi składnik wygląda tak niewinnie. Średnio w takiej próbce trafia się jedna wadliwa żarówka."
   },
   {
    "id": "PR-2022-12-5-B",
@@ -793,7 +798,8 @@
     "$2\\sin x=2\\cos x\\cdot\\operatorname{tg}x$.",
     "$(2\\cos x-\\sqrt2)(\\operatorname{tg}x-1)=0$."
    ],
-   "rozwiazanie": "$\\operatorname{tg}x=1$: $\\frac\\pi4+k\\pi$; $\\cos x=\\frac{\\sqrt2}2$: $\\pm\\frac\\pi4+2k\\pi$ – nowe są tylko $-\\frac\\pi4+2k\\pi$."
+   "rozwiazanie": "$\\operatorname{tg}x=1$: $\\frac\\pi4+k\\pi$; $\\cos x=\\frac{\\sqrt2}2$: $\\pm\\frac\\pi4+2k\\pi$ – nowe są tylko $-\\frac\\pi4+2k\\pi$.",
+   "opowiesc": "Mamy rozwiązać równanie, w którym występują sinus, cosinus i tangens. Zapiszemy tangens jako iloraz, a potem zauważymy, że wyrażenie $\\sin x-\\cos x$ pojawia się w obu częściach równania. Wyłączymy je przed nawias i dostaniemy dwa proste równania. Pamiętamy o dziedzinie: $\\cos x\\ne0$.\n\n---\n\nPonieważ $\\operatorname{tg}x-1=\\frac{\\sin x-\\cos x}{\\cos x}$, równanie można zapisać jako\n$$\\begin{aligned}&2(\\sin x-\\cos x)\\\\&\\quad-\\frac{\\sqrt2(\\sin x-\\cos x)}{\\cos x}=0,\\end{aligned}$$\nczyli\n$$(\\sin x-\\cos x)\\left(2-\\frac{\\sqrt2}{\\cos x}\\right)=0.$$\n\n---\n\nPierwszy czynnik zeruje się, gdy $\\sin x=\\cos x$, czyli $\\operatorname{tg}x=1$, a więc $x=\\frac\\pi4+k\\pi$.\n\nDrugi czynnik zeruje się, gdy $\\cos x=\\frac{\\sqrt2}2$, czyli $x=\\frac\\pi4+2k\\pi$ lub $x=-\\frac\\pi4+2k\\pi$. Pierwsza z tych rodzin zawiera się już w rodzinie $\\frac\\pi4+k\\pi$.\n\n---\n\nOdpowiedź: $x=\\frac\\pi4+k\\pi$ lub $x=-\\frac\\pi4+2k\\pi$, gdzie $k\\in\\mathbb Z$."
   },
   {
    "id": "PR-2022-12-6-B",
@@ -836,7 +842,8 @@
     "Kąty przeciwległe czworokąta wpisanego sumują się do $180^\\circ$.",
     "$|\\sphericalangle LPK|=|\\sphericalangle APB|=180^\\circ-\\frac{\\alpha+\\beta}2$."
    ],
-   "rozwiazanie": "$90^\\circ+\\frac\\gamma2=180^\\circ-\\gamma\\Rightarrow\\gamma=60^\\circ$."
+   "rozwiazanie": "$90^\\circ+\\frac\\gamma2=180^\\circ-\\gamma\\Rightarrow\\gamma=60^\\circ$.",
+   "opowiesc": "Mamy udowodnić, że kąt $ACB$ ma $60^\\circ$, jeśli na czworokącie $CLPK$ można opisać okrąg. Punkt $P$ jest środkiem okręgu wpisanego w trójkąt, bo leży na dwusiecznych dwóch kątów. Obliczymy kąt $KPL$ przez kąty trójkąta, a potem skorzystamy z warunku opisania okręgu na czworokącie.\n\n---\n\nOznaczmy kąty trójkąta przez $\\alpha$, $\\beta$, $\\gamma$. W trójkącie $APB$ kąty przy $A$ i $B$ mają miary $\\frac\\alpha2$ i $\\frac\\beta2$, więc\n$$|\\sphericalangle APB|=180^\\circ-\\frac{\\alpha+\\beta}2=90^\\circ+\\frac\\gamma2.$$\n\n---\n\nKąty $APB$ i $KPL$ są wierzchołkowe, więc $|\\sphericalangle KPL|=90^\\circ+\\frac\\gamma2$.\n\n---\n\nNa czworokącie $CLPK$ można opisać okrąg, więc jego przeciwległe kąty przy $C$ i $P$ sumują się do $180^\\circ$:\n$$\\gamma+90^\\circ+\\frac\\gamma2=180^\\circ,$$\nskąd $\\frac32\\gamma=90^\\circ$ i $\\gamma=60^\\circ$, co należało udowodnić.\n\n---\n\nWzór $|\\sphericalangle APB|=90^\\circ+\\frac\\gamma2$ dla środka okręgu wpisanego przydaje się bardzo często. Kąt, pod którym z tego środka widać bok, jest zawsze rozwarty."
   },
   {
    "id": "PR-2022-12-7-B",
@@ -879,7 +886,8 @@
     "Licznik pochodnej: $20x^2+16\\,000x-162\\,000$.",
     "$x^2+800x-8100=(x-10)(x+810)$."
    ],
-   "rozwiazanie": "$K(10)=\\frac{41\\,000}{410}=100$."
+   "rozwiazanie": "$K(10)=\\frac{41\\,000}{410}=100$.",
+   "opowiesc": "Mamy znaleźć wielkość produkcji, przy której przeciętny koszt jednego kilograma jest najmniejszy. Obliczymy pochodną funkcji $K$, znajdziemy jej miejsce zerowe w przedziale $[0,40]$ i zbadamy znak.\n\n---\n\nZe wzoru na pochodną ilorazu licznik pochodnej to\n$$\\begin{aligned}&(40x-300)(400+x)\\\\&\\quad-\\left(20x^2-300x+42\\,000\\right),\\end{aligned}$$\nco po uproszczeniu daje $20\\left(x^2+800x-8100\\right)$. Zatem\n$$K'(x)=\\frac{20\\left(x^2+800x-8100\\right)}{(400+x)^2}.$$\n\n---\n\nTrójmian $x^2+800x-8100$ ma pierwiastki $\\frac{-800\\pm820}2$, czyli $10$ i $-810$. W przedziale $[0,40]$ leży tylko $10$. Pochodna jest ujemna na $[0,10)$ i dodatnia na $(10,40]$, więc w punkcie $10$ koszt jest najmniejszy.\n\n---\n\nObliczamy go:\n$$\\begin{aligned}K(10)&=\\frac{2000-3000+42\\,000}{410}\\\\&=\\frac{41\\,000}{410}=100.\\end{aligned}$$\n\nOdpowiedź: należy produkować $410$ kg dziennie, a przeciętny koszt wynosi wtedy $100$ zł za kilogram.\n\n---\n\nWyróżnik $640\\,000+32\\,400=672\\,400=820^2$ jest pełnym kwadratem. Autorzy zadania zadbali o to, żeby kalkulator nie był potrzebny, za co należą im się podziękowania."
   },
   {
    "id": "PR-2022-12-8-B",
@@ -925,7 +933,8 @@
     "$-\\frac1{3-x}=\\frac1{x-3}$; wspólny mianownik $x^2-9$.",
     "Licznik: $-2x^2+4x+16=-2(x-4)(x+2)$."
    ],
-   "rozwiazanie": "$\\frac{(x-4)(x+2)}{(x-3)(x+3)}\\le0$."
+   "rozwiazanie": "$\\frac{(x-4)(x+2)}{(x-3)(x+3)}\\le0$.",
+   "opowiesc": "Mamy rozwiązać nierówność wymierną. Zauważymy, że $x^2-9=(x-3)(x+3)$, a $\\frac{-1}{3-x}=\\frac1{x-3}$, więc wszystkie ułamki mają wspólny mianownik $(x-3)(x+3)$. Sprowadzimy je do niego, przeniesiemy dwójkę na lewą stronę i zbadamy znak ilorazu. Dziedzina: $x\\ne\\pm3$.\n\n---\n\nLewa strona po sprowadzeniu do wspólnego mianownika:\n$$\\begin{aligned}&\\frac{(x+1)+(x+3)+2(x-3)}{(x-3)(x+3)}\\\\&\\quad=\\frac{4x-2}{(x-3)(x+3)}.\\end{aligned}$$\n\n---\n\nPrzenosimy $2$ na lewą stronę:\n$$\\frac{4x-2-2\\left(x^2-9\\right)}{(x-3)(x+3)}\\ge0,$$\nczyli\n$$\\frac{-2\\left(x^2-2x-8\\right)}{(x-3)(x+3)}\\ge0.$$\nPo podzieleniu przez $-2$ zmieniamy zwrot:\n$$\\frac{(x-4)(x+2)}{(x-3)(x+3)}\\le0.$$\n\n---\n\nIloraz zmienia znak w punktach $-3$, $-2$, $3$, $4$. Jest ujemny na przedziałach $(-3,-2)$ i $(3,4)$. Zera licznika $-2$ i $4$ dołączamy, zera mianownika wykluczamy.\n\nOdpowiedź: $x\\in(-3,-2]\\cup(3,4]$."
   },
   {
    "id": "PR-2022-12-9-B",
@@ -972,7 +981,8 @@
     "$\\Delta=(m-2)(10-3m)$, $x_1x_2=(m-2)(m-3)$.",
     "Warunek: $s(s^2-8p)\\lt0$; tu $s=m-2\\gt0$."
    ],
-   "rozwiazanie": "$s^2-8p=(m-2)(22-7m)\\lt0\\iff m\\gt\\frac{22}7$."
+   "rozwiazanie": "$s^2-8p=(m-2)(22-7m)\\lt0\\iff m\\gt\\frac{22}7$.",
+   "opowiesc": "Mamy wyznaczyć wartości parametru $m$, dla których równanie ma dwa różne pierwiastki spełniające nierówność z sześcianami. Zapiszemy warunek dodatniego wyróżnika, a nierówność wyrazimy przez sumę $s$ i iloczyn $p$ pierwiastków ze wzorów Viète’a [czyt. wieta]. Okaże się, że oba wyrażenia mają wspólny czynnik $m-2$.\n\n---\n\nMamy $s=m-2$ i $p=m^2-5m+6=(m-2)(m-3)$. Wyróżnik:\n$$\\begin{aligned}\\Delta&=(m-2)^2-4(m-2)(m-3)\\\\&=(m-2)(10-3m).\\end{aligned}$$\nJest dodatni dla $m\\in\\left(2,\\frac{10}3\\right)$.\n\n---\n\nNierówność z treści:\n$$x_1^3+x_2^3\\lt5x_1x_2(x_1+x_2),$$\nczyli $s^3-3ps\\lt5ps$, a więc $s\\left(s^2-8p\\right)\\lt0$.\n\n---\n\nW przedziale $\\left(2,\\frac{10}3\\right)$ mamy $s=m-2\\gt0$, więc wystarczy, by $s^2-8p\\lt0$:\n$$\\begin{aligned}&(m-2)^2-8(m-2)(m-3)\\\\&\\quad=(m-2)(22-7m)\\lt0.\\end{aligned}$$\nDla $m\\gt2$ oznacza to $22-7m\\lt0$, czyli $m\\gt\\frac{22}7$.\n\n---\n\nCzęść wspólna z warunkiem na wyróżnik: $m\\in\\left(\\frac{22}7,\\frac{10}3\\right)$.\n\nOdpowiedź: $m\\in\\left(\\frac{22}7,\\frac{10}3\\right)$.\n\nPrzedział jest bardzo wąski, od około $3{,}14$ do $3{,}33$. Jego lewy koniec to $\\frac{22}7$, czyli słynne przybliżenie liczby $\\pi$ znane od czasów Archimedesa. Tu pojawia się przypadkiem."
   },
   {
    "id": "PR-2022-12-10-B",
@@ -1018,7 +1028,8 @@
     "Wysokość trapezu: $a\\sin\\alpha$.",
     "$\\frac{|SQ|}{|SG|}=1-\\frac{a\\cos\\alpha}{\\frac{a}{2\\cos\\alpha}}=1-2\\cos^2\\alpha$."
    ],
-   "rozwiazanie": "$1-2\\cdot\\frac15=\\frac35$; $P=\\frac{a+\\frac35a}2\\cdot\\frac{2a}{\\sqrt5}=\\frac{8\\sqrt5}{25}a^2$."
+   "rozwiazanie": "$1-2\\cdot\\frac15=\\frac35$; $P=\\frac{a+\\frac35a}2\\cdot\\frac{2a}{\\sqrt5}=\\frac{8\\sqrt5}{25}a^2$.",
+   "opowiesc": "Mamy ustalić, jaką figurą jest przekrój ostrosłupa płaszczyzną przechodzącą przez krawędź $BC$ i prostopadłą do ściany $SAD$, oraz obliczyć jej pole. Całe rozumowanie przeprowadzimy w trójkącie $SMN$, gdzie $M$ i $N$ to środki krawędzi $AD$ i $BC$. W tym trójkącie płaszczyzna przekroju to prosta przez $N$ prostopadła do $SM$.\n\n---\n\nPłaszczyzna przecina ścianę $SAD$ wzdłuż odcinka $EF$ równoległego do $AD$, bo zawiera prostą $BC$ równoległą do $AD$. Przekrój $BCEF$ jest więc trapezem, a z symetrii ostrosłupa jest to trapez równoramienny.\n\n---\n\nTrójkąt $SMN$ jest równoramienny o podstawie $|MN|=a$ i kątach przy podstawie $\\alpha$. Niech $Q$ będzie rzutem $N$ na $SM$. Wtedy\n$$|NQ|=a\\sin\\alpha=\\frac{2a}{\\sqrt5},$$ $$|MQ|=a\\cos\\alpha=\\frac a{\\sqrt5}.$$\nOdcinek $NQ$ jest wysokością trapezu.\n\n---\n\nRamię trójkąta to $|SM|=\\frac{a}{2\\cos\\alpha}=\\frac{\\sqrt5}2a$. Punkt $Q$ dzieli je tak, że\n$$\\frac{|SQ|}{|SM|}=1-\\frac{\\frac a{\\sqrt5}}{\\frac{\\sqrt5}2a}=1-\\frac25=\\frac35.$$\nOdcinek $EF$ jest równoległy do $AD$, więc $|EF|=\\frac35a$.\n\n---\n\nPole trapezu:\n$$P=\\frac{a+\\frac35a}2\\cdot\\frac{2a}{\\sqrt5}=\\frac{8a^2}{5\\sqrt5}=\\frac{8\\sqrt5}{25}a^2.$$\n\nOdpowiedź: przekrój jest trapezem równoramiennym o polu $\\frac{8\\sqrt5}{25}a^2$."
   },
   {
    "id": "PR-2022-12-11-B",
@@ -1065,7 +1076,8 @@
     "$\\sin|\\sphericalangle BAC|=\\frac{8}{10}$.",
     "$|AB|=2R\\sin(\\alpha+\\beta)$, $h=8\\sin\\beta$."
    ],
-   "rozwiazanie": "$|AB|=10\\left(\\frac45\\cdot\\frac7{25}+\\frac35\\cdot\\frac{24}{25}\\right)=8$, $h=\\frac{192}{25}$, $|CD|=8-\\frac{112}{25}=\\frac{88}{25}$."
+   "rozwiazanie": "$|AB|=10\\left(\\frac45\\cdot\\frac7{25}+\\frac35\\cdot\\frac{24}{25}\\right)=8$, $h=\\frac{192}{25}$, $|CD|=8-\\frac{112}{25}=\\frac{88}{25}$.",
+   "opowiesc": "Mamy obliczyć pole i obwód trapezu wpisanego w okrąg. Trapez wpisany w okrąg jest równoramienny. Okrąg opisany na trapezie jest też opisany na trójkącie $ABC$, więc z twierdzenia sinusów obliczymy sinusy jego kątów, a potem podstawę $AB$. Wysokość i drugą podstawę dostaniemy z trójkąta prostokątnego przy ramieniu.\n\n---\n\nZ twierdzenia sinusów w trójkącie $ABC$:\n$$\\sin\\sphericalangle BAC=\\frac{|BC|}{2R}=\\frac8{10}=\\frac45.$$\nKąt $BAC$ jest ostry, więc jego cosinus to $\\frac35$. Z warunku zadania\n$$\\sin\\sphericalangle ABC=\\frac65\\cdot\\frac45=\\frac{24}{25},$$\na kąt $ABC$ przy dłuższej podstawie jest ostry, więc jego cosinus to $\\frac7{25}$.\n\n---\n\nKąt $ACB$ dopełnia dwa pozostałe do $180^\\circ$, więc jego sinus jest równy sinusowi ich sumy:\n$$\\begin{aligned}\\sin\\sphericalangle ACB&=\\tfrac45\\cdot\\tfrac7{25}+\\tfrac35\\cdot\\tfrac{24}{25}\\\\&=\\tfrac{28+72}{125}=\\tfrac45.\\end{aligned}$$\nStąd $|AB|=2R\\cdot\\frac45=8$.\n\n---\n\nWysokość trapezu i rzut ramienia na podstawę:\n$$h=8\\cdot\\tfrac{24}{25}=\\tfrac{192}{25},\\qquad8\\cdot\\tfrac7{25}=\\tfrac{56}{25}.$$\nKrótsza podstawa:\n$$|CD|=8-2\\cdot\\tfrac{56}{25}=\\tfrac{88}{25}.$$\n\n---\n\nPole i obwód:\n$$\\begin{aligned}P&=\\frac{8+\\frac{88}{25}}2\\cdot\\frac{192}{25}\\\\&=\\frac{144}{25}\\cdot\\frac{192}{25}=\\frac{27\\,648}{625},\\end{aligned}$$\n$$L=8+\\tfrac{88}{25}+2\\cdot8=\\tfrac{688}{25}.$$\n\nOdpowiedź: pole trapezu wynosi $\\frac{27\\,648}{625}$, a obwód $\\frac{688}{25}$.\n\n---\n\nOkazało się, że $|AB|=|BC|=8$, czyli trójkąt $ABC$ jest równoramienny. Sinusy kątów przy $A$ i przy $C$ wyszły równe nie bez powodu."
   },
   {
    "id": "PR-2022-12-12-B",
@@ -1116,7 +1128,8 @@
     "$\\frac12x^2-3x-1=5-x\\iff x^2-4x-12=0$.",
     "Styczna o współczynniku $-1$: $x-3=-1$."
    ],
-   "rozwiazanie": "$d=\\frac{|2-5-5|}{\\sqrt2}=4\\sqrt2$, $P=\\frac12\\cdot8\\sqrt2\\cdot4\\sqrt2=32$."
+   "rozwiazanie": "$d=\\frac{|2-5-5|}{\\sqrt2}=4\\sqrt2$, $P=\\frac12\\cdot8\\sqrt2\\cdot4\\sqrt2=32$.",
+   "opowiesc": "Mamy obliczyć odległość punktu styczności $C$ od prostej $k$ i pole trójkąta $ABC$. Punkty $A$ i $B$ znajdziemy, rozwiązując układ równań prostej i paraboli. Prosta $l$ równoległa do $k$ ma współczynnik kierunkowy $-1$, więc punkt $C$ to punkt paraboli, w którym pochodna jest równa $-1$.\n\n---\n\nWstawiamy $y=5-x$ do równania paraboli: $5-x=\\frac12x^2-3x-1$, czyli $x^2-4x-12=0$. Pierwiastki to $6$ i $-2$, więc $A=(6,-1)$ i $B=(-2,7)$. Długość odcinka:\n$$|AB|=\\sqrt{64+64}=8\\sqrt2.$$\n\n---\n\nPochodna funkcji $y=\\frac12x^2-3x-1$ to $x-3$. Równanie $x-3=-1$ daje $x=2$, a wtedy $y=2-6-1=-5$. Zatem $C=(2,-5)$.\n\n---\n\nOdległość punktu $C$ od prostej $x+y-5=0$:\n$$d=\\frac{|2-5-5|}{\\sqrt2}=\\frac8{\\sqrt2}=4\\sqrt2.$$\nTa odległość jest wysokością trójkąta $ABC$ opuszczoną na bok $AB$, więc\n$$P=\\tfrac12\\cdot8\\sqrt2\\cdot4\\sqrt2=32.$$\n\nOdpowiedź: odległość punktu $C$ od prostej $k$ wynosi $4\\sqrt2$, a pole trójkąta $ABC$ jest równe $32$.\n\n---\n\nPierwsza współrzędna punktu $C$ to średnia arytmetyczna pierwszych współrzędnych punktów $A$ i $B$. Tak jest dla każdej paraboli i każdej cięciwy. Archimedes wiedział już, że pole obszaru między cięciwą a parabolą to $\\frac43$ pola tego trójkąta."
   }
  ]
 }
