@@ -31,7 +31,8 @@ svg.pl{width:100%;height:auto;display:block;background:var(--card);border-radius
 .lbl{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 .c1{stroke:var(--acc);stroke-width:3.2;fill:none;stroke-linecap:round}
 .cl2{stroke:var(--ok);stroke-width:3.2;fill:none;stroke-linecap:round} .c2t{color:var(--ok)}
-.rk{stroke:var(--ink);stroke-width:2;fill:none} .par{stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rk{stroke:var(--ink);stroke-width:2;fill:none}
+.lblk{border-left:4px solid;padding:2px 0 2px 12px;margin:10px 0 14px} .lblk h3{font-size:1em;margin:0;display:flex;align-items:center;gap:8px} .lsw{display:inline-block;width:22px;height:4px;border-radius:2px} .par{stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .tg{stroke:var(--ok);stroke-width:2.6;fill:none}
 .c2{stroke:var(--lv4);stroke-width:3.2;fill:none;stroke-linecap:round}
 .gh{stroke:var(--mut);stroke-width:2;stroke-dasharray:6 5;fill:none;opacity:.75}
@@ -318,15 +319,20 @@ function tLiniowa(){const P=plane({x0:-8,x1:8,y0:-8,y1:8,W:480});const S={a:1,b:
    if(row&&Math.abs(b-b2)>1e-9){const deg=-Math.atan(a)*180/Math.PI;[[b,'var(--acc)'],[b2,'var(--ok)']].forEach(([bb,c])=>{const xm=[3,-3,2,-2,0,4,-4].find(x=>{const y=a*x+bb;return y>P.y0+1&&y<P.y1-1&&x>P.x0+1&&x<P.x1-1});if(xm!==undefined)g+=`<g transform="translate(${P.X(xm)},${P.Y(a*xm+bb)}) rotate(${deg})"><path class="par" style="stroke:${c}" d="M-9 -6L-2 0L-9 6M-2 -6L5 0L-2 6"/></g>`})}}
   if(Math.abs(a)>1e-9&&Math.abs(a)<=7){const p0=[0,b],p1=[1,b],p2=[1,b+a];g+=P.seg(p0,p1,'tri')+P.seg(p1,p2,'tri','marker-end="url(#at)"')+`<text class="lbl" x="${P.X(.5)}" y="${P.Y(b)+(a>0?16:-7)}" text-anchor="middle">1</text><text class="lbl" x="${P.X(1)+7}" y="${P.Y(b+a/2)+4}" style="fill:#b0761a;font-weight:700">a = ${F(a)}</text>`}
   g+=P.dot([0,b],'var(--lv4)',6)+P.txt([0,b],`(0, ${F(b)})`,-8,a>0?-8:18,'end');
+  if(S.two){g+=P.dot([0,b2],'var(--ok)',6)+(Math.abs(b2-b)>=1?P.txt([0,b2],`(0, ${F(b2)})`,8,a2>0?18:-8,'start'):'');
+   if(Math.abs(a2)>1e-9){const x2=-b2/a2;if(x2>=P.x0&&x2<=P.x1)g+=P.dot([x2,0],'var(--ok)',5,true)}}
   if(Math.abs(a)>1e-9){const x0=-b/a;if(x0>=P.x0&&x0<=P.x1)g+=P.dot([x0,0],'var(--acc)',5,true)+P.txt([x0,0],'x₀ = '+F(x0),a>0?-8:8,-9,a>0?'end':'start')}
   document.getElementById('pl').innerHTML=P.svg(g);
-  const ang=Math.atan(a)*180/Math.PI;
-  let h=`<div class="fx">y = ${Math.abs(a)<1e-9?`<b class="cb">${F(b)}</b>`:`<b class="ca">${a===1?'':a===-1?'−':F(a)}</b>x${b?` ${b>0?'+':'−'} <b class="cb">${F(Math.abs(b))}</b>`:''}`}</div>
-  <ul class="props"><li><b class="ca">a = ${F(a)}</b>: ${a>0?'funkcja <b>rosnąca</b>':a<0?'funkcja <b>malejąca</b>':'funkcja <b>stała</b> – prosta pozioma'}. ${a?`Gdy x rośnie o 1, y zmienia się o ${F(a)} (pomarańczowy schodek).`:''}</li>
-   <li><b class="cb">b = ${F(b)}</b>: prosta przecina oś Oy w punkcie (0, ${F(b)}).</li>
-   <li>Miejsce zerowe: ${a?`x₀ = −b/a = ${F(-b/a)}`:b?'brak (prosta równoległa do osi Ox)':'każda liczba rzeczywista'}.</li>
-   <li>Kąt nachylenia do osi Ox: α ≈ ${F(Math.round((ang<0?ang+180:ang)*10)/10)}°, tg α = a${a<0?' (kąt rozwarty, bo a &lt; 0)':''}.</li></ul>
-   ${S.two?`<div class="fx c2t">y = ${poly([0,a2,b2])||'0'}</div><div class="${prost||row?'okm':'note'}">${prost?`<b>Proste są prostopadłe:</b> ${KX(`a_1\\cdot a_2=${KF(a)}\\cdot ${KF(a2,1)}=-1`)}.`:row?(Math.abs(b-b2)>1e-9?`<b>Proste są równoległe:</b> ${KX(`a_1=a_2=${KF(a)}`)}, a wyrazy wolne są różne.`:'<b>Proste się pokrywają:</b> mają ten sam współczynnik kierunkowy i ten sam wyraz wolny.'):`Iloczyn współczynników kierunkowych: ${KX(`a_1\\cdot a_2=${KF(a)}\\cdot ${KF(a2,1)}=${KF(a*a2)}`)}. Proste przecinają się, ale nie są prostopadłe.`}</div>`:''}
+  // opis jednej prostej; przy dwóch prostych każdy blok ma nagłówek i pasek w kolorze swojej prostej
+  const blk=(a,b,k)=>{const ang=Math.atan(a)*180/Math.PI,ix=S.two?['','₁','₂'][k]:'',ca=k===1?'ca':'c2t',cb=k===1?'cb':'c2t';
+   const body=`<div class="fx">y = ${Math.abs(a)<1e-9?`<b class="${cb}">${F(b)}</b>`:`<b class="${ca}">${a===1?'':a===-1?'−':F(a)}</b>x${b?` ${b>0?'+':'−'} <b class="${cb}">${F(Math.abs(b))}</b>`:''}`}</div>
+  <ul class="props"><li><b class="${ca}">a${ix} = ${F(a)}</b>: ${a>0?'funkcja <b>rosnąca</b>':a<0?'funkcja <b>malejąca</b>':'funkcja <b>stała</b> – prosta pozioma'}. ${a?`Gdy x rośnie o 1, y zmienia się o ${F(a)}${k===1?' (pomarańczowy schodek)':''}.`:''}</li>
+   <li><b class="${cb}">b${ix} = ${F(b)}</b>: prosta przecina oś Oy w punkcie (0, ${F(b)}).</li>
+   <li>Miejsce zerowe: ${a?`x₀ = −b${ix}/a${ix} = ${F(-b/a)}`:b?'brak (prosta równoległa do osi Ox)':'każda liczba rzeczywista'}.</li>
+   <li>Kąt nachylenia do osi Ox: α ≈ ${F(Math.round((ang<0?ang+180:ang)*10)/10)}°, tg α = a${ix}${a<0?` (kąt rozwarty, bo a${ix} &lt; 0)`:''}.</li></ul>`;
+   return S.two?`<div class="lblk" style="border-color:var(${k===1?'--acc':'--ok'})"><h3><span class="lsw" style="background:var(${k===1?'--acc':'--ok'})"></span>${k===1?'Pierwsza':'Druga'} prosta</h3>${body}</div>`:body};
+  let h=blk(a,b,1)+(S.two?blk(a2,b2,2):'')+`
+   ${S.two?`<div class="${prost||row?'okm':'note'}">${prost?`<b>Proste są prostopadłe:</b> ${KX(`a_1\\cdot a_2=${KF(a)}\\cdot ${KF(a2,1)}=-1`)}.`:row?(Math.abs(b-b2)>1e-9?`<b>Proste są równoległe:</b> ${KX(`a_1=a_2=${KF(a)}`)}, a wyrazy wolne są różne.`:'<b>Proste się pokrywają:</b> mają ten sam współczynnik kierunkowy i ten sam wyraz wolny.'):`Iloczyn współczynników kierunkowych: ${KX(`a_1\\cdot a_2=${KF(a)}\\cdot ${KF(a2,1)}=${KF(a*a2)}`)}. Proste przecinają się, ale nie są prostopadłe.`}</div>`:''}
    <div class="note">Proste o tym samym współczynniku kierunkowym są <b>równoległe</b> (przerywana prosta y = ax ma ten sam kierunek).</div>
    <div class="note">Proste ${KX('y=a_1x+b_1')} i ${KX('y=a_2x+b_2')} są <b>prostopadłe</b> wtedy i tylko wtedy, gdy ${KX('a_1\\cdot a_2=-1')}.</div>`;
   document.getElementById('info').innerHTML=h;

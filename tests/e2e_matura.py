@@ -447,7 +447,7 @@ with sync_playwright() as p:
     pp.click('#tabs .hr1 button:has-text("Geometria")'); pp.wait_for_selector('#tabs .hr2 .on[data-t="okrag"]'); ok(pp.inner_text('#tabs .hr2 .on') == 'Równanie okręgu', 'pomoce.html: kategoria otwiera swoje pierwsze narzędzie')
     pp.goto(BASE + '/matura/pomoce.html#liniowa'); pp.wait_for_selector('#two')
     ok(pp.locator('.cl2').count() == 0 and 'wtedy i tylko wtedy' in pp.inner_text('#info'), 'funkcja liniowa: warunek prostopadłości na dole, druga prosta domyślnie ukryta')
-    pp.check('#two'); ok(pp.locator('.cl2').count() == 1 and pp.locator('polyline.rk').count() == 1 and 'prostopadłe' in pp.inner_text('#info'), 'funkcja liniowa: druga prosta (a₁ = 1, a₂ = −1) i kąt prosty')
+    pp.check('#two'); ok(pp.locator('.cl2').count() == 1 and pp.locator('polyline.rk').count() == 1 and 'prostopadłe' in pp.inner_text('#info') and pp.locator('.lblk').count() == 2 and 'Druga prosta' in pp.inner_text('#info'), 'funkcja liniowa: druga prosta (a₁ = 1, a₂ = −1), kąt prosty i osobne opisy obu prostych')
     pp.locator('#a2').evaluate("e=>{e.value=1;e.oninput()}")
     ok(pp.locator('polyline.rk').count() == 0 and pp.locator('path.par').count() == 2 and 'równoległe' in pp.inner_text('#info'), 'funkcja liniowa: proste równoległe oznaczone strzałkami')
     pp.locator('#a2').evaluate("e=>{e.value=0.5;e.oninput()}"); ok('nie są prostopadłe' in pp.inner_text('#info'), 'funkcja liniowa: iloczyn współczynników przy prostych nieprostopadłych')
