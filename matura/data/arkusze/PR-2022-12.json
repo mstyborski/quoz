@@ -40,7 +40,8 @@
     "$\\sqrt[6]{49}=7^{\\frac26}=7^{\\frac13}$."
    ],
    "rozwiazanie": "Licznik: $\\log_35\\cdot\\frac{3}{2\\log_35}=\\frac32$; mianownik: $\\frac13$. Wynik: $\\frac92$.",
-   "latwosc_est": 0.46
+   "latwosc_est": 0.46,
+   "opowiesc": "Mamy obliczyć wartość ułamka, w którym występują trzy logarytmy o różnych podstawach. W liczniku stoi iloczyn logarytmów, w których pojawiają się te same liczby, $3$ i $5$, tylko raz jako podstawa, a raz jako liczba logarytmowana. Taki iloczyn upraszcza się po zamianie podstawy. Mianownik zapiszemy, zamieniając pierwiastek na potęgę o wykładniku wymiernym.\n\n---\n\nW drugim czynniku licznika zapisujemy $25=5^2$ i $27=3^3$:\n$$\\log_{25}27=\\frac32\\log_53=\\frac{3}{2\\log_35}.$$\nLicznik jest więc równy\n$$\\log_35\\cdot\\frac{3}{2\\log_35}=\\frac32.$$\n\n---\n\nW mianowniku $\\sqrt[6]{49}=7^{\\frac26}=7^{\\frac13}$, więc $\\log_7\\sqrt[6]{49}=\\frac13$.\n\n---\n\nWartość wyrażenia to\n$$\\frac{\\frac32}{\\frac13}=\\frac92.$$\nLogarytm $\\log_35$ pojawił się w liczniku dwa razy, raz w zwykłej postaci, a raz odwrócony, i po prostu się skrócił. Takie spotkania logarytmu z jego odwrotnością warto wypatrywać."
   },
   {
    "id": "PR-2022-12-2.1",
@@ -75,7 +76,8 @@
     "Oblicz $g(9)$ i $g(11)$; na $[9,10]$ funkcja maleje, na $[10,11]$ rośnie."
    ],
    "rozwiazanie": "$g(10)=0$, $g(9)=\\frac74$, $g(11)=\\frac94$, więc zbiór wartości to $\\left[0,\\frac94\\right]$.",
-   "latwosc_est": 0.45
+   "latwosc_est": 0.45,
+   "opowiesc": "Mamy wyznaczyć zbiór wartości funkcji $g$ w przedziale $[9,11]$. Funkcja $g$ to wartość bezwzględna funkcji kwadratowej, więc jej wykres powstaje z paraboli przez odbicie części leżącej pod osią $Ox$. Najpierw znajdziemy miejsca zerowe trójmianu. Jedno z nich okaże się leżeć wewnątrz przedziału $[9,11]$, a wtedy najmniejszą wartością $g$ będzie zero. Największą wartość znajdziemy na jednym z końców przedziału.\n\n---\n\nOznaczmy $h(x)=-\\frac14x^2+3x-5$. Po pomnożeniu równania $h(x)=0$ przez $-4$ otrzymujemy $x^2-12x+20=0$, czyli $x=2$ lub $x=10$. Liczba $10$ leży w przedziale $[9,11]$, więc $g(10)=0$.\n\n---\n\nNa przedziale $[9,10]$ wartości $h$ są dodatnie i maleją do zera, a na $[10,11]$ są ujemne, więc wykres $g$ od punktu $10$ znowu rośnie. Największa wartość leży zatem na jednym z końców. Obliczamy:\n$$g(9)=\\left|-\\tfrac{81}{4}+27-5\\right|=\\tfrac74,$$\n$$g(11)=\\left|-\\tfrac{121}{4}+33-5\\right|=\\tfrac94.$$\n\n---\n\nFunkcja $g$ jest ciągła, więc przyjmuje wszystkie wartości między najmniejszą a największą. Zbiór wartości funkcji $g$ w przedziale $[9,11]$ to $\\left[0,\\frac94\\right]$. Wykres wygląda tu jak litera „V” z nieco dłuższym prawym ramieniem."
   },
   {
    "id": "PR-2022-12-2.2",
@@ -111,7 +113,8 @@
     "Policz punkty przecięcia prostej $y=c$ z wykresem dla $x\\gt0$: dwa są dla $c=0$ oraz dla $c\\in(4,5)$."
    ],
    "rozwiazanie": "Dla $x\\gt0$: $c=0$ – dwa rozwiązania ($2$ i $10$), $c\\in(0,4)$ – cztery, $c=4$ – trzy, $c\\in(4,5)$ – dwa, $c\\ge5$ – jedno. Stąd $|m|\\in\\{0\\}\\cup(4,5)$.",
-   "latwosc_est": 0.43
+   "latwosc_est": 0.43,
+   "opowiesc": "Mamy znaleźć wartości parametru $m$, dla których równanie $g(x)=|m|$ ma dokładnie dwa rozwiązania dodatnie. Prawa strona to liczba nieujemna, oznaczmy ją $c=|m|$. Rozwiązania równania to punkty przecięcia wykresu $g$ z poziomą prostą $y=c$. Zbadamy więc wykres $g$ dla $x>0$ i policzymy, ile razy przecina go prosta na każdej wysokości. Na koniec wrócimy od $c$ do $m$.\n\n---\n\nTrójmian $h(x)=-\\frac14x^2+3x-5$ ma miejsca zerowe $2$ i $10$, a wierzchołek w punkcie $x=6$, gdzie $h(6)=4$. Dla $x=0$ mamy $h(0)=-5$, więc $g(0)=5$.\n\nWykres funkcji $g$ dla $x>0$ wygląda więc tak: zaczyna się tuż przy wartości $5$, opada do zera w punkcie $2$, wznosi się do $4$ w punkcie $6$, opada do zera w punkcie $10$, a potem rośnie bez ograniczenia. Ma kształt litery „W” z bardzo długim prawym ramieniem.\n\n---\n\nPrzesuwajmy teraz poziomą prostą $y=c$ od dołu do góry. Dla $c=0$ prosta dotyka wykresu w dwóch punktach, $2$ i $10$. Dla $0<c<4$ przecina go cztery razy. Dla $c=4$ trzy razy, bo w środku dotyka wierzchołka. Dla $4<c<5$ znów dwa razy: raz na pierwszym zboczu i raz na ostatnim. Dla $c\\ge5$ zostaje już tylko jeden punkt przecięcia na prawym ramieniu, bo punkt $x=0$ nie jest dodatni.\n\n---\n\nDokładnie dwa rozwiązania dodatnie otrzymujemy więc dla $c=0$ lub $4<c<5$. Wracamy do parametru: $|m|=0$ daje $m=0$, a $4<|m|<5$ daje $m\\in(-5,-4)\\cup(4,5)$. Szukany zbiór to\n$$m\\in(-5,-4)\\cup\\{0\\}\\cup(4,5).$$\nSamotne zero w środku łatwo przeoczyć, a jest pełnoprawnym rozwiązaniem: prosta $y=0$ dotyka wykresu dokładnie w dwóch miejscach."
   },
   {
    "id": "PR-2022-12-3",
@@ -149,7 +152,8 @@
     "Pozostałe wyrazy: $2xy-x^2-y^2=-(x-y)^2$."
    ],
    "rozwiazanie": "Różnica stron: $(x+y)(x-y)^2-(x-y)^2=(x-y)^2(x+y-1)\\ge0$, bo $(x-y)^2\\ge0$ i $x+y-1\\ge0$.",
-   "latwosc_est": 0.42
+   "latwosc_est": 0.42,
+   "opowiesc": "Mamy wykazać nierówność dla liczb spełniających warunek $x+y\\ge1$. Przeniesiemy wszystkie wyrazy na jedną stronę i postaramy się rozłożyć różnicę na czynniki tak, by pojawił się czynnik $x+y-1$, którego znak znamy z założenia. Pomoże nam to, że wyrażenia $x^3+y^3-xy(x+y)$ oraz $x^2-2xy+y^2$ mają wspólny czynnik $(x-y)^2$.\n\n---\n\nRóżnica lewej i prawej strony jest równa\n$$x^3+y^3-xy(x+y)-\\left(x^2-2xy+y^2\\right).$$\nPierwsza część to $(x+y)\\left(x^2-xy+y^2\\right)-xy(x+y)=(x+y)(x-y)^2$. Druga to kwadrat różnicy, $(x-y)^2$.\n\n---\n\nWyłączamy wspólny czynnik:\n$$\\begin{aligned}&(x+y)(x-y)^2-(x-y)^2\\\\&=(x-y)^2(x+y-1).\\end{aligned}$$\nKwadrat jest nieujemny, a z założenia $x+y-1\\ge0$. Iloczyn dwóch liczb nieujemnych jest nieujemny, więc nierówność jest prawdziwa, co należało wykazać.\n\n---\n\nZałożenie $x+y\\ge1$ okazało się dokładnie tym czynnikiem, którego brakowało w rozkładzie. Gdyby $x+y<1$, nierówność mogłaby nie zachodzić, na przykład dla $x=1$ i $y=-1$: lewa strona to $-2$, a prawa $2$."
   },
   {
    "id": "PR-2022-12-4",
@@ -187,7 +191,8 @@
     "$P=0{,}9^{18}\\left(0{,}81+20\\cdot0{,}1\\cdot0{,}9+190\\cdot0{,}01\\right)$."
    ],
    "rozwiazanie": "$P=0{,}9^{18}(0{,}81+1{,}8+1{,}9)=4{,}51\\cdot0{,}9^{18}\\approx0{,}68$.",
-   "latwosc_est": 0.41
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że wśród $20$ torebek znajdą się co najwyżej dwie z niedowagą. Każda torebka to niezależna próba z prawdopodobieństwem niedowagi $0{,}1$, więc stosujemy schemat Bernoulliego [czyt. bernulego]. „Co najwyżej dwie” to zero, jedna albo dwie torebki z niedowagą. Policzymy te trzy prawdopodobieństwa i dodamy je, wyłączając wspólny czynnik.\n\n---\n\nPrawdopodobieństwa zera, jednej i dwóch torebek z niedowagą to kolejno\n$$0{,}9^{20},\\qquad \\binom{20}{1}\\cdot0{,}1\\cdot0{,}9^{19}$$\noraz\n$$\\binom{20}{2}\\cdot0{,}1^2\\cdot0{,}9^{18}.$$\nSymbole Newtona są równe $20$ i $190$.\n\n---\n\nWyłączamy przed nawias $0{,}9^{18}$:\n$$\\begin{aligned}P=0{,}9^{18}\\cdot\\big(&0{,}81+20\\cdot0{,}09\\\\&+190\\cdot0{,}01\\big).\\end{aligned}$$\nW nawiasie mamy $0{,}81+1{,}8+1{,}9=4{,}51$. Kalkulator podaje $0{,}9^{18}\\approx0{,}1501$, więc\n$$P\\approx4{,}51\\cdot0{,}1501\\approx0{,}677.$$\n\n---\n\nPo zaokrągleniu do drugiego miejsca po przecinku szukane prawdopodobieństwo jest równe $0{,}68$. Kontroler ma więc mniej więcej dwie szanse na trzy, że znajdzie co najwyżej dwie lekkie torebki. Średnio powinien ich znaleźć dokładnie dwie, bo $20\\cdot0{,}1=2$."
   },
   {
    "id": "PR-2022-12-5",
@@ -229,7 +234,8 @@
     "$(2\\cos x+1)(3\\operatorname{tg}x+\\sqrt3)=0$, $\\cos x\\ne0$."
    ],
    "rozwiazanie": "$3\\operatorname{tg}x(2\\cos x+1)+\\sqrt3(2\\cos x+1)=0$: $\\cos x=-\\frac12$ lub $\\operatorname{tg}x=-\\frac{\\sqrt3}3$.",
-   "latwosc_est": 0.3
+   "latwosc_est": 0.3,
+   "opowiesc": "Mamy rozwiązać równanie, w którym występują sinus, cosinus i tangens. Tangens wymaga, by $\\cos x\\ne0$, i to zapamiętamy. Współczynniki $6$ i $3$ oraz $2\\sqrt3$ i $\\sqrt3$ są parami w stosunku $2:1$, co podpowiada grupowanie wyrazów. Zauważymy, że $6\\sin x=3\\operatorname{tg}x\\cdot2\\cos x$, i całe równanie rozłożymy na iloczyn.\n\n---\n\nZapiszmy $6\\sin x$ jako $3\\operatorname{tg}x\\cdot2\\cos x$, co jest prawdą, bo $\\operatorname{tg}x\\cdot\\cos x=\\sin x$. Grupujemy wyrazy:\n$$\\begin{aligned}&3\\operatorname{tg}x\\,(2\\cos x+1)\\\\&+\\sqrt3\\,(2\\cos x+1)=0,\\end{aligned}$$\nczyli\n$$\\left(3\\operatorname{tg}x+\\sqrt3\\right)(2\\cos x+1)=0.$$\n\n---\n\nPierwszy czynnik zeruje się dla $\\operatorname{tg}x=-\\frac{\\sqrt3}{3}$, czyli\n$$x=-\\frac\\pi6+k\\pi.$$\nDrugi zeruje się dla $\\cos x=-\\frac12$, czyli\n$$x=\\frac{2\\pi}{3}+2k\\pi\\quad\\text{lub}\\quad x=-\\frac{2\\pi}{3}+2k\\pi.$$\nW żadnym z tych punktów cosinus nie jest zerem, więc wszystkie należą do dziedziny.\n\n---\n\nRównanie spełniają liczby $x=-\\frac\\pi6+k\\pi$ oraz $x=\\pm\\frac{2\\pi}{3}+2k\\pi$, gdzie $k\\in\\mathbb Z$. Zwróćmy uwagę na różne okresy: tangens powtarza się co $\\pi$, a cosinus co $2\\pi$."
   },
   {
    "id": "PR-2022-12-6",
@@ -272,7 +278,8 @@
     "$|\\sphericalangle LPK|=|\\sphericalangle APB|=180^\\circ-\\frac{\\alpha+\\beta}2=90^\\circ+\\frac\\gamma2$."
    ],
    "rozwiazanie": "$90^\\circ+\\frac\\gamma2+\\gamma=180^\\circ\\Rightarrow\\gamma=60^\\circ$; analogicznie z $BKPM$: $\\beta=60^\\circ$. Zatem $\\alpha=60^\\circ$.",
-   "latwosc_est": 0.41
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy udowodnić, że trójkąt $ABC$ jest równoboczny. Wiemy, że na dwóch czworokątach utworzonych przez dwusieczne można opisać okrąg. Czworokąt jest wpisany w okrąg wtedy, gdy jego przeciwległe kąty sumują się do $180^\\circ$. Kąt przy wierzchołku $P$ wyrazimy przez kąty trójkąta, bo $P$ jest środkiem okręgu wpisanego. Każdy z czworokątów da nam wtedy miarę jednego kąta trójkąta.\n\n---\n\nOznaczmy kąty trójkąta przez $\\alpha$, $\\beta$ i $\\gamma$. W czworokącie $CLPK$ naprzeciw kąta $C$ leży kąt $LPK$. Jest on wierzchołkowy z kątem $APB$, bo punkty $L$, $P$, $B$ leżą na jednej prostej, podobnie jak $K$, $P$, $A$. W trójkącie $APB$ kąty przy $A$ i $B$ to połowy kątów trójkąta, więc\n$$|\\sphericalangle APB|=180^\\circ-\\tfrac\\alpha2-\\tfrac\\beta2=90^\\circ+\\tfrac\\gamma2.$$\n\n---\n\nCzworokąt $CLPK$ jest wpisany w okrąg, więc\n$$\\gamma+90^\\circ+\\tfrac\\gamma2=180^\\circ,$$\nczyli $\\frac32\\gamma=90^\\circ$ i $\\gamma=60^\\circ$.\n\nTak samo w czworokącie $BKPM$ naprzeciw kąta $B$ leży kąt $KPM$, wierzchołkowy z kątem $APC$, który ma miarę $90^\\circ+\\frac\\beta2$. Stąd $\\beta=60^\\circ$.\n\n---\n\nTrzeci kąt to $\\alpha=180^\\circ-60^\\circ-60^\\circ=60^\\circ$. Wszystkie kąty są równe, więc trójkąt $ABC$ jest równoboczny, co należało wykazać.\n\nWzór $|\\sphericalangle APB|=90^\\circ+\\frac\\gamma2$ na kąt między dwiema dwusiecznymi przydaje się bardzo często. Warto go mieć w kieszeni."
   },
   {
    "id": "PR-2022-12-7",
@@ -362,7 +369,8 @@
     "Licznik: $-2x^2-x+15=-(2x-5)(x+3)$."
    ],
    "rozwiazanie": "$\\frac{2x+1}{x^2-4}-\\frac{3(x-2)+2(x^2-4)}{x^2-4}\\ge0\\iff\\frac{(2x-5)(x+3)}{(x-2)(x+2)}\\le0$.",
-   "latwosc_est": 0.43
+   "latwosc_est": 0.43,
+   "opowiesc": "Mamy rozwiązać nierówność wymierną. Mianowniki $x^2-4$, $2-x$ i $2+x$ są ze sobą spokrewnione, bo $x^2-4=(x-2)(x+2)$. Ustalimy dziedzinę, przeniesiemy wszystko na jedną stronę i sprowadzimy do wspólnego mianownika $x^2-4$. Otrzymamy nierówność, w której iloraz dwóch wielomianów porównujemy z zerem, a jej znak odczytamy z osi liczbowej.\n\n---\n\nDziedziną są liczby różne od $2$ i $-2$. Zauważmy, że $-\\frac{1}{2-x}=\\frac{1}{x-2}=\\frac{x+2}{x^2-4}$. Lewa strona jest więc równa\n$$\\frac{x-1+x+2}{x^2-4}=\\frac{2x+1}{x^2-4}.$$\nPrawą stronę też zapisujemy ze wspólnym mianownikiem:\n$$\\frac{3}{x+2}+2=\\frac{3(x-2)+2\\left(x^2-4\\right)}{x^2-4}.$$\n\n---\n\nPo przeniesieniu prawej strony na lewą licznik jest równy $2x+1-3x+6-2x^2+8=-2x^2-x+15$. Mnożymy nierówność przez $-1$, zmieniając jej zwrot:\n$$\\frac{2x^2+x-15}{x^2-4}\\le0.$$\nLicznik ma pierwiastki $-3$ i $\\frac52$, więc rozkłada się na $(2x-5)(x+3)$. Nierówność przyjmuje postać\n$$\\frac{(2x-5)(x+3)}{(x-2)(x+2)}\\le0.$$\n\n---\n\nNa osi liczbowej zaznaczamy punkty $-3$, $-2$, $2$ i $\\frac52$. Iloraz jest dodatni na prawo od największego z nich i zmienia znak w każdym punkcie, bo każdy czynnik występuje w pierwszej potędze. Jest więc niedodatni na przedziałach $[-3,-2)$ oraz $\\left(2,\\frac52\\right]$. Końce $-3$ i $\\frac52$ włączamy, bo tam licznik jest zerem, a $-2$ i $2$ wykluczamy, bo tam zeruje się mianownik.\n\nNierówność spełniają liczby\n$$x\\in[-3,-2)\\cup\\left(2,\\tfrac52\\right].$$\nSzybkie sprawdzenie dla $x=0$: lewa strona to $\\frac14+\\left(-\\frac12\\right)=-\\frac14$, a prawa $\\frac32+2=\\frac72$, więc nierówność nie zachodzi, tak jak powinno."
   },
   {
    "id": "PR-2022-12-9",
@@ -409,7 +417,8 @@
     "$x_1^3+x_2^3=s^3-3ps$, a prawa strona to $5ps$: warunek $s(s^2-8p)\\lt0$."
    ],
    "rozwiazanie": "$s=m-4\\lt0$, więc $s^2-8p=(m-4)(20-7m)\\gt0\\iff m\\gt\\frac{20}7$. Część wspólna z $\\left(\\frac83,4\\right)$: $\\left(\\frac{20}7,4\\right)$.",
-   "latwosc_est": 0.39
+   "latwosc_est": 0.39,
+   "opowiesc": "Mamy wyznaczyć wartości parametru $m$, dla których równanie ma dwa różne rozwiązania spełniające nierówność z trzecimi potęgami. Pierwszy warunek to dodatni wyróżnik. Drugi przekształcimy tak, by występowały w nim tylko suma $s=x_1+x_2$ i iloczyn $p=x_1x_2$ rozwiązań. Wtedy wzory Viète’a [czyt. wieta] zamienią go w nierówność z niewiadomą $m$.\n\n---\n\nWyróżnik jest równy\n$$\\begin{aligned}\\Delta&=(m-4)^2-4\\left(m^2-7m+12\\right)\\\\&=-3m^2+20m-32.\\end{aligned}$$\nNierówność $\\Delta>0$ jest równoważna $3m^2-20m+32<0$. Pierwiastki tego trójmianu to $\\frac83$ i $4$, więc $m\\in\\left(\\frac83,4\\right)$.\n\n---\n\nLewą stronę nierówności zapisujemy jako $x_1^3+x_2^3=s^3-3ps$, a prawą jako $5x_1x_2(x_1+x_2)=5ps$. Po przeniesieniu wyrazów\n$$s^3-8ps<0,\\quad\\text{czyli}\\quad s\\left(s^2-8p\\right)<0.$$\nZe wzorów Viète’a $s=m-4$ oraz $p=m^2-7m+12=(m-3)(m-4)$.\n\n---\n\nW przedziale $\\left(\\frac83,4\\right)$ suma $s=m-4$ jest ujemna, więc nierówność wymaga, by drugi czynnik był dodatni:\n$$(m-4)^2-8(m-3)(m-4)>0.$$\nWyłączamy $m-4$: $(m-4)(m-4-8m+24)=(m-4)(20-7m)>0$. Ponieważ $m-4<0$, potrzebujemy $20-7m<0$, czyli $m>\\frac{20}{7}$.\n\n---\n\nCzęść wspólna z warunkiem wyróżnika to\n$$m\\in\\left(\\tfrac{20}{7},4\\right).$$\nLiczba $\\frac{20}{7}\\approx2{,}86$ odcina tylko niewielki kawałek z przedziału $\\left(\\frac83,4\\right)$, który zaczyna się od $\\frac83\\approx2{,}67$. Trójmian $m^2-7m+12$ rozłożył się na czynniki z $m-4$, co bardzo uprościło rachunek; warto zawsze sprawdzić, czy wyrażenia z parametrem nie mają wspólnych czynników."
   },
   {
    "id": "PR-2022-12-10",
@@ -459,7 +468,8 @@
     "Ta wysokość: $a\\sin\\alpha=\\frac{3a}{\\sqrt{10}}$; spodek dzieli $SG$ w stosunku $4:1$, więc $|EF|=\\frac45a$."
    ],
    "rozwiazanie": "$|SG|=\\frac{a}{2\\cos\\alpha}=\\frac{\\sqrt{10}}2a$, $|GQ|=a\\cos\\alpha$, $\\frac{|SQ|}{|SG|}=\\frac45$. $P=\\frac{a+\\frac45a}2\\cdot\\frac{3a}{\\sqrt{10}}=\\frac{27\\sqrt{10}}{100}a^2$.",
-   "latwosc_est": 0.31
+   "latwosc_est": 0.31,
+   "opowiesc": "Mamy sporządzić rysunek przekroju ostrosłupa płaszczyzną przechodzącą przez krawędź $BC$ i prostopadłą do ściany $SAD$, nazwać tę figurę i obliczyć jej pole. Kluczowy będzie przekrój ostrosłupa płaszczyzną symetrii przechodzącą przez wierzchołek $S$ i środki krawędzi $AD$ oraz $BC$. W tym trójkącie płaszczyzna $\\pi$ jest odcinkiem prostopadłym do wysokości ściany $SAD$. Z tego trójkąta odczytamy wysokość przekroju i skalę, w jakiej skraca się jego górna podstawa.\n\n---\n\nOznaczmy przez $G$ i $F$ środki krawędzi $AD$ i $BC$. Trójkąt $SGF$ ma podstawę $|GF|=a$, a kąty przy podstawie mają miarę $\\alpha$. Płaszczyzna $\\pi$ zawiera krawędź $BC$ i jest prostopadła do ściany $SAD$. Przecina ją wzdłuż odcinka równoległego do $AD$, przechodzącego przez punkt $Q$ na odcinku $SG$, przy czym $FQ\\perp SG$.\n\nPrzekrój ma więc dwa boki równoległe: $BC$ i odcinek na ścianie $SAD$. Ze względu na symetrię ostrosłupa jego ramiona są równe. Przekrój jest trapezem równoramiennym.\n\n---\n\nZ podanego cosinusa obliczamy $\\sin\\alpha=\\sqrt{1-\\frac{1}{10}}=\\frac{3}{\\sqrt{10}}$. Wysokość ściany bocznej to\n$$|SG|=\\frac{a/2}{\\cos\\alpha}=\\frac{\\sqrt{10}}{2}a.$$\nW trójkącie prostokątnym $GQF$ przeciwprostokątna ma długość $a$, a kąt przy $G$ ma miarę $\\alpha$. Stąd wysokość trapezu\n$$|FQ|=a\\sin\\alpha=\\frac{3a}{\\sqrt{10}}$$\noraz $|GQ|=a\\cos\\alpha=\\frac{\\sqrt{10}}{10}a$.\n\n---\n\nGórna podstawa trapezu jest równoległa do $AD$, więc jej długość jest taka, jaką część odcinka $SG$ stanowi odcinek $SQ$:\n$$\\frac{|SQ|}{|SG|}=1-\\frac{\\frac{\\sqrt{10}}{10}a}{\\frac{\\sqrt{10}}{2}a}=1-\\frac15=\\frac45.$$\nGórna podstawa ma więc długość $\\frac45a$.\n\n---\n\nPole przekroju jest równe\n$$\\begin{aligned}P&=\\frac{a+\\frac45a}{2}\\cdot\\frac{3a}{\\sqrt{10}}\\\\&=\\frac{27a^2}{10\\sqrt{10}}=\\frac{27\\sqrt{10}}{100}a^2.\\end{aligned}$$\nPrzekrój jest trapezem równoramiennym o polu $\\frac{27\\sqrt{10}}{100}a^2$. Rysunek warto zacząć od przekroju $SGF$: kiedy widzimy go z boku jak trójkąt, cała przestrzenna konstrukcja staje się płaska i oczywista."
   },
   {
    "id": "PR-2022-12-11",
@@ -506,7 +516,8 @@
     "Kąt $ABC$ jest ostry (dłuższa podstawa), $\\cos=\\frac7{25}$; $|AB|=2R\\sin(\\alpha+\\beta)$."
    ],
    "rozwiazanie": "$|AB|=10\\left(\\frac35\\cdot\\frac7{25}+\\frac45\\cdot\\frac{24}{25}\\right)=\\frac{234}{25}$, $h=6\\cdot\\frac{24}{25}=\\frac{144}{25}$, $|CD|=\\frac{234}{25}-2\\cdot\\frac{42}{25}=6$.",
-   "latwosc_est": 0.32
+   "latwosc_est": 0.32,
+   "opowiesc": "Mamy obliczyć pole i obwód trapezu wpisanego w okrąg o promieniu $5$, gdy znamy ramię i stosunek sinusów dwóch kątów. Trapez wpisany w okrąg jest równoramienny, a okrąg opisany na trapezie jest też okręgiem opisanym na trójkącie $ABC$. Twierdzenie sinusów w tym trójkącie da nam sinusy kątów $BAC$ i $ABC$, potem podstawę $AB$, a na koniec wysokość i krótszą podstawę.\n\n---\n\nZ twierdzenia sinusów w trójkącie $ABC$ bok $BC$ leży naprzeciw kąta $BAC$:\n$$\\sin\\sphericalangle BAC=\\frac{|BC|}{2R}=\\frac{6}{10}=\\frac35.$$\nZ podanego stosunku\n$$\\sin\\sphericalangle ABC=\\frac85\\cdot\\frac35=\\frac{24}{25}.$$\nOba kąty są ostre, bo w trapezie równoramiennym kąty przy dłuższej podstawie są ostre, a kąt $BAC$ jest częścią kąta przy wierzchołku $A$. Stąd $\\cos\\sphericalangle BAC=\\frac45$ i $\\cos\\sphericalangle ABC=\\frac{7}{25}$.\n\n---\n\nBok $AB$ leży naprzeciw kąta $ACB$, a sinus tego kąta to sinus sumy dwóch pozostałych:\n$$\\sin\\sphericalangle ACB=\\tfrac35\\cdot\\tfrac{7}{25}+\\tfrac45\\cdot\\tfrac{24}{25}=\\tfrac{117}{125}.$$\nZ twierdzenia sinusów\n$$|AB|=10\\cdot\\frac{117}{125}=\\frac{234}{25}.$$\n\n---\n\nWysokość trapezu i rzut ramienia na podstawę odczytujemy z trójkąta prostokątnego o przeciwprostokątnej $BC$:\n$$h=6\\cdot\\tfrac{24}{25}=\\tfrac{144}{25},\\qquad 6\\cdot\\tfrac{7}{25}=\\tfrac{42}{25}.$$\nKrótsza podstawa to dłuższa podstawa bez dwóch takich rzutów:\n$$|CD|=\\frac{234}{25}-\\frac{84}{25}=6.$$\n\n---\n\nPole trapezu jest równe\n$$P=\\frac12\\left(\\frac{234}{25}+6\\right)\\cdot\\frac{144}{25}=\\frac{27\\,648}{625},$$\na obwód\n$$L=\\frac{234}{25}+3\\cdot6=\\frac{684}{25}.$$\nTrapez ma pole $\\frac{27\\,648}{625}$ i obwód $\\frac{684}{25}$. Ułamki wyglądają nieprzyjaźnie, ale sam trapez jest bardzo regularny: trzy jego boki mają długość $6$. Gdyby czwarty bok też był równy $6$, mielibyśmy romb, a na rombie, który nie jest kwadratem, okręgu opisać się nie da."
   },
   {
    "id": "PR-2022-12-12",
@@ -557,7 +568,8 @@
     "Styczna równoległa do $k$ ma współczynnik $-1$: $\\frac12x-\\frac32=-1$."
    ],
    "rozwiazanie": "$A=(7,2)$, $B=(-5,14)$, $C=(1,-1)$; $d=\\frac{|1-1-9|}{\\sqrt2}=\\frac{9\\sqrt2}2$, $P=\\frac12\\cdot12\\sqrt2\\cdot\\frac{9\\sqrt2}2=54$.",
-   "latwosc_est": 0.33
+   "latwosc_est": 0.33,
+   "opowiesc": "Mamy obliczyć odległość punktu styczności $C$ od prostej $k$ oraz pole trójkąta $ABC$. Najpierw wyznaczymy punkty $A$ i $B$ jako punkty przecięcia prostej z parabolą. Potem znajdziemy punkt $C$, w którym styczna do paraboli jest równoległa do $k$, czyli ma współczynnik kierunkowy $-1$. Odległość $C$ od $k$ będzie wysokością trójkąta $ABC$ opuszczoną na bok $AB$.\n\n---\n\nZ równania prostej $y=9-x$. Podstawiamy do równania paraboli i mnożymy przez $4$:\n$$36-4x=x^2-6x+1,$$\nczyli $x^2-2x-35=0$. Rozwiązania to $x=7$ i $x=-5$. Zatem $A=(7,2)$ i $B=(-5,14)$.\n\n---\n\nWspółczynnik kierunkowy stycznej to wartość pochodnej. Pochodna funkcji $\\frac14x^2-\\frac32x+\\frac14$ to $\\frac12x-\\frac32$. Przyrównujemy ją do $-1$ i otrzymujemy $x=1$. Wtedy $y=\\frac14-\\frac32+\\frac14=-1$, więc $C=(1,-1)$.\n\nOdległość punktu $C$ od prostej $x+y-9=0$ jest równa\n$$d=\\frac{|1-1-9|}{\\sqrt2}=\\frac{9}{\\sqrt2}=\\frac{9\\sqrt2}{2}.$$\n\n---\n\nDługość odcinka $AB$ to $\\sqrt{12^2+12^2}=12\\sqrt2$. Pole trójkąta jest równe\n$$P=\\frac12\\cdot12\\sqrt2\\cdot\\frac{9\\sqrt2}{2}=54.$$\nPunkt $C$ jest odległy od prostej $k$ o $\\frac{9\\sqrt2}{2}$, a pole trójkąta $ABC$ wynosi $54$.\n\nTen obraz zna się od starożytności. Pierwsza współrzędna punktu $C$ to średnia pierwszych współrzędnych punktów $A$ i $B$, bo $\\frac{7-5}{2}=1$. Archimedes udowodnił, że obszar między odcinkiem $AB$ a parabolą ma pole równe $\\frac43$ pola trójkąta $ABC$. Tutaj byłoby to $72$, i to bez całek."
   },
   {
    "id": "PR-2022-12-1-B",
