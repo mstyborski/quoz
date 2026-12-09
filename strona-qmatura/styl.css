@@ -196,7 +196,7 @@ details p{color:var(--mut);margin:0 0 16px}
 .koniec p{color:var(--hero-mut)}
 .koniec .tekst{padding-bottom:64px}
 .koniec .scena{max-width:460px;justify-self:end;width:100%}
-.koniec .scena svg{display:block;width:100%;height:auto}
+.koniec .scena svg{width:100%;height:auto}
 .qm-rings ellipse{transform-box:fill-box;transform-origin:center;opacity:0;animation:qmring 9s ease-out infinite}
 .qm-rings ellipse:nth-child(2){animation-delay:3s}.qm-rings ellipse:nth-child(3){animation-delay:6s}
 @keyframes qmring{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.3,2.9);opacity:0}}
@@ -243,8 +243,8 @@ html[data-skora=morze] .karta-ceny{border-color:#9fd9e4}
 html[data-skora=daltonizm]{--bg:#f4f8fb;--card:#fff;--ink:#14212b;--mut:#4f5f6b;--line:#d5e3ee;--acc:#0072b2;--acc-ink:#fff;--acc2:#e6f1f8;--fig:#009e73;--brass:#0072b2;--gold:#f0e442;
   --hero1:#00466e;--hero2:#005a8c;--hero3:#0072b2;--hero-btn:#fff;--hero-btn-ink:#00466e;--hero-lab:#9fd3f2;--hero-ink:#f2f8fc;--hero-mut:#d5e9f6;--hero-line:rgba(255,255,255,.6);--naglowek:var(--sans);--sh:0 4px 18px rgba(0,70,110,.08)}
 html[data-skora=daltonizm] :is(h1,h2,h3){font-weight:800;letter-spacing:-.01em}
-html[data-skora=daltonizm] .uklad{position:absolute;right:-20px;top:0;width:min(520px,60vw);height:auto;opacity:.9}
-@media (max-width:860px){html[data-skora=daltonizm] .uklad{width:90vw;opacity:.35}}
+html[data-skora=daltonizm] .uklad{position:absolute;right:-20px;top:0;width:min(520px,60vw);height:auto;opacity:.55;pointer-events:none}
+@media (max-width:860px){html[data-skora=daltonizm] .uklad{width:90vw;opacity:.25}}
 html[data-skora=daltonizm] .opcje .zle{border-color:#d55e00;background:#fcefe6}
 html[data-skora=daltonizm] .diag{background:#fcefe6}html[data-skora=daltonizm] .diag b{color:#a84800}
 html[data-skora=daltonizm] .karta-ceny{border-color:#56b4e9}
