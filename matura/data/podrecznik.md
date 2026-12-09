@@ -34,6 +34,12 @@ Nad każdym zadaniem widzisz krótki opis, na przykład „Zadanie 13.1 · czerw
 - **„Rozwiązało 41% maturzystów”** mówi, jak poradzili sobie z tym zadaniem zdający na prawdziwej maturze. Niski odsetek oznacza zadanie trudne: wtedy każdy zdobyty punkt jest szczególnie cenny.
 :::
 
+### 0.2. Podstawy: oznaczenia i pojęcia
+
+Zakładka „Wzory” ma dwie karty: „Wzory CKE” (wyszukiwarka broszury, którą uczeń dostaje na maturze) i „Podstawy”. Podstawy zbierają oznaczenia i definicje, na których opierają się zadania, a których broszura nie objaśnia: zbiory liczbowe $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, przedziały (oba zapisy końca domkniętego, $\langle a,b\rangle$ i $[a,b]$), działania na zbiorach, wartość bezwzględną, definicje potęgi, pierwiastka i logarytmu, silnię i symbol Newtona, oznaczenia geometryczne, litery greckie i symbole logiczne. Na końcu są dwie ciekawostki: o równoliczności $\mathbb{N}$, $\mathbb{Z}$ i $\mathbb{Q}$ oraz o tym, że $0{,}(9)=1$. Treść leży w pliku `data/podstawy.json`.
+
+Wzór w treści zadania, który zawiera jeden z objaśnionych symboli, ma kropkowane podkreślenie. Po dotknięciu pod akapitem pojawia się krótkie objaśnienie i odnośnik „Więcej w Podstawach”, który otwiera właściwą kartę. Dymki obejmują tylko treść i wstęp zadania, nie odpowiedzi ani podpowiedzi. Te same karty są dostępne w oknie „📘 Wzory” przy zadaniu.
+
 ## 1. Idea
 
 Zbiór zadań z kluczem odpowiada na pytanie, czy uczeń umie rozwiązać zadanie. Nie mówi, dlaczego mu się nie udało ani co z tym zrobić. Q Matura traktuje każde rozwiązanie jako mały pomiar diagnostyczny. Metodę nazywamy **diagnozą zadanie po zadaniu**: łączy analitykę uczenia się (ang. *learning analytics*), ocenianie kształtujące i pomiar psychometryczny. Składają się na nią cztery elementy:

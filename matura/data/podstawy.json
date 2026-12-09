@@ -1,0 +1,277 @@
+{
+ "wersja": "2026-12-09a",
+ "wstep": "Oznaczenia i pojęcia, na których opierają się zadania maturalne. Wzorów z broszury CKE tu nie powtarzamy – są na sąsiedniej karcie.",
+ "dzialy": [
+  {
+   "id": "liczby",
+   "s": "Liczby",
+   "t": "Zbiory liczbowe",
+   "karty": [
+    {
+     "id": "zbiory",
+     "t": "Cztery zbiory liczb",
+     "x": "$\\mathbb{N}=\\{0,1,2,3,\\dots\\}$ to **liczby naturalne**. W polskiej szkole zero zalicza się do liczb naturalnych. Gdy chodzi o liczby bez zera, arkusze piszą „liczby naturalne dodatnie”; ich zbiór oznacza się $\\mathbb{N}_+$.\n\n$\\mathbb{Z}=\\{\\dots,-2,-1,0,1,2,\\dots\\}$ to **liczby całkowite**. Litera Z pochodzi od niemieckiego słowa *Zahlen* [czyt. calen], czyli „liczby”.\n\n$\\mathbb{Q}$ to **liczby wymierne**, czyli liczby, które da się zapisać w postaci ułamka $\\frac{p}{q}$, gdzie $p$ i $q$ są liczbami całkowitymi i $q\\neq 0$. Litera Q pochodzi od włoskiego *quoziente* [czyt. kłocjente] – iloraz.\n\n$\\mathbb{R}$ to **liczby rzeczywiste**: każdemu punktowi osi liczbowej odpowiada dokładnie jedna liczba rzeczywista.\n\nKażdy kolejny zbiór zawiera poprzedni: $\\mathbb{N}\\subset\\mathbb{Z}\\subset\\mathbb{Q}\\subset\\mathbb{R}$. Na przykład $-3$ jest liczbą całkowitą, więc także wymierną ($-3=\\frac{-3}{1}$) i rzeczywistą."
+    },
+    {
+     "id": "niewymierne",
+     "t": "Liczby niewymierne",
+     "x": "Liczby rzeczywiste, które nie są wymierne, nazywamy **niewymiernymi**; ich zbiór to $\\mathbb{R}\\setminus\\mathbb{Q}$. Należą do niego na przykład $\\sqrt{2}$, $\\sqrt[3]{5}$ i $\\pi$.\n\nLiczbę wymierną poznajemy po rozwinięciu dziesiętnym: jest ono skończone, jak $\\frac{3}{8}=0{,}375$, albo nieskończone okresowe, jak $\\frac{1}{3}=0{,}333\\ldots=0{,}(3)$. Rozwinięcie liczby niewymiernej jest nieskończone i nieokresowe.\n\n**Uwaga.** Nie każdy pierwiastek jest niewymierny: $\\sqrt{9}=3$. Z kolei $\\frac{22}{7}$ i $3{,}14$ to tylko przybliżenia liczby $\\pi$."
+    },
+    {
+     "id": "zapis",
+     "t": "Zapis liczb",
+     "x": "W Polsce część całkowitą od ułamkowej oddziela **przecinek**: $2{,}5$. Kropka oznacza mnożenie: $2\\cdot 5=10$.\n\nNawias w rozwinięciu dziesiętnym oznacza **okres**, czyli powtarzający się bez końca ciąg cyfr: $0{,}1(6)=0{,}1666\\ldots=\\frac{1}{6}$.\n\n**Notacja wykładnicza** to zapis $a\\cdot 10^{k}$, gdzie $1\\le a<10$, a $k$ jest liczbą całkowitą: $0{,}00042=4{,}2\\cdot10^{-4}$."
+    }
+   ]
+  },
+  {
+   "id": "przedzialy",
+   "s": "Przedziały",
+   "t": "Przedziały",
+   "karty": [
+    {
+     "id": "przedzial",
+     "t": "Przedział jako zbiór",
+     "x": "Niech $a<b$. Przedział to zbiór wszystkich liczb rzeczywistych leżących między $a$ i $b$. Nawias przy końcu mówi, czy ten koniec należy do zbioru:\n\n| zapis | zbiór | nazwa |\n|---|---|---|\n| $(a,b)$ | $\\{x\\in\\mathbb{R}: a<x<b\\}$ | otwarty |\n| $\\langle a,b\\rangle$ | $\\{x\\in\\mathbb{R}: a\\le x\\le b\\}$ | domknięty |\n| $\\langle a,b)$ | $\\{x\\in\\mathbb{R}: a\\le x< b\\}$ | lewostronnie domknięty |\n| $(a,b\\rangle$ | $\\{x\\in\\mathbb{R}: a< x\\le b\\}$ | prawostronnie domknięty |\n\nNawias okrągły znaczy „bez końca”, nawias ostry – „razem z końcem”. Zamiast nawiasów ostrych pisze się też kwadratowe: $\\langle 2,5\\rangle=[2,5]$. W arkuszach CKE spotkasz oba zapisy i oba znaczą to samo.\n\nZapis $\\{x\\in\\mathbb{R}: a<x<b\\}$ czytamy: „zbiór tych liczb rzeczywistych $x$, dla których $a<x<b$”."
+    },
+    {
+     "id": "nieograniczone",
+     "t": "Przedziały nieograniczone",
+     "x": "| zapis | zbiór |\n|---|---|\n| $(a,+\\infty)$ | $\\{x\\in\\mathbb{R}: x>a\\}$ |\n| $\\langle a,+\\infty)$ | $\\{x\\in\\mathbb{R}: x\\ge a\\}$ |\n| $(-\\infty,b)$ | $\\{x\\in\\mathbb{R}: x<b\\}$ |\n| $(-\\infty,b\\rangle$ | $\\{x\\in\\mathbb{R}: x\\le b\\}$ |\n| $(-\\infty,+\\infty)$ | $\\mathbb{R}$ |\n\nSymbol $\\infty$ (nieskończoność) nie jest liczbą, tylko mówi, że przedział nie ma końca z tej strony. Dlatego przy $-\\infty$ i $+\\infty$ nawias jest **zawsze okrągły**."
+    },
+    {
+     "id": "os",
+     "t": "Przedział na osi",
+     "x": "Koniec, który należy do przedziału, zaznaczamy kółkiem zamalowanym, a koniec, który nie należy – kółkiem pustym. Tak wygląda przedział $\\langle -1,3)$:\n\n<svg class=\"pdos\" viewBox=\"0 0 300 54\" role=\"img\" aria-label=\"Przedział od minus jeden do trzech, minus jeden należy, trzy nie należy\"><line x1=\"8\" y1=\"26\" x2=\"292\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M286 21 L294 26 L286 31\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"72\" y1=\"26\" x2=\"176\" y2=\"26\" stroke=\"var(--acc)\" stroke-width=\"5\" stroke-linecap=\"butt\"/><circle cx=\"72\" cy=\"26\" r=\"6\" fill=\"var(--acc)\" stroke=\"var(--acc)\" stroke-width=\"2.5\"/><text x=\"72\" y=\"50\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\">−1</text><circle cx=\"176\" cy=\"26\" r=\"6\" fill=\"var(--card)\" stroke=\"var(--acc)\" stroke-width=\"2.5\"/><text x=\"176\" y=\"50\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\">3</text></svg>\n\nTa sama zasada obowiązuje na wykresach funkcji: puste kółko oznacza punkt, który do wykresu nie należy.\n\n**Uwaga.** Zapis $(2,5)$ może oznaczać przedział albo punkt na płaszczyźnie. Znaczenie wynika z kontekstu: w $x\\in(2,5)$ to przedział, w $A=(2,5)$ – punkt.\n\nPrzedział $(2,5)$ zawiera nieskończenie wiele liczb, ale tylko dwie liczby całkowite: $3$ i $4$."
+    }
+   ]
+  },
+  {
+   "id": "zbiory",
+   "s": "Zbiory",
+   "t": "Zbiory i działania na nich",
+   "karty": [
+    {
+     "id": "symbole-zbiorow",
+     "t": "Symbole",
+     "x": "| symbol | znaczenie | przykład |\n|---|---|---|\n| $x\\in A$ | $x$ należy do zbioru $A$ | $3\\in\\mathbb{N}$ |\n| $x\\notin A$ | $x$ nie należy do $A$ | $\\sqrt{2}\\notin\\mathbb{Q}$ |\n| $A\\subset B$ | $A$ zawiera się w $B$: każdy element $A$ należy do $B$ | $\\mathbb{Z}\\subset\\mathbb{Q}$ |\n| $\\{1,2,5\\}$ | zbiór złożony z wymienionych elementów | |\n| $\\emptyset$ | zbiór pusty, bez żadnego elementu | |"
+    },
+    {
+     "id": "dzialania",
+     "t": "Suma, część wspólna, różnica",
+     "x": "**Suma** $A\\cup B$: elementy, które należą do $A$ lub do $B$. W matematyce „lub” nie wyklucza obu możliwości.\n\n**Część wspólna** (iloczyn) $A\\cap B$: elementy, które należą jednocześnie do $A$ i do $B$.\n\n**Różnica** $A\\setminus B$: elementy $A$, które nie należą do $B$.\n\nPrzykład. Dla $A=\\langle 1,4)$ i $B=(2,6\\rangle$ mamy $A\\cup B=\\langle 1,6\\rangle$, $A\\cap B=(2,4)$ oraz $A\\setminus B=\\langle 1,2\\rangle$. Liczba $2$ należy do $A\\setminus B$, bo należy do $A$, a do $B$ nie.\n\nRóżnicę widać często w dziedzinie: $D=\\mathbb{R}\\setminus\\{1\\}$ to wszystkie liczby rzeczywiste oprócz $1$. Rozwiązanie nierówności zapisujemy zwykle jako sumę przedziałów, np. $x\\in(-\\infty,-6)\\cup(4,+\\infty)$."
+    }
+   ]
+  },
+  {
+   "id": "dzialania",
+   "s": "Potęgi i logarytmy",
+   "t": "Wartość bezwzględna, potęgi, pierwiastki, logarytmy",
+   "karty": [
+    {
+     "id": "modul",
+     "t": "Wartość bezwzględna",
+     "x": "$$|x|=\\begin{cases} x, & \\text{gdy } x\\ge 0,\\\\ -x, & \\text{gdy } x<0.\\end{cases}$$\nNa przykład $|5|=5$, $\\lvert -5\\rvert=5$, $|0|=0$. Geometrycznie $|x|$ to odległość liczby $x$ od zera na osi, a $|a-b|$ – odległość między liczbami $a$ i $b$. Dlatego nierówność $|x-2|<3$ opisuje liczby odległe od $2$ o mniej niż $3$, czyli $x\\in(-1,5)$.\n\n**Uwaga.** $\\lvert -a\\rvert$ nie zawsze równa się $a$: dla $a=-3$ mamy $\\lvert -a\\rvert=3$.\n\nKreska pionowa ma w matematyce także inne znaczenia: $|AB|$ to długość odcinka $AB$, a w $P(A|B)$ kreska oznacza prawdopodobieństwo warunkowe."
+    },
+    {
+     "id": "potega",
+     "t": "Potęga",
+     "x": "Dla liczby naturalnej $n\\ge 1$:\n$$a^n=\\underbrace{a\\cdot a\\cdot\\ldots\\cdot a}_{n\\text{ czynników}}.$$\nPonadto $a^0=1$ dla $a\\neq 0$ oraz $a^{-n}=\\frac{1}{a^n}$, np. $2^{-3}=\\frac18$.\n\nDla $a>0$ potęga o wykładniku wymiernym to pierwiastek: $a^{\\frac{m}{n}}=\\sqrt[n]{a^m}$, np. $8^{\\frac23}=\\sqrt[3]{64}=4$.\n\n**Uwaga.** $-2^2=-4$, ale $(-2)^2=4$. Potęgowanie wykonujemy przed zmianą znaku."
+    },
+    {
+     "id": "pierwiastek",
+     "t": "Pierwiastek",
+     "x": "Dla $a\\ge 0$ pierwiastek kwadratowy $\\sqrt{a}$ to ta **nieujemna** liczba, której kwadrat jest równy $a$. Dlatego $\\sqrt{9}=3$, a nie $\\pm 3$. Równanie $x^2=9$ ma dwa rozwiązania: $x=3$ lub $x=-3$.\n\nStąd ważna równość: $\\sqrt{x^2}=|x|$, np. $\\sqrt{(-4)^2}=4$.\n\nPierwiastek stopnia parzystego istnieje tylko z liczby nieujemnej, a stopnia nieparzystego – z każdej liczby: $\\sqrt[3]{-8}=-2$, bo $(-2)^3=-8$."
+    },
+    {
+     "id": "logarytm",
+     "t": "Logarytm",
+     "x": "Dla $a>0$, $a\\neq 1$ i $b>0$:\n$$\\log_a b=c \\iff a^c=b.$$\nLogarytm to **wykładnik**: odpowiada na pytanie, do jakiej potęgi trzeba podnieść $a$, żeby otrzymać $b$. Na przykład $\\log_2 8=3$, bo $2^3=8$, oraz $\\log_3\\frac19=-2$, bo $3^{-2}=\\frac19$.\n\nLiczbę $a$ nazywamy podstawą logarytmu, a $b$ – liczbą logarytmowaną. Zapis bez podstawy oznacza logarytm dziesiętny: $\\log b=\\log_{10} b$.\n\n**Uwaga.** $\\log(a+b)$ nie jest równy $\\log a+\\log b$. Wzory na logarytm iloczynu, ilorazu i potęgi znajdziesz w broszurze CKE."
+    }
+   ]
+  },
+  {
+   "id": "kombinatoryka",
+   "s": "Silnia",
+   "t": "Silnia i symbol Newtona",
+   "karty": [
+    {
+     "id": "silnia",
+     "t": "Silnia",
+     "x": "Dla liczby naturalnej $n\\ge 1$: $n!=1\\cdot 2\\cdot\\ldots\\cdot n$; ponadto $0!=1$. Zapis $n!$ czytamy „$n$ silnia”.\n\nNa przykład $5!=1\\cdot2\\cdot3\\cdot4\\cdot5=120$. Tyle jest sposobów ustawienia pięciu osób w kolejce: pierwszą wybieramy na $5$ sposobów, drugą na $4$ i tak dalej.\n\nSilnia rośnie bardzo szybko: $10!=3\\,628\\,800$. Przy skracaniu pomaga zależność $n!=n\\cdot(n-1)!$, np. $\\frac{8!}{6!}=8\\cdot 7=56$."
+    },
+    {
+     "id": "newton",
+     "t": "Symbol Newtona",
+     "pr": true,
+     "x": "Dla liczb całkowitych $0\\le k\\le n$:\n$$\\binom{n}{k}=\\frac{n!}{k!\\,(n-k)!}.$$\nZapis czytamy „$n$ nad $k$”. Liczba $\\binom{n}{k}$ mówi, na ile sposobów można wybrać $k$ elementów spośród $n$, gdy kolejność wyboru nie ma znaczenia. Na przykład dwuosobową delegację z pięcioosobowej grupy można wybrać na $\\binom52=\\frac{5!}{2!\\cdot 3!}=10$ sposobów.\n\nWarto pamiętać: $\\binom{n}{0}=\\binom{n}{n}=1$, $\\binom{n}{1}=n$ oraz $\\binom{n}{k}=\\binom{n}{n-k}$."
+    }
+   ]
+  },
+  {
+   "id": "geometria",
+   "s": "Geometria",
+   "t": "Oznaczenia geometryczne",
+   "karty": [
+    {
+     "id": "geo",
+     "t": "Symbole",
+     "x": "| zapis | znaczenie |\n|---|---|\n| $AB$ | odcinek (czasem prosta) o końcach $A$ i $B$ |\n| $\\lvert AB\\rvert$ | długość odcinka $AB$ |\n| $\\sphericalangle ABC$ | kąt o wierzchołku $B$ (wierzchołek to środkowa litera) |\n| $\\lvert\\sphericalangle ABC\\rvert=30^\\circ$ | miara kąta; często pisze się krócej $\\sphericalangle ABC=30^\\circ$ |\n| $k\\parallel l$ | proste $k$ i $l$ są równoległe |\n| $k\\perp l$ | proste $k$ i $l$ są prostopadłe |\n| $\\triangle ABC$ | trójkąt o wierzchołkach $A$, $B$, $C$ |\n| $\\triangle ABC\\sim\\triangle DEF$ | trójkąty podobne; kolejność liter wskazuje odpowiadające sobie wierzchołki |\n| $\\triangle ABC\\equiv\\triangle DEF$ | trójkąty przystające (pisze się też $\\cong$) |\n\nZwykle $P$ oznacza pole, $V$ – objętość, $h$ – wysokość, $r$ – promień okręgu wpisanego, $R$ – promień okręgu opisanego, $S$ albo $O$ – środek okręgu."
+    }
+   ]
+  },
+  {
+   "id": "grecki",
+   "s": "Litery greckie",
+   "t": "Litery greckie i symbole logiczne",
+   "karty": [
+    {
+     "id": "alfabet",
+     "t": "Litery greckie w zadaniach",
+     "x": "| litera | nazwa | gdzie ją spotkasz |\n|---|---|---|\n| $\\alpha$, $\\beta$, $\\gamma$ | alfa, beta, gamma | miary kątów |\n| $\\delta$, $\\Delta$ | delta | $\\Delta$ – wyróżnik trójmianu kwadratowego |\n| $\\varepsilon$ | epsilon | mała dodatnia liczba |\n| $\\theta$ | theta [czyt. teta] | miara kąta |\n| $\\lambda$ | lambda | parametr |\n| $\\pi$ | pi | stosunek obwodu koła do średnicy, $\\pi\\approx 3{,}14$ |\n| $\\varphi$ | fi | miara kąta |\n| $\\sigma$ | sigma | odchylenie standardowe |\n| $\\Sigma$ | Sigma | znak sumy |\n| $\\omega$, $\\Omega$ | omega | $\\Omega$ – zbiór zdarzeń elementarnych |"
+    },
+    {
+     "id": "logika",
+     "t": "Symbole logiczne",
+     "x": "| symbol | czytamy |\n|---|---|\n| $p\\Rightarrow q$ | jeśli $p$, to $q$ (z $p$ wynika $q$) |\n| $p\\Leftrightarrow q$ | $p$ wtedy i tylko wtedy, gdy $q$ |\n| $p\\wedge q$ | $p$ i $q$ |\n| $p\\vee q$ | $p$ lub $q$ |\n| $\\forall x$ | dla każdego $x$ |\n| $\\exists x$ | istnieje takie $x$, że… |\n| $a\\approx b$ | $a$ jest w przybliżeniu równe $b$ |\n\nZnak $\\Leftrightarrow$ między kolejnymi równaniami w rozwiązaniu oznacza przekształcenie równoważne: oba równania mają te same rozwiązania. Po podniesieniu obu stron do kwadratu albo pomnożeniu przez wyrażenie z niewiadomą tak być nie musi – wtedy piszemy $\\Rightarrow$ i sprawdzamy otrzymane rozwiązania."
+    }
+   ]
+  }
+ ],
+ "symbole": [
+  {
+   "re": "\\\\mathbb\\s*\\{?\\s*N",
+   "d": "$\\mathbb{N}$ – liczby naturalne: $0,1,2,3,\\dots$",
+   "k": "zbiory"
+  },
+  {
+   "re": "\\\\mathbb\\s*\\{?\\s*Z",
+   "d": "$\\mathbb{Z}$ – liczby całkowite: $\\dots,-2,-1,0,1,2,\\dots$",
+   "k": "zbiory"
+  },
+  {
+   "re": "\\\\mathbb\\s*\\{?\\s*Q",
+   "d": "$\\mathbb{Q}$ – liczby wymierne, czyli ułamki $\\frac{p}{q}$ o całkowitych $p$ i $q\\neq0$.",
+   "k": "zbiory"
+  },
+  {
+   "re": "\\\\mathbb\\s*\\{?\\s*R",
+   "d": "$\\mathbb{R}$ – liczby rzeczywiste, czyli wszystkie liczby na osi liczbowej.",
+   "k": "zbiory"
+  },
+  {
+   "re": "\\\\infty",
+   "d": "$\\infty$ – nieskończoność. Nie jest liczbą, dlatego przy niej nawias przedziału jest zawsze okrągły.",
+   "k": "nieograniczone"
+  },
+  {
+   "re": "\\\\langle|\\\\rangle",
+   "d": "$\\langle\\ \\rangle$ – nawias domknięty: koniec przedziału należy do zbioru. $\\langle 2,5\\rangle$ to liczby od $2$ do $5$ razem z końcami.",
+   "k": "przedzial"
+  },
+  {
+   "re": "BRK",
+   "d": "Nawias kwadratowy oznacza to samo co ostry: koniec przedziału należy do zbioru, $[2,5]=\\langle 2,5\\rangle$. Nawias okrągły – koniec nie należy.",
+   "k": "przedzial"
+  },
+  {
+   "re": "\\\\cup",
+   "d": "$A\\cup B$ – suma zbiorów: elementy, które należą do $A$ lub do $B$.",
+   "k": "dzialania"
+  },
+  {
+   "re": "\\\\cap",
+   "d": "$A\\cap B$ – część wspólna: elementy, które należą jednocześnie do $A$ i do $B$.",
+   "k": "dzialania"
+  },
+  {
+   "re": "\\\\setminus",
+   "d": "$A\\setminus B$ – różnica zbiorów: elementy $A$, które nie należą do $B$.",
+   "k": "dzialania"
+  },
+  {
+   "re": "\\\\notin|\\\\in(?![a-z])",
+   "d": "$x\\in A$ – $x$ należy do zbioru $A$; $x\\notin A$ – nie należy.",
+   "k": "symbole-zbiorow"
+  },
+  {
+   "re": "\\\\subset",
+   "d": "$A\\subset B$ – każdy element zbioru $A$ należy do zbioru $B$.",
+   "k": "symbole-zbiorow"
+  },
+  {
+   "re": "\\\\emptyset|\\\\varnothing",
+   "d": "$\\emptyset$ – zbiór pusty.",
+   "k": "symbole-zbiorow"
+  },
+  {
+   "re": "\\||\\\\vert|\\\\lvert",
+   "d": "$|x|$ – wartość bezwzględna, czyli odległość liczby $x$ od zera na osi. $|AB|$ – długość odcinka $AB$.",
+   "k": "modul"
+  },
+  {
+   "re": "[\\w\\)\\}]\\s*!",
+   "d": "$n!=1\\cdot2\\cdot\\ldots\\cdot n$ – silnia, np. $4!=24$; ponadto $0!=1$.",
+   "k": "silnia"
+  },
+  {
+   "re": "\\\\binom|\\\\choose",
+   "d": "$\\binom{n}{k}=\\frac{n!}{k!\\,(n-k)!}$ – symbol Newtona: liczba sposobów wyboru $k$ elementów spośród $n$.",
+   "k": "newton"
+  },
+  {
+   "re": "\\\\log",
+   "d": "$\\log_a b=c$ oznacza, że $a^c=b$. Logarytm to wykładnik; $\\log b$ bez podstawy to $\\log_{10}b$.",
+   "k": "logarytm"
+  },
+  {
+   "re": "\\\\sphericalangle|\\\\angle|\\\\measuredangle",
+   "d": "$\\sphericalangle ABC$ – kąt o wierzchołku $B$ (środkowa litera).",
+   "k": "geo"
+  },
+  {
+   "re": "\\\\parallel",
+   "d": "$k\\parallel l$ – proste równoległe.",
+   "k": "geo"
+  },
+  {
+   "re": "\\\\perp",
+   "d": "$k\\perp l$ – proste prostopadłe.",
+   "k": "geo"
+  },
+  {
+   "re": "\\\\triangle",
+   "d": "$\\triangle ABC$ – trójkąt o wierzchołkach $A$, $B$, $C$.",
+   "k": "geo"
+  },
+  {
+   "re": "\\\\sim",
+   "d": "$\\triangle ABC\\sim\\triangle DEF$ – trójkąty podobne.",
+   "k": "geo"
+  },
+  {
+   "re": "\\\\equiv|\\\\cong",
+   "d": "$\\equiv$ – trójkąty przystające.",
+   "k": "geo"
+  },
+  {
+   "re": "\\\\Leftrightarrow|\\\\iff",
+   "d": "$\\Leftrightarrow$ – wtedy i tylko wtedy; między równaniami: przekształcenie równoważne.",
+   "k": "logika"
+  },
+  {
+   "re": "\\\\Rightarrow|\\\\implies",
+   "d": "$p\\Rightarrow q$ – jeśli $p$, to $q$.",
+   "k": "logika"
+  },
+  {
+   "re": "\\\\forall|\\\\exists",
+   "d": "$\\forall$ – dla każdego, $\\exists$ – istnieje.",
+   "k": "logika"
+  }
+ ],
+ "ciek": [
+  "rownolicznosc",
+  "zero-dziewiec"
+ ]
+}
