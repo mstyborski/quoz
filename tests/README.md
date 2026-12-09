@@ -80,6 +80,7 @@ Serwer testowy wykonuje ten sam kod co Edge Function (`supabase/functions/qmatur
 ```
 GS=test/apps_script.gs FIX=tests/test_fixture.json node tests/server.js 8792   # http://localhost:8792/test/  (#host; PIN 1213)
 KATEX=<katalog katex/dist> python3 tests/e2e_test.py http://localhost:8792 [katalog_na_zrzuty]   # test limitu czasu uruchamia drugi mock na porcie 8793
+python3 tests/e2e_nav.py http://localhost:8792                   # wspólne menu: tryb uczestnika i prowadzącego (ten sam mock)
 node tests/obciazenie_test.js [65]   # symulacja kolokwium: wywołania usług Google na żądanie i kompletność kart (bez mocka HTTP)
 ```
 

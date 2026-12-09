@@ -202,7 +202,7 @@ function player(code){
  var st=null,sig="",shown={},busy=false,errN=0,pend=null,draft="",sending=false;
  if(!code){codeScreen("");return}
  function codeScreen(msg){
-  show(brand()+'<p class="eyebrow">Dołącz do gry</p><h1 class="big">Wpisz kod gry</h1><p class="sub">Kod widać na ekranie prowadzącego. Możesz też zeskanować kod QR.</p><input class="name code" id="gc" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABCD" value="'+esc(code||"")+'">'+(msg?'<p class="bad">'+esc(msg)+'</p>':'')+'<button class="btn wide" id="go">Dalej</button><p class="sub" style="font-size:14px;margin-top:28px"><a href="#host" style="color:var(--muted)">Jestem prowadzącym →</a></p>');
+  show(brand()+'<p class="eyebrow">Dołącz do gry</p><h1 class="big">Wpisz kod gry</h1><p class="sub">Kod widać na ekranie prowadzącego. Możesz też zeskanować kod QR.</p><input class="name code" id="gc" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABCD" value="'+esc(code||"")+'">'+(msg?'<p class="bad">'+esc(msg)+'</p>':'')+'<button class="btn wide" id="go">Dalej</button>');
   var i=$("gc");i.focus();function go(){var c=code4(i.value);if(c.length<4){i.focus();return}location.href=joinUrl(c)}$("go").onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
  function nameScreen(err){
   var nm=ls("name");

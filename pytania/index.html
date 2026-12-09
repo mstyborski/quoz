@@ -167,7 +167,7 @@ function participant(code){
  if(!code){codeScreen("");return}
  var st=null,ver="",tab=ls("tab")||"top",sending=false,pv={},sigs={},busy=false,errN=0,dead=false;
  function codeScreen(msg){
-  show(brand()+'<p class="eyebrow">Pytania z sali</p><h1 class="big">Wpisz kod sesji</h1><p class="sub">Kod widać na ekranie prowadzącego. Możesz też zeskanować kod QR.</p><input class="inp code" id="gc" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABCD">'+(msg?'<p class="bad">'+esc(msg)+'</p>':'')+'<button class="btn wide" id="go">Dalej</button><p class="sub" style="font-size:14px;margin-top:28px"><a href="#host" style="color:var(--muted)">Jestem prowadzącym →</a></p>');
+  show(brand()+'<p class="eyebrow">Pytania z sali</p><h1 class="big">Wpisz kod sesji</h1><p class="sub">Kod widać na ekranie prowadzącego. Możesz też zeskanować kod QR.</p><input class="inp code" id="gc" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABCD">'+(msg?'<p class="bad">'+esc(msg)+'</p>':'')+'<button class="btn wide" id="go">Dalej</button>');
   var i=$("gc");i.focus();function go(){var c=code4(i.value);if(c.length<4){i.focus();return}location.href=joinUrl(c)}$("go").onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
  function gone(d){dead=true;show(brand()+'<p class="eyebrow">Sesja '+esc(code)+'</p><h1 class="big">'+(d.error==="ended"?'Sesja zakończona':'Nie ma takiej sesji')+'</h1><div class="msg">'+(d.error==="ended"?'Prowadzący zakończył sesję'+(d.name?' „'+esc(d.name)+'”':'')+'. Dziękujemy za pytania!':'Sesja o tym kodzie nie istnieje. Sprawdź kod na ekranie prowadzącego.')+'</div><p style="margin-top:20px"><a class="btn" href="'+esc(base())+'">Wpisz inny kod</a></p>')}
  function shell(){
