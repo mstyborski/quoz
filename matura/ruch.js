@@ -231,6 +231,34 @@
     inp.addEventListener('input', draw); draw();
   };
 
+
+  // PR-2025-06-12.2: graniastosłup prawidłowy trójkątny o polu powierzchni całkowitej 24√3; krawędź podstawy a, wysokość H(a)
+  F['graniastoslup-24'] = el => {
+    const Hf = a => Math.sqrt(3) * (48 - a * a) / (6 * a), V = a => 6 * a - a * a * a / 8;
+    const S = 19, P = (x, z, y) => [60 + S * (x + 0.42 * z), 186 - S * (y + 0.3 * z)];
+    const G = slady({ x0: 1, x1: 7, y0: 0, y1: 18, xt: [1, 4, 7], yt: [0, 8, 16], xl: 'a', yl: 'V' });
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 200" role="img" aria-label="Graniastosłup prawidłowy trójkątny zależny od krawędzi podstawy">
+      <polygon class="r-t"/><g class="r-e"></g><text class="r-la i"></text><text class="r-lH i"></text></svg>
+      <label class="rsl"><span>Przesuń suwak: krawędź podstawy <i>a</i> = <b class="r-av"></b></span>
+      <input type="range" min="1.5" max="6.8" step="0.1" value="2.5" aria-label="krawędź podstawy a"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const a = +inp.value, H = Hf(a), zb = a * Math.sqrt(3) / 2;
+      const B = [P(0, 0, 0), P(a, 0, 0), P(a / 2, zb, 0)], T = [P(0, 0, H), P(a, 0, H), P(a / 2, zb, H)];
+      const L = (u, v, d) => `<line x1="${u[0]}" y1="${u[1]}" x2="${v[0]}" y2="${v[1]}" class="${d ? 'r-h' : 'r-axs'}"/>`;
+      q('.r-t').setAttribute('points', [B[0], B[1], T[1], T[0]].map(p => p.join(',')).join(' '));
+      q('.r-e').innerHTML = L(B[0], B[1]) + L(B[0], B[2], 1) + L(B[1], B[2], 1) + L(B[2], T[2], 1) + L(B[0], T[0]) + L(B[1], T[1]) + L(T[0], T[1]) + L(T[1], T[2]) + L(T[2], T[0]);
+      const tx = (c, x, y, s) => { const e = q(c); e.setAttribute('x', x); e.setAttribute('y', y); e.textContent = s };
+      tx('.r-la', (B[0][0] + B[1][0]) / 2 - 4, B[0][1] + 14, 'a'); tx('.r-lH', B[0][0] - 14, (B[0][1] + T[0][1]) / 2 + 4, 'H');
+      q('.r-av').textContent = pl(a, 1);
+      q('.rout').innerHTML = `Wysokość <i>H</i> ≈ <b>${pl(H, 2)}</b>, objętość <i>V</i> ≈ <b>${pl(V(a), 2)}</b>`;
+      G.add(a, V(a));
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   window.QRuch = {
     F,
     // „@ruch nazwa” → miejsce na rysunek (przed parsowaniem Markdown)

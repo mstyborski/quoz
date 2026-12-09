@@ -43,7 +43,8 @@
     "„Co najwyżej jedna” to zero albo jedna: $P(S_{10}=0)+P(S_{10}=1)$."
    ],
    "rozwiazanie": "$P(A)=0{,}98^{10}+10\\cdot0{,}02\\cdot0{,}98^9=0{,}98^9(0{,}98+0{,}2)\\approx0{,}8337\\cdot1{,}18\\approx0{,}984$.",
-   "latwosc_est": 0.41
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że spośród dziesięciu pralek uszkodzi się co najwyżej jedna. Transport każdej pralki to osobna próba z dwoma wynikami: pralka dojeżdża cała albo uszkodzona. Próby są niezależne i mają to samo prawdopodobieństwo porażki, więc mamy do czynienia ze schematem Bernoulliego [czyt. bernulego]. „Co najwyżej jedna” oznacza dwie możliwości: żadna pralka się nie uszkodzi albo uszkodzi się dokładnie jedna. Policzymy każdą z nich i dodamy wyniki.\n\n---\n\nNiech „sukcesem” będzie uszkodzenie pralki. To niezbyt radosna nazwa, ale tak się w schemacie Bernoulliego przyjęło. Prawdopodobieństwo sukcesu to $p=0{,}02$, a porażki $q=0{,}98$.\n\nŻadna pralka nie uszkodzi się z prawdopodobieństwem $0{,}98^{10}$, bo wszystkie dziesięć prób musi zakończyć się porażką. Dokładnie jedna pralka uszkodzi się z prawdopodobieństwem\n$$\\binom{10}{1}\\cdot0{,}02\\cdot0{,}98^9,$$\nbo uszkodzoną pralkę wybieramy na $10$ sposobów, a pozostałe dziewięć dojeżdża całych.\n\n---\n\nDodajemy oba prawdopodobieństwa i wyłączamy wspólny czynnik $0{,}98^9$:\n$$\\begin{aligned}P(A)&=0{,}98^{10}+10\\cdot0{,}02\\cdot0{,}98^9\\\\&=0{,}98^9\\cdot(0{,}98+0{,}2).\\end{aligned}$$\nKalkulator podaje $0{,}98^9\\approx0{,}83375$, więc\n$$P(A)\\approx0{,}83375\\cdot1{,}18\\approx0{,}98382.$$\n\n---\n\nPo zaokrągleniu do części tysięcznych $P(A)\\approx0{,}984$. Wyłączenie wspólnego czynnika nie jest tylko ozdobą rachunku: zamiast dwóch potęg liczymy jedną, a im mniej przybliżeń po drodze, tym pewniejsza ostatnia cyfra wyniku."
   },
   {
    "id": "PR-2025-06-2",
@@ -81,7 +82,8 @@
     "Zamień $\\log_754$ na logarytmy o podstawie $2$: $\\log_254=1+3\\log_23$."
    ],
    "rozwiazanie": "$\\frac{b+2}{2a-2}=\\frac{6\\log_23+2}{2\\log_27}=\\frac{1+3\\log_23}{\\log_27}=\\frac{\\log_254}{\\log_27}=\\log_754$.",
-   "latwosc_est": 0.49
+   "latwosc_est": 0.49,
+   "opowiesc": "Mamy wykazać, że $\\log_754$ można zapisać za pomocą liczb $a=\\log_214$ i $b=\\log_{\\sqrt2}27$. Te trzy logarytmy mają różne podstawy, więc najpierw sprowadzimy wszystkie do podstawy $2$. Wtedy $a$ i $b$ wyrazimy przez $\\log_23$ i $\\log_27$, a prawą stronę tezy przekształcimy tak, by otrzymać $\\log_754$.\n\n---\n\nLiczba $14$ to $2\\cdot7$, więc\n$$a=\\log_22+\\log_27=1+\\log_27,$$\nczyli $2a-2=2\\log_27$.\n\nPrzy liczbie $b$ zmieniamy podstawę $\\sqrt2$ na $2$. Ponieważ $\\sqrt2=2^{\\frac12}$, otrzymujemy $\\log_{\\sqrt2}x=2\\log_2x$. Liczba $27$ to $3^3$, zatem\n$$b=2\\log_227=6\\log_23,$$\nczyli $b+2=6\\log_23+2$.\n\n---\n\nWstawiamy oba wyrażenia do prawej strony tezy i skracamy przez $2$:\n$$\\frac{b+2}{2a-2}=\\frac{6\\log_23+2}{2\\log_27}=\\frac{3\\log_23+1}{\\log_27}.$$\nLicznik to $\\log_227+\\log_22=\\log_254$. Mamy więc\n$$\\frac{b+2}{2a-2}=\\frac{\\log_254}{\\log_27}=\\log_754,$$\ngdzie ostatnia równość to wzór na zmianę podstawy logarytmu. To kończy dowód.\n\n---\n\nLiczba $54=2\\cdot27$ łączy dwójkę i trójkę, a liczba $14=2\\cdot7$ dwójkę i siódemkę. W treści widać to dopiero po rozłożeniu liczb na czynniki pierwsze; dobrze więc zaczynać od takiego rozkładu."
   },
   {
    "id": "PR-2025-06-3",
@@ -119,7 +121,8 @@
     "Iloczyn $0$ – liczba ma co najmniej jedno zero: wszystkie sześciocyfrowe minus te bez zera. Iloczyn $4$ – jedna czwórka albo dwie dwójki, reszta jedynki."
    ],
    "rozwiazanie": "Iloczyn $0$: $900\\,000-9^6=368\\,559$. Iloczyn $2$: $6$. Iloczyn $4$: $6+\\binom62=21$. Razem $368\\,586$.",
-   "latwosc_est": 0.42
+   "latwosc_est": 0.42,
+   "opowiesc": "Mamy policzyć liczby sześciocyfrowe, w których iloczyn cyfr jest parzysty i mniejszy od $5$. Takie iloczyny to tylko $0$, $2$ i $4$. Każdy z tych przypadków policzymy osobno. Iloczyn $0$ oznacza, że w liczbie jest choć jedno zero, i ten przypadek policzymy przez dopełnienie. Iloczyny $2$ i $4$ wymagają cyfr o bardzo konkretnym składzie i wypiszemy je wprost.\n\n---\n\nWszystkich liczb sześciocyfrowych jest $900\\,000$: od $100\\,000$ do $999\\,999$. Liczby bez zera mają na każdym z sześciu miejsc jedną z dziewięciu cyfr od $1$ do $9$, więc jest ich $9^6=531\\,441$. Liczb z co najmniej jednym zerem, czyli z iloczynem cyfr równym $0$, jest zatem\n$$900\\,000-531\\,441=368\\,559.$$\nPierwsza cyfra nie może być zerem, ale nie musimy się tym osobno martwić: dopełnienie liczyliśmy wśród prawdziwych liczb sześciocyfrowych.\n\n---\n\nIloczyn cyfr równy $2$ wymaga jednej dwójki i pięciu jedynek. Dwójka może stać na jednym z sześciu miejsc, więc takich liczb jest $6$.\n\nIloczyn równy $4$ można uzyskać na dwa sposoby. Jedna czwórka i pięć jedynek dają $6$ liczb. Dwie dwójki i cztery jedynki dają tyle liczb, na ile sposobów wybierzemy dwa miejsca dla dwójek, czyli $\\binom62=15$. Razem $21$ liczb.\n\n---\n\nDodajemy wszystkie przypadki:\n$$368\\,559+6+21=368\\,586.$$\nTakich liczb sześciocyfrowych jest $368\\,586$. Prawie wszystkie zawdzięczają swój udział zeru; liczby z iloczynem $2$ lub $4$ to zaledwie $27$ „rodzynków”, takich jak $112\\,111$ albo $141\\,111$."
   },
   {
    "id": "PR-2025-06-4",
@@ -158,7 +161,8 @@
     "Z $LM\\parallel BD$ trójkąt $MCL$ jest podobny do $DCB$: $|CL|=\\frac12|CM|$. Wyraź $|BL|$ przez $|DM|$."
    ],
    "rozwiazanie": "Niech $|AD|=a$, $|DM|=m$. Z $MN\\perp BD$: $|DN|=2m$; z $KL\\perp BD$: $|BL|=2|BK|$. Z $LM\\parallel BD$: $|CL|=\\frac12(2a-m)$, więc $|BL|=a-|CL|=\\frac m2$, $|BK|=\\frac m4$. Stosunek pól $=\\frac{m\\cdot2m}{\\frac m4\\cdot\\frac m2}=16$.",
-   "latwosc_est": 0.27
+   "latwosc_est": 0.27,
+   "opowiesc": "Mamy wykazać, że trójkąt $MDN$ ma pole szesnaście razy większe od trójkąta $KBL$. Oba trójkąty są prostokątne, bo ich kąty przy $D$ i $B$ to kąty prostokąta. Wystarczy więc wyrazić ich przyprostokątne przez jedną zmienną. Pomogą nam trzy warunki kierunkowe: podstawy trapezu są prostopadłe do przekątnej $BD$, a wysokość $LM$ jest do niej równoległa. Każdy z tych warunków zamieni się w zależność między długościami odcinków.\n\n---\n\nOznaczmy $|AD|=a$, więc $|AB|=2a$, i niech $|DM|=m$. Zauważmy, jak biegnie przekątna $BD$: na drodze z $B$ do $D$ przesuwamy się o $2a$ w poziomie i o $a$ w pionie, czyli w pionie o połowę mniej.\n\nWysokość trapezu jest prostopadła do jego podstaw, a jest równoległa do $BD$. Zatem podstawy $MN$ i $KL$ są prostopadłe do $BD$. Odcinek prostopadły do $BD$ ma kierunek odwrotny: przesuwa się o jedną jednostkę w poziomie na dwie w pionie. Dla odcinka $MN$ oznacza to $|DN|=2|DM|=2m$, a dla odcinka $KL$ mamy $|BL|=2|BK|$.\n\n---\n\nTeraz wykorzystajmy równoległość $LM$ do $BD$. Idąc od $M$ do $L$, przesuwamy się o $|MC|=2a-m$ w poziomie i o $|CL|$ w pionie. Kierunek ma być taki sam jak kierunek $BD$, więc pionowe przesunięcie jest połową poziomego:\n$$|CL|=\\tfrac12(2a-m)=a-\\tfrac m2.$$\nStąd $|BL|=a-|CL|=\\frac m2$, a ponieważ $|BL|=2|BK|$, mamy $|BK|=\\frac m4$.\n\n---\n\nPorównujemy pola trójkątów prostokątnych:\n$$\\frac{P_{MDN}}{P_{KBL}}=\\frac{\\frac12\\cdot m\\cdot2m}{\\frac12\\cdot\\frac m4\\cdot\\frac m2}=\\frac{2m^2}{\\frac{m^2}{8}}=16,$$\nco należało wykazać.\n\nDługość $a$ w ogóle nie pojawiła się w wyniku. Trójkąt $KBL$ jest pomniejszonym czterokrotnie obrazem trójkąta $MDN$, bo $|BK|=\\frac14|DM|$ i $|BL|=\\frac14|DN|$. Skala $4$ daje stosunek pól $4^2=16$."
   },
   {
    "id": "PR-2025-06-5",
@@ -244,7 +248,8 @@
     "Wyłącz $2\\cos3x$ i znów zamień sumę cosinusów na iloczyn: $\\cos x+\\cos3x=2\\cos2x\\cos x$."
    ],
    "rozwiazanie": "$2\\cos3x(\\cos x+\\cos3x)=4\\cos3x\\cos2x\\cos x=0$. W $[0,\\pi]$: $\\cos3x=0$: $\\frac\\pi6,\\frac\\pi2,\\frac{5\\pi}6$; $\\cos2x=0$: $\\frac\\pi4,\\frac{3\\pi}4$; $\\cos x=0$: $\\frac\\pi2$.",
-   "latwosc_est": 0.3
+   "latwosc_est": 0.3,
+   "opowiesc": "Mamy rozwiązać równanie trygonometryczne w przedziale $[0,\\pi]$. Występują w nim cosinusy kątów $2x$, $3x$ i $4x$, czyli wielokrotności $x$ ułożone symetrycznie wokół $3x$. To podpowiada wzór na sumę cosinusów, który zamieni składniki $\\cos2x+\\cos4x$ w iloczyn z czynnikiem $\\cos3x$. Po wyłączeniu wspólnego czynnika całe równanie przyjmie postać iloczynu, równego zeru, a takie równanie rozpada się na kilka prostych.\n\n---\n\nZe wzoru na sumę cosinusów\n$$\\cos2x+\\cos4x=2\\cos3x\\cos x.$$\nRównanie przyjmuje postać\n$$2\\cos3x\\cos x+2\\cos^23x=0,$$\na po wyłączeniu wspólnego czynnika\n$$2\\cos3x\\left(\\cos x+\\cos3x\\right)=0.$$\nTen sam wzór stosujemy jeszcze raz, do nawiasu: $\\cos x+\\cos3x=2\\cos2x\\cos x$. Ostatecznie\n$$4\\cos3x\\cos2x\\cos x=0.$$\n\n---\n\nIloczyn jest równy zeru, gdy zeruje się któryś czynnik. Rozpatrzmy je po kolei w przedziale $[0,\\pi]$.\n\nRównanie $\\cos3x=0$ oznacza $3x=\\frac\\pi2+k\\pi$, czyli $x=\\frac\\pi6+\\frac{k\\pi}{3}$. W przedziale leżą $\\frac\\pi6$, $\\frac\\pi2$ i $\\frac{5\\pi}{6}$.\n\nRównanie $\\cos2x=0$ oznacza $2x=\\frac\\pi2+k\\pi$, czyli $x=\\frac\\pi4+\\frac{k\\pi}{2}$. W przedziale leżą $\\frac\\pi4$ i $\\frac{3\\pi}{4}$.\n\nRównanie $\\cos x=0$ ma w przedziale jedno rozwiązanie, $\\frac\\pi2$, które już mamy.\n\n---\n\nRównanie ma w przedziale $[0,\\pi]$ pięć rozwiązań: $\\frac\\pi6$, $\\frac\\pi4$, $\\frac\\pi2$, $\\frac{3\\pi}{4}$ oraz $\\frac{5\\pi}{6}$. Liczbę $\\frac\\pi2$ zapisujemy raz, choć zeruje dwa czynniki naraz; rozwiązanie równania liczy się jako jedno, niezależnie od tego, ile czynników je wskazuje."
   },
   {
    "id": "PR-2025-06-7",
@@ -286,7 +291,8 @@
     "Policz $|BD|^2$ z trójkątów $ABD$ i $CBD$ i przyrównaj; potem $R=\\frac{|BD|}{2\\sin A}$."
    ],
    "rozwiazanie": "$73-48\\cos A=34+30\\cos A\\Rightarrow\\cos A=\\frac12$, $A=60^\\circ$, $|BD|=7$. $R=\\frac{7}{2\\sin60^\\circ}=\\frac{7\\sqrt3}3$.",
-   "latwosc_est": 0.41
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy obliczyć promień okręgu opisanego na czworokącie o znanych bokach. Promień okręgu najłatwiej wyznaczyć z twierdzenia sinusów w jednym z trójkątów wpisanych w ten okrąg. Podzielimy więc czworokąt przekątną $BD$ na dwa trójkąty. Długość tej przekątnej zapiszemy dwa razy z twierdzenia cosinusów i skorzystamy z tego, że w czworokącie wpisanym w okrąg przeciwległe kąty sumują się do $180^\\circ$. Otrzymamy cosinus kąta $A$, potem długość przekątnej, a na końcu promień.\n\n---\n\nKąty $A$ i $C$ są przeciwległe, więc $C=180^\\circ-A$ i $\\cos C=-\\cos A$. Z twierdzenia cosinusów w trójkącie $ABD$\n$$\\begin{aligned}|BD|^2&=3^2+8^2-2\\cdot3\\cdot8\\cos A\\\\&=73-48\\cos A,\\end{aligned}$$\na w trójkącie $BCD$\n$$\\begin{aligned}|BD|^2&=3^2+5^2+2\\cdot3\\cdot5\\cos A\\\\&=34+30\\cos A.\\end{aligned}$$\n\n---\n\nPrzyrównujemy oba wyrażenia: $73-48\\cos A=34+30\\cos A$, czyli $78\\cos A=39$ i $\\cos A=\\frac12$. Kąt $A$ ma więc miarę $60^\\circ$, a przekątna\n$$|BD|^2=73-24=49,\\quad |BD|=7.$$\n\n---\n\nOkrąg opisany na czworokącie jest też okręgiem opisanym na trójkącie $ABD$. Z twierdzenia sinusów\n$$2R=\\frac{|BD|}{\\sin A}=\\frac{7}{\\frac{\\sqrt3}{2}}=\\frac{14}{\\sqrt3}.$$\nStąd promień okręgu jest równy\n$$R=\\frac{7}{\\sqrt3}=\\frac{7\\sqrt3}{3}.$$\n\nTrójkąt $ABD$ o bokach $3$, $8$ i $7$ z kątem $60^\\circ$ to stary znajomy z zadań maturalnych. Warto go zapamiętać, podobnie jak trójkąt $3,\\,5,\\,7$ z kątem $120^\\circ$, który właśnie ukrył się po drugiej stronie przekątnej."
   },
   {
    "id": "PR-2025-06-8",
@@ -328,7 +334,8 @@
     "Masz trzy równania: $f(-2)=0$, $f(1)=9$, $f'(-2)=3$."
    ],
    "rozwiazanie": "$f'(-2)=12-4a+b=3\\Rightarrow b=4a-9$; $f(-2)=-8+4a-2b+c=0\\Rightarrow c=4a-10$; $f(1)=1+a+b+c=9\\Rightarrow9a-18=9$, $a=3$, $b=3$, $c=2$.",
-   "latwosc_est": 0.4
+   "latwosc_est": 0.4,
+   "opowiesc": "Mamy wyznaczyć współczynniki $a$, $b$ i $c$ wielomianu trzeciego stopnia. Trzy niewiadome wymagają trzech równań, a treść zadania daje je wszystkie. Liczba $-2$ jest miejscem zerowym, styczna w punkcie $A=(-2,0)$ ma pewne nachylenie, a punkt $P=(1,9)$ leży jednocześnie na stycznej i na wykresie. Z punktu $P$ na stycznej odczytamy jej współczynnik kierunkowy, a resztę dadzą zwykłe podstawienia.\n\n---\n\nPonieważ $f(-2)=0$, punkt styczności to $A=(-2,0)$. Styczna przechodzi przez $A$ i przez $P=(1,9)$, więc jej współczynnik kierunkowy jest równy\n$$\\frac{9-0}{1-(-2)}=3.$$\nWspółczynnik kierunkowy stycznej to wartość pochodnej w punkcie styczności. Mamy $f'(x)=3x^2+2ax+b$, więc\n$$f'(-2)=12-4a+b=3,$$\nczyli $b=4a-9$.\n\n---\n\nWarunek $f(-2)=0$ daje $-8+4a-2b+c=0$. Po wstawieniu $b=4a-9$ otrzymujemy $c=8-4a+2(4a-9)=4a-10$.\n\nPunkt $P$ leży na wykresie, więc $f(1)=9$:\n$$1+a+(4a-9)+(4a-10)=9.$$\nPo uproszczeniu $9a-18=9$, czyli $a=3$. Stąd $b=3$ i $c=2$.\n\n---\n\nWielomian ma wzór $f(x)=x^3+3x^2+3x+2$. Kto rozpozna w pierwszych trzech wyrazach rozwinięcie sześcianu, zobaczy, że $f(x)=(x+1)^3+1$. Teraz łatwo sprawdzić oba punkty: $f(-2)=-1+1=0$ i $f(1)=8+1=9$. Wykres to przesunięta krzywa $y=x^3$, a jej styczna w punkcie $A$ przecina ją jeszcze raz, właśnie w $P$."
   },
   {
    "id": "PR-2025-06-9",
@@ -374,7 +381,8 @@
     "Po wyznaczeniu $r$: $b_1=a_{11}$, $q=\\frac{a_6}{a_{11}}$; sprawdź, czy $|q|\\lt1$."
    ],
    "rozwiazanie": "$15+9r=(15-3r)(9+2r)\\iff6r^2+6r-120=0\\iff r=4$ (rosnący; $r=-5$ odpada). $b_1=a_{11}=35$, $q=\\frac{15}{35}=\\frac37$, $S=\\frac{35}{1-\\frac37}=\\frac{245}4$.",
-   "latwosc_est": 0.46
+   "latwosc_est": 0.46,
+   "opowiesc": "Mamy obliczyć sumę wszystkich wyrazów nieskończonego ciągu geometrycznego $(b_n)$. Do wzoru $S=\\frac{b_1}{1-q}$ potrzebujemy pierwszego wyrazu i ilorazu, a te wyznaczają wyrazy $a_{11}$ i $a_6$ ciągu arytmetycznego. Najpierw więc znajdziemy różnicę $r$ ciągu arytmetycznego z podanego warunku, potem wyrazy $b_1$, $b_2$ i iloraz, a na końcu sumę.\n\n---\n\nWszystkie wyrazy ciągu arytmetycznego zapisujemy za pomocą $a_6=15$ i różnicy $r$:\n$$a_3=15-3r,\\quad a_8=15+2r,$$\n$$a_{15}=15+9r.$$\nWarunek $a_{15}=a_3\\cdot(a_8-6)$ przyjmuje postać\n$$15+9r=(15-3r)(9+2r).$$\nPo rozwinięciu prawej strony mamy $15+9r=135+3r-6r^2$, czyli $6r^2+6r-120=0$, a po podzieleniu przez $6$\n$$r^2+r-20=0.$$\nRozwiązania to $r=4$ i $r=-5$. Ciąg jest rosnący, więc jego różnica jest dodatnia i $r=4$.\n\n---\n\nWtedy $b_1=a_{11}=15+5\\cdot4=35$ i $b_2=a_6=15$. Iloraz ciągu geometrycznego jest równy\n$$q=\\frac{b_2}{b_1}=\\frac{15}{35}=\\frac37.$$\nPonieważ $|q|<1$, suma wszystkich wyrazów istnieje i wynosi\n$$S=\\frac{35}{1-\\frac37}=\\frac{35}{\\frac47}=\\frac{245}{4}.$$\n\n---\n\nSuma wszystkich wyrazów ciągu $(b_n)$ jest równa $\\frac{245}{4}=61{,}25$. Ciąg zaczyna się od $35$ i $15$, a kolejne wyrazy szybko maleją, więc nieskończenie wiele składników dorzuca do pierwszych dwóch już tylko nieco ponad $11$."
   },
   {
    "id": "PR-2025-06-10",
@@ -421,7 +429,8 @@
     "Z trójkątów prostokątnych $AEC$ i $AED$: $a^2-9x^2=196x^2-121x^2$, skąd $a^2=84x^2$."
    ],
    "rozwiazanie": "$a^2=84x^2$, krawędź boczna $14x$, wysokość ściany bocznej $h=\\sqrt{196x^2-21x^2}=5\\sqrt7x$. $\\frac{P_c}{P_p}=1+\\frac{3\\cdot\\frac12a h}{\\frac{\\sqrt3}4a^2}=1+\\frac{6h}{\\sqrt3a}=1+\\frac{30\\sqrt7}{\\sqrt3\\cdot2\\sqrt{21}}=6$.",
-   "latwosc_est": 0.28
+   "latwosc_est": 0.28,
+   "opowiesc": "Mamy obliczyć, ile razy pole powierzchni całkowitej ostrosłupa jest większe od pola podstawy. Wynik nie zależy od rozmiarów ostrosłupa, tylko od jego kształtu, dlatego wszystkie długości wyrazimy przez jedną zmienną $x$. Kształt wyznacza punkt $E$, w którym płaszczyzna prostopadła do krawędzi $CD$ ją przecina. Odcinek $AE$ jest prostopadły do $CD$, więc jest wysokością ściany bocznej $ACD$. Zapiszemy go na dwa sposoby z twierdzenia Pitagorasa i otrzymamy krawędź podstawy. Potem obliczymy wysokość ściany bocznej i porównamy pola.\n\n---\n\nZ warunku $\\frac{|CE|}{|DE|}=\\frac{3}{11}$ przyjmujemy $|CE|=3x$ i $|DE|=11x$, więc krawędź boczna ma długość $|CD|=14x$. W ostrosłupie prawidłowym wszystkie krawędzie boczne są równe, zatem $|AD|=14x$. Oznaczmy krawędź podstawy przez $a$.\n\nPłaszczyzna jest prostopadła do $CD$ i zawiera punkt $A$, więc odcinek $AE$ jest prostopadły do $CD$. Z trójkątów prostokątnych $AEC$ i $AED$\n$$|AE|^2=a^2-9x^2$$\noraz\n$$|AE|^2=196x^2-121x^2.$$\nPrzyrównujemy: $a^2-9x^2=75x^2$, czyli $a^2=84x^2$ i $a=2\\sqrt{21}\\,x$.\n\n---\n\nWysokość $h$ ściany bocznej poprowadzona z wierzchołka $D$ dzieli podstawę ściany na połowy. Z twierdzenia Pitagorasa\n$$\\begin{aligned}h^2&=196x^2-\\tfrac14a^2\\\\&=196x^2-21x^2=175x^2,\\end{aligned}$$\nczyli $h=5\\sqrt7\\,x$.\n\n---\n\nPole podstawy to $\\frac{\\sqrt3}{4}a^2$, a pole powierzchni bocznej to $3\\cdot\\frac12ah$. Stosunek pola bocznego do pola podstawy jest równy\n$$\\frac{\\frac32ah}{\\frac{\\sqrt3}{4}a^2}=\\frac{6h}{\\sqrt3\\,a}=\\frac{30\\sqrt7}{2\\sqrt{63}}=5,$$\nbo $\\sqrt3\\cdot\\sqrt{21}=\\sqrt{63}=3\\sqrt7$. Pole powierzchni całkowitej to pole podstawy i pięć takich pól, więc\n$$\\frac{P_c}{P_p}=1+5=6.$$\nSzukany stosunek jest równy $6$. Pierwiastki z $7$, $3$ i $21$ zniknęły jak za dotknięciem różdżki, co w zadaniach maturalnych bywa dobrym znakiem."
   },
   {
    "id": "PR-2025-06-11",
@@ -472,8 +481,9 @@
     "$M$ jest środkiem przekątnej $BD$: $B=2M-D=(4,-7)$, $C=2M-A=(-1,3)$.",
     "Środek okręgu stycznego do obu ramion kąta $ABC$ leży na jego dwusiecznej; drugi warunek: odległość od prostej $AB$ równa odległości od $O$."
    ],
-   "rozwiazanie": "$B=(4,-7)$, prosta $AB$: $x+2y+10=0$, prosta $BC$: $2x+y-1=0$, dwusieczna kąta $ABC$: $y=-x-3$. $S=(s,-s-3)$: $\\frac{|s-2s-6+10|^2}{5}=s^2+(s+3)^2\\iff9s^2+22s+13=0$, $s=-1$ (bo $s=-\\frac{13}9$ daje $y_S\\gt0$). $S=(-1,-2)$, $r^2=5$.",
-   "latwosc_est": 0.31
+   "rozwiazanie": "$B=(4,-7)$, prosta $AB$: $x+2y+10=0$, prosta $BC$: $2x+y-1=0$, dwusieczna kąta $ABC$: $y=-x-3$. $S=(s,-s-3)$: $\\frac{|s-2s-6+10|^2}{5}=s^2+(s+3)^2\\iff9s^2+38s+29=0$, $s=-1$ (bo $s=-\\frac{29}9$ daje $y_S\\gt0$). $S=(-1,-2)$, $r^2=5$.",
+   "latwosc_est": 0.31,
+   "opowiesc": "Mamy wyznaczyć równanie okręgu, który przechodzi przez początek układu i jest styczny do dwóch prostych zawierających boki równoległoboku. Środek okręgu stycznego do dwóch prostych leży na dwusiecznej kąta między nimi. Najpierw więc wyznaczymy brakujące wierzchołki, równania prostych $AB$ i $BC$ oraz właściwą dwusieczną. Potem zapiszemy, że odległość środka od prostej $AB$ jest równa jego odległości od początku układu, bo obie są promieniem.\n\n---\n\nŚrodek symetrii równoległoboku jest środkiem obu przekątnych, więc $B=2M-D$ oraz $C=2M-A$:\n$$B=(4,-7),\\qquad C=(-1,3).$$\nProsta $AB$ przechodzi przez $(-8,-1)$ i $(4,-7)$, ma więc równanie $x+2y+10=0$. Prosta $BC$ przechodzi przez $(4,-7)$ i $(-1,3)$, ma więc równanie $2x+y-1=0$. Łatwo to sprawdzić, wstawiając współrzędne punktów.\n\n---\n\nPunkty równo oddalone od obu prostych spełniają warunek\n$$|x+2y+10|=|2x+y-1|.$$\nTworzą one dwie dwusieczne: $y=x-11$ oraz $y=-x-3$. Którą wybrać? Okrąg jest styczny do obu prostych, więc nie przechodzi na ich drugą stronę i cały leży w tym samym kącie co punkt $O=(0,0)$. W punkcie $O$ wyrażenie $x+2y+10$ jest dodatnie, a $2x+y-1$ ujemne. Na dwusiecznej tego kąta wyrażenia mają przeciwne znaki i równe wartości bezwzględne, czyli $x+2y+10=-(2x+y-1)$. To prosta $y=-x-3$.\n\n---\n\nŚrodek okręgu ma zatem współrzędne $S=(s,\\,-s-3)$. Jego odległość od prostej $AB$ to\n$$\\frac{|s-2s-6+10|}{\\sqrt5}=\\frac{|4-s|}{\\sqrt5},$$\na odległość od początku układu to $\\sqrt{s^2+(s+3)^2}$. Obie są promieniem, więc po podniesieniu do kwadratu\n$$\\frac{(4-s)^2}{5}=s^2+(s+3)^2.$$\nPo pomnożeniu przez $5$ i uporządkowaniu otrzymujemy\n$$9s^2+38s+29=0.$$\nWyróżnik jest równy $1444-1044=400$, więc $s=-1$ albo $s=-\\frac{29}{9}$. Dla $s=-\\frac{29}{9}$ druga współrzędna środka to $\\frac29$, a ma być ujemna. Zostaje $s=-1$, czyli $S=(-1,-2)$.\n\n---\n\nPromień to odległość $S$ od początku układu: $r^2=1+4=5$. Okrąg ma równanie\n$$(x+1)^2+(y+2)^2=5.$$\nDla pewności sprawdźmy styczność z prostą $BC$: odległość punktu $S$ od niej to $\\frac{|-2-2-1|}{\\sqrt5}=\\sqrt5$, czyli dokładnie promień. Drugi okrąg, ze środkiem $\\left(-\\frac{29}{9},\\frac29\\right)$, też spełnia wszystkie warunki geometryczne; odpadł tylko przez znak współrzędnej, o który prosiło zadanie."
   },
   {
    "id": "PR-2025-06-12.1",
@@ -508,7 +518,8 @@
     "Wyznacz $H$ i podstaw do $V=\\frac{a^2\\sqrt3}4\\cdot H$."
    ],
    "rozwiazanie": "$H=\\frac{\\sqrt3(48-a^2)}{6a}$, $V=\\frac{a^2\\sqrt3}4\\cdot\\frac{\\sqrt3(48-a^2)}{6a}=\\frac{a(48-a^2)}{8}=6a-\\frac18a^3$.",
-   "latwosc_est": 0.29
+   "latwosc_est": 0.29,
+   "opowiesc": "Mamy wykazać wzór na objętość graniastosłupa prawidłowego trójkątnego w zależności od krawędzi podstawy $a$. Objętość to pole podstawy razy wysokość $H$. Pole podstawy znamy, bo podstawa jest trójkątem równobocznym. Wysokość wyznaczymy z warunku, że pole powierzchni całkowitej jest równe $24\\sqrt3$.\n\n---\n\nPole powierzchni całkowitej to dwie podstawy i trzy prostokątne ściany boczne o wymiarach $a\\times H$:\n$$2\\cdot\\frac{\\sqrt3}{4}a^2+3aH=24\\sqrt3.$$\nWyznaczamy $3aH$:\n$$\\begin{aligned}3aH&=24\\sqrt3-\\frac{\\sqrt3}{2}a^2\\\\&=\\frac{\\sqrt3}{2}\\left(48-a^2\\right),\\end{aligned}$$\nskąd\n$$H=\\frac{\\sqrt3\\left(48-a^2\\right)}{6a}.$$\n\n---\n\nTeraz objętość:\n$$V(a)=\\frac{\\sqrt3}{4}a^2\\cdot\\frac{\\sqrt3\\left(48-a^2\\right)}{6a}.$$\nIloczyn $\\sqrt3\\cdot\\sqrt3$ to $3$, a $\\frac{3a^2}{24a}=\\frac a8$. Zatem\n$$V(a)=\\frac{a\\left(48-a^2\\right)}{8}=6a-\\frac18a^3,$$\nco należało wykazać.\n\nWzór ma sens tylko wtedy, gdy wysokość jest dodatnia, czyli gdy $a^2<48$, to znaczy $a<4\\sqrt3$. Stąd przedział $(0,4\\sqrt3)$ w drugiej części zadania."
   },
   {
    "id": "PR-2025-06-12.2",
@@ -553,7 +564,8 @@
     "Pochodna jest dodatnia dla $a\\in(0,4)$ i ujemna dla $a\\in(4,4\\sqrt3)$."
    ],
    "rozwiazanie": "$V'(a)=0\\iff a^2=16$, $a=4$; $V$ rośnie na $(0,4]$ i maleje na $[4,4\\sqrt3)$. $V(4)=24-8=16$.",
-   "latwosc_est": 0.43
+   "latwosc_est": 0.43,
+   "opowiesc": "Mamy znaleźć graniastosłup o największej objętości wśród wszystkich graniastosłupów prawidłowych trójkątnych o tym samym polu powierzchni. Gdy podstawa jest mała, graniastosłup jest wysoką, cienką kolumną. Gdy podstawa jest duża, staje się płaskim plasterkiem. W obu skrajnych przypadkach objętość jest niewielka, więc gdzieś pomiędzy powinna być największa.\n\nSprawdźmy to, zanim policzymy. Przesuwajmy suwak i patrzmy, jak zmienia się kształt bryły i jak układają się kropki na wykresie objętości.\n\n@ruch graniastoslup-24\n\nKropki rysują łuk z wyraźnym szczytem w okolicy $a=4$, a objętość dochodzi tam do $16$. Pochodna potwierdzi to przypuszczenie.\n\n---\n\nLiczymy pochodną funkcji $V(a)=6a-\\frac18a^3$:\n$$V'(a)=6-\\frac38a^2.$$\nPochodna jest równa zeru, gdy $a^2=16$, czyli dla $a=4$, bo $a>0$. Na przedziale $(0,4)$ pochodna jest dodatnia, więc objętość rośnie. Na przedziale $(4,4\\sqrt3)$ pochodna jest ujemna, więc objętość maleje. W punkcie $a=4$ funkcja osiąga zatem wartość największą.\n\n---\n\nNajwiększa objętość jest równa\n$$V(4)=6\\cdot4-\\frac18\\cdot64=24-8=16.$$\nGraniastosłup o największej objętości ma krawędź podstawy długości $4$, a jego objętość wynosi $16$.\n\nCiekawe, jak wygląda ten zwycięzca. Jego wysokość to $H=\\frac{\\sqrt3\\cdot32}{24}=\\frac{4\\sqrt3}{3}\\approx2{,}31$. Nie jest więc ani kolumną, ani plasterkiem, tylko krępą, „przysadzistą” bryłą, w której wysokość jest dwa razy większa od promienia okręgu wpisanego w podstawę."
   },
   {
    "id": "PR-2025-06-1-B",

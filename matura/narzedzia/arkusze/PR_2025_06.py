@@ -121,7 +121,7 @@ t('11', 'otwarte', 6, 'IV', 'IX.R1 IX.R4 VIII.4',
            {'pkt': 2, 'kryterium': 'Równanie prostej $BC$: $y=-2x+1$ oraz $|AB|=\\sqrt{180}$.'},
            {'pkt': 1, 'kryterium': 'Współrzędne wierzchołka $B=(4,-7)$.'}],
   odpowiedz='$(x+1)^2+(y+2)^2=5$', hint=['$M$ jest środkiem przekątnej $BD$: $B=2M-D=(4,-7)$, $C=2M-A=(-1,3)$.', 'Środek okręgu stycznego do obu ramion kąta $ABC$ leży na jego dwusiecznej; drugi warunek: odległość od prostej $AB$ równa odległości od $O$.'],
-  rozwiazanie='$B=(4,-7)$, prosta $AB$: $x+2y+10=0$, prosta $BC$: $2x+y-1=0$, dwusieczna kąta $ABC$: $y=-x-3$. $S=(s,-s-3)$: $\\frac{|s-2s-6+10|^2}{5}=s^2+(s+3)^2\\iff9s^2+22s+13=0$, $s=-1$ (bo $s=-\\frac{13}9$ daje $y_S\\gt0$). $S=(-1,-2)$, $r^2=5$.')
+  rozwiazanie='$B=(4,-7)$, prosta $AB$: $x+2y+10=0$, prosta $BC$: $2x+y-1=0$, dwusieczna kąta $ABC$: $y=-x-3$. $S=(s,-s-3)$: $\\frac{|s-2s-6+10|^2}{5}=s^2+(s+3)^2\\iff9s^2+38s+29=0$, $s=-1$ (bo $s=-\\frac{29}9$ daje $y_S\\gt0$). $S=(-1,-2)$, $r^2=5$.')
 
 W12 = 'Rozważamy wszystkie graniastosłupy prawidłowe trójkątne o polu powierzchni całkowitej równym $24\\sqrt3$.'
 
