@@ -880,7 +880,8 @@
     "$x^2(x+2y)-4y^2(x+2y)$.",
     "$(x+2y)(x^2-4y^2)$."
    ],
-   "rozwiazanie": "$x^3+2x^2y-4xy^2-8y^3=(x-2y)(x+2y)^2\\ge0$."
+   "rozwiazanie": "$x^3+2x^2y-4xy^2-8y^3=(x-2y)(x+2y)^2\\ge0$.",
+   "opowiesc": "Mamy wykazać nierówność przy założeniu $x\\gt2y$. Przeniesiemy wszystko na lewą stronę i rozłożymy wyrażenie na czynniki, grupując wyrazy parami. Założenie podpowiada, że w rozkładzie pojawi się czynnik $x-2y$.\n\n---\n\nRóżnica obu stron:\n$$\\begin{aligned}&x^3+2x^2y-4xy^2-8y^3\\\\&\\quad=x^2(x+2y)-4y^2(x+2y)\\\\&\\quad=(x+2y)\\left(x^2-4y^2\\right).\\end{aligned}$$\nZe wzoru na różnicę kwadratów $x^2-4y^2=(x-2y)(x+2y)$, więc różnica jest równa\n$$(x-2y)(x+2y)^2.$$\n\n---\n\nCzynnik $(x+2y)^2$ jest nieujemny, a czynnik $x-2y$ dodatni z założenia. Iloczyn jest nieujemny, co oznacza, że $x^3+2x^2y\\ge4xy^2+8y^3$, co należało wykazać."
   },
   {
    "id": "PR-2022-05S-7-B",
@@ -918,7 +919,8 @@
     "Przypadki $x\\ge-4$ i $x\\lt-4$.",
     "Sprawdź przynależność do przedziału."
    ],
-   "rozwiazanie": "$x\\ge-4$: $x+4=3x-2$, $x=3$. $x\\lt-4$: $-x-4=3x-2$, $x=-\\frac12$ – poza przedziałem."
+   "rozwiazanie": "$x\\ge-4$: $x+4=3x-2$, $x=3$. $x\\lt-4$: $-x-4=3x-2$, $x=-\\frac12$ – poza przedziałem.",
+   "opowiesc": "Mamy rozwiązać równanie z wartością bezwzględną. Wartość bezwzględna jest nieujemna, więc prawa strona też musi być nieujemna. Ten prosty warunek oszczędzi nam rozpatrywania przypadków.\n\n---\n\nMusi być $3x-2\\ge0$, czyli $x\\ge\\frac23$. Dla takich $x$ wyrażenie $x+4$ jest dodatnie, więc $|x+4|=x+4$.\n\n---\n\nRównanie przyjmuje postać $x+4=3x-2$, skąd $x=3$. Ta liczba spełnia warunek $x\\ge\\frac23$.\n\nOdpowiedź: $x=3$.\n\n---\n\nSprawdzenie: $|3+4|=7$ i $3\\cdot3-2=7$. Kto rozpatrywał dwa przypadki, w drugim dostał $x=-\\frac12$, które nie należy do przedziału $x\\lt-4$. Warunek nieujemności prawej strony od razu usuwa ten fałszywy trop."
   },
   {
    "id": "PR-2022-05S-8-B",
@@ -957,7 +959,8 @@
     "$|AB|-|CD|=2(R-r)\\sin\\varphi$.",
     "Twierdzenie cosinusów w trójkącie $CPD$."
    ],
-   "rozwiazanie": "$4=10\\sin\\varphi$, $\\sin\\varphi=\\frac25$, $\\cos\\varphi=\\frac{\\sqrt{21}}5$; $|DP|^2+|CP|^2-|CD|^2=2|DP||CP|\\cos\\varphi$."
+   "rozwiazanie": "$4=10\\sin\\varphi$, $\\sin\\varphi=\\frac25$, $\\cos\\varphi=\\frac{\\sqrt{21}}5$; $|DP|^2+|CP|^2-|CD|^2=2|DP||CP|\\cos\\varphi$.",
+   "opowiesc": "Mamy wykazać zależność między bokami trójkąta $CPD$. Jest to postać twierdzenia cosinusów, więc wystarczy wykazać, że cosinus kąta $CPD$ jest równy $\\frac{\\sqrt{21}}5$. Ten cosinus wyznaczymy z twierdzenia sinusów w trójkątach $APB$ i $CPD$, które mają równe kąty przy wierzchołku $P$.\n\n---\n\nKąty $APB$ i $CPD$ są wierzchołkowe. Oznaczmy ich miarę przez $\\varphi$. Z twierdzenia sinusów\n$$|AB|=2R_1\\sin\\varphi,$$ $$|CD|=2R_2\\sin\\varphi,$$\ngdzie $R_1$ i $R_2$ to promienie okręgów opisanych na trójkątach $APB$ i $CPD$.\n\n---\n\nOdejmujemy stronami: $|AB|-|CD|=2(R_1-R_2)\\sin\\varphi$, czyli $4=10\\sin\\varphi$ i $\\sin\\varphi=\\frac25$. Trójkąt $CPD$ jest ostrokątny, więc $\\varphi$ jest ostry, a\n$$\\cos\\varphi=\\sqrt{1-\\tfrac4{25}}=\\frac{\\sqrt{21}}5.$$\n\n---\n\nZ twierdzenia cosinusów w trójkącie $CPD$:\n$$\\begin{aligned}|CD|^2=\\ &|DP|^2+|CP|^2\\\\&-2|DP|\\,|CP|\\cos\\varphi,\\end{aligned}$$\nczyli\n$$\\begin{aligned}&|DP|^2+|CP|^2-|CD|^2\\\\&\\quad=\\tfrac{2\\sqrt{21}}5\\,|DP|\\,|CP|,\\end{aligned}$$\nco należało wykazać."
   },
   {
    "id": "PR-2022-05S-9-B",
@@ -1000,7 +1003,8 @@
     "$W(-1)=3m-3$.",
     "Dla $m=5$ sprawdź $x=3$."
    ],
-   "rozwiazanie": "$3m-3=12$, $m=5$; $W(x)=2x^3-3x^2-11x+6=(x-3)(2x-1)(x+2)\\ge0$."
+   "rozwiazanie": "$3m-3=12$, $m=5$; $W(x)=2x^3-3x^2-11x+6=(x-3)(2x-1)(x+2)\\ge0$.",
+   "opowiesc": "Mamy wyznaczyć $m$ z warunku na resztę, a potem rozwiązać nierówność wielomianową. Z twierdzenia o reszcie reszta z dzielenia przez $x+1$ to $W(-1)$. Gdy poznamy $m$, odgadniemy jeden pierwiastek wielomianu i rozłożymy go na czynniki.\n\n---\n\nObliczamy\n$$\\begin{aligned}W(-1)&=-2-3+(2m+1)+m+1\\\\&=3m-3.\\end{aligned}$$\nZ warunku $3m-3=12$ mamy $m=5$, a wielomian ma postać\n$$W(x)=2x^3-3x^2-11x+6.$$\n\n---\n\nSzukamy pierwiastków wśród dzielników wyrazu wolnego. Ponieważ $W(3)=54-27-33+6=0$, dzielimy przez $x-3$:\n$$\\begin{aligned}W(x)&=(x-3)\\left(2x^2+3x-2\\right)\\\\&=(x-3)(2x-1)(x+2).\\end{aligned}$$\n\n---\n\nPierwiastki to $-2$, $\\frac12$ i $3$. Współczynnik przy $x^3$ jest dodatni, więc wielomian jest ujemny na lewo od $-2$, dodatni między $-2$ a $\\frac12$, ujemny między $\\frac12$ a $3$ i dodatni na prawo od $3$.\n\nOdpowiedź: $m=5$, a nierówność $W(x)\\ge0$ zachodzi dla $x\\in\\left[-2,\\frac12\\right]\\cup[3,\\infty)$."
   },
   {
    "id": "PR-2022-05S-10-B",
@@ -1043,7 +1047,8 @@
     "Podziel przez $a_{21}$: $q=q^2+\\frac14$.",
     "$S_{25}=25(b_1+12r)$."
    ],
-   "rozwiazanie": "$q=\\frac12$, $S=1800$, $a_3=225$; $b_1+12r=72$, $b_1+3r=225$: $r=-17$, $b_1=276$."
+   "rozwiazanie": "$q=\\frac12$, $S=1800$, $a_3=225$; $b_1+12r=72$, $b_1+3r=225$: $r=-17$, $b_1=276$.",
+   "opowiesc": "Mamy obliczyć pierwszy wyraz ciągu arytmetycznego, powiązanego z ciągiem geometrycznym dwoma warunkami. Najpierw z zależności między $a_{21}$, $a_{22}$ i $a_{23}$ wyznaczymy iloraz. Potem obliczymy sumę wszystkich wyrazów ciągu geometrycznego i wyraz $a_3$. Na końcu z dwóch równań wyznaczymy $b_1$ i różnicę.\n\n---\n\nZapisujemy warunek przez $a_{21}$ i $q$:\n$$a_{21}q=a_{21}q^2+\\tfrac14a_{21}.$$\nDzielimy przez dodatnie $a_{21}$: $q^2-q+\\frac14=0$, czyli $\\left(q-\\frac12\\right)^2=0$ i $q=\\frac12$.\n\n---\n\nSuma wszystkich wyrazów ciągu geometrycznego:\n$$S=\\frac{900}{1-\\frac12}=1800,$$\na trzeci wyraz $a_3=900\\cdot\\frac14=225$.\n\n---\n\nSuma dwudziestu pięciu wyrazów ciągu arytmetycznego to $25(b_1+12r)$, więc $b_1+12r=72$. Z warunku $b_4=225$ mamy $b_1+3r=225$. Odejmując, dostajemy $9r=-153$, czyli $r=-17$, a stąd $b_1=225+51=276$.\n\nOdpowiedź: $b_1=276$.\n\n---\n\nRównanie na iloraz miało podwójny pierwiastek, więc nie trzeba było niczego odrzucać. Rzadka uprzejmość ze strony zadania."
   },
   {
    "id": "PR-2022-05S-11-B",
@@ -1086,7 +1091,8 @@
     "Zamień $\\cos x+\\cos3x$ na iloczyn.",
     "Wyłącz $\\cos2x$."
    ],
-   "rozwiazanie": "$\\cos2x(2\\cos x+1)=0$: $\\cos2x=0$ ($\\frac\\pi4$, $\\frac{3\\pi}4$) lub $\\cos x=-\\frac12$ ($\\frac{2\\pi}3$)."
+   "rozwiazanie": "$\\cos2x(2\\cos x+1)=0$: $\\cos2x=0$ ($\\frac\\pi4$, $\\frac{3\\pi}4$) lub $\\cos x=-\\frac12$ ($\\frac{2\\pi}3$).",
+   "opowiesc": "Mamy rozwiązać równanie z sumą trzech cosinusów. Skrajne kąty $x$ i $3x$ leżą symetrycznie wokół $2x$, więc wzór na sumę cosinusów zamieni je w iloczyn z czynnikiem $\\cos2x$. Ten czynnik wyłączymy przed nawias.\n\n---\n\nZe wzoru na sumę cosinusów\n$$\\cos x+\\cos3x=2\\cos2x\\cos x.$$\nRównanie przyjmuje postać\n$$2\\cos2x\\cos x+\\cos2x=0,$$\nczyli\n$$\\cos2x\\left(2\\cos x+1\\right)=0.$$\n\n---\n\nJeśli $\\cos2x=0$, to $2x=\\frac\\pi2$ lub $2x=\\frac{3\\pi}2$ w przedziale $\\langle0,2\\pi\\rangle$, czyli $x=\\frac\\pi4$ lub $x=\\frac{3\\pi}4$.\n\nJeśli $\\cos x=-\\frac12$, to w przedziale $\\langle0,\\pi\\rangle$ mamy $x=\\frac{2\\pi}3$.\n\n---\n\nOdpowiedź: $x\\in\\left\\{\\frac\\pi4,\\ \\frac{2\\pi}3,\\ \\frac{3\\pi}4\\right\\}$."
   },
   {
    "id": "PR-2022-05S-12-B",
@@ -1133,7 +1139,8 @@
     "Pierwiastki: $2$ i $m$.",
     "$\\frac12+\\frac1m+\\frac74=\\frac14+\\frac1{m^2}$."
    ],
-   "rozwiazanie": "$2+\\frac1m-\\frac1{m^2}=0\\iff2m^2+m-1=0\\iff m\\in\\left\\{-1,\\frac12\\right\\}$ (oba różne od $0$ i $2$)."
+   "rozwiazanie": "$2+\\frac1m-\\frac1{m^2}=0\\iff2m^2+m-1=0\\iff m\\in\\left\\{-1,\\frac12\\right\\}$ (oba różne od $0$ i $2$).",
+   "opowiesc": "Mamy wyznaczyć wartości parametru $m$, dla których pierwiastki równania spełniają warunek z odwrotnościami. Zanim sięgniemy po wzory Viète’a [czyt. wieta], przyjrzyjmy się równaniu: trójmian $x^2-(m+2)x+2m$ rozkłada się na czynniki $(x-2)(x-m)$. Pierwiastki znamy więc od razu.\n\n---\n\nPierwiastki to $2$ i $m$. Są różne i niezerowe, gdy $m\\ne2$ i $m\\ne0$.\n\n---\n\nWarunek zadania przyjmuje postać\n$$\\frac12+\\frac1m+\\frac74=\\frac14+\\frac1{m^2}.$$\nOznaczmy $t=\\frac1m$. Po uporządkowaniu otrzymujemy $t^2-t-2=0$, czyli $(t-2)(t+1)=0$.\n\n---\n\nStąd $\\frac1m=2$ lub $\\frac1m=-1$, czyli $m=\\frac12$ lub $m=-1$. Obie wartości są różne od $0$ i $2$.\n\nOdpowiedź: $m=-1$ lub $m=\\frac12$.\n\n---\n\nRozkład trójmianu oszczędził nam pracy. Warto zawsze sprawdzić, czy suma i iloczyn pierwiastków nie podpowiadają ich wprost: tu suma $m+2$ i iloczyn $2m$ zdradzały liczby $2$ i $m$."
   },
   {
    "id": "PR-2022-05S-13-B",
@@ -1180,7 +1187,8 @@
     "$|AF||AH|=\\frac{40}{4/5}$.",
     "Twierdzenie cosinusów: $|FH|^2=a^2+b^2$."
    ],
-   "rozwiazanie": "$|AF||AH|=50$, $2h^2=2\\cdot50\\cdot\\frac35=60$, $h=\\sqrt{30}$."
+   "rozwiazanie": "$|AF||AH|=50$, $2h^2=2\\cdot50\\cdot\\frac35=60$, $h=\\sqrt{30}$.",
+   "opowiesc": "Mamy obliczyć wysokość graniastosłupa, znając kąt między przekątnymi dwóch ścian bocznych i pole trójkąta $AFH$. Z pola wyznaczymy iloczyn $|AF|\\cdot|AH|$. Potem zastosujemy twierdzenie cosinusów w trójkącie $AFH$ i zauważymy, że długości krawędzi podstawy się skracają.\n\n---\n\nPole trójkąta $AFH$:\n$$\\tfrac12|AF|\\,|AH|\\sin\\alpha=20,$$\na ponieważ $\\sin\\alpha=\\frac45$, mamy $|AF|\\,|AH|=50$. Kąt $\\alpha$ jest ostry, więc $\\cos\\alpha=\\frac35$.\n\n---\n\nOznaczmy krawędzie podstawy przez $a=|AB|$ i $b=|AD|$. Wtedy\n$$|AF|^2=a^2+h^2,\\quad|AH|^2=b^2+h^2,$$\n$$|FH|^2=a^2+b^2.$$\n\n---\n\nZ twierdzenia cosinusów w trójkącie $AFH$:\n$$\\begin{aligned}a^2+b^2=\\ &a^2+b^2+2h^2\\\\&-2\\cdot50\\cdot\\tfrac35.\\end{aligned}$$\nStąd $2h^2=60$ i $h=\\sqrt{30}$.\n\nOdpowiedź: wysokość graniastosłupa jest równa $\\sqrt{30}$.\n\n---\n\nWymiary podstawy znikają z rachunku bez śladu. Graniastosłupy o różnych podstawach mogą mieć ten sam kąt $\\alpha$ i to samo pole trójkąta $AFH$, ale wszystkie mają tę samą wysokość."
   },
   {
    "id": "PR-2022-05S-14-B",
@@ -1231,7 +1239,8 @@
     "Odległość $A$ od prostej $x+y-3=0$ to wysokość.",
     "$C=(t,3-t)$, $|AC|=5\\sqrt2$."
    ],
-   "rozwiazanie": "$h=3\\sqrt2$, $|BC|=5\\sqrt2$; $2t^2-16t=0$, $t\\in\\{0,8\\}$; $B=C\\pm(5,-5)$."
+   "rozwiazanie": "$h=3\\sqrt2$, $|BC|=5\\sqrt2$; $2t^2-16t=0$, $t\\in\\{0,8\\}$; $B=C\\pm(5,-5)$.",
+   "opowiesc": "Mamy wyznaczyć wierzchołki $B$ i $C$ trójkąta równoramiennego, znając wierzchołek $A$, pole i prostą zawierającą bok $BC$. Odległość punktu $A$ od tej prostej to wysokość opuszczona na bok $BC$. Z pola obliczymy długość $BC$, a ponieważ $|AC|=|BC|$, punkt $C$ znajdziemy jako punkt prostej odległy od $A$ o tę długość.\n\n---\n\nOdległość punktu $A=(1,-4)$ od prostej $x+y-3=0$:\n$$h=\\frac{|1-4-3|}{\\sqrt2}=3\\sqrt2.$$\nZ pola $\\frac12\\cdot|BC|\\cdot3\\sqrt2=15$ mamy $|BC|=5\\sqrt2$.\n\n---\n\nPunkt $C=(t,\\,3-t)$ leży na prostej i $|AC|=5\\sqrt2$:\n$$(t-1)^2+(7-t)^2=50,$$\nczyli $2t^2-16t=0$. Stąd $t=0$ lub $t=8$, a $C=(0,3)$ lub $C=(8,-5)$.\n\n---\n\nPunkt $B$ leży na tej samej prostej w odległości $5\\sqrt2$ od $C$. Wektor $[5,-5]$ ma długość $5\\sqrt2$ i jest równoległy do prostej, więc $B=C+[5,-5]$ lub $B=C-[5,-5]$.\n\nOdpowiedź: $C=(0,3)$ i $B=(5,-2)$ lub $B=(-5,8)$, albo $C=(8,-5)$ i $B=(13,-10)$ lub $B=(3,0)$.\n\n---\n\nCztery rozwiązania to nie przesada. Wierzchołek $C$ ma dwa możliwe położenia, a z każdego z nich można odmierzyć bok $BC$ w dwie strony."
   },
   {
    "id": "PR-2022-05S-15-B",
@@ -1287,7 +1296,8 @@
     "Wysokość: $\\sqrt{b^2-(6-b)^2}=\\sqrt{12b-36}$.",
     "Maksymalizuj $(6-b)^2(12b-36)$."
    ],
-   "rozwiazanie": "$[(6-b)^2(12b-36)]'=-36(6-b)(b-4)$; maksimum w $b=4$: trójkąt równoboczny o boku $4$."
+   "rozwiazanie": "$[(6-b)^2(12b-36)]'=-36(6-b)(b-4)$; maksimum w $b=4$: trójkąt równoboczny o boku $4$.",
+   "opowiesc": "Rozpatrujemy wszystkie trójkąty równoramienne o obwodzie $12$. Wyrazimy pole przez długość ramienia $b$, ustalimy, jakie wartości $b$ są dopuszczalne, i znajdziemy trójkąt o największym polu.\n\n---\n\na) Podstawa ma długość $12-2b$, a jej połowa $6-b$. Wysokość opuszczona na podstawę dzieli trójkąt na dwa trójkąty prostokątne:\n$$h=\\sqrt{b^2-(6-b)^2}=\\sqrt{12b-36}.$$\nPole:\n$$P(b)=\\frac{(12-2b)\\sqrt{12b-36}}2,$$\nco należało wykazać.\n\n---\n\nb) Podstawa musi być dodatnia, więc $b\\lt6$. Z nierówności trójkąta suma ramion musi być większa od podstawy: $2b\\gt12-2b$, czyli $b\\gt3$. Dziedziną jest przedział $(3,6)$.\n\n---\n\nc) Pole jest największe wtedy, gdy największy jest jego kwadrat:\n$$f(b)=(6-b)^2(12b-36).$$\nPochodna:\n$$f'(b)=-36(6-b)(b-4).$$\nW przedziale $(3,6)$ czynnik $6-b$ jest dodatni, więc pochodna jest dodatnia dla $b\\lt4$ i ujemna dla $b\\gt4$. Maksimum przypada na $b=4$.\n\n---\n\nOdpowiedź: b) dziedziną funkcji jest przedział $(3,6)$; c) największe pole ma trójkąt o bokach $4$, $4$, $4$.\n\nWśród trójkątów o danym obwodzie największe pole ma trójkąt równoboczny. Tu jego pole wynosi $4\\sqrt3$."
   }
  ]
 }
