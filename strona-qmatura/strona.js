@@ -22,6 +22,7 @@
   // termin dostępu i adres aplikacji
   if (C.dostepDo) all('[data-dostep]', function (e) { e.textContent = C.dostepDo; });
   if (C.aplikacjaUrl) all('[data-aplikacja]', function (e) { e.href = C.aplikacjaUrl; });
+  if (C.kontakt) all('[data-kontakt-btn]', function (e) { e.href = 'mailto:' + C.kontakt + '?subject=' + encodeURIComponent('Q Matura dla nauczycieli'); });
   if (C.kontakt) all('[data-kontakt]', function (e) {
     e.innerHTML = ''; var a = d.createElement('a'); a.href = 'mailto:' + C.kontakt; a.textContent = C.kontakt; e.appendChild(a);
   });
