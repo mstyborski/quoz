@@ -426,6 +426,34 @@
     inp.addEventListener('input', draw); draw();
   };
 
+
+  // PR-2002-05X-15: walec o objętości 250π cm³; pole powierzchni całkowitej P(r) = 2πr² + 500π/r
+  F['walec-250'] = el => {
+    const P = r => 2 * Math.PI * r * r + 500 * Math.PI / r;
+    const S = 6, cx = 150, y0 = 178, k = 0.3;
+    const G = slady({ x0: 3, x1: 9, y0: 450, y1: 700, xt: [3, 5, 7, 9], yt: [450, 575, 700], xl: 'r', yl: 'P' });
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 196" role="img" aria-label="Walec o objętości 250 pi centymetrów sześciennych">
+      <path class="r-t"/><path class="r-h" fill="none"/><path class="r-o"/><line class="r-d"/><text class="r-lr i"></text><text class="r-lh i"></text></svg>
+      <label class="rsl"><span>Przesuń suwak: promień <i>r</i> = <b class="r-rv"></b> cm</span>
+      <input type="range" min="3.2" max="9" step="0.1" value="3.5" aria-label="promień podstawy r"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const r = +inp.value, h = 250 / (r * r), a = r * S, b = a * k, yt = y0 - h * S, L = cx - a, R = cx + a;
+      q('.r-t').setAttribute('d', `M${L},${yt} L${L},${y0} A${a},${b} 0 0 0 ${R},${y0} L${R},${yt} A${a},${b} 0 0 0 ${L},${yt}Z`);
+      q('.r-h').setAttribute('d', `M${L},${y0} A${a},${b} 0 0 1 ${R},${y0}`);
+      q('.r-o').setAttribute('d', `M${L},${yt} L${L},${y0} A${a},${b} 0 0 0 ${R},${y0} L${R},${yt} M${L},${yt} A${a},${b} 0 0 1 ${R},${yt} A${a},${b} 0 0 1 ${L},${yt}`);
+      const d = q('.r-d'); d.setAttribute('x1', cx); d.setAttribute('y1', y0); d.setAttribute('x2', R); d.setAttribute('y2', y0);
+      const tx = (c, x, y, s) => { const e = q(c); e.setAttribute('x', x); e.setAttribute('y', y); e.textContent = s };
+      tx('.r-lr', cx + a / 2 - 3, y0 - 5, 'r'); tx('.r-lh', R + 6, (y0 + yt) / 2 + 4, 'h');
+      q('.r-rv').textContent = pl(r, 1);
+      q('.rout').innerHTML = `Wysokość <i>h</i> ≈ <b>${pl(h, 2)}&nbsp;cm</b>, pole ≈ <b>${pl(P(r), 1)}&nbsp;cm²</b>`;
+      G.add(r, P(r));
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   window.QRuch = {
     F,
     // „@ruch nazwa” → miejsce na rysunek (przed parsowaniem Markdown)

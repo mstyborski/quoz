@@ -47,7 +47,8 @@
     "Dla $m\\ne0$: $\\Delta=9(m+1)^2-4m^2=(m+3)(5m+3)\\lt0$."
    ],
    "rozwiazanie": "$m=0$ odpada; $(m+3)(5m+3)\\lt0\\iff m\\in\\left(-3,-\\frac35\\right)$.",
-   "latwosc_est": 0.31
+   "latwosc_est": 0.31,
+   "opowiesc": "Mamy wyznaczyć wartości parametru $m$, dla których równanie nie ma rozwiązań rzeczywistych. Współczynnik przy $x^2$ zależy od $m$, dlatego osobno rozpatrzymy przypadek $m=0$, w którym równanie przestaje być kwadratowe. W pozostałych przypadkach brak rozwiązań oznacza ujemny wyróżnik.\n\n---\n\nDla $m=0$ równanie ma postać $-3x=0$ i ma rozwiązanie $x=0$. Ta wartość parametru nie spełnia więc warunku zadania.\n\n---\n\nDla $m\\ne0$ obliczamy wyróżnik i od razu rozkładamy go jako różnicę kwadratów:\n$$\\begin{aligned}\\Delta&=9(m+1)^2-4m^2\\\\&=(3m+3-2m)(3m+3+2m)\\\\&=(m+3)(5m+3).\\end{aligned}$$\n\n---\n\nWyróżnik jest ujemny między pierwiastkami $-3$ i $-\\frac35$, czyli dla $m\\in\\left(-3,-\\frac35\\right)$. Ten przedział nie zawiera zera, więc nie musimy z niego niczego usuwać.\n\nOdpowiedź: równanie nie ma rozwiązań rzeczywistych dla $m\\in\\left(-3,-\\frac35\\right)$.\n\n---\n\nRozkład wyróżnika na czynniki zamiast wymnażania to drobna oszczędność, ale przy parametrach takie drobiazgi szybko się sumują."
   },
   {
    "id": "PR-2002-05X-12",
@@ -89,7 +90,8 @@
     "Z definicji: $P(A|B)=\\frac{P(A\\cap B)}{P(B)}$."
    ],
    "rozwiazanie": "$P(A|B)=\\frac{P(A\\cap B)}{P(B)}\\le\\frac{P(A)}{P(B)}=\\frac{1-P(A')}{P(B)}$ (dzielimy przez $P(B)\\gt0$).",
-   "latwosc_est": 0.27
+   "latwosc_est": 0.27,
+   "opowiesc": "Mamy wykazać nierówność, w której występuje prawdopodobieństwo warunkowe. Zapiszemy je z definicji jako iloraz, oszacujemy licznik z góry, a na końcu zauważymy, że prawa strona nierówności jest po prostu inaczej zapisanym ilorazem $\\frac{P(A)}{P(B)}$.\n\n---\n\nZ definicji prawdopodobieństwa warunkowego\n$$P(A\\,|\\,B)=\\frac{P(A\\cap B)}{P(B)}.$$\n\n---\n\nZdarzenie $A\\cap B$ zawiera się w zdarzeniu $A$, więc $P(A\\cap B)\\le P(A)$. Dzieląc obie strony przez dodatnią liczbę $P(B)$, nie zmieniamy zwrotu nierówności:\n$$P(A\\,|\\,B)\\le\\frac{P(A)}{P(B)}.$$\n\n---\n\nPrawdopodobieństwo zdarzenia przeciwnego spełnia $P(A')=1-P(A)$, czyli $P(A)=1-P(A')$. Po podstawieniu otrzymujemy\n$$P(A\\,|\\,B)\\le\\frac{1-P(A')}{P(B)},$$\nco należało wykazać.\n\n---\n\nCały dowód opiera się na jednej obserwacji: część zdarzenia nie może być bardziej prawdopodobna niż całe zdarzenie. Zdarzenie przeciwne pojawiło się w treści chyba tylko po to, żeby dowód wyglądał groźniej, niż jest."
   },
   {
    "id": "PR-2002-05X-13",
@@ -139,7 +141,8 @@
     "Okrąg: $(x-1)^2+y^2=1$; środek przechodzi na $(2,0)$, promień się nie zmienia."
    ],
    "rozwiazanie": "$|P(A)P(B)|^2=(x_2-x_1)^2+(-y_2+y_1)^2=|AB|^2$. Obraz środka $(1,0)$ to $(2,0)$: $(x-2)^2+y^2=1$.",
-   "latwosc_est": 0.34
+   "latwosc_est": 0.34,
+   "opowiesc": "Mamy wykonać dwie rzeczy: sprawdzić, że przekształcenie zachowuje odległości, i znaleźć obraz okręgu. Pierwszą część załatwi wzór na odległość punktów. W drugiej skorzystamy z tego, że izometria przeprowadza okrąg na okrąg o tym samym promieniu, wystarczy więc znaleźć obraz środka.\n\n---\n\nWeźmy dowolne punkty $A=(x_1,y_1)$ i $B=(x_2,y_2)$. Ich obrazy to $P(A)=(x_1+1,-y_1)$ i $P(B)=(x_2+1,-y_2)$. Kwadrat odległości obrazów wynosi\n$$\\begin{aligned}&(x_2-x_1)^2+(-y_2+y_1)^2\\\\&\\quad=(x_2-x_1)^2+(y_2-y_1)^2,\\end{aligned}$$\nczyli tyle samo, ile kwadrat odległości $|AB|^2$. Przekształcenie $P$ zachowuje więc odległości, jest zatem izometrią.\n\n---\n\nRównanie okręgu doprowadzamy do postaci kanonicznej, uzupełniając wyrazy z $x$ do pełnego kwadratu:\n$$\\begin{aligned}&x^2-2x+y^2=0\\\\&\\iff(x-1)^2+y^2=1.\\end{aligned}$$\nŚrodkiem okręgu jest punkt $(1,0)$, a promień jest równy $1$.\n\n---\n\nObrazem środka jest punkt $P((1,0))=(2,0)$. Promień się nie zmienia.\n\nOdpowiedź: obrazem okręgu jest okrąg o równaniu $(x-2)^2+y^2=1$.\n\n---\n\nPrzekształcenie $P$ ma swoją nazwę: to symetria względem osi $Ox$ złożona z przesunięciem o wektor $[1,0]$, czyli symetria z poślizgiem. Tak przesuwają się ślady stóp na piasku: lewa, prawa, lewa, prawa."
   },
   {
    "id": "PR-2002-05X-14",
@@ -190,7 +193,8 @@
     "$|y|\\gt0$ oznacza $y\\ne0$ – z pasów usuwamy oś $Ox$."
    ],
    "rozwiazanie": "$1\\lt|x|\\le5$, $y\\ne0$: dwa pionowe pasy bez osi $Ox$ i bez prostych $x=\\pm1$. Osie symetrii: $x=0$, $y=0$.",
-   "latwosc_est": 0.48
+   "latwosc_est": 0.48,
+   "opowiesc": "Mamy zaznaczyć na płaszczyźnie zbiór punktów opisany dwoma warunkami: jednym dotyczącym tylko $x$, drugim dotyczącym tylko $y$. Każdy z nich rozwiążemy osobno, a figura $F$ będzie złożona z punktów spełniających oba naraz. Na końcu poszukamy osi symetrii.\n\n---\n\nLogarytm jest określony, gdy $|x|-1\\gt0$, czyli $|x|\\gt1$. Podstawa $\\frac12$ jest mniejsza od $1$, więc funkcja logarytmiczna jest malejąca i przy przejściu do argumentów zmieniamy zwrot nierówności:\n$$\\begin{aligned}&\\log_{\\frac12}(|x|-1)\\ge-2\\\\&\\iff|x|-1\\le\\left(\\tfrac12\\right)^{-2}=4.\\end{aligned}$$\nRazem z dziedziną otrzymujemy $1\\lt|x|\\le5$, czyli $x\\in[-5,-1)\\cup(1,5]$.\n\n---\n\nWarunek $|y|\\gt0$ oznacza po prostu $y\\ne0$.\n\n---\n\nFigura $F$ składa się zatem z dwóch pionowych pasów: jednego między prostymi $x=-5$ i $x=-1$, drugiego między prostymi $x=1$ i $x=5$. Proste $x=\\pm5$ należą do figury, proste $x=\\pm1$ nie należą, a z obu pasów usuwamy punkty leżące na osi $Ox$. Na rysunku zaznaczamy proste $x=\\pm5$ linią ciągłą, a proste $x=\\pm1$ i oś $Ox$ w obrębie pasów linią przerywaną.\n\n---\n\nOba warunki zależą tylko od $|x|$ i od $|y|$, więc zamiana $x$ na $-x$ albo $y$ na $-y$ nie zmienia figury.\n\nOdpowiedź: figura $F$ ma dwie osie symetrii, proste $x=0$ i $y=0$."
   },
   {
    "id": "PR-2002-05X-15",
@@ -241,7 +245,8 @@
     "$P'(r)=4\\pi r-\\frac{500\\pi}{r^2}$; zbadaj jej znak."
    ],
    "rozwiazanie": "$P'(r)\\lt0$ dla $r\\in(0,5)$, $P'(r)\\gt0$ dla $r\\gt5$, więc minimum w $r=5$ (wtedy $h=10$).",
-   "latwosc_est": 0.33
+   "latwosc_est": 0.33,
+   "opowiesc": "@ruch walec-250\n\nPrzesuńmy suwak. Walec o małym promieniu jest wysoki jak komin, walec o dużym promieniu płaski jak placek. Objętość w obu przypadkach jest ta sama, ale pole powierzchni bardzo się różni. Szukamy walca, który zużywa najmniej materiału.\n\n---\n\nMamy zapisać pole powierzchni całkowitej walca jako funkcję promienia, a potem znaleźć jej najmniejszą wartość. Wysokość wyrazimy przez promień z warunku na objętość, a minimum znajdziemy za pomocą pochodnej.\n\n---\n\nZ warunku $\\pi r^2h=250\\pi$ dostajemy $h=\\frac{250}{r^2}$. Pole powierzchni całkowitej to dwie podstawy i powierzchnia boczna:\n$$\\begin{aligned}P(r)&=2\\pi r^2+2\\pi rh\\\\&=2\\pi r^2+\\frac{500\\pi}{r}.\\end{aligned}$$\nPromień może być dowolną liczbą dodatnią, więc dziedziną funkcji jest przedział $(0,\\infty)$.\n\n---\n\nPochodna:\n$$\\begin{aligned}P'(r)&=4\\pi r-\\frac{500\\pi}{r^2}\\\\&=\\frac{4\\pi\\left(r^3-125\\right)}{r^2}.\\end{aligned}$$\nZnak pochodnej zależy od znaku $r^3-125$: jest ujemny dla $r\\lt5$ i dodatni dla $r\\gt5$. Funkcja $P$ maleje na $(0,5]$ i rośnie na $[5,\\infty)$, więc najmniejszą wartość przyjmuje dla $r=5$.\n\n---\n\nOdpowiedź: $P(r)=2\\pi r^2+\\frac{500\\pi}r$ dla $r\\gt0$, a pole powierzchni całkowitej jest najmniejsze dla promienia $5$ cm. Wysokość takiego walca wynosi $10$ cm.\n\n---\n\nWysokość równa średnicy to nie przypadek: tak jest dla każdej objętości. W przekroju osiowym najoszczędniejszy walec jest kwadratem. Puszki w sklepie rzadko mają takie proporcje, bo przy ich projektowaniu liczy się nie tylko blacha."
   },
   {
    "id": "PR-2002-05X-16",
@@ -297,7 +302,8 @@
     "Dla $x\\lt-1$ wykres $g$ maleje od $1$ do $0$, a $f$ rośnie od $0$ do $1$; na $(-1,0)$ $g$ rośnie od $0$ do $\\infty$."
    ],
    "rozwiazanie": "Jedno przecięcie na $(-\\infty,-1)$ (jest to $x=-2$: $f(-2)=g(-2)=\\frac12$) i jedno na $(-1,0)$: dwa rozwiązania ujemne.",
-   "latwosc_est": 0.44
+   "latwosc_est": 0.44,
+   "opowiesc": "Mamy narysować wykresy dwóch funkcji i odczytać z rysunku, ile razy przecinają się one na lewo od osi $Oy$. Wykres funkcji wykładniczej otrzymamy przez przesunięcie wykresu $y=2^x$, a wykres drugiej funkcji przez przekształcenie hiperboli. Potem zbadamy osobno dwa przedziały, na które punkt $x=-1$ dzieli półoś ujemną.\n\n---\n\nWykres funkcji $f(x)=2^{x+1}$ to wykres $y=2^x$ przesunięty o $1$ w lewo. Funkcja jest rosnąca, przechodzi przez punkty $(-1,1)$ i $(0,2)$, a dla $x\\to-\\infty$ zbliża się do osi $Ox$.\n\n---\n\nPonieważ $\\frac{x+1}x=1+\\frac1x$, wykres funkcji $y=\\frac{x+1}x$ to hiperbola $y=\\frac1x$ przesunięta o $1$ w górę. Przecina oś $Ox$ w punkcie $x=-1$. Wykres $g$ powstaje przez odbicie względem osi $Ox$ tej części hiperboli, która leży pod osią, czyli części odpowiadającej $x\\in(-1,0)$.\n\n---\n\nNa przedziale $(-\\infty,-1)$ funkcja $g$ maleje od wartości bliskich $1$ do $0$, a funkcja $f$ rośnie od wartości bliskich $0$ do $1$. Wykresy przecinają się więc dokładnie raz. Punkt przecięcia łatwo odgadnąć: $f(-2)=\\frac12$ oraz $g(-2)=\\left|\\frac{-1}{-2}\\right|=\\frac12$.\n\n---\n\nNa przedziale $(-1,0)$ funkcja $g$ rośnie od $0$ do nieskończoności, gdy $x$ zbliża się do zera, a funkcja $f$ przyjmuje wartości od $1$ do $2$. Na rysunku widać jeden punkt przecięcia.\n\n---\n\nOdpowiedź: równanie $f(x)=g(x)$ ma dwa rozwiązania ujemne.\n\nPierwsze z nich znamy dokładnie: $x=-2$. Drugiego nie da się wyznaczyć elementarnie, ale zadanie pytało tylko o liczbę rozwiązań, co jest dobrą wiadomością."
   },
   {
    "id": "PR-2002-05X-17",
@@ -359,7 +365,8 @@
     "Wyłącz $\\cos x$: $\\cos x\\cdot\\frac{(2\\sin x-1)^2}{\\sin x}=0$."
    ],
    "rozwiazanie": "Rozwiązania: $\\frac\\pi6,\\frac\\pi2,\\frac{5\\pi}6,\\frac{3\\pi}2$. $|\\Omega|=\\binom42=6$, zdarzenie przeciwne: $\\left\\{\\frac\\pi6,\\frac{5\\pi}6\\right\\}$, więc $P=1-\\frac16=\\frac56$.",
-   "latwosc_est": 0.37
+   "latwosc_est": 0.37,
+   "opowiesc": "Zadanie ma dwie części. Najpierw rozwiążemy równanie trygonometryczne, sprowadzając wszystko do sinusa i cosinusa i wyłączając wspólny czynnik. Potem z otrzymanego zbioru rozwiązań losujemy dwie liczby, a prawdopodobieństwo obliczymy przez zdarzenie przeciwne.\n\n---\n\nCotangens jest określony, gdy $\\sin x\\ne0$, więc z przedziału $\\langle0,2\\pi\\rangle$ wykluczamy liczby $0$, $\\pi$ i $2\\pi$. Korzystamy z tożsamości $2\\sin2x=4\\sin x\\cos x$:\n$$4\\sin x\\cos x+\\frac{\\cos x}{\\sin x}-4\\cos x=0.$$\nWyłączamy $\\cos x$ przed nawias:\n$$\\cos x\\left(4\\sin x+\\frac1{\\sin x}-4\\right)=0.$$\n\n---\n\nPierwszy czynnik zeruje się dla $x=\\frac\\pi2$ i $x=\\frac{3\\pi}2$.\n\nDrugi, po pomnożeniu przez $\\sin x$, daje $4\\sin^2x-4\\sin x+1=0$, czyli $(2\\sin x-1)^2=0$. Stąd $\\sin x=\\frac12$, a więc $x=\\frac\\pi6$ lub $x=\\frac{5\\pi}6$.\n\nRozwiązaniami równania są liczby $\\frac\\pi6$, $\\frac\\pi2$, $\\frac{5\\pi}6$ i $\\frac{3\\pi}2$.\n\n---\n\nDwie liczby spośród czterech można wybrać na $\\binom42=6$ sposobów. Wielokrotnościami $\\frac\\pi2$ są tylko $\\frac\\pi2$ i $\\frac{3\\pi}2$. Zdarzenie przeciwne, czyli wybór dwóch liczb, z których żadna nie jest wielokrotnością $\\frac\\pi2$, zachodzi tylko dla pary $\\left\\{\\frac\\pi6,\\frac{5\\pi}6\\right\\}$. Zatem\n$$P=1-\\frac16=\\frac56.$$\n\n---\n\nOdpowiedź: rozwiązaniami równania są $\\frac\\pi6$, $\\frac\\pi2$, $\\frac{5\\pi}6$, $\\frac{3\\pi}2$, a szukane prawdopodobieństwo wynosi $\\frac56$.\n\nNajczęstszy błąd w tym zadaniu to podzielenie obu stron przez $\\cos x$. Taki ruch po cichu usuwa połowę rozwiązań, a razem z nimi całe prawdopodobieństwo."
   },
   {
    "id": "PR-2002-05X-18",
@@ -410,7 +417,8 @@
     "Suma: $\\frac{2^{-x}}{1-2^{-x}}=\\frac1{2^x-1}$; podstaw $u=2^x-1\\gt0$."
    ],
    "rozwiazanie": "$\\frac1u\\gt u$ dla $u\\gt0\\iff u\\lt1\\iff2^x\\lt2\\iff x\\lt1$. Z warunkiem $x\\gt0$: $x\\in(0,1)$.",
-   "latwosc_est": 0.53
+   "latwosc_est": 0.53,
+   "opowiesc": "Mamy rozwiązać nierówność, w której lewa strona jest sumą nieskończonego szeregu geometrycznego, a prawa zawiera ułamek okresowy. Najpierw ustalimy, kiedy szereg jest zbieżny, i obliczymy jego sumę. Potem zauważymy, że $0{,}(9)=1$, i po podstawieniu $t=2^x-1$ nierówność stanie się bardzo prosta.\n\n---\n\nSzereg ma pierwszy wyraz $\\frac1{2^x}$ i iloraz $q=\\frac1{2^x}$. Jest zbieżny, gdy $|q|\\lt1$, czyli gdy $2^x\\gt1$, a więc dla $x\\gt0$. Jego suma wynosi\n$$\\frac{\\frac1{2^x}}{1-\\frac1{2^x}}=\\frac1{2^x-1}.$$\n\n---\n\nUłamek okresowy $0{,}(9)$ jest równy $1$, więc prawa strona to $2^x-1$. Oznaczmy $t=2^x-1$. Dla $x\\gt0$ mamy $t\\gt0$, a nierówność przyjmuje postać\n$$\\frac1t\\gt t.$$\n\n---\n\nMnożymy obie strony przez dodatnie $t$ i otrzymujemy $t^2\\lt1$, czyli $0\\lt t\\lt1$. Wracając do $x$:\n$$\\begin{aligned}0\\lt2^x-1\\lt1&\\iff1\\lt2^x\\lt2\\\\&\\iff0\\lt x\\lt1.\\end{aligned}$$\n\nOdpowiedź: nierówność jest spełniona dla $x\\in(0,1)$.\n\n---\n\nZapis $0{,}(9)$ budzi czasem protest, bo „przecież to jest trochę mniej niż jeden”. Nie jest: $0{,}(9)=\\frac{9}{10}\\cdot\\frac{1}{1-\\frac1{10}}=1$, i to również z sumy szeregu geometrycznego. Autorzy zadania przemycili więc drugi szereg do prawej strony."
   },
   {
    "id": "PR-2002-05X-19",
@@ -462,7 +470,8 @@
     "$(10+d)^2=(10-d)^2+100+10(10-d)$. Potem $R=\\frac{c}{2\\sin120^\\circ}$, $r=\\frac{P}{p}$."
    ],
    "rozwiazanie": "$d=4$: boki $6,10,14$. $R=\\frac{14}{\\sqrt3}$, $P=15\\sqrt3$, $p=15$, $r=\\sqrt3$; $\\frac Rr=\\frac{14}3$.",
-   "latwosc_est": 0.32
+   "latwosc_est": 0.32,
+   "opowiesc": "Mamy obliczyć stosunek promienia okręgu opisanego do promienia okręgu wpisanego w trójkąt, o którym wiemy, że ma kąt $120^\\circ$ i boki tworzące ciąg arytmetyczny o sumie $30$. Najpierw wyznaczymy boki: suma da środkowy bok, a twierdzenie cosinusów różnicę ciągu. Potem promień okręgu opisanego obliczymy z twierdzenia sinusów, a promień okręgu wpisanego z pola.\n\n---\n\nOznaczmy boki przez $a-d$, $a$, $a+d$, gdzie $d\\gt0$. Z warunku $3a=30$ mamy $a=10$. Kąt rozwarty leży naprzeciw najdłuższego boku, czyli boku $10+d$.\n\n---\n\nZ twierdzenia cosinusów, pamiętając, że $\\cos120^\\circ=-\\frac12$:\n$$\\begin{aligned}(10+d)^2=\\ &(10-d)^2+100\\\\&+10(10-d).\\end{aligned}$$\nPo uporządkowaniu otrzymujemy $50d=200$, czyli $d=4$. Boki trójkąta mają długości $6$, $10$ i $14$.\n\n---\n\nZ twierdzenia sinusów\n$$R=\\frac{14}{2\\sin120^\\circ}=\\frac{14}{\\sqrt3}.$$\nPole trójkąta wynosi $\\frac12\\cdot6\\cdot10\\cdot\\sin120^\\circ=15\\sqrt3$, a połowa obwodu jest równa $15$. Promień okręgu wpisanego to iloraz pola i połowy obwodu:\n$$r=\\frac{15\\sqrt3}{15}=\\sqrt3.$$\n\n---\n\nOdpowiedź: stosunek promienia okręgu opisanego do promienia okręgu wpisanego jest równy $\\frac Rr=\\frac{14}{\\sqrt3}:\\sqrt3=\\frac{14}3$.\n\nTrójkąt o bokach $6$, $10$, $14$ to powiększony dwukrotnie trójkąt $3$, $5$, $7$, najprostszy trójkąt o bokach całkowitych z kątem $120^\\circ$. Warto go pamiętać tak, jak pamięta się trójkąt $3$, $4$, $5$."
   },
   {
    "id": "PR-2002-05X-11-B",
