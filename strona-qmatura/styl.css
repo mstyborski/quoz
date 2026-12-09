@@ -336,3 +336,24 @@ html[data-skora=alhambra] .krag span{color:#fff}
 #nauczyciel .opis h3{margin-top:18px}#nauczyciel .opis h3:first-child{margin-top:0}
 html[data-skora=stokrotki] .cytat{font-family:"Caveat Brush",cursive;font-size:1.7rem}
 .warianty .karta-ceny .btn{width:100%}
+
+/* mapa zależności */
+.graf-ramka{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px 12px;box-shadow:var(--sh)}
+.graf-ramka figcaption{font-size:.85rem;color:var(--mut);margin-top:8px;text-align:center}
+.graf{display:block;width:100%;height:auto;font-family:inherit}
+.graf .kr{stroke:var(--line);stroke-width:2;fill:none}
+.graf .kr.sw{stroke:var(--acc);stroke-width:3.5;stroke-linecap:round}
+.graf .wez rect{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.graf .wez text{text-anchor:middle;font-size:11.5px;fill:var(--mut)}
+.graf .wez .kod{font-size:10px;font-weight:700;letter-spacing:.04em}
+.graf .wez.sw rect,.graf .wez.cel rect{fill:var(--acc2);stroke:var(--acc);stroke-width:2.2}
+.graf .wez.sw text,.graf .wez.cel text{fill:var(--ink)}
+.graf .wez.cel rect{stroke-dasharray:5 4}
+.graf .wez.zrodlo rect{fill:var(--acc)}
+.graf .wez.zrodlo text{fill:var(--acc-ink)}
+@media (prefers-reduced-motion:no-preference){
+  .graf .kr.sw{stroke-dasharray:7 7;animation:graf-plyn 1.4s linear infinite}
+  .graf .wez.zrodlo rect{animation:graf-puls 2.8s ease-in-out infinite}
+}
+@keyframes graf-plyn{to{stroke-dashoffset:-14}}
+@keyframes graf-puls{50%{opacity:.75}}
