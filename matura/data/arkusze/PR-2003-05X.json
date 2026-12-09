@@ -581,7 +581,8 @@
     "$x^2-2x-3=(x+1)(x-3)$.",
     "Porównaj granicę z wartością funkcji."
    ],
-   "rozwiazanie": "$\\lim\\limits_{x\\to-1}f=-1=f(-1)$; $\\lim\\limits_{x\\to3}f=3\\ne2$."
+   "rozwiazanie": "$\\lim\\limits_{x\\to-1}f=-1=f(-1)$; $\\lim\\limits_{x\\to3}f=3\\ne2$.",
+   "opowiesc": "Mamy sprawdzić, czy funkcja jest ciągła w dwóch punktach, w których jej wzór główny traci sens. Funkcja jest ciągła w punkcie, gdy granica w tym punkcie istnieje i jest równa wartości. Policzymy więc obie granice i porównamy je z wartościami, które autor zadania przypisał tym punktom osobno.\n\n---\n\nZaczniemy od rozłożenia mianownika. Trójmian $x^2-2x-3$ ma pierwiastki $-1$ i $3$, zatem\n$$x^2-2x-3=(x+1)(x-3).$$\nDla $x\\ne-1$ i $x\\ne3$ ułamek się skraca:\n$$\\frac{x(x+1)(x-3)}{(x+1)(x-3)}=x.$$\nPoza dwoma wyróżnionymi punktami funkcja jest więc po prostu funkcją $f(x)=x$, tylko przebraną za skomplikowany ułamek.\n\n---\n\nW punkcie $-1$ mamy\n$$\\lim_{x\\to-1}f(x)=\\lim_{x\\to-1}x=-1,$$\na wartość funkcji wynosi $f(-1)=-1$. Granica jest równa wartości, więc funkcja jest w tym punkcie ciągła.\n\n---\n\nW punkcie $3$ mamy\n$$\\lim_{x\\to3}f(x)=\\lim_{x\\to3}x=3,$$\ntymczasem $f(3)=2$. Granica istnieje, ale różni się od wartości, więc w tym punkcie funkcja nie jest ciągła. Na wykresie widać prostą $y=x$ z wyjętym punktem $(3,3)$ i samotny punkt $(3,2)$ tuż pod nią.\n\nOdpowiedź: funkcja jest ciągła w punkcie $x=-1$ i nie jest ciągła w punkcie $x=3$."
   },
   {
    "id": "PR-2003-05X-13-B",
@@ -619,7 +620,8 @@
     "$P(B)=1-P(B')$.",
     "Porównaj $P(A\\cap B)$ z $P(A)P(B)$."
    ],
-   "rozwiazanie": "$\\frac25+\\frac12-\\frac34=\\frac3{20}\\ne\\frac15$."
+   "rozwiazanie": "$\\frac25+\\frac12-\\frac34=\\frac3{20}\\ne\\frac15$.",
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo iloczynu zdarzeń i sprawdzić, czy zdarzenia są niezależne. Iloczyn wyznaczymy ze wzoru na prawdopodobieństwo sumy, a niezależność sprawdzimy z definicji, porównując $P(A\\cap B)$ z iloczynem $P(A)\\cdot P(B)$.\n\n---\n\nNajpierw odczytujemy $P(B)$ z prawdopodobieństwa zdarzenia przeciwnego:\n$$P(B)=1-P(B')=\\frac12.$$\n\n---\n\nZe wzoru $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$ otrzymujemy\n$$P(A\\cap B)=\\frac25+\\frac12-\\frac34.$$\nPo sprowadzeniu do wspólnego mianownika $20$:\n$$P(A\\cap B)=\\frac{8+10-15}{20}=\\frac3{20}.$$\n\n---\n\nZdarzenia byłyby niezależne, gdyby $P(A\\cap B)$ było równe\n$$P(A)\\cdot P(B)=\\frac25\\cdot\\frac12=\\frac15=\\frac4{20}.$$\nTymczasem $\\frac3{20}\\ne\\frac4{20}$, więc zdarzenia są zależne. Różnica jest niewielka, ale w definicji niezależności nie ma miejsca na „prawie”.\n\nOdpowiedź: $P(A\\cap B)=\\frac3{20}$, a zdarzenia $A$ i $B$ nie są niezależne."
   },
   {
    "id": "PR-2003-05X-14-B",
@@ -665,7 +667,8 @@
     "$\\overrightarrow{DC}=[-6,6]=-3\\overrightarrow{AB}$.",
     "Środek to przecięcie prostych $AD$ i $BC$."
    ],
-   "rozwiazanie": "$x-2=-\\frac13x+\\frac23\\Rightarrow x=2$, $y=0$."
+   "rozwiazanie": "$x-2=-\\frac13x+\\frac23\\Rightarrow x=2$, $y=0$.",
+   "opowiesc": "Mamy wyznaczyć dwie proste łączące punkty z ich obrazami, a potem środek jednokładności. Środek leży na każdej prostej łączącej punkt z jego obrazem, więc znajdziemy go jako punkt przecięcia tych dwóch prostych. Najpierw jednak trzeba ustalić, który z punktów $C$ i $D$ jest obrazem punktu $A$.\n\n---\n\nPorównajmy wektory:\n$$\\overrightarrow{AB}=[2,-2],\\quad \\overrightarrow{CD}=[6,-6].$$\nMamy $\\overrightarrow{CD}=3\\cdot\\overrightarrow{AB}$. Gdyby $A$ przechodził na $C$, a $B$ na $D$, skala byłaby równa $3$, czyli dodatnia. Skala ma być ujemna, więc odpowiedniość jest odwrotna: obrazem punktu $A$ jest $D$, a obrazem punktu $B$ jest $C$. Wtedy $\\overrightarrow{DC}=-3\\cdot\\overrightarrow{AB}$ i skala wynosi $-3$. Jednokładność o ujemnej skali obraca figurę o $180^\\circ$, więc kolejność końców odcinka się odwraca.\n\n---\n\na) Prosta przez $A=(-1,1)$ i $D=(11,-3)$ ma współczynnik kierunkowy\n$$a=\\frac{-3-1}{11-(-1)}=-\\frac13.$$\nZ warunku, że przechodzi przez $A$, dostajemy $1=\\frac13+b$, czyli $b=\\frac23$:\n$$y=-\\frac13x+\\frac23.$$\n\n---\n\nb) Prosta przez $B=(1,-1)$ i $C=(5,3)$ ma współczynnik kierunkowy\n$$a=\\frac{3-(-1)}{5-1}=1,$$\na z warunku $-1=1+b$ mamy $b=-2$:\n$$y=x-2.$$\n\n---\n\nc) Środek jednokładności to punkt wspólny obu prostych:\n$$x-2=-\\frac13x+\\frac23.$$\nStąd $\\frac43x=\\frac83$, czyli $x=2$ i $y=0$. Sprawdźmy jeszcze skalę: $\\overrightarrow{OA}=[-3,1]$ i $\\overrightarrow{OD}=[9,-3]$, więc rzeczywiście $\\overrightarrow{OD}=-3\\cdot\\overrightarrow{OA}$.\n\nOdpowiedź: a) $y=-\\frac13x+\\frac23$; b) $y=x-2$; c) środkiem jednokładności jest punkt $(2,0)$."
   },
   {
    "id": "PR-2003-05X-15-B",
@@ -715,7 +718,8 @@
     "$f(g(x))=3^{-x}$ – symetria względem $Oy$.",
     "Dodanie $1$ – przesunięcie w górę, asymptota $y=1$."
    ],
-   "rozwiazanie": "$y=\\left(\\frac13\\right)^x+1$."
+   "rozwiazanie": "$y=\\left(\\frac13\\right)^x+1$.",
+   "opowiesc": "Mamy naszkicować wykres funkcji wykładniczej, a potem wykresy dwóch złożeń. Złożenia wyznaczymy, wstawiając kolejne wzory jeden w drugi od strony prawej, a wykresy otrzymamy z pierwszego przez proste przekształcenia: symetrię względem osi $Oy$ i przesunięcie w górę.\n\n---\n\na) Wykres funkcji $f(x)=3^x$ przechodzi przez punkty $\\left(-1,\\frac13\\right)$, $(0,1)$, $(1,3)$. Funkcja jest rosnąca, a jej wykres po lewej stronie przytula się do osi $Ox$, nigdy jej nie dotykając; prosta $y=0$ jest asymptotą poziomą.\n\n---\n\nb) Najpierw działa $g$, potem $f$:\n$$(f\\circ g)(x)=f(-x)=3^{-x}=\\left(\\tfrac13\\right)^x.$$\nZamiana $x$ na $-x$ odbija wykres symetrycznie względem osi $Oy$. Otrzymujemy funkcję malejącą, przechodzącą przez punkty $(-1,3)$, $(0,1)$, $\\left(1,\\frac13\\right)$, z tą samą asymptotą $y=0$, tym razem po prawej stronie.\n\n---\n\nc) Na końcu działa $h$, która dodaje jedynkę:\n$$(h\\circ f\\circ g)(x)=3^{-x}+1.$$\nWykres z punktu b) przesuwamy o $1$ w górę. Przechodzi on przez punkty $(-1,4)$, $(0,2)$, $\\left(1,\\frac43\\right)$, a jego asymptotą jest prosta $y=1$. Wszystkie wartości są większe od $1$.\n\nOdpowiedź: $(f\\circ g)(x)=3^{-x}$, $(h\\circ f\\circ g)(x)=3^{-x}+1$; wykresy otrzymujemy kolejno przez symetrię względem osi $Oy$ i przesunięcie o $1$ w górę."
   },
   {
    "id": "PR-2003-05X-16-B",
@@ -762,7 +766,8 @@
     "$|\\Omega|=\\binom{35}5$.",
     "$\\binom54\\cdot30+1$."
    ],
-   "rozwiazanie": "$\\frac{151}{324\\,632}\\approx0{,}000465$."
+   "rozwiazanie": "$\\frac{151}{324\\,632}\\approx0{,}000465$.",
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że wśród pięciu zakreślonych liczb znajdą się co najmniej cztery z pięciu wylosowanych. Skorzystamy z klasycznej definicji prawdopodobieństwa: policzymy wszystkie możliwe zakłady i te, które dają co najmniej cztery trafienia. „Co najmniej cztery” rozbijemy na dokładnie cztery i dokładnie pięć.\n\n---\n\nWszystkich sposobów zakreślenia $5$ liczb spośród $35$ jest\n$$\\binom{35}{5}=\\frac{35\\cdot34\\cdot33\\cdot32\\cdot31}{120},$$\nczyli $\\binom{35}{5}=324\\,632$.\n\n---\n\nPięć trafień daje tylko jeden zakład: ten, w którym zakreślono dokładnie wylosowane liczby.\n\nCztery trafienia uzyskamy, wybierając $4$ liczby spośród $5$ wylosowanych i $1$ spośród $30$ pozostałych:\n$$\\binom54\\cdot\\binom{30}1=5\\cdot30=150.$$\n\n---\n\nZdarzeniu sprzyja zatem $151$ zakładów, a szukane prawdopodobieństwo wynosi\n$$P=\\frac{151}{324\\,632}\\approx0{,}000465.$$\nPo zaokrągleniu do $0{,}00001$ otrzymujemy $0{,}00047$.\n\nOdpowiedź: prawdopodobieństwo trafienia co najmniej czterech liczb wynosi w przybliżeniu $0{,}00047$.\n\n---\n\nTo mniej więcej jedna szansa na dwa tysiące. Matematyk, który gra w takie gry, robi to raczej dla przyjemności niż dla zysku."
   },
   {
    "id": "PR-2003-05X-17-B",
@@ -809,7 +814,8 @@
     "$\\sin^2x=1-\\cos^2x$.",
     "$2t^2-3t+1=(2t-1)(t-1)$."
    ],
-   "rozwiazanie": "$\\cos x=1$ lub $\\cos x=\\frac12$."
+   "rozwiazanie": "$\\cos x=1$ lub $\\cos x=\\frac12$.",
+   "opowiesc": "Mamy rozwiązać równanie, w którym występują jednocześnie sinus i cosinus. Za pomocą jedynki trygonometrycznej zapiszemy je wyłącznie przez $\\cos x$, rozwiążemy powstałe równanie kwadratowe, a na końcu odczytamy kąty.\n\n---\n\nPodstawiamy $\\sin^2x=1-\\cos^2x$:\n$$2-2\\cos^2x+3\\cos x-3=0,$$\nczyli po uporządkowaniu i pomnożeniu przez $-1$:\n$$2\\cos^2x-3\\cos x+1=0.$$\n\n---\n\nOznaczmy $t=\\cos x$, gdzie $t\\in\\langle-1,1\\rangle$. Równanie $2t^2-3t+1=0$ ma wyróżnik $\\Delta=9-8=1$ i pierwiastki\n$$t=\\frac{3\\pm1}4,$$\nczyli $t=1$ lub $t=\\frac12$. Oba należą do przedziału $\\langle-1,1\\rangle$, więc żadnego nie odrzucamy.\n\n---\n\nRównanie $\\cos x=1$ spełniają liczby $x=2k\\pi$. Równanie $\\cos x=\\frac12$ spełniają liczby $x=\\frac\\pi3+2k\\pi$ oraz $x=-\\frac\\pi3+2k\\pi$, gdzie $k$ jest liczbą całkowitą.\n\nOdpowiedź: $x=2k\\pi$ lub $x=\\frac\\pi3+2k\\pi$, lub $x=-\\frac\\pi3+2k\\pi$, gdzie $k\\in\\mathbb Z$."
   },
   {
    "id": "PR-2003-05X-18-B",
@@ -858,7 +864,8 @@
     "Odczytaj $f'(0)$ z wykresu.",
     "Pochodna zmienia znak tylko w $x=-2$."
    ],
-   "rozwiazanie": "$f'\\lt0$ na $(-4,-2)$, $f'\\ge0$ na $(-2,3)$: minimum $f(-2)=\\frac23$."
+   "rozwiazanie": "$f'\\lt0$ na $(-4,-2)$, $f'\\ge0$ na $(-2,3)$: minimum $f(-2)=\\frac23$.",
+   "opowiesc": "Mamy na podstawie wykresu pochodnej i kilku wartości funkcji wyznaczyć styczną, ekstremum i najmniejszą wartość. Wykres pochodnej mówi nam dwie rzeczy: jej wartość w punkcie jest współczynnikiem kierunkowym stycznej, a jej znak rozstrzyga, gdzie funkcja rośnie, a gdzie maleje. Wartości z tabeli posłużą do dokończenia rachunków.\n\n---\n\na) Z wykresu odczytujemy $f'(0)=0$. Styczna w punkcie o odciętej $0$ jest więc pozioma i przechodzi przez punkt $\\left(0,f(0)\\right)=(0,1)$. Jej równanie to\n$$y=1.$$\n\n---\n\nb) Pochodna jest ujemna na przedziale $(-4,-2)$ i dodatnia na przedziale $(-2,3)$ z wyjątkiem punktu $0$, w którym wykres pochodnej tylko dotyka osi $Ox$. W punkcie $-2$ pochodna zmienia znak z ujemnego na dodatni, więc funkcja ma tam minimum lokalne równe\n$$f(-2)=\\frac23.$$\nW punkcie $0$ pochodna nie zmienia znaku, więc ekstremum tam nie ma.\n\n---\n\nc) Funkcja maleje na przedziale $(-4,-2\\rangle$ i rośnie na przedziale $\\langle-2,3)$. Żadna jej wartość nie może więc być mniejsza od $f(-2)$.\n\nOdpowiedź: a) styczna ma równanie $y=1$; b) funkcja ma minimum równe $\\frac23$ dla $x=-2$; c) najmniejsza wartość funkcji to $\\frac23$.\n\n---\n\nPozioma styczna w punkcie $0$ znów zastawia tę samą pułapkę co w zadaniu wyjściowym: funkcja zatrzymuje się tam na chwilę, po czym spokojnie rośnie dalej."
   },
   {
    "id": "PR-2003-05X-19-B",
@@ -900,7 +907,8 @@
     "Zbiór wartości $a^x+1$ to $(1,+\\infty)$.",
     "Funkcja wykładnicza jest różnowartościowa."
    ],
-   "rozwiazanie": "$a^x=m-1$ ma jedno rozwiązanie dla $m-1\\gt0$."
+   "rozwiazanie": "$a^x=m-1$ ma jedno rozwiązanie dla $m-1\\gt0$.",
+   "opowiesc": "Mamy ustalić, ile rozwiązań ma równanie $f(x)+1=m$, gdy $f$ jest funkcją wykładniczą. Przeniesiemy jedynkę na prawą stronę i skorzystamy z dwóch własności funkcji wykładniczej: przyjmuje ona tylko wartości dodatnie i jest różnowartościowa.\n\n---\n\nNiech $f(x)=a^x$, gdzie $a\\gt0$ i $a\\ne1$. Równanie przyjmuje postać\n$$a^x=m-1.$$\nLiczba jego rozwiązań to liczba punktów wspólnych wykresu funkcji $f$ z poziomą prostą $y=m-1$.\n\n---\n\nZbiorem wartości funkcji wykładniczej jest przedział $(0,\\infty)$, a każdą wartość z tego przedziału funkcja przyjmuje dokładnie raz, bo jest ściśle monotoniczna. Jeżeli więc $m-1\\gt0$, czyli $m\\gt1$, równanie ma dokładnie jedno rozwiązanie. Jeżeli $m-1\\le0$, czyli $m\\le1$, prosta $y=m-1$ leży na osi $Ox$ lub pod nią i nie ma z wykresem punktów wspólnych.\n\nOdpowiedź: dla $m\\le1$ równanie nie ma rozwiązań, a dla $m\\gt1$ ma dokładnie jedno rozwiązanie."
   },
   {
    "id": "PR-2003-05X-20-B",
@@ -949,7 +957,8 @@
     "$n=1$: $1=2-1$.",
     "$2k^2-k+(4k+1)=2(k+1)^2-(k+1)$."
    ],
-   "rozwiazanie": "$2k^2+3k+1=2(k+1)^2-(k+1)$."
+   "rozwiazanie": "$2k^2+3k+1=2(k+1)^2-(k+1)$.",
+   "opowiesc": "Mamy udowodnić wzór na sumę kolejnych wyrazów ciągu arytmetycznego $1,5,9,\\ldots$ metodą indukcji matematycznej. Sprawdzimy wzór dla $n=1$, a potem pokażemy, że jeśli zachodzi dla pewnej liczby $k$, to zachodzi także dla $k+1$.\n\n---\n\nDla $n=1$ lewa strona to $1$, a prawa to $2\\cdot1^2-1=1$. Wzór jest prawdziwy.\n\n---\n\nZałóżmy, że dla pewnej liczby naturalnej $k\\ge1$ zachodzi\n$$1+5+\\ldots+(4k-3)=2k^2-k.$$\nChcemy pokazać, że wtedy\n$$\\begin{aligned}&1+5+\\ldots+(4k+1)=\\\\&=2(k+1)^2-(k+1).\\end{aligned}$$\nZauważmy, że kolejny wyraz ciągu to $4(k+1)-3=4k+1$.\n\n---\n\nLewa strona tezy to suma z założenia powiększona o ten wyraz:\n$$2k^2-k+4k+1=2k^2+3k+1.$$\nPrawa strona tezy po wymnożeniu daje\n$$2k^2+4k+2-k-1=2k^2+3k+1.$$\nObie strony są równe, więc teza wynika z założenia.\n\n---\n\nNa mocy zasady indukcji matematycznej wzór zachodzi dla każdej liczby naturalnej $n\\ge1$.\n\nOdpowiedź: równość $1+5+9+\\ldots+(4n-3)=2n^2-n$ jest prawdziwa dla każdego $n\\ge1$, co należało udowodnić."
   },
   {
    "id": "PR-2003-05X-21-B",
@@ -1005,7 +1014,8 @@
     "$|CD|=6\\cos60^\\circ=3\\gt2$ – spodek wysokości leży za $B$.",
     "Stożek o wysokości $3$ bez stożka o wysokości $1$."
    ],
-   "rozwiazanie": "$V=\\frac13\\pi\\cdot27\\cdot2=18\\pi$; $P=\\pi\\cdot3\\sqrt3\\cdot6+\\pi\\cdot3\\sqrt3\\cdot2\\sqrt7$."
+   "rozwiazanie": "$V=\\frac13\\pi\\cdot27\\cdot2=18\\pi$; $P=\\pi\\cdot3\\sqrt3\\cdot6+\\pi\\cdot3\\sqrt3\\cdot2\\sqrt7$.",
+   "opowiesc": "Mamy obliczyć objętość i pole powierzchni bryły powstałej z obrotu trójkąta dookoła boku $BC$. Najważniejsze jest ustalenie, jak ta bryła wygląda. Opuścimy wysokość z wierzchołka $A$ na prostą $BC$: jej długość będzie promieniem obrotu, a położenie spodka powie nam, z jakich stożków składa się bryła.\n\n---\n\nNiech $D$ będzie spodkiem wysokości opuszczonej z punktu $A$ na prostą $BC$. W trójkącie prostokątnym $ADC$ kąt przy wierzchołku $C$ ma $60^\\circ$, więc\n$$|AD|=6\\sin60^\\circ=3\\sqrt3,$$\n$$|CD|=6\\cos60^\\circ=3.$$\nPonieważ $|CD|=3\\gt|CB|=2$, punkt $D$ leży na przedłużeniu boku $CB$ za punktem $B$, w odległości $|BD|=1$ od niego. Kąt przy wierzchołku $B$ jest więc rozwarty.\n\n---\n\nBryła powstaje zatem tak: odcinek $AC$ zakreśla duży stożek o wierzchołku $C$, promieniu $3\\sqrt3$ i wysokości $3$, a odcinek $AB$ zakreśla mniejszy stożek o wierzchołku $B$, tym samym promieniu i wysokości $1$. Mniejszy stożek jest wydrążony z większego. Bryła przypomina stożek, któremu ktoś wcisnął od spodu podstawę.\n\n---\n\nObjętość to różnica objętości obu stożków:\n$$V=\\frac13\\pi\\cdot27\\cdot3-\\frac13\\pi\\cdot27\\cdot1,$$\nczyli\n$$V=27\\pi-9\\pi=18\\pi.$$\n\n---\n\nPowierzchnię tworzą dwie powierzchnie boczne: zewnętrzna dużego stożka o tworzącej $|AC|=6$ i wewnętrzna małego stożka o tworzącej $|AB|$. Długość $|AB|$ obliczymy z twierdzenia cosinusów:\n$$|AB|^2=36+4-2\\cdot6\\cdot2\\cdot\\tfrac12=28,$$\nwięc $|AB|=2\\sqrt7$. Stąd\n$$P=\\pi\\cdot3\\sqrt3\\cdot6+\\pi\\cdot3\\sqrt3\\cdot2\\sqrt7,$$\nczyli\n$$P=(18\\sqrt3+6\\sqrt{21})\\pi.$$\n\nOdpowiedź: objętość bryły wynosi $18\\pi$, a pole jej powierzchni całkowitej $(18\\sqrt3+6\\sqrt{21})\\pi$."
   },
   {
    "id": "PR-2003-05X-22-B",
@@ -1052,7 +1062,8 @@
     "$u=\\log_2x$, $\\log_4x=\\frac u2$; dziedzina $x\\gt1$.",
     "$\\frac u2=\\sqrt u$."
    ],
-   "rozwiazanie": "$u=4$, $x=16$."
+   "rozwiazanie": "$u=4$, $x=16$.",
+   "opowiesc": "Mamy rozwiązać równanie, w którym logarytmy są zagnieżdżone, a do tego mają różne podstawy. Najpierw ustalimy dziedzinę, potem sprowadzimy wszystko do podstawy $2$ i podstawimy $u=\\log_2x$. Równanie, które na pierwszy rzut oka wygląda groźnie, okaże się bardzo krótkie.\n\n---\n\nWyrażenia pod zewnętrznymi logarytmami muszą być dodatnie: $\\log_4x\\gt0$ i $\\log_2x\\gt0$. Oba warunki oznaczają to samo: $x\\gt1$.\n\n---\n\nSkorzystamy z równości $\\log_4y=\\frac12\\log_2y$. Oznaczmy $u=\\log_2x$, gdzie $u\\gt0$. Wtedy $\\log_4x=\\frac u2$, a równanie przyjmuje postać\n$$\\log_2\\frac u2=\\frac12\\log_2u.$$\nLewa strona to $\\log_2u-1$, zatem\n$$\\log_2u-1=\\frac12\\log_2u.$$\n\n---\n\nStąd $\\frac12\\log_2u=1$, czyli $\\log_2u=2$ i $u=4$. Wracając do zmiennej $x$, mamy $\\log_2x=4$, więc $x=16$. Liczba ta spełnia warunek $x\\gt1$.\n\n---\n\nSprawdźmy: $\\log_416=2$ i $\\log_22=1$, a z drugiej strony $\\log_216=4$ i $\\log_44=1$. Obie strony są równe $1$.\n\nOdpowiedź: rozwiązaniem równania jest $x=16$."
   }
  ]
 }
