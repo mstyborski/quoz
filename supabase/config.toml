@@ -1,0 +1,11 @@
+# QUOZ na Supabase: ustawienia dla Supabase CLI (wdrażanie z GitHub Actions, .github/workflows/supabase.yml).
+# Identyfikator projektu przychodzi ze zmiennej repozytorium SUPABASE_PROJECT_ID, nie z tego pliku.
+project_id = "quoz"
+
+[db]
+major_version = 17
+
+# Serwery modułów. verify_jwt = false: strony nie wysyłają kluczy Supabase; uprawnienia (kod ucznia, PIN prowadzącego)
+# sprawdza sam serwer, a do bazy łączy się wyłącznie on.
+[functions.qmatura]
+verify_jwt = false

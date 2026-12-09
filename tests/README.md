@@ -53,6 +53,16 @@ GS=matura/apps_script.gs FIX=tests/matura_fixture.json node tests/server.js 8791
 MARKED=<ścieżka do marked.min.js> KATEX=<katalog katex/dist> python3 tests/e2e_matura.py http://localhost:8791 [katalog_na_zrzuty]   # bez MARKED tylko testy API
 ```
 
+Ten sam test na serwerze Supabase (Postgres 16 lokalnie, Deno; bez Dockera i bez połączenia z Supabase):
+
+```
+bash tests/supabase/uruchom.sh           # baza z supabase/migrations, serwer tests/supabase/serwer.ts na 8794, tests/e2e_matura.py
+bash tests/supabase/uruchom.sh serwer    # tylko baza i serwer: http://localhost:8794/matura/?k=ABC234
+```
+
+Serwer testowy wykonuje ten sam kod co Edge Function (`supabase/functions/qmatura/app.ts`). `/__reset` wczytuje
+`tests/matura_fixture.json` przez import z arkusza, a `/__sheet` zwraca karty z eksportu do arkusza.
+
 ## Q Test
 
 ```

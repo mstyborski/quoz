@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Testy Q Matury na Postgresie (bez Supabase i bez Dockera): lokalny klaster Postgres 16, migracje z supabase/migrations,
+# serwer tests/supabase/serwer.ts (Deno) i ten sam test e2e co dla Apps Script.
+# Użycie: bash tests/supabase/uruchom.sh            (zakłada bazę, uruchamia serwer i tests/e2e_matura.py)
+#         bash tests/supabase/uruchom.sh serwer     (tylko baza i serwer na porcie 8794, do ręcznego oglądania)
+# Wymagania: Postgres 16 (initdb, pg_ctl), Deno (np. npm i -g deno), Python 3 z Playwright.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+PGBIN=${PGBIN:-$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)}
+DIR=${QUOZ_PG:-/tmp/quoz_pg}; PORT_PG=54329; PORT=8794
+DENO=${DENO:-$(command -v deno || echo /tmp/dn/node_modules/.bin/deno)}
+RUN=(); [[ $(id -u) == 0 ]] && RUN=(su postgres -c)
+pgdo() { if [[ ${#RUN[@]} -gt 0 ]]; then "${RUN[@]}" "$*"; else bash -c "$*"; fi; }
+
+if ! pg_isready -h /tmp -p $PORT_PG >/dev/null 2>&1; then
+  rm -rf "$DIR"; mkdir -p "$DIR"; [[ $(id -u) == 0 ]] && chown postgres "$DIR"
+  pgdo "$PGBIN/initdb -D $DIR/data -U postgres --auth=trust -E UTF8 >/dev/null"
+  pgdo "$PGBIN/pg_ctl -D $DIR/data -o '-p $PORT_PG -k /tmp' -l $DIR/log start >/dev/null"
+  sleep 2
+fi
+P="psql -h /tmp -p $PORT_PG -U postgres -v ON_ERROR_STOP=1 -q"
+$P -c "drop database if exists quoz_test" -c "create database quoz_test"
+# role, które w Supabase istnieją zawsze (migracje odbierają im uprawnienia)
+$P -d quoz_test -c "do \$\$ begin create role anon nologin; exception when duplicate_object then null; end \$\$;" \
+  -c "do \$\$ begin create role authenticated nologin; exception when duplicate_object then null; end \$\$;"
+for f in supabase/migrations/*.sql; do $P -d quoz_test -f "$f"; done
+
+export DATABASE_URL="postgres://postgres@localhost:$PORT_PG/quoz_test"
+"$DENO" run --allow-net --allow-read --allow-env tests/supabase/serwer.ts $PORT > /tmp/quoz_supabase.log 2>&1 &
+SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT
+for i in $(seq 1 60); do curl -sf http://localhost:$PORT/exec?action=config >/dev/null && break; sleep 1; done
+curl -sf http://localhost:$PORT/exec?action=config >/dev/null || { cat /tmp/quoz_supabase.log; exit 1; }
+if [[ "${1:-}" == serwer ]]; then echo "Serwer: http://localhost:$PORT/matura/  (Ctrl+C kończy)"; wait $SRV; exit; fi
+python3 tests/e2e_matura.py http://localhost:$PORT "${@:2}"

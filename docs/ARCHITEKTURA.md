@@ -96,6 +96,30 @@ karty po nazwach nagłówków, nie po pozycjach kolumn.
 3. Kolejne moduły tak samo. Arkusze mogą zostać jako kopia i raport (eksport nocny z bazy), jeśli prowadzący
    chce dalej oglądać dane w Google.
 
+## 4a. Supabase (od grudnia 2026)
+
+Projekt `quoz` w organizacji Supabase właściciela (plan Pro, region Frankfurt). Jeden projekt, osobne schematy:
+`wspolne` (konta prowadzących, ustawienia modułów, limity żądań, dziennik dostępu), `qmatura`, `qtest` i kolejne.
+Kod: `supabase/migrations/*.sql` (schemat bazy), `supabase/functions/<moduł>/` (serwery jako Edge Functions,
+Deno), `supabase/functions/_shared/` (czas, limity, PIN-y). Serwer modułu to `app.ts` z funkcją `handle()`; ten sam
+plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts`.
+
+- **Kontrakt bez zmian.** Adres serwera: `https://<projekt>.supabase.co/functions/v1/<moduł>`, ten sam GET/POST
+  `text/plain` co w Apps Script. `verify_jwt = false`, więc strony nie wysyłają żadnego klucza Supabase.
+- **Dostęp do bazy ma tylko serwer** (rola `postgres` przez `SUPABASE_DB_URL`). Wszystkie tabele mają RLS bez polityk,
+  role `anon` i `authenticated` nie mają uprawnień. PIN-y są haszowane (PBKDF2), nie leżą w bazie jawnym tekstem.
+- **Wdrażanie wyłącznie przez GitHub Actions** (`.github/workflows/supabase.yml`) po pushu na `main`. Sekrety leżą
+  tylko w ustawieniach repozytorium. Środowisko Claude nie łączy się z Supabase i nie widzi danych produkcyjnych.
+- **Dziennik zdarzeń ucznia** (`qmatura.zdarzenia`): próby, samoocena, pominięcia, animacje, zmiany puli i ustawień,
+  tylko dopisywane, z unikalnym `uid` w obrębie ucznia. Stan ucznia, karta Zgłoszenia (najnowsza samoocena zadania)
+  i statystyki liczą się z dziennika; to podstawa pod odstępy powtórek i opanowanie wymagań.
+- **Import i eksport.** Operacje `import` i `export` (token z sekretów funkcji `QUOZ_IMPORT_TOKEN`,
+  `QUOZ_EXPORT_TOKEN`) przyjmują i zwracają karty w układzie arkusza Google. Import jednorazowo przenosi dane z arkusza
+  prosto do bazy; eksport zasila arkusz raportów właściciela. Bez ustawionego tokenu obie są wyłączone.
+- **RODO.** `exportStudent` zwraca wszystko, co serwer wie o uczniu, `delStudent` usuwa ucznia kaskadowo ze wszystkimi
+  zdarzeniami i spotkaniami; kopie zapasowe Supabase znikają po 7 dniach. `wspolne.dziennik_dostepu` zapisuje
+  oglądanie raportów, zmiany, usunięcia, import i eksport.
+
 ## 5. Model bezpieczeństwa
 
 Strony są publiczne, a wszystkie decyzje zapadają na serwerze. Zasady obowiązujące przy każdej zmianie:

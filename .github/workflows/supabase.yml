@@ -1,0 +1,76 @@
+# QUOZ: wdrożenie bazy i serwerów na Supabase po każdym pushu na main, który zmienia katalog supabase/.
+# Sekrety repozytorium (Settings → Secrets and variables → Actions): SUPABASE_ACCESS_TOKEN, SUPABASE_DB_PASSWORD;
+# zmienna repozytorium: SUPABASE_PROJECT_ID. Bez nich zadanie kończy się od razu z komunikatem i niczego nie zmienia.
+# Repozytorium jest publiczne: zadanie nie uruchamia się dla pull requestów (z forków sekrety i tak nie są dostępne).
+name: Supabase – wdrożenie
+
+on:
+  push:
+    branches: [main]
+    paths: ['supabase/**', '.github/workflows/supabase.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: supabase-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  testy:
+    name: Testy na lokalnym Postgresie
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with: { deno-version: v2.x }
+      - name: Migracje na czystej bazie
+        env: { PGPASSWORD: postgres }
+        run: |
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c "create role anon nologin; create role authenticated nologin;"
+          for f in supabase/migrations/*.sql; do psql -h localhost -U postgres -v ON_ERROR_STOP=1 -q -f "$f"; done
+      - name: Sprawdzenie typów serwerów
+        run: deno check supabase/functions/*/index.ts
+
+  wdrozenie:
+    name: Wdrożenie na Supabase
+    needs: testy
+    runs-on: ubuntu-latest
+    environment: produkcja
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_ID: ${{ vars.SUPABASE_PROJECT_ID }}
+    steps:
+      - name: Czy projekt jest skonfigurowany
+        id: cfg
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ] || [ -z "$SUPABASE_DB_PASSWORD" ] || [ -z "$SUPABASE_PROJECT_ID" ]; then
+            echo "Brak sekretów Supabase w ustawieniach repozytorium – wdrożenie pominięte."; echo "ok=0" >> "$GITHUB_OUTPUT"
+          else echo "ok=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.ok == '1'
+      - uses: supabase/setup-cli@v1
+        if: steps.cfg.outputs.ok == '1'
+        with: { version: latest }
+      - name: Połączenie z projektem
+        if: steps.cfg.outputs.ok == '1'
+        run: supabase link --project-ref "$SUPABASE_PROJECT_ID" -p "$SUPABASE_DB_PASSWORD"
+      - name: Migracje bazy
+        if: steps.cfg.outputs.ok == '1'
+        run: supabase db push --linked -p "$SUPABASE_DB_PASSWORD" --yes
+      - name: Serwery modułów (Edge Functions)
+        if: steps.cfg.outputs.ok == '1'
+        run: supabase functions deploy --project-ref "$SUPABASE_PROJECT_ID" --use-api --yes
+      - name: Sprawdzenie, czy serwer odpowiada
+        if: steps.cfg.outputs.ok == '1'
+        run: |
+          sleep 5
+          curl -sf "https://$SUPABASE_PROJECT_ID.supabase.co/functions/v1/qmatura?action=config" | tee /dev/stderr | grep -q '"ok":1'

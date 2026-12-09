@@ -1,0 +1,628 @@
+// Q Matura na Supabase: ten sam kontrakt API co matura/apps_script.gs (login, sync, admin, survey, meet, GET config),
+// dane w Postgresie (schemat qmatura). Treść zadań zostaje w repozytorium; serwer przechowuje wyłącznie dane uczniów.
+// Uprawnienia sprawdza serwer: uczeń widzi tylko siebie, nauczyciel swoich uczniów, właściciel wszystkich.
+// Dodatkowo: import z arkusza Google (jednorazowe przeniesienie) i eksport do arkusza (raporty właściciela), oba na token.
+import { bump, checkPin, clean, day, gate, hashPin, hhmm, json, log, peek, safeEq, type Sql, stamp, today } from '../_shared/wspolne.ts';
+
+const M = 'qmatura';
+type O = Record<string, any>;
+
+// ---------- stałe zgodne z arkuszem ----------
+export const HEAD: Record<string, string[]> = {
+  Sterowanie: ['Ustawienie', 'Wartość'],
+  Uczniowie: ['Kod', 'Imię i nazwisko', 'Poziom', 'Tryb', 'Aktywny', 'E-mail Google (na później)', 'Utworzono', 'Ostatnia aktywność', 'Data lekcji (puste = domyślna)', 'Pula (nie edytuj)', 'Pula od', 'Ustawienia (nie edytuj)', 'Uwagi', 'Nauczyciel (login; puste = właściciel)', 'Widzi spotkania (TAK/NIE)'],
+  Nauczyciele: ['Login', 'Imię i nazwisko', 'PIN', 'Aktywny', 'E-mail', 'Utworzono', 'Ostatnie logowanie', 'Data lekcji (domyślna)', 'Liczba zadań w puli', 'Uwagi'],
+  'Próby': ['Kod', 'Zadanie', 'Data', 'Znacznik czasu', 'Punkty', 'Maks.', 'Czas rozwiązywania (s)', 'Podpowiedzi', 'Wykryty błąd', 'Id (nie zmieniaj)', 'Pewność (1–3)', 'Tryb'],
+  'Zgłoszenia': ['Kod', 'Zadanie', 'Data', 'Odczucie', 'Powody', 'Notatka ucznia', 'Punkty', 'Maks.', 'Wykryty błąd', 'Omówione', 'Id (nie zmieniaj)'],
+  Zdarzenia: ['Kod', 'Rodzaj', 'Zadanie', 'Data', 'Typ zadania', 'Id (nie zmieniaj)'],
+  Pomoce: ['Kod', 'Data', 'Narzędzie', 'Czas (s)', 'Skąd', 'Zadanie', 'Id (nie zmieniaj)'],
+  Spotkania: ['Kod ucznia', 'Data', 'Godzina', 'Czas (min)', 'Rodzaj', 'Opłacone', 'Notatka', 'Nauczyciel (login)', 'Utworzono', 'Id (nie zmieniaj)', 'Status', 'Terminy', 'Uwaga ucznia', 'Odpowiedź ucznia'],
+  Ankieta: ['Miesiąc', 'Wersja ankiety', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'W1', 'W2', 'W3', 'Co pomaga', 'Co zmienić', 'Id (nie zmieniaj)'],
+  'Opowieści': ['Zadanie', 'Skrót opowieści (nie zmieniaj)', 'Sprawdzono'],
+};
+const TRYB: Record<string, string> = { a: 'arkusz po kolei', w: 'wybór ucznia', r: 'po opowieści' };
+const FEELS: Record<string, string> = { ok: 'Rozumiem', doubt: 'Mam wątpliwość', talk: 'Chcę omówić', slip: 'Rozumiem, pomyłka' };
+const PSRC: Record<string, 1> = { zadanie: 1, menu: 1, ciekawostka: 1 };
+const MST: Record<string, 1> = { 'pasuje': 1, 'nie pasuje': 1, 'do wyboru': 1, 'prośba': 1 };
+const DURS = [15, 30, 45, 60, 90];
+const ANKN = 13;
+const DEF = { nazwa: 'Q Matura', lekcja: '', pulaN: 8, google: false };
+const quiet = (f: string) => f === 'ok' || f === 'slip';
+
+export const ckey = (s: unknown) => String(s ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+export const tid = (s: unknown) => /^(P[PR]-\d{4}-\d{2}S?|ZB-P[PR])-\d+(\.\d+)?(-B\d?)?$/.test(String(s)) ? String(s) : '';
+const oid = (s: unknown) => /^[A-Z]{2}-\d{4}-[0-9P]{1,2}[SX]?-\d+(\.\d+)?(-B\d?)?$/.test(String(s)) ? String(s) : '';
+const num = (v: unknown, d = 0) => { const x = Number(v); return isFinite(x) ? x : d; };
+const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
+function newCode(): string { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let o = ''; for (let i = 0; i < 6; i++) o += a.charAt(rnd(a.length)); return o.slice(0, 3) + '-' + o.slice(3); }
+function newPin(): string { let p = ''; for (let i = 0; i < 6; i++) p += rnd(10); return p; }
+function rnd(n: number) { return crypto.getRandomValues(new Uint32Array(1))[0] % n; }
+function mid(): string { return 'M' + Date.now().toString(36) + rnd(1e4).toString(36); }
+function slug(s: string): string {
+  const m: Record<string, string> = { 'ą': 'a', 'ć': 'c', 'ę': 'e', 'ł': 'l', 'ń': 'n', 'ó': 'o', 'ś': 's', 'ź': 'z', 'ż': 'z' };
+  const w = String(s).toLowerCase().replace(/[ąćęłńóśźż]/g, (x) => m[x]).replace(/[^a-z ]/g, '').trim().split(/\s+/);
+  return (w.length > 1 ? w[0].charAt(0) + w[w.length - 1] : w[0] || 'nauczyciel').slice(0, 20);
+}
+const mst = (v: unknown) => { const s = String(v ?? '').trim().toLowerCase(); return MST[s] ? s : ''; };
+function slot(x: any): string {
+  const t = String(x ?? '').trim(), o = typeof x === 'object' && x ? x : { date: t.slice(0, 10), time: t.slice(11) };
+  const d = day(o.date), h = hhmm(o.time); return d ? d + (h ? ' ' + h : '') : '';
+}
+function opts(v: unknown): string[] {
+  const seen: Record<string, 1> = {};
+  return (Array.isArray(v) ? v : String(v ?? '').split(';')).map(slot).filter((x) => { if (!x || seen[x]) return false; seen[x] = 1; return true; }).slice(0, 3);
+}
+
+// ---------- konfiguracja ----------
+type Cfg = { title: string; lesson: string; poolN: number; google: boolean };
+async function cfg(sql: Sql): Promise<Cfg> {
+  const rows = await sql`select klucz, wartosc from wspolne.ustawienia where modul = ${M}`;
+  const c: O = { ...DEF }; rows.forEach((r: O) => { c[r.klucz] = r.wartosc; });
+  return { title: String(c.nazwa || DEF.nazwa), lesson: day(c.lekcja), poolN: clamp(num(c.pulaN, 8) || 8, 3, 20), google: !!c.google };
+}
+async function setCfg(sql: Sql, k: string, v: unknown) {
+  await sql`insert into wspolne.ustawienia (modul, klucz, wartosc) values (${M}, ${k}, ${sql.json(v as any)})
+    on conflict (modul, klucz) do update set wartosc = excluded.wartosc`;
+}
+async function tcfg(sql: Sql, login: string | null, c: Cfg): Promise<Cfg> {
+  if (!login) return c;
+  const [t] = await sql`select ustawienia from wspolne.prowadzacy where login = ${login} and rola = 'teacher'`;
+  const q = t?.ustawienia?.[M] || {}, o = { ...c };
+  if (day(q.lekcja)) o.lesson = day(q.lekcja);
+  if (num(q.pulaN)) o.poolN = clamp(num(q.pulaN), 3, 20);
+  return o;
+}
+
+// ---------- uczniowie ----------
+const UCOLS = 'kod, klucz, imie, poziom, tryb, aktywny, email, utworzono, ostatnio, data_lekcji::text as data_lekcji, pula, pula_od::text as pula_od, ustawienia, uwagi, nauczyciel, widzi_spotkania';
+async function userByKey(sql: Sql, key: string): Promise<O | undefined> {
+  const [u] = await sql.unsafe(`select ${UCOLS} from qmatura.uczniowie where klucz = $1`, [key]);
+  return u;
+}
+async function auth(sql: Sql, d: O): Promise<O> {
+  const key = ckey(d.code);
+  if (key.length < 6) return { error: 'Wpisz swój kod (6 znaków, np. ABC-123).' };
+  if (await peek(sql, 'qm_kod_blad') >= 30) return { error: 'Zbyt wiele błędnych kodów. Spróbuj za 10 minut.' };
+  const u = await userByKey(sql, key);
+  if (!u) { await bump(sql, 'qm_kod_blad', 600); return { error: 'Nie znam tego kodu. Sprawdź go albo zapytaj prowadzącego.' }; }
+  if (!u.aktywny) return { error: 'Twój dostęp jest wyłączony. Skontaktuj się z prowadzącym.' };
+  return u;
+}
+
+// Najnowsza samoocena każdego zadania (jak jeden wiersz na zadanie w karcie Zgłoszenia) z informacją o omówieniu.
+async function feels(sql: Sql, kod: string | null) {
+  return await sql`
+    select f.kod, f.zadanie, f.dzien::text as dzien, f.dane, f.uid, f.pierwszy,
+      exists (select 1 from qmatura.omowienia o where o.kod = f.kod and o.zadanie = f.zadanie and o.kiedy >= f.przyjeto) as omowione
+    from (select distinct on (kod, zadanie) kod, zadanie, dzien, dane, uid, przyjeto,
+            min(id) over (partition by kod, zadanie) as pierwszy
+          from qmatura.zdarzenia where rodzaj = 'feel' and (${kod}::text is null or kod = ${kod})
+          order by kod, zadanie, id desc) f
+    order by f.pierwszy`;
+}
+
+async function state(sql: Sql, u: O, c0: Cfg): Promise<O> {
+  const c = await tcfg(sql, u.nauczyciel, c0);
+  const ev = await sql`select rodzaj, zadanie, dzien::text as dzien, ts, dane from qmatura.zdarzenia
+    where kod = ${u.kod} and rodzaj in ('attempt', 'skip', 'early') order by ts nulls first, id`;
+  const attempts: O = {}, days: O = {}, skips: O[] = []; let early = 0;
+  for (const e of ev) {
+    const x = e.dane || {};
+    if (e.rodzaj === 'attempt') {
+      days[e.dzien] = 1;
+      (attempts[e.zadanie] = attempts[e.zadanie] || []).push({ p: num(x.p), d: e.dzien, ts: num(e.ts), dt: num(x.dt) || null, h: num(x.h), diag: x.diag || null, c: num(x.c), tr: TRYB[x.tr] ? x.tr : null });
+    } else if (e.rodzaj === 'skip') skips.push({ id: e.zadanie || '', d: e.dzien, typ: String(x.typ || '') });
+    else early++;
+  }
+  const feel: O = {};
+  for (const f of await feels(sql, u.kod)) {
+    const x = f.dane || {};
+    feel[f.zadanie] = { f: FEELS[x.f] ? x.f : 'doubt', r: x.r || [], note: x.note || '', p: num(x.p), pkt: num(x.pkt) || 1, diag: x.diag || null, done: f.omowione, d: f.dzien };
+  }
+  const lesson = u.data_lekcji || c.lesson;
+  return {
+    name: u.imie, code: u.kod, level: u.poziom, mode: u.tryb, attempts, feel, skips, early, days: Object.keys(days).filter(String),
+    lesson, poolN: c.poolN, pool: u.pula.length ? { ids: u.pula, since: u.pula_od || '', lesson } : null, settings: u.ustawienia || {},
+    last: stamp(u.ostatnio), mv: u.widzi_spotkania, meet: u.widzi_spotkania ? await smeets(sql, u) : [],
+  };
+}
+
+async function login(sql: Sql, d: O, c: Cfg) {
+  const u = await auth(sql, d); if (u.error) return { ok: 0, error: u.error };
+  return { ok: 1, today: today(), state: await state(sql, u, c) };
+}
+
+// Zapis zdarzeń z kolejki przeglądarki do dziennika. Każde ma własny uid, więc ponowne wysłanie paczki niczego nie dubluje.
+async function sync(sql: Sql, d: O) {
+  const u = await auth(sql, d); if (u.error) return { ok: 0, error: u.error, relogin: 1 };
+  const now = Date.now(), t0 = today(), rows: O[] = [];
+  for (const it of (Array.isArray(d.items) ? d.items : []).slice(0, 300)) {
+    if (!it || typeof it !== 'object') continue;
+    const uid = clean(it.uid, 40), id = tid(it.id), dz = day(it.d) || t0;
+    if (!uid) continue;
+    const row = (rodzaj: string, zadanie: string | null, dane: O, ts: number | null = null) => rows.push({ uid, kod: u.kod, rodzaj, zadanie, dzien: dz, ts, dane });
+    if (it.k === 'attempt' && id) {
+      row('attempt', id, { p: Math.max(0, num(it.p)), pkt: Math.max(1, num(it.pkt) || 1), dt: num(it.dt) || null, h: clamp(num(it.h), 0, 3), diag: clean(it.diag, 300) || null,
+        c: clamp(Math.round(num(it.c)), 0, 3) || null, tr: TRYB[String(it.tr)] ? String(it.tr) : null }, num(it.ts) || now);
+    } else if (it.k === 'feel' && id && FEELS[it.f]) {
+      row('feel', id, { f: it.f, r: (Array.isArray(it.r) ? it.r : []).map((x: unknown) => clean(x, 20)).filter(String), note: clean(it.note, 300), p: num(it.p), pkt: Math.max(1, num(it.pkt) || 1), diag: clean(it.diag, 300) || null });
+    } else if (it.k === 'skip' && id) row('skip', id, { typ: clean(it.typ, 20) });
+    else if (it.k === 'early') row('early', null, {});
+    else if (it.k === 'pom' && /^[a-z]{2,20}$/.test(String(it.t))) row('pom', id || null, { t: String(it.t), s: clamp(Math.round(num(it.s)), 1, 3600), src: PSRC[it.src] ? it.src : 'menu' });
+    else if (it.k === 'pool') row('pool', null, { ids: (Array.isArray(it.ids) ? it.ids : []).map(tid).filter(String).slice(0, 20), lesson: day(it.lesson) });
+    else if (it.k === 'settings') { const v = it.v && typeof it.v === 'object' ? it.v : {}; if (JSON.stringify(v).length <= 4000) row('settings', null, { v }); }
+  }
+  if (!rows.length) return { ok: 1, saved: 0 };
+  return await sql.begin(async (tx: any) => {
+    const ins = await tx`insert into qmatura.zdarzenia ${tx(rows.map((r) => ({ ...r, dane: tx.json(r.dane) })), 'uid', 'kod', 'rodzaj', 'zadanie', 'dzien', 'ts', 'dane')}
+      on conflict (kod, uid) do nothing returning id, rodzaj, dzien::text as dzien, dane`;
+    for (const r of [...ins].sort((a: O, b: O) => Number(a.id) - Number(b.id))) {
+      if (r.rodzaj === 'pool' && r.dane.ids.length) await tx`update qmatura.uczniowie set pula = ${tx.array(r.dane.ids)}::text[], pula_od = ${r.dzien}::date,
+        data_lekcji = coalesce(${r.dane.lesson || null}::date, data_lekcji) where kod = ${u.kod}`;
+      if (r.rodzaj === 'settings') await tx`update qmatura.uczniowie set ustawienia = ${tx.json(r.dane.v)} where kod = ${u.kod}`;
+    }
+    if (ins.length) await tx`update qmatura.uczniowie set ostatnio = now() where kod = ${u.kod}`;
+    return { ok: 1, saved: ins.length };
+  });
+}
+
+// ---------- prowadzący ----------
+type Me = { role: 'owner' | 'teacher'; login: string; name: string };
+async function who(sql: Sql, d: O): Promise<Me | { error: string }> {
+  if (await peek(sql, 'qm_pin_blad') >= 10) return { error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
+  const login = String(d.login ?? '').trim().toLowerCase(), pin = String(d.pin ?? '').trim();
+  const [t] = await sql`select login, rola, imie, pin_hash, aktywny from wspolne.prowadzacy where login = ${login}`;
+  if (!login && (!t || !t.pin_hash)) return { error: 'Nie ustawiono PIN-u prowadzącego.' };
+  if (t && await checkPin(pin, t.pin_hash)) {
+    if (t.rola === 'owner') return { role: 'owner', login: '', name: 'właściciel' };
+    if (!t.aktywny) return { error: 'Twoje konto jest wyłączone. Skontaktuj się z właścicielem Q Matura.' };
+    await sql`update wspolne.prowadzacy set ostatnio = now() where login = ${login}`;
+    return { role: 'teacher', login: t.login, name: t.imie };
+  }
+  await bump(sql, 'qm_pin_blad', 600); return { error: 'pin' };
+}
+const mine = (me: Me, u: O) => me.role === 'owner' || u.nauczyciel === me.login;
+async function myUser(sql: Sql, me: Me, code: unknown): Promise<O | null> {
+  const u = await userByKey(sql, ckey(code)); return u && mine(me, u) ? u : null;
+}
+async function roster(sql: Sql, c: Cfg, me: Me) {
+  const us = await sql.unsafe(`select ${UCOLS} from qmatura.uczniowie where $1::text is null or nauczyciel = $1 order by utworzono, kod`, [me.role === 'owner' ? null : me.login]);
+  const n: O = {}, f: O = {};
+  (await sql`select kod, count(*)::int as n from qmatura.zdarzenia where rodzaj = 'attempt' group by kod`).forEach((r: O) => { n[r.kod] = r.n; });
+  (await feels(sql, null)).forEach((r: O) => { if (!quiet(r.dane?.f) && !r.omowione) f[r.kod] = (f[r.kod] || 0) + 1; });
+  const tc: O = {};
+  const out = [];
+  for (const u of us) {
+    const k = u.nauczyciel || ''; if (!(k in tc)) tc[k] = await tcfg(sql, u.nauczyciel, c);
+    out.push({ code: u.kod, name: u.imie, level: u.poziom, mode: u.tryb, on: u.aktywny, last: stamp(u.ostatnio), attempts: n[u.kod] || 0, open: f[u.kod] || 0,
+      lesson: u.data_lekcji || tc[k].lesson, note: u.uwagi, teacher: u.nauczyciel || '', mv: u.widzi_spotkania });
+  }
+  return out;
+}
+async function tlist(sql: Sql) {
+  return (await sql`select login, imie, aktywny, email, utworzono, ostatnio from wspolne.prowadzacy where rola = 'teacher' order by utworzono, login`)
+    .map((t: O) => ({ login: t.login, name: t.imie, on: t.aktywny, email: t.email, created: stamp(t.utworzono), last: stamp(t.ostatnio) }));
+}
+
+// Statystyki dla właściciela: surowe sumy (zadanie × nauczyciel, tydzień × nauczyciel, powody zgłoszeń, animacje).
+async function stats(sql: Sql) {
+  const T: O = {}, byKod: O = {};
+  for (const u of await sql`select kod, poziom, nauczyciel from qmatura.uczniowie`) {
+    const t = u.nauczyciel || ''; byKod[u.kod] = t;
+    T[t] = T[t] || { students: 0, active7: 0, attempts: 0, a7: 0, a30: 0, got: 0, max: 0, hints: 0, open: 0, levels: { PP: 0, PR: 0 } };
+    T[t].students++; T[t].levels[u.poziom]++;
+  }
+  const td = today(), back = (k: number) => new Date(Date.parse(td + 'T12:00:00Z') - k * 864e5).toISOString().slice(0, 10), d7 = back(7), d30 = back(30);
+  const wk = (d: string) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
+  const tasks: O = {}, weeks: O = {}, last: O = {};
+  for (const r of await sql`select kod, zadanie, dzien::text as dzien, dane from qmatura.zdarzenia where rodzaj = 'attempt'`) {
+    if (!(r.kod in byKod)) continue;
+    const t = byKod[r.kod], g = T[t], p = num(r.dane.p), m = Math.max(1, num(r.dane.pkt) || 1);
+    g.attempts++; g.got += p; g.max += m; if (num(r.dane.h) > 0) g.hints++;
+    if (r.dzien >= d7) { g.a7++; last[r.kod] = 1; } if (r.dzien >= d30) g.a30++;
+    const k = r.zadanie + '|' + t; tasks[k] = tasks[k] || [0, 0, 0]; tasks[k][0]++; tasks[k][1] += p; tasks[k][2] += m;
+    const w = wk(r.dzien) + '|' + t; weeks[w] = (weeks[w] || 0) + 1;
+  }
+  Object.keys(last).forEach((k) => { T[byKod[k]].active7++; });
+  const reasons: O = {};
+  for (const r of await feels(sql, null)) {
+    if (!(r.kod in byKod) || r.dane.f === 'ok') continue; const t = byKod[r.kod];
+    if (r.dane.f === 'slip') { T[t].slips = (T[t].slips || 0) + 1; continue; }
+    if (!r.omowione) T[t].open++;
+    (r.dane.r || []).forEach((x: string) => { const k = x + '|' + t; reasons[k] = (reasons[k] || 0) + 1; });
+  }
+  const pom: O = {}, pst: O = {};
+  for (const r of await sql`select kod, dzien::text as dzien, dane from qmatura.zdarzenia where rodzaj = 'pom' order by id`) {
+    if (!(r.kod in byKod)) continue;
+    const k = r.dane.t + '|' + byKod[r.kod], src = PSRC[r.dane.src] ? r.dane.src : 'menu';
+    const o = pom[k] = pom[k] || { n: 0, s: 0, st: 0, zadanie: 0, menu: 0, ciekawostka: 0, d7: 0 };
+    o.n++; o.s += num(r.dane.s); o[src]++; if (r.dzien >= d7) o.d7++;
+    if (!pst[k + '|' + r.kod]) { pst[k + '|' + r.kod] = 1; o.st++; }
+  }
+  return { teachers: T, tasks, weeks, reasons, pom, names: await tlist(sql), today: td };
+}
+
+// ---------- spotkania ----------
+const MCOLS = `id, kod, dzien::text as dzien, godzina, minuty, rodzaj, oplacone, notatka, nauczyciel, status, terminy, uwaga, odpowiedz`;
+const byTime = (a: O, b: O) => (a.date + a.time) < (b.date + b.time) ? -1 : 1;
+async function meets(sql: Sql, me: Me) {
+  const rows = await sql.unsafe(`select ${MCOLS.split(', ').map((c) => 's.' + c).join(', ')}, u.imie from qmatura.spotkania s join qmatura.uczniowie u using (kod)
+    where $1::text is null or u.nauczyciel = $1`, [me.role === 'owner' ? null : me.login]);
+  return rows.map((r: O) => ({ id: r.id, code: r.kod, name: r.imie, date: r.dzien, time: r.godzina, dur: r.minuty, kind: r.rodzaj, paid: r.oplacone, note: r.notatka,
+    teacher: r.nauczyciel, st: r.status, opts: r.terminy, snote: r.uwaga, sat: stamp(r.odpowiedz) })).sort(byTime);
+}
+// spotkania widoczne dla ucznia: od dziś w przód oraz otwarte prośby; bez płatności i notatek prowadzącego
+async function smeets(sql: Sql, u: O) {
+  const rows = await sql.unsafe(`select ${MCOLS} from qmatura.spotkania where kod = $1 and (dzien >= $2::date or status in ('prośba', 'nie pasuje'))`, [u.kod, today()]);
+  return rows.map((r: O) => ({ id: r.id, date: r.dzien, time: r.godzina, dur: r.minuty, kind: r.rodzaj, st: r.status, opts: r.terminy, snote: r.uwaga })).sort(byTime);
+}
+async function smeet(sql: Sql, d: O) {
+  const u = await auth(sql, d); if (u.error) return { ok: 0, error: u.error };
+  if (!u.widzi_spotkania) return { ok: 0, error: 'Spotkania ustala z Tobą prowadzący.' };
+  const op = String(d.op || ''), note = clean(d.note, 300);
+  if (op === 'ask') {
+    const o = opts(d.opts); if (!o.length) return { ok: 0, error: 'Podaj przynajmniej jeden termin.' };
+    if ((await smeets(sql, u)).filter((m: O) => m.st === 'prośba').length >= 2) return { ok: 0, error: 'Masz już dwie prośby czekające na odpowiedź.' };
+    const [prev] = await sql`select minuty from qmatura.spotkania where kod = ${u.kod} order by utworzono desc limit 1`;
+    await sql`insert into qmatura.spotkania (id, kod, dzien, godzina, minuty, rodzaj, nauczyciel, status, terminy, uwaga, odpowiedz)
+      values (${mid()}, ${u.kod}, ${o[0].slice(0, 10)}, ${o[0].slice(11)}, ${prev ? prev.minuty : 60}, ${u.tryb === 'konsultacje' ? 'konsultacje' : 'spotkanie'},
+        ${u.nauczyciel || ''}, 'prośba', ${sql.array(o)}::text[], ${note}, now())`;
+    return { ok: 1, meet: await smeets(sql, u) };
+  }
+  const [r] = await sql.unsafe(`select ${MCOLS} from qmatura.spotkania where kod = $1 and id = $2`, [u.kod, String(d.id ?? '')]);
+  if (!r) return { ok: 0, error: 'Nie ma takiego spotkania.' };
+  if (op === 'ok') await sql`update qmatura.spotkania set status = 'pasuje', terminy = '{}', uwaga = ${note}, odpowiedz = now() where id = ${r.id}`;
+  else if (op === 'pick') {
+    const all = [slot({ date: r.dzien, time: r.godzina })].concat(r.status === 'do wyboru' ? r.terminy : []), p = slot(d.slot);
+    if (all.indexOf(p) < 0) return { ok: 0, error: 'Tego terminu nie ma na liście.' };
+    await sql`update qmatura.spotkania set dzien = ${p.slice(0, 10)}, godzina = ${p.slice(11)}, status = 'pasuje', terminy = '{}', uwaga = ${note}, odpowiedz = now() where id = ${r.id}`;
+  } else if (op === 'no') {
+    const o2 = opts(d.opts); if (!o2.length && !note) return { ok: 0, error: 'Podaj termin, który Ci pasuje, albo napisz kilka słów.' };
+    await sql`update qmatura.spotkania set status = 'nie pasuje', terminy = ${sql.array(o2)}::text[], uwaga = ${note}, odpowiedz = now() where id = ${r.id}`;
+  } else if (op === 'cancel' && r.status === 'prośba') await sql`delete from qmatura.spotkania where id = ${r.id}`;
+  else return { ok: 0, error: 'Nieznana operacja.' };
+  return { ok: 1, meet: await smeets(sql, u) };
+}
+
+// ---------- panel prowadzącego ----------
+async function admin(sql: Sql, d: O, c: Cfg) {
+  const me0 = await who(sql, d); if ('error' in me0) return { ok: 0, error: me0.error };
+  const me = me0, op = String(d.op || ''), owner = me.role === 'owner';
+  if (op === 'load') { const cc = await tcfg(sql, me.login || null, c); return { ok: 1, title: c.title, lesson: cc.lesson, poolN: cc.poolN, students: await roster(sql, c, me), me, teachers: owner ? await tlist(sql) : [], meetings: await meets(sql, me) }; }
+  if (op === 'meetings') return { ok: 1, meetings: await meets(sql, me) };
+  if (op === 'student') {
+    const u = await myUser(sql, me, d.code); if (!u) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
+    await log(sql, M, me.login, 'raport ucznia', u.kod);
+    const pom = (await sql`select dzien::text as dzien, zadanie, dane from qmatura.zdarzenia where kod = ${u.kod} and rodzaj = 'pom' order by id`)
+      .map((r: O) => ({ t: r.dane.t, d: r.dzien, s: num(r.dane.s), src: r.dane.src, id: r.zadanie || '' }));
+    return { ok: 1, today: today(), state: await state(sql, u, c), pom };
+  }
+  if (op === 'stats') return owner ? { ok: 1, stats: await stats(sql) } : { ok: 0, error: 'Statystyki zbiorcze widzi tylko właściciel.' };
+  if (op === 'survey') return owner ? { ok: 1, survey: await surveyStats(sql) } : { ok: 0, error: 'Wyniki ankiety widzi tylko właściciel.' };
+  if (op === 'opowLoad') {
+    if (!owner) return { ok: 0, error: 'Korektę opowieści prowadzi tylko właściciel.' };
+    const rev: O = {}; (await sql`select zadanie, skrot, sprawdzono::text as d from qmatura.opowiesci_korekta`).forEach((r: O) => { rev[r.zadanie] = { h: r.skrot, d: r.d }; });
+    return { ok: 1, rev };
+  }
+  if (op === 'opowSet') {
+    if (!owner) return { ok: 0, error: 'Korektę opowieści prowadzi tylko właściciel.' };
+    const id = oid(d.id), hh = String(d.h || '').replace(/[^a-z0-9]/g, '').slice(0, 12);
+    if (!id || (d.on && !hh)) return { ok: 0, error: 'Nieprawidłowe zadanie.' };
+    if (d.on) await sql`insert into qmatura.opowiesci_korekta values (${id}, ${hh}, ${today()}) on conflict (zadanie) do update set skrot = excluded.skrot, sprawdzono = excluded.sprawdzono`;
+    else await sql`delete from qmatura.opowiesci_korekta where zadanie = ${id}`;
+    return { ok: 1, id, on: d.on ? 1 : 0, h: d.on ? hh : '', d: d.on ? today() : '' };
+  }
+  if (op === 'add') {
+    const name = clean(d.name, 60); if (name.length < 2) return { ok: 0, error: 'Podaj imię ucznia.' };
+    const t = owner ? clean(d.teacher, 40).toLowerCase() || null : me.login;
+    for (let i = 0; i < 20; i++) {
+      const code = newCode();
+      const ins = await sql`insert into qmatura.uczniowie (kod, klucz, imie, poziom, tryb, nauczyciel)
+        select ${code}, ${ckey(code)}, ${name}, ${d.level === 'PR' ? 'PR' : 'PP'}, ${d.mode === 'konsultacje' ? 'konsultacje' : 'kurs'},
+          (select login from wspolne.prowadzacy where login = ${t} and rola = 'teacher')
+        on conflict do nothing returning kod`;
+      if (ins.length) { await log(sql, M, me.login, 'dodanie ucznia', code); return { ok: 1, code, students: await roster(sql, c, me) }; }
+    }
+    return { ok: 0, error: 'Nie udało się nadać kodu. Spróbuj ponownie.' };
+  }
+  if (op === 'set') {
+    const u = await myUser(sql, me, d.code); if (!u) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
+    const s: O = {};
+    if (d.name !== undefined) s.imie = clean(d.name, 60);
+    if (d.level !== undefined) s.poziom = d.level === 'PR' ? 'PR' : 'PP';
+    if (d.mode !== undefined) s.tryb = d.mode === 'konsultacje' ? 'konsultacje' : 'kurs';
+    if (d.on !== undefined) s.aktywny = !!d.on;
+    if (d.lesson !== undefined) s.data_lekcji = day(d.lesson) || null;
+    if (d.pool !== undefined) { s.pula = (Array.isArray(d.pool) ? d.pool : []).map(tid).filter(String).slice(0, 20); s.pula_od = today(); }
+    if (d.note !== undefined) s.uwagi = String(d.note).slice(0, 1000);
+    if (d.mv !== undefined) s.widzi_spotkania = !!d.mv;
+    if (d.teacher !== undefined && owner) {
+      const t = clean(d.teacher, 40).toLowerCase();
+      const [x] = t ? await sql`select login from wspolne.prowadzacy where login = ${t} and rola = 'teacher'` : [];
+      s.nauczyciel = x ? x.login : null;
+    }
+    if (Object.keys(s).length) { await sql`update qmatura.uczniowie set ${sql(s)} where kod = ${u.kod}`; await log(sql, M, me.login, 'zmiana ucznia', u.kod + ': ' + Object.keys(s).join(',')); }
+    return { ok: 1, students: await roster(sql, c, me) };
+  }
+  if (op === 'defaults') {
+    if (!owner) {
+      const q: O = {};
+      if (d.lesson !== undefined) q.lekcja = day(d.lesson);
+      if (d.poolN !== undefined) q.pulaN = clamp(num(d.poolN) || 8, 3, 20);
+      await sql`update wspolne.prowadzacy set ustawienia = jsonb_set(ustawienia, '{qmatura}', coalesce(ustawienia->'qmatura', '{}'::jsonb) || ${sql.json(q)}) where login = ${me.login}`;
+      const ct = await tcfg(sql, me.login, c); return { ok: 1, lesson: ct.lesson, poolN: ct.poolN, students: await roster(sql, c, me) };
+    }
+    if (d.lesson !== undefined) await setCfg(sql, 'lekcja', day(d.lesson));
+    if (d.poolN !== undefined) await setCfg(sql, 'pulaN', clamp(num(d.poolN) || 8, 3, 20));
+    const c2 = await cfg(sql); return { ok: 1, lesson: c2.lesson, poolN: c2.poolN, students: await roster(sql, c2, me) };
+  }
+  if (op === 'addTeacher' && owner) {
+    const nm = clean(d.name, 60); if (nm.length < 3) return { ok: 0, error: 'Podaj imię i nazwisko nauczyciela.' };
+    const have: O = {}; (await sql`select login from wspolne.prowadzacy`).forEach((x: O) => { have[x.login] = 1; });
+    const base = slug(nm); let lg = base, i = 2; while (have[lg]) lg = base + (i++);
+    const pin = newPin();
+    await sql`insert into wspolne.prowadzacy (login, rola, imie, pin_hash, email) values (${lg}, 'teacher', ${nm}, ${await hashPin(pin)}, ${clean(d.email, 120)})`;
+    await log(sql, M, me.login, 'nowe konto nauczyciela', lg);
+    return { ok: 1, login: lg, pin, teachers: await tlist(sql) };
+  }
+  if (op === 'setTeacher' && owner) {
+    const tl = String(d.tlogin || '').toLowerCase();
+    const [tt] = await sql`select login from wspolne.prowadzacy where login = ${tl} and rola = 'teacher'`; if (!tt) return { ok: 0, error: 'Nie ma takiego nauczyciela.' };
+    const res: O = { ok: 1 };
+    if (d.on !== undefined) await sql`update wspolne.prowadzacy set aktywny = ${!!d.on} where login = ${tl}`;
+    if (d.newPin) { res.pin = newPin(); await sql`update wspolne.prowadzacy set pin_hash = ${await hashPin(res.pin)} where login = ${tl}`; }
+    await log(sql, M, me.login, 'zmiana konta nauczyciela', tl);
+    res.teachers = await tlist(sql); return res;
+  }
+  if (op === 'setPin' && owner) {   // zmiana PIN-u właściciela (nowy: co najmniej 8 cyfr)
+    const np = String(d.newPin ?? '').trim(); if (!/^\d{8,20}$/.test(np)) return { ok: 0, error: 'Nowy PIN: od 8 do 20 cyfr.' };
+    await sql`update wspolne.prowadzacy set pin_hash = ${await hashPin(np)} where rola = 'owner'`;
+    await log(sql, M, '', 'zmiana PIN-u właściciela'); return { ok: 1 };
+  }
+  if (op === 'meetAdd') {
+    const um = await myUser(sql, me, d.code); if (!um) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
+    const md = day(d.date); if (!md) return { ok: 0, error: 'Podaj datę spotkania.' };
+    const dur = Number(d.dur); if (DURS.indexOf(dur) < 0) return { ok: 0, error: 'Czas spotkania: 15, 30, 45, 60 albo 90 minut.' };
+    const id = mid(), mo = opts(d.opts).filter((x) => x !== slot({ date: md, time: d.time }));
+    await sql`insert into qmatura.spotkania (id, kod, dzien, godzina, minuty, rodzaj, oplacone, notatka, nauczyciel, status, terminy)
+      values (${id}, ${um.kod}, ${md}, ${hhmm(d.time)}, ${dur}, ${d.kind === 'konsultacje' ? 'konsultacje' : 'spotkanie'}, ${!!d.paid}, ${clean(d.note, 300)},
+        ${um.nauczyciel || ''}, ${mo.length ? 'do wyboru' : ''}, ${sql.array(mo)}::text[])`;
+    return { ok: 1, id, meetings: await meets(sql, me) };
+  }
+  if (op === 'meetSet') {
+    const [r] = await sql.unsafe(`select ${MCOLS} from qmatura.spotkania where id = $1`, [String(d.id ?? '')]);
+    const uo = r && await userByKey(sql, ckey(r.kod));
+    if (!r || !uo || !mine(me, uo)) return { ok: 0, error: 'Nie ma takiego spotkania.' };
+    if (d.del) await sql`delete from qmatura.spotkania where id = ${r.id}`;
+    else {
+      const s: O = {};
+      if (d.paid !== undefined) s.oplacone = !!d.paid;
+      if (d.date !== undefined && day(d.date)) s.dzien = day(d.date);
+      if (d.time !== undefined) s.godzina = hhmm(d.time);
+      if (d.dur !== undefined && DURS.indexOf(Number(d.dur)) >= 0) s.minuty = Number(d.dur);
+      if (d.note !== undefined) s.notatka = clean(d.note, 300);
+      let clear = !!d.clearSt;
+      if (d.accept !== undefined) { const ac = slot(d.accept); if (ac) { s.dzien = ac.slice(0, 10); s.godzina = ac.slice(11); clear = true; } }
+      if (clear || (d.date !== undefined && r.status !== 'do wyboru')) { s.status = ''; s.terminy = sql.array([]); }
+      if (Object.keys(s).length) await sql`update qmatura.spotkania set ${sql(s)} where id = ${r.id}`;
+    }
+    return { ok: 1, meetings: await meets(sql, me) };
+  }
+  if (op === 'discussed') {
+    const ud = await myUser(sql, me, d.code); if (!ud) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
+    const ids = (Array.isArray(d.ids) ? d.ids : []).map(tid).filter(String);
+    const have = (await feels(sql, ud.kod)).filter((f: O) => ids.indexOf(f.zadanie) >= 0);
+    for (const f of have) await sql`insert into qmatura.omowienia (kod, zadanie) values (${ud.kod}, ${f.zadanie}) on conflict (kod, zadanie) do update set kiedy = now()`;
+    return { ok: 1, marked: have.length };
+  }
+  // Usunięcie ucznia (prawo do usunięcia danych): uczeń i cały jego dziennik zdarzeń, omówienia i spotkania (kaskadowo).
+  // Ankieta jest anonimowa i zostaje. Dane znikają też z kopii zapasowych Supabase po upływie ich okresu (7 dni).
+  if (op === 'delStudent') {
+    const ux = await myUser(sql, me, d.code); if (!ux) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
+    if (ckey(d.confirm) !== ux.klucz) return { ok: 0, error: 'Aby usunąć ucznia, wpisz jego kod.' };
+    const [n] = await sql`select
+      count(*) filter (where rodzaj = 'attempt')::int as a, count(distinct zadanie) filter (where rodzaj = 'feel')::int as f,
+      count(*) filter (where rodzaj in ('skip', 'early'))::int as e, count(*) filter (where rodzaj = 'pom')::int as p
+      from qmatura.zdarzenia where kod = ${ux.kod}`;
+    const [m] = await sql`select count(*)::int as n from qmatura.spotkania where kod = ${ux.kod}`;
+    await sql`delete from qmatura.uczniowie where kod = ${ux.kod}`;
+    await log(sql, M, me.login, 'usunięcie ucznia', ux.kod);
+    return { ok: 1, removed: { 'Próby': n.a, 'Zgłoszenia': n.f, Zdarzenia: n.e, Pomoce: n.p, Spotkania: m.n }, students: await roster(sql, c, me), meetings: await meets(sql, me) };
+  }
+  // Eksport danych jednego ucznia (prawo dostępu do danych): wszystko, co serwer o nim wie.
+  if (op === 'exportStudent') {
+    const ux = await myUser(sql, me, d.code); if (!ux) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
+    await log(sql, M, me.login, 'eksport danych ucznia', ux.kod);
+    const ev = await sql`select rodzaj, zadanie, dzien::text as dzien, ts, dane, przyjeto from qmatura.zdarzenia where kod = ${ux.kod} order by id`;
+    const sp = await sql.unsafe(`select ${MCOLS} from qmatura.spotkania where kod = $1`, [ux.kod]);
+    return { ok: 1, student: ux, events: ev, meetings: sp };
+  }
+  return { ok: 0, error: 'Nieznana operacja' };
+}
+
+// ---------- ankieta ----------
+async function hsh(s: string) { return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))))).slice(0, 16); }
+async function survey(sql: Sql, d: O) {
+  const u = await auth(sql, d); if (u.error) return { ok: 0, error: u.error };
+  const a = (Array.isArray(d.a) ? d.a : []).slice(0, ANKN).map((x: unknown) => Math.round(Number(x)));
+  if (a.length !== ANKN || a.some((x: number) => !(x >= 1 && x <= 5))) return { ok: 0, error: 'Zaznacz odpowiedź przy każdym stwierdzeniu.' };
+  if (await peek(sql, 'qm_ankieta_' + Math.floor(Date.now() / 3600000)) >= 40) return { ok: 0, error: 'Teraz wpływa wiele ankiet. Spróbuj za godzinę.' };
+  const m = today().slice(0, 7), me = await hsh('ank|' + u.klucz + '|' + m);
+  return await sql.begin(async (tx: any) => {
+    const ins = await tx`insert into qmatura.ankieta_skroty values (${me}, ${m}) on conflict do nothing returning skrot`;
+    if (!ins.length) return { ok: 1, again: 1 };
+    await tx`insert into qmatura.ankieta (miesiac, wersja, odp, co_pomaga, co_zmienic) values (${m}, ${clean(d.v, 5)}, ${tx.array(a)}::smallint[], ${clean(d.t1, 500)}, ${clean(d.t2, 500)})`;
+    await bump(tx, 'qm_ankieta_' + Math.floor(Date.now() / 3600000), 3600);
+    return { ok: 1 };
+  });
+}
+async function surveyStats(sql: Sql) {
+  const rows = await sql`select miesiac, odp, co_pomaga, co_zmienic from qmatura.ankieta order by random()`, n = rows.length;
+  if (n < 3) return { n };
+  const mean: number[] = [], sus: number[] = [], plus: string[] = [], minus: string[] = [], months: O = {};
+  for (let j = 0; j < ANKN; j++) mean.push(rows.reduce((t: number, r: O) => t + (Number(r.odp[j]) || 0), 0) / n);
+  for (const r of rows) {
+    let x = 0; for (let j = 0; j < 10; j++) { const v = Number(r.odp[j]) || 3; x += j % 2 === 0 ? v - 1 : 5 - v; } sus.push(x * 2.5);
+    months[r.miesiac] = (months[r.miesiac] || 0) + 1;
+    if (r.co_pomaga.trim()) plus.push(r.co_pomaga.trim()); if (r.co_zmienic.trim()) minus.push(r.co_zmienic.trim());
+  }
+  return { n, mean, sus: sus.sort((a, b) => a - b), months, plus, minus };
+}
+
+// ---------- import z arkusza i eksport do arkusza ----------
+// Import przyjmuje karty arkusza Q Matury (wiersze z nagłówkiem) i wpisuje je do pustej bazy. Daty z Apps Script
+// przychodzą jako tekst w strefie Warszawy („RRRR-MM-DD GG:MM:SS”), PIN-y są od razu haszowane.
+const ts = (v: unknown) => { const s = String(v ?? '').replace(/^'/, '').trim(); return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.replace('T', ' ').slice(0, 19) : null; };
+const yes = (v: unknown) => String(v ?? '').toUpperCase() === 'TAK';
+export async function importSheets(sql: Sql, sh: O, force = false) {
+  const rows = (n: string) => (Array.isArray(sh[n]) ? sh[n].slice(1) : []) as unknown[][];
+  return await sql.begin(async (tx: any) => {
+    const [cnt] = await tx`select count(*)::int as n from qmatura.uczniowie`;
+    if (cnt.n && !force) return { ok: 0, error: 'Baza Q Matury nie jest pusta. Import przerwany.' };
+    if (force) await tx`truncate qmatura.zdarzenia, qmatura.omowienia, qmatura.spotkania, qmatura.ankieta, qmatura.ankieta_skroty, qmatura.opowiesci_korekta, qmatura.uczniowie, wspolne.prowadzacy cascade`;
+    const set: O = {}; rows('Sterowanie').forEach((r) => { if (r[0] !== '' && r[0] != null) set[String(r[0]).trim()] = r[1]; });
+    await setCfg(tx, 'nazwa', String(set['Nazwa'] || DEF.nazwa));
+    await setCfg(tx, 'lekcja', day(set['Data najbliższej lekcji (domyślna)']));
+    await setCfg(tx, 'pulaN', clamp(num(set['Liczba zadań w puli tygodnia'], 8) || 8, 3, 20));
+    await setCfg(tx, 'google', String(set['Logowanie Google']) === 'Włączone');
+    const opin = String(set['PIN prowadzącego'] ?? '').replace(/^'/, '').trim();
+    await tx`insert into wspolne.prowadzacy (login, rola, imie, pin_hash) values ('', 'owner', 'właściciel', ${opin ? await hashPin(opin) : ''})
+      on conflict (login) do update set pin_hash = excluded.pin_hash`;
+    const n: O = {};
+    for (const r of rows('Nauczyciele')) {
+      const lg = String(r[0] ?? '').trim().toLowerCase(); if (!lg) continue;
+      const pin = String(r[2] ?? '').replace(/^'/, '').trim();
+      await tx`insert into wspolne.prowadzacy (login, rola, imie, pin_hash, aktywny, email, utworzono, ostatnio, uwagi, ustawienia)
+        values (${lg}, 'teacher', ${clean(r[1], 60)}, ${pin ? await hashPin(pin) : ''}, ${String(r[3]).toUpperCase() !== 'NIE'}, ${clean(r[4], 120)},
+          coalesce(${ts(r[5])}::timestamp at time zone 'Europe/Warsaw', now()), ${ts(r[6])}::timestamp at time zone 'Europe/Warsaw', ${String(r[9] ?? '')},
+          ${tx.json({ [M]: { lekcja: day(r[7]), pulaN: num(r[8]) || null } })})`;
+      n.Nauczyciele = (n.Nauczyciele || 0) + 1;
+    }
+    const kody: O = {};
+    for (const r of rows('Uczniowie')) {
+      const key = ckey(r[0]); if (!key) continue;
+      let st = {}; try { st = JSON.parse(String(r[11] || '{}')); } catch { st = {}; }
+      const t = String(r[13] ?? '').trim().toLowerCase();
+      const ins = await tx`insert into qmatura.uczniowie (kod, klucz, imie, poziom, tryb, aktywny, email, utworzono, ostatnio, data_lekcji, pula, pula_od, ustawienia, uwagi, nauczyciel, widzi_spotkania)
+        values (${String(r[0]).trim()}, ${key}, ${clean(r[1], 60)}, ${String(r[2]).toUpperCase() === 'PR' ? 'PR' : 'PP'}, ${String(r[3]).toLowerCase().startsWith('konsult') ? 'konsultacje' : 'kurs'},
+          ${String(r[4]).toUpperCase() !== 'NIE'}, ${clean(r[5], 120)}, coalesce(${ts(r[6])}::timestamp at time zone 'Europe/Warsaw', now()),
+          ${ts(r[7])}::timestamp at time zone 'Europe/Warsaw', ${day(r[8]) || null}, ${tx.array(String(r[9] ?? '').split(/[;,\s]+/).filter(tid))}::text[], ${day(r[10]) || null},
+          ${tx.json(st)}, ${String(r[12] ?? '')}, (select login from wspolne.prowadzacy where login = ${t} and rola = 'teacher'), ${yes(r[14])})
+        on conflict do nothing returning kod`;
+      if (ins.length) { kody[key] = ins[0].kod; n.Uczniowie = (n.Uczniowie || 0) + 1; }
+    }
+    const ev: O[] = [], disc: O[] = [];
+    const uidOf = (v: unknown, s: string, i: number) => clean(v, 40) || `imp-${s}-${i}`;
+    rows('Próby').forEach((r, i) => {
+      const k = kody[ckey(r[0])], id = tid(r[1]); if (!k || !id) return;
+      const tr = Object.keys(TRYB).find((x) => TRYB[x] === r[11]) || null;
+      ev.push({ uid: uidOf(r[9], 'a', i), kod: k, rodzaj: 'attempt', zadanie: id, dzien: day(r[2]) || today(), ts: num(r[3]) || null,
+        dane: { p: num(r[4]), pkt: Math.max(1, num(r[5]) || 1), dt: num(r[6]) || null, h: num(r[7]), diag: String(r[8] || '') || null, c: num(r[10]) || null, tr } });
+    });
+    rows('Zgłoszenia').forEach((r, i) => {
+      const k = kody[ckey(r[0])], id = tid(r[1]); if (!k || !id) return;
+      const f = Object.keys(FEELS).find((x) => FEELS[x] === r[3]) || 'doubt';
+      ev.push({ uid: uidOf(r[10], 'f', i), kod: k, rodzaj: 'feel', zadanie: id, dzien: day(r[2]) || today(), ts: null,
+        dane: { f, r: String(r[4] || '').split(';').map((x) => x.trim()).filter(String), note: String(r[5] || ''), p: num(r[6]), pkt: num(r[7]) || 1, diag: String(r[8] || '') || null } });
+      if (yes(r[9])) disc.push({ kod: k, zadanie: id });
+    });
+    rows('Zdarzenia').forEach((r, i) => {
+      const k = kody[ckey(r[0])]; if (!k) return;
+      if (r[1] === 'pominięcie' && tid(r[2])) ev.push({ uid: uidOf(r[5], 'e', i), kod: k, rodzaj: 'skip', zadanie: tid(r[2]), dzien: day(r[3]) || today(), ts: null, dane: { typ: String(r[4] || '') } });
+      else if (r[1] === 'przerwana sesja') ev.push({ uid: uidOf(r[5], 'e', i), kod: k, rodzaj: 'early', zadanie: null, dzien: day(r[3]) || today(), ts: null, dane: {} });
+    });
+    rows('Pomoce').forEach((r, i) => {
+      const k = kody[ckey(r[0])]; if (!k || !/^[a-z]{2,20}$/.test(String(r[2]))) return;
+      ev.push({ uid: uidOf(r[6], 'p', i), kod: k, rodzaj: 'pom', zadanie: tid(r[5]) || null, dzien: day(r[1]) || today(), ts: null,
+        dane: { t: String(r[2]), s: num(r[3]), src: PSRC[String(r[4])] ? String(r[4]) : 'menu' } });
+    });
+    for (let i = 0; i < ev.length; i += 500) {
+      const part = ev.slice(i, i + 500).map((r) => ({ ...r, dane: tx.json(r.dane) }));
+      await tx`insert into qmatura.zdarzenia ${tx(part, 'uid', 'kod', 'rodzaj', 'zadanie', 'dzien', 'ts', 'dane')} on conflict (kod, uid) do nothing`;
+    }
+    n.zdarzenia = ev.length;
+    for (const x of disc) await tx`insert into qmatura.omowienia (kod, zadanie) values (${x.kod}, ${x.zadanie}) on conflict do nothing`;
+    for (const r of rows('Spotkania')) {
+      const k = kody[ckey(r[0])], dz = day(r[1]); if (!k || !r[9] || !dz) continue;
+      await tx`insert into qmatura.spotkania (id, kod, dzien, godzina, minuty, rodzaj, oplacone, notatka, nauczyciel, utworzono, status, terminy, uwaga, odpowiedz)
+        values (${String(r[9])}, ${k}, ${dz}, ${hhmm(r[2])}, ${DURS.indexOf(num(r[3])) >= 0 ? num(r[3]) : 60}, ${r[4] === 'konsultacje' ? 'konsultacje' : 'spotkanie'}, ${yes(r[5])},
+          ${String(r[6] ?? '')}, ${String(r[7] ?? '')}, coalesce(${ts(r[8])}::timestamp at time zone 'Europe/Warsaw', now()), ${mst(r[10])}, ${tx.array(opts(r[11]))}::text[],
+          ${String(r[12] ?? '')}, ${ts(r[13])}::timestamp at time zone 'Europe/Warsaw') on conflict do nothing`;
+      n.Spotkania = (n.Spotkania || 0) + 1;
+    }
+    for (const r of rows('Ankieta')) {
+      const odp = r.slice(2, 2 + ANKN).map((x) => Math.round(Number(x)));
+      if (odp.length !== ANKN || odp.some((x) => !(x >= 1 && x <= 5))) continue;
+      await tx`insert into qmatura.ankieta (miesiac, wersja, odp, co_pomaga, co_zmienic) values (${String(r[0] ?? '').replace(/^'/, '').slice(0, 7)}, ${String(r[1] ?? '')},
+        ${tx.array(odp)}::smallint[], ${String(r[15] ?? '')}, ${String(r[16] ?? '')})`;
+      n.Ankieta = (n.Ankieta || 0) + 1;
+    }
+    for (const r of rows('Opowieści')) {
+      const id = oid(r[0]); if (!id || !day(r[2])) continue;
+      await tx`insert into qmatura.opowiesci_korekta values (${id}, ${String(r[1] ?? '')}, ${day(r[2])}) on conflict do nothing`;
+    }
+    await log(tx, M, 'import', 'import z arkusza Google', JSON.stringify(n));
+    return { ok: 1, imported: n };
+  });
+}
+
+// Eksport do arkusza: te same karty i nagłówki co w Apps Script (bez PIN-ów). Służy raportom właściciela w Google
+// (wysyłka wyników, wykresy) i testom, które porównują zapis z dotychczasowym arkuszem.
+export async function exportSheets(sql: Sql): Promise<Record<string, unknown[][]>> {
+  const c = await cfg(sql);
+  const out: Record<string, unknown[][]> = {};
+  const [own] = await sql`select pin_hash from wspolne.prowadzacy where rola = 'owner'`;
+  out.Sterowanie = [HEAD.Sterowanie, ['Nazwa', c.title], ['PIN prowadzącego', own?.pin_hash ? '(ustawiony w bazie)' : ''], ['Data najbliższej lekcji (domyślna)', c.lesson],
+    ['Liczba zadań w puli tygodnia', c.poolN], ['Logowanie Google', c.google ? 'Włączone' : 'Wyłączone']];
+  out.Uczniowie = [HEAD.Uczniowie, ...(await sql.unsafe(`select ${UCOLS} from qmatura.uczniowie order by utworzono, kod`)).map((u: O) => [u.kod, u.imie, u.poziom, u.tryb,
+    u.aktywny ? 'TAK' : 'NIE', u.email, stamp(u.utworzono), stamp(u.ostatnio), u.data_lekcji || '', u.pula.join('; '), u.pula_od || '',
+    Object.keys(u.ustawienia || {}).length ? JSON.stringify(u.ustawienia) : '', u.uwagi, u.nauczyciel || '', u.widzi_spotkania ? 'TAK' : 'NIE'])];
+  out.Nauczyciele = [HEAD.Nauczyciele, ...(await sql`select * from wspolne.prowadzacy where rola = 'teacher' order by utworzono, login`).map((t: O) => [t.login, t.imie, '',
+    t.aktywny ? 'TAK' : 'NIE', t.email, stamp(t.utworzono), stamp(t.ostatnio), t.ustawienia?.[M]?.lekcja || '', t.ustawienia?.[M]?.pulaN || '', t.uwagi])];
+  const ev = await sql`select kod, rodzaj, zadanie, dzien::text as dzien, ts, dane, uid from qmatura.zdarzenia order by id`;
+  out['Próby'] = [HEAD['Próby'], ...ev.filter((e: O) => e.rodzaj === 'attempt').map((e: O) => [e.kod, e.zadanie, e.dzien, num(e.ts), num(e.dane.p), num(e.dane.pkt),
+    e.dane.dt ?? '', num(e.dane.h), e.dane.diag || '', e.uid, e.dane.c || '', TRYB[e.dane.tr] || ''])];
+  out['Zgłoszenia'] = [HEAD['Zgłoszenia'], ...(await feels(sql, null)).map((f: O) => [f.kod, f.zadanie, f.dzien, FEELS[f.dane.f] || FEELS.doubt, (f.dane.r || []).join('; '),
+    f.dane.note || '', num(f.dane.p), num(f.dane.pkt) || 1, f.dane.diag || '', f.omowione ? 'TAK' : 'NIE', f.uid])];
+  out.Zdarzenia = [HEAD.Zdarzenia, ...ev.filter((e: O) => e.rodzaj === 'skip' || e.rodzaj === 'early').map((e: O) => [e.kod, e.rodzaj === 'skip' ? 'pominięcie' : 'przerwana sesja',
+    e.zadanie || '', e.dzien, e.dane.typ || '', e.uid])];
+  out.Pomoce = [HEAD.Pomoce, ...ev.filter((e: O) => e.rodzaj === 'pom').map((e: O) => [e.kod, e.dzien, e.dane.t, num(e.dane.s), e.dane.src, e.zadanie || '', e.uid])];
+  out.Spotkania = [HEAD.Spotkania, ...(await sql.unsafe(`select ${MCOLS}, utworzono from qmatura.spotkania order by utworzono, id`)).map((r: O) => [r.kod, r.dzien, r.godzina,
+    r.minuty, r.rodzaj, r.oplacone ? 'TAK' : 'NIE', r.notatka, r.nauczyciel, stamp(r.utworzono), r.id, r.status, r.terminy.join('; '), r.uwaga, stamp(r.odpowiedz)])];
+  out.Ankieta = [HEAD.Ankieta, ...(await sql`select * from qmatura.ankieta order by random()`).map((r: O) => ["'" + r.miesiac, r.wersja, ...r.odp, r.co_pomaga, r.co_zmienic, r.id])];
+  out['Opowieści'] = [HEAD['Opowieści'], ...(await sql`select zadanie, skrot, sprawdzono::text as d from qmatura.opowiesci_korekta order by zadanie`).map((r: O) => [r.zadanie, r.skrot, r.d])];
+  return out;
+}
+
+// ---------- wejście ----------
+// env: QUOZ_IMPORT_TOKEN i QUOZ_EXPORT_TOKEN (sekrety funkcji w Supabase). Bez ustawionego tokenu operacja jest wyłączona.
+export async function handle(req: Request, sql: Sql, env: (k: string) => string | undefined): Promise<Response> {
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'content-type' } });
+  try {
+    if (req.method === 'GET') {
+      const p = new URL(req.url).searchParams;
+      if (p.get('action') === 'config') { const c = await cfg(sql); return json({ ok: 1, title: c.title, google: c.google }); }
+      return json({ ok: 0, error: 'unknown action' });
+    }
+    const body = await req.text();
+    const g = await gate(sql, req, body, M); if (g) return json(g);
+    let d: O; try { d = JSON.parse(body); } catch { return json({ ok: 0, error: 'json' }); }
+    if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
+    const c = await cfg(sql);
+    if (d.type === 'login') return json(await login(sql, d, c));
+    if (d.type === 'sync') return json(await sync(sql, d));
+    if (d.type === 'admin') return json(await admin(sql, d, c));
+    if (d.type === 'survey') return json(await survey(sql, d));
+    if (d.type === 'meet') return json(await smeet(sql, d));
+    if (d.type === 'import' || d.type === 'export') {
+      const tok = env(d.type === 'import' ? 'QUOZ_IMPORT_TOKEN' : 'QUOZ_EXPORT_TOKEN') || '';
+      if (tok.length < 32 || !safeEq(String(d.token ?? ''), tok)) { await bump(sql, 'qm_pin_blad', 600); return json({ ok: 0, error: 'token' }); }
+      if (d.type === 'import') return json(await importSheets(sql, d.sheets || {}, false));
+      await log(sql, M, 'eksport', 'eksport do arkusza Google'); return json({ ok: 1, sheets: await exportSheets(sql) });
+    }
+    return json({ ok: 0, error: 'unknown type' });
+  } catch (err) {
+    console.error(err);
+    return json({ ok: 0, error: 'Błąd serwera. Spróbuj ponownie za chwilę.' });
+  }
+}
