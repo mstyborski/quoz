@@ -18,6 +18,18 @@ Wymagania: Node 18+, Python 3 z pakietem `playwright` i przeglądarką Chromium.
 Pomocnicze adresy mocka: `/__reset`, `/__sheet?n=<karta>`, `/__set?label=..&value=..`, `/__fail?n=1`
 (kolejne żądanie z odpowiedzią kończy się błędem 500).
 
+Te same testy Quizu i Głosowań na serwerze Supabase (`supabase/functions/qquiz`, Postgres 16 lokalnie, Deno), razem
+z testem zabezpieczeń, grą na żywo 65 graczy naraz przez HTTP i współpracą z arkuszem (przeniesienie, raport, wysyłanie
+pytań z karty, wczytywanie z pliku, Grand Prix). Serwer testowy udostępnia te same adresy pomocnicze; `/__sheet` zwraca
+karty z raportu dla arkusza. Zmienna `QQ_DENO=1` pomija w testach to, czego serwer w bazie celowo nie robi (eksport do
+nowego arkusza Google, PIN w karcie Sterowanie).
+
+```
+bash tests/supabase/uruchom.sh qquiz          # serwer tests/supabase/serwer_qquiz.ts na 8796: 8 testów e2e, e2e_security, obciazenie_qquiz.js, qquiz_arkusz_test.js
+QQ_TESTY="e2e_live e2e_admin" bash tests/supabase/uruchom.sh qquiz   # tylko wybrane testy e2e (i testy z bazą)
+bash tests/supabase/uruchom.sh qquiz serwer   # tylko baza i serwer: http://localhost:8796/v2/
+```
+
 ## Q Impo
 
 ```

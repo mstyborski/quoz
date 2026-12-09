@@ -586,6 +586,20 @@ function gpSubmit_(c, p) {
 
 // ----- Menu w arkuszu: archiwizacja sezonu i zwalnianie pseudonimów -----
 function onOpen() {
+  if (qqMoved_()) {   // po przeniesieniu do bazy: raport, wysyłanie treści, koniec sezonu GP, usuwanie gracza, kopie
+    SpreadsheetApp.getUi().createMenu('Quiz')
+      .addItem('QUOZ: pobierz raport teraz', 'quozReportUi')
+      .addItem('QUOZ: wyślij pytania z bieżącej karty…', 'quozSendQ')
+      .addItem('QUOZ: wyślij tematy głosowań z bieżącej karty…', 'quozSendP')
+      .addItem('Zakończ sezon Grand Prix i zarchiwizuj', 'archiveGp')
+      .addItem('Usuń gracza / zwolnij pseudonim…', 'releaseName')
+      .addSeparator()
+      .addItem('Kopia zapasowa: zrób teraz', 'backupNowUi')
+      .addItem('Kopia zapasowa: włącz co tydzień', 'backupOn')
+      .addItem('Kopia zapasowa: wyłącz', 'backupOff')
+      .addToUi();
+    return;
+  }
   SpreadsheetApp.getUi().createMenu('Quiz')
     .addItem('Sprawdź pytania ze zdjęciem i muzyką', 'checkMedia')
     .addItem('Zestawienie wyników z danymi uczestników', 'idReport')
@@ -596,6 +610,9 @@ function onOpen() {
     .addItem('Kopia zapasowa: zrób teraz', 'backupNowUi')
     .addItem('Kopia zapasowa: włącz co tydzień', 'backupOn')
     .addItem('Kopia zapasowa: wyłącz', 'backupOff')
+    .addSeparator()
+    .addItem('QUOZ: połącz z bazą', 'quozSetup')
+    .addItem('QUOZ: przenieś dane do bazy', 'quozImport')
     .addToUi();
 }
 // Jednorazowo uruchom w edytorze (Uruchom), aby nadać zgody na Dysk i adresy zewnętrzne (iTunes).
@@ -617,6 +634,16 @@ function checkMedia() {
 function archiveGp() {
   var ui = SpreadsheetApp.getUi(), c = cfg_();
   if (ui.alert('Zarchiwizować klasyfikację "' + c.gpName + '" i zacząć nowy sezon od zera?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  if (qqMoved_()) {
+    try {
+      quozReportUi_silent_();
+      var ss = SpreadsheetApp.getActive(), dst = sh_(GPK).copyTo(ss);
+      dst.setName(('Archiwum GP ' + Utilities.formatDate(new Date(), 'Europe/Warsaw', 'yyyy-MM-dd HH-mm')).slice(0, 90));
+      qqCall_('gparch', {}); qqP_().deleteProperty('QQ_AT'); quozReport_();
+      ui.alert('Gotowe. Klasyfikacja została skopiowana do nowej zakładki, a sezon w bazie wyzerowany.');
+    } catch (e) { ui.alert('Nie udało się: ' + e.message); }
+    return;
+  }
   archiveCore_(c);
   ui.alert('Gotowe. Klasyfikacja została skopiowana do nowej zakładki, a sezon wyzerowany.');
 }
@@ -657,6 +684,7 @@ function idReport() {
 function releaseName() {
   var ui = SpreadsheetApp.getUi(), r = ui.prompt('Jaki pseudonim usunąć (rezerwacja oraz gracz z bieżącej gry na żywo)?');
   if (r.getSelectedButton() !== ui.Button.OK) return;
+  if (qqMoved_()) { try { var d = qqCall_('release', { name: r.getResponseText() }); ui.alert('Usunięto wpisów: ' + d.n); } catch (e) { ui.alert('Nie udało się: ' + e.message); } return; }
   ui.alert('Usunięto wpisów: ' + releaseCore_(r.getResponseText()));
 }
 function releaseCore_(name) {
@@ -686,6 +714,7 @@ function seasonOn_() { return PropertiesService.getScriptProperties().getPropert
 function doGet(e) {
   var p = e.parameter || {}, action = p.action || '';
   if (action === 'season') return json_({ ok: 1, swieta: seasonOn_() });   // przed cfg_(): bez czytania arkusza
+  if (qqMoved_()) return json_({ ok: 0, error: 'Quiz działa już pod nowym adresem. Odśwież stronę.' });
   var c = cfg_();
   if (action === '') return json_({ open: c.open });                        // zgodność ze starą wersją quizu
   if (action === 'config') return json_(withMeta_({ win: freeWindow_(c, 0), mode: c.mode, open: c.open, time: c.time, phone: c.phone, category: c.category, change: c.change, flimit: c.freeLimit, fbest: c.freeBest, frank: c.freeRank, streak: c.streak, teams: c.teams.length ? c.teams : null }, c));
@@ -722,6 +751,7 @@ function doPost(e) {
 function doPostApp_(e) {
   var d = JSON.parse(e.postData.contents), type = d.type || 'result';
   if (type === 'hit') return json_(hit_(d));                                 // licznik wejść: bez czytania arkusza
+  if (qqMoved_()) return json_({ ok: 0, error: 'Quiz działa już pod nowym adresem. Odśwież stronę.' });
   var c = cfg_(), cache = CacheService.getScriptCache();
   if (type === 'result') {                                                   // wynik w trybie dowolnym
     if (freeWindow_(c, 300000).status !== 'open') return json_({ ok: 0, closed: 1 });
@@ -1400,6 +1430,152 @@ function traffic_(days) {
   }
   return { ok: 1, days: out };
 }
+
+// ===== QUOZ: Quiz w bazie Supabase (od v… – patrz CLAUDE.md) =====
+// Po przeniesieniu (menu „QUOZ: przenieś dane do bazy”) Quiz, Głosowania i Grand Prix działają na serwerze QUOZ
+// (supabase/functions/qquiz). Ustawienia, pytania i tematy redaguje się w panelu aplikacji (#admin); ten arkusz:
+// – co 5 minut pobiera raport (wyniki, historia, pseudonimy, kopia pytań i tematów po zmianie w panelu),
+// – przekazuje listę plików z folderu ze zdjęciami i nagraniami oraz kartę Terminarz GP,
+// – może wysłać pytania albo tematy z bieżącej karty (dopisanie na końcu albo zastąpienie listy).
+// Token QQUIZ_TOKEN leży we właściwościach skryptu i w sekretach Supabase; nie trafia do repozytorium.
+var QQ_RES = ['Odpowiedzi', 'Odpowiedzi live', 'Odpowiedzi GP', 'Odpowiedzi ankiet', 'Historia głosowań', 'Historia wyników', 'Pseudonimy', 'Wyniki imienne', 'Ranking', 'Klasyfikacja GP'];
+function qqP_() { return PropertiesService.getScriptProperties(); }
+function qqMoved_() { return qqP_().getProperty('QUOZ_PRZENIESIONO'); }
+function qzToken_() { var a = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', o = ''; for (var i = 0; i < 40; i++) o += a.charAt(Math.floor(Math.random() * a.length)); return o; }
+function quozSetup() {
+  var ui = SpreadsheetApp.getUi(), P = qqP_();
+  var r = ui.prompt('Adres Quizu w QUOZ', 'np. https://abcdefgh.supabase.co/functions/v1/qquiz', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  var url = String(r.getResponseText()).trim().replace(/\/+$/, '');
+  if (!/^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/qquiz$/.test(url)) { ui.alert('To nie wygląda na adres Quizu w QUOZ (…/functions/v1/qquiz).'); return; }
+  P.setProperty('QUOZ_URL', url);
+  if (!P.getProperty('QQUIZ_TOKEN')) P.setProperty('QQUIZ_TOKEN', qzToken_());
+  ui.alert('Adres zapisany. Teraz w Supabase: projekt quoz → Edge Functions → Secrets → „Add new secret”:\n\nQQUIZ_TOKEN = ' + P.getProperty('QQUIZ_TOKEN') + '\n\nTokenu nie wysyłaj nikomu. Potem użyj „QUOZ: przenieś dane do bazy”.');
+}
+function qqCall_(type, extra) {
+  var P = qqP_(), url = P.getProperty('QUOZ_URL'), tok = P.getProperty('QQUIZ_TOKEN');
+  if (!url || !tok) throw new Error('Najpierw użyj „QUOZ: połącz z bazą”.');
+  var o = { type: type, token: tok }; for (var k in extra) o[k] = extra[k];
+  var r = UrlFetchApp.fetch(url, { method: 'post', contentType: 'text/plain;charset=utf-8', payload: JSON.stringify(o), muteHttpExceptions: true });
+  var d; try { d = JSON.parse(r.getContentText()); } catch (e) { throw new Error('Serwer odpowiedział nieoczekiwanie (HTTP ' + r.getResponseCode() + ').'); }
+  if (!d.ok) throw new Error(d.error === 'token' ? 'Serwer nie przyjął tokenu. Sprawdź sekret QQUIZ_TOKEN w Supabase.' : (d.error || 'błąd serwera'));
+  return d;
+}
+function qqRows_(n) { var s = sh_(n); return s && s.getLastRow() ? s.getRange(1, 1, s.getLastRow(), Math.max(1, s.getLastColumn())).getValues() : []; }
+// Ustawienia jak w panelu, z listami wyboru; lista z karty Kategorie jest oznaczona (cats), bo rośnie razem z kategoriami.
+function qqSettings_() {
+  var s = sh_('Sterowanie'), rg = s.getRange('A2:B80'), vals = rg.getValues(), dv = rg.getDataValidations(), out = [], sec = '';
+  vals.forEach(function (r, k) {
+    var label = String(r[0]).trim(); if (!label) return;
+    if (label.indexOf('▸') === 0) { sec = label.replace(/^▸\s*/, ''); out.push({ section: sec }); return; }
+    var o = { label: label, value: admFmt_(r[1]), row: k + 2 }, rule = dv[k][1];
+    if (rule) {
+      try {
+        var v = rule.getCriteriaValues();
+        if (String(rule.getCriteriaType()) === 'VALUE_IN_RANGE' && v[0].getSheet().getName() === 'Kategorie') { o.cats = 1; o.strict = !rule.getAllowInvalid(); }
+        else { var ru = admRuleOpts_(rule); if (ru) { o.opts = ru.opts; o.strict = ru.strict; } }
+      } catch (e) {}
+    }
+    if (/otwarty (od|do)/.test(label)) o.kind = 'datetime';
+    if (/^ADRESY/.test(sec)) o.readonly = true;
+    out.push(o);
+  });
+  return out;
+}
+function qqTerm_() { var s = sh_(GPT); return s && s.getLastRow() >= 2 ? s.getRange(2, 1, s.getLastRow() - 1, 6).getValues() : []; }
+// Pliki z folderu: nazwa → id; nowe pliki dostają dostęp „każdy z linkiem” (telefony nie są zalogowane).
+function qqFolder_(c) {
+  CacheService.getScriptCache().remove('fm');
+  var m = folderMap_(c), seen = JSON.parse(qqP_().getProperty('QQ_PUBLIC') || '{}');
+  Object.keys(m).forEach(function (n) { var id = m[n]; if (!seen[id]) { ensurePublic_(id); seen[id] = 1; } });
+  qqP_().setProperty('QQ_PUBLIC', JSON.stringify(seen));
+  return m;
+}
+function qqRuch_() {
+  try { hitFlush_(); } catch (e) {}
+  var pr = qqP_().getProperties(), o = {};
+  Object.keys(pr).forEach(function (k) { var m = k.match(/^st_(\d{4}-\d\d-\d\d)$/); if (m) o[m[1]] = JSON.parse(pr[k]); });
+  return o;
+}
+function quozImport() {
+  var ui = SpreadsheetApp.getUi(), P = qqP_();
+  if (qqMoved_()) { ui.alert('Quiz jest już w bazie (od ' + qqMoved_() + ').'); return; }
+  if (ui.alert('Przenieść Quiz do bazy QUOZ?', 'Zrób to, gdy nie trwa gra ani głosowanie. Przenoszą się ustawienia, PIN, pytania, kategorie, tematy głosowań, wyniki, pseudonimy, historia i licznik wejść. Potem ten arkusz służy jako raport, a stary adres przestaje przyjmować odpowiedzi.', ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
+  try {
+    backupNow();
+    var c = cfg_(), cards = {};
+    ['Pytania', 'Ankiety', 'Pseudonimy', 'Odpowiedzi', 'Odpowiedzi live', 'Odpowiedzi GP', 'Odpowiedzi ankiet', 'Historia głosowań', 'Historia wyników'].forEach(function (n) { cards[n] = qqRows_(n); });
+    var term = qqTerm_(), folder = qqFolder_(c);
+    var d = qqCall_('import', { settings: qqSettings_(), pin: String(c.pin).trim(), kategorie: admCategories_(), folder: folder, terminarz: term, ruch: qqRuch_(), swieta: seasonOn_(), cards: cards });
+    P.setProperty('QUOZ_PRZENIESIONO', Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm'));
+    P.setProperty('QQ_TERM', JSON.stringify(term)); P.setProperty('QQ_FOLDER', JSON.stringify(folder));
+    P.deleteProperty('QQ_AT'); P.deleteProperty('QQ_TAT');
+    quozTriggers_(); quozReport_();
+    var pinRow = qqSettings_().filter(function (o) { return o.label === 'PIN prowadzącego'; })[0];
+    if (pinRow) sh_('Sterowanie').getRange(pinRow.row, 2).setValue('(w bazie QUOZ – zmiana w panelu)');
+    var n = d.count;
+    ui.alert('Quiz przeniesiony (kopia arkusza jest w folderze „Kopie”).\n\nPytania: ' + n.p + ', tematy głosowań: ' + n.a + ', odpowiedzi na żywo: ' + n.l + ', wyniki trybu dowolnego: ' + n.w + ', odpowiedzi GP: ' + n.g + ', odpowiedzi w głosowaniach: ' + n.o + ', wiersze historii: ' + n.h + '.' +
+      (d.pin ? '' : '\nUwaga: brak PIN-u prowadzącego, panel jest zamknięty.') + '\n\nOd teraz ustawienia, pytania i tematy zmieniasz w panelu aplikacji. Wyniki wracają tu co 5 minut.');
+  } catch (e) { ui.alert('Przeniesienie nie powiodło się: ' + e.message); }
+}
+function quozTriggers_() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'quozTick') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('quozTick').timeBased().everyMinutes(5).create();
+}
+// Co 5 minut: lista plików i terminarz GP (gdy się zmieniły), potem raport.
+function quozTick() {
+  if (!qqMoved_()) return;
+  var P = qqP_(), c = cfg_(), ex = {}, term = JSON.stringify(qqTerm_()), folder = JSON.stringify(qqFolder_(c));
+  if (term !== P.getProperty('QQ_TERM')) ex.terminarz = JSON.parse(term);
+  if (folder !== P.getProperty('QQ_FOLDER')) ex.folder = JSON.parse(folder);
+  if (ex.terminarz || ex.folder) { qqCall_('sync', ex); P.setProperty('QQ_TERM', term); P.setProperty('QQ_FOLDER', folder); }
+  quozReport_();
+}
+function qqWrite_(name, rows, keepW) {
+  var ss = SpreadsheetApp.getActive(), s = sh_(name) || ss.insertSheet(name), w = 1;
+  rows.forEach(function (r) { if (r.length > w) w = r.length; });
+  rows = rows.map(function (r) { r = r.slice(); while (r.length < w) r.push(''); return r; });
+  if (keepW) s.getRange(1, 1, Math.max(s.getMaxRows(), 1), keepW).clearContent();   // kolumny wykresu (Z:AA) zostają
+  else if (s.getLastRow()) s.getRange(1, 1, s.getLastRow(), Math.max(w, s.getLastColumn())).clearContent();
+  if (rows.length) s.getRange(1, 1, rows.length, w).setValues(qsecRows_(rows));
+}
+function quozReport_() {
+  var P = qqP_(), d = qqCall_('report', { since: P.getProperty('QQ_AT') || '', tsince: P.getProperty('QQ_TAT') || '' });
+  if (d.same) return -1;
+  var iso = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/;
+  QQ_RES.forEach(function (n) {
+    var rows = (d.sheets[n] || []).map(function (r) { return r.map(function (v) { return typeof v === 'string' && iso.test(v) ? new Date(v) : v; }); });
+    qqWrite_(n, rows, n === 'Ranking' ? 6 : (n === 'Klasyfikacja GP' ? 24 : 0));
+  });
+  if (d.tresc) Object.keys(d.tresc).forEach(function (n) { qqWrite_(n, d.tresc[n], 0); });
+  var st = sh_('Sterowanie'), cur = qqSettings_();
+  cur.forEach(function (o) { if (o.label && d.panel.hasOwnProperty(o.label) && String(o.value) !== String(d.panel[o.label])) st.getRange(o.row, 2).setValue(qsecCell_(d.panel[o.label])); });
+  P.setProperty('QQ_AT', d.at); P.setProperty('QQ_TAT', d.tat || '');
+  return 1;
+}
+function quozReportUi_silent_() { qqP_().deleteProperty('QQ_AT'); quozReport_(); }
+function quozReportUi() {
+  var ui = SpreadsheetApp.getUi();
+  try { qqP_().deleteProperty('QQ_AT'); quozReport_(); ui.alert('Raport pobrany: karty z wynikami, historią i pseudonimami są aktualne.'); } catch (e) { ui.alert('Nie udało się pobrać raportu: ' + e.message); }
+}
+// Wysłanie pytań albo tematów z bieżącej karty (np. nowej karty z wklejonymi pytaniami) w układzie kolumn kart Pytania / Ankiety.
+function qqSend_(kind) {
+  var ui = SpreadsheetApp.getUi(), s = SpreadsheetApp.getActiveSheet(), n = s.getName(), what = kind === 'qs' ? 'pytania' : 'tematy głosowań';
+  if (!qqMoved_()) { ui.alert('Najpierw przenieś Quiz do bazy.'); return; }
+  if (QQ_RES.indexOf(n) >= 0 || n === 'Sterowanie') { ui.alert('Przejdź do karty, w której są ' + what + ' (kolumny jak w karcie ' + (kind === 'qs' ? 'Pytania' : 'Ankiety') + ').'); return; }
+  var rows = qqRows_(n);
+  var a = ui.alert('Wysłać ' + what + ' z karty „' + n + '”?', 'TAK – dopisz na końcu listy w aplikacji.\nNIE – zastąp całą listę w aplikacji.\n\nKolumny jak w karcie ' + (kind === 'qs' ? 'Pytania (A–O)' : 'Ankiety (A–J)') + '; wiersz nagłówków jest pomijany.', ui.ButtonSet.YES_NO_CANCEL);
+  if (a === ui.Button.CANCEL || a === ui.Button.CLOSE) return;
+  var mode = a === ui.Button.YES ? 'append' : 'replace';
+  if (mode === 'replace' && ui.alert('Na pewno zastąpić wszystkie ' + what + ' w aplikacji treścią karty „' + n + '”?', ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
+  try {
+    var o = { mode: mode }; o[kind] = rows;
+    var d = qqCall_('tresc', o);
+    ui.alert('Wysłano: ' + (d[kind] || 0) + '. Kopia listy wróci do karty ' + (kind === 'qs' ? 'Pytania' : 'Ankiety') + ' przy najbliższym raporcie.');
+  } catch (e) { ui.alert('Nie wysłano: ' + e.message); }
+}
+function quozSendQ() { qqSend_('qs'); }
+function quozSendP() { qqSend_('ps'); }
 
 // ===== QSEC: wspólna warstwa bezpieczeństwa QUOZ =====
 // Ten sam blok jest w każdym module (v2, impo, pytania, fiszki, test, matura). Nie zależy od arkuszy, więc przy przenosinach

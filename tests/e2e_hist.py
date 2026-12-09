@@ -72,12 +72,15 @@ with sync_playwright() as p:
     check("zmiana nazwy sesji zapisana w arkuszu", all(r[2] == "RR2 – wykład 7" for r in api("/__sheet?n=Historia%20g%C5%82osowa%C5%84")[3:5]))
     pg.click(".hs >> nth=2"); time.sleep(0.3)
     check("przełączenie na starszą sesję", "Macierz Jordana" in pg.inner_text("body"))
-    pg.click("#gone"); pg.wait_for_selector("#hov")
-    cr = api("/__created")
-    dane = cr[-1]["sheets"]["Dane"] if cr else []
-    check("eksport do arkusza Google: Dane w układzie długim, Opinie", len(cr) == 1 and len(dane) == 4 and dane[1][5] == "Za szybko" and dane[1][6] == 3 and dane[1][7] == 75 and len(cr[-1]["sheets"]["Opinie"]) == 3 and "Wykresy" in cr[-1]["sheets"])
-    check("okno z linkami Otwórz / Pobierz XLSX", "export?format=xlsx" in pg.inner_html("#hov"))
-    pg.click("#hcl")
+    if os.environ.get("QQ_DENO"):   # serwer na Supabase nie tworzy arkuszy Google: zostaje eksport XLSX
+        check("bez przycisków eksportu do arkusza Google", pg.locator("#gone").count() == 0 and pg.locator("#gall").count() == 0)
+    else:
+        pg.click("#gone"); pg.wait_for_selector("#hov")
+        cr = api("/__created")
+        dane = cr[-1]["sheets"]["Dane"] if cr else []
+        check("eksport do arkusza Google: Dane w układzie długim, Opinie", len(cr) == 1 and len(dane) == 4 and dane[1][5] == "Za szybko" and dane[1][6] == 3 and dane[1][7] == 75 and len(cr[-1]["sheets"]["Opinie"]) == 3 and "Wykresy" in cr[-1]["sheets"])
+        check("okno z linkami Otwórz / Pobierz XLSX", "export?format=xlsx" in pg.inner_html("#hov"))
+        pg.click("#hcl")
     if XLSXJS:
         with pg.expect_download() as dl: pg.click("#xall")
         f = dl.value; path = "/tmp/hist_test.xlsx"; f.save_as(path)

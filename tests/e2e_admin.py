@@ -1,11 +1,14 @@
 # Test panelu #admin na mocku (node tests/server.js 8787).
-import json, re, sys, time, urllib.request
+import json, os, re, sys, time, urllib.request
 from playwright.sync_api import sync_playwright
 
 B = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8787"
 def api(p): return json.loads(urllib.request.urlopen(B + p).read())
 def host(cmd):
     req = urllib.request.Request(B + "/exec", data=json.dumps({"type": "host", "cmd": cmd, "pin": "1213"}).encode(), method="POST")
+    return json.loads(urllib.request.urlopen(req).read())
+def post(o):
+    req = urllib.request.Request(B + "/exec", data=json.dumps(o).encode(), method="POST")
     return json.loads(urllib.request.urlopen(req).read())
 def setting(label):
     for r in api("/__sheet?n=Sterowanie"):
@@ -64,14 +67,14 @@ with sync_playwright() as p:
     pg.fill("#e0", "Nowa kategoria"); pg.fill("#e1", "Nowe pytanie?"); pg.fill("#e2", "1"); pg.fill("#e3", "2"); pg.fill("#e4", "3")
     pg.click("#esave"); pg.wait_for_selector("text=Uzupełnij odpowiedź D")
     check("walidacja brakującej odpowiedzi", True)
-    pg.fill("#e5", "4"); pg.check('input[name=ec][value="B"]'); pg.click("#esave"); pg.wait_for_selector("text=Pytanie dodane")
+    pg.fill("#e5", "4"); pg.check('input[name=ec][value="B"]'); pg.click("#esave"); pg.wait_for_selector("text=Pytanie dodane"); pg.wait_for_selector(".amodal", state="detached")
     last = qrows()[-1]
     check("nowe pytanie na końcu", last[1] == "Nowe pytanie?" and last[6] == "B" and last[0] == "Nowa kategoria")
     check("nowa kategoria dopisana do Kategorii", ["Nowa kategoria"] in api("/__sheet?n=Kategorie"))
     # wstawienie pod wierszem 2
     pg.click('.qrow[data-r="2"] [data-a=ins]'); pg.wait_for_selector(".amodal")
     for i, v in enumerate(["W", "Wstawione?", "a", "b", "c", "d"]): pg.fill("#e%d" % i, v)
-    pg.click("#esave"); pg.wait_for_selector("text=Pytanie dodane")
+    pg.click("#esave"); pg.wait_for_selector("text=Pytanie dodane"); pg.wait_for_selector(".amodal", state="detached")
     check("wstawienie pod wierszem 2", qrows()[2][1] == "Wstawione?")
     # przesuwanie w obrębie filtra kategorii
     pg.select_option("#fcat", "Wiedza żeglarska")
@@ -89,7 +92,10 @@ with sync_playwright() as p:
     check("usuwanie po zakończeniu gry", len(qrows()) == n0 - 1)
     # zmiana PIN
     pg.click(".atab[data-t=set]"); lab("PIN prowadzącego").fill("4321"); pg.click("#ssave"); pg.wait_for_selector("text=Ustawienia zapisane")
-    check("zmiana PIN-u zapisana, sesja trwa", str(setting("PIN prowadzącego")) == "4321" and pg.locator(".agrid").count() == 1)
+    if os.environ.get("QQ_DENO"):   # na Supabase PIN leży w bazie jako skrót, arkusz go nie dostaje
+        check("zmiana PIN-u zapisana, sesja trwa", post({"type": "admin", "op": "load", "pin": "4321"}).get("ok") == 1 and pg.locator(".agrid").count() == 1)
+    else:
+        check("zmiana PIN-u zapisana, sesja trwa", str(setting("PIN prowadzącego")) == "4321" and pg.locator(".agrid").count() == 1)
     check("brak błędów JavaScript", not errs)
     if errs: print(errs)
     br.close()

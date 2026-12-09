@@ -26,6 +26,7 @@ class Range {
   clearContent() { return this.setValue(''); }
   getDataValidations() { const o = []; for (let i = 0; i < this.nr; i++) { const row = []; for (let j = 0; j < this.nc; j++) { const k = (this.r + i) + ':' + (this.c + j), r = this.sh.dv[k]; row.push(r ? new Rule(r, this.sh.ss) : null); } o.push(row); } return o; }
   getRow() { return this.r; }
+  getSheet() { return this.sh; }
   setFontWeight() { return this; }
 }
 class Sheet {
@@ -46,6 +47,7 @@ class Sheet {
   insertRowAfter(r) { this.d.splice(r, 0, []); return this; }
   setFrozenRows() { return this; }
   setName(n) { this.name = n; return this; }
+  copyTo(ss) { let n = this.name + ' (kopia)'; while (ss.sheets[n]) n += '+'; return (ss.sheets[n] = new Sheet(ss, n, JSON.parse(JSON.stringify(this.d)))); }
   setColumnWidth() { return this; }
   insertChart() { return this; }
   newChart() { throw new Error('brak wykresów w mocku'); }

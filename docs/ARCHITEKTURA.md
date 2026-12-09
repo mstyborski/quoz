@@ -129,6 +129,22 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   nadpisać terminu i kodu ustawionych w panelu) i co 5 minut pobiera raport (`report`: Próby, Odpowiedzi, Wyniki, pola
   panelu). Obie operacje wymagają sekretu `QTEST_TOKEN`, wspólnego dla wszystkich arkuszy Q Testu właściciela.
 
+- **Q Quiz** (moduł `v2`: Quiz, Głosowanie i opinie, Grand Prix; `supabase/functions/qquiz/`, schemat `qquiz`).
+  Adres `…/functions/v1/qquiz` w `QUOZ_API.v2`; ten sam serwer obsługuje motyw świąteczny (`action=season`,
+  `wspolne.ustawienia`) i licznik wejść całego QUOZ (`type: 'hit'`, tabela `wspolne.ruch`), bo `QUOZ_HUB` wskazuje
+  serwer quizu. Stan gry i sesji głosowania leży w `qquiz.kv` i zmienia się pod blokadą wiersza; odpowiedzi graczy,
+  dołączenia, wyniki GP i opinie zapisują się pod blokadą doradczą gracza (`pg_advisory_xact_lock`), więc gracze nie
+  czekają na siebie. Pytania i tematy mają stałe `id` i pozycję `poz`; panel nadal mówi o „wierszach” (miejsce na
+  liście + 1), a gra pamięta `id`. Treść redaguje się w panelu (decyzja właściciela z 2026-12-09); dochodzi
+  wczytywanie pytań i tematów z pliku XLSX/CSV (`op: 'qimport' | 'pimport'`, `mode: 'append' | 'replace'`,
+  walidacja jak w edytorze, błąd w jednym wierszu odrzuca cały plik). Menu „QUOZ” w `v2/apps_script.gs` jednorazowo
+  przenosi wszystko (`import`: ustawienia z listami wyboru, PIN jako skrót, pytania, kategorie, tematy, wyniki,
+  pseudonimy, historie, licznik wejść), potem co 5 minut przekazuje listę plików z folderu na Dysku i kartę Terminarz GP
+  (`sync`) i pobiera raport (`report`: karty wyników w dawnym układzie, kopia Pytań, Kategorii i Ankiet tylko po zmianie
+  w panelu). Z dowolnej karty można wysłać pytania albo tematy (`tresc`), a koniec sezonu GP i usunięcie gracza idą
+  przez `gparch` i `release`. Operacje arkusza wymagają sekretu `QQUIZ_TOKEN`. Eksport historii głosowań do nowego
+  arkusza Google zastępuje plik XLSX (`gexp: 0` w odpowiedzi).
+
 ## 5. Model bezpieczeństwa
 
 Strony są publiczne, a wszystkie decyzje zapadają na serwerze. Zasady obowiązujące przy każdej zmianie:

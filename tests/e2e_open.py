@@ -18,7 +18,7 @@ with sync_playwright() as p:
     ad = page(1280, 900); ad.goto(B + "/v2/#admin"); ad.fill("#apin", "1213"); ad.click("#ago"); ad.wait_for_selector(".atab"); ad.click(".atab[data-t=set]"); ad.wait_for_selector(".agrid")
     ad.click(".atab[data-t=p]"); ad.click("#pnew"); ad.fill("#p0", "Walne"); ad.click('input[name=pk][value="Głosowanie jawne"]', force=True)
     check("panel: domyślne opcje Za / Przeciw / Wstrzymuję się", ad.input_value("#p3") == "Za" and ad.input_value("#p5") == "Wstrzymuję się")
-    ad.fill("#p2", "Przyjęcie sprawozdania zarządu"); ad.click("#psave"); ad.wait_for_selector("text=Temat dodany")
+    ad.fill("#p2", "Przyjęcie sprawozdania zarządu"); ad.click("#psave"); ad.wait_for_selector("text=Temat dodany"); ad.wait_for_selector(".amodal", state="detached")
     check("panel: rodzaj „Głosowanie jawne” w arkuszu", api("/__sheet?n=Ankiety")[1][1] == "Głosowanie jawne")
     tv = page(1280, 800); tv.goto(B + "/v2/#tv"); tv.wait_for_selector("text=Dołącz do głosowania")
     a = page(390, 800); b = page(390, 800)
