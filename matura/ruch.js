@@ -313,6 +313,50 @@
   };
 
 
+  // PR-2026-06-13.1 (i bliźniak): prosta przez K = (p, q) o współczynniku a; trójkąt w pierwszej ćwiartce istnieje tylko dla a < 0
+  let clipN = 0;
+  const prostaA = (p, q, amin, xm, ym) => el => {
+    const S = Math.min(250 / xm, 176 / ym), X = x => 30 + x * S, Y = y => 192 - y * S, amax = q / p + 1, id = 'rpa' + (++clipN);
+    let g = '';
+    for (let i = 1; i <= xm; i++) { g += `<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(ym)}" class="r-gd"/>`; }
+    for (let j = 1; j <= ym; j++) { g += `<line x1="${X(0)}" y1="${Y(j)}" x2="${X(xm)}" y2="${Y(j)}" class="r-gd"/>`; }
+    el.innerHTML = `<svg class="rfig rk" viewBox="0 0 300 210" role="img" aria-label="Prosta przechodząca przez punkt K i trójkąt odcięty od pierwszej ćwiartki">
+      <defs><clipPath id="${id}"><rect x="0" y="0" width="${X(xm)}" height="${Y(-0.6)}"/></clipPath></defs>${g}
+      <line x1="${X(-1)}" y1="${Y(0)}" x2="${X(xm)}" y2="${Y(0)}" class="r-axs"/><line x1="${X(0)}" y1="${Y(-0.6)}" x2="${X(0)}" y2="${Y(ym)}" class="r-axs"/>
+      <text x="${X(xm) - 8}" y="${Y(0) - 6}" class="i">x</text><text x="${X(0) + 6}" y="${Y(ym) + 10}" class="i">y</text>
+      <polygon class="r-t" clip-path="url(#${id})"/><line class="r-cv" clip-path="url(#${id})"/><g class="r-lb"><text x="${X(0) - 13}" y="${Y(0) + 14}">C</text><text class="r-lA">A</text><text class="r-lB">B</text><text x="${X(p) + 7}" y="${Y(q) - 6}">K</text></g>
+      <circle cx="${X(p)}" cy="${Y(q)}" r="5" class="r-pt"/></svg>
+      <label class="rsl"><span>Przesuń suwak: współczynnik kierunkowy <i>a</i> = <b class="r-av"></b></span>
+      <input type="range" min="${amin}" max="${amax}" step="0.1" value="-1" aria-label="współczynnik kierunkowy a"></label>
+      <div class="rout"></div>`;
+    const qs = s => el.querySelector(s), inp = qs('input'), P = a => -(q - a * p) * (q - a * p) / (2 * a);
+    const draw = () => {
+      const a = Math.round(+inp.value * 10) / 10, xa = a ? p - q / a : NaN, yb = q - a * p, ok = a < 0;
+      const tri = qs('.r-t'), tA = qs('.r-lA'), tB = qs('.r-lB'), l = qs('.r-cv');
+      tri.style.display = ok ? '' : 'none';
+      if (ok) tri.setAttribute('points', [[0, 0], [xa, 0], [0, yb]].map(t => X(t[0]) + ',' + Y(t[1])).join(' '));
+      const x0 = -1, x1 = xm;
+      l.setAttribute('x1', X(x0)); l.setAttribute('y1', Y(a * (x0 - p) + q)); l.setAttribute('x2', X(x1)); l.setAttribute('y2', Y(a * (x1 - p) + q));
+      l.style.stroke = ok ? '' : 'var(--mut)';
+      const showA = a !== 0 && xa > -1 && xa < xm, showB = yb > -0.6 && yb < ym;
+      tA.style.display = showA ? '' : 'none'; tB.style.display = showB ? '' : 'none';
+      if (showA) { tA.setAttribute('x', X(xa) - 4); tA.setAttribute('y', Y(0) + 15) }
+      if (showB) { tB.setAttribute('x', X(0) - 15); tB.setAttribute('y', Y(yb) + 4) }
+      qs('.r-av').textContent = (a < 0 ? '−' : '') + pl(Math.abs(a), 1);
+      let t;
+      if (ok) t = `|<i>CA</i>| ≈ ${pl(xa, 2)}, |<i>CB</i>| ≈ ${pl(yb, 2)}, pole trójkąta <i>ABC</i> ≈ <b>${pl(P(a), 2)}</b>`;
+      else if (a === 0) t = 'Prosta jest pozioma i nie przecina osi <i>x</i>, więc trójkąta nie ma.';
+      else if (Math.abs(a - q / p) < 1e-9) t = 'Prosta przechodzi przez początek układu, więc trójkąta nie ma.';
+      else if (a < q / p) t = 'Prosta rośnie i przecina oś <i>x</i> na lewo od początku układu, więc punkt <i>A</i> wychodzi poza pierwszą ćwiartkę.';
+      else t = 'Prosta jest stroma i przecina oś <i>y</i> poniżej początku układu, więc punkt <i>B</i> wychodzi poza pierwszą ćwiartkę.';
+      qs('.rout').innerHTML = t;
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+  F['prosta-a'] = prostaA(1, 2, -6, 12, 8.6);
+  F['prosta-a-b'] = prostaA(2, 3, -4, 12, 11.4);
+
+
   // PR-2023-P-6.2: jezioro między parabolami f(x) = x² i g(x) = −½(x − ½)² + 4; tor regatowy z punktu P = (−1, 1) do punktu R na brzegu g
   F['jezioro'] = el => {
     const f = x => x * x, g = x => -0.5 * (x - 0.5) * (x - 0.5) + 4, x1 = (1 - Math.sqrt(94)) / 6, x2 = (1 + Math.sqrt(94)) / 6;

@@ -8,6 +8,32 @@ Podręcznik opisuje, na czym opiera się Q Matura: jakie dane zbiera, jak je prz
 
 Fragmenty w ramce oznaczonej „👁 Ten fragment uczeń widzi w zakładce »Metoda«” są jednocześnie treścią zakładki ucznia. Są napisane prostszym językiem i w drugiej osobie. Uczeń ma prawo wiedzieć, jakie dane zbiera aplikacja i po co zadaje mu dodatkowe pytania. Ta wiedza pomaga mu też świadomie kierować własną nauką (metapoznanie).
 
+### 0.1. Oznaczenia przy zadaniu
+
+Nagłówek zadania w aplikacji, w bazie zadań i w zakładce „Opowieści” ma postać podobną do tej: „Zad. 13.1 ◇ · otwarte · 2 pkt · IX.1, IX.2”. Kolejne elementy znaczą:
+
+- **Numer zadania** jest numerem z arkusza CKE. Numer z kropką, np. 13.1 i 13.2, oznacza części jednego zadania ze wspólnym wstępem; każdą część oceniamy osobno.
+- **Arkusz** opisuje identyfikator `PP-RRRR-MM` (poziom podstawowy) albo `PR-RRRR-MM` (poziom rozszerzony) z rokiem i miesiącem sesji, w aplikacji pokazywany słownie, np. „czerwiec 2026”. Litera po miesiącu oznacza: `S` – arkusz w formule z 2015 r., `X` – dawny arkusz II (przed 2005 r.), `P` w miejscu miesiąca – arkusz przykładowy.
+- **◇** oznacza zadanie bliźniacze: napisane w Q Maturze na wzór zadania CKE o tym samym numerze, z tym samym typem, punktacją i wymaganiami, ale z innymi danymi. Bliźniak służy do powtórki po błędzie i przejmuje łatwość po oryginale.
+- **Typ zadania**: „zamknięte” (wybór jednej odpowiedzi), „prawda/fałsz”, „krótka odpowiedź” (wynik wpisywany w polu), „do uzupełnienia” (kilka luk) i „otwarte” (rozwiązanie na kartce, samoocena według schematu punktowania CKE).
+- **Punkty** („2 pkt”, u ucznia „0–2 pkt”) to maksymalna liczba punktów według zasad oceniania CKE.
+- **Kody wymagań**, np. IX.1 albo X.R2, to wymagania szczegółowe podstawy programowej z 2024 r. Cyfra rzymska oznacza dział, liczba – numer wymagania w dziale, a litera R – wymaganie tylko z poziomu rozszerzonego. Działy: I – liczby rzeczywiste, II – wyrażenia algebraiczne, III – równania i nierówności, IV – układy równań, V – funkcje, VI – ciągi, VII – trygonometria, VIII – planimetria, IX – geometria analityczna, X – stereometria, XI – kombinatoryka, XII – rachunek prawdopodobieństwa i statystyka, XIII – optymalizacja i rachunek różniczkowy. Pełną treść wymagania pokazuje dymek nad kodem; uczeń na telefonie dotyka kodu, a treść pojawia się pod nagłówkiem.
+- **Łatwość** („Rozwiązało 41% maturzystów w 2026 r.”) to odsetek punktów zdobytych przez zdających według sprawozdania CKE (rozdz. 5.2). Pokazujemy ją tylko przy zadaniach z sesji majowych.
+- W zakładce „Opowieści” dochodzą znaczniki korekty: „✓ sprawdzona” z datą i „zmieniona po sprawdzeniu”, gdy treść opowieści zmieniła się po korekcie.
+
+:::uczen oznaczenia
+### Co oznaczają symbole przy zadaniu
+
+Nad każdym zadaniem widzisz krótki opis, na przykład „Zadanie 13.1 · czerwiec 2026 ◇ (0–2 pkt) IX.1 IX.2”.
+
+- **13.1** to numer zadania w arkuszu maturalnym. Numer z kropką oznacza część większego zadania, które ma wspólny wstęp.
+- **Czerwiec 2026** to sesja, z której pochodzi arkusz. Dopisek „f. 2015” oznacza starszą formułę matury, a „arkusz II” – maturę sprzed 2005 roku.
+- **◇** oznacza zadanie bliźniacze. Napisaliśmy je na wzór zadania z matury: sprawdza to samo, ale ma inne liczby. Takie zadania wracają w powtórkach, żeby można było sprawdzić, czy metoda już się utrwaliła.
+- **(0–2 pkt)** to liczba punktów, które można zdobyć za zadanie na maturze.
+- **IX.1, X.R2** to wymagania z podstawy programowej, czyli to, co zadanie sprawdza. Cyfra rzymska oznacza dział (na przykład IX to geometria analityczna, X – stereometria), liczba – konkretną umiejętność w tym dziale, a litera R – umiejętność wymaganą tylko na poziomie rozszerzonym. Dotknij kodu, a pod nagłówkiem pojawi się jego pełna treść.
+- **„Rozwiązało 41% maturzystów”** mówi, jak poradzili sobie z tym zadaniem zdający na prawdziwej maturze. Niski odsetek oznacza zadanie trudne: wtedy każdy zdobyty punkt jest szczególnie cenny.
+:::
+
 ## 1. Idea
 
 Zbiór zadań z kluczem odpowiada na pytanie, czy uczeń umie rozwiązać zadanie. Nie mówi, dlaczego mu się nie udało ani co z tym zrobić. Q Matura traktuje każde rozwiązanie jako mały pomiar diagnostyczny. Metodę nazywamy **diagnozą zadanie po zadaniu**: łączy analitykę uczenia się (ang. *learning analytics*), ocenianie kształtujące i pomiar psychometryczny. Składają się na nią cztery elementy:
