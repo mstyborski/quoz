@@ -24,7 +24,7 @@ def fig5():
 
 
 def fig7():
-    s = Svg(260, 260); a = 150; ox, oy = 40, 220; dx, dy = 60, -45
+    s = Svg(280, 260); a = 150; ox, oy = 40, 220; dx, dy = 60, -45
     A_, B_, C_, D_ = (ox, oy), (ox + a, oy), (ox + a + dx, oy + dy), (ox + dx, oy + dy)
     E, F, G, H = [(p[0], p[1] - a) for p in (A_, B_, C_, D_)]
     S = ((A_[0] + H[0]) / 2, (A_[1] + H[1]) / 2)

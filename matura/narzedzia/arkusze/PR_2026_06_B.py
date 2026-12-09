@@ -30,6 +30,7 @@ def fig12():
     s.poly([A_, B_, C], close=False); s.line(A_, D, dash=True); s.line(D, C, dash=True)
     for p in (A_, B_, C): s.line(p, S)
     s.line(D, S, dash=True); s.poly([K, L, M, N], fill='#e6e6e6')
+    for p in (A_, B_): s.line(p, S)  # krawędzie przednie nad przekrojem
     for p, n_, dx, dy in ((A_, 'A', -10, 14), (B_, 'B', 8, 14), (C, 'C', 12, 4), (D, 'D', -12, 0), (S, 'S', 0, -8), (K, 'K', -12, 2), (L, 'L', 12, 6), (M, 'M', 12, 0), (N, 'N', -12, -2)):
         s.text((p[0] + dx, p[1] + dy), n_)
     return s.svg()

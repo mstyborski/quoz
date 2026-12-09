@@ -459,8 +459,8 @@ function similar(t,excl){const W=new Set(t.wym_szczegolowe);let best=null,bs=0;
 function ensurePool(){if(ADMIN)return;if(!S.pool||!S.pool.ids||!S.pool.ids.length||S.pool.lesson!==S.lesson){S.pool={lesson:S.lesson,ids:pick(S.poolN).map(t=>t.id),since:today()};push({k:'pool',ids:S.pool.ids,lesson:S.lesson})}}
 function poolDone(){if(!S.pool)return 0;return S.pool.ids.filter(id=>(S.attempts[id]||[]).some(a=>a.d>=S.pool.since)).length}
 // ---------- render pomocnicze ----------
-function md(s){const k=[];s=s.replace(/\$\$[\s\S]+?\$\$|\$[^$]+?\$/g,m=>{k.push(m);return '@@'+(k.length-1)+'@@'});return gx(marked.parse(s),false).replace(/@@(\d+)@@/g,(_,i)=>k[i])}
-function mdi(s){const k=[];s=s.replace(/\$\$[\s\S]+?\$\$|\$[^$]+?\$/g,m=>{k.push(m);return '@@'+(k.length-1)+'@@'});return gx(marked.parseInline(s),false).replace(/@@(\d+)@@/g,(_,i)=>k[i])}
+function md(s){const k=[];s=s.replace(/\$\$[\s\S]+?\$\$|\$[^$]+?\$/g,m=>{k.push(m);return '@@'+(k.length-1)+'@@'});return gx(marked.parse(s),false).replace(/@@(\d+)@@/g,(_,i)=>k[i].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'))}
+function mdi(s){const k=[];s=s.replace(/\$\$[\s\S]+?\$\$|\$[^$]+?\$/g,m=>{k.push(m);return '@@'+(k.length-1)+'@@'});return gx(marked.parseInline(s),false).replace(/@@(\d+)@@/g,(_,i)=>k[i].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'))}
 function rend(el){renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});if(window.QRuch)QRuch.mount(el);if(window.QHL){QHL.user(CODE);QHL.mount(el)}}
 const norm=s=>s.replace(/\s/g,'').replace(/[−–]/g,'-').toUpperCase().replace(/</g,'[').replace(/>/g,']').replace('.',',');
 const M=document.getElementById('main');
