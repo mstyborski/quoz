@@ -42,7 +42,8 @@
     "Szukaj najmniejszego $t$, dla którego $0{,}81^t\\lt0{,}375$; policz kolejne potęgi."
    ],
    "rozwiazanie": "$m(t)=4\\cdot0{,}81^t$. $m(4)=4\\cdot0{,}4305\\approx1{,}72$, $m(5)=4\\cdot0{,}3487\\approx1{,}39\\lt1{,}5$. Odpowiedź: po $5$ dobach.",
-   "latwosc_est": 0.45
+   "latwosc_est": 0.45,
+   "opowiesc": "Mamy zapisać wzór funkcji opisującej masę substancji i ustalić, po ilu pełnych dobach masa spadnie poniżej $1{,}5$ grama. Ubywanie $19\\%$ w każdej dobie oznacza, że codziennie zostaje $81\\%$ masy z poprzedniego dnia. Masa będzie więc mnożona przez tę samą liczbę, a to prowadzi do funkcji wykładniczej. Potem sprawdzimy kolejne doby, aż wynik zejdzie poniżej progu.\n\n---\n\nPo pierwszej dobie zostaje $4\\cdot0{,}81$ grama, po drugiej $4\\cdot0{,}81\\cdot0{,}81$, i tak dalej. Po $t$ dobach masa jest równa\n$$m(t)=4\\cdot0{,}81^t.$$\n\n---\n\nSzukamy najmniejszego $t$, dla którego $4\\cdot0{,}81^t<1{,}5$. Kolejne potęgi liczby $0{,}81$ łatwo obliczyć, bo $0{,}81=0{,}9^2$. Po czterech dobach\n$$m(4)=4\\cdot0{,}9^8\\approx4\\cdot0{,}4305\\approx1{,}72,$$\nczyli jeszcze więcej niż $1{,}5$ grama. Po pięciu dobach\n$$m(5)=4\\cdot0{,}9^{10}\\approx4\\cdot0{,}3487\\approx1{,}39.$$\nTa masa jest już mniejsza od $1{,}5$ grama.\n\n---\n\nMasa substancji opisana jest wzorem $m(t)=4\\cdot0{,}81^t$, a po raz pierwszy będzie mniejsza od $1{,}5$ grama po $5$ pełnych dobach. Funkcja maleje, więc po piątej dobie masa już nigdy nie wróci powyżej tego progu. Substancja zachowuje się jak zapas słodyczy w domu: codziennie ubywa jej odrobinę mniej niż poprzedniego dnia, ale ubywa zawsze."
   },
   {
    "id": "PR-2023-05-2",
@@ -80,7 +81,8 @@
     "„Co najmniej cztery” to dokładnie cztery albo pięć."
    ],
    "rozwiazanie": "$P=5\\cdot\\frac{1}{256}\\cdot\\frac34+\\frac1{1024}=\\frac{15+1}{1024}=\\frac1{64}$.",
-   "latwosc_est": 0.41
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że Tomek wygra co najmniej cztery z pięciu partii. Partie są niezależne, a w każdej Tomek wygrywa z tym samym prawdopodobieństwem $\\frac14$, więc korzystamy ze schematu Bernoulliego [czyt. bernulego]. „Co najmniej cztery” to dokładnie cztery albo pięć wygranych. Policzymy oba przypadki osobno i dodamy wyniki.\n\n---\n\nDokładnie cztery wygrane: przegraną partię wybieramy na $\\binom54=5$ sposobów, a każde takie ustawienie ma prawdopodobieństwo $\\left(\\frac14\\right)^4\\cdot\\frac34$. Zatem\n$$P_4=5\\cdot\\frac{1}{256}\\cdot\\frac34=\\frac{15}{1024}.$$\nPięć wygranych zdarza się tylko w jeden sposób:\n$$P_5=\\left(\\tfrac14\\right)^5=\\frac{1}{1024}.$$\n\n---\n\nDodajemy:\n$$P=\\frac{15}{1024}+\\frac{1}{1024}=\\frac{16}{1024}=\\frac{1}{64}.$$\nPrawdopodobieństwo, że Tomek wygra co najmniej cztery partie, jest równe $\\frac{1}{64}$. To mniej więcej tyle, co wyrzucenie dwóch szóstek i jeszcze orła na monecie. Romek może grać spokojnie."
   },
   {
    "id": "PR-2023-05-3",
@@ -122,7 +124,8 @@
     "Styczna: $y=f'(x_0)(x-x_0)+3$; licz pochodną ilorazu."
    ],
    "rozwiazanie": "$-8x_0=24$, $x_0=-3$. $f'(-3)=\\frac{(-20)\\cdot11-33\\cdot(-4)}{121}=-\\frac{8}{11}$. Styczna: $y=-\\frac8{11}(x+3)+3=-\\frac8{11}x+\\frac9{11}$.",
-   "latwosc_est": 0.41
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy znaleźć pierwszą współrzędną punktu $P$ na wykresie i równanie stycznej w tym punkcie. Współrzędną $x_0$ wyznaczymy z warunku $f(x_0)=3$. Styczna to prosta przechodząca przez $P$, której współczynnik kierunkowy jest równy wartości pochodnej w punkcie $x_0$. Obliczymy więc pochodną ilorazu w tym punkcie i zapiszemy równanie prostej.\n\n---\n\nMianownik $x^2+2x+8$ ma ujemny wyróżnik, więc jest dodatni dla każdego $x$. Możemy bezpiecznie pomnożyć przez niego obie strony równania $f(x_0)=3$:\n$$3x_0^2-2x_0=3x_0^2+6x_0+24.$$\nKwadraty się znoszą i zostaje $-8x_0=24$, czyli $x_0=-3$.\n\n---\n\nZe wzoru na pochodną ilorazu\n$$f'(x)=\\frac{u'(x)\\,v(x)-u(x)\\,v'(x)}{v(x)^2},$$\ngdzie $u(x)=3x^2-2x$, $u'(x)=6x-2$, $v(x)=x^2+2x+8$ oraz $v'(x)=2x+2$.\nNie musimy upraszczać tego wyrażenia, wystarczy wstawić $x=-3$. Wtedy $6x-2=-20$, $x^2+2x+8=11$, $3x^2-2x=33$ i $2x+2=-4$. Otrzymujemy\n$$f'(-3)=\\frac{-220+132}{121}=-\\frac{8}{11}.$$\n\n---\n\nStyczna przechodzi przez punkt $(-3,3)$ i ma współczynnik kierunkowy $-\\frac{8}{11}$:\n$$y=-\\tfrac{8}{11}(x+3)+3=-\\tfrac{8}{11}x+\\tfrac{9}{11}.$$\nZatem $x_0=-3$, a styczna ma równanie $y=-\\frac{8}{11}x+\\frac{9}{11}$. Rada praktyczna: przy pochodnej ilorazu w konkretnym punkcie często lepiej podstawić liczby od razu, niż upraszczać ogólny wzór. Mniej rachunków to mniej okazji do pomyłki."
   },
   {
    "id": "PR-2023-05-4",
@@ -160,7 +163,8 @@
     "$(x-y)(x^2-y^2)=(x-y)^2(x+y)$, a $x+y=4\\gt0$."
    ],
    "rozwiazanie": "$x^3-x^2y-xy^2+y^3=(x-y)^2(x+y)=4(x-y)^2\\le0$, więc $x=y$, a z $x+y=4$: $x=y=2$.",
-   "latwosc_est": 0.42
+   "latwosc_est": 0.42,
+   "opowiesc": "Mamy wykazać, że liczby $x$ i $y$ spełniające oba warunki muszą być równe $2$. Przeniesiemy wszystkie wyrazy nierówności na jedną stronę i rozłożymy wyrażenie na czynniki. Okaże się, że wyrażenie zawiera kwadrat i sumę $x+y$, którą znamy z równania. Nierówność zmusi ten kwadrat do bycia zerem.\n\n---\n\nNierówność jest równoważna nierówności\n$$x^3-x^2y-xy^2+y^3\\le0.$$\nGrupujemy wyrazy w pary: $x^2(x-y)-y^2(x-y)=(x-y)\\left(x^2-y^2\\right)$, a po rozłożeniu różnicy kwadratów\n$$(x-y)^2(x+y)\\le0.$$\n\n---\n\nZ równania wiemy, że $x+y=4$, więc nierówność przyjmuje postać $4(x-y)^2\\le0$. Kwadrat liczby rzeczywistej jest nieujemny, a tu ma być niedodatni. Musi więc być równy zeru, czyli $x=y$. Razem z warunkiem $x+y=4$ daje to $x=y=2$, co należało wykazać.\n\n---\n\nNierówność, która ma zachodzić „w drugą stronę” niż zwykle, często prowadzi do takiej sytuacji: wyrażenie zawsze nieujemne ma być niedodatnie, więc nie zostaje mu nic innego, jak być zerem."
   },
   {
    "id": "PR-2023-05-5",
@@ -202,7 +206,8 @@
     "$BN$ dzieli trójkąt $KBL$ (pole $\\frac12$) na dwa trójkąty z kątami $30^\\circ$ i $60^\\circ$ przy $B$."
    ],
    "rozwiazanie": "$|BD|=2\\sqrt3$. $\\frac12x\\cdot\\frac{\\sqrt3}2+\\frac12x\\cdot\\frac12=\\frac12\\Rightarrow x=\\frac{2}{\\sqrt3+1}=\\sqrt3-1$. $|ND|=2\\sqrt3-(\\sqrt3-1)=\\sqrt3+1$.",
-   "latwosc_est": 0.31
+   "latwosc_est": 0.31,
+   "opowiesc": "Mamy wykazać, że odcinek $ND$ ma długość $\\sqrt3+1$. Punkt $N$ leży na wysokości $BD$, więc wystarczy obliczyć całą wysokość i odjąć od niej odcinek $BN$. Wysokość wyznaczymy z trójkąta prostokątnego $ABD$, w którym znamy kąt i jeden bok. Odcinek $BN$ obliczymy, zapisując pole małego trójkąta $BKL$ na dwa sposoby: w całości i jako sumę dwóch trójkątów, na które dzieli go odcinek $BN$.\n\n---\n\nW trójkącie prostokątnym $ABD$ kąt przy $A$ ma $60^\\circ$, a przyprostokątna $AD$ ma długość $2$. Zatem\n$$|BD|=|AD|\\operatorname{tg}60^\\circ=2\\sqrt3.$$\nKąt $ABD$ ma miarę $30^\\circ$, a kąt $DBC$ miarę $90^\\circ-30^\\circ=60^\\circ$.\n\n---\n\nTrójkąt $BKL$ jest prostokątny i równoramienny, a jego pole to $\\frac12\\cdot1\\cdot1=\\frac12$. Oznaczmy $|BN|=x$. Odcinek $BN$ dzieli trójkąt $BKL$ na trójkąty $BKN$ i $BNL$, w których kąty przy $B$ mają miary $30^\\circ$ i $60^\\circ$. Ze wzoru z sinusem\n$$\\tfrac12\\cdot1\\cdot x\\sin30^\\circ+\\tfrac12\\cdot1\\cdot x\\sin60^\\circ=\\tfrac12.$$\nPo pomnożeniu przez $2$ mamy $x\\cdot\\frac{1+\\sqrt3}{2}=1$, czyli\n$$x=\\frac{2}{\\sqrt3+1}=\\sqrt3-1,$$\ngdzie usunęliśmy niewymierność z mianownika, mnożąc licznik i mianownik przez $\\sqrt3-1$.\n\n---\n\nZatem $|ND|=|BD|-|BN|=2\\sqrt3-(\\sqrt3-1)=\\sqrt3+1$, co należało wykazać.\n\nPomysł z polem liczonym na dwa sposoby jest jednym z najwygodniejszych narzędzi geometrii. Gdy odcinek dzieli trójkąt na dwie części, a znamy kąty przy wspólnym wierzchołku, długość tego odcinka sama wpada w ręce."
   },
   {
    "id": "PR-2023-05-6",
@@ -240,7 +245,8 @@
     "Po podstawieniu wyrazy z $\\sin10x$ się skracają."
    ],
    "rozwiazanie": "$2(\\sin10x-\\sin2x)=2\\sin10x+1\\iff\\sin2x=-\\frac12\\iff2x=-\\frac\\pi6+2k\\pi\\vee2x=\\frac{7\\pi}6+2k\\pi$.",
-   "latwosc_est": 0.31
+   "latwosc_est": 0.31,
+   "opowiesc": "Mamy rozwiązać równanie, w którym występuje iloczyn sinusa i cosinusa różnych kątów oraz $\\sin10x$. Liczba $10x$ to suma kątów $4x$ i $6x$, co podpowiada wzór zamieniający iloczyn na sumę. Po jego zastosowaniu składniki z $\\sin10x$ się zredukują i zostanie bardzo proste równanie.\n\n---\n\nZe wzoru $2\\sin\\alpha\\cos\\beta=\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)$ dla $\\alpha=4x$ i $\\beta=6x$ mamy\n$$\\begin{aligned}2\\sin4x\\cos6x&=\\sin10x+\\sin(-2x)\\\\&=\\sin10x-\\sin2x.\\end{aligned}$$\nLewa strona równania to dwa razy więcej, więc równanie przyjmuje postać\n$$2\\sin10x-2\\sin2x=2\\sin10x+1.$$\n\n---\n\nWyrazy $2\\sin10x$ znoszą się po obu stronach i zostaje $\\sin2x=-\\frac12$. Sinus przyjmuje wartość $-\\frac12$ dla kątów $-\\frac\\pi6$ i $\\frac{7\\pi}{6}$, z okresem $2\\pi$:\n$$2x=-\\frac\\pi6+2k\\pi\\quad\\text{lub}\\quad 2x=\\frac{7\\pi}{6}+2k\\pi.$$\nPo podzieleniu przez $2$ otrzymujemy rozwiązania\n$$x=-\\frac{\\pi}{12}+k\\pi\\quad\\text{lub}\\quad x=\\frac{7\\pi}{12}+k\\pi,$$\ngdzie $k\\in\\mathbb Z$.\n\n---\n\nZadanie wyglądało groźnie, ale okazało się uprzejme: kąt $10x$, który początkowo straszył, zniknął po pierwszym przekształceniu. Pamiętajmy tylko, by po podzieleniu przez $2$ okres też się podzielił: z $2k\\pi$ robi się $k\\pi$."
   },
   {
    "id": "PR-2023-05-7",
@@ -284,7 +290,8 @@
     "Sprawdź, czy trójkąt $SBH$ jest prostokątny, albo licz pole na dwa sposoby."
    ],
    "rozwiazanie": "$|HS|=3\\sqrt2$, $|HB|=6\\sqrt3$, $|SB|=\\sqrt{36+18}=3\\sqrt6$. $\\cos\\sphericalangle BHS=\\frac{108+18-54}{2\\cdot6\\sqrt3\\cdot3\\sqrt2}=\\frac{2}{\\sqrt6}$, więc $\\sin\\sphericalangle BHS=\\frac1{\\sqrt3}$ i $h=|HS|\\sin\\sphericalangle BHS=\\frac{3\\sqrt2}{\\sqrt3}=\\sqrt6$.",
-   "latwosc_est": 0.32
+   "latwosc_est": 0.32,
+   "opowiesc": "Mamy obliczyć wysokość trójkąta $SBH$ poprowadzoną z wierzchołka $S$. Najpierw obliczymy długości wszystkich trzech boków trójkąta, bo każdy z nich leży w sześcianie w dogodnym miejscu. Potem z twierdzenia cosinusów obliczymy kąt przy wierzchołku $H$, a wysokość odczytamy z trójkąta prostokątnego jako iloczyn boku $HS$ i sinusa tego kąta.\n\n---\n\nPunkt $S$ jest środkiem ściany $ADHE$, więc jest środkiem jej przekątnej $AH$. Przekątna ściany ma długość $6\\sqrt2$, zatem $|HS|=3\\sqrt2$. Odcinek $HB$ jest przekątną sześcianu, więc $|HB|=6\\sqrt3$.\n\nOdcinek $SB$ obliczymy z trójkąta $SAB$. Krawędź $AB$ jest prostopadła do całej ściany $ADHE$, więc kąt $SAB$ jest prosty. Stąd\n$$\\begin{aligned}|SB|^2&=|AB|^2+|AS|^2\\\\&=36+18=54,\\end{aligned}$$\nczyli $|SB|=3\\sqrt6$.\n\n---\n\nZ twierdzenia cosinusów w trójkącie $SBH$\n$$\\begin{aligned}\\cos\\sphericalangle BHS&=\\frac{108+18-54}{2\\cdot6\\sqrt3\\cdot3\\sqrt2}\\\\&=\\frac{72}{36\\sqrt6}=\\frac{2}{\\sqrt6}.\\end{aligned}$$\nZ jedynki trygonometrycznej $\\sin^2\\sphericalangle BHS=1-\\frac46=\\frac13$, więc $\\sin\\sphericalangle BHS=\\frac{1}{\\sqrt3}$.\n\n---\n\nWysokość z wierzchołka $S$ na bok $BH$ jest przyprostokątną trójkąta prostokątnego o przeciwprostokątnej $HS$:\n$$h=|HS|\\cdot\\sin\\sphericalangle BHS=\\frac{3\\sqrt2}{\\sqrt3}=\\sqrt6.$$\nSzukana wysokość ma długość $\\sqrt6$.\n\nWynik można sprawdzić polem trójkąta. Ze wzoru $\\frac12|HS|\\cdot|HB|\\sin\\sphericalangle BHS$ otrzymujemy $\\frac12\\cdot3\\sqrt2\\cdot6\\sqrt3\\cdot\\frac{1}{\\sqrt3}=9\\sqrt2$, a $\\frac12\\cdot6\\sqrt3\\cdot\\sqrt6=9\\sqrt2$. Obie drogi prowadzą w to samo miejsce."
   },
   {
    "id": "PR-2023-05-8",
@@ -326,7 +333,8 @@
     "Czworokąt opisany na okręgu: $|AB|+|CD|=|BC|+|AD|$, więc obwód to $2(|AB|+|CD|)$."
    ],
    "rozwiazanie": "$\\frac{|AB|}{\\sin60^\\circ}=\\frac{|BC|}{\\sin\\sphericalangle BAC}=16\\Rightarrow|AB|=8\\sqrt3$. Obwód: $2(8\\sqrt3+5)=16\\sqrt3+10$.",
-   "latwosc_est": 0.41
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy obliczyć obwód czworokąta opisanego na okręgu, gdy znamy dwa jego boki i dwa kąty w trójkącie $ABC$. W czworokącie opisanym na okręgu sumy przeciwległych boków są równe, więc obwód to dwa razy suma $|AB|+|CD|$. Bok $CD$ znamy, a bok $AB$ obliczymy z twierdzenia sinusów w trójkącie $ABC$.\n\n---\n\nW trójkącie $ABC$ bok $AB$ leży naprzeciw kąta $ACB$, który ma $60^\\circ$, a bok $BC$ naprzeciw kąta $BAC$, którego sinus jest równy $\\frac14$. Z twierdzenia sinusów\n$$\\frac{|AB|}{\\sin60^\\circ}=\\frac{|BC|}{\\sin\\sphericalangle BAC}=\\frac{4}{\\frac14}=16.$$\nStąd\n$$|AB|=16\\cdot\\frac{\\sqrt3}{2}=8\\sqrt3.$$\n\n---\n\nOkrąg jest wpisany w czworokąt, więc $|AB|+|CD|=|BC|+|AD|$. Obwód to suma obu par, czyli dwa razy jedna z nich:\n$$\\begin{aligned}L&=2\\left(|AB|+|CD|\\right)\\\\&=2\\left(8\\sqrt3+5\\right)=16\\sqrt3+10.\\end{aligned}$$\nObwód czworokąta $ABCD$ jest równy $16\\sqrt3+10$.\n\nZwróćmy uwagę, że boku $AD$ wcale nie obliczaliśmy. Warunek okręgu wpisanego pozwolił go ominąć. Dla porządku: $|AD|=8\\sqrt3+1$."
   },
   {
    "id": "PR-2023-05-9",
@@ -369,7 +377,8 @@
     "Rozważ przedziały wyznaczone przez $-2$ i $3$; w środkowym lewa strona to $5$."
    ],
    "rozwiazanie": "$|x+2|+|x-3|\\lt\\frac{25}3$. $x\\lt-2$: $-2x+1\\lt\\frac{25}3$, $x\\gt-\\frac{11}3$. $-2\\le x\\lt3$: $5\\lt\\frac{25}3$ – zawsze. $x\\ge3$: $2x-1\\lt\\frac{25}3$, $x\\lt\\frac{14}3$.",
-   "latwosc_est": 0.48
+   "latwosc_est": 0.48,
+   "opowiesc": "Mamy rozwiązać nierówność z pierwiastkami. Pod każdym pierwiastkiem kryje się pełny kwadrat: $x^2+4x+4=(x+2)^2$ oraz $x^2-6x+9=(x-3)^2$. Wskazówka przypomina, że pierwiastek z kwadratu to wartość bezwzględna. Nierówność zamieni się więc w nierówność z dwiema wartościami bezwzględnymi, którą rozwiążemy w trzech przedziałach.\n\n---\n\nPo zastosowaniu wskazówki i przeniesieniu drugiego pierwiastka na lewą stronę mamy\n$$|x+2|+|x-3|<\\tfrac{25}{3}.$$\nLewa strona ma piękną interpretację: to suma odległości liczby $x$ od punktów $-2$ i $3$ na osi liczbowej.\n\n---\n\nDla $x<-2$ oba wyrażenia są ujemne: $-x-2-x+3<\\frac{25}{3}$, czyli $-2x<\\frac{22}{3}$ i $x>-\\frac{11}{3}$. W tym przedziale rozwiązaniem jest $\\left(-\\frac{11}{3},-2\\right)$.\n\nDla $-2\\le x<3$ suma odległości jest stała i równa długości odcinka od $-2$ do $3$: $(x+2)+(3-x)=5$. Nierówność $5<\\frac{25}{3}$ jest prawdziwa, więc cały przedział $[-2,3)$ należy do rozwiązania.\n\nDla $x\\ge3$ oba wyrażenia są nieujemne: $2x-1<\\frac{25}{3}$, czyli $x<\\frac{14}{3}$. Rozwiązaniem jest tu $\\left[3,\\frac{14}{3}\\right)$.\n\n---\n\nŁącząc trzy części, otrzymujemy\n$$x\\in\\left(-\\tfrac{11}{3},\\tfrac{14}{3}\\right).$$\nInterpretacja z odległościami pozwala sprawdzić wynik. Przedział rozwiązań jest symetryczny względem środka odcinka od $-2$ do $3$, czyli punktu $\\frac12$: rzeczywiście $\\frac12-\\frac{25}{6}=-\\frac{11}{3}$ i $\\frac12+\\frac{25}{6}=\\frac{14}{3}$."
   },
   {
    "id": "PR-2023-05-10",
@@ -414,7 +423,8 @@
     "Iloraz $q=\\frac{\\sqrt{10}}4\\lt1$; suma szeregu: $\\frac{4a}{1-q}$."
    ],
    "rozwiazanie": "$a_2=a\\sqrt{\\frac1{16}+\\frac9{16}}=\\frac{\\sqrt{10}}4a$, $L=\\frac{4a}{1-\\frac{\\sqrt{10}}4}=\\frac{16a}{4-\\sqrt{10}}=\\frac{16(4+\\sqrt{10})a}{6}=\\frac{8(4+\\sqrt{10})a}{3}$.",
-   "latwosc_est": 0.47
+   "latwosc_est": 0.47,
+   "opowiesc": "Mamy obliczyć sumę obwodów nieskończenie wielu kwadratów, z których każdy jest wpisany w poprzedni. Treść mówi, że obwody tworzą ciąg geometryczny, więc potrzebujemy pierwszego wyrazu i ilorazu. Pierwszy obwód to $4a$. Iloraz obliczymy, wyznaczając bok drugiego kwadratu z twierdzenia Pitagorasa. Na koniec zastosujemy wzór na sumę szeregu geometrycznego.\n\n---\n\nWierzchołek kwadratu $K_2$ dzieli bok kwadratu $K_1$ na odcinki $\\frac a4$ i $\\frac{3a}{4}$. W każdym rogu kwadratu $K_1$ powstaje trójkąt prostokątny o takich przyprostokątnych, a jego przeciwprostokątna jest bokiem kwadratu $K_2$:\n$$a_2=\\sqrt{\\tfrac{a^2}{16}+\\tfrac{9a^2}{16}}=\\frac{\\sqrt{10}}{4}a.$$\nKażdy kolejny kwadrat powstaje w ten sam sposób, więc boki i obwody zmniejszają się w stosunku $q=\\frac{\\sqrt{10}}{4}$. Ponieważ $\\sqrt{10}<4$, mamy $q<1$ i suma istnieje.\n\n---\n\nSuma obwodów jest równa\n$$L=\\frac{4a}{1-\\frac{\\sqrt{10}}{4}}=\\frac{16a}{4-\\sqrt{10}}.$$\nUsuwamy niewymierność z mianownika, mnożąc licznik i mianownik przez $4+\\sqrt{10}$. Mianownik zamienia się w $16-10=6$:\n$$L=\\frac{16\\left(4+\\sqrt{10}\\right)a}{6}=\\frac{8\\left(4+\\sqrt{10}\\right)a}{3}.$$\n\n---\n\nSuma wszystkich obwodów jest równa $\\frac{8\\left(4+\\sqrt{10}\\right)}{3}a\\approx19{,}1\\,a$. Nieskończenie wiele kwadratów ma razem obwód niespełna pięć razy większy od obwodu pierwszego kwadratu. Kwadraty kurczą się dość powoli, bo $q\\approx0{,}79$, dlatego ta suma jest tak duża."
   },
   {
    "id": "PR-2023-05-11",
@@ -464,7 +474,8 @@
     "Nierówności z ułamkiem rozwiązuj, mnożąc przez $(m-2)^2$ albo badając znak ilorazu."
    ],
    "rozwiazanie": "$\\Delta=\\frac{20m-44}{m-2}\\gt0\\iff m\\lt2\\vee m\\gt\\frac{11}5$. $-64-\\frac{12(m-3)}{m-2}\\gt-28\\iff\\frac{4m-9}{m-2}\\lt0\\iff m\\in\\left(2,\\frac94\\right)$. Część wspólna: $\\left(\\frac{11}5,\\frac94\\right)$.",
-   "latwosc_est": 0.39
+   "latwosc_est": 0.39,
+   "opowiesc": "Mamy wyznaczyć wartości parametru $m$, dla których równanie ma dwa różne rozwiązania, a suma ich sześcianów jest większa od $-28$. Pierwszy warunek to dodatni wyróżnik. Drugi zapiszemy za pomocą sumy i iloczynu rozwiązań, które znamy ze wzorów Viète’a [czyt. wieta]. Oba warunki dadzą nierówności wymierne z niewiadomą $m$; ich część wspólna będzie odpowiedzią.\n\n---\n\nWyróżnik jest równy\n$$\\Delta=16+\\frac{4(m-3)}{m-2}=\\frac{20m-44}{m-2}.$$\nIloraz jest dodatni, gdy licznik i mianownik mają ten sam znak, czyli dla $m<2$ lub $m>\\frac{11}{5}$.\n\n---\n\nZe wzorów Viète’a $x_1+x_2=-4$ oraz $x_1x_2=-\\frac{m-3}{m-2}$. Sumę sześcianów zapisujemy przez te dwie wielkości:\n$$x_1^3+x_2^3=(x_1+x_2)^3-3x_1x_2(x_1+x_2).$$\nPo podstawieniu otrzymujemy\n$$x_1^3+x_2^3=-64-\\frac{12(m-3)}{m-2}.$$\n\n---\n\nWarunek $x_1^3+x_2^3>-28$ przyjmuje postać $-\\frac{12(m-3)}{m-2}>36$, czyli po podzieleniu przez $-12$ i zmianie zwrotu\n$$\\frac{m-3}{m-2}<-3.$$\nPrzenosimy $-3$ na lewą stronę i sprowadzamy do wspólnego mianownika:\n$$\\frac{4m-9}{m-2}<0.$$\nIloraz jest ujemny dla $m\\in\\left(2,\\frac94\\right)$.\n\n---\n\nCzęść wspólna z warunkiem wyróżnika to\n$$m\\in\\left(\\tfrac{11}{5},\\tfrac94\\right).$$\nTo bardzo wąski przedział, bo $\\frac{11}{5}=2{,}2$ i $\\frac94=2{,}25$. Gdyby ktoś podczas egzaminu zgadywał wartości parametru, miałby marne szanse. Rachunek okazuje się tu znacznie skuteczniejszy niż intuicja."
   },
   {
    "id": "PR-2023-05-12.1",
@@ -500,7 +511,8 @@
     "$\\log_2\\sqrt{27}=\\frac32\\log_23$, a $\\log_23\\cdot\\log_32=1$."
    ],
    "rozwiazanie": "$81^{\\log_3x}=x^4$, $\\frac{2\\cdot\\frac32\\log_23\\cdot\\log_32}{3}=1$, więc $f(x)=x^4+x^2-6x$.",
-   "latwosc_est": 0.46
+   "latwosc_est": 0.46,
+   "opowiesc": "Mamy wykazać, że skomplikowany wzór funkcji upraszcza się do postaci $x^4+x^2-6x$. Dwa elementy wymagają pracy: potęga $81^{\\log_3x}$ oraz ułamek z logarytmami przy $x^2$. Pierwszy uprościmy, zapisując $81$ jako potęgę trójki. W drugim zauważymy, że logarytmy o podstawach $2$ i $3$ są wzajemnymi odwrotnościami.\n\n---\n\nPonieważ $81=3^4$, mamy\n$$81^{\\log_3x}=3^{4\\log_3x}=\\left(3^{\\log_3x}\\right)^4=x^4.$$\n\nW ułamku korzystamy z tego, że $\\sqrt{27}=3^{\\frac32}$, więc $\\log_2\\sqrt{27}=\\frac32\\log_23$. Iloczyn $\\log_23\\cdot\\log_32$ jest równy $1$, bo każdy z tych logarytmów jest odwrotnością drugiego. Zatem\n$$\\frac{2\\cdot\\frac32\\log_23\\cdot\\log_32}{3}=\\frac{3\\cdot1}{3}=1.$$\n\n---\n\nPo podstawieniu obu wyników wzór funkcji przyjmuje postać $x^4+1\\cdot x^2-6x=x^4+x^2-6x$, co należało wykazać. Cała ta logarytmiczna dekoracja okazała się przebraniem dla jedynki."
   },
   {
    "id": "PR-2023-05-12.2",
@@ -544,7 +556,8 @@
     "$4x^3+2x-6=(x-1)(4x^2+4x+6)$, a drugi czynnik jest dodatni."
    ],
    "rozwiazanie": "$f'(x)=2(x-1)(2x^2+2x+3)$: ujemna dla $x\\in(0,1)$, dodatnia dla $x\\gt1$. Minimum: $f(1)=1+1-6=-4$.",
-   "latwosc_est": 0.42
+   "latwosc_est": 0.42,
+   "opowiesc": "Mamy obliczyć najmniejszą wartość funkcji $f(x)=x^4+x^2-6x$ dla $x>0$. Zbadamy znak pochodnej: tam, gdzie pochodna zmienia znak z ujemnego na dodatni, funkcja osiąga minimum. Pochodna będzie wielomianem trzeciego stopnia, więc poszukamy jego pierwiastka wśród małych liczb całkowitych i rozłożymy go na czynniki.\n\n---\n\nPochodna jest równa\n$$f'(x)=4x^3+2x-6=2\\left(2x^3+x-3\\right).$$\nLiczba $1$ zeruje nawias, bo $2+1-3=0$. Dzielimy więc wielomian przez $x-1$ i otrzymujemy\n$$f'(x)=2(x-1)\\left(2x^2+2x+3\\right).$$\nTrójmian w drugim nawiasie ma ujemny wyróżnik $4-24=-20$, więc jest zawsze dodatni. Znak pochodnej zależy zatem tylko od czynnika $x-1$.\n\n---\n\nDla $0<x<1$ pochodna jest ujemna i funkcja maleje, a dla $x>1$ pochodna jest dodatnia i funkcja rośnie. Najmniejszą wartość funkcja osiąga więc w punkcie $x=1$:\n$$f(1)=1+1-6=-4.$$\nNajmniejsza wartość funkcji $f$ jest równa $-4$."
   },
   {
    "id": "PR-2023-05-13",
@@ -595,7 +608,8 @@
     "Prosta $AB$ ma nachylenie $45^\\circ$; prosta $AC$ tworzy z nią kąt $\\alpha$, $\\operatorname{tg}\\alpha=\\frac13$, więc $\\operatorname{tg}$ jej kąta nachylenia to $\\frac{1+\\frac13}{1-\\frac13}=2$."
    ],
    "rozwiazanie": "$A=\\left(\\frac12,-\\frac32\\right)$, $B=\\left(\\frac32,-\\frac12\\right)$, środek $(1,-1)$, $r^2=\\frac12$. Prosta $AC$: $y=2x-\\frac52$. Z okręgiem: $20x^2-32x+11=0$, $x=\\frac{11}{10}$ (drugi pierwiastek to $A$). $C=\\left(\\frac{11}{10},-\\frac3{10}\\right)$.",
-   "latwosc_est": 0.32
+   "latwosc_est": 0.32,
+   "opowiesc": "Mamy obliczyć współrzędne punktu $C$ na okręgu o średnicy $AB$. Najpierw wyznaczymy punkty $A$ i $B$ jako punkty przecięcia prostej z parabolą, a potem środek i promień okręgu. Kąt $BAC$ znamy przez jego tangens, więc obliczymy współczynnik kierunkowy prostej $AC$ ze wzoru na tangens sumy kątów. Punkt $C$ będzie drugim punktem przecięcia tej prostej z okręgiem.\n\n---\n\nProsta $l$ ma równanie $y=x-2$. Wstawiamy je do równania paraboli:\n$$x-2=4x^2-7x+1,$$\nczyli $4x^2-8x+3=0$. Rozwiązania to $x=\\frac12$ i $x=\\frac32$. Przyjmujemy, tak jak w kluczu odpowiedzi, że punkt $A$ ma mniejszą pierwszą współrzędną:\n$$A=\\left(\\tfrac12,-\\tfrac32\\right),\\qquad B=\\left(\\tfrac32,-\\tfrac12\\right).$$\nŚrodek okręgu jest środkiem odcinka $AB$, czyli punktem $(1,-1)$, a kwadrat promienia to $\\left(\\frac12\\right)^2+\\left(\\frac12\\right)^2=\\frac12$.\n\n---\n\nProsta $AB$ jest nachylona do osi $Ox$ pod kątem $45^\\circ$. Punkt $C$ leży nad prostą $l$, więc prosta $AC$ jest nachylona pod kątem $45^\\circ+\\alpha$. Ze wzoru na tangens sumy\n$$\\operatorname{tg}(45^\\circ+\\alpha)=\\frac{1+\\frac13}{1-\\frac13}=2.$$\nProsta $AC$ ma więc współczynnik kierunkowy $2$ i przechodzi przez $A$:\n$$y=2x-\\tfrac52.$$\n\n---\n\nWstawiamy to równanie do równania okręgu $(x-1)^2+(y+1)^2=\\frac12$. Ponieważ $y+1=2x-\\frac32$, otrzymujemy\n$$(x-1)^2+\\left(2x-\\tfrac32\\right)^2=\\tfrac12,$$\na po uporządkowaniu\n$$20x^2-32x+11=0.$$\nJednym z rozwiązań musi być $x=\\frac12$, bo prosta przechodzi przez punkt $A$ leżący na okręgu. Iloczyn rozwiązań jest równy $\\frac{11}{20}$, więc drugie rozwiązanie to $x=\\frac{11}{10}$. Wtedy $y=\\frac{11}{5}-\\frac52=-\\frac{3}{10}$.\n\n---\n\nPunkt $C$ ma współrzędne $\\left(\\frac{11}{10},-\\frac{3}{10}\\right)$. Łatwo sprawdzić, że kąt $ACB$ jest prosty, jak przystało na kąt wpisany oparty na średnicy: wektory $\\overrightarrow{CA}=\\left[-\\frac35,-\\frac65\\right]$ i $\\overrightarrow{CB}=\\left[\\frac25,-\\frac15\\right]$ mają iloczyn skalarny $-\\frac{6}{25}+\\frac{6}{25}=0$.\n\nTreść zadania nie mówi, który z punktów przecięcia nazywa się $A$. Gdybyśmy oznaczyli je odwrotnie, ta sama droga doprowadziłaby do punktu $C=\\left(\\frac{3}{10},-\\frac{11}{10}\\right)$, położonego symetrycznie względem prostej $y=-x$."
   },
   {
    "id": "PR-2023-05-1-B",
