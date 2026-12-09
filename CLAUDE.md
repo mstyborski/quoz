@@ -22,6 +22,7 @@ Rodzina narzędzi dla grup i do nauki pod `https://mstyborski.github.io/quoz/` (
 | `test/` | Q Test (sprawdzian na telefonie) | `test/apps_script.gs` |
 | `matura/` | Q Matura (kurs maturalny z matematyki) | `matura/apps_script.gs` |
 | `profil/` | profil i skórki użytkownika | – |
+| `strona-qmatura/` | strona sprzedażowa Q Matury (wersja robocza, samodzielna, ustawienia w `konfiguracja.js`, `noindex`) | – |
 
 Wspólne pliki w katalogu głównym: `quoz-config.js` (adresy serwerów w jednym miejscu), `quoz-nav.js`, `quoz-logo.js`, `quoz-profil.js`, `quoz-swieta.js` (motyw świąteczny), `quoz-japonia.js` (skórka Japonia z tłumaczeniami), `quoz-misa.js` (skórka Misa tybetańska z „Minutą oddechu”, na razie tylko w Q Maturze; symbole pomocy w stylu papierowych makiet górskich w `matura/symbole.js`; ten sam plik prowadzi Minutę oddechu w skórkach Alhambra – kropla na początku wdechu – i Japonia – dźwięk rin na początku i na końcu). Skórka „Alhambra” (Q Matura) jest w całości w CSS `matura/index.html`: ornamenty z cyrkla i linijki (gwiazda i krzyż, grupa p4m), ostrołuk w ramie, fryz z gwiazd pod paskiem; projekt i warianty dźwięków na kanwie https://claude.ai/artifact/TssgQysuafpifdN7zAiF3W, `haptyka.js`. Biblioteki zewnętrzne leżą w `vendor/` (KaTeX, marked, qrcode, xlsx, część fontów). Nowych bibliotek nie ładuj z CDN, tylko dodaj do `vendor/`. Fonty stron są jeszcze częściowo z Google Fonts – do przeniesienia do `vendor/fonts` przy migracji.
 

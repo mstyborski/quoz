@@ -1,0 +1,24 @@
+// Q Matura – strona sprzedażowa: ustawienia w jednym miejscu.
+// Po przeniesieniu strony na docelowy serwer zwykle wystarczy zmienić tylko ten plik.
+window.QM_STRONA = {
+  // true: pasek „Wersja robocza” i wyróżnienie miejsc do uzupełnienia; false: strona gotowa do publikacji
+  robocza: true,
+
+  // cena regularna i promocyjna w złotych (liczby, np. 249 i 199); null = „do ustalenia”
+  cena: null,
+  cenaPromo: null,
+  // ostatni dzień ceny promocyjnej w formacie RRRR-MM-DD; po tym dniu strona sama pokaże cenę regularną
+  promoDo: null,
+
+  // adres strony płatności (np. Stripe Checkout albo własny endpoint po migracji); pusty = przycisk nieaktywny
+  zakupUrl: '',
+  // adres aplikacji, do którego prowadzi „Mam już dostęp”
+  aplikacjaUrl: '../matura/',
+  // adres kontaktowy pokazywany w stopce; pusty = miejsce do uzupełnienia
+  kontakt: '',
+
+  // termin matury z matematyki (poziom podstawowy) do odliczania dni
+  matura: '2027-05-05T09:00:00+02:00',
+  // koniec dostępu (tekst na stronie)
+  dostepDo: '30 czerwca 2027'
+};
