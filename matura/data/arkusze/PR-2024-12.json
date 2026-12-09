@@ -637,7 +637,8 @@
     "$\\frac{Q(7)}{Q(3)}=\\beta^{-4}=16$.",
     "$Q(5)=Q(3)\\cdot\\beta^{-2}$."
    ],
-   "rozwiazanie": "$\\beta^{-4}=16$, $\\beta^{-2}=4$, $Q(5)=4\\cdot4=16$ mC."
+   "rozwiazanie": "$\\beta^{-4}=16$, $\\beta^{-2}=4$, $Q(5)=4\\cdot4=16$ mC.",
+   "opowiesc": "Mamy obliczyć ładunek w chwili $t=5$ s, znając go w chwilach $3$ s i $7$ s. Zamiast wyznaczać osobno $Q_0$ i $\\beta$, zauważymy, że wystarczy nam czynnik $\\beta^{-2}$, o który ładunek mnoży się w ciągu dwóch sekund.\n\n---\n\nDzieląc $Q(7)$ przez $Q(3)$, pozbywamy się $Q_0$:\n$$\\frac{Q(7)}{Q(3)}=\\beta^{-4}=\\frac{64}4=16.$$\nPonieważ $\\beta\\gt0$, mamy $\\beta^{-2}=4$.\n\n---\n\nOd chwili $3$ s do chwili $5$ s upływają dwie sekundy, więc\n$$Q(5)=Q(3)\\cdot\\beta^{-2}=4\\cdot4=16.$$\n\nOdpowiedź: w chwili $t=5$ s ładunek jest równy $16$ mC.\n\n---\n\nChwila $5$ s leży dokładnie w połowie między $3$ s a $7$ s, więc ładunek w tej chwili to średnia geometryczna: $\\sqrt{4\\cdot64}=16$. W zależnościach wykładniczych środek przedziału czasu odpowiada średniej geometrycznej wartości."
   },
   {
    "id": "PR-2024-12-2-B",
@@ -671,7 +672,8 @@
     "Odcinki stycznych z punktu $C$ są równe, więc $|AD|=|BE|$.",
     "Potęga punktu: $|AM|\\cdot|AN|=|AD|^2$, $|BN|\\cdot|BM|=|BE|^2$; zapisz $|AN|=|AM|+|MN|$."
    ],
-   "rozwiazanie": "$|AM|(|AM|+|MN|)=|AD|^2=|BE|^2=|BN|(|BN|+|MN|)$. Funkcja $t\\mapsto t(t+|MN|)$ jest rosnąca dla $t\\gt0$, więc $|AM|=|BN|$."
+   "rozwiazanie": "$|AM|(|AM|+|MN|)=|AD|^2=|BE|^2=|BN|(|BN|+|MN|)$. Funkcja $t\\mapsto t(t+|MN|)$ jest rosnąca dla $t\\gt0$, więc $|AM|=|BN|$.",
+   "opowiesc": "Mamy wykazać, że w trójkącie równoramiennym okrąg styczny do ramion odcina na podstawie równe odcinki przy wierzchołkach $A$ i $B$. Skorzystamy z twierdzenia o stycznej i siecznej: kwadrat odcinka stycznej poprowadzonej z punktu jest równy iloczynowi odcinków siecznej poprowadzonej z tego samego punktu.\n\n---\n\nNiech $D$ i $E$ będą punktami styczności okręgu z bokami $AC$ i $BC$. Odcinki stycznych poprowadzonych z punktu $C$ są równe, więc $|CD|=|CE|$. Ponieważ $|AC|=|BC|$, również\n$$\\begin{aligned}|AD|&=|AC|-|CD|\\\\&=|BC|-|CE|=|BE|.\\end{aligned}$$\n\n---\n\nZ twierdzenia o stycznej i siecznej dla punktu $A$ i punktu $B$:\n$$\\begin{aligned}|AM|\\cdot|AN|&=|AD|^2=|BE|^2\\\\&=|BN|\\cdot|BM|.\\end{aligned}$$\nPunkty leżą w kolejności $A$, $M$, $N$, $B$, więc $|AN|=|AM|+|MN|$ i $|BM|=|BN|+|MN|$. Otrzymujemy\n$$\\begin{aligned}&|AM|\\left(|AM|+|MN|\\right)\\\\&\\quad=|BN|\\left(|BN|+|MN|\\right).\\end{aligned}$$\n\n---\n\nFunkcja $t\\mapsto t(t+|MN|)$ jest rosnąca dla $t\\gt0$, więc przyjmuje każdą wartość co najwyżej raz. Skoro jej wartości dla $|AM|$ i dla $|BN|$ są równe, to $|AM|=|BN|$, co należało wykazać.\n\n---\n\nMożna to też zobaczyć z symetrii: środek okręgu stycznego do obu ramion leży na osi symetrii trójkąta, więc cały rysunek jest symetryczny względem tej osi. Rachunek przydaje się jednak wtedy, gdy symetria nie jest od razu oczywista."
   },
   {
    "id": "PR-2024-12-3-B",
@@ -709,7 +711,8 @@
     "$rh=4\\sqrt6$.",
     "$r^2+rh=16+4\\sqrt6$, więc $r^2=8$."
    ],
-   "rozwiazanie": "$r=2\\sqrt2$, $h=\\frac{4\\sqrt6}{2\\sqrt2}=2\\sqrt3$, $V=8\\pi\\cdot2\\sqrt3=16\\sqrt3\\pi$."
+   "rozwiazanie": "$r=2\\sqrt2$, $h=\\frac{4\\sqrt6}{2\\sqrt2}=2\\sqrt3$, $V=8\\pi\\cdot2\\sqrt3=16\\sqrt3\\pi$.",
+   "opowiesc": "Mamy obliczyć objętość walca, znając iloczyn średnicy i wysokości oraz pole powierzchni całkowitej. Iloczyn $rh$ pojawia się w obu danych: wprost w pierwszej i w polu powierzchni bocznej w drugiej. Dzięki temu z pola całkowitego od razu wyznaczymy promień.\n\n---\n\nZ pierwszego warunku $2r\\cdot h=8\\sqrt6$, więc $rh=4\\sqrt6$. Pole powierzchni bocznej to\n$$2\\pi rh=8\\sqrt6\\,\\pi.$$\n\n---\n\nPole całkowite to pole boczne i dwie podstawy:\n$$2\\pi r^2+8\\sqrt6\\,\\pi=16\\pi+8\\sqrt6\\,\\pi,$$\nczyli $2\\pi r^2=16\\pi$, $r^2=8$ i $r=2\\sqrt2$.\n\n---\n\nWysokość:\n$$h=\\frac{4\\sqrt6}{2\\sqrt2}=2\\sqrt3.$$\nObjętość:\n$$V=\\pi r^2h=\\pi\\cdot8\\cdot2\\sqrt3=16\\sqrt3\\,\\pi.$$\n\nOdpowiedź: objętość walca jest równa $16\\sqrt3\\,\\pi$."
   },
   {
    "id": "PR-2024-12-4-B",
@@ -747,7 +750,8 @@
     "Każdy mianownik to logarytm liczby $30$.",
     "$\\frac1{\\log_ab}=\\log_ba$."
    ],
-   "rozwiazanie": "$\\log_{30}3+\\log_{30}5+\\log_{30}2=\\log_{30}30=1$."
+   "rozwiazanie": "$\\log_{30}3+\\log_{30}5+\\log_{30}2=\\log_{30}30=1$.",
+   "opowiesc": "Mamy wykazać, że suma trzech ułamków z logarytmami jest równa $1$. W każdym mianowniku zbierzemy logarytmy w jeden. Okaże się, że wszystkie trzy to logarytmy liczby $30$, tylko przy różnych podstawach. Wtedy pomoże wzór $\\frac1{\\log_ab}=\\log_ba$.\n\n---\n\nPierwszy mianownik: $\\log_310+1=\\log_310+\\log_33=\\log_330$.\n\nDrugi: $\\log_560-\\log_52=\\log_530$.\n\nTrzeci: $\\log_25+\\log_23+1=\\log_2(5\\cdot3\\cdot2)=\\log_230$.\n\n---\n\nZe wzoru $\\frac1{\\log_ab}=\\log_ba$ lewa strona przyjmuje postać\n$$\\begin{aligned}&\\log_{30}3+\\log_{30}5+\\log_{30}2\\\\&\\quad=\\log_{30}30=1,\\end{aligned}$$\nco należało wykazać.\n\n---\n\nTrzy podstawy, $3$, $5$ i $2$, to czynniki pierwsze liczby $30$. Gdy się je pomnoży, logarytm sam się „domyka” do jedynki."
   },
   {
    "id": "PR-2024-12-5-B",
@@ -785,7 +789,8 @@
     "$P(A)=0{,}4\\cdot0{,}8+0{,}6\\cdot0{,}3$.",
     "$P(B_1|A)=\\frac{0{,}32}{P(A)}$."
    ],
-   "rozwiazanie": "$P(A)=0{,}32+0{,}18=0{,}5$, $P(B_1|A)=\\frac{0{,}32}{0{,}5}=0{,}64$."
+   "rozwiazanie": "$P(A)=0{,}32+0{,}18=0{,}5$, $P(B_1|A)=\\frac{0{,}32}{0{,}5}=0{,}64$.",
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że losowo wybrana osoba ma wyższe wykształcenie, jeśli wiemy, że dobrze zna angielski. Najpierw wzorem na prawdopodobieństwo całkowite obliczymy, jaka część grupy zna angielski. Potem wzór Bayesa [czyt. bejsa] powie, jaką część tych osób stanowią osoby z wyższym wykształceniem.\n\n---\n\nNiech $W$ oznacza wyższe wykształcenie, a $A$ dobrą znajomość angielskiego. Wtedy\n$$\\begin{aligned}P(A)&=0{,}4\\cdot0{,}8+0{,}6\\cdot0{,}3\\\\&=0{,}32+0{,}18=0{,}5.\\end{aligned}$$\n\n---\n\nZe wzoru Bayesa\n$$\\begin{aligned}P(W\\,|\\,A)&=\\frac{P(W\\cap A)}{P(A)}\\\\&=\\frac{0{,}32}{0{,}5}=0{,}64.\\end{aligned}$$\n\nOdpowiedź: szukane prawdopodobieństwo wynosi $0{,}64$.\n\n---\n\nW całej grupie osoby z wyższym wykształceniem stanowią $40\\%$, ale wśród znających angielski już $64\\%$. Informacja o języku sporo mówi o wykształceniu, choć oczywiście nie rozstrzyga."
   },
   {
    "id": "PR-2024-12-6-B",
@@ -827,7 +832,8 @@
     "$|x-1|=|1-x|$.",
     "Punkty podziału: $-1$ i $3$."
    ],
-   "rozwiazanie": "$3|x+1|=|x-3|+2$. $x\\ge3$: $3x+3=x-1$ – sprzeczne z przedziałem. $-1\\le x\\lt3$: $3x+3=5-x$, $x=\\frac12$. $x\\lt-1$: $-3x-3=5-x$, $x=-4$."
+   "rozwiazanie": "$3|x+1|=|x-3|+2$. $x\\ge3$: $3x+3=x-1$ – sprzeczne z przedziałem. $-1\\le x\\lt3$: $3x+3=5-x$, $x=\\frac12$. $x\\lt-1$: $-3x-3=5-x$, $x=-4$.",
+   "opowiesc": "Mamy rozwiązać równanie z czterema wartościami bezwzględnymi. Najpierw zauważymy, że $|x-1|$ i $|1-x|$ to ta sama liczba, więc znoszą się po obu stronach. Zostaną dwa moduły, a punkty $-1$ i $3$ podzielą oś na trzy przedziały.\n\n---\n\nPo skróceniu i zapisaniu $|3x+3|=3|x+1|$ równanie przyjmuje postać\n$$3|x+1|=|x-3|+2.$$\n\n---\n\nDla $x\\ge3$: $3x+3=x-1$, czyli $x=-2$. Ta liczba nie należy do przedziału, więc tu rozwiązań nie ma.\n\nDla $-1\\le x\\lt3$: $3x+3=5-x$, czyli $x=\\frac12$. Ta liczba należy do przedziału.\n\nDla $x\\lt-1$: $-3x-3=5-x$, czyli $x=-4$. Ta liczba również należy do przedziału.\n\n---\n\nOdpowiedź: $x=-4$ lub $x=\\frac12$.\n\nSprawdzenie dla $x=-4$: lewa strona $9+5=14$, prawa $5+7+2=14$. Dla $x=\\frac12$: lewa $\\frac92+\\frac12=5$, prawa $\\frac12+\\frac52+2=5$."
   },
   {
    "id": "PR-2024-12-7-B",
@@ -870,7 +876,8 @@
     "$C$ leży na symetralnej odcinka $AB$.",
     "Środek $AB$ to $(0,1)$, symetralna ma współczynnik $2$."
    ],
-   "rozwiazanie": "$5x^2+4x-9=0$, $x=1$ lub $x=-\\frac95$; $y=2x+1$."
+   "rozwiazanie": "$5x^2+4x-9=0$, $x=1$ lub $x=-\\frac95$; $y=2x+1$.",
+   "opowiesc": "Mamy znaleźć punkt $C$ na okręgu, równo oddalony od punktów $A$ i $B$. Punkty równo oddalone od $A$ i $B$ tworzą symetralną odcinka $AB$. Szukamy więc punktów wspólnych symetralnej i okręgu.\n\n---\n\nŚrodek odcinka $AB$ to $(0,1)$, a wektor $\\overrightarrow{AB}=[-8,4]$. Symetralna jest prostopadła do tego wektora:\n$$-8x+4(y-1)=0,$$ czyli $$y=2x+1.$$\n\n---\n\nWstawiamy to do równania okręgu:\n$$x^2+(2x+1)^2=10,$$\nczyli $5x^2+4x-9=0$. Pierwiastki to $x=1$ i $x=-\\frac95$. Odpowiadające im drugie współrzędne to $3$ i $-\\frac{13}5$.\n\nOdpowiedź: $C=(1,3)$ lub $C=\\left(-\\frac95,-\\frac{13}5\\right)$.\n\n---\n\nSymetralna przechodzi blisko środka okręgu, więc przecina okrąg w dwóch punktach. Polecenie „rozważ wszystkie przypadki” jest tu po prostu przypomnieniem, że prosta i okrąg mają zwykle dwa punkty wspólne."
   },
   {
    "id": "PR-2024-12-8-B",
@@ -912,7 +919,8 @@
     "Suma $n+1$ kolejnych liczb nieparzystych to $(n+1)^2$.",
     "$\\binom{2n}2=\\frac{2n(2n-1)}2$."
    ],
-   "rozwiazanie": "$\\lim\\frac{(n+1)^2}{n(2n-1)}=\\frac12$."
+   "rozwiazanie": "$\\lim\\frac{(n+1)^2}{n(2n-1)}=\\frac12$.",
+   "opowiesc": "Mamy obliczyć granicę ilorazu sumy kolejnych liczb nieparzystych i symbolu Newtona. Zapiszemy oba wyrażenia jako wielomiany zmiennej $n$, a potem porównamy współczynniki przy $n^2$.\n\n---\n\nSuma $1+3+\\ldots+(2n+1)$ ma $n+1$ składników i jest równa $(n+1)^2$. To znany fakt: suma $k$ początkowych liczb nieparzystych jest kwadratem liczby $k$.\n\nSymbol Newtona:\n$$\\binom{2n}2=\\frac{2n(2n-1)}2=n(2n-1).$$\n\n---\n\nZatem\n$$\\begin{aligned}&\\lim_{n\\to\\infty}\\frac{(n+1)^2}{n(2n-1)}\\\\&\\quad=\\lim_{n\\to\\infty}\\frac{\\left(1+\\frac1n\\right)^2}{2-\\frac1n}=\\frac12.\\end{aligned}$$\n\nOdpowiedź: granica jest równa $\\frac12$.\n\n---\n\nFakt, że suma liczb nieparzystych daje kwadraty, widać na kratkach: każdy kolejny kwadrat powstaje z poprzedniego przez dołożenie „kątownika” złożonego z nieparzystej liczby kratek."
   },
   {
    "id": "PR-2024-12-9-B",
@@ -954,7 +962,8 @@
     "$\\sin^4x+\\cos^4x=1-\\frac12\\sin^22x$.",
     "$\\sin^22x+\\sin2x=0$."
    ],
-   "rozwiazanie": "$\\sin2x(\\sin2x+1)=0$: $x=\\frac{k\\pi}2$ lub $x=-\\frac\\pi4+k\\pi$; w $[0,\\pi]$: $0,\\frac\\pi2,\\frac{3\\pi}4,\\pi$."
+   "rozwiazanie": "$\\sin2x(\\sin2x+1)=0$: $x=\\frac{k\\pi}2$ lub $x=-\\frac\\pi4+k\\pi$; w $[0,\\pi]$: $0,\\frac\\pi2,\\frac{3\\pi}4,\\pi$.",
+   "opowiesc": "Mamy rozwiązać równanie z czwartymi potęgami sinusa i cosinusa. Przeniesiemy $\\cos^4x$ na lewą stronę i skorzystamy z tożsamości $\\sin^4x+\\cos^4x=1-2\\sin^2x\\cos^2x$. Wtedy całe równanie da się zapisać przez $\\sin2x$.\n\n---\n\nRównanie przyjmuje postać\n$$\\sin^4x+\\cos^4x=1+\\sin x\\cos x.$$\nLewa strona to\n$$\\begin{aligned}&\\left(\\sin^2x+\\cos^2x\\right)^2-2\\sin^2x\\cos^2x\\\\&\\quad=1-\\tfrac12\\sin^22x,\\end{aligned}$$\na prawa to $1+\\frac12\\sin2x$.\n\n---\n\nPo uproszczeniu otrzymujemy $\\sin^22x+\\sin2x=0$, czyli\n$$\\sin2x\\left(\\sin2x+1\\right)=0.$$\n\n---\n\nJeśli $\\sin2x=0$, to $x=\\frac{k\\pi}2$. W przedziale $[0,\\pi]$ są to $0$, $\\frac\\pi2$ i $\\pi$.\n\nJeśli $\\sin2x=-1$, to $2x=-\\frac\\pi2+2k\\pi$, czyli $x=-\\frac\\pi4+k\\pi$. W przedziale $[0,\\pi]$ leży tylko $\\frac{3\\pi}4$.\n\nOdpowiedź: $x\\in\\left\\{0,\\ \\frac\\pi2,\\ \\frac{3\\pi}4,\\ \\pi\\right\\}$."
   },
   {
    "id": "PR-2024-12-10-B",
@@ -1000,7 +1009,8 @@
     "$a_4=6$, $a_1=6-3r$, $a_7=6+3r$.",
     "Ciąg malejący: $r\\lt0$."
    ],
-   "rozwiazanie": "$(8-3r)(6+3r)=-32\\iff9r^2-6r-80=0$, $r=-\\frac83$; $a_1=14$, $a_7=-2$: $(16,4,1)$."
+   "rozwiazanie": "$(8-3r)(6+3r)=-32\\iff9r^2-6r-80=0$, $r=-\\frac83$; $a_1=14$, $a_7=-2$: $(16,4,1)$.",
+   "opowiesc": "Mamy wyznaczyć trzy wyrazy ciągu geometrycznego zbudowanego z wyrazów malejącego ciągu arytmetycznego. Z warunku $a_3+a_5=12$ od razu odczytamy $a_4$, bo to średnia arytmetyczna wyrazów sąsiednich. Pozostałe wyrazy zapiszemy przez różnicę $r$, a warunek ciągu geometrycznego da równanie kwadratowe.\n\n---\n\nPonieważ $a_4=\\frac{a_3+a_5}2=6$, mamy $a_1=6-3r$ i $a_7=6+3r$. Ciąg geometryczny ma wyrazy\n$$8-3r,\\qquad4,\\qquad-\\frac{6+3r}2.$$\n\n---\n\nKwadrat środkowego wyrazu jest równy iloczynowi skrajnych:\n$$16=-\\frac{(8-3r)(6+3r)}2,$$\nczyli $9r^2-6r-80=0$. Wyróżnik wynosi $2916=54^2$, więc $r=\\frac{10}3$ lub $r=-\\frac83$. Ciąg arytmetyczny jest malejący, zatem $r=-\\frac83$.\n\n---\n\nWtedy $a_1=14$, $a_4=6$, $a_7=-2$, a wyrazy ciągu geometrycznego to\n$$14+2=16,\\qquad6-2=4,$$ $$-\\tfrac12\\cdot(-2)=1.$$\n\nOdpowiedź: ciąg geometryczny to $(16,\\,4,\\,1)$.\n\n---\n\nIloraz wynosi $\\frac14$. Trzy kolejne potęgi czwórki to bardzo elegancki wynik jak na zadanie, w którym po drodze pojawiło się $2916$."
   },
   {
    "id": "PR-2024-12-11-B",
@@ -1047,7 +1057,8 @@
     "$|x_1^2-x_2^2|=4\\sqrt\\Delta$.",
     "$\\Delta=-4m^2+8m+20$."
    ],
-   "rozwiazanie": "$\\Delta\\gt0\\iff m^2-2m-5\\lt0$; $\\Delta\\le16\\iff m^2-2m-1\\ge0$. Część wspólna jak w odpowiedzi."
+   "rozwiazanie": "$\\Delta\\gt0\\iff m^2-2m-5\\lt0$; $\\Delta\\le16\\iff m^2-2m-1\\ge0$. Część wspólna jak w odpowiedzi.",
+   "opowiesc": "Mamy wyznaczyć wartości parametru $m$, dla których funkcja ma dwa różne miejsca zerowe, a wartość bezwzględna różnicy ich kwadratów nie przekracza $16$. Różnicę kwadratów rozłożymy na iloczyn sumy i różnicy pierwiastków. Sumę znamy ze wzorów Viète’a [czyt. wieta], a różnicę wyrazimy przez wyróżnik.\n\n---\n\nWyróżnik:\n$$\\begin{aligned}\\Delta&=16-4\\left(m^2-2m-1\\right)\\\\&=4\\left(5+2m-m^2\\right).\\end{aligned}$$\nJest dodatni, gdy $m^2-2m-5\\lt0$, czyli dla $m\\in\\left(1-\\sqrt6,\\,1+\\sqrt6\\right)$.\n\n---\n\nPonieważ $x_1+x_2=-4$ i $|x_1-x_2|=\\sqrt\\Delta$, mamy\n$$\\begin{aligned}\\left|x_1^2-x_2^2\\right|&=|x_1+x_2|\\cdot|x_1-x_2|\\\\&=4\\sqrt\\Delta.\\end{aligned}$$\nWarunek $4\\sqrt\\Delta\\le16$ oznacza $\\Delta\\le16$, czyli $5+2m-m^2\\le4$, a więc\n$$m^2-2m-1\\ge0.$$\nTa nierówność zachodzi dla $m\\le1-\\sqrt2$ lub $m\\ge1+\\sqrt2$.\n\n---\n\nCzęść wspólna obu warunków to\n$$\\begin{aligned}m\\in&\\left(1-\\sqrt6,\\,1-\\sqrt2\\right]\\\\&\\cup\\left[1+\\sqrt2,\\,1+\\sqrt6\\right).\\end{aligned}$$\n\nObie części są symetryczne względem $m=1$. Nic dziwnego: współczynniki zależą od $m$ tylko przez wyrażenie $m^2-2m=(m-1)^2-1$."
   },
   {
    "id": "PR-2024-12-12-B",
@@ -1095,7 +1106,8 @@
     "$\\operatorname{tg}\\beta=\\frac{|CE|}{|ED|}$, $|CE|=|AC|\\sin2\\alpha$.",
     "$|ED|=\\frac{|AB|}2-|AE|$; wyjdzie $\\frac{|AC|}2$."
    ],
-   "rozwiazanie": "$|ED|=\\frac b2$, więc $\\operatorname{tg}\\beta=2\\sin2\\alpha=2\\cdot2\\cdot\\frac35\\cdot\\frac45=\\frac{48}{25}$."
+   "rozwiazanie": "$|ED|=\\frac b2$, więc $\\operatorname{tg}\\beta=2\\sin2\\alpha=2\\cdot2\\cdot\\frac35\\cdot\\frac45=\\frac{48}{25}$.",
+   "opowiesc": "Mamy obliczyć tangens kąta $ADC$, gdzie $D$ jest środkiem boku $AB$. Poprowadzimy wysokość $CE$ na bok $AB$. Wtedy $\\operatorname{tg}\\beta$ to stosunek $|CE|$ do $|ED|$ w trójkącie prostokątnym $CED$. Oba odcinki wyrazimy przez $b=|AC|$ i kąt $\\alpha$. Okaże się, że $|ED|$ nie zależy od kąta.\n\n---\n\nKąt przy wierzchołku $A$ ma miarę $2\\alpha$, więc w trójkącie prostokątnym $AEC$\n$$|AE|=b\\cos2\\alpha,$$ $$|CE|=b\\sin2\\alpha.$$\n\n---\n\nKąt przy $C$ ma miarę $180^\\circ-3\\alpha$. Z twierdzenia sinusów\n$$\\begin{aligned}|AB|&=\\frac{b\\sin3\\alpha}{\\sin\\alpha}=b\\left(3-4\\sin^2\\alpha\\right)\\\\&=b\\left(1+2\\cos2\\alpha\\right).\\end{aligned}$$\nStąd $|AD|=\\frac b2+b\\cos2\\alpha$ i\n$$|ED|=|AD|-|AE|=\\frac b2.$$\n\n---\n\nZatem\n$$\\operatorname{tg}\\beta=\\frac{|CE|}{|ED|}=\\frac{b\\sin2\\alpha}{\\frac b2}=2\\sin2\\alpha.$$\nPonieważ $\\sin\\alpha=\\frac35$ i $\\alpha$ jest ostry, $\\cos\\alpha=\\frac45$, a $\\sin2\\alpha=2\\cdot\\frac35\\cdot\\frac45=\\frac{24}{25}$.\n\nOdpowiedź: $\\operatorname{tg}\\beta=\\frac{48}{25}$.\n\n---\n\nRówność $|ED|=\\frac b2$ ma też wyjaśnienie bez rachunków. Niech $A'$ będzie punktem symetrycznym do $A$ względem $E$. Trójkąt $AA'C$ jest równoramienny, więc kąt $CA'B$ ma miarę $180^\\circ-2\\alpha$, kąt $A'CB$ ma miarę $\\alpha$, a trójkąt $A'BC$ też jest równoramienny: $|A'B|=|A'C|=b$. Zatem $|AB|=|AA'|+b$, a połowa tej długości to $|AE|+\\frac b2$."
   },
   {
    "id": "PR-2024-12-13.1-B",
@@ -1130,7 +1142,8 @@
     "Podziel czworokąt odcinkiem $OC$.",
     "$P=\\frac12\\cdot5\\cdot y_C+\\frac12\\cdot5\\cdot x$."
    ],
-   "rozwiazanie": "$P=\\frac52\\left(\\frac{6x-30}{x-6}+x\\right)=\\frac52\\cdot\\frac{x^2-30}{x-6}$."
+   "rozwiazanie": "$P=\\frac52\\left(\\frac{6x-30}{x-6}+x\\right)=\\frac52\\cdot\\frac{x^2-30}{x-6}$.",
+   "opowiesc": "Mamy wykazać wzór na pole czworokąta $OBCD$. Wyznaczymy punkty przecięcia wykresu z osiami, a czworokąt podzielimy przekątną $OC$ na dwa trójkąty, których pola łatwo zapisać.\n\n---\n\nMiejsce zerowe funkcji: $6x-30=0$, czyli $x=5$, więc $B=(5,0)$. Przecięcie z osią $Oy$: $f(0)=\\frac{-30}{-6}=5$, więc $D=(0,5)$. Punkt $C$ ma współrzędne $\\left(x,f(x)\\right)$, gdzie $x\\in(0,5)$.\n\n---\n\nTrójkąt $OBC$ ma podstawę $|OB|=5$ i wysokość $f(x)$. Trójkąt $OCD$ ma podstawę $|OD|=5$ i wysokość $x$. Zatem\n$$P(x)=\\frac52\\left(f(x)+x\\right).$$\n\n---\n\nSprowadzamy do wspólnego mianownika:\n$$\\begin{aligned}f(x)+x&=\\frac{6x-30+x^2-6x}{x-6}\\\\&=\\frac{x^2-30}{x-6},\\end{aligned}$$\nwięc\n$$P(x)=\\frac52\\cdot\\frac{x^2-30}{x-6},$$\nco należało wykazać."
   },
   {
    "id": "PR-2024-12-13.2-B",
@@ -1175,7 +1188,8 @@
     "Licznik pochodnej: $x^2-12x+30$.",
     "W $(0,5)$ leży tylko $6-\\sqrt6$."
    ],
-   "rozwiazanie": "$P'(x)=\\frac52\\cdot\\frac{x^2-12x+30}{(x-6)^2}$; maksimum w $x=6-\\sqrt6$, $y_C=6+\\frac{6}{x-6}=6-\\sqrt6$."
+   "rozwiazanie": "$P'(x)=\\frac52\\cdot\\frac{x^2-12x+30}{(x-6)^2}$; maksimum w $x=6-\\sqrt6$, $y_C=6+\\frac{6}{x-6}=6-\\sqrt6$.",
+   "opowiesc": "Mamy znaleźć punkt $C$, dla którego pole czworokąta jest największe. Obliczymy pochodną funkcji $P$, znajdziemy jej miejsce zerowe w przedziale $(0,5)$ i sprawdzimy, że jest tam maksimum.\n\n---\n\nZe wzoru na pochodną ilorazu:\n$$\\begin{aligned}P'(x)&=\\frac52\\cdot\\frac{2x(x-6)-\\left(x^2-30\\right)}{(x-6)^2}\\\\&=\\frac52\\cdot\\frac{x^2-12x+30}{(x-6)^2}.\\end{aligned}$$\n\n---\n\nLicznik ma pierwiastki $6\\pm\\sqrt6$. W przedziale $(0,5)$ leży tylko $6-\\sqrt6\\approx3{,}55$. Na lewo od tego punktu pochodna jest dodatnia, a na prawo ujemna, więc pole osiąga tam największą wartość.\n\n---\n\nDruga współrzędna punktu $C$: ponieważ $f(x)=6+\\frac6{x-6}$, mamy\n$$f\\left(6-\\sqrt6\\right)=6-\\frac6{\\sqrt6}=6-\\sqrt6.$$\n\nOdpowiedź: pole jest największe dla $C=\\left(6-\\sqrt6,\\ 6-\\sqrt6\\right)$.\n\n---\n\nObie współrzędne są równe, więc punkt $C$ leży na prostej $y=x$. Nic dziwnego: wykres funkcji $f$ jest hiperbolą o środku $(6,6)$, symetryczną względem tej prostej, a punkty $B$ i $D$ są do siebie symetryczne. Najlepszy punkt musiał wypaść na osi symetrii."
   }
  ]
 }
