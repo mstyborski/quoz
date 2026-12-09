@@ -1,4 +1,4 @@
-// Q Matura: symbole pomocy dydaktycznych w stylu papierowych makiet górskich (skórka „Misa tybetańska”).
+// Q Matura: symbole animacji (dawniej „pomocy dydaktycznych”) w stylu papierowych makiet górskich (skórka „Misa tybetańska”).
 // Każdy symbol stoi na dwóch warstwach gór; temat jest wycięty z kilku arkuszy papieru z cieniem.
 // Kolory tła i gór przez zmienne CSS: --tile, --r1, --r2, --pl. QSym(id, rozmiar) zwraca SVG albo '' (brak symbolu).
 (function () {

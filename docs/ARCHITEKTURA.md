@@ -64,7 +64,7 @@ a katalog staje się zapytaniem o kolumny metadanych; kontrakt dla strony (katal
 
 **Ankieta Q Matury.** Żądanie `survey` (kod ucznia tylko do weryfikacji, niezapisywany) dopisuje wiersz w losowym miejscu karty `Ankieta`: miesiąc, wersja, 13 odpowiedzi 1–5 (S1–S10 to skala SUS), dwa teksty. Ochrona przed powtórzeniem: lista skrótów „kod + miesiąc” we właściwościach skryptu (`ank_RRRR-MM`). Wyniki: `admin`/`survey`, tylko właściciel, od 3 odpowiedzi. Przy migracji tabela bez klucza obcego do uczniów.
 
-**Pomoce dydaktyczne Q Matury.** `matura/pomoce.html` to samodzielna strona statyczna (bez backendu i bibliotek):
+**Animacje Q Matury** (do grudnia 2026 „pomoce dydaktyczne”). `matura/pomoce.html` to samodzielna strona statyczna z siedmioma kategoriami (lista `GROUPS`, w aplikacji `POMG`) (bez backendu i bibliotek):
 przedziały, schemat Hornera, twierdzenie Bézouta, trójkąt Pascala, dwumian Newtona, schematy kombinatoryczne, schemat Bernoulliego, średnie, układ kartezjański, funkcja liniowa i kwadratowa, przesuwanie o wektor, symetrie, równanie okręgu, położenie dwóch okręgów, funkcje trygonometryczne, wzory redukcyjne, twierdzenia sinusów i cosinusów, pochodna, ciągi, prawdopodobieństwo klasyczne i warunkowe, prawdopodobieństwo całkowite, wartość oczekiwana, granica funkcji (Heine i ε–δ), bryły (objętości i pola), zasada Cavalieriego (objętość kuli), kule n-wymiarowe. Korzystanie z nich trafia do karty „Pomoce” (narzędzie, czas, skąd otwarte) i do statystyk właściciela. Q Matura ładuje ją
 dopiero po kliknięciu, w ramce z tego samego źródła (`#<narzędzie>`, `?emb=1`), i przekazuje jej kolory skórki.
 Przypisanie do zadań to stała `POM` w `matura/index.html` (kody wymagań i wzorzec w treści). Nowe narzędzie to nowa

@@ -6,13 +6,16 @@
 <link rel="stylesheet" href="../vendor/katex/katex.min.css">
 <script src="../vendor/katex/katex.min.js"></script>
 <script src="../vendor/katex/contrib/auto-render.min.js"></script>
-<title>Q Matura · pomoce dydaktyczne</title>
+<title>Q Matura · animacje</title>
 <style>
 :root{--bg:#f3f6f6;--card:#fff;--ink:#1c2526;--mut:#5d6b6d;--acc:#1f7a8c;--acc2:#e9f4f6;--line:#d6e2e4;--ok:#2e8b57;--okb:#e6f4ec;--no:#c0392b;--nob:#fbeaea;--lv3:#d49a2a;--lv4:#b5487a;--hero:#16535f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 body.emb{background:var(--bg)}
-header{position:sticky;top:0;z-index:5;background:var(--hero);display:flex;gap:4px;padding:8px;overflow-x:auto}
+header{position:sticky;top:0;z-index:5;background:var(--hero);padding:6px 8px}
+header>div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+header .hr2{margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,.18)}
+header .hr2 button{font-size:13px;padding:6px 10px}
 header button{background:transparent;color:#fff;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;white-space:nowrap;opacity:.8;cursor:pointer}
 header button.on{background:rgba(255,255,255,.18);opacity:1;font-weight:700}
 main{max-width:980px;margin:0 auto;padding:12px}
@@ -126,7 +129,15 @@ if(Q.get('emb'))document.body.classList.add('emb');
 if(Q.get('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('calm');
 const CALM=()=>document.body.classList.contains('calm');
 const M=document.getElementById('M');
-const TOOLS=[['przedzialy','Przedziały'],['horner','Schemat Hornera'],['bezout','Tw. Bézouta'],['pascal','Trójkąt Pascala'],['newton','Dwumian Newtona'],['kombi','Kombinatoryka'],['bernoulli','Schemat Bernoulliego'],['srednie','Średnie'],['prawd','Prawdopodobieństwo'],['calk','Prawd. całkowite'],['oczek','Wartość oczekiwana'],['ciagi','Ciągi'],['kartezjusz','Układ kartezjański'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['viete','Wzory Viète’a'],['wektor','Przesuwanie o wektor'],['symetrie','Symetrie'],['okrag','Równanie okręgu'],['okregi','Położenie okręgów'],['tryg','Funkcje trygonometryczne'],['kratka','Wykresy w kratce'],['sinusy','Tw. sinusów'],['kosinusy','Tw. cosinusów'],['redukcyjne','Wzory redukcyjne'],['granica','Granica funkcji'],['pochodna','Pochodna'],['bryly','Bryły'],['przekroje','Z bryły na płaszczyznę'],['cavalieri','Zasada Cavalieriego'],['kulen','Kule n-wymiarowe'],['fraktale','Fraktale'],['buffon','Liczba π losowo']];
+// kategorie i nazwy jak w zakładce „Animacje” aplikacji (matura/index.html, POMG i POM)
+const GROUPS=[['Funkcje',[['kartezjusz','Układ współrzędnych'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['viete','Wzory Viète’a'],['wektor','Przesunięcie wykresu o wektor'],['kratkah','Funkcja homograficzna w kratce'],['kratkaw','Funkcja wykładnicza i logarytmiczna w kratce']]],
+ ['Trygonometria',[['tryg','Funkcje trygonometryczne na okręgu'],['kratka','Wykresy trygonometryczne w kratce'],['redukcyjne','Wzory redukcyjne'],['sinusy','Twierdzenie sinusów'],['kosinusy','Twierdzenie cosinusów']]],
+ ['Liczby i wielomiany',[['przedzialy','Przedziały na osi liczbowej'],['newton','Dwumian Newtona'],['horner','Schemat Hornera'],['bezout','Twierdzenie Bézouta']]],
+ ['Ciągi i pochodne',[['ciagi','Ciąg arytmetyczny i geometryczny'],['granica','Granica funkcji'],['pochodna','Pochodna']]],
+ ['Geometria',[['okrag','Równanie okręgu'],['okregi','Położenie dwóch okręgów'],['symetrie','Symetria osiowa i środkowa'],['bryly','Bryły: objętości i pola'],['przekroje','Z bryły na płaszczyznę'],['cavalieri','Zasada Cavalieriego']]],
+ ['Prawdopodobieństwo',[['pascal','Trójkąt Pascala'],['kombi','Schematy kombinatoryczne'],['prawd','Prawdopodobieństwo klasyczne'],['calk','Prawdopodobieństwo całkowite'],['bernoulli','Schemat Bernoulliego'],['oczek','Wartość oczekiwana'],['srednie','Średnie']]],
+ ['Dla dociekliwych',[['fraktale','Fraktale'],['buffon','Liczba π losowo'],['kulen','Kule w wyższych wymiarach']]]];
+const TOOLS=[].concat(...GROUPS.map(g=>g[1]));
 let timers=[];const clearT=()=>{timers.forEach(t=>{clearInterval(t);cancelAnimationFrame(t)});timers=[]};
 
 // ---------- liczby ----------
@@ -256,7 +267,7 @@ function tPascal(){const S={n:5,k:3,mode:'suma',built:99};
 
 // =================== UKŁAD KARTEZJAŃSKI ===================
 function tKartezjusz(){const P=plane({x0:-6,x1:6,y0:-6,y1:6,W:480});const S={p:[3,2],game:null,score:0,tries:0,snap:true,msg:''};
- M.innerHTML=`<div class="card"><h1>Układ współrzędnych kartezjańskich</h1><div class="mut">Dotknij płaszczyzny – zobaczysz współrzędne punktu. Albo zagraj: znajdź punkt o podanych współrzędnych.</div></div>
+ M.innerHTML=`<div class="card"><h1>Układ współrzędnych</h1><div class="mut">Dotknij płaszczyzny – zobaczysz współrzędne punktu. Albo zagraj: znajdź punkt o podanych współrzędnych.</div></div>
  <div class="lay"><div class="card"><div id="pl"></div></div><div><div class="card"><div id="info"></div>
   <div class="chips"><button class="btn" id="gm">🎯 Znajdź punkt</button><label class="chip"><input type="checkbox" id="sn" checked> tylko punkty kratowe</label></div><div id="gmi"></div></div>
  <div class="card bio"><div class="em">RD</div><div><h2>René Descartes – Kartezjusz</h2>
@@ -640,7 +651,7 @@ function tKosinusy(){const S={b:4,c:5,al:60};
 // =================== FUNKCJE TRYGONOMETRYCZNE ===================
 const SPEC={0:['0','1','0'],30:['½','√3/2','√3/3'],45:['√2/2','√2/2','1'],60:['√3/2','½','√3'],90:['1','0','—'],120:['√3/2','−½','−√3'],135:['√2/2','−√2/2','−1'],150:['½','−√3/2','−√3/3'],180:['0','−1','0'],210:['−½','−√3/2','√3/3'],225:['−√2/2','−√2/2','1'],240:['−√3/2','−½','√3'],270:['−1','0','—'],300:['−√3/2','½','−√3'],315:['−√2/2','√2/2','−1'],330:['−½','√3/2','−√3/3'],360:['0','1','0']};
 function tTryg(){const S={al:30};
- M.innerHTML=`<div class="card"><h1>Funkcje trygonometryczne na okręgu jednostkowym</h1><div class="mut">Punkt na okręgu o promieniu 1 ma współrzędne (cos α, sin α). Tangens to sin α / cos α – wysokość, na której promień przecina prostą x = 1.</div></div>
+ M.innerHTML=`<div class="card"><h1>Funkcje trygonometryczne na okręgu</h1><div class="mut">Punkt na okręgu o promieniu 1 ma współrzędne (cos α, sin α). Tangens to sin α / cos α – wysokość, na której promień przecina prostą x = 1.</div></div>
  <div class="lay"><div class="card"><div id="pl"></div></div><div class="card">${ctl('al','α',0,360,1,S.al,'ca')}<div class="chips">${[0,30,45,60,90,120,135,150,180,210,240,270,300,330].map(a=>`<button class="chip" data-a="${a}">${a}°</button>`).join('')}</div><div id="info"></div></div></div>
  <div class="card"><h2>Wykresy sinusa i cosinusa</h2><div id="gr"></div></div>`;
  function draw(){const al=S.al,ra=al*Math.PI/180,s=Math.sin(ra),c=Math.cos(ra),k=130,cx=170,cy=170,X=x=>cx+x*k,Y=y=>cy-y*k;
@@ -1333,8 +1344,10 @@ const VIEWS={kratka:()=>tKratka('sin'),kratkah:()=>tKratka('h1'),kratkaw:()=>tKr
 // skróty z ciekawostek: otwierają narzędzie od razu we właściwym trybie
 const ALIAS={cantor:['fraktale','cantor'],koch:['fraktale','koch'],sierpinski:['fraktale','sier'],mandelbrot:['fraktale','mandel'],igla:['buffon','igla'],montecarlo:['buffon','mc']};
 function route(){clearT();onTheme=null;let k=(location.hash||'#pascal').slice(1),md;if(ALIAS[k])[k,md]=ALIAS[k];const v=VIEWS[k]?k:'pascal';
- document.getElementById('tabs').innerHTML=TOOLS.map(([id,n])=>`<button class="${id===v||id==='kratka'&&v.startsWith('kratka')?'on':''}" data-t="${id}">${n}</button>`).join('');
- document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t});VIEWS[v](md);scrollTo(0,0);try{if(parent!==window)parent.postMessage({pomTab:v},location.origin)}catch(e){}}
+ const gi=Math.max(0,GROUPS.findIndex(g=>g[1].some(([id])=>id===v))),bt=(cls,attr,n)=>`<button class="${cls}" ${attr}>${n}</button>`;
+ document.getElementById('tabs').innerHTML=`<div class="hr1">${GROUPS.map((g,i)=>bt(i===gi?'on':'',`data-g="${i}" aria-pressed="${i===gi}"`,g[0])).join('')}</div><div class="hr2">${GROUPS[gi][1].map(([id,n])=>bt(id===v?'on':'',`data-t="${id}"`,n)).join('')}</div>`;
+ document.querySelectorAll('#tabs .on').forEach(b=>{const r=b.parentNode;r.scrollLeft=b.offsetLeft-(r.clientWidth-b.offsetWidth)/2});
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t||GROUPS[+b.dataset.g][1][0][0]});VIEWS[v](md);scrollTo(0,0);try{if(parent!==window)parent.postMessage({pomTab:v},location.origin)}catch(e){}}
 addEventListener('hashchange',route);route();
 </script>
 </body></html>

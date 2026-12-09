@@ -121,23 +121,23 @@
     'Matura z matematyki': '数学の高校卒業試験', 'Pytania z sali': '会場からの質問', 'Sprawdzian': '小テスト',
     'Q Matura': 'Q マトゥラ', 'Ćwicz': '練習', 'Czego chcesz poćwiczyć?': '何を練習しますか', 'Wybierz dział': '分野を選ぶ',
     'Spis działów': '分野一覧', 'Mapa umiejętności': 'スキルマップ', 'Opanowanie działów': '分野の習熟度',
-    'Pomoce dydaktyczne': '学習ツール', 'Wybrane wzory matematyczne': '数学の公式', 'Czy wiesz, że…': 'ご存じですか',
+    'Animacje': '動く図', 'Wybrane wzory matematyczne': '数学の公式', 'Czy wiesz, że…': 'ご存じですか',
     'Nowość: ciekawostki matematyczne': '新着：数学の豆知識', 'Trochę historii': '少し歴史を', 'Profil': 'プロフィール',
     'Wygląd': '外観', 'Dostępność i komfort': 'アクセシビリティと快適さ', 'Jak to działa': '使い方',
     'O maturze z matematyki': '数学の卒業試験について', 'Terminy 2027': '2027年の日程', 'Masz chwilę?': '少しお時間ありますか',
     'Matura podstawowa 2026 w liczbach': '2026年基礎レベル試験の数字', 'Matura rozszerzona 2026': '2026年発展レベル試験',
-    'Zmierz się z poziomem rozszerzonym': '発展レベルに挑戦', 'Pula tygodnia': '今週の問題', 'Sesja zakończona': 'セッション終了',
+    'Zmierz się z poziomem rozszerzonym': '発展レベルに挑戦', 'Zadania na ten tydzień': '今週の問題', 'Sesja zakończona': 'セッション終了',
     'Rozumiesz, tylko się pomyliłeś?': '分かっていたのに、うっかり？', 'Spotkania': '面談', 'Spotkania i konsultacje': '面談と相談',
     'Statystyki zbiorcze': '統計', 'Aktywność tygodniowa': '週間の活動', 'Najtrudniejsze zadania': '最も難しい問題',
     'Czego uczniowie potrzebują': '生徒に必要なこと', 'Agenda (wg priorytetu)': '議題（優先順）', 'Baza zadań CKE': 'CKE問題集', 'Baza zadań': '問題集', 'Jak to działa': '使い方',
     'Błędy bez zgłoszenia': '未報告のミス', 'Dodaj ucznia': '生徒を追加', 'Nauczyciele': '先生', 'Grupy nauczycieli': '先生のグループ',
     'Załóż konto nauczyciela': '先生のアカウントを作成', 'Tryb konsultacji': '相談モード', 'Ustawienia domyślne': '初期設定',
-    'Ustawienia puli tygodnia': '今週の問題の設定', 'Sygnały diagnostyczne': '診断シグナル',
+    'Ustawienia zadań na tydzień': '今週の問題の設定', 'Sygnały diagnostyczne': '診断シグナル',
     'Q Matura · prowadzący': 'Q マトゥラ・講師', 'Q Matura · uczniowie': 'Q マトゥラ・生徒',
-    'Przedziały': '区間', 'Schemat Hornera': 'ホーナー法', 'Twierdzenie Bézouta': '剰余の定理', 'Trójkąt Pascala': 'パスカルの三角形',
-    'Dwumian Newtona': '二項定理', 'Układ kartezjański': 'デカルト座標', 'Funkcja liniowa': '一次関数', 'Funkcja kwadratowa': '二次関数',
-    'Twierdzenie sinusów': '正弦定理', 'Twierdzenie kosinusów': '余弦定理', 'Pochodna': '導関数', 'Prawdopodobieństwo': '確率',
-    'Wartość oczekiwana': '期待値', 'Ciągi': '数列', 'Średnie': '平均', 'Równanie okręgu': '円の方程式'
+    'Przedziały na osi liczbowej': '数直線上の区間', 'Schemat Hornera': 'ホーナー法', 'Twierdzenie Bézouta': '剰余の定理', 'Trójkąt Pascala': 'パスカルの三角形',
+    'Dwumian Newtona': '二項定理', 'Układ współrzędnych': '座標平面', 'Funkcja liniowa': '一次関数', 'Funkcja kwadratowa': '二次関数',
+    'Twierdzenie sinusów': '正弦定理', 'Twierdzenie cosinusów': '余弦定理', 'Pochodna': '導関数', 'Prawdopodobieństwo klasyczne': '確率',
+    'Wartość oczekiwana': '期待値', 'Ciąg arytmetyczny i geometryczny': '等差数列と等比数列', 'Średnie': '平均', 'Równanie okręgu': '円の方程式'
   };
   function jkey(t) { return (t || '').replace(/[\u{1F000}-\u{1FFFF}☀-➿️]/gu, '').replace(/\s+/g, ' ').trim(); }
   function jpOn() {

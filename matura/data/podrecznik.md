@@ -10,7 +10,7 @@ Fragmenty w ramce oznaczonej „👁 Ten fragment uczeń widzi w zakładce »Met
 
 ### 0.1. Oznaczenia przy zadaniu
 
-Nagłówek zadania w aplikacji, w bazie zadań i w zakładce „Opowieści” ma postać podobną do tej: „Zad. 13.1 ◇ · otwarte · 2 pkt · IX.1, IX.2”. Kolejne elementy znaczą:
+Nagłówek zadania w aplikacji, w bazie zadań i w zakładce „Korekta opowieści” ma postać podobną do tej: „Zad. 13.1 ◇ · otwarte · 2 pkt · IX.1, IX.2”. Kolejne elementy znaczą:
 
 - **Numer zadania** jest numerem z arkusza CKE. Numer z kropką, np. 13.1 i 13.2, oznacza części jednego zadania ze wspólnym wstępem; każdą część oceniamy osobno.
 - **Arkusz** opisuje identyfikator `PP-RRRR-MM` (poziom podstawowy) albo `PR-RRRR-MM` (poziom rozszerzony) z rokiem i miesiącem sesji, w aplikacji pokazywany słownie, np. „czerwiec 2026”. Litera po miesiącu oznacza: `S` – arkusz w formule z 2015 r., `X` – dawny arkusz II (przed 2005 r.), `P` w miejscu miesiąca – arkusz przykładowy.
@@ -19,7 +19,7 @@ Nagłówek zadania w aplikacji, w bazie zadań i w zakładce „Opowieści” ma
 - **Punkty** („2 pkt”, u ucznia „0–2 pkt”) to maksymalna liczba punktów według zasad oceniania CKE.
 - **Kody wymagań**, np. IX.1 albo X.R2, to wymagania szczegółowe podstawy programowej z 2024 r. Cyfra rzymska oznacza dział, liczba – numer wymagania w dziale, a litera R – wymaganie tylko z poziomu rozszerzonego. Działy: I – liczby rzeczywiste, II – wyrażenia algebraiczne, III – równania i nierówności, IV – układy równań, V – funkcje, VI – ciągi, VII – trygonometria, VIII – planimetria, IX – geometria analityczna, X – stereometria, XI – kombinatoryka, XII – rachunek prawdopodobieństwa i statystyka, XIII – optymalizacja i rachunek różniczkowy. Pełną treść wymagania pokazuje dymek nad kodem; uczeń na telefonie dotyka kodu, a treść pojawia się pod nagłówkiem.
 - **Łatwość** („Rozwiązało 41% maturzystów w 2026 r.”) to odsetek punktów zdobytych przez zdających według sprawozdania CKE (rozdz. 5.2). Pokazujemy ją tylko przy zadaniach z sesji majowych.
-- W zakładce „Opowieści” dochodzą znaczniki korekty: „✓ sprawdzona” z datą i „zmieniona po sprawdzeniu”, gdy treść opowieści zmieniła się po korekcie.
+- W zakładce „Korekta opowieści” dochodzą znaczniki korekty: „✓ sprawdzona” z datą i „zmieniona po sprawdzeniu”, gdy treść opowieści zmieniła się po korekcie.
 
 :::uczen oznaczenia
 ### Co oznaczają symbole przy zadaniu
@@ -260,7 +260,7 @@ Prognoza opisuje stan na dziś i zmienia się razem z Twoją pracą.
 
 ## 6. Dobór zadań
 
-Zadania do puli tygodnia i szybkich sesji są losowane z wagami. Waga rośnie dla zadań nierozwiązanych, rozwiązanych słabo, z wymagań o niskim opanowaniu i ze zgłoszonymi wątpliwościami. Maleje dla zadań rozwiązanych niedawno, najmocniej dla tych zrobionych bezbłędnie. W jednej serii nie pojawiają się dwa zadania z tej samej rodziny (oryginał–bliźniak) ani z identycznym zestawem wymagań.
+Zadania na ten tydzień i zadania do szybkich sesji są losowane z wagami. Waga rośnie dla zadań nierozwiązanych, rozwiązanych słabo, z wymagań o niskim opanowaniu i ze zgłoszonymi wątpliwościami. Maleje dla zadań rozwiązanych niedawno, najmocniej dla tych zrobionych bezbłędnie. W jednej serii nie pojawiają się dwa zadania z tej samej rodziny (oryginał–bliźniak) ani z identycznym zestawem wymagań.
 
 Od 5 zadań w pomiarze waga uwzględnia **strefę najbliższego rozwoju** w ujęciu Wygotskiego: obszar zadań, których uczeń jeszcze nie wykonuje samodzielnie bez trudu, ale może wykonać z wysiłkiem lub niewielkim wsparciem. Operacjonalizujemy ją przez przewidywaną szansę sukcesu $P=\sigma(\hat\theta-b)$ i mnożnik
 $$w \leftarrow w\cdot\Big(0{,}5+\exp\!\big(-\big(\tfrac{P-0{,}7}{0{,}2}\big)^2\big)\Big).$$
@@ -302,14 +302,14 @@ Przy powtórce nie zaglądaj od razu do rozwiązania. Najwięcej daje samodzieln
 
 Na przygotowanie wystarcza 10–15 minut przed lekcją, jeśli raport czyta się w stałej kolejności:
 
-1. **Pula tygodnia i seria.** Ile zadań zrobiono, czy praca była rozłożona, czy zrobiona jednego wieczoru. Niewykonana pula to temat do spokojnej rozmowy.
+1. **Zadania na ten tydzień i seria.** Ile zadań zrobiono, czy praca była rozłożona, czy zrobiona jednego wieczoru. Niewykonane zadania tygodnia to temat do spokojnej rozmowy.
 2. **Pomiar i kalibracja.** Zmiana $\hat\theta$ względem poprzedniego tygodnia (czy zmiana przekracza ok. $2\,SE$?), indeks pewności, zaległe powtórki.
 3. **Luki nieuświadomione i „pewny, a błędnie”.** Wybierz jedno zadanie do głośnego rozwiązania na początku spotkania.
 4. **Agenda zgłoszeń.** Kolejność priorytetu: „nie rozumiem pojęcia” z utratą punktów, potem „nie wiem, jak zacząć”, potem wątpliwości przy poprawnych rozwiązaniach.
 5. **Karta przygotowania merytorycznego.** Dla każdego wymagania z agendy: sedno, pytanie diagnostyczne, fundamenty do sprawdzenia, typowe pułapki z bazy.
 6. **Sygnały wzorcowe.** Tempo, drabinka, powtarzający się błąd, retencja, transfer, unikanie decydują o tym, *jak* prowadzić rozmowę, a agenda o tym, *o czym*.
 
-Realny limit spotkania to 2–3 wymagania. Reszta trafia do puli na kolejny tydzień jako zadania bliźniacze.
+Realny limit spotkania to 2–3 wymagania. Reszta trafia do zadań na kolejny tydzień jako zadania bliźniacze.
 
 ### 8.1 Wspólne ustalanie terminu
 
@@ -327,17 +327,17 @@ Każdemu typowi trudności odpowiada inna technika.
 - **Pierwsze ruchy** (potrzebny pierwszy krok, za Pólyą [czyt. poją]): oznacz niewiadome; narysuj; zapisz dane wzorem; rozwiąż przypadek szczególny lub z mniejszymi liczbami; zacznij od końca.
 - **Klasyfikacja bez rozwiązywania** (wystarczył kierunek). Pięć treści, przy każdej tylko „dział i metoda”.
 - **Kryterium pewności** (niedoszacowanie, „zgadywał, a trafił”). Uczeń uzasadnia każdy krok, a prowadzący nazywa, które uzasadnienia są wystarczające. Cel: „wiem, że dobrze, bo…”.
-- **Zadanie bliźniacze** (po każdej omówionej luce). Ta sama struktura, inne liczby lub kontekst, w puli na następny tydzień. Sprawdza, czy omówienie zadziałało.
+- **Zadanie bliźniacze** (po każdej omówionej luce). Ta sama struktura, inne liczby lub kontekst, wśród zadań na następny tydzień. Sprawdza, czy omówienie zadziałało.
 - **Powtórki rozłożone** (umiał, zapomniał; wolno, ale poprawnie) – automatycznie, rozdz. 7.
 - **Most do konstrukcji** (rozpoznaje, ale nie konstruuje). Pełne pisemne uzasadnienie zadania zamkniętego, potem zadanie otwarte z tego samego wymagania.
-- **Zmniejszenie progu wejścia** (unikanie). Jedno zadanie zamiast puli, start od zadania na pewno wykonalnego, rozmowa o tym, co uczeń czuje przy zadaniach otwartych.
+- **Zmniejszenie progu wejścia** (unikanie). Jedno zadanie zamiast zadań na cały tydzień, start od zadania na pewno wykonalnego, rozmowa o tym, co uczeń czuje przy zadaniach otwartych.
 
 ## 10. Motywacja, dobrostan i etyka danych
 
 System motywacji ma pomagać w regularnej pracy i budować poczucie, że coraz więcej się umie. Nie stosujemy sztuczek, które przyciągają uwagę kosztem spokoju ucznia.
 
 - **Małe porcje.** 1, 3 lub 5 zadań (ok. 3, 10, 15–20 min); tryb „bez kartki” na telefon.
-- **Pula tygodnia z terminem lekcji.** Konkretny, osiągalny cel zamiast ogólnego „ucz się”.
+- **Zadania na ten tydzień z terminem lekcji.** Konkretny, osiągalny cel zamiast ogólnego „ucz się”.
 - **Wyrozumiała seria.** Jeden dzień przerwy w tygodniu nie zrywa serii.
 - **Prognoza z progami 30% / 50% / 70% / 90%** i z zakresem niepewności. Przekroczenie progu daje medal; animacje można wyłączyć.
 - **Bez publicznego rankingu.** Porównania w grupie częściej zniechęcają słabszych uczniów, niż ich mobilizują. Q Matura mierzy postęp względem wcześniejszych wyników ucznia i względem populacji CKE.
@@ -371,7 +371,7 @@ Są dwa powody. Pierwszy: quiz ma być ćwiczeniem bez stresu, a samo przypomina
 Pytania, na które odpowiesz źle, wrócą po dwóch dniach w powtórkach jako zwykłe zadania.
 :::
 
-**Dane i przejrzystość.** Arkusz przechowuje wyłącznie próby, samooceny, pominięcia, pulę i ustawienia ucznia. Treść zadań jest publiczna w repozytorium. Uczeń zna wszystkie zbierane sygnały i ich cel (zakładka „Jak to działa”). Sygnał nie jest oceną szkolną. Dane ucznia widzą tylko jego prowadzący i autor Q Matury.
+**Dane i przejrzystość.** Arkusz przechowuje wyłącznie próby, samooceny, pominięcia, zadania na bieżący tydzień i ustawienia ucznia. Treść zadań jest publiczna w repozytorium. Uczeń zna wszystkie zbierane sygnały i ich cel (zakładka „Jak to działa”). Sygnał nie jest oceną szkolną. Dane ucznia widzą tylko jego prowadzący i autor Q Matury.
 
 :::uczen motywacja
 ### Dlaczego nie ma rankingu
