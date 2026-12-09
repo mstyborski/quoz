@@ -6,7 +6,7 @@
    Użycie: element <div class="opow" data-hl="<id zadania>" data-h="<skrót treści>">, potem QHL.mount(kontener). */
 (function () {
   const COL = [['1', 'żółty'], ['2', 'zielony'], ['3', 'różowy'], ['4', 'podkreślenie'], ['0', 'gumka']];
-  let user = '', bar = null, cur = null, saved = null;
+  let user = '', bar = null, cur = null, saved = null, used = 0, hideT = 0;
 
   function key(el) { return 'qm_hl_' + (user || 'anon') + '_' + el.dataset.hl }
   function load(el) {
@@ -75,7 +75,8 @@
   }
   function apply(c) {
     if (!cur || !saved) return;
-    const el = cur, r = rangeUnits(el, saved); hide();
+    // zakres zużywamy raz: kolejne zdarzenia tego samego dotknięcia (pointerdown, click) nic już nie zmieniają
+    const el = cur, r = rangeUnits(el, saved); saved = null; hide();
     try { getSelection().removeAllRanges() } catch (e) {}
     if (!r) return;
     unwrap(el);
@@ -87,8 +88,13 @@
     if (!bar) {
       bar = document.createElement('div'); bar.className = 'hlbar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Zakreślacz');
       bar.innerHTML = COL.map(([c, n]) => `<button type="button" class="hlb c${c}" data-c="${c}" title="${n}" aria-label="${n}">${c === '0' ? '⌫' : c === '4' ? 'A' : ''}</button>`).join('');
-      // pointerdown z preventDefault: przycisk nie zabiera zaznaczenia (ważne na telefonie)
-      bar.addEventListener('pointerdown', ev => { const b = ev.target.closest('.hlb'); if (!b) return; ev.preventDefault(); apply(+b.dataset.c) });
+      // Przycisk nie może zabrać zaznaczenia. iOS Safari czyści zaznaczenie już przy dotknięciu przycisku,
+      // dlatego reagujemy na pierwsze z trzech zdarzeń (touchstart, pointerdown, click) i blokujemy domyślne działanie;
+      // kolor nakładamy raz na zakres zapamiętany przy ostatnim zaznaczeniu.
+      const tap = ev => { const b = ev.target.closest('.hlb'); if (!b) return; if (ev.cancelable) ev.preventDefault(); used = Date.now(); apply(+b.dataset.c) };
+      bar.addEventListener('touchstart', tap, { passive: false });
+      bar.addEventListener('pointerdown', tap);
+      bar.addEventListener('click', tap);
       bar.addEventListener('mousedown', ev => ev.preventDefault());
       document.body.appendChild(bar);
     }
@@ -98,7 +104,13 @@
 
   document.addEventListener('selectionchange', () => {
     const sel = getSelection();
-    if (!sel || sel.isCollapsed || !sel.rangeCount) { if (!bar || !bar.matches(':hover')) { cur = null; hide() } return }
+    // Zaznaczenie zniknęło: pasek chowamy z opóźnieniem, bo na telefonie znika ono także w chwili dotknięcia paska.
+    if (!sel || sel.isCollapsed || !sel.rangeCount) {
+      clearTimeout(hideT);
+      hideT = setTimeout(() => { const s = getSelection(); if ((!s || s.isCollapsed) && Date.now() - used > 600) { cur = null; hide() } }, 700);
+      return;
+    }
+    clearTimeout(hideT);
     const rg = sel.getRangeAt(0), n = rg.commonAncestorContainer, el = (n.nodeType === 1 ? n : n.parentNode).closest('.opow[data-hl]');
     if (!el) { cur = null; hide(); return }
     cur = el; saved = rg.cloneRange(); show();

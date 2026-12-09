@@ -187,6 +187,15 @@ with sync_playwright() as p:
       box.innerHTML=solHTML(t);rend(box);const m2=[...box.querySelectorAll('mark.qhl.c1')].length,k=box.querySelectorAll('mark.qhl .katex').length;
       box.querySelector('.hlclr').click();const m3=box.querySelectorAll('mark.qhl').length;box.remove();return [m1.slice(0,30),m2,k,m3].join(';')}""")
     ok(hl.startswith('wykazać') and hl.endswith(';0') and int(hl.split(';')[1]) >= 2 and int(hl.split(';')[2]) >= 1, 'zakreślacz: zakreślenie z wzorami zapisane i odtworzone, usuwanie działa (%s)' % hl)
+    # zakreślacz na iPhonie: Safari czyści zaznaczenie już przy dotknięciu paska; kolor ma się nałożyć na zapamiętany zakres
+    ios = pg.evaluate("""async()=>{const t={id:'T-ios',opowiesc:'Zauważmy, że suma kątów trójkąta jest stała.',rozwiazanie:'x'};
+      const box=document.createElement('div');box.innerHTML=solHTML(t);document.querySelector('main').appendChild(box);rend(box);
+      const tx=box.querySelector('.opow p').firstChild,r=document.createRange();r.setStart(tx,0);r.setEnd(tx,8);
+      const s=getSelection();s.removeAllRanges();s.addRange(r);await new Promise(f=>setTimeout(f,80));s.removeAllRanges();await new Promise(f=>setTimeout(f,120));
+      const b=document.querySelector('.hlbar.on .hlb.c2');if(!b){box.remove();return 'pasek zniknął'}
+      b.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,cancelable:true}));b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}));b.click();
+      const m=[...box.querySelectorAll('mark.qhl.c2')].map(e=>e.textContent).join('|');box.querySelector('.hlclr').click();box.remove();return m}""")
+    ok(ios == 'Zauważmy', 'zakreślacz: działa, gdy telefon czyści zaznaczenie przy dotknięciu paska (%s)' % ios)
     pg.wait_for_timeout(1600)
     ok(len(re.findall(r'PP-20\d\d-\d\dS?-', sheet('Uczniowie')[1][9])) == 6, 'pula tygodnia wylosowana i zapisana na serwerze (6 zadań)')
     pg.click('[data-q="1"]'); pg.wait_for_selector('#tc')
