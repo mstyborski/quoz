@@ -310,35 +310,72 @@ body.calm .drawer .pane,body.calm .drawer .scrim{animation:none}
 .sheet.pom .box{width:min(1040px,100%);height:min(94vh,980px);max-height:none;padding:0;display:flex;flex-direction:column;overflow:hidden;border-radius:18px}
 .sheet.pom iframe{flex:1;border:0;width:100%;background:var(--bg)}
 .pomh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.ptile{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer}
-.ptile b{display:block;font-size:1.05em;margin:4px 0 2px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+@media (max-width:420px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* kafelek animacji: ikona i nazwa, opis w podpowiedzi (title); ikona zależy od skórki */
+.ptile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:10px 6px 9px;border-radius:16px;text-align:center;min-width:0;background:var(--card);border:1.5px solid var(--line);font:inherit;color:var(--ink);cursor:pointer}
+.ptile b{display:block;margin:0;font-size:.93em;line-height:1.25;font-weight:600;hyphens:auto}
+.ptile .mut{display:none}
 .ptile .e{font-size:1.6em}
+.ptile:hover{border-color:var(--acc)}
 .pR{display:inline-block;font-size:.72em;font-weight:700;line-height:1.2;border:1.4px solid currentColor;border-radius:5px;padding:0 4px;margin-left:5px;vertical-align:2px;color:var(--acc)}
 h3.pcat{font-size:1em;margin:0 0 10px}
 .ptile .ms{display:none}
-/* skórka misa: dwie kolumny także na telefonie, sam tytuł, symbol liniowy w mosiężnym kręgu */
-[data-theme=misa] .pgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
-@media (max-width:420px){[data-theme=misa] .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-[data-theme=misa] .ptile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:10px 6px 9px;border-radius:16px;border-color:#eadcc4;text-align:center;min-width:0}
-[data-theme=misa] .ptile :is(.mut,.e:has(+.ms)){display:none}
-[data-theme=misa] .ptile b{margin:0;font-size:.93em;line-height:1.25;font-weight:600;hyphens:auto}
+.ptile .mi{display:block;flex:none;width:52px;height:52px}
+.ptile .mi svg{display:block;width:100%;height:100%;clip-path:inset(0 round 25%)}
+:is([data-theme=misa],[data-theme=alhambra]) .ptile .mi{display:none}
+/* proste ikony (ikony.js): kolory i motyw skórki */
+.qico{--ibg:var(--acc2);--i0:var(--mut);--i1:var(--acc);--i2:var(--lv4);--i3:var(--lv3);--ig:color-mix(in srgb,var(--acc) 26%,var(--ibg))}
+.qico :is(.qbc,.qmw,.qmd,.qms,.qmb,.qmf){display:none}
+.qico .qbs{fill:var(--ibg)}
+.qico :is(.q1,.q2,.qx,.qg){fill:none;stroke-linecap:round;stroke-linejoin:round}
+.qico .q1{stroke:var(--i1);stroke-width:3}
+.qico .q2{stroke:var(--i2);stroke-width:2.6}
+.qico .qx{stroke:var(--i0);stroke-width:1.6;stroke-opacity:.55}
+.qico .qg{stroke:var(--ig);stroke-width:1.5}
+.qico .qs{stroke-dasharray:3 3.4}
+.qico .qw{stroke-width:5} .qico .qn{stroke-width:1.8}
+.qico .qfg{transform-origin:24px 24px}
+.qico .qd{fill:var(--i3)} .qico .qf{fill:var(--i1)} .qico .qf2{fill:var(--i2)}
+.qico .qt{fill:var(--i3);fill-opacity:.4}
+.qico .qh{fill:var(--ibg);stroke:var(--i1);stroke-width:2.4}
+.qico .qmw{display:block;fill:color-mix(in srgb,var(--acc) 14%,var(--ibg))}
+[data-theme=piasek] .qico{--ibg:#f3e5d0;--i2:#6f8f3a;--i3:#c46b2f}
+[data-theme=piasek] .qico .qmw{display:none} [data-theme=piasek] .qico .qmd{display:block;fill:#e8d2b0}
+[data-theme=daltonizm] .qico{--i1:#0072b2;--i2:#d55e00;--i3:#e69f00}
+[data-theme=daltonizm] .qico .qmw{display:none}
+[data-theme=kontrast] .qico{--ibg:#fff;--i0:#000;--i1:#003d99;--i2:#000;--i3:#000;--ig:#8a8a8a}
+[data-theme=kontrast] .qico .qbs{stroke:#000;stroke-width:4}
+[data-theme=kontrast] .qico .qmw{display:none} [data-theme=kontrast] .qico .q1{stroke-width:3.4} [data-theme=kontrast] .qico .qx{stroke-opacity:1}
+[data-theme=noc] .qico{--ibg:#1f3338;--i0:#9fb0b3;--ig:#36535a}
+[data-theme=noc] .qico .qmw{display:none} [data-theme=noc] .qico .qt{fill-opacity:.6} [data-theme=noc] .qico .qms{display:block;fill:#f2c14e;fill-opacity:.85}
+[data-theme=japonia] .qico{--ibg:#f9e6ea;--i1:#a9485a;--i2:#5d6b94;--i3:#d9a35a;--ig:#ecc9d0}
+[data-theme=japonia] .qico :is(.qbs,.qmw){display:none} [data-theme=japonia] .qico .qfg{transform:scale(.84)} [data-theme=japonia] .qico .qbc{display:block;fill:var(--ibg)}
+[data-theme=brazylia] .qico{--ibg:#e2f3e7;--i1:#00843d;--i2:#002776;--i3:#e0b400}
+[data-theme=brazylia] .qico .qmw{display:none} [data-theme=brazylia] .qico .qmb{display:block;fill:#ffdf00}
+:is([data-theme=stokrotki],[data-theme=maki],[data-theme=swieta]) .qico .qfg{filter:url(#crayon)}
+:is([data-theme=stokrotki],[data-theme=maki],[data-theme=swieta]) .qico .qmw{display:none}
+:is([data-theme=stokrotki],[data-theme=maki]) .qico .qfg{transform:scale(.84) translate(-2.5px,-2.5px)}
+[data-theme=stokrotki] .qico{--ibg:#f6efdc;--i1:#24468f;--i2:#c2452d;--i3:#e0a92e}
+[data-theme=stokrotki] .qico .qmf1{display:block}
+[data-theme=maki] .qico{--ibg:#f8ebe3;--i1:#3a2a24;--i2:#d9432c;--i3:#e8a33a}
+[data-theme=maki] .qico .qmf2{display:block}
+[data-theme=swieta] .qico{--ibg:#f6efdc;--i1:#2f6b3a;--i2:#b5473c;--i3:#d9a53a}
+[data-theme=swieta] .qico .qms{display:block;fill:#d9a53a}
+/* skórka misa: symbol w stylu papierowych makiet górskich */
+[data-theme=misa] .ptile{border-color:#eadcc4}
 [data-theme=misa] .ptile .ms{display:block;flex:none;width:52px;height:52px;--tile:#f4ead9;--r1:#d3cbe0;--r2:#aaa1c2;--pl:#4a3f5c}
 [data-theme=misa] .ptile .ms svg{display:block;width:100%;height:100%}
 [data-theme=misa] .ptile:hover{border-color:#c9973e}
-/* skórka alhambra: kafelki pomocy jak w skórce misa, symbol na tle w kształcie gwiazdy ośmioramiennej */
-[data-theme=alhambra] .pgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
-@media (max-width:420px){[data-theme=alhambra] .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-[data-theme=alhambra] .ptile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:10px 6px 9px;border-radius:16px;border-color:#e8dcc6;text-align:center;min-width:0}
-[data-theme=alhambra] .ptile :is(.mut,.e:has(+.ms)){display:none}
-[data-theme=alhambra] .ptile b{margin:0;font-size:.93em;line-height:1.25;font-weight:600;hyphens:auto}
+/* skórka alhambra: symbol na tle w kształcie gwiazdy ośmioramiennej */
+[data-theme=alhambra] .ptile{border-color:#e8dcc6}
 [data-theme=alhambra] .ptile .ms{display:block;flex:none;width:58px;height:58px;padding:3px;box-sizing:border-box;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cpath d='M49.56 35.76L39.8 39.8L35.76 49.56L26 45.52L16.24 49.56L12.2 39.8L2.44 35.76L6.48 26L2.44 16.24L12.2 12.2L16.24 2.44L26 6.48L35.76 2.44L39.8 12.2L49.56 16.24L45.52 26Z' fill='%23f1e7d4' stroke='%23e2d2b2' stroke-width='1.2'/%3E%3C/svg%3E") center/contain no-repeat;--tile:transparent;--r1:#d5e4dd;--r2:#a9c6bc;--pl:#26354d}
 [data-theme=alhambra] .ptile .ms svg{display:block;width:100%;height:100%}
 [data-theme=alhambra] .ptile:hover{border-color:#c39a4f}
 @media (max-width:600px){.sheet.pom{align-items:stretch}.sheet.pom .box{height:100vh;height:100dvh;max-height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top)}}
 .pomh{position:sticky;top:0;background:var(--card);z-index:2}
 .ciek{border-left:5px solid var(--lv4)}
-</style><script src="../haptyka.js"></script><script src="../quoz-swieta.js"></script><script src="../quoz-japonia.js"></script><script src="../quoz-misa.js"></script><script src="symbole.js"></script><script src="zakreslacz.js"></script><script src="ruch.js"></script><script src="../quoz-logo.js"></script></head>
+</style><script src="../haptyka.js"></script><script src="../quoz-swieta.js"></script><script src="../quoz-japonia.js"></script><script src="../quoz-misa.js"></script><script src="symbole.js"></script><script src="ikony.js"></script><script src="zakreslacz.js"></script><script src="ruch.js"></script><script src="../quoz-logo.js"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="crayon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.4" result="d"/><feComposite in="d" in2="t" operator="in" result="c"/><feBlend in="d" in2="c" mode="multiply"/></filter>
@@ -768,7 +805,7 @@ const POM=[
  {id:'kartezjusz',e:'🧭',n:'Układ współrzędnych',d:'Współrzędne punktu, ćwiartki, Kartezjusz',c:['IX'],k:'układzie współrzędnych',s:['V','IX']},
  {id:'pascal',e:'🔺',n:'Trójkąt Pascala',d:'Symbol Newtona w trójkącie, Pascal',c:['XI','II.R5'],k:'Newton|binom',s:['II','XI','XII']}];
 // skórka „Misa tybetańska”: symbole w stylu papierowych makiet górskich (../matura/symbole.js) zamiast emoji
-const pomIc=id=>{const v=window.QSym?QSym(id):'';return v?`<span class="ms">${v}</span>`:''};
+const pomIc=id=>{const v=window.QSym?QSym(id):'',w=window.QIco?QIco(id):'';return (v?`<span class="ms">${v}</span>`:'')+(w?`<span class="mi">${w}</span>`:'')};
 // przy zadaniu pokazujemy najwyżej dwie pomoce; rysowanie wykresu w kratce ma pierwszeństwo
 function pomFor(t){const codes=t.wym_szczegolowe.map(c=>c.replace(/^SP-/,'')),dz=new Set(codes.map(c=>c.split('.')[0]));const txt=(t.tresc||'')+' '+(t.wstep||'');
  return POM.filter(o=>codes.some(c=>o.c.some(x=>x[0]==='='?c===x.slice(1):x.includes('.')?c===x:c.split('.')[0]===x))||(o.k&&o.s.some(z=>dz.has(z))&&new RegExp(o.k,'i').test(txt))).sort((a,b)=>/^kratka/.test(b.id)-/^kratka/.test(a.id)).slice(0,2)}
@@ -788,7 +825,7 @@ const POMG=[['fun','Funkcje','Funkcje i wykresy',['kartezjusz','liniowa','kwadra
 // „R”: wszystkie wymagania animacji pochodzą z poziomu rozszerzonego
 const pomR=o=>{const w=o.c.filter(c=>c[0]!=='=');return w.length>0&&w.every(c=>c.includes('.R'))};
 let pomCat='';
-function vPomoce(){const tile=o=>`<button class="ptile" data-pom="${o.id}" data-src="menu" title="${o.d}"><span class="e">${o.e}</span>${pomIc(o.id)}<b>${o.n.replace(/ (\S) /g,' $1\u00a0').replace('Prawdopodobieństwo','Prawdopodo\u00adbieństwo')}${pomR(o)?'<span class="pR" title="poziom rozszerzony">R</span>':''}</b><span class="mut">${o.d}</span></button>`;
+function vPomoce(){const tile=o=>`<button class="ptile" data-pom="${o.id}" data-src="menu" title="${o.d}">${pomIc(o.id)||`<span class="e">${o.e}</span>`}<b>${o.n.replace(/ (\S) /g,' $1\u00a0').replace('Prawdopodobieństwo','Prawdopodo\u00adbieństwo')}${pomR(o)?'<span class="pR" title="poziom rozszerzony">R</span>':''}</b><span class="mut">${o.d}</span></button>`;
  const G=POMG.filter(g=>!pomCat||g[0]===pomCat);
  M.innerHTML=`<div class="card"><h2>Animacje</h2><p class="mut" style="margin:0 0 6px">Rysunki, które możesz poruszać suwakiem, palcem albo przyciskiem. Te same animacje pojawiają się przy pasujących zadaniach. Litera <span class="pR">R</span> oznacza animację do poziomu rozszerzonego.</p><div class="chips" id="pcat">${[['','Wszystkie']].concat(POMG).map(g=>`<button class="chip${g[0]===pomCat?' on':''}" data-c="${g[0]}" aria-pressed="${g[0]===pomCat}">${g[1]}</button>`).join('')}</div></div>${G.map(g=>`<div class="card"><h3 class="pcat">${g[2]}</h3><div class="pgrid">${g[3].map(id=>POM.find(o=>o.id===id)).filter(Boolean).map(tile).join('')}</div></div>`).join('')}`;
  M.querySelectorAll('#pcat [data-c]').forEach(b=>b.onclick=()=>{pomCat=b.dataset.c;vPomoce()})}

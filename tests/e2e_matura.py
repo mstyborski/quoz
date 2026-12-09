@@ -419,6 +419,7 @@ with sync_playwright() as p:
     pr = sheet('Pomoce')[1:]
     ok(any(r[3] >= 2 and r[4] == 'zadanie' and str(r[5]).startswith('P') for r in pr) and not any(r[3] < 2 for r in pr), 'statystyki pomocy: czas na ostatnim narzędziu, źródło „zadanie”, numer zadania; krótkie otwarcia (<2 s) pominięte')
     pg.evaluate("go('pomoce')"); ok(pg.locator('.ptile').count() == 35, 'zakładka Animacje: 35 narzędzi')
+    ok(pg.evaluate("POM.every(o=>QIco(o.id)&&QSym(o.id))") and pg.locator('.ptile .mi svg').count() == 35 and pg.evaluate("getComputedStyle(document.querySelector('.ptile .mi')).display") == 'block', 'animacje: każda ma prostą ikonę skórki i symbol Misy/Alhambry')
     ok(pg.locator('h3.pcat').count() == 7 and pg.evaluate("POM.every(o=>POMG.filter(g=>g[3].includes(o.id)).length===1)"), 'animacje: 7 kategorii, każda animacja w dokładnie jednej')
     pg.click('#pcat [data-c="tryg"]'); ok(pg.locator('.ptile').count() == 5 and pg.locator('h3.pcat').count() == 1, 'animacje: filtr kategorii Trygonometria')
     ok(pg.locator('.ptile[data-pom="kratka"] .pR').count() == 1 and pg.locator('.ptile[data-pom="kosinusy"] .pR').count() == 0, 'animacje: znacznik R tylko przy animacjach z poziomu rozszerzonego')
