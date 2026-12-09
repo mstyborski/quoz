@@ -181,6 +181,9 @@ with sync_playwright() as p:
     ok('Ola Testowa' in pg.inner_text('main'), 'uczeń zalogowany, ekran startowy')
     ok(pg.evaluate("[guessG('Ola Testowa'),guessG('Kuba Nowak'),guessG('Jan Kowal'),guessG('Noemi Lis')].join()") == 'f,m,m,f', 'forma gramatyczna zgadywana z imienia')
     ok(pg.evaluate("gx('Rozumiem, ale pomyliłem się')+'|'+gx('nie pominąłeś',false)+'|'+gx('nie zdałem',false)") == 'Rozumiem, ale pomyliłam się|nie pominęłaś|nie zdałem', 'formy żeńskie (cytaty w 1. osobie bez zmian)')
+    # treść wymagań: wzory w LaTeX; wersja tekstowa (podpowiedź, wyszukiwanie, schowek) bez znaczników
+    wt = pg.evaluate(r"[Object.keys(WYM).filter(c=>/[$\\{}]/.test(wymTxt(c))),wymTxt('IX.4')]")
+    ok(not wt[0] and wt[1].endswith('(x − a)² + (y − b)² = r²'), 'wymagania: tekst bez znaczników LaTeX %s' % wt)
     # opowieści: każdy wzór wyświetlany mieści się na wąskim telefonie (360 px)
     pg.set_viewport_size({'width': 360, 'height': 800})
     ov = pg.evaluate("""async()=>{const L=TASKS.filter(t=>t.op);await need(L.map(t=>t.id));const out=[],box=document.createElement('div');box.className='card';document.querySelector('main').appendChild(box);
@@ -346,6 +349,9 @@ with sync_playwright() as p:
     ok('strona' in pg.inner_text('.modal') and 'papierową wersję' in pg.inner_text('.modal'), 'Wybrane wzory: wycinek strony, dział i numer strony w broszurze')
     pg.click('#wx'); pg.evaluate("go('cwicz')"); pg.click('#prc'); pg.wait_for_selector('#tc')
     ok(pg.evaluate("SES.list.length===1&&SES.list[0].poziom==='PR'"), 'wyzwanie PR: jedno zadanie z poziomu rozszerzonego')
+    # dymek kodu wymagania przy zadaniu: wzór z podstawy programowej wyświetlony przez KaTeX
+    wb = pg.evaluate(r"(async()=>{const t=TASKS.find(t=>t.wym_szczegolowe.includes('IX.4'));await need([t.id]);session([byId[t.id]],'Test');const b=[...document.querySelectorAll('#tc button.wt')].find(b=>b.textContent==='IX.4');b.click();const x=document.getElementById('wymx');return [x.style.display,x.querySelectorAll('.katex').length,x.textContent.includes('$'),b.title]})()")
+    ok(wb[0] == 'block' and wb[1] == 1 and not wb[2] and '$' not in wb[3], 'dymek wymagania IX.4: wzór w KaTeX, podpowiedź bez LaTeX %s' % wb)
     pg.goto(BASE + '/matura/#temat=logarytmy'); pg.wait_for_selector('#tc')
     ok(pg.evaluate("SES.title")=='Logarytmy', 'link #temat= otwiera zestaw tematyczny')
     # --- pomoce dydaktyczne ---

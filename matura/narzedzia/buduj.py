@@ -183,6 +183,11 @@ def main():
     for tid, txt in OPOW_ALL.items():
         for n in re.findall(r'^@ruch\s+([\w-]+)\s*$', txt, re.M):
             if f"F['{n}']" not in ruch_js: err(tid, f'nieznany ruchomy rysunek @ruch {n} (matura/ruch.js)')
+    for c, s in WYM.items():   # treść wymagań (dymek kodu przy zadaniu) też zawiera wzory
+        for disp, tex in math_segments(s):
+            if disp is None: err('wym ' + c, f'niezamknięty znak $ przy „{tex}”')
+            else: mathq.append(['wym ' + c, 'wym', disp, tex])
+        if re.search('[\U0001D400-\U0001D7FF]', s): err('wym ' + c, 'znaki matematyczne Unicode skopiowane z PDF – zapisz wzór w LaTeX')
     errors.extend(katex_check(mathq))
     sheets.sort(key=lambda m: (m.get('kolejnosc', 99), m['id']))
     print(f'Arkusze: {len(files)}, zadania: {len(rows)}, wzory sprawdzone w KaTeX: {len(mathq)}')
