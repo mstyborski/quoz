@@ -99,6 +99,17 @@ def check_task(t, ark, WYM, seen):
     if t.get('rysunek') and not t['rysunek'].lstrip().startswith('<svg'): err(tid, 'rysunek musi być SVG')
 
 
+def hsh(s):
+    """Skrót treści zgodny z hsh() w index.html (djb2 na jednostkach UTF-16, zapis w systemie 36): znacznik „sprawdzone” traci ważność po zmianie opowieści."""
+    b = s.encode('utf-16-le'); h = 5381
+    for i in range(0, len(b), 2):
+        h = (h * 33 + (b[i] | b[i + 1] << 8)) & 0xFFFFFFFF
+    d = '0123456789abcdefghijklmnopqrstuvwxyz'; r = ''
+    while True:
+        r = d[h % 36] + r; h //= 36
+        if not h: return r
+
+
 def opowiesci():
     """Rozwiązania-opowieści z matura/data/opowiesci/<ARKUSZ>.md: sekcje „## <id zadania>”, treść w Markdown z KaTeX."""
     out = {}
@@ -165,7 +176,7 @@ def main():
             txt = (t.get('tresc') or '') + ' ' + (t.get('wstep') or '')
             tp = [tid for tid, rx in topic_re if rx and rx.search(txt)]
             rows.append([t['id'], t['arkusz'], t['poziom'], t['nr'], t['typ'], t['pkt'], t.get('wym_ogolne') or [],
-                         t['wym_szczegolowe'], t.get('latwosc_cke'), t.get('blizniak_od'), tp, t.get('latwosc_est'), 1 if t.get('opowiesc') else None])
+                         t['wym_szczegolowe'], t.get('latwosc_cke'), t.get('blizniak_od'), tp, t.get('latwosc_est'), hsh(t['opowiesc']) if t.get('opowiesc') else None])
         if meta.get('pkt') and pk != meta['pkt']: warn(ark, f'suma punktów {pk} ≠ {meta["pkt"]} z nagłówka arkusza')
     for k in OPOW: err(k, 'opowieść do nieistniejącego zadania (data/opowiesci)')
     ruch_js = open(os.path.join(ROOT, 'matura', 'ruch.js'), encoding='utf-8').read()   # ruchome rysunki „@ruch nazwa”

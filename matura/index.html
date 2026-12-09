@@ -113,6 +113,7 @@ details{margin-top:8px} details.przypis{margin:10px 0;padding:8px 12px;border-le
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.8}}
 .flag{border-left:4px solid var(--warn);padding:6px 10px;margin:6px 0;background:var(--acc2);border-radius:8px}
 .kb{border:1.5px dashed var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.opr{display:flex;gap:8px;align-items:flex-start}.opr details{flex:1;min-width:0}.opck{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:12px;font-size:.7em;color:var(--mut);width:64px;text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none}.opck input{width:24px;height:24px;margin:0;accent-color:var(--acc);cursor:pointer}.opst{font-size:.82em;white-space:nowrap}.opst.ok{color:var(--ok)}.opst.ch{color:#b45f06}
 .focus .nofocus{display:none!important}
 .sw{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);gap:10px}
 .sw input{width:22px;height:22px}
@@ -1211,15 +1212,28 @@ function vLudzie(){S=null;document.documentElement.dataset.theme=adminTheme();na
  const lost=U.filter(u=>u.teacher&&!tl.has(u.teacher));if(lost.length)h+=`<div class="card"><h2>Uczniowie nieistniejącego konta nauczyciela</h2>${tab(lost)}</div>`;
  M.innerHTML=h;M.querySelectorAll('[data-c]').forEach(a=>a.onclick=e=>{e.preventDefault();openStudent(a.dataset.c)});M.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}
 // właściciel: zadania z rozwiązaniem-opowieścią (data/opowiesci), z podglądem treści i opowieści
+// Korekta opowieści: znacznik „sprawdzone” zapisuje serwer razem ze skrótem treści (t.op z katalogu); poprawka opowieści po sprawdzeniu zdejmuje znacznik
+let OREV=null,OFLT='all';const oDay=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d||'');return m?`${+m[3]} ${['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'][m[2]-1]}`:''};
 function vOpow(){S=null;document.documentElement.dataset.theme=adminTheme();nav();const L=TASKS.filter(t=>t.op),A={};L.forEach(t=>(A[t.arkusz]=A[t.arkusz]||[]).push(t));
- const ks=Object.keys(A).sort(),all=TASKS.length;
- M.innerHTML=`<div class="card hero"><h2>Rozwiązania-opowieści</h2><p style="margin:0">Zadania z rozwiązaniem opowiedzianym zdaniami: <b>${L.length}</b> z ${all} (${String(all?Math.round(L.length/all*1000)/10:0).replace('.',',')}%). Opowieści leżą w plikach <code>matura/data/opowiesci/&lt;arkusz&gt;.md</code>.</p></div>`+
- (ks.length?ks.map(a=>`<div class="card"><h2>${a.slice(0,2)} · ${arkN(a)} <span class="mut">(${A[a].length})</span></h2>${A[a].map(t=>`<details class="kb opv" data-id="${t.id}"><summary><b>${lbl(t,true).split(' · ')[0]}</b> <span class="mut">· ${t.typ==='otwarte'?'otwarte':t.typ==='wybor'?'zamknięte':t.typ} · ${t.pkt} pkt · ${t.wym_szczegolowe.join(', ')}</span></summary><div class="opb mut">Wczytuję…</div></details>`).join('')}</div>`).join(''):'<div class="card mut">Żadne zadanie nie ma jeszcze opowieści.</div>');
+ const ks=Object.keys(A).sort(),all=TASKS.length,ok=t=>!!(OREV&&OREV[t.id]&&OREV[t.id].h===t.op),stale=t=>!!(OREV&&OREV[t.id]&&OREV[t.id].h!==t.op);
+ const show=t=>OFLT==='all'||(OFLT==='ok')===ok(t),nOk=L.filter(ok).length;
+ const st=t=>ok(t)?`<span class="opst ok">✓ sprawdzona ${esc(oDay(OREV[t.id].d))}</span>`:stale(t)?'<span class="opst ch">zmieniona po sprawdzeniu</span>':'';
+ M.innerHTML=`<div class="card hero"><h2>Rozwiązania-opowieści</h2><p style="margin:0">Zadania z rozwiązaniem opowiedzianym zdaniami: <b>${L.length}</b> z ${all} (${String(all?Math.round(L.length/all*1000)/10:0).replace('.',',')}%). Opowieści leżą w plikach <code>matura/data/opowiesci/&lt;arkusz&gt;.md</code>.</p>
+ <p style="margin:8px 0 0" id="opn">${OREV?`Po Twojej korekcie: <b>${nOk}</b> z ${L.length}. Zaznacz pole przy opowieści po jej korekcie.`:'Wczytuję stan korekty…'}</p>
+ <div class="chips">${[['all','Wszystkie'],['todo','Do sprawdzenia'],['ok','Sprawdzone']].map(([k,n])=>`<button class="chip${OFLT===k?' on':''}" data-of="${k}">${n}</button>`).join('')}</div></div>`+
+ (ks.length?ks.map(a=>{const T=A[a].filter(show);return T.length?`<div class="card"><h2>${a.slice(0,2)} · ${arkN(a)} <span class="mut">(${T.length})</span></h2>${T.map(t=>`<div class="opr"><details class="kb opv" data-id="${t.id}"><summary><b>${lbl(t,true).split(' · ')[0]}</b> <span class="mut">· ${t.typ==='otwarte'?'otwarte':t.typ==='wybor'?'zamknięte':t.typ} · ${t.pkt} pkt · ${t.wym_szczegolowe.join(', ')}</span> ${st(t)}</summary><div class="opb mut">Wczytuję…</div></details><label class="opck" title="Opowieść przeszła moją korektę"><input type="checkbox" data-ck="${t.id}"${ok(t)?' checked':''}${OREV?'':' disabled'}><span>sprawdzona</span></label></div>`).join('')}</div>`:''}).join('')||`<div class="card mut">${OFLT==='ok'?'Żadna opowieść nie jest jeszcze oznaczona jako sprawdzona.':'Wszystkie opowieści są sprawdzone.'}</div>`:'<div class="card mut">Żadne zadanie nie ma jeszcze opowieści.</div>');
+ M.querySelectorAll('[data-of]').forEach(b=>b.onclick=()=>{OFLT=b.dataset.of;vOpow()});
+ M.querySelectorAll('[data-ck]').forEach(c=>c.onchange=()=>{const t=byId[c.dataset.ck]||TASKS.find(x=>x.id===c.dataset.ck),on=c.checked;c.disabled=true;
+  adm({op:'opowSet',id:t.id,h:t.op,on:on?1:0}).then(d=>{if(!d||!d.ok)throw 0;if(d.on)OREV[t.id]={h:d.h,d:d.d};else delete OREV[t.id];
+   c.disabled=false;const sm=c.closest('.opr').querySelector('summary'),o=sm.querySelector('.opst');if(o)o.remove();sm.insertAdjacentHTML('beforeend',st(t));
+   document.getElementById('opn').innerHTML=`Po Twojej korekcie: <b>${L.filter(ok).length}</b> z ${L.length}. Zaznacz pole przy opowieści po jej korekcie.`})
+  .catch(()=>{c.checked=!on;c.disabled=false})});
+ if(!OREV)adm({op:'opowLoad'}).then(d=>{if(d&&d.ok){OREV=d.rev||{};if(view==='opow')vOpow()}});
  M.querySelectorAll('details.opv').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open||d.dataset.ok)return;const id=d.dataset.id;need([id]).then(()=>{const t=byId[id],b=d.querySelector('.opb');d.dataset.ok=1;b.className='opb';
   b.innerHTML=`<div class="mut" style="margin:6px 0">Treść zadania</div>${t.wstep?md(t.wstep):''}${t.rysunek||''}${md(t.tresc)}${t.opcje?'<ol type="A">'+Object.keys(t.opcje).map(k=>`<li>${mdi(t.opcje[k])}${k===t.poprawna?' ✓':''}</li>`).join('')+'</ol>':''}${t.stwierdzenia?'<ol>'+t.stwierdzenia.map((z,i)=>`<li>${mdi(z)} <b>${(t.poprawna||'')[i]||''}</b></li>`).join('')+'</ol>':''}${t.luki?'<ol>'+t.luki.map(l=>`<li>${mdi(l.etykieta.replace(/^\d+\.\s*/,''))} <b>${esc(l.odpowiedz)}</b></li>`).join('')+'</ol>':''}<div class="mut" style="margin:10px 0 6px">Rozwiązanie</div>${solHTML(t)}`;rend(b)}).catch(()=>{d.querySelector('.opb').textContent='Nie udało się wczytać zadania.'})}))}
 function vBaza(){S=null;document.documentElement.dataset.theme=adminTheme();nav();M.innerHTML=baseCard()+topicLinks();rend(M)}
 function topicLinks(){const base=location.href.split('#')[0].split('?')[0];return `<div class="card"><details><summary><b>Linki do tematów</b> – wyślij uczniowi, by ćwiczył konkretny rodzaj zadań</summary><p class="mut">Link otwiera zestaw do 8 zadań z danego tematu (uczeń musi być zalogowany na urządzeniu; kod wpisuje raz).</p>${TOPICS.map(tp=>{const n=TASKS.filter(t=>t.wym_szczegolowe.some(c=>tp.c.includes(c))).length;return n?`<div class="tlink"><span class="tl1">${tp.n} <span class="mut">(${n})</span></span><code title="${base}#temat=${tp.id}">${base}#temat=${tp.id}</code><button class="cpy" data-cpy="${base}#temat=${tp.id}" aria-label="Kopiuj link">${CPY}</button></div>`:''}).join('')}</details></div>`}
-function adminOut(){ls('pin',null);ls('login',null);ADMIN=null;ALOGIN='';ME=null;ROSTER=null;S=null;adminLogin()}
+function adminOut(){OREV=null;ls('pin',null);ls('login',null);ADMIN=null;ALOGIN='';ME=null;ROSTER=null;S=null;adminLogin()}
 // ---------- uczeń: najbliższe spotkania (gdy prowadzący włączy widoczność) ----------
 // Uczeń potwierdza termin, wybiera jeden z kilku, pisze, że nie pasuje (z propozycjami), albo prosi o spotkanie. Bez płatności i notatek prowadzącego.
 let SMF=null; // otwarty formularz: {id} dla „nie pasuje”, {ask:1} dla prośby

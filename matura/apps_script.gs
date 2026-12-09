@@ -8,7 +8,7 @@
 // Prowadzący: właściciel (PIN z karty Sterowanie, login pusty) oraz nauczyciele z karty Nauczyciele (login + PIN).
 // Nauczyciel widzi tylko swoich uczniów; właściciel widzi wszystkich, zakłada konta nauczycieli i ogląda statystyki zbiorcze.
 
-var SET = 'Sterowanie', USERS = 'Uczniowie', ATT = 'Próby', FEEL = 'Zgłoszenia', EV = 'Zdarzenia', TCH = 'Nauczyciele', MEET = 'Spotkania', POMS = 'Pomoce', ANK = 'Ankieta';
+var SET = 'Sterowanie', USERS = 'Uczniowie', ATT = 'Próby', FEEL = 'Zgłoszenia', EV = 'Zdarzenia', TCH = 'Nauczyciele', MEET = 'Spotkania', POMS = 'Pomoce', ANK = 'Ankieta', OPW = 'Opowieści';
 var UHEAD = ['Kod', 'Imię i nazwisko', 'Poziom', 'Tryb', 'Aktywny', 'E-mail Google (na później)', 'Utworzono', 'Ostatnia aktywność', 'Data lekcji (puste = domyślna)', 'Pula (nie edytuj)', 'Pula od', 'Ustawienia (nie edytuj)', 'Uwagi', 'Nauczyciel (login; puste = właściciel)', 'Widzi spotkania (TAK/NIE)'];
 var THEAD = ['Login', 'Imię i nazwisko', 'PIN', 'Aktywny', 'E-mail', 'Utworzono', 'Ostatnie logowanie', 'Data lekcji (domyślna)', 'Liczba zadań w puli', 'Uwagi'];
 var AHEAD = ['Kod', 'Zadanie', 'Data', 'Znacznik czasu', 'Punkty', 'Maks.', 'Czas rozwiązywania (s)', 'Podpowiedzi', 'Wykryty błąd', 'Id (nie zmieniaj)', 'Pewność (1–3)', 'Tryb'];
@@ -27,6 +27,9 @@ var ANKHEAD = ['Miesiąc', 'Wersja ankiety', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6',
 // „do wyboru” = prowadzący dał kilka terminów, „prośba” = uczeń sam proponuje spotkanie. Terminy: „RRRR-MM-DD GG:MM; …”
 // (przy „do wyboru” to propozycje prowadzącego, przy „nie pasuje” i „prośba” – ucznia).
 var MHEAD = ['Kod ucznia', 'Data', 'Godzina', 'Czas (min)', 'Rodzaj', 'Opłacone', 'Notatka', 'Nauczyciel (login)', 'Utworzono', 'Id (nie zmieniaj)', 'Status', 'Terminy', 'Uwaga ucznia', 'Odpowiedź ucznia'];
+// Korekta opowieści przez właściciela: zadanie, skrót treści opowieści w chwili sprawdzenia (zmiana treści unieważnia znacznik), data
+var OHEAD = ['Zadanie', 'Skrót opowieści (nie zmieniaj)', 'Sprawdzono'];
+function oid_(s) { return /^[A-Z]{2}-\d{4}-[0-9P]{1,2}[SX]?-\d+(\.\d+)?(-B\d?)?$/.test(String(s)) ? String(s) : ''; }
 var MST = { 'pasuje': 1, 'nie pasuje': 1, 'do wyboru': 1, 'prośba': 1 };
 var DURS = [15, 30, 45, 60, 90];
 var SETDEF = [
@@ -58,7 +61,7 @@ function tid_(s) { return /^(P[PR]-\d{4}-\d{2}S?|ZB-P[PR])-\d+(\.\d+)?(-B\d?)?$/
 
 // ---------- arkusz ----------
 function ensure_() {
-  if (sh_(SET) && sh_(USERS) && sh_(ATT) && sh_(FEEL) && sh_(EV) && sh_(TCH) && sh_(MEET) && sh_(POMS) && sh_(ANK) && sh_(USERS).getRange(1, UHEAD.length).getValue() && sh_(ATT).getRange(1, AHEAD.length).getValue() && sh_(MEET).getRange(1, MHEAD.length).getValue()) return;
+  if (sh_(SET) && sh_(USERS) && sh_(ATT) && sh_(FEEL) && sh_(EV) && sh_(TCH) && sh_(MEET) && sh_(POMS) && sh_(ANK) && sh_(OPW) && sh_(USERS).getRange(1, UHEAD.length).getValue() && sh_(ATT).getRange(1, AHEAD.length).getValue() && sh_(MEET).getRange(1, MHEAD.length).getValue()) return;
   withLock_(function () {
     var ss = SpreadsheetApp.getActive(), s;
     if (!sh_(SET)) {
@@ -67,7 +70,7 @@ function ensure_() {
       s.getRange(2, 1, SETDEF.length, 2).setValues(qsecRows_(SETDEF.map(function (o) { return [o.label, o.def]; })));
       s.setFrozenRows(1);
     }
-    [[USERS, UHEAD], [ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [TCH, THEAD], [MEET, MHEAD], [POMS, PHEAD], [ANK, ANKHEAD]].forEach(function (x) {
+    [[USERS, UHEAD], [ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [TCH, THEAD], [MEET, MHEAD], [POMS, PHEAD], [ANK, ANKHEAD], [OPW, OHEAD]].forEach(function (x) {
       if (!sh_(x[0])) { s = ss.insertSheet(x[0]); s.getRange(1, 1, 1, x[1].length).setValues(qsecRows_([x[1]])); s.setFrozenRows(1); }
     });
     // starsze arkusze: dopisz brakujące nagłówki nowych kolumn (nauczyciel, pewność, tryb próby, widoczność i ustalanie spotkań)
@@ -356,6 +359,25 @@ function admin_(d, c) {
   }
   if (op === 'stats') return owner ? { ok: 1, stats: stats_(c) } : { ok: 0, error: 'Statystyki zbiorcze widzi tylko właściciel.' };
   if (op === 'survey') return owner ? { ok: 1, survey: surveyStats_() } : { ok: 0, error: 'Wyniki ankiety widzi tylko właściciel.' };
+  if (op === 'opowLoad') {
+    if (!owner) return { ok: 0, error: 'Korektę opowieści prowadzi tylko właściciel.' };
+    var rev = {};
+    rows_(OPW, OHEAD).forEach(function (r) { var k = oid_(r[0]); if (k) rev[k] = { h: String(r[1]), d: day_(r[2]) }; });
+    return { ok: 1, rev: rev };
+  }
+  if (op === 'opowSet') {
+    if (!owner) return { ok: 0, error: 'Korektę opowieści prowadzi tylko właściciel.' };
+    var id = oid_(d.id), hh = String(d.h || '').replace(/[^a-z0-9]/g, '').slice(0, 12);
+    if (!id || (d.on && !hh)) return { ok: 0, error: 'Nieprawidłowe zadanie.' };
+    return withLock_(function () {
+      var s = sh_(OPW), row = (rows_(OPW, OHEAD).filter(function (r) { return String(r[0]) === id; })[0] || {}).row;
+      if (d.on) {
+        var r = qsecRow_([id, hh, today_()]);
+        if (row) s.getRange(row, 1, 1, 3).setValues([r]); else s.appendRow(r);
+      } else if (row) s.deleteRow(row);
+      return { ok: 1, id: id, on: d.on ? 1 : 0, h: d.on ? hh : '', d: d.on ? today_() : '' };
+    });
+  }
   return withLock_(function () {
     if (op === 'add') {
       var name = clean_(d.name, 60); if (name.length < 2) return { ok: 0, error: 'Podaj imię ucznia.' };
