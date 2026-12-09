@@ -40,7 +40,7 @@ def fig15():
     return g.svg()
 
 
-t('1', 'wybor', 1, 'II', 'I.R1', 'Liczba $\\log_29$ jest równa',
+t('1', 'wybor', 1, 'II', 'I.R', 'Liczba $\\log_29$ jest równa',
   opcje={'A': '$\\frac{1}{\\log_34}$', 'B': '$\\log_34$', 'C': '$\\frac1{\\log_3\\sqrt2}$', 'D': '$\\log_3\\sqrt2$'}, poprawna='C',
   bledy={'A': '$\\frac1{\\log_34}=\\log_43=\\frac12\\log_23$, a $\\log_29=2\\log_23$.', 'B': 'Zamiana podstawy odwraca role liczb: $\\log_ab=\\frac1{\\log_ba}$.', 'D': 'To odwrotność poprawnej odpowiedzi.'},
   hint=['$\\log_29=\\frac{\\log_39}{\\log_32}=\\frac{2}{\\log_32}$.', '$2\\cdot\\frac1{\\log_32}=\\frac1{\\frac12\\log_32}$.'], rozwiazanie='$\\log_29=\\frac2{\\log_32}=\\frac1{\\log_3\\sqrt2}$.')
@@ -50,7 +50,7 @@ t('2', 'wybor', 1, 'II', 'XII.R1', 'W pierwszej urnie jest $10$ kul: $8$ białyc
   bledy={'A': 'Kul nie można łączyć w jedną urnę – urny mają różne liczby kul.', 'B': 'To prawdopodobieństwo, że kula pochodziła z drugiej urny.', 'D': 'Potrzebny jest wzór Bayesa: $\\frac{P(U_1)P(C|U_1)}{P(C)}$.'},
   hint=['$P(C)=\\frac12\\cdot\\frac2{10}+\\frac12\\cdot\\frac38$.', 'Wzór Bayesa: $P(U_1|C)=\\frac{\\frac12\\cdot\\frac2{10}}{P(C)}$.'], rozwiazanie='$P(C)=\\frac1{10}+\\frac3{16}=\\frac{23}{80}$, $P(U_1|C)=\\frac{8/80}{23/80}=\\frac8{23}$.')
 
-t('3', 'wybor', 1, 'II', 'XIII.R2', 'Prosta $y=\\frac12x+\\frac32$ jest prostopadła do stycznej do wykresu funkcji $f(x)=x^4-3x^3+x^2+x+5$ w punkcie',
+t('3', 'wybor', 1, 'II', 'XIII.R3 XIII.R4', 'Prosta $y=\\frac12x+\\frac32$ jest prostopadła do stycznej do wykresu funkcji $f(x)=x^4-3x^3+x^2+x+5$ w punkcie',
   opcje={'A': '$(-1,6)$', 'B': '$(0,5)$', 'C': '$(1,5)$', 'D': '$(2,3)$'}, poprawna='C',
   bledy={'A': '$f(-1)=1+3+1-1+5=9$, więc ten punkt nie leży nawet na wykresie.', 'B': '$f\'(0)=1$, a potrzebny jest współczynnik $-2$.', 'D': '$f\'(2)=32-36+4+1=1\\ne-2$.'},
   hint=['Prostopadła do prostej o współczynniku $\\frac12$ ma współczynnik $-2$.', 'Rozwiąż $f\'(x)=4x^3-9x^2+2x+1=-2$ albo sprawdź podane punkty.'], rozwiazanie='$f\'(1)=4-9+2+1=-2$ i $f(1)=5$.')

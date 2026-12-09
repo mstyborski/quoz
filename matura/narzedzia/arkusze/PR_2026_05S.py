@@ -51,7 +51,7 @@ def fig15():
     return s.svg()
 
 
-t('1', 'wybor', 1, 'III', 'XIII.R4', 'Funkcja kwadratowa $f$ jest określona wzorem $f(x)=x^2+4$. W układzie współrzędnych $(x,y)$ styczna do wykresu tej funkcji w punkcie $(2,8)$ przecina oś $Ox$ w punkcie',
+t('1', 'wybor', 1, 'III', 'XIII.R3 XIII.R4', 'Funkcja kwadratowa $f$ jest określona wzorem $f(x)=x^2+4$. W układzie współrzędnych $(x,y)$ styczna do wykresu tej funkcji w punkcie $(2,8)$ przecina oś $Ox$ w punkcie',
   opcje={'A': '$(-1,0)$', 'B': '$(0,0)$', 'C': '$(1,0)$', 'D': '$(2,0)$'}, poprawna='B',
   bledy={'A': 'Współczynnik kierunkowy stycznej to $f\'(2)=4$, nie $2$.', 'C': 'Styczna: $y=4(x-2)+8=4x$ – przechodzi przez początek układu.', 'D': 'To rzut punktu styczności, a nie punkt przecięcia stycznej z osią $Ox$.'},
   hint=['Współczynnik kierunkowy stycznej w $x_0$ to $f\'(x_0)$.', '$f\'(x)=2x$; styczna: $y=f\'(2)(x-2)+8$.'],
@@ -157,14 +157,14 @@ t('14', 'otwarte', 6, 'IV', 'VIII.R1 VII.3', 'W czworokącie $ABCD$ są dane: $|
 
 W15 = 'W projekcie ogrodu zaplanowano kwietnik w kształcie trójkąta równoramiennego o podstawie długości $x$ metrów nieprzekraczającej $10$ metrów. Na tym kwietniku ma znajdować się fontanna w kształcie koła o średnicy $4$ metrów, które ma być styczne do każdego z boków trójkątnego kwietnika (zobacz rysunek). Projektantowi zależy, aby przy tak ustalonej wielkości fontanny pole tego kwietnika było najmniejsze.'
 F15 = fig15()
-t('15.1', 'otwarte', 3, 'IV', 'XIII.R5 VIII.10', '**a) Wykaż, że pole $P$ (wyrażone w metrach kwadratowych) trójkątnego kwietnika o podstawie długości $x$ metrów jest określone wzorem**\n$$P(x)=\\frac{2x^3}{x^2-16}$$', wstep=W15, rysunek=F15,
+t('15.1', 'otwarte', 3, 'IV', 'XIII.R6 VIII.10', '**a) Wykaż, że pole $P$ (wyrażone w metrach kwadratowych) trójkątnego kwietnika o podstawie długości $x$ metrów jest określone wzorem**\n$$P(x)=\\frac{2x^3}{x^2-16}$$', wstep=W15, rysunek=F15,
   schemat=[{'pkt': 3, 'kryterium': 'Pełne wyprowadzenie wzoru.'},
            {'pkt': 2, 'kryterium': 'Wyznaczenie wysokości $h=\\dfrac{4x^2}{x^2-16}$.'},
            {'pkt': 1, 'kryterium': 'Zapis zależności, np. $\\tfrac12xh=2\\left(\\tfrac x2+c\\right)$ i $c^2=h^2+\\tfrac{x^2}{4}$ ($c$ – ramię).'}],
   hint=['Pole trójkąta $=r\\cdot p$ ($p$ – połowa obwodu, $r=2$) oraz $P=\\tfrac12xh$.', 'Ramię $c$: z $\\tfrac12xh=x+2c$ wyznacz $c$ i wstaw do $c^2=h^2+\\tfrac{x^2}4$.'],
   rozwiazanie='$\\tfrac12xh=2\\left(\\tfrac x2+c\\right)\\Rightarrow c=\\tfrac{x(h-2)}{4}$. Z $c^2=h^2+\\tfrac{x^2}{4}$: $x^2(h-2)^2=16h^2+4x^2\\Rightarrow x^2h^2-4x^2h=16h^2\\Rightarrow h(x^2-16)=4x^2$, $h=\\dfrac{4x^2}{x^2-16}$. $P=\\tfrac12xh=\\dfrac{2x^3}{x^2-16}$.')
 
-t('15.2', 'otwarte', 4, 'IV', 'XIII.R5 XIII.R4', '**b) Pole $P$ trójkątnego kwietnika o podstawie długości $x$ metrów jest określone wzorem $P(x)=\\dfrac{2x^3}{x^2-16}$ dla każdego $x\\in(4,10\\rangle$. Wyznacz długość $x$ podstawy trójkątnego kwietnika, dla której pole tego kwietnika jest najmniejsze. Oblicz to najmniejsze pole.**', wstep=W15, rysunek=F15,
+t('15.2', 'otwarte', 4, 'IV', 'XIII.R4 XIII.R5 XIII.R6', '**b) Pole $P$ trójkątnego kwietnika o podstawie długości $x$ metrów jest określone wzorem $P(x)=\\dfrac{2x^3}{x^2-16}$ dla każdego $x\\in(4,10\\rangle$. Wyznacz długość $x$ podstawy trójkątnego kwietnika, dla której pole tego kwietnika jest najmniejsze. Oblicz to najmniejsze pole.**', wstep=W15, rysunek=F15,
   schemat=[{'pkt': 4, 'kryterium': 'Poprawne wyniki: $x=4\\sqrt3$ m, $P_{\\min}=12\\sqrt3$ m².'},
            {'pkt': 3, 'kryterium': 'Uzasadnienie minimum (znak pochodnej) dla $x=4\\sqrt3$.'},
            {'pkt': 2, 'kryterium': 'Wyznaczenie miejsca zerowego pochodnej $x=4\\sqrt3$ w dziedzinie.'},

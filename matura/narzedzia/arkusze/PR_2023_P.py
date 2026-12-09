@@ -31,14 +31,14 @@ def fig8():
     return s.svg()
 
 
-t('1', 'otwarte', 3, 'I', 'I.9 I.R1',
+t('1', 'otwarte', 3, 'I', 'I.9 I.R',
   'Dane są liczby $a=\\log_23$ oraz $b=\\log_37$.\n\n**Wyraź $\\log_449$ za pomocą liczb $a$ oraz $b$.** ' + Z,
   schemat=[{'pkt': 3, 'kryterium': 'Poprawny wynik: $\\log_449=ab$.'}, {'pkt': 2, 'kryterium': 'Postać $\\frac{2b}{\\log_34}$ i $\\log_34=\\frac2a$ (zamiana podstawy).'},
            {'pkt': 1, 'kryterium': 'Zapis $\\log_449=\\frac{\\log_349}{\\log_34}$.'}],
   odpowiedz='$\\log_449=ab$', hint=['Przejdź do podstawy $3$: $\\log_449=\\frac{\\log_349}{\\log_34}$.', '$\\log_349=2b$, a $\\log_34=2\\log_32=\\frac{2}{\\log_23}=\\frac2a$.'],
   rozwiazanie='$\\log_449=\\frac{2b}{2/a}=ab$.')
 
-t('2', 'otwarte', 3, 'III', 'XIII.R2 XIII.R3',
+t('2', 'otwarte', 3, 'III', 'XIII.R3 XIII.R4',
   'Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{x^2+3}{x-1}$ dla każdej liczby rzeczywistej $x\\ne1$.\n\n**Wyznacz równanie stycznej do wykresu tej funkcji w punkcie $P=(-3,-3)$.** ' + Z,
   schemat=[{'pkt': 3, 'kryterium': 'Poprawny wynik: $y=\\frac34x-\\frac34$.'}, {'pkt': 2, 'kryterium': '$f\'(-3)=\\frac34$ jako współczynnik kierunkowy stycznej.'},
            {'pkt': 1, 'kryterium': 'Pochodna: $f\'(x)=\\frac{x^2-2x-3}{(x-1)^2}$.'}],

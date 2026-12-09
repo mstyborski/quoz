@@ -61,7 +61,7 @@ t('5', 'krotka', 2, 'II', 'VI.R1', '**Oblicz granicę** $$\\lim_{n\\to\\infty}\\
   schemat=[{'pkt': 2, 'kryterium': 'Poprawne cyfry: $1$, $2$, $5$ (granica $\\frac54$).'}],
   hint=['Rozwiń kwadraty i porównaj współczynniki przy $n^2$.', 'Licznik: $5n^2+\\ldots$, mianownik: $4n^2+\\ldots$.'], rozwiazanie='$\\frac{5n^2+16n+3}{4n^2-4n+1}\\to\\frac54=1{,}25$.')
 
-t('6', 'otwarte', 3, 'IV', 'I.9 I.R1', 'Niech $\\log_218=c$. **Wykaż, że** $\\log_34=\\dfrac{4}{c-1}$.',
+t('6', 'otwarte', 3, 'IV', 'I.9 I.R', 'Niech $\\log_218=c$. **Wykaż, że** $\\log_34=\\dfrac{4}{c-1}$.',
   schemat=[{'pkt': 3, 'kryterium': 'Pełne rozumowanie.'}, {'pkt': 2, 'kryterium': 'Postać $\\log_34=\\frac{4}{\\log_29}$ (lub $\\frac{2}{\\log_23}$) oraz $\\log_29=c-1$.'}, {'pkt': 1, 'kryterium': 'Zamiana podstawy: $\\log_34=\\frac{\\log_24}{\\log_23}$.'}],
   odpowiedz='dowód', hint=['$\\log_34=\\frac{2}{\\log_23}=\\frac{4}{\\log_29}$.', '$\\log_29=\\log_218-\\log_22=c-1$.'], rozwiazanie='$\\log_34=\\frac{\\log_24}{\\log_23}=\\frac4{2\\log_23}=\\frac4{\\log_29}=\\frac4{c-1}$.')
 
@@ -72,7 +72,7 @@ t('7', 'otwarte', 3, 'II', 'III.R6', '**Rozwiąż nierówność** $$\\frac{2x-1}
   odpowiedz='$x\\in\\left(-\\infty,-\\frac14\\right]\\cup\\left(0,\\frac23\\right]\\cup(1,+\\infty)$', hint=['Przenieś wszystko na lewą stronę i sprowadź do wspólnego mianownika $5x(1-x)$ – nie mnóż przez wyrażenie o nieznanym znaku.', 'Licznik: $12x^2-5x-2=12\\left(x-\\frac23\\right)\\left(x+\\frac14\\right)$.'],
   rozwiazanie='$\\frac{12x^2-5x-2}{5x(1-x)}\\le0\\iff12\\left(x-\\frac23\\right)\\left(x+\\frac14\\right)\\cdot5x(1-x)\\le0$, $x\\ne0,1$.')
 
-t('8', 'otwarte', 3, 'IV', 'VIII.R3 VII.3', 'Dany jest trójkąt równoboczny $ABC$. Na bokach $AB$ i $AC$ wybrano punkty – odpowiednio – $D$ i $E$ takie, że $|BD|=|AE|=\\frac13|AB|$. Odcinki $CD$ i $BE$ przecinają się w punkcie $P$.\n\n**Wykaż, że** pole trójkąta $DBP$ jest $21$ razy mniejsze od pola trójkąta $ABC$.', rysunek=fig8(),
+t('8', 'otwarte', 3, 'IV', 'VIII.11 VII.3', 'Dany jest trójkąt równoboczny $ABC$. Na bokach $AB$ i $AC$ wybrano punkty – odpowiednio – $D$ i $E$ takie, że $|BD|=|AE|=\\frac13|AB|$. Odcinki $CD$ i $BE$ przecinają się w punkcie $P$.\n\n**Wykaż, że** pole trójkąta $DBP$ jest $21$ razy mniejsze od pola trójkąta $ABC$.', rysunek=fig8(),
   schemat=[{'pkt': 3, 'kryterium': 'Pełne rozumowanie.'}, {'pkt': 2, 'kryterium': 'Podobieństwo trójkątów $DBP$ i $DCB$ ze skalą $\\frac1{\\sqrt7}$ albo $|DP|=\\frac{|CD|}7$.'},
            {'pkt': 1, 'kryterium': 'Przystawanie trójkątów $ABE$ i $BCD$ albo $|CD|=\\sqrt7\\,|BD|$.'}],
   odpowiedz='dowód', hint=['Trójkąty $ABE$ i $BCD$ są przystające (bkb), więc $|\\sphericalangle DBP|=|\\sphericalangle DCB|$.', 'Trójkąt $DBP$ jest podobny do $DCB$; $|CD|^2=a^2+9a^2-3a^2=7a^2$ przy $|BD|=a$.'],

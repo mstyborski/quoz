@@ -52,7 +52,7 @@ t('17', 'otwarte', 5, 'III', 'VII.R6 VII.2', '**Rozwiąż równanie** $2\\cos^2x
   odpowiedz='$x=\\frac\\pi6+2k\\pi$ lub $x=\\frac{5\\pi}6+2k\\pi$', hint=['$\\cos^2x=1-\\sin^2x$.', 'Podstaw $t=\\sin x\\in[-1,1]$: $2t^2-5t+2=0$.'],
   rozwiazanie='$t=\\frac12$ (bo $t=2$ odpada), więc $\\sin x=\\frac12$.')
 
-t('18', 'otwarte', 5, 'III', 'XIII.R2 V.3 V.4', 'W tabeli podane są wartości funkcji $f:(-3,4)\\to\\mathbb R$ dla trzech argumentów.\n\n| $x$ | $-2$ | $0$ | $3$ |\n|---|---|---|---|\n| $f(x)$ | $3\\frac58$ | $\\frac58$ | $-1$ |\n\nRysunek przedstawia wykres pochodnej funkcji $f$.\n\na) **Wyznacz** równanie stycznej do wykresu funkcji $f$ w punkcie o odciętej $x=0$.\n\nb) **Wyznacz** ekstremum funkcji $f$ i argument, dla którego jest osiągane.\n\nc) **Podaj** najmniejszą wartość funkcji $f$.', rysunek=fig18(),
+t('18', 'otwarte', 5, 'III', 'XIII.R3 XIII.R5 V.3 V.4', 'W tabeli podane są wartości funkcji $f:(-3,4)\\to\\mathbb R$ dla trzech argumentów.\n\n| $x$ | $-2$ | $0$ | $3$ |\n|---|---|---|---|\n| $f(x)$ | $3\\frac58$ | $\\frac58$ | $-1$ |\n\nRysunek przedstawia wykres pochodnej funkcji $f$.\n\na) **Wyznacz** równanie stycznej do wykresu funkcji $f$ w punkcie o odciętej $x=0$.\n\nb) **Wyznacz** ekstremum funkcji $f$ i argument, dla którego jest osiągane.\n\nc) **Podaj** najmniejszą wartość funkcji $f$.', rysunek=fig18(),
   schemat=[{'pkt': 5, 'kryterium': 'Najmniejsza wartość funkcji: $-1$.'}, {'pkt': 4, 'kryterium': 'Minimum $f(3)=-1$.'}, {'pkt': 3, 'kryterium': 'Minimum dla $x=3$.'}, {'pkt': 2, 'kryterium': 'Styczna $y=\\frac58$.'}, {'pkt': 1, 'kryterium': 'Odczytanie $f\'(0)=0$.'}],
   odpowiedz='a) $y=\\frac58$; b) minimum $-1$ dla $x=3$; c) $-1$', hint=['Współczynnik kierunkowy stycznej to $f\'(0)$ – odczytaj go z wykresu.', 'Pochodna zmienia znak tylko w $x=3$ (z ujemnego na dodatni); w $x=0$ jest zero, ale bez zmiany znaku.'],
   rozwiazanie='$f\'(0)=0$, styczna $y=\\frac58$. $f\'\\le0$ na $(-3,3]$, $f\'\\gt0$ na $(3,4)$: minimum $f(3)=-1$, które jest też najmniejszą wartością.')
@@ -74,7 +74,7 @@ t('21', 'otwarte', 8, 'III', 'X.4 X.5 VII.3', 'W trójkącie $ABC$ dane są: $|A
   odpowiedz='$V=48\\pi$, $P=60\\sqrt3\\,\\pi$', hint=['Spodek wysokości z $A$ na prostą $BC$ leży za punktem $B$: $|CD|=8\\cos60^\\circ=4\\gt3$.', 'Bryła to stożek o wysokości $4$ bez stożka o wysokości $1$ (wspólna podstawa o promieniu $4\\sqrt3$); powierzchnia – dwie powierzchnie boczne.'],
   rozwiazanie='$V=\\frac13\\pi\\cdot48\\cdot(4-1)=48\\pi$; $P=\\pi\\cdot4\\sqrt3\\cdot8+\\pi\\cdot4\\sqrt3\\cdot7=60\\sqrt3\\,\\pi$.')
 
-t('22', 'otwarte', 10, 'III', 'I.9 I.R1', '**Rozwiąż równanie** $\\log_3(\\log_9x)=\\log_9(\\log_3x)$.',
+t('22', 'otwarte', 10, 'III', 'I.9 I.R', '**Rozwiąż równanie** $\\log_3(\\log_9x)=\\log_9(\\log_3x)$.',
   schemat=[{'pkt': 10, 'kryterium': 'Poprawny wynik z uwzględnieniem dziedziny: $x=81$.'}, {'pkt': 9, 'kryterium': 'Rozwiązania $x=1$ lub $x=81$ bez sprawdzenia dziedziny.'}, {'pkt': 6, 'kryterium': 'Postać $(\\log_9x)^2-2\\log_9x=0$.'},
            {'pkt': 4, 'kryterium': 'Postać $\\log_9(\\log_9x)^2=\\log_9(\\log_3x)$.'}, {'pkt': 2, 'kryterium': 'Dziedzina $x\\in(1,+\\infty)$.'}, {'pkt': 1, 'kryterium': 'Warunki: $x\\gt0$, $\\log_3x\\gt0$, $\\log_9x\\gt0$.'}],
   odpowiedz='$x=81$', hint=['Dziedzina: $\\log_3x\\gt0$ i $\\log_9x\\gt0$, czyli $x\\gt1$. Podstaw $u=\\log_3x$, wtedy $\\log_9x=\\frac u2$.', '$\\log_3\\frac u2=\\frac12\\log_3u\\iff\\frac u2=\\sqrt u$.'],

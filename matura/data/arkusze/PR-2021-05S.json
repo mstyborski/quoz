@@ -202,7 +202,7 @@
    ],
    "wym_szczegolowe": [
     "I.9",
-    "I.R1"
+    "I.R"
    ],
    "latwosc_cke": null,
    "arkusz": "PR-2021-05S",
@@ -283,7 +283,7 @@
     "IV"
    ],
    "wym_szczegolowe": [
-    "VIII.R3",
+    "VIII.11",
     "VII.3"
    ],
    "latwosc_cke": null,
@@ -313,7 +313,7 @@
     "Trójkąt $DBP$ jest podobny do $DCB$; $|CD|^2=a^2+9a^2-3a^2=7a^2$ przy $|BD|=a$."
    ],
    "rozwiazanie": "Skala podobieństwa $DBP\\sim DCB$: $\\frac{a}{\\sqrt7a}$, więc $P_{DBP}=\\frac17P_{DCB}=\\frac17\\cdot\\frac13P_{ABC}=\\frac1{21}P_{ABC}$.",
-   "latwosc_est": 0.3,
+   "latwosc_est": 0.28,
    "opowiesc": "Mamy wykazać, że trójkąt $DBP$ ma pole $21$ razy mniejsze niż trójkąt $ABC$. Zrobimy to w dwóch krokach. Najpierw porównamy trójkąt $DBC$ z całym trójkątem $ABC$, co jest łatwe, bo mają wspólną wysokość. Potem pokażemy, że trójkąt $DBP$ jest podobny do trójkąta $DCB$, i obliczymy skalę tego podobieństwa.\n\n---\n\nOznaczmy bok trójkąta przez $a$. Trójkąty $DBC$ i $ABC$ mają wspólną wysokość poprowadzoną z wierzchołka $C$, a podstawa $DB$ stanowi trzecią część podstawy $AB$. Zatem\n$$P_{DBC}=\\tfrac13P_{ABC}.$$\n\n---\n\nTrójkąty $ABE$ i $BCD$ są przystające: $|AB|=|BC|$, $|AE|=|BD|$, a kąty przy $A$ i $B$ mają po $60^\\circ$. Stąd $|\\sphericalangle ABE|=|\\sphericalangle BCD|$.\n\nSpójrzmy teraz na trójkąty $DBP$ i $DCB$. Mają wspólny kąt przy wierzchołku $D$, a kąt $DBP$ to kąt $ABE$, równy kątowi $DCB$. Trójkąty są więc podobne na mocy cechy kąt–kąt. Skala podobieństwa to stosunek odpowiadających sobie boków $\\frac{|DB|}{|DC|}$.\n\n---\n\nDługość $DC$ obliczamy z twierdzenia cosinusów w trójkącie $DBC$:\n$$|DC|^2=a^2+\\tfrac{a^2}{9}-2\\cdot a\\cdot\\tfrac a3\\cdot\\tfrac12=\\tfrac79a^2,$$\nczyli $|DC|=\\frac{\\sqrt7}{3}a$. Skala podobieństwa jest równa $\\frac{a/3}{\\sqrt7\\,a/3}=\\frac{1}{\\sqrt7}$, więc stosunek pól to jej kwadrat, $\\frac17$.\n\n---\n\nŁącząc oba kroki, otrzymujemy\n$$\\begin{aligned}P_{DBP}&=\\tfrac17P_{DCB}=\\tfrac17\\cdot\\tfrac13P_{ABC}\\\\&=\\tfrac{1}{21}P_{ABC},\\end{aligned}$$\nco należało wykazać.\n\nPrzy okazji wyszło na jaw coś ładnego: kąt $BPD$ jest równy kątowi $DBC$, czyli ma $60^\\circ$. Odcinki $CD$ i $BE$ przecinają się pod tym samym kątem, pod jakim spotykają się boki trójkąta."
   },
   {
@@ -849,7 +849,7 @@
    ],
    "wym_szczegolowe": [
     "I.9",
-    "I.R1"
+    "I.R"
    ],
    "latwosc_cke": null,
    "arkusz": "PR-2021-05S",
@@ -927,7 +927,7 @@
     "IV"
    ],
    "wym_szczegolowe": [
-    "VIII.R3",
+    "VIII.11",
     "VII.3"
    ],
    "latwosc_cke": null,

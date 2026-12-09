@@ -34,7 +34,7 @@ t('14', 'otwarte', 6, 'III', 'I.9 III.R4', '**Zaznacz na płaszczyźnie zbiór**
   odpowiedz='$F$: $x\\in[-5,-1)\\cup(1,5]$, $y\\ne0$; osie symetrii $x=0$ i $y=0$', hint=['Dziedzina: $|x|-1\\gt0$. Funkcja $\\log_{\\frac12}$ jest malejąca, a $-2=\\log_{\\frac12}4$.', '$|y|\\gt0$ oznacza $y\\ne0$ – z pasów usuwamy oś $Ox$.'],
   rozwiazanie='$1\\lt|x|\\le5$, $y\\ne0$: dwa pionowe pasy bez osi $Ox$ i bez prostych $x=\\pm1$. Osie symetrii: $x=0$, $y=0$.')
 
-t('15', 'otwarte', 6, 'III', 'X.5 XIII.R5', 'Objętość walca jest równa $250\\pi\\ \\text{cm}^3$. **Przedstaw pole powierzchni całkowitej tego walca jako funkcję długości promienia jego podstawy i określ dziedzinę tej funkcji. Wyznacz długość promienia walca, którego pole powierzchni całkowitej jest najmniejsze.**',
+t('15', 'otwarte', 6, 'III', 'X.5 XIII.R6', 'Objętość walca jest równa $250\\pi\\ \\text{cm}^3$. **Przedstaw pole powierzchni całkowitej tego walca jako funkcję długości promienia jego podstawy i określ dziedzinę tej funkcji. Wyznacz długość promienia walca, którego pole powierzchni całkowitej jest najmniejsze.**',
   schemat=[{'pkt': 6, 'kryterium': 'Poprawny wynik $r=5$ cm z uzasadnieniem minimum.'}, {'pkt': 5, 'kryterium': 'Rozwiązanie $P\'(r)=0$: $r=5$.'}, {'pkt': 4, 'kryterium': 'Pochodna $P\'(r)=\\frac{4\\pi r^3-500\\pi}{r^2}$.'},
            {'pkt': 3, 'kryterium': 'Dziedzina $r\\in(0,+\\infty)$.'}, {'pkt': 2, 'kryterium': '$P(r)=2\\pi r^2+\\frac{500\\pi}r$.'}, {'pkt': 1, 'kryterium': '$h=\\frac{250}{r^2}$.'}],
   odpowiedz='$P(r)=2\\pi r^2+\\frac{500\\pi}r$, $r\\gt0$; $r=5$ cm', hint=['$\\pi r^2h=250\\pi\\Rightarrow h=\\frac{250}{r^2}$.', '$P\'(r)=4\\pi r-\\frac{500\\pi}{r^2}$; zbadaj jej znak.'],

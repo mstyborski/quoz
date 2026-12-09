@@ -24,13 +24,13 @@ def fig13():
     return s.svg()
 
 
-t('1', 'wybor', 1, 'II', 'I.9 I.R1', 'Liczba $\\log_3\\sqrt{27}-\\log_{27}\\sqrt3$ jest równa',
+t('1', 'wybor', 1, 'II', 'I.9 I.R', 'Liczba $\\log_3\\sqrt{27}-\\log_{27}\\sqrt3$ jest równa',
   opcje={'A': '$\\frac43$', 'B': '$\\frac12$', 'C': '$\\frac{11}{12}$', 'D': '$3$'}, poprawna='A',
   bledy={'B': '$\\log_3\\sqrt{27}=\\frac32$, a $\\log_{27}\\sqrt3=\\frac16$ – policz każdy osobno.', 'C': '$\\log_{27}\\sqrt3=\\frac{1/2}{3}=\\frac16$, nie $\\frac{7}{12}$.', 'D': 'To byłoby $\\log_3\\sqrt{27}\\cdot2$; odejmujemy $\\frac16$.'},
   hint=['Zapisz obie liczby jako potęgi trójki: $\\sqrt{27}=3^{3/2}$, $27=3^3$.', '$\\log_{27}\\sqrt3=\\frac{\\log_3\\sqrt3}{\\log_327}$.'],
   rozwiazanie='$\\frac32-\\frac{1/2}{3}=\\frac32-\\frac16=\\frac43$.')
 
-t('2', 'wybor', 1, 'II', 'XIII.R3', 'Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{x^3-8}{x-2}$ dla każdej liczby rzeczywistej $x\\ne2$. Wartość pochodnej tej funkcji dla argumentu $x=\\frac12$ jest równa',
+t('2', 'wybor', 1, 'II', 'XIII.R4', 'Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{x^3-8}{x-2}$ dla każdej liczby rzeczywistej $x\\ne2$. Wartość pochodnej tej funkcji dla argumentu $x=\\frac12$ jest równa',
   opcje={'A': '$\\frac34$', 'B': '$\\frac94$', 'C': '$3$', 'D': '$\\frac{54}8$'}, poprawna='C',
   bledy={'A': 'Po skróceniu $f(x)=x^2+2x+4$, więc $f\'(x)=2x+2$; podstaw $x=\\frac12$.', 'B': 'Sprawdź, czy liczysz pochodną: $f\'(x)=2x+2$, a nie wartość wyrażenia.', 'D': 'Przy wzorze na pochodną ilorazu łatwo o błąd w znaku; prościej najpierw skrócić ułamek.'},
   hint=['$x^3-8=(x-2)(x^2+2x+4)$, więc $f(x)=x^2+2x+4$ dla $x\\ne2$.', '$f\'(x)=2x+2$.'],
@@ -70,7 +70,7 @@ t('7', 'otwarte', 3, 'II', 'III.R4', '**Rozwiąż równanie** $$|x-3|=2x+11 .$$'
   odpowiedz='$x=-\\frac83$', hint=['Rozważ przypadki $x\\ge3$ i $x\\lt3$.', 'Sprawdź, czy otrzymane rozwiązanie należy do rozważanego przedziału (prawa strona musi być nieujemna).'],
   rozwiazanie='$x\\ge3$: $x-3=2x+11$, $x=-14$ – poza przedziałem. $x\\lt3$: $3-x=2x+11$, $x=-\\frac83$.')
 
-t('8', 'otwarte', 3, 'IV', 'VII.R7 VIII.R3', 'Punkt $P$ jest punktem przecięcia przekątnych trapezu $ABCD$. Długość podstawy $CD$ jest o $2$ mniejsza od długości podstawy $AB$. Promień okręgu opisanego na trójkącie ostrokątnym $CPD$ jest o $3$ mniejszy od promienia okręgu opisanego na trójkącie $APB$.\n\n**Wykaż, że** $$|DP|^2+|CP|^2-|CD|^2=\\frac{4\\sqrt2}3\\cdot|DP|\\cdot|CP| .$$',
+t('8', 'otwarte', 3, 'IV', 'VII.R7 VIII.11', 'Punkt $P$ jest punktem przecięcia przekątnych trapezu $ABCD$. Długość podstawy $CD$ jest o $2$ mniejsza od długości podstawy $AB$. Promień okręgu opisanego na trójkącie ostrokątnym $CPD$ jest o $3$ mniejszy od promienia okręgu opisanego na trójkącie $APB$.\n\n**Wykaż, że** $$|DP|^2+|CP|^2-|CD|^2=\\frac{4\\sqrt2}3\\cdot|DP|\\cdot|CP| .$$',
   schemat=[{'pkt': 3, 'kryterium': 'Pełne rozumowanie.'}, {'pkt': 2, 'kryterium': 'Obliczenie $\\sin\\varphi=\\frac13$ ($\\varphi=|\\sphericalangle DPC|=|\\sphericalangle APB|$) albo $\\cos\\varphi=\\frac{2\\sqrt2}3$.'},
            {'pkt': 1, 'kryterium': 'Twierdzenie sinusów dla obu trójkątów: $|CD|=2r\\sin\\varphi$, $|AB|=2R\\sin\\varphi$.'}],
   odpowiedz='dowód', hint=['Kąty $DPC$ i $APB$ są wierzchołkowe; z twierdzenia sinusów $|CD|=2r\\sin\\varphi$ i $|AB|=2R\\sin\\varphi$.', 'Odejmij: $2=6\\sin\\varphi$. Lewa strona tezy to z twierdzenia cosinusów $2|DP||CP|\\cos\\varphi$.'],

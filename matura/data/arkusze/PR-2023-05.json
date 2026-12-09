@@ -92,8 +92,8 @@
     "IV"
    ],
    "wym_szczegolowe": [
-    "XIII.R2",
-    "XIII.R3"
+    "XIII.R3",
+    "XIII.R4"
    ],
    "latwosc_cke": null,
    "arkusz": "PR-2023-05",
@@ -124,7 +124,7 @@
     "Styczna: $y=f'(x_0)(x-x_0)+3$; licz pochodną ilorazu."
    ],
    "rozwiazanie": "$-8x_0=24$, $x_0=-3$. $f'(-3)=\\frac{(-20)\\cdot11-33\\cdot(-4)}{121}=-\\frac{8}{11}$. Styczna: $y=-\\frac8{11}(x+3)+3=-\\frac8{11}x+\\frac9{11}$.",
-   "latwosc_est": 0.41,
+   "latwosc_est": 0.43,
    "opowiesc": "Mamy znaleźć pierwszą współrzędną punktu $P$ na wykresie i równanie stycznej w tym punkcie. Współrzędną $x_0$ wyznaczymy z warunku $f(x_0)=3$. Styczna to prosta przechodząca przez $P$, której współczynnik kierunkowy jest równy wartości pochodnej w punkcie $x_0$. Obliczymy więc pochodną ilorazu w tym punkcie i zapiszemy równanie prostej.\n\n---\n\nMianownik $x^2+2x+8$ ma ujemny wyróżnik, więc jest dodatni dla każdego $x$. Możemy bezpiecznie pomnożyć przez niego obie strony równania $f(x_0)=3$:\n$$3x_0^2-2x_0=3x_0^2+6x_0+24.$$\nKwadraty się znoszą i zostaje $-8x_0=24$, czyli $x_0=-3$.\n\n---\n\nZe wzoru na pochodną ilorazu\n$$f'(x)=\\frac{u'(x)\\,v(x)-u(x)\\,v'(x)}{v(x)^2},$$\ngdzie $u(x)=3x^2-2x$, $u'(x)=6x-2$, $v(x)=x^2+2x+8$ oraz $v'(x)=2x+2$.\nNie musimy upraszczać tego wyrażenia, wystarczy wstawić $x=-3$. Wtedy $6x-2=-20$, $x^2+2x+8=11$, $3x^2-2x=33$ i $2x+2=-4$. Otrzymujemy\n$$f'(-3)=\\frac{-220+132}{121}=-\\frac{8}{11}.$$\n\n---\n\nStyczna przechodzi przez punkt $(-3,3)$ i ma współczynnik kierunkowy $-\\frac{8}{11}$:\n$$y=-\\tfrac{8}{11}(x+3)+3=-\\tfrac{8}{11}x+\\tfrac{9}{11}.$$\nZatem $x_0=-3$, a styczna ma równanie $y=-\\frac{8}{11}x+\\frac{9}{11}$. Rada praktyczna: przy pochodnej ilorazu w konkretnym punkcie często lepiej podstawić liczby od razu, niż upraszczać ogólny wzór. Mniej rachunków to mniej okazji do pomyłki."
   },
   {
@@ -174,7 +174,7 @@
     "IV"
    ],
    "wym_szczegolowe": [
-    "VIII.R3"
+    "VIII.11"
    ],
    "latwosc_cke": null,
    "arkusz": "PR-2023-05",
@@ -206,7 +206,7 @@
     "$BN$ dzieli trójkąt $KBL$ (pole $\\frac12$) na dwa trójkąty z kątami $30^\\circ$ i $60^\\circ$ przy $B$."
    ],
    "rozwiazanie": "$|BD|=2\\sqrt3$. $\\frac12x\\cdot\\frac{\\sqrt3}2+\\frac12x\\cdot\\frac12=\\frac12\\Rightarrow x=\\frac{2}{\\sqrt3+1}=\\sqrt3-1$. $|ND|=2\\sqrt3-(\\sqrt3-1)=\\sqrt3+1$.",
-   "latwosc_est": 0.31,
+   "latwosc_est": 0.27,
    "opowiesc": "Mamy wykazać, że odcinek $ND$ ma długość $\\sqrt3+1$. Punkt $N$ leży na wysokości $BD$, więc wystarczy obliczyć całą wysokość i odjąć od niej odcinek $BN$. Wysokość wyznaczymy z trójkąta prostokątnego $ABD$, w którym znamy kąt i jeden bok. Odcinek $BN$ obliczymy, zapisując pole małego trójkąta $BKL$ na dwa sposoby: w całości i jako sumę dwóch trójkątów, na które dzieli go odcinek $BN$.\n\n---\n\nW trójkącie prostokątnym $ABD$ kąt przy $A$ ma $60^\\circ$, a przyprostokątna $AD$ ma długość $2$. Zatem\n$$|BD|=|AD|\\operatorname{tg}60^\\circ=2\\sqrt3.$$\nKąt $ABD$ ma miarę $30^\\circ$, a kąt $DBC$ miarę $90^\\circ-30^\\circ=60^\\circ$.\n\n---\n\nTrójkąt $BKL$ jest prostokątny i równoramienny, a jego pole to $\\frac12\\cdot1\\cdot1=\\frac12$. Oznaczmy $|BN|=x$. Odcinek $BN$ dzieli trójkąt $BKL$ na trójkąty $BKN$ i $BNL$, w których kąty przy $B$ mają miary $30^\\circ$ i $60^\\circ$. Ze wzoru z sinusem\n$$\\tfrac12\\cdot1\\cdot x\\sin30^\\circ+\\tfrac12\\cdot1\\cdot x\\sin60^\\circ=\\tfrac12.$$\nPo pomnożeniu przez $2$ mamy $x\\cdot\\frac{1+\\sqrt3}{2}=1$, czyli\n$$x=\\frac{2}{\\sqrt3+1}=\\sqrt3-1,$$\ngdzie usunęliśmy niewymierność z mianownika, mnożąc licznik i mianownik przez $\\sqrt3-1$.\n\n---\n\nZatem $|ND|=|BD|-|BN|=2\\sqrt3-(\\sqrt3-1)=\\sqrt3+1$, co należało wykazać.\n\nPomysł z polem liczonym na dwa sposoby jest jednym z najwygodniejszych narzędzi geometrii. Gdy odcinek dzieli trójkąt na dwie części, a znamy kąty przy wspólnym wierzchołku, długość tego odcinka sama wpada w ręce."
   },
   {
@@ -485,7 +485,7 @@
     "IV"
    ],
    "wym_szczegolowe": [
-    "I.R1",
+    "I.R",
     "I.9"
    ],
    "latwosc_cke": null,
@@ -522,8 +522,8 @@
     "IV"
    ],
    "wym_szczegolowe": [
-    "XIII.R3",
-    "XIII.R4"
+    "XIII.R4",
+    "XIII.R5"
    ],
    "latwosc_cke": null,
    "arkusz": "PR-2023-05",
@@ -556,7 +556,7 @@
     "$4x^3+2x-6=(x-1)(4x^2+4x+6)$, a drugi czynnik jest dodatni."
    ],
    "rozwiazanie": "$f'(x)=2(x-1)(2x^2+2x+3)$: ujemna dla $x\\in(0,1)$, dodatnia dla $x\\gt1$. Minimum: $f(1)=1+1-6=-4$.",
-   "latwosc_est": 0.42,
+   "latwosc_est": 0.43,
    "opowiesc": "Mamy obliczyć najmniejszą wartość funkcji $f(x)=x^4+x^2-6x$ dla $x>0$. Zbadamy znak pochodnej: tam, gdzie pochodna zmienia znak z ujemnego na dodatni, funkcja osiąga minimum. Pochodna będzie wielomianem trzeciego stopnia, więc poszukamy jego pierwiastka wśród małych liczb całkowitych i rozłożymy go na czynniki.\n\n---\n\nPochodna jest równa\n$$f'(x)=4x^3+2x-6=2\\left(2x^3+x-3\\right).$$\nLiczba $1$ zeruje nawias, bo $2+1-3=0$. Dzielimy więc wielomian przez $x-1$ i otrzymujemy\n$$f'(x)=2(x-1)\\left(2x^2+2x+3\\right).$$\nTrójmian w drugim nawiasie ma ujemny wyróżnik $4-24=-20$, więc jest zawsze dodatni. Znak pochodnej zależy zatem tylko od czynnika $x-1$.\n\n---\n\nDla $0<x<1$ pochodna jest ujemna i funkcja maleje, a dla $x>1$ pochodna jest dodatnia i funkcja rośnie. Najmniejszą wartość funkcja osiąga więc w punkcie $x=1$:\n$$f(1)=1+1-6=-4.$$\nNajmniejsza wartość funkcji $f$ jest równa $-4$."
   },
   {
@@ -694,8 +694,8 @@
     "IV"
    ],
    "wym_szczegolowe": [
-    "XIII.R2",
-    "XIII.R3"
+    "XIII.R3",
+    "XIII.R4"
    ],
    "latwosc_cke": null,
    "arkusz": "PR-2023-05",
@@ -773,7 +773,7 @@
     "IV"
    ],
    "wym_szczegolowe": [
-    "VIII.R3"
+    "VIII.11"
    ],
    "latwosc_cke": null,
    "arkusz": "PR-2023-05",
@@ -1073,7 +1073,7 @@
     "IV"
    ],
    "wym_szczegolowe": [
-    "I.R1",
+    "I.R",
     "I.9"
    ],
    "latwosc_cke": null,
@@ -1110,8 +1110,8 @@
     "IV"
    ],
    "wym_szczegolowe": [
-    "XIII.R3",
-    "XIII.R4"
+    "XIII.R4",
+    "XIII.R5"
    ],
    "latwosc_cke": null,
    "arkusz": "PR-2023-05",

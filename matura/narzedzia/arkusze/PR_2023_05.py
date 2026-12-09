@@ -50,7 +50,7 @@ t('2', 'otwarte', 3, 'III', 'XII.R2',
   odpowiedz='$\\frac{1}{64}$', hint=['Schemat Bernoullego: $n=5$, $p=\\frac14$.', '„Co najmniej cztery” to dokładnie cztery albo pięć.'],
   rozwiazanie='$P=5\\cdot\\frac{1}{256}\\cdot\\frac34+\\frac1{1024}=\\frac{15+1}{1024}=\\frac1{64}$.')
 
-t('3', 'otwarte', 3, 'IV', 'XIII.R2 XIII.R3',
+t('3', 'otwarte', 3, 'IV', 'XIII.R3 XIII.R4',
   'Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{3x^2-2x}{x^2+2x+8}$ dla każdej liczby rzeczywistej $x$. Punkt $P=(x_0,3)$ należy do wykresu funkcji $f$.\n\n**Oblicz $x_0$ oraz wyznacz równanie stycznej do wykresu funkcji $f$ w punkcie $P$.** ' + Z,
   schemat=[{'pkt': 3, 'kryterium': 'Poprawny wynik: $x_0=-3$ oraz $y=-\\frac8{11}x+\\frac9{11}$.'}, {'pkt': 2, 'kryterium': 'Obliczenie $x_0=-3$ i pochodnej funkcji $f$.'},
            {'pkt': 1, 'kryterium': 'Obliczenie $x_0=-3$.'}],
@@ -66,7 +66,7 @@ t('4', 'otwarte', 3, 'IV', 'II.R3',
   odpowiedz='dowód', hint=['Przenieś wszystko na lewą stronę i grupuj: $x^2(x-y)-y^2(x-y)$.', '$(x-y)(x^2-y^2)=(x-y)^2(x+y)$, a $x+y=4\\gt0$.'],
   rozwiazanie='$x^3-x^2y-xy^2+y^3=(x-y)^2(x+y)=4(x-y)^2\\le0$, więc $x=y$, a z $x+y=4$: $x=y=2$.')
 
-t('5', 'otwarte', 3, 'IV', 'VIII.R3',
+t('5', 'otwarte', 3, 'IV', 'VIII.11',
   'Dany jest trójkąt prostokątny $ABC$, w którym $|\\sphericalangle ABC|=90^\\circ$ oraz $|\\sphericalangle CAB|=60^\\circ$. Punkty $K$ i $L$ leżą na bokach – odpowiednio – $AB$ i $BC$ tak, że $|BK|=|BL|=1$. Odcinek $KL$ przecina wysokość $BD$ tego trójkąta w punkcie $N$, a ponadto $|AD|=2$.\n\n**Wykaż, że** $|ND|=\\sqrt3+1$.',
   rysunek=fig5(),
   schemat=[{'pkt': 3, 'kryterium': 'Pełne rozumowanie.'}, {'pkt': 2, 'kryterium': 'Obliczenie $|BN|=\\sqrt3-1$.'},
@@ -124,14 +124,14 @@ t('11', 'otwarte', 5, 'III', 'III.R3 III.R5',
 
 W12 = 'Funkcja $f$ jest określona wzorem $f(x)=81^{\\log_3x}+\\dfrac{2\\cdot\\log_2\\sqrt{27}\\cdot\\log_32}{3}\\cdot x^2-6x$ dla każdej liczby dodatniej $x$.'
 
-t('12.1', 'otwarte', 2, 'IV', 'I.R1 I.9',
+t('12.1', 'otwarte', 2, 'IV', 'I.R I.9',
   '**Wykaż, że** dla każdej liczby dodatniej $x$ wyrażenie $81^{\\log_3x}+\\frac{2\\cdot\\log_2\\sqrt{27}\\cdot\\log_32}{3}\\cdot x^2-6x$ można równoważnie przekształcić do postaci $x^4+x^2-6x$.',
   wstep=W12,
   schemat=[{'pkt': 2, 'kryterium': 'Poprawne przekształcenie do postaci $x^4+x^2-6x$.'}, {'pkt': 1, 'kryterium': 'Zastosowanie $a^{\\log_ab}=b$: $81^{\\log_3x}=x^4$, albo obliczenie współczynnika przy $x^2$.'}],
   odpowiedz='dowód', hint=['$81^{\\log_3x}=\\left(3^{\\log_3x}\\right)^4$.', '$\\log_2\\sqrt{27}=\\frac32\\log_23$, a $\\log_23\\cdot\\log_32=1$.'],
   rozwiazanie='$81^{\\log_3x}=x^4$, $\\frac{2\\cdot\\frac32\\log_23\\cdot\\log_32}{3}=1$, więc $f(x)=x^4+x^2-6x$.')
 
-t('12.2', 'otwarte', 4, 'IV', 'XIII.R3 XIII.R4',
+t('12.2', 'otwarte', 4, 'IV', 'XIII.R4 XIII.R5',
   '**Oblicz najmniejszą wartość funkcji $f$.** ' + Z + ' Wskazówka: przyjmij, że $f(x)=x^4+x^2-6x$ dla $x\\gt0$.',
   wstep=W12,
   schemat=[{'pkt': 4, 'kryterium': 'Uzasadnienie minimum dla $x=1$ i wartość najmniejsza $f(1)=-4$.'}, {'pkt': 3, 'kryterium': 'Uzasadnienie (np. monotoniczność), że minimum jest dla $x=1$.'},

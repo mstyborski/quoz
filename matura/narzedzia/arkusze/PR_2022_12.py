@@ -30,7 +30,7 @@ def fig10():
     return s.svg()
 
 
-t('1', 'otwarte', 2, 'II', 'I.9 I.R1', '**Oblicz** $$\\frac{\\log_35\\cdot\\log_{25}27}{\\log_7\\sqrt[6]{49}} .$$ ' + Z,
+t('1', 'otwarte', 2, 'II', 'I.9 I.R', '**Oblicz** $$\\frac{\\log_35\\cdot\\log_{25}27}{\\log_7\\sqrt[6]{49}} .$$ ' + Z,
   schemat=[{'pkt': 2, 'kryterium': 'Poprawny wynik: $\\frac92$.'}, {'pkt': 1, 'kryterium': 'Zamiana podstawy logarytmu, np. $\\log_{25}27=\\frac{\\log_327}{\\log_325}$.'}],
   odpowiedz='$\\frac92$', hint=['$\\log_{25}27=\\frac{3\\log_53}{2}$, więc $\\log_35\\cdot\\log_{25}27=\\frac32$.', '$\\sqrt[6]{49}=7^{\\frac26}=7^{\\frac13}$.'],
   rozwiazanie='Licznik: $\\log_35\\cdot\\frac{3}{2\\log_35}=\\frac32$; mianownik: $\\frac13$. Wynik: $\\frac92$.')
@@ -62,13 +62,13 @@ t('5', 'otwarte', 4, 'III', 'VII.R6', '**Rozwiąż równanie** $$6\\sin x+2\\sqr
   odpowiedz='$x=-\\frac\\pi6+k\\pi$ lub $x=\\pm\\frac{2\\pi}3+2k\\pi$', hint=['$6\\sin x=3\\operatorname{tg}x\\cdot2\\cos x$ – pogrupuj wyrazy parami.', '$(2\\cos x+1)(3\\operatorname{tg}x+\\sqrt3)=0$, $\\cos x\\ne0$.'],
   rozwiazanie='$3\\operatorname{tg}x(2\\cos x+1)+\\sqrt3(2\\cos x+1)=0$: $\\cos x=-\\frac12$ lub $\\operatorname{tg}x=-\\frac{\\sqrt3}3$.')
 
-t('6', 'otwarte', 4, 'V', 'VIII.R1 VIII.R3', 'W trójkącie $ABC$ poprowadzono dwusieczne kątów przecinające boki $BC$, $AC$ i $AB$ w punktach – odpowiednio – $K$, $L$ oraz $M$. Punkt $P$ jest punktem przecięcia tych dwusiecznych. Na czworokątach $CLPK$ oraz $BKPM$ można opisać okrąg.\n\n**Udowodnij, że** trójkąt $ABC$ jest równoboczny.',
+t('6', 'otwarte', 4, 'V', 'VIII.R1 VIII.11', 'W trójkącie $ABC$ poprowadzono dwusieczne kątów przecinające boki $BC$, $AC$ i $AB$ w punktach – odpowiednio – $K$, $L$ oraz $M$. Punkt $P$ jest punktem przecięcia tych dwusiecznych. Na czworokątach $CLPK$ oraz $BKPM$ można opisać okrąg.\n\n**Udowodnij, że** trójkąt $ABC$ jest równoboczny.',
   schemat=[{'pkt': 4, 'kryterium': 'Pełne rozumowanie.'}, {'pkt': 3, 'kryterium': 'Obliczenie $\\gamma=60^\\circ$ (albo $\\beta=60^\\circ$) z jednego czworokąta i zapis analogii dla drugiego.'},
            {'pkt': 2, 'kryterium': 'Równanie $90^\\circ+\\frac\\gamma2=180^\\circ-\\gamma$ (lub analogiczne).'}, {'pkt': 1, 'kryterium': '$|\\sphericalangle LPK|=|\\sphericalangle APB|=180^\\circ-\\frac\\alpha2-\\frac\\beta2$ albo warunek $|\\sphericalangle LPK|+\\gamma=180^\\circ$.'}],
   odpowiedz='dowód', hint=['Czworokąt jest wpisany w okrąg, gdy sumy przeciwległych kątów wynoszą $180^\\circ$.', '$|\\sphericalangle LPK|=|\\sphericalangle APB|=180^\\circ-\\frac{\\alpha+\\beta}2=90^\\circ+\\frac\\gamma2$.'],
   rozwiazanie='$90^\\circ+\\frac\\gamma2+\\gamma=180^\\circ\\Rightarrow\\gamma=60^\\circ$; analogicznie z $BKPM$: $\\beta=60^\\circ$. Zatem $\\alpha=60^\\circ$.')
 
-t('7', 'otwarte', 4, 'III', 'XIII.R3 XIII.R5', 'Olejarnia wytwarza olej ekologiczny. Aby produkcja była opłacalna, dzienna produkcja musi wynosić co najmniej $480$ litrów i nie może przekroczyć $530$ litrów. Przy produkcji $(480+x)$ litrów dziennie przeciętny koszt $K$ (w złotych) wytworzenia jednego litra jest równy $$K(x)=\\frac{22x^2-621{,}5x+23\\,430}{480+x},\\quad x\\in[0,50].$$ **Oblicz, ile litrów oleju dziennie powinna wytworzyć olejarnia, aby przeciętny koszt produkcji jednego litra był najmniejszy. Oblicz ten najmniejszy przeciętny koszt.** ' + Z,
+t('7', 'otwarte', 4, 'III', 'XIII.R4 XIII.R5 XIII.R6', 'Olejarnia wytwarza olej ekologiczny. Aby produkcja była opłacalna, dzienna produkcja musi wynosić co najmniej $480$ litrów i nie może przekroczyć $530$ litrów. Przy produkcji $(480+x)$ litrów dziennie przeciętny koszt $K$ (w złotych) wytworzenia jednego litra jest równy $$K(x)=\\frac{22x^2-621{,}5x+23\\,430}{480+x},\\quad x\\in[0,50].$$ **Oblicz, ile litrów oleju dziennie powinna wytworzyć olejarnia, aby przeciętny koszt produkcji jednego litra był najmniejszy. Oblicz ten najmniejszy przeciętny koszt.** ' + Z,
   schemat=[{'pkt': 4, 'kryterium': 'Poprawny wynik: $495$ litrów, koszt $38{,}50$ zł.'}, {'pkt': 3, 'kryterium': 'Uzasadnienie minimum w $x=15$ (znak pochodnej).'},
            {'pkt': 2, 'kryterium': 'Miejsce zerowe pochodnej $x=15$.'}, {'pkt': 1, 'kryterium': 'Pochodna: $K\'(x)=\\frac{22x^2+21\\,120x-321\\,750}{(480+x)^2}$.'}],
   odpowiedz='$495$ litrów; $38{,}50$ zł', hint=['Pochodna ilorazu; licznik po uproszczeniu: $22(x^2+960x-14\\,625)$.', '$\\Delta=960^2+4\\cdot14\\,625=990^2$.'],
