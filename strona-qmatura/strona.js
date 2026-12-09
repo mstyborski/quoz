@@ -13,7 +13,6 @@
   if (SK.indexOf(sk) < 0) { sk = 'misa'; d.documentElement.setAttribute('data-skora', sk); }
   all('img[data-logo]', function (e) { e.src = 'obrazy/logo-' + sk + '.svg'; });
   all('link[data-logo]', function (e) { e.href = 'obrazy/logo-' + sk + '.svg'; });
-  all('img[data-start]', function (e) { e.src = 'obrazy/start-' + sk + '.webp'; });
   var TC = { misa: '#5a3d55', morze: '#16535f', daltonizm: '#005a8c', stokrotki: '#f4efe4', japonia: '#7a6584', alhambra: '#22344e' };
   var mt = d.querySelector('meta[name=theme-color]'); if (mt) mt.content = TC[sk];
   all('[data-sk]', function (e) { if (e.getAttribute('data-sk') === sk) { e.classList.add('on'); e.setAttribute('aria-current', 'true'); } });
