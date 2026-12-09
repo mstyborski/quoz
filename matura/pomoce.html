@@ -116,6 +116,8 @@ body.emb footer{display:none}
 .kr .fi{animation:kfade .4s ease-out backwards} @keyframes kfade{from{opacity:0}}
 .kr .po{animation:kpop .4s ease-out backwards;transform-box:fill-box;transform-origin:center} @keyframes kpop{from{transform:scale(0);opacity:0}}
 .kr{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)} @media (max-width:760px){.kr{grid-template-columns:1fr}}
+.kr .kh{stroke:var(--lv3);stroke-width:2.6;fill:none} .kr .khl2,.kr .ksl{fill:var(--lv3)} .kr .ksl{font-size:13.5px} .kr .ks{fill:var(--lv3);stroke:var(--card);stroke-width:2} .kr .kdl{stroke:var(--lv3);stroke-width:1.6;stroke-dasharray:4 3}
+#ke .chip.on{color:var(--card)}
 .kbt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px} .kbt .btn{min-height:44px;flex:1 1 auto} .kbt .btn:disabled{opacity:.4;cursor:default}
 .kdots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px} .kdot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--mut);font:inherit;font-size:.9em;cursor:pointer}
 .kdot.done{border-color:var(--acc);color:var(--acc)} .kdot.on{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700}
@@ -1198,18 +1200,50 @@ function loga(b){const up=b>1,f=x=>Math.log(x)/Math.log(b),bt=up?'2':'\\frac12',
   {t:'Łączymy punkty',e:[{k:'curve',d:[[.004,kx[1]/2+.5]]}],c:`Łączymy punkty gładką krzywą. Przy osi ${KT('y')} krzywa biegnie bardzo stromo ${up?'w dół':'w górę'} i przytula się do asymptoty, a na prawo od punktu ${KT('(1,0)')} ${up?'rośnie':'maleje'} coraz wolniej. Funkcja jest ${up?'rosnąca, bo podstawa jest większa od 1':'malejąca, bo podstawa leży w przedziale '+KT('(0,1)')}.`},
   {t:'Związek z funkcją wykładniczą',e:[{k:'ghost',f:x=>x,d:[[kx[0]/2-.5,kx[1]/2+.5]],lab:'y = x',at:[3.6,4.3],thin:1},{k:'ghost',f:x=>Math.pow(b,x),d:[[kx[0]/2-.5,kx[1]/2+.5]],lab:up?'y = 2ˣ':'y = (½)ˣ',at:up?[.8,3.6]:[-2.9,4.6]}],c:`Wykres ${KT('y=\\log_{'+bt+'}x')} jest symetryczny do wykresu ${KT('y='+(up?'2':'\\left(\\frac12\\right)')+'^x')} (linia przerywana) względem prostej ${KT('y=x')}. Logarytm o podstawie ${KT(bt)} i potęgowanie liczby ${KT(bt)} to działania odwrotne: ${up?`punkt ${KT('(2,1)')} leży na jednym wykresie, a punkt ${KT('(1,2)')} na drugim`:`punkt ${KT('\\left(\\frac12,1\\right)')} leży na jednym wykresie, a punkt ${KT('\\left(1,\\frac12\\right)')} na drugim`}.`,s:[`${KT('D=(0,\\infty)')}, zbiór wartości ${KT('\\mathbb{R}')}`,`asymptota pionowa ${KT('x=0')}, miejsce zerowe ${KT('x=1')}`,`funkcja ${up?'rosnąca':'malejąca'}`]}]}}
 const KGR=[['t','Trygonometryczne',['sin','cos','tg']],['h','Homograficzna',['h1','h2']],['w','Wykładnicza i logarytmiczna',['e2','eh','l2','lh']]];
-function tKratka(start){const S={f:start||'sin',i:0,play:false};let tm=0;
+
+// ---------- odczytywanie rozwiązań równań trygonometrycznych z wykresu ----------
+// [klucz, prawa strona w TeX-u, wartość, rozwiązania w podstawowym okresie, zapis ogólny (alternatywy), gdzie leży prosta, uwaga]
+const piL=x=>{const r=x/PI;for(const d of [1,2,3,4,6]){const n=Math.round(r*d);if(Math.abs(r*d-n)<1e-9){if(!n)return '0';return (n<0?'−':'')+(Math.abs(n)===1?'':Math.abs(n))+'π'+(d>1?'/'+d:'')}}return F(x)};
+const piT=x=>{const r=x/PI;for(const d of [1,2,3,4,6]){const n=Math.round(r*d);if(Math.abs(r*d-n)<1e-9){if(!n)return '0';const a=(Math.abs(n)===1?'':Math.abs(n))+'\\pi';return (n<0?'-':'')+(d>1?'\\frac{'+a+'}{'+d+'}':a)}}return F(x)};
+const EQN={sin:'\\sin x',cos:'\\cos x',tg:'\\operatorname{tg} x'};
+const EQ={
+ sin:[['p','\\frac12',.5,[PI/6,5*PI/6],['x=\\frac{\\pi}{6}+2k\\pi','x=\\frac{5\\pi}{6}+2k\\pi'],'jedna kratka nad osią','Oba punkty wypadają dokładnie nad węzłami kratki, dlatego odczyt jest dokładny.'],
+  ['m','-\\frac12',-.5,[7*PI/6,11*PI/6],['x=-\\frac{\\pi}{6}+2k\\pi','x=\\frac{7\\pi}{6}+2k\\pi'],'jedna kratka pod osią',`Zamiast ${KX('\\frac{11\\pi}{6}')} zwykle piszemy ${KX('-\\frac{\\pi}{6}')}. To rozwiązanie z sąsiedniego okresu, bo ${KX('\\frac{11\\pi}{6}-2\\pi=-\\frac{\\pi}{6}')}: na rysunku jedna kratka w lewo od zera.`],
+  ['j','1',1,[PI/2],['x=\\frac{\\pi}{2}+2k\\pi'],'dwie kratki nad osią','Prosta dotyka wykresu tylko w jego szczytach, dlatego w każdym okresie jest jedno rozwiązanie.'],
+  ['z','0',0,[0,PI],['x=k\\pi'],'pokrywa się z osią',`Rozwiązania ${KX('0')} i ${KX('\\pi')} dzieli pół okresu, czyli sześć kratek. Dlatego oba ciągi rozwiązań łączą się w jeden krótki zapis.`],
+  ['s','\\frac{\\sqrt3}{2}',Math.sqrt(3)/2,[PI/3,2*PI/3],['x=\\frac{\\pi}{3}+2k\\pi','x=\\frac{2\\pi}{3}+2k\\pi'],'około 1,7 kratki nad osią',`Liczba ${KX('\\frac{\\sqrt3}{2}\\approx0{,}87')} nie wypada w węźle kratki, ale punkty przecięcia i tak leżą dokładnie nad drugą i czwartą kratką. Skala na osi ${KX('x')} prowadzi więc do dokładnego wyniku.`]],
+ cos:[['p','\\frac12',.5,[PI/3,5*PI/3],['x=-\\frac{\\pi}{3}+2k\\pi','x=\\frac{\\pi}{3}+2k\\pi'],'jedna kratka nad osią',`Ponieważ ${KX('\\frac{5\\pi}{3}=-\\frac{\\pi}{3}+2\\pi')}, a wykres cosinusa jest symetryczny względem osi ${KX('y')}, oba ciągi można zapisać krótko: ${KX('x=\\pm\\frac{\\pi}{3}+2k\\pi')}.`],
+  ['m','-\\frac12',-.5,[2*PI/3,4*PI/3],['x=-\\frac{2\\pi}{3}+2k\\pi','x=\\frac{2\\pi}{3}+2k\\pi'],'jedna kratka pod osią',`Ponieważ ${KX('\\frac{4\\pi}{3}=-\\frac{2\\pi}{3}+2\\pi')}, oba ciągi można zapisać krótko: ${KX('x=\\pm\\frac{2\\pi}{3}+2k\\pi')}.`],
+  ['z','0',0,[PI/2,3*PI/2],['x=\\frac{\\pi}{2}+k\\pi'],'pokrywa się z osią','Kolejne miejsca zerowe dzieli pół okresu, czyli sześć kratek, dlatego w zapisie ogólnym dodajemy wielokrotności π.'],
+  ['j','-1',-1,[PI],['x=\\pi+2k\\pi'],'dwie kratki pod osią','Prosta dotyka wykresu tylko w jego najniższych punktach, dlatego w każdym okresie jest jedno rozwiązanie.']],
+ tg:[['j','1',1,[PI/4],['x=\\frac{\\pi}{4}+k\\pi'],'dwie kratki nad osią','Między każdymi dwiema sąsiednimi asymptotami prosta przecina wykres dokładnie raz. Dlatego wystarcza jeden ciąg rozwiązań z okresem π.'],
+  ['m','-1',-1,[-PI/4],['x=-\\frac{\\pi}{4}+k\\pi'],'dwie kratki pod osią','Między każdymi dwiema sąsiednimi asymptotami prosta przecina wykres dokładnie raz. Dlatego wystarcza jeden ciąg rozwiązań z okresem π.'],
+  ['s','\\sqrt3',Math.sqrt(3),[PI/3],['x=\\frac{\\pi}{3}+k\\pi'],'około 3,5 kratki nad osią',`Liczba ${KX('\\sqrt3\\approx1{,}73')} nie wypada w węźle kratki, ale punkt przecięcia leży dokładnie nad drugą kratką, więc wynik odczytujemy dokładnie.`],
+  ['z','0',0,[0],['x=k\\pi'],'pokrywa się z osią','Miejsca zerowe tangensa to te same punkty co miejsca zerowe sinusa.']]};
+const krt=x=>{const n=Math.round(x*6/PI*2)/2,a=Math.abs(n),w=a===1?'kratka':Number.isInteger(a)&&a%10>=2&&a%10<=4&&(a<10||a>20)?'kratki':Number.isInteger(a)?'kratek':'kratki';return n===0?'w samym zerze':F(a)+' '+w+(n<0?' w lewo od zera':' w prawo od zera')};
+function eqSteps(f,E){const [k,ct,c,base,gen,gdzie,uw]=E,tg=f==='tg',T=tg?PI:2*PI,Tk=tg?'sześć':'dwanaście',Tn=tg?6:12,ex=KX(EQN[f]+'='+ct);
+ const vis=x=>x*6/PI>-6.6&&x*6/PI<13.6,all=[];base.forEach(b=>{for(let j=-4;j<=4;j++){const x=b+j*T;if(vis(x)&&!all.some(y=>Math.abs(y-x)<1e-9))all.push(x)}});
+ const oth=all.filter(x=>!base.some(b=>Math.abs(b-x)<1e-9)).sort((a,b)=>a-b),near=[];base.forEach(b=>[b-T,b+T].forEach(x=>{if(!base.some(y=>Math.abs(y-x)<1e-9)&&!near.some(y=>Math.abs(y-x)<1e-9))near.push(x)}));near.sort((a,b)=>a-b);
+ const lst=a=>a.map(x=>KX('x='+piT(x))).join(', ').replace(/, ([^,]*)$/,' i $1');
+ const G=gen.length>1?'\\begin{aligned}&'+gen[0]+'\\\\ \\text{lub}\\quad &'+gen[1]+'\\end{aligned}':gen[0];
+ return [
+  {t:'Prosta y = '+fr2(c).replace('0,87','√3/2').replace('1,73','√3'),e:[{k:'hline',y:c,lab:'y = '+(ct==='\\frac{\\sqrt3}{2}'?'√3/2':ct==='\\sqrt3'?'√3':fr2(c))}],c:`Rozwiązujemy równanie ${ex}. Rysujemy prostą ${KX('y='+ct)}: ${c===0?'ta prosta pokrywa się z osią '+KX('x'):'leży '+gdzie+' '+KX('x')}. Rozwiązania równania to pierwsze współrzędne punktów, w których prosta przecina wykres.`},
+  {t:'Rozwiązania w jednym okresie',e:[{k:'sol',x:base,y:c}],c:`W jednym okresie, w przedziale ${KX(tg?'\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)':'\\langle0,2\\pi)')}, prosta ma z wykresem ${base.length>1?'dwa punkty wspólne':'jeden punkt wspólny'}. Liczymy kratki od zera: ${base.map(x=>KX('x='+piT(x))+', czyli '+krt(x)).join(', oraz ')}. Każda kratka to ${KX('\\frac{\\pi}{6}')}.`},
+  {t:'Kolejne rozwiązania',e:[{k:'sol',x:oth,y:c}],c:`Wykres powtarza się co ${KX(tg?'\\pi':'2\\pi')}, czyli co ${Tk} kratek. Każde rozwiązanie z jednego okresu daje więc kolejne, odległe o ${Tn} kratek w prawo i w lewo, na przykład ${lst(near)}.${oth.length?'':' Leżą one już poza rysunkiem.'}`},
+  {t:'Zapis ogólny',e:[],c:`Wszystkie rozwiązania zapisujemy naraz, dodając do rozwiązań z jednego okresu wielokrotności okresu:<div class="fx">${KX(G,1)}</div>gdzie ${KX('k\\in\\mathbb{Z}')}. ${uw}`}]}
+function tKratka(start){const S={f:start||'sin',i:0,play:false,r:null};let tm=0;
+ const ST=()=>{const o=KR[S.f];if(!S.r)return o.st;const E=EQ[S.f].find(e=>e[0]===S.r);return o.st.concat(eqSteps(S.f,E))},B=()=>S.r?KR[S.f].st.length:0;
  M.innerHTML=`<div class="card"><h1>Wykres w kratce, krok po kroku</h1><div class="mut">Tak rysujemy wykres w zeszycie: układ współrzędnych, podziałka, punkty charakterystyczne i dopiero na końcu gładka krzywa. Przechodź przez etapy przyciskami albo odtwórz całość.</div>
  <div id="kg">${KGR.map(([g,n,L])=>`<div style="margin-top:6px"><div class="mut" style="font-size:.8em">${n}</div><div class="chips">${L.map(k=>`<button class="chip" data-f="${k}">${KX(KR[k].tex.replace(/^[yf](\(x\))?=/,''))}</button>`).join('')}</div></div>`).join('')}</div></div>
  <div class="lay kr"><div class="card"><div class="fx" id="kw" style="margin:0 0 6px"></div><div id="pl"></div>
- <div class="kbt"><button class="btn sec" id="kb" aria-label="Poprzedni etap">◀ Wstecz</button><button class="btn" id="kn" aria-label="Następny etap">Dalej ▶</button><button class="btn sec" id="kp"></button></div></div>
+ <div class="kbt"><button class="btn sec" id="kb" aria-label="Poprzedni etap">◀ Wstecz</button><button class="btn" id="kn" aria-label="Następny etap">Dalej ▶</button><button class="btn sec" id="kp"></button></div><div id="kq"></div></div>
  <div class="card"><div class="kdots" id="kd"></div><h2 id="kt"></h2><div id="kc"></div></div></div>`;
  const c=26;
  function svg(anim){const o=KR[S.f],[x0,x1]=o.kx,[y0,y1]=o.ky,W=(x1-x0)*c,H=(y1-y0)*c,X=k=>+((k-x0)*c).toFixed(1),Y=k=>+((y1-k)*c).toFixed(1),vx=v=>X(v*o.sx),vy=v=>Y(v*o.sy);
   let g='';for(let k=Math.ceil(x0);k<=x1;k++)g+=`<line class="kg" x1="${X(k)}" y1="0" x2="${X(k)}" y2="${H}"/>`;for(let k=Math.ceil(y0);k<=y1;k++)g+=`<line class="kg" x1="0" y1="${Y(k)}" x2="${W}" y2="${Y(k)}"/>`;
   let t=0,fg='';const xl=v=>o.g==='t'?((TRX.find(([k])=>k===Math.round(v*6/PI))||[0,F(v)])[1]):fr2(v);
   const polys=(f,d)=>{const out=[];d.forEach(([a,b])=>{const N=320;let cur=[];for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=f(x),ky=y*o.sy;if(!isFinite(y)||ky>y1+1.5||ky<y0-1.5){if(cur.length>1)out.push(cur);cur=[];continue}cur.push([vx(x),vy(y)])}if(cur.length>1)out.push(cur)});return out.map(p=>'M'+p.map(q=>q.join(' ')).join('L'))};
-  for(let s=0;s<=S.i;s++){const cur=s===S.i,an=anim&&cur;o.st[s].e.forEach(e=>{
+  const L=ST();for(let s=0;s<=S.i;s++){const cur=s===S.i,an=anim&&cur;L[s].e.forEach(e=>{if(S.r&&e.k==='ghost')return;
    const a=(cls,dur)=>{const r=an?` style="animation-duration:${dur}s;animation-delay:${t.toFixed(2)}s"`:'';return {c:an?' '+cls:'',s:r}};
    if(e.k==='axes'){let q=a('dr',.8);g+=`<path class="ka${q.c}" pathLength="1"${q.s} d="M0 ${Y(0)}H${W-3}"/>`;if(an)t+=.8;q=a('fi',.3);g+=`<path class="kar${q.c}"${q.s} d="M${W-1} ${Y(0)}l-10 -5v10z"/><text class="kt kti${q.c}"${q.s} x="${W-8}" y="${Y(0)-9}" text-anchor="end">x</text>`;
     q=a('dr',.8);g+=`<path class="ka${q.c}" pathLength="1"${q.s} d="M${X(0)} ${H}V3"/>`;if(an)t+=.8;q=a('fi',.3);g+=`<path class="kar${q.c}"${q.s} d="M${X(0)} 1l-5 10h10z"/><text class="kt kti${q.c}"${q.s} x="${X(0)+9}" y="14">y</text><text class="kt${q.c}"${q.s} x="${X(0)-5}" y="${Y(0)+15}" text-anchor="end">0</text>`;if(an)t+=.3}
@@ -1223,25 +1257,31 @@ function tKratka(start){const S={f:start||'sin',i:0,play:false};let tm=0;
    else if(e.k==='pts'||e.k==='hl'){e.p.forEach(([x,y,l])=>{const q=a('po',.4),px=vx(x),py=vy(y),hl=e.k==='hl';fg+=`<circle class="${hl?'khl':'kp'}${q.c}"${q.s} cx="${px}" cy="${py}" r="${hl?7:4.6}"/>`;
      if(cur&&l){const up=y>=0,lx=px+(x<0?-7:7),ly=py+(up?-10:20);fg+=`<text class="kl${q.c}"${q.s} x="${lx}" y="${ly}" text-anchor="${x<0?'end':'start'}">${l}</text>`}if(an)t+=.38})}
    else if(e.k==='curve'){polys(o.f,e.d).forEach(d=>{const q=a('dr',1.5);g+=`<path class="kc${q.c}" pathLength="1"${q.s} d="${d}"/>`;if(an)t+=1.5})}
+   else if(e.k==='hline'){const q=a('dr',1);g+=`<path class="kh${q.c}" pathLength="1"${q.s} d="M0 ${vy(e.y)}H${W}"/>`;if(an)t+=1;const q2=a('fi',.4),lk=[-5.5,-4.5,-2.5,1.5,4,7,10].reduce((m,k)=>Math.abs(o.f(k*PI/6)-e.y)>Math.abs(o.f(m*PI/6)-e.y)?k:m,-5.5),fx=o.f(lk*PI/6);fg+=`<text class="kl khl2${q2.c}"${q2.s} x="${X(lk)}" y="${vy(e.y)+(fx>e.y?20:-8)}">${e.lab}</text>`;if(an)t+=.3}
+   else if(e.k==='sol'){e.x.forEach(x=>{const q=a('po',.4),q2=a('fi',.4),px=vx(x),py=vy(e.y),ly=e.y>0?Y(0)+36:Y(0)-10;fg+=`<line class="kdl${q2.c}"${q2.s} x1="${px}" y1="${py}" x2="${px}" y2="${Y(0)}"/><circle class="ks${q.c}"${q.s} cx="${px}" cy="${py}" r="6"/><text class="kl ksl${q2.c}"${q2.s} x="${px}" y="${ly}" text-anchor="middle">${piL(x)}</text>`;if(an)t+=.5})}
    else if(e.k==='ghost'){polys(e.f,e.d).forEach(d=>{const q=a('fi',.8);g+=`<path class="kgh${e.thin?' kgt':''}${q.c}"${q.s} d="${d}"/>`});const q=a('fi',.8);if(e.lab)g+=`<text class="kl kgl${q.c}"${q.s} x="${vx(e.at[0])}" y="${vy(e.at[1])}">${e.lab}</text>`;if(an)t+=.8}
   })}
   S.dur=t;return `<svg class="pl ksvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wykres funkcji ${o.tex.replace(/\\/g,'')}, etap ${S.i+1}"><defs><clipPath id="kcl"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#kcl)">${g}${fg}</g></svg>`}
- function draw(anim){const o=KR[S.f],n=o.st.length,st=o.st[S.i];
+ function draw(anim){const o=KR[S.f],L=ST(),n=L.length,st=L[S.i],b=B();
   document.getElementById('pl').innerHTML=svg(anim&&!CALM());
   document.getElementById('kw').innerHTML=KX(o.tex);
-  document.getElementById('kt').textContent=`Etap ${S.i+1} z ${n}: ${st.t}`;
+  document.getElementById('kt').textContent=`${S.r?'Odczyt':'Etap'} ${S.i-b+1} z ${n-b}: ${st.t}`;
   document.getElementById('kc').innerHTML=`<p style="margin:0 0 6px">${st.c}</p>`+(st.s?`<div class="okm"><b>Własności</b><ul class="props">${st.s.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'');
-  document.getElementById('kd').innerHTML=o.st.map((x,j)=>`<button class="kdot${j===S.i?' on':j<S.i?' done':''}" data-i="${j}" aria-label="Etap ${j+1}: ${x.t}">${j+1}</button>`).join('');
+  document.getElementById('kd').innerHTML=L.map((x,j)=>j<b?'':`<button class="kdot${j===S.i?' on':j<S.i?' done':''}" data-i="${j}" aria-label="Etap ${j-b+1}: ${x.t}">${j-b+1}</button>`).join('');
   document.getElementById('kd').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{stop();S.i=+b.dataset.i;draw(false)});
-  document.getElementById('kb').disabled=S.i===0;document.getElementById('kn').disabled=S.i===n-1;
+  document.getElementById('kb').disabled=S.i===b;document.getElementById('kn').disabled=S.i===n-1;
   document.getElementById('kp').textContent=S.play?'⏸ Zatrzymaj':S.i===n-1?'↺ Odtwórz od początku':'▶ Odtwórz całość';
-  document.querySelectorAll('#kg [data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===S.f))}
+  document.querySelectorAll('#kg [data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f===S.f));
+  const q=document.getElementById('kq');if(o.g!=='t'){q.innerHTML='';return}
+  q.innerHTML=`<div class="note"><b>Porada.</b> Wykresy funkcji trygonometrycznych warto rysować właśnie w tej skali: jedna kratka na osi ${KX('x')} to ${KX('\\frac{\\pi}{6}')}, a jednostka na osi ${KX('y')} to dwie kratki. Taki wykres bardzo ułatwia odczytanie rozwiązań równania trygonometrycznego: punkty przecięcia z prostą ${KX('y=a')} zwykle leżą nad węzłami kratki i wystarczy policzyć kratki od zera.</div>
+   <div class="mut" style="margin-top:8px">Odczytaj rozwiązanie z wykresu:</div><div class="chips" id="ke">${EQ[S.f].map(e=>`<button class="chip${S.r===e[0]?' on':''}" data-e="${e[0]}">${KX(EQN[S.f]+'='+e[1])}</button>`).join('')}${S.r?'<button class="chip" data-e="">✏️ Wróć do rysowania</button>':''}</div>`;
+  q.querySelectorAll('[data-e]').forEach(x=>x.onclick=()=>{stop();S.r=x.dataset.e||null;S.i=B();draw(true)})}
  function stop(){S.play=false;clearTimeout(tm)}
- function next(){const n=KR[S.f].st.length;if(S.i<n-1){S.i++;draw(true)}if(S.play){if(S.i>=n-1){S.play=false;draw(false);return}tm=setTimeout(next,(CALM()?3500:S.dur*1000+3200));timers.push(tm)}}
+ function next(){const n=ST().length;if(S.i<n-1){S.i++;draw(true)}if(S.play){if(S.i>=n-1){S.play=false;draw(false);return}tm=setTimeout(next,(CALM()?3500:S.dur*1000+3200));timers.push(tm)}}
  document.getElementById('kn').onclick=()=>{stop();next()};
- document.getElementById('kb').onclick=()=>{stop();if(S.i>0){S.i--;draw(false)}};
- document.getElementById('kp').onclick=()=>{if(S.play){stop();draw(false);return}S.play=true;S.i=0;draw(true);tm=setTimeout(next,(CALM()?3500:S.dur*1000+3200));timers.push(tm)};
- document.querySelectorAll('#kg [data-f]').forEach(b=>b.onclick=()=>{stop();S.f=b.dataset.f;S.i=0;draw(true)});
+ document.getElementById('kb').onclick=()=>{stop();if(S.i>B()){S.i--;draw(false)}};
+ document.getElementById('kp').onclick=()=>{if(S.play){stop();draw(false);return}S.play=true;S.i=B();draw(true);tm=setTimeout(next,(CALM()?3500:S.dur*1000+3200));timers.push(tm)};
+ document.querySelectorAll('#kg [data-f]').forEach(b=>b.onclick=()=>{stop();S.f=b.dataset.f;S.r=null;S.i=0;draw(true)});
  draw(true)}
 
 // =================== FRAKTALE ===================
