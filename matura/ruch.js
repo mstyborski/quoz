@@ -369,6 +369,34 @@
     inp.addEventListener('input', draw); draw();
   };
 
+
+  // PR-2021-05S-15: otwarty zbiornik o pojemności 144 m³ z kwadratowym dnem x × x; koszt 100 zł/m² dna i 75 zł/m² ścian
+  F['zbiornik'] = el => {
+    const C = x => 100 * x * x + 43200 / x;
+    const S = 13, P = (x, z, y) => [70 + S * (x + 0.45 * z), 182 - S * (y + 0.35 * z)];
+    const G = slady({ x0: 4, x1: 9, y0: 10000, y1: 13000, xt: [4, 5, 6, 7, 8, 9], yt: [10000, 11500, 13000], xl: 'x', yl: 'koszt (tys. zł)', rom: 1, fmt: v => v >= 1000 ? String(v / 1000).replace('.', ',') : String(v) });
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 196" role="img" aria-label="Prostopadłościenny zbiornik otwarty od góry">
+      <polygon class="r-t"/><g class="r-e"></g><text class="r-lx i"></text><text class="r-lh i"></text></svg>
+      <label class="rsl"><span>Przesuń suwak: bok dna <i>x</i> = <b class="r-xv"></b> m</span>
+      <input type="range" min="4" max="9" step="0.1" value="4.5" aria-label="bok dna x"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const x = +inp.value, h = 144 / (x * x);
+      const v = [P(0, 0, 0), P(x, 0, 0), P(x, x, 0), P(0, x, 0), P(0, 0, h), P(x, 0, h), P(x, x, h), P(0, x, h)];
+      const L = (i, j, d) => `<line x1="${v[i][0]}" y1="${v[i][1]}" x2="${v[j][0]}" y2="${v[j][1]}" class="${d ? 'r-h' : 'r-axs'}"/>`;
+      q('.r-t').setAttribute('points', [v[0], v[1], v[5], v[4]].map(p => p.join(',')).join(' '));
+      q('.r-e').innerHTML = L(0, 1) + L(1, 2) + L(2, 3, 1) + L(3, 0, 1) + L(3, 7, 1) + L(0, 4) + L(1, 5) + L(2, 6) + L(4, 5) + L(5, 6) + L(6, 7) + L(7, 4);
+      const tx = (c, a, b, s) => { const e = q(c); e.setAttribute('x', a); e.setAttribute('y', b); e.textContent = s };
+      tx('.r-lx', (v[0][0] + v[1][0]) / 2 - 4, v[0][1] + 14, 'x'); tx('.r-lh', v[0][0] - 14, (v[0][1] + v[4][1]) / 2 + 4, 'h');
+      q('.r-xv').textContent = pl(x, 1);
+      q('.rout').innerHTML = `Głębokość <i>h</i> ≈ <b>${pl(h, 2)}&nbsp;m</b>, koszt ≈ <b>${Math.round(C(x)).toLocaleString('pl-PL')}&nbsp;zł</b>`;
+      G.add(x, C(x));
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   window.QRuch = {
     F,
     // „@ruch nazwa” → miejsce na rysunek (przed parsowaniem Markdown)

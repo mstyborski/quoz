@@ -230,7 +230,8 @@
     "$\\log_29=\\log_218-\\log_22=c-1$."
    ],
    "rozwiazanie": "$\\log_34=\\frac{\\log_24}{\\log_23}=\\frac4{2\\log_23}=\\frac4{\\log_29}=\\frac4{c-1}$.",
-   "latwosc_est": 0.46
+   "latwosc_est": 0.46,
+   "opowiesc": "Mamy wykazać, że $\\log_34$ można wyrazić przez $c=\\log_218$. Oba logarytmy łączy dwójka i trójka, bo $18=2\\cdot3^2$ i $4=2^2$. Sprowadzimy więc $\\log_34$ do podstawy $2$, a liczbę $c$ rozłożymy na sumę logarytmów. W obu wyrażeniach pojawi się $\\log_23$ i to on połączy obie strony.\n\n---\n\nPonieważ $18=2\\cdot9$, mamy\n$$c=\\log_22+\\log_29=1+\\log_29,$$\nczyli $\\log_29=c-1$.\n\n---\n\nZe wzoru na zmianę podstawy\n$$\\log_34=\\frac{\\log_24}{\\log_23}=\\frac{2}{\\log_23}.$$\nMnożymy licznik i mianownik przez $2$ i zauważamy, że $2\\log_23=\\log_29$:\n$$\\log_34=\\frac{4}{2\\log_23}=\\frac{4}{\\log_29}=\\frac{4}{c-1},$$\nco należało wykazać.\n\n---\n\nMnożenie licznika i mianownika przez $2$ wygląda na sztuczkę, ale ma prosty powód: w treści występuje $\\log_29$, a nie $\\log_23$. Trzeba było więc „podnieść” trójkę do kwadratu, żeby obie strony mówiły tym samym językiem."
   },
   {
    "id": "PR-2021-05S-7",
@@ -271,7 +272,8 @@
     "Licznik: $12x^2-5x-2=12\\left(x-\\frac23\\right)\\left(x+\\frac14\\right)$."
    ],
    "rozwiazanie": "$\\frac{12x^2-5x-2}{5x(1-x)}\\le0\\iff12\\left(x-\\frac23\\right)\\left(x+\\frac14\\right)\\cdot5x(1-x)\\le0$, $x\\ne0,1$.",
-   "latwosc_est": 0.45
+   "latwosc_est": 0.45,
+   "opowiesc": "Mamy rozwiązać nierówność wymierną. Nie wolno nam mnożyć obu stron przez mianowniki, bo nie znamy ich znaków. Przeniesiemy więc wszystko na jedną stronę, sprowadzimy do wspólnego mianownika i zbadamy znak ilorazu na osi liczbowej. Najpierw jednak dziedzina: $x\\ne0$ i $x\\ne1$.\n\n---\n\nPo przeniesieniu prawej strony na lewą i sprowadzeniu do wspólnego mianownika $5x(1-x)$ otrzymujemy w liczniku\n$$\\begin{aligned}&5x(2x-1)-(2+2x)(1-x)\\\\&\\quad=12x^2-5x-2.\\end{aligned}$$\nNierówność przyjmuje postać\n$$\\frac{12x^2-5x-2}{5x(1-x)}\\le0.$$\nLicznik ma pierwiastki $\\frac{5\\pm11}{24}$, czyli $\\frac23$ i $-\\frac14$.\n\n---\n\nWygodniej badać znak, gdy w mianowniku stoi $x(x-1)$ zamiast $x(1-x)$. Zmiana znaku mianownika zmienia zwrot nierówności:\n$$\\frac{12\\left(x-\\frac23\\right)\\left(x+\\frac14\\right)}{5x(x-1)}\\ge0.$$\nNa osi zaznaczamy punkty $-\\frac14$, $0$, $\\frac23$ i $1$. Iloraz jest dodatni na prawo od $1$ i zmienia znak w każdym z tych punktów. Jest więc nieujemny na przedziałach $\\left(-\\infty,-\\frac14\\right]$, $\\left(0,\\frac23\\right]$ oraz $(1,+\\infty)$.\n\n---\n\nNierówność spełniają liczby\n$$x\\in\\left(-\\infty,-\\tfrac14\\right]\\cup\\left(0,\\tfrac23\\right]\\cup(1,+\\infty).$$\nPunkty $-\\frac14$ i $\\frac23$ włączamy, bo zerują licznik, a $0$ i $1$ wykluczamy, bo zerują mianownik. Zwykle przy rozwiązywaniu nierówności wymiernych więcej pomyłek bierze się z nawiasów niż z rachunków."
   },
   {
    "id": "PR-2021-05S-8",
@@ -311,7 +313,8 @@
     "Trójkąt $DBP$ jest podobny do $DCB$; $|CD|^2=a^2+9a^2-3a^2=7a^2$ przy $|BD|=a$."
    ],
    "rozwiazanie": "Skala podobieństwa $DBP\\sim DCB$: $\\frac{a}{\\sqrt7a}$, więc $P_{DBP}=\\frac17P_{DCB}=\\frac17\\cdot\\frac13P_{ABC}=\\frac1{21}P_{ABC}$.",
-   "latwosc_est": 0.3
+   "latwosc_est": 0.3,
+   "opowiesc": "Mamy wykazać, że trójkąt $DBP$ ma pole $21$ razy mniejsze niż trójkąt $ABC$. Zrobimy to w dwóch krokach. Najpierw porównamy trójkąt $DBC$ z całym trójkątem $ABC$, co jest łatwe, bo mają wspólną wysokość. Potem pokażemy, że trójkąt $DBP$ jest podobny do trójkąta $DCB$, i obliczymy skalę tego podobieństwa.\n\n---\n\nOznaczmy bok trójkąta przez $a$. Trójkąty $DBC$ i $ABC$ mają wspólną wysokość poprowadzoną z wierzchołka $C$, a podstawa $DB$ stanowi trzecią część podstawy $AB$. Zatem\n$$P_{DBC}=\\tfrac13P_{ABC}.$$\n\n---\n\nTrójkąty $ABE$ i $BCD$ są przystające: $|AB|=|BC|$, $|AE|=|BD|$, a kąty przy $A$ i $B$ mają po $60^\\circ$. Stąd $|\\sphericalangle ABE|=|\\sphericalangle BCD|$.\n\nSpójrzmy teraz na trójkąty $DBP$ i $DCB$. Mają wspólny kąt przy wierzchołku $D$, a kąt $DBP$ to kąt $ABE$, równy kątowi $DCB$. Trójkąty są więc podobne na mocy cechy kąt–kąt. Skala podobieństwa to stosunek odpowiadających sobie boków $\\frac{|DB|}{|DC|}$.\n\n---\n\nDługość $DC$ obliczamy z twierdzenia cosinusów w trójkącie $DBC$:\n$$|DC|^2=a^2+\\tfrac{a^2}{9}-2\\cdot a\\cdot\\tfrac a3\\cdot\\tfrac12=\\tfrac79a^2,$$\nczyli $|DC|=\\frac{\\sqrt7}{3}a$. Skala podobieństwa jest równa $\\frac{a/3}{\\sqrt7\\,a/3}=\\frac{1}{\\sqrt7}$, więc stosunek pól to jej kwadrat, $\\frac17$.\n\n---\n\nŁącząc oba kroki, otrzymujemy\n$$\\begin{aligned}P_{DBP}&=\\tfrac17P_{DCB}=\\tfrac17\\cdot\\tfrac13P_{ABC}\\\\&=\\tfrac{1}{21}P_{ABC},\\end{aligned}$$\nco należało wykazać.\n\nPrzy okazji wyszło na jaw coś ładnego: kąt $BPD$ jest równy kątowi $DBC$, czyli ma $60^\\circ$. Odcinki $CD$ i $BE$ przecinają się pod tym samym kątem, pod jakim spotykają się boki trójkąta."
   },
   {
    "id": "PR-2021-05S-9",
@@ -353,7 +356,8 @@
     "Policz wielokrotności $18$ i $90$ wśród liczb od $1000$ do $9999$."
    ],
    "rozwiazanie": "Wielokrotności $18$: od $1008$ do $9990$ – $500$ liczb. Wielokrotności $90$: od $1080$ do $9990$ – $100$ liczb. $P=\\frac{100}{500}=\\frac15$.",
-   "latwosc_est": 0.27
+   "latwosc_est": 0.27,
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że losowa liczba czterocyfrowa dzieli się przez $15$, jeśli wiemy, że dzieli się przez $18$. Informacja o podzielności przez $18$ zawęża zbiór, w którym losujemy. Policzymy więc czterocyfrowe wielokrotności $18$, a potem te z nich, które dzielą się także przez $15$, czyli przez najmniejszą wspólną wielokrotność $90$.\n\n---\n\nNajmniejsza czterocyfrowa wielokrotność $18$ to $1008=18\\cdot56$, a największa to $9990=18\\cdot555$. Wielokrotności jest więc $555-56+1=500$.\n\nLiczba dzieli się przez $18$ i przez $15$ wtedy, gdy dzieli się przez $90$. Czterocyfrowe wielokrotności $90$ to liczby od $1080=90\\cdot12$ do $9990=90\\cdot111$, czyli $111-12+1=100$ liczb.\n\n---\n\nSzukane prawdopodobieństwo warunkowe to\n$$P=\\frac{100}{500}=\\frac15.$$\n\n---\n\nWynik można przewidzieć bez liczenia. Wielokrotność $18$ już dzieli się przez $3$, więc do podzielności przez $15$ brakuje jej tylko podzielności przez $5$. Wśród kolejnych wielokrotności $18$ co piąta dzieli się przez $5$, tak jak co piąta liczba naturalna."
   },
   {
    "id": "PR-2021-05S-10",
@@ -396,7 +400,8 @@
     "Punkt styczności to rzut $O$ na prostą $AB$."
    ],
    "rozwiazanie": "$AB$: $y=-7x+50$, $r=\\frac{50}{\\sqrt{50}}=5\\sqrt2$. Prosta $y=\\frac17x$ przecina $AB$ w $(7,1)$.",
-   "latwosc_est": 0.35
+   "latwosc_est": 0.35,
+   "opowiesc": "Mamy obliczyć promień okręgu o środku w początku układu, stycznego do prostej $AB$, oraz punkt styczności. Promień okręgu stycznego to odległość środka od stycznej. Punkt styczności to rzut środka na styczną, czyli punkt przecięcia stycznej z prostą prostopadłą przechodzącą przez środek.\n\n---\n\nProsta $AB$ ma współczynnik kierunkowy $\\frac{15-(-6)}{5-8}=-7$. Przechodzi przez $A=(8,-6)$, więc jej równanie to $y=-7(x-8)-6$, czyli\n$$7x+y-50=0.$$\nOdległość początku układu od tej prostej jest równa\n$$r=\\frac{|-50|}{\\sqrt{49+1}}=\\frac{50}{\\sqrt{50}}=\\sqrt{50}=5\\sqrt2.$$\n\n---\n\nProsta prostopadła do $AB$ przechodząca przez $O$ ma współczynnik kierunkowy $\\frac17$, czyli równanie $y=\\frac17x$. Wstawiamy je do równania prostej $AB$: $7x+\\frac17x=50$, czyli $\\frac{50}{7}x=50$ i $x=7$. Wtedy $y=1$.\n\n---\n\nPromień okręgu jest równy $5\\sqrt2$, a punkt styczności to $(7,1)$. Sprawdzenie zajmuje sekundę: $7^2+1^2=50=r^2$, więc punkt leży na okręgu, a $7\\cdot7+1-50=0$, więc leży też na prostej."
   },
   {
    "id": "PR-2021-05S-11",
@@ -443,7 +448,8 @@
     "$\\frac1{x_1}+\\frac1{x_2}=\\frac{x_1+x_2}{x_1x_2}$; nierówność z ułamkiem rozwiązuj, nie mnożąc przez $m$ o nieznanym znaku."
    ],
    "rozwiazanie": "$\\frac{m+1}2\\le\\frac{(m+1)/2}{m/4}\\iff(m+1)\\left(\\frac12-\\frac2m\\right)\\le0\\iff\\frac{(m+1)(m-4)}{2m}\\le0\\iff m\\in(-\\infty,-1]\\cup(0,4]$; z $m\\ne1$ – wynik.",
-   "latwosc_est": 0.39
+   "latwosc_est": 0.39,
+   "opowiesc": "Mamy wyznaczyć wartości parametru $m$, dla których trójmian ma dwa różne niezerowe pierwiastki spełniające podaną nierówność. Zaczniemy od wyróżnika, który okaże się pełnym kwadratem. To dobra wiadomość, bo wtedy pierwiastki trójmianu można wypisać wprost. Nierówność z treści zamieni się w nierówność wymierną z niewiadomą $m$.\n\n---\n\nWyróżnik jest równy\n$$\\Delta=4(m+1)^2-16m=4(m-1)^2.$$\nJest dodatni dla $m\\ne1$. Pierwiastki to\n$$x=\\frac{2(m+1)\\pm2(m-1)}{8},$$\nczyli $x_1=\\frac m2$ i $x_2=\\frac12$. Oba są różne od zera, gdy $m\\ne0$.\n\n---\n\nWarunek z treści przyjmuje postać\n$$\\frac{m+1}{2}\\le\\frac2m+2=\\frac{2(m+1)}{m}.$$\nPrzenosimy wszystko na lewą stronę i wyłączamy $m+1$:\n$$(m+1)\\left(\\frac12-\\frac2m\\right)\\le0,$$ czyli $$\\frac{(m+1)(m-4)}{2m}\\le0.$$\nNa osi liczbowej zaznaczamy $-1$, $0$ i $4$. Iloraz jest niedodatni dla $m\\le-1$ oraz dla $0<m\\le4$.\n\n---\n\nPamiętając o warunku $m\\ne1$, otrzymujemy\n$$m\\in(-\\infty,-1]\\cup(0,1)\\cup(1,4].$$\nWykluczenie liczby $1$ jest tu szczególnie podstępne, bo nierówność dla niej zachodzi. Kłopot w tym, że dla $m=1$ oba pierwiastki są równe $\\frac12$, a treść wymaga dwóch różnych."
   },
   {
    "id": "PR-2021-05S-12",
@@ -490,7 +496,8 @@
     "$\\cos\\alpha=\\cos\\beta\\iff\\alpha=\\pm\\beta+2k\\pi$."
    ],
    "rozwiazanie": "$2x=x+\\frac\\pi4+2k\\pi$ lub $2x=-x-\\frac\\pi4+2k\\pi$: $x=\\frac\\pi4+2k\\pi$ lub $x=-\\frac\\pi{12}+\\frac{2k\\pi}3$. W $\\langle0,\\pi\\rangle$: $\\frac\\pi4$, $\\frac{7\\pi}{12}$.",
-   "latwosc_est": 0.31
+   "latwosc_est": 0.31,
+   "opowiesc": "Mamy rozwiązać równanie trygonometryczne w przedziale $\\langle0,\\pi\\rangle$. Prawa strona ma szczególną budowę: wyrażenie $\\frac{\\sqrt2}{2}\\cos x-\\frac{\\sqrt2}{2}\\sin x$ to rozwinięcie cosinusa sumy $\\cos\\left(x+\\frac\\pi4\\right)$. Po tej zamianie równanie przyjmie postać „cosinus równa się cosinusowi”, którą rozwiązuje się szybko.\n\n---\n\nPonieważ $\\cos\\frac\\pi4=\\sin\\frac\\pi4=\\frac{\\sqrt2}{2}$, ze wzoru na cosinus sumy mamy\n$$\\tfrac{\\sqrt2}{2}(\\cos x-\\sin x)=\\cos\\left(x+\\tfrac\\pi4\\right).$$\nRównanie przyjmuje postać\n$$\\cos2x=\\cos\\left(x+\\tfrac\\pi4\\right).$$\n\n---\n\nCosinusy dwóch kątów są równe, gdy kąty są równe albo przeciwne, z dokładnością do wielokrotności $2\\pi$. Pierwsza możliwość, $2x=x+\\frac\\pi4+2k\\pi$, daje\n$$x=\\frac\\pi4+2k\\pi.$$\nDruga, $2x=-x-\\frac\\pi4+2k\\pi$, daje $3x=-\\frac\\pi4+2k\\pi$, czyli\n$$x=-\\frac{\\pi}{12}+\\frac{2k\\pi}{3}.$$\n\n---\n\nWybieramy rozwiązania z przedziału $\\langle0,\\pi\\rangle$. Z pierwszej rodziny tylko $\\frac\\pi4$. Z drugiej, dla $k=1$, otrzymujemy $-\\frac{\\pi}{12}+\\frac{8\\pi}{12}=\\frac{7\\pi}{12}$; dla $k=0$ wynik jest ujemny, a dla $k=2$ większy od $\\pi$.\n\nRównanie ma w przedziale $\\langle0,\\pi\\rangle$ dwa rozwiązania: $\\frac\\pi4$ oraz $\\frac{7\\pi}{12}$. Do tego samego wyniku prowadzi rozłożenie lewej strony: $\\cos2x=(\\cos x-\\sin x)(\\cos x+\\sin x)$. Wtedy od razu widać czynnik $\\cos x-\\sin x$, który zeruje się dla $\\frac\\pi4$."
   },
   {
    "id": "PR-2021-05S-13",
@@ -532,7 +539,8 @@
     "Z $r=\\frac c5$: $a+b=\\frac75c$; razem z $a^2+b^2=c^2$ to układ równań."
    ],
    "rozwiazanie": "$a+b=\\frac75c$, $a^2+b^2=c^2\\Rightarrow ab=\\frac{12}{25}c^2$, więc $a,b$ to $\\frac35c$ i $\\frac45c$. Większy kąt leży naprzeciw $\\frac45c$: $\\sin=\\frac45$.",
-   "latwosc_est": 0.33
+   "latwosc_est": 0.33,
+   "opowiesc": "Mamy obliczyć sinus większego kąta ostrego trójkąta prostokątnego, w którym promień okręgu wpisanego jest pięć razy krótszy od przeciwprostokątnej. W trójkącie prostokątnym promień okręgu wpisanego wyraża się prostym wzorem przez boki. Z tego wzoru i z twierdzenia Pitagorasa wyznaczymy przyprostokątne przez przeciwprostokątną, a sinus odczytamy jako stosunek boków.\n\n---\n\nOznaczmy przyprostokątne przez $a$ i $b$, a przeciwprostokątną przez $c$. W trójkącie prostokątnym\n$$r=\\frac{a+b-c}{2}.$$\nZ warunku $r=\\frac c5$ otrzymujemy $a+b-c=\\frac25c$, czyli $a+b=\\frac75c$.\n\n---\n\nPodnosimy tę równość do kwadratu: $a^2+2ab+b^2=\\frac{49}{25}c^2$. Z twierdzenia Pitagorasa $a^2+b^2=c^2$, więc\n$$2ab=\\tfrac{24}{25}c^2,\\quad\\text{czyli}\\quad ab=\\tfrac{12}{25}c^2.$$\nZnamy sumę i iloczyn liczb $a$ i $b$, więc są one pierwiastkami równania $t^2-\\frac75ct+\\frac{12}{25}c^2=0$. Jego rozwiązania to $\\frac35c$ i $\\frac45c$.\n\n---\n\nWiększy kąt ostry leży naprzeciw dłuższej przyprostokątnej, czyli $\\frac45c$. Jego sinus jest równy\n$$\\frac{\\frac45c}{c}=\\frac45.$$\nTo trójkąt egipski o bokach w stosunku $3:4:5$. Wystarczy sprawdzić: dla boków $3$, $4$, $5$ promień okręgu wpisanego to $\\frac{3+4-5}{2}=1$, czyli rzeczywiście piąta część przeciwprostokątnej."
   },
   {
    "id": "PR-2021-05S-14",
@@ -587,7 +595,8 @@
     "Kąt jest ostry, gdy iloczyn skalarny wektorów wychodzących z wierzchołka jest dodatni; sprawdź trzy wierzchołki."
    ],
    "rozwiazanie": "a) $P=\\frac12\\sqrt2\\cdot\\frac{|m-m^2+2|}{\\sqrt2}$. b) Przy $A$: $m^2+m-2\\gt0$ ($m\\lt-2\\vee m\\gt1$); przy $B$: $m^2+m-4\\lt0$; przy $C$: $m^4-4m^2-m+6\\gt0$ – zawsze. Część wspólna jak w odpowiedzi.",
-   "latwosc_est": 0.36
+   "latwosc_est": 0.36,
+   "opowiesc": "Mamy wyznaczyć pole trójkąta $ABC$ w zależności od położenia wierzchołka $C$ na paraboli, a potem znaleźć te położenia, przy których trójkąt jest ostrokątny. Pole obliczymy jako połowę iloczynu długości boku $AB$ i odległości punktu $C$ od prostej $AB$. Ostrokątność sprawdzimy kąt po kącie: kąt jest ostry wtedy, gdy iloczyn skalarny wektorów wychodzących z jego wierzchołka jest dodatni.\n\n---\n\nPunkt $C$ ma współrzędne $(m,m^2)$. Prosta $AB$ przechodzi przez $(0,2)$ i $(1,3)$, więc ma równanie $y=x+2$, czyli $x-y+2=0$. Długość boku $AB$ to $\\sqrt2$, a odległość punktu $C$ od prostej $AB$ to $\\frac{|m-m^2+2|}{\\sqrt2}$. Zatem\n$$P(m)=\\tfrac12\\left|m^2-m-2\\right|.$$\nTrójkąt istnieje tylko wtedy, gdy $C$ nie leży na prostej $AB$, czyli gdy $m^2-m-2\\ne0$. Wykluczamy $m=-1$ i $m=2$.\n\n---\n\nKąt przy wierzchołku $A$. Wektory $\\overrightarrow{AB}=[1,1]$ i $\\overrightarrow{AC}=[m,m^2-2]$ mają iloczyn skalarny $m^2+m-2=(m+2)(m-1)$. Jest on dodatni dla $m<-2$ lub $m>1$.\n\nKąt przy wierzchołku $B$. Wektory $\\overrightarrow{BA}=[-1,-1]$ i $\\overrightarrow{BC}=[m-1,m^2-3]$ mają iloczyn skalarny $-m^2-m+4$. Jest on dodatni, gdy $m^2+m-4<0$, czyli dla\n$$m\\in\\left(\\tfrac{-1-\\sqrt{17}}{2},\\tfrac{-1+\\sqrt{17}}{2}\\right).$$\n\n---\n\nKąt przy wierzchołku $C$. Iloczyn skalarny wektorów $\\overrightarrow{CA}$ i $\\overrightarrow{CB}$ jest równy\n$$\\begin{aligned}&m^4-4m^2-m+6\\\\&\\quad=\\left(m^2-2\\right)^2+(2-m).\\end{aligned}$$\nNa przedziale wyznaczonym przez warunek przy wierzchołku $B$ mamy $m<2$, więc oba składniki są nieujemne, a drugi dodatni. Kąt przy $C$ jest więc ostry dla wszystkich rozważanych $m$.\n\n---\n\nCzęść wspólna warunków przy $A$ i $B$ to\n$$m\\in\\left(\\tfrac{-1-\\sqrt{17}}{2},-2\\right)\\cup\\left(1,\\tfrac{-1+\\sqrt{17}}{2}\\right).$$\nPole trójkąta wyraża się wzorem $P(m)=\\frac12\\left|m^2-m-2\\right|$ dla $m\\ne-1$ i $m\\ne2$, a trójkąt jest ostrokątny dla $m$ z podanego zbioru. To dwa krótkie łuki paraboli, po jednym z każdej strony. Gdy $C$ ucieka dalej, któryś kąt przy podstawie $AB$ staje się rozwarty."
   },
   {
    "id": "PR-2021-05S-15",
@@ -646,7 +655,8 @@
     "Dziedzina: $x\\le9$ i $h\\le9$, czyli $x\\ge4$."
    ],
    "rozwiazanie": "$f(x)=100x^2+\\frac{43\\,200}x$, $x\\in[4,9]$; $f'(x)=0\\iff x^3=216$, $x=6$; $f$ maleje na $[4,6]$, rośnie na $[6,9]$. Wymiary: $6\\times6\\times4$ m.",
-   "latwosc_est": 0.41
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy zaprojektować otwarty zbiornik o pojemności $144$ m³ z kwadratowym dnem tak, by koszt był najmniejszy. Dno jest droższe od ścian, więc płaski i szeroki zbiornik nie musi być najtańszy. Wysoki i wąski też nie, bo ma dużo ścian. Zapiszemy koszt jako funkcję boku dna $x$, ustalimy dziedzinę z ograniczenia wymiarów i znajdziemy minimum za pomocą pochodnej. Zanim to zrobimy, poeksperymentujmy z kształtem.\n\n@ruch zbiornik\n\nKropki układają się w dolinę z dnem w okolicy $x=6$. Najtańszy zbiornik kosztuje tam niecałe $11$ tysięcy złotych. Teraz rachunek.\n\n---\n\nOznaczmy bok dna przez $x$, a głębokość przez $h$. Z pojemności $x^2h=144$, czyli $h=\\frac{144}{x^2}$. Żaden wymiar nie może przekraczać $9$ m: warunek $x\\le9$ jest bezpośredni, a $h\\le9$ oznacza $x^2\\ge16$, czyli $x\\ge4$. Dziedziną jest więc przedział $[4,9]$.\n\nDno ma pole $x^2$, a cztery ściany boczne razem $4xh=\\frac{576}{x}$. Koszt wykonania to\n$$\\begin{aligned}f(x)&=100x^2+75\\cdot\\frac{576}{x}\\\\&=100x^2+\\frac{43\\,200}{x}.\\end{aligned}$$\n\n---\n\nPochodna jest równa\n$$\\begin{aligned}f'(x)&=200x-\\frac{43\\,200}{x^2}\\\\&=\\frac{200\\left(x^3-216\\right)}{x^2}.\\end{aligned}$$\nZeruje się dla $x^3=216$, czyli $x=6$. Na przedziale $[4,6)$ pochodna jest ujemna i koszt maleje, a na $(6,9]$ dodatnia i koszt rośnie. Najmniejszy koszt otrzymujemy więc dla $x=6$. Głębokość jest wtedy równa $h=\\frac{144}{36}=4$.\n\n---\n\nNajtańszy zbiornik ma wymiary $6$ m $\\times$ $6$ m $\\times$ $4$ m, a jego wykonanie kosztuje $3600+7200=10\\,800$ zł. Ciekawe, że koszt ścian okazał się dokładnie dwa razy większy od kosztu dna. To nie przypadek: w punkcie minimum zwiększenie dna o odrobinę kosztuje dokładnie tyle, ile oszczędzamy na ścianach."
   },
   {
    "id": "PR-2021-05S-1-B",
