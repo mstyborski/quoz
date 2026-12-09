@@ -1497,26 +1497,41 @@ function qqRuch_() {
   Object.keys(pr).forEach(function (k) { var m = k.match(/^st_(\d{4}-\d\d-\d\d)$/); if (m) o[m[1]] = JSON.parse(pr[k]); });
   return o;
 }
+// Obejście, gdy okna arkusza nie działają (np. kilka kont Google w przeglądarce: „Błąd podczas wznawiania wykonywania
+// skryptu”): obie funkcje uruchamia się w edytorze (Uruchom), a wynik i token pokazuje „Dziennik wykonywania”.
+var QQ_URL_DOMYSLNY = 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qquiz';
+function quozPolaczZEdytora() {
+  var P = qqP_();
+  P.setProperty('QUOZ_URL', QQ_URL_DOMYSLNY);
+  if (!P.getProperty('QQUIZ_TOKEN')) P.setProperty('QQUIZ_TOKEN', qzToken_());
+  Logger.log('Adres zapisany: ' + QQ_URL_DOMYSLNY + '\nW Supabase (Edge Functions → Secrets) dodaj sekret QQUIZ_TOKEN o wartości:\n' + P.getProperty('QQUIZ_TOKEN') + '\nPotem uruchom quozPrzeniesZEdytora.');
+}
+function quozPrzeniesZEdytora() {
+  if (qqMoved_()) { Logger.log('Quiz jest już w bazie (od ' + qqMoved_() + ').'); return; }
+  Logger.log(quozImportCore_());
+}
+function quozImportCore_() {
+  var P = qqP_();
+  backupNow();
+  var c = cfg_(), cards = {};
+  ['Pytania', 'Ankiety', 'Pseudonimy', 'Odpowiedzi', 'Odpowiedzi live', 'Odpowiedzi GP', 'Odpowiedzi ankiet', 'Historia głosowań', 'Historia wyników'].forEach(function (n) { cards[n] = qqRows_(n); });
+  var term = qqTerm_(), folder = qqFolder_(c);
+  var d = qqCall_('import', { settings: qqSettings_(), pin: String(c.pin).trim(), kategorie: admCategories_(), folder: folder, terminarz: term, ruch: qqRuch_(), swieta: seasonOn_(), cards: cards });
+  P.setProperty('QUOZ_PRZENIESIONO', Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm'));
+  P.setProperty('QQ_TERM', JSON.stringify(term)); P.setProperty('QQ_FOLDER', JSON.stringify(folder));
+  P.deleteProperty('QQ_AT'); P.deleteProperty('QQ_TAT');
+  quozTriggers_(); quozReport_();
+  var pinRow = qqSettings_().filter(function (o) { return o.label === 'PIN prowadzącego'; })[0];
+  if (pinRow) sh_('Sterowanie').getRange(pinRow.row, 2).setValue('(w bazie QUOZ – zmiana w panelu)');
+  var n = d.count;
+  return 'Quiz przeniesiony (kopia arkusza jest w folderze „Kopie”).\n\nPytania: ' + n.p + ', tematy głosowań: ' + n.a + ', odpowiedzi na żywo: ' + n.l + ', wyniki trybu dowolnego: ' + n.w + ', odpowiedzi GP: ' + n.g + ', odpowiedzi w głosowaniach: ' + n.o + ', wiersze historii: ' + n.h + '.' +
+    (d.pin ? '' : '\nUwaga: brak PIN-u prowadzącego, panel jest zamknięty.') + '\n\nOd teraz ustawienia, pytania i tematy zmieniasz w panelu aplikacji. Wyniki wracają tu co 5 minut.';
+}
 function quozImport() {
-  var ui = SpreadsheetApp.getUi(), P = qqP_();
+  var ui = SpreadsheetApp.getUi();
   if (qqMoved_()) { ui.alert('Quiz jest już w bazie (od ' + qqMoved_() + ').'); return; }
   if (ui.alert('Przenieść Quiz do bazy QUOZ?', 'Zrób to, gdy nie trwa gra ani głosowanie. Przenoszą się ustawienia, PIN, pytania, kategorie, tematy głosowań, wyniki, pseudonimy, historia i licznik wejść. Potem ten arkusz służy jako raport, a stary adres przestaje przyjmować odpowiedzi.', ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
-  try {
-    backupNow();
-    var c = cfg_(), cards = {};
-    ['Pytania', 'Ankiety', 'Pseudonimy', 'Odpowiedzi', 'Odpowiedzi live', 'Odpowiedzi GP', 'Odpowiedzi ankiet', 'Historia głosowań', 'Historia wyników'].forEach(function (n) { cards[n] = qqRows_(n); });
-    var term = qqTerm_(), folder = qqFolder_(c);
-    var d = qqCall_('import', { settings: qqSettings_(), pin: String(c.pin).trim(), kategorie: admCategories_(), folder: folder, terminarz: term, ruch: qqRuch_(), swieta: seasonOn_(), cards: cards });
-    P.setProperty('QUOZ_PRZENIESIONO', Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm'));
-    P.setProperty('QQ_TERM', JSON.stringify(term)); P.setProperty('QQ_FOLDER', JSON.stringify(folder));
-    P.deleteProperty('QQ_AT'); P.deleteProperty('QQ_TAT');
-    quozTriggers_(); quozReport_();
-    var pinRow = qqSettings_().filter(function (o) { return o.label === 'PIN prowadzącego'; })[0];
-    if (pinRow) sh_('Sterowanie').getRange(pinRow.row, 2).setValue('(w bazie QUOZ – zmiana w panelu)');
-    var n = d.count;
-    ui.alert('Quiz przeniesiony (kopia arkusza jest w folderze „Kopie”).\n\nPytania: ' + n.p + ', tematy głosowań: ' + n.a + ', odpowiedzi na żywo: ' + n.l + ', wyniki trybu dowolnego: ' + n.w + ', odpowiedzi GP: ' + n.g + ', odpowiedzi w głosowaniach: ' + n.o + ', wiersze historii: ' + n.h + '.' +
-      (d.pin ? '' : '\nUwaga: brak PIN-u prowadzącego, panel jest zamknięty.') + '\n\nOd teraz ustawienia, pytania i tematy zmieniasz w panelu aplikacji. Wyniki wracają tu co 5 minut.');
-  } catch (e) { ui.alert('Przeniesienie nie powiodło się: ' + e.message); }
+  try { ui.alert(quozImportCore_()); } catch (e) { ui.alert('Przeniesienie nie powiodło się: ' + e.message); }
 }
 function quozTriggers_() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'quozTick') ScriptApp.deleteTrigger(t); });
