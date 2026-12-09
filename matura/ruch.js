@@ -282,6 +282,36 @@
     inp.addEventListener('input', draw); draw();
   };
 
+
+  // PR-2026-06-13.2: prosta przez K = (1, 2) o współczynniku kierunkowym a < 0 odcina od ćwiartki trójkąt ABC
+  F['prosta-k'] = el => {
+    const P = a => -(a - 2) * (a - 2) / (2 * a), S = 21, X = x => 34 + x * S, Y = y => 196 - y * S;
+    const G = slady({ x0: -6, x1: -0.5, y0: 3, y1: 9, xt: [-6, -4, -2], yt: [4, 6, 8], xl: 'a', yl: 'P', fmt: v => String(v).replace('-', '−') });
+    let g = ''; for (let i = 1; i <= 11; i++) g += `<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(9)}" class="r-gd"/>`; for (let j = 1; j <= 9; j++) g += `<line x1="${X(0)}" y1="${Y(j)}" x2="${X(12)}" y2="${Y(j)}" class="r-gd"/>`;
+    el.innerHTML = `<svg class="rfig rk" viewBox="0 0 300 210" role="img" aria-label="Trójkąt odcięty przez prostą przechodzącą przez punkt K">${g}
+      <line x1="${X(0)}" y1="${Y(0)}" x2="${X(12)}" y2="${Y(0)}" class="r-axs"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(9.2)}" class="r-axs"/>
+      <text x="${X(12) - 8}" y="${Y(0) - 6}" class="i">x</text><text x="${X(0) + 6}" y="${Y(9.2) + 10}" class="i">y</text>
+      <polygon class="r-t"/><line class="r-cv"/><g class="r-lb"><text x="${X(0) - 14}" y="${Y(0) + 14}">C</text><text class="r-lA">A</text><text class="r-lB">B</text><text x="${X(1) + 6}" y="${Y(2) - 6}">K</text></g>
+      <circle cx="${X(1)}" cy="${Y(2)}" r="5" class="r-pt"/></svg>
+      <label class="rsl"><span>Przesuń suwak: współczynnik kierunkowy <i>a</i> = <b class="r-av"></b></span>
+      <input type="range" min="-6" max="-0.5" step="0.1" value="-1" aria-label="współczynnik kierunkowy a"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const a = +inp.value, xa = (a - 2) / a, yb = 2 - a;
+      q('.r-t').setAttribute('points', [[0, 0], [xa, 0], [0, yb]].map(p => X(p[0]) + ',' + Y(p[1])).join(' '));
+      const x0 = Math.max(-0.3, (9.2 - 2) / a + 1), x1 = Math.min(12, 1 - 2.5 / a + 0.3);
+      const l = q('.r-cv'); l.setAttribute('x1', X(x0)); l.setAttribute('y1', Y(a * (x0 - 1) + 2)); l.setAttribute('x2', X(x1)); l.setAttribute('y2', Y(a * (x1 - 1) + 2));
+      const tA = q('.r-lA'); tA.setAttribute('x', X(xa) - 4); tA.setAttribute('y', Y(0) + 15);
+      const tB = q('.r-lB'); tB.setAttribute('x', X(0) - 15); tB.setAttribute('y', Y(yb) + 4);
+      q('.r-av').textContent = (a < 0 ? '−' : '') + pl(Math.abs(a), 1);
+      q('.rout').innerHTML = `Pole trójkąta <i>ABC</i> ≈ <b>${pl(P(a), 2)}</b>`;
+      G.add(a, P(a));
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   window.QRuch = {
     F,
     // „@ruch nazwa” → miejsce na rysunek (przed parsowaniem Markdown)

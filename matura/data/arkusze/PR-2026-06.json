@@ -40,7 +40,8 @@
     "Zamień podstawy w $b$ na $3$: $\\log_2 9=\\frac{2}{\\log_3 2}$, $\\log_5 8=\\frac{\\log_3 8}{\\log_3 5}$."
    ],
    "rozwiazanie": "$a=4^{\\log_4\\frac{36}{81}}=\\frac{4}{9}$, $b=\\frac{2}{\\log_3 2}\\cdot3\\log_3 2=6$, $\\frac{a}{2b}=\\frac{4}{9}:12=\\frac{1}{27}=3^{-3}$.",
-   "latwosc_est": 0.4
+   "latwosc_est": 0.4,
+   "opowiesc": "Mamy obliczyć iloraz $\\frac{a}{2b}$ i zapisać go jako potęgę trójki. Liczba $a$ to potęga z logarytmem w wykładniku, a liczba $b$ to iloczyn trzech logarytmów o różnych podstawach. Liczbę $a$ uprościmy, zapisując $16$ jako $4^2$, bo wtedy podstawa potęgi zgodzi się z podstawą logarytmów. Iloczyn $b$ potraktujemy jak łańcuch: po zamianie podstaw sąsiednie ogniwa się skrócą.\n\n---\n\nPonieważ $16=4^2$, wykładnik mnoży się przez $2$:\n$$a=4^{\\log_436-4\\log_43}.$$\nZapisujemy $4\\log_43=\\log_43^4=\\log_481$, a różnicę logarytmów zamieniamy na logarytm ilorazu:\n$$a=4^{\\log_4\\frac{36}{81}}=\\frac{36}{81}=\\frac49.$$\nPotęga o podstawie $4$ i logarytm o podstawie $4$ znoszą się nawzajem, jak krok w przód i krok w tył.\n\n---\n\nW liczbie $b$ każdy logarytm zapisujemy jako iloraz logarytmów o wspólnej podstawie, na przykład naturalnych:\n$$b=\\frac{\\ln9}{\\ln2}\\cdot\\frac{\\ln5}{\\ln3}\\cdot\\frac{\\ln8}{\\ln5}.$$\nLogarytm piątki skraca się od razu. Pozostaje $\\frac{\\ln9}{\\ln3}\\cdot\\frac{\\ln8}{\\ln2}=2\\cdot3=6$, bo $9=3^2$ i $8=2^3$.\n\n---\n\nIloraz jest równy\n$$\\frac{a}{2b}=\\frac{\\frac49}{12}=\\frac{4}{108}=\\frac{1}{27}=3^{-3}.$$\nSzukana wartość to $3^{-3}$, czyli $k=-3$."
   },
   {
    "id": "PR-2026-06-2",
@@ -78,7 +79,8 @@
     "Wybierz miejsca dla czwórek ($\\binom83$), potem dla ósemek ($\\binom52$), a pozostałe trzy obsadź wariacją $5\\cdot4\\cdot3$."
    ],
    "rozwiazanie": "$\\binom83\\cdot\\binom52\\cdot5\\cdot4\\cdot3=56\\cdot10\\cdot60=33\\,600$.",
-   "latwosc_est": 0.42
+   "latwosc_est": 0.42,
+   "opowiesc": "Mamy policzyć dziewięciocyfrowe kody o ściśle określonym składzie. Pierwsza cyfra jest ustalona, więc zostaje osiem miejsc. Na nich muszą się znaleźć trzy czwórki, dwie ósemki i trzy różne cyfry nieparzyste. Będziemy wypełniać kod po kolei, jak formularz: najpierw wybierzemy miejsca dla czwórek, potem dla ósemek, a na koniec wpiszemy cyfry nieparzyste. Liczbę możliwości obliczymy z reguły mnożenia.\n\n---\n\nNa pierwszym miejscu stoi $2$ i tu nie mamy wyboru. Spośród ośmiu pozostałych miejsc trzy miejsca dla czwórek wybieramy na\n$$\\binom83=56$$\nsposobów. Kolejność wybranych miejsc nie ma znaczenia, bo wszystkie czwórki wyglądają tak samo.\n\nZ pięciu wolnych miejsc dwa miejsca dla ósemek wybieramy na $\\binom52=10$ sposobów.\n\n---\n\nZostały trzy miejsca, na których mają stać różne cyfry nieparzyste. Cyfr nieparzystych jest pięć: $1$, $3$, $5$, $7$ i $9$. Tym razem kolejność ma znaczenie, bo cyfry są różne: na pierwsze wolne miejsce wpisujemy jedną z $5$ cyfr, na drugie jedną z $4$ pozostałych, na trzecie jedną z $3$. To daje $5\\cdot4\\cdot3=60$ możliwości.\n\n---\n\nZ reguły mnożenia liczba kodów jest równa\n$$56\\cdot10\\cdot60=33\\,600.$$\nWszystkich takich kodów jest $33\\,600$. Zwróćmy uwagę na różnicę między etapami: przy czwórkach i ósemkach liczyliśmy kombinacje, bo cyfry były jednakowe, a przy cyfrach nieparzystych wariacje, bo każda była inna. To rozróżnienie jest sercem całego zadania."
   },
   {
    "id": "PR-2026-06-3",
@@ -116,7 +118,8 @@
     "Podstaw $x=a$, pomnóż przez $2(a-1)^2$ i rozłóż wielomian $3a^3-6a^2+a-2$ przez grupowanie."
    ],
    "rozwiazanie": "$\\frac{a^3-2a^2-1}{(a-1)^2}=-\\frac a2\\iff3a^3-6a^2+a-2=0\\iff(3a^2+1)(a-2)=0$, $a\\ne1$, więc $a=2$.",
-   "latwosc_est": 0.44
+   "latwosc_est": 0.44,
+   "opowiesc": "Mamy znaleźć takie wartości $a$, dla których pochodna funkcji $f$ w punkcie $x=a$ jest równa $-\\frac12a$. Litera $a$ gra tu dwie role naraz: jest współczynnikiem we wzorze funkcji i miejscem, w którym liczymy pochodną. Najpierw obliczymy pochodną dla dowolnego $x$, potem wstawimy $x=a$ i otrzymamy równanie z jedną niewiadomą $a$.\n\n---\n\nZe wzoru na pochodną ilorazu\n$$f'(x)=\\frac{(2ax+1)(x-1)-\\left(ax^2+x\\right)}{(x-1)^2}.$$\nPo wymnożeniu i uproszczeniu licznika otrzymujemy\n$$f'(x)=\\frac{ax^2-2ax-1}{(x-1)^2}.$$\nPunkt $x=a$ musi należeć do dziedziny, więc $a\\ne1$. Wtedy\n$$f'(a)=\\frac{a^3-2a^2-1}{(a-1)^2}.$$\n\n---\n\nPrzyrównujemy do $-\\frac12a$ i mnożymy obie strony przez $2(a-1)^2$:\n$$2a^3-4a^2-2=-a(a-1)^2.$$\nPrawa strona to $-a^3+2a^2-a$. Po przeniesieniu wszystkich wyrazów na lewą stronę mamy\n$$3a^3-6a^2+a-2=0.$$\nGrupujemy wyrazy: $3a^2(a-2)+(a-2)=0$, czyli\n$$(a-2)\\left(3a^2+1\\right)=0.$$\nDrugi czynnik jest zawsze dodatni, więc jedynym rozwiązaniem jest $a=2$. Ta liczba jest różna od $1$, więc należy do dziedziny.\n\n---\n\nWarunek zadania spełnia tylko $a=2$. Sprawdźmy: dla $a=2$ funkcja ma postać $f(x)=\\frac{2x^2+x}{x-1}$, a jej pochodna w punkcie $2$ to $\\frac{8-8-1}{1}=-1$, czyli rzeczywiście $-\\frac12\\cdot2$."
   },
   {
    "id": "PR-2026-06-4",
@@ -154,7 +157,8 @@
     "Szukaj sumy trzech kwadratów: $(x-y)^2+(x-1)^2+(y-1)^2$."
    ],
    "rozwiazanie": "$2x^2+2y^2+2-2xy-2x-2y=(x-y)^2+(x-1)^2+(y-1)^2\\ge0$, co kończy dowód.",
-   "latwosc_est": 0.46
+   "latwosc_est": 0.46,
+   "opowiesc": "Mamy wykazać nierówność, która ma zachodzić dla wszystkich liczb rzeczywistych $x$ i $y$. Przeniesiemy wszystkie wyrazy na jedną stronę i pokażemy, że otrzymane wyrażenie jest nieujemne. Pomoże nam sprytny pomysł: po pomnożeniu przez $2$ wyrażenie da się zapisać jako sumę trzech kwadratów, a suma kwadratów nigdy nie jest ujemna.\n\n---\n\nNierówność jest równoważna nierówności\n$$x^2+y^2+1-xy-x-y\\ge0.$$\nMnożymy obie strony przez $2$, co nie zmienia zwrotu:\n$$2x^2+2y^2+2-2xy-2x-2y\\ge0.$$\nKażdy z trzech iloczynów mieszanych $-2xy$, $-2x$ i $-2y$ potrzebuje do pełnego kwadratu dwóch kwadratów. Mamy ich akurat tyle, ile trzeba: $x^2$ dwa razy, $y^2$ dwa razy i $1$ dwa razy.\n\n---\n\nRozdzielamy wyrazy na trzy grupy:\n$$\\begin{aligned}&\\left(x^2-2xy+y^2\\right)+\\left(x^2-2x+1\\right)\\\\&+\\left(y^2-2y+1\\right).\\end{aligned}$$\nKażdy nawias to kwadrat różnicy, więc lewa strona jest równa\n$$(x-y)^2+(x-1)^2+(y-1)^2.$$\nSuma kwadratów liczb rzeczywistych jest nieujemna, a to kończy dowód.\n\n---\n\nRówność zachodzi tylko wtedy, gdy wszystkie trzy kwadraty są zerami, czyli dla $x=y=1$. Wtedy obie strony wyjściowej nierówności są równe $3$. Pomnożenie przez $2$ wyglądało na zbędną komplikację, a okazało się kluczem: bez niego kwadraty nie chciały się domknąć."
   },
   {
    "id": "PR-2026-06-5",
@@ -194,7 +198,8 @@
     "Kąty $KDB$ i $KLB$ są proste, więc na czworokącie $DBLK$ można opisać okrąg; porównaj kąty wpisane oparte na łuku $KL$."
    ],
    "rozwiazanie": "Z symetrii $|\\sphericalangle KAC|=|\\sphericalangle KBL|$. Kąty $KDB$ i $BLK$ są proste, więc $DBLK$ jest wpisany w okrąg i kąty $KDL$, $KBL$ są oparte na tym samym łuku. Stąd $|\\sphericalangle CAK|=|\\sphericalangle KBL|=|\\sphericalangle KDL|$.",
-   "latwosc_est": 0.34
+   "latwosc_est": 0.34,
+   "opowiesc": "Mamy wykazać, że kąty $CAK$ i $KDL$ są równe. Te kąty leżą daleko od siebie, więc szukamy trzeciego kąta, który będzie równy każdemu z nich. Dobrym kandydatem jest kąt $KBL$. Z kątem $CAK$ połączy go symetria trójkąta równoramiennego, a z kątem $KDL$ okrąg, na którym leżą punkty $D$, $B$, $L$ i $K$.\n\n---\n\nTrójkąt $ABC$ jest równoramienny, więc wysokość $CD$ leży na jego osi symetrii. Punkt $K$ leży na tej osi, zatem w symetrii względem prostej $CD$ punkt $A$ przechodzi na $B$, a punkty $C$ i $K$ pozostają na miejscu. Kąt $CAK$ przechodzi więc na kąt $CBK$, czyli\n$$|\\sphericalangle CAK|=|\\sphericalangle KBL|,$$\nbo punkt $L$ leży na boku $BC$.\n\n---\n\nKąt $KDB$ jest prosty, bo $CD$ jest wysokością. Kąt $KLB$ też jest prosty, bo prosta $p$ jest prostopadła do $BC$. Oba te kąty patrzą na odcinek $KB$ pod kątem prostym, więc punkty $D$ i $L$ leżą na okręgu o średnicy $KB$. Czworokąt $DBLK$ jest wpisany w okrąg.\n\nW tym okręgu kąty wpisane $KDL$ i $KBL$ są oparte na tym samym łuku $KL$, więc są równe:\n$$|\\sphericalangle KDL|=|\\sphericalangle KBL|.$$\n\n---\n\nŁącząc obie równości, otrzymujemy $|\\sphericalangle CAK|=|\\sphericalangle KBL|=|\\sphericalangle KDL|$, co należało wykazać.\n\nKąt $KBL$ zagrał tu rolę pośrednika, który zna obie strony. To częsty pomysł w dowodach geometrycznych: gdy dwa kąty nie chcą się spotkać, szukamy trzeciego, z którym każdy z nich się dogada."
   },
   {
    "id": "PR-2026-06-6",
@@ -236,7 +241,8 @@
     "Prawdopodobieństwo całkowite daje $P(B)$, a wzór Bayesa: $P(A_1|B)=\\frac{P(A_1)P(B|A_1)}{P(B)}$."
    ],
    "rozwiazanie": "$P(B)=\\frac29\\cdot0{,}1+\\frac39\\cdot0{,}12+\\frac49\\cdot0{,}15=\\frac{1{,}16}{9}$, $P(A_1|B)=\\frac{0{,}2/9}{1{,}16/9}=\\frac{5}{29}$.",
-   "latwosc_est": 0.27
+   "latwosc_est": 0.27,
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że bochenek pochodzi z piekarni $\\mathcal P_1$, jeśli wiadomo, że jest razowy. Informacja o tym, że chleb jest razowy, zmienia nasze szanse, bo piekarnie pieką różne ilości chleba razowego. Najpierw obliczymy wzorem na prawdopodobieństwo całkowite, jaka część wszystkich bochenków to chleb razowy. Potem wzorem Bayesa [czyt. bejsa] sprawdzimy, jaką część tego razowego chleba upiekła piekarnia $\\mathcal P_1$.\n\n---\n\nStosunek $2:3:4$ oznacza, że na każde $9$ bochenków $2$ pochodzą z piekarni $\\mathcal P_1$, $3$ z piekarni $\\mathcal P_2$ i $4$ z piekarni $\\mathcal P_3$. Losowo wybrany bochenek pochodzi więc z kolejnych piekarni z prawdopodobieństwami $\\frac29$, $\\frac39$ i $\\frac49$.\n\nNiech $B$ oznacza zdarzenie „bochenek jest razowy”. Ze wzoru na prawdopodobieństwo całkowite\n$$P(B)=\\tfrac29\\cdot0{,}1+\\tfrac39\\cdot0{,}12+\\tfrac49\\cdot0{,}15.$$\nLiczniki dają razem $0{,}2+0{,}36+0{,}6=1{,}16$, więc $P(B)=\\frac{1{,}16}{9}$.\n\n---\n\nBochenek razowy z piekarni $\\mathcal P_1$ to pierwszy składnik tej sumy, czyli $\\frac{0{,}2}{9}$. Prawdopodobieństwo warunkowe jest ilorazem:\n$$P(\\mathcal P_1\\,|\\,B)=\\frac{\\frac{0{,}2}{9}}{\\frac{1{,}16}{9}}=\\frac{0{,}2}{1{,}16}=\\frac{5}{29}.$$\n\n---\n\nSzukane prawdopodobieństwo jest równe $\\frac{5}{29}\\approx0{,}17$. Bez informacji o rodzaju chleba szansa na piekarnię $\\mathcal P_1$ wynosiła $\\frac29\\approx0{,}22$. Wiadomość „razowy” ją zmniejszyła, bo piekarnia $\\mathcal P_1$ piecze razowca najrzadziej. Chleb, który trzymamy w ręku, sam podpowiada, skąd mógł przyjechać."
   },
   {
    "id": "PR-2026-06-7",
@@ -281,7 +287,8 @@
     "Podstaw $a_1=14(1-q)$ i skróć $1-q^3=(1-q)(1+q+q^2)$."
    ],
    "rozwiazanie": "$\\frac{14^3(1-q)^3}{1-q^3}=392\\Rightarrow7(1-q)^2=1+q+q^2\\Rightarrow2q^2-5q+2=0$, $q=\\frac12$ ($q=2$ odpada), $a_1=7$.",
-   "latwosc_est": 0.47
+   "latwosc_est": 0.47,
+   "opowiesc": "Mamy wyznaczyć wzór ogólny ciągu geometrycznego, gdy znamy sumę wszystkich jego wyrazów i sumę ich sześcianów. Kluczowa obserwacja: sześciany wyrazów ciągu geometrycznego też tworzą ciąg geometryczny, o pierwszym wyrazie $a_1^3$ i ilorazie $q^3$. Zapiszemy obie sumy wzorem na sumę szeregu geometrycznego, z pierwszej wyznaczymy $a_1$ przez $q$ i wstawimy do drugiej.\n\n---\n\nSuma wszystkich wyrazów istnieje, więc $|q|<1$, i\n$$\\frac{a_1}{1-q}=14,\\quad\\text{czyli}\\quad a_1=14(1-q).$$\nCiąg sześcianów ma iloraz $q^3$, a $|q^3|<1$, więc jego suma też istnieje:\n$$\\frac{a_1^3}{1-q^3}=392.$$\n\n---\n\nWstawiamy $a_1=14(1-q)$:\n$$\\frac{14^3(1-q)^3}{1-q^3}=392.$$\nMianownik rozkładamy ze wzoru na różnicę sześcianów, $1-q^3=(1-q)\\left(1+q+q^2\\right)$, i skracamy czynnik $1-q$. Ponieważ $14^3=2744=7\\cdot392$, otrzymujemy\n$$7(1-q)^2=1+q+q^2.$$\nPo rozwinięciu i uporządkowaniu mamy $6q^2-15q+6=0$, czyli\n$$2q^2-5q+2=0.$$\nRozwiązania to $q=2$ i $q=\\frac12$. Iloraz $2$ odpada, bo suma ciągu nie byłaby skończona. Zostaje $q=\\frac12$ i $a_1=14\\cdot\\frac12=7$.\n\n---\n\nWzór ogólny ciągu to\n$$a_n=7\\cdot\\left(\\tfrac12\\right)^{n-1}.$$\nSprawdzenie zajmuje chwilę: $\\frac{7}{1-\\frac12}=14$ oraz $\\frac{343}{1-\\frac18}=\\frac{343\\cdot8}{7}=392$. Ciąg zaczyna się od $7$, $\\frac72$, $\\frac74$ i każdy kolejny wyraz jest połową poprzedniego."
   },
   {
    "id": "PR-2026-06-8",
@@ -328,7 +335,8 @@
     "Odejmij pierwsze równanie od trzeciego: $-2y+1=-5x$, czyli $y=\\frac{5x+1}{2}$; potem $z=4x+5$."
    ],
    "rozwiazanie": "$y=\\frac{5x+1}2$, $z=4x+5$, $\\left(\\frac{5x+1}2\\right)^2=x(4x+5)\\iff9x^2-10x+1=0$, $x=1$ lub $x=\\frac19$. Oba ciągi spełniają warunki: $(1,3,9)$ i $\\left(\\frac19,\\frac79,\\frac{49}9\\right)$.",
-   "latwosc_est": 0.44
+   "latwosc_est": 0.44,
+   "opowiesc": "Mamy wyznaczyć trzy liczby, które tworzą ciąg geometryczny, a po dwóch kolejnych zmianach dają najpierw ciąg arytmetyczny, a potem znowu geometryczny. Każdy z trzech ciągów daje jedno równanie, więc dostaniemy układ trzech równań z trzema niewiadomymi. Odejmując od siebie dwa warunki geometryczne, pozbędziemy się kwadratów i wyrazimy $y$ przez $x$. Potem warunek arytmetyczny wyrazi $z$ przez $x$, a pierwszy warunek da równanie kwadratowe.\n\n---\n\nZapiszmy trzy warunki. Ciąg $(x,y,z)$ jest geometryczny: $y^2=xz$. Ciąg $(x,\\,y,\\,z-4)$ jest arytmetyczny: $2y=x+z-4$. Ciąg $(x,\\,y-1,\\,z-5)$ jest geometryczny: $(y-1)^2=x(z-5)$.\n\nOdejmujemy trzeci warunek od pierwszego. Po lewej stronie zostaje $y^2-(y-1)^2=2y-1$, a po prawej $xz-x(z-5)=5x$. Stąd\n$$y=\\frac{5x+1}{2}.$$\n\n---\n\nZ warunku arytmetycznego $z=2y-x+4=5x+1-x+4$, czyli $z=4x+5$. Wstawiamy oba wyrażenia do warunku $y^2=xz$:\n$$\\left(\\frac{5x+1}{2}\\right)^2=x(4x+5).$$\nPo pomnożeniu przez $4$ mamy $25x^2+10x+1=16x^2+20x$, czyli\n$$9x^2-10x+1=0.$$\nRozwiązania to $x=1$ oraz $x=\\frac19$.\n\n---\n\nDla $x=1$ otrzymujemy $y=3$ i $z=9$. Ciąg arytmetyczny to $(1,3,5)$, a nowy geometryczny $(1,2,4)$. Wszystko się zgadza.\n\nDla $x=\\frac19$ otrzymujemy $y=\\frac79$ i $z=\\frac{49}{9}$. Ciąg arytmetyczny to $\\left(\\frac19,\\frac79,\\frac{13}{9}\\right)$, a nowy geometryczny $\\left(\\frac19,-\\frac29,\\frac49\\right)$ z ilorazem $-2$. Ujemny wyraz może zaskakiwać, ale treść zadania go nie zabrania.\n\nWarunki zadania spełniają dwie trójki: $(1,3,9)$ oraz $\\left(\\frac19,\\frac79,\\frac{49}{9}\\right)$. Pierwsza wygląda jak z podręcznika, druga jak jej nieco ekscentryczny kuzyn. Obie są jednak pełnoprawnymi rozwiązaniami."
   },
   {
    "id": "PR-2026-06-9",
@@ -370,7 +378,8 @@
     "$P_{ABC}=14$, więc $P_{ACD}=4$: $cd=8$ i $c^2+d^2=|AC|^2=65$. Policz $(c+d)^2$."
    ],
    "rozwiazanie": "$|AC|^2=65$, $cd=8$, $(c+d)^2=65+16=81$, $c+d=9$. Obwód: $4+7+9=20$.",
-   "latwosc_est": 0.41
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy obliczyć obwód czworokąta wpisanego w okrąg, gdy znamy dwa boki tworzące kąt prosty i pole całego czworokąta. Kąt prosty przy wierzchołku $B$ jest wpisany w okrąg, więc opiera się na średnicy: przekątna $AC$ jest średnicą. Wtedy kąt przy wierzchołku $D$ też jest prosty. Czworokąt rozpadnie się na dwa trójkąty prostokątne o wspólnej przeciwprostokątnej $AC$. Z pola i z twierdzenia Pitagorasa obliczymy sumę dwóch nieznanych boków, nie wyznaczając każdego z nich osobno.\n\n---\n\nZ twierdzenia Pitagorasa w trójkącie $ABC$\n$$|AC|^2=4^2+7^2=65.$$\nPole tego trójkąta to $\\frac12\\cdot4\\cdot7=14$, więc na trójkąt $ACD$ przypada $18-14=4$.\n\nKąt $ADC$ jest wpisany w okrąg i oparty na średnicy $AC$, więc jest prosty. Oznaczmy $|CD|=c$ i $|DA|=d$. Pole trójkąta $ACD$ daje $\\frac12cd=4$, czyli $cd=8$, a twierdzenie Pitagorasa daje $c^2+d^2=65$.\n\n---\n\nNie musimy wyznaczać $c$ i $d$ osobno, bo obwód potrzebuje tylko ich sumy. Ze wzoru na kwadrat sumy\n$$\\begin{aligned}(c+d)^2&=c^2+d^2+2cd\\\\&=65+16=81,\\end{aligned}$$\nwięc $c+d=9$.\n\n---\n\nObwód czworokąta jest równy $4+7+9=20$.\n\nDla ciekawskich: $c$ i $d$ to rozwiązania równania $t^2-9t+8=0$, czyli $1$ i $8$. Czworokąt ma więc boki $4$, $7$, $1$ i $8$, a jego dwa trójkąty to $4,\\,7,\\,\\sqrt{65}$ oraz $1,\\,8,\\,\\sqrt{65}$. Dwa zupełnie różne trójkąty prostokątne o tej samej przeciwprostokątnej, bo $16+49=1+64$."
   },
   {
    "id": "PR-2026-06-10",
@@ -412,7 +421,8 @@
     "Grupuj: $\\sin x(1+2\\cos x)-\\frac12(1+2\\cos x)=0$."
    ],
    "rozwiazanie": "$\\left(\\sin x-\\frac12\\right)(2\\cos x+1)=0$, więc $\\sin x=\\frac12$ albo $\\cos x=-\\frac12$.",
-   "latwosc_est": 0.3
+   "latwosc_est": 0.3,
+   "opowiesc": "Mamy rozwiązać równanie trygonometryczne, w którym występują $\\sin x$, $\\cos x$ i $\\sin2x$. Po zapisaniu $\\sin2x$ jako $2\\sin x\\cos x$ i przeniesieniu wszystkiego na jedną stronę spróbujemy rozłożyć lewą stronę na czynniki. Iloczyn równy zeru rozpadnie się na dwa proste równania.\n\n---\n\nZe wzoru na sinus podwojonego kąta i po przeniesieniu $\\frac12$ na lewą stronę równanie przyjmuje postać\n$$\\sin x+2\\sin x\\cos x-\\cos x-\\tfrac12=0.$$\nGrupujemy wyrazy: z pierwszych dwóch wyłączamy $\\sin x$, z dwóch ostatnich $-\\frac12$:\n$$\\sin x\\,(1+2\\cos x)-\\tfrac12(2\\cos x+1)=0.$$\nOba nawiasy są takie same, więc\n$$\\left(\\sin x-\\tfrac12\\right)(2\\cos x+1)=0.$$\n\n---\n\nPierwszy czynnik zeruje się, gdy $\\sin x=\\frac12$, czyli\n$$x=\\frac\\pi6+2k\\pi\\quad\\text{lub}\\quad x=\\frac{5\\pi}{6}+2k\\pi.$$\nDrugi czynnik zeruje się, gdy $\\cos x=-\\frac12$, czyli\n$$x=\\frac{2\\pi}{3}+2k\\pi\\quad\\text{lub}\\quad x=-\\frac{2\\pi}{3}+2k\\pi.$$\n\n---\n\nRównanie spełniają liczby $x=\\frac\\pi6+2k\\pi$, $x=\\frac{5\\pi}{6}+2k\\pi$ oraz $x=\\pm\\frac{2\\pi}{3}+2k\\pi$, gdzie $k\\in\\mathbb Z$. Cała trudność tego zadania polegała na dostrzeżeniu, że $1+2\\cos x$ i $2\\cos x+1$ to ta sama liczba w innym przebraniu."
   },
   {
    "id": "PR-2026-06-11",
@@ -462,7 +472,8 @@
     "$x_1^4+x_2^4=\\big((x_1+x_2)^2-2x_1x_2\\big)^2-2(x_1x_2)^2$; podstaw $x_1+x_2=-m$, $x_1x_2=m$."
    ],
    "rozwiazanie": "$\\Delta>0\\iff m\\in(-\\infty,0)\\cup(4,\\infty)$. Warunek: $(m^2-2m)^2-2m^2+4m^3\\ge3\\iff m^4+2m^2-3\\ge0\\iff(m^2-1)(m^2+3)\\ge0\\iff|m|\\ge1$. Część wspólna: $(-\\infty,-1]\\cup(4,\\infty)$.",
-   "latwosc_est": 0.39
+   "latwosc_est": 0.39,
+   "opowiesc": "Mamy wyznaczyć wartości parametru $m$, dla których równanie kwadratowe ma dwa różne rozwiązania spełniające nierówność z czwartymi i trzecimi potęgami. Takich potęg nie liczymy bezpośrednio. Wyrazimy je przez sumę $x_1+x_2$ i iloczyn $x_1x_2$, które znamy ze wzorów Viète’a [czyt. wieta]. Nierówność zamieni się wtedy w nierówność z niewiadomą $m$, a na koniec dołożymy warunek dodatniego wyróżnika.\n\n---\n\nDwa różne rozwiązania istnieją, gdy\n$$\\Delta=m^2-4m>0,$$\nczyli dla $m\\in(-\\infty,0)\\cup(4,+\\infty)$. Ze wzorów Viète’a $x_1+x_2=-m$ oraz $x_1x_2=m$.\n\n---\n\nNajpierw suma kwadratów:\n$$\\begin{aligned}x_1^2+x_2^2&=(x_1+x_2)^2-2x_1x_2\\\\&=m^2-2m.\\end{aligned}$$\nSuma czwartych potęg powstaje w ten sam sposób, z sumy kwadratów:\n$$x_1^4+x_2^4=\\left(m^2-2m\\right)^2-2m^2.$$\nIloczyn $4x_1^3x_2^3$ to $4(x_1x_2)^3=4m^3$.\n\n---\n\nWstawiamy wszystko do nierówności:\n$$\\left(m^2-2m\\right)^2-2m^2+4m^3\\ge3.$$\nPo rozwinięciu kwadratu otrzymujemy $m^4-4m^3+4m^2-2m^2+4m^3$. Wyrazy $\\pm4m^3$ się znoszą i nierówność przyjmuje postać\n$$m^4+2m^2-3\\ge0.$$\nTo równanie kwadratowe względem $m^2$: $\\left(m^2-1\\right)\\left(m^2+3\\right)\\ge0$. Drugi czynnik jest dodatni, więc wystarczy $m^2\\ge1$, czyli $m\\le-1$ lub $m\\ge1$.\n\n---\n\nCzęść wspólna z warunkiem wyróżnika to\n$$m\\in(-\\infty,-1]\\cup(4,+\\infty).$$\nWyrazy $\\pm4m^3$ zniknęły nieprzypadkowo: składnik $4x_1^3x_2^3$ został dobrany tak, by nierówność stała się dwukwadratowa. Autorzy zadania przygotowali tę niespodziankę z premedytacją."
   },
   {
    "id": "PR-2026-06-12",
@@ -513,7 +524,8 @@
     "W trójkącie $PQR$ kąt przy $Q$ ma $60^\\circ$, więc ściana boczna jest nachylona pod kątem $60^\\circ$: $H=\\frac{a\\sqrt3}2$."
    ],
    "rozwiazanie": "$V=\\frac13a^2\\cdot\\frac{a\\sqrt3}2=36\\sqrt3\\Rightarrow a=6$. $|PR|=\\frac{a\\sqrt3}4=\\frac{3\\sqrt3}2$, $|QR|=\\frac a4$, $|QS|=a$, więc $\\frac{|MN|}{a}=\\frac34$, $|MN|=\\frac92$. $P=\\frac12\\left(6+\\frac92\\right)\\cdot\\frac{3\\sqrt3}2=\\frac{63\\sqrt3}8$.",
-   "latwosc_est": 0.3
+   "latwosc_est": 0.3,
+   "opowiesc": "Mamy obliczyć pole trapezu, który powstał z przecięcia ostrosłupa płaszczyzną. Najpierw z objętości wyznaczymy krawędź podstawy, ale do tego potrzebujemy wysokości ostrosłupa. Wszystko wyjaśni się w jednym przekroju: przez wierzchołek $S$ i środki krawędzi $AB$ oraz $CD$. W tym przekroju płaszczyzna $\\pi$ jest odcinkiem, który wychodzi ze środka podstawy pod kątem $30^\\circ$ i dochodzi prostopadle do wysokości ściany bocznej. Z tego trójkąta odczytamy kąt nachylenia ściany, wysokość trapezu i długość jego krótszej podstawy.\n\n---\n\nOznaczmy krawędź podstawy przez $a$, środek podstawy przez $O$, środki krawędzi $AB$ i $CD$ przez $E$ i $F$, a punkt przecięcia płaszczyzny $\\pi$ z odcinkiem $SF$ przez $R$. Odcinek $KL$ przechodzi przez $O$ i jest równoległy do $CD$, a odcinek $MN$ przechodzi przez $R$.\n\nPłaszczyzna $\\pi$ jest prostopadła do ściany $CDS$, więc odcinek $OR$ jest prostopadły do $SF$. W trójkącie prostokątnym $ORF$ kąt przy $O$ ma $30^\\circ$, więc kąt przy $F$ ma $60^\\circ$. To kąt nachylenia ściany bocznej do podstawy. Wysokość ostrosłupa jest więc równa\n$$H=\\tfrac a2\\operatorname{tg}60^\\circ=\\frac{a\\sqrt3}{2}.$$\n\n---\n\nZ objętości\n$$\\frac13a^2\\cdot\\frac{a\\sqrt3}{2}=36\\sqrt3,$$\nczyli $a^3=216$ i $a=6$. Przy okazji zauważmy, że wysokość ściany bocznej $|SF|=\\frac{a/2}{\\cos60^\\circ}=a=6$.\n\nW trójkącie $ORF$ przeciwprostokątna to $|OF|=3$, więc\n$$|OR|=3\\cos30^\\circ=\\frac{3\\sqrt3}{2},$$\n$$|RF|=3\\sin30^\\circ=\\frac32.$$\n\n---\n\nOdcinek $OR$ jest prostopadły do $KL$, bo prosta $KL$ jest prostopadła do całego przekroju $SEF$. Odcinek $OR$ jest więc wysokością trapezu $KLMN$.\n\nKrótsza podstawa $MN$ jest równoległa do $CD$, więc trójkąt $SMN$ jest podobny do trójkąta $SCD$ w skali $\\frac{|SR|}{|SF|}$. Ponieważ $|SR|=6-\\frac32=\\frac92$, mamy\n$$|MN|=6\\cdot\\frac{9/2}{6}=\\frac92.$$\n\n---\n\nPole trapezu jest równe\n$$P=\\frac12\\left(6+\\frac92\\right)\\cdot\\frac{3\\sqrt3}{2}=\\frac{63\\sqrt3}{8}.$$\nTrapez $KLMN$ ma pole $\\frac{63\\sqrt3}{8}$.\n\nW rozwiązaniu ukryła się ładna niespodzianka. Przekrój $SEF$ ma podstawę $a$ i ramiona $a$, jest więc trójkątem równobocznym. Kąty $60^\\circ$ i $30^\\circ$ nie pojawiły się przypadkiem."
   },
   {
    "id": "PR-2026-06-13.1",
@@ -549,7 +561,8 @@
     "$B=(0,\\,2-a)$, $A=\\left(\\frac{a-2}{a},\\,0\\right)$; pole to połowa iloczynu przyprostokątnych."
    ],
    "rozwiazanie": "$P=\\frac12\\cdot\\frac{a-2}{a}\\cdot(2-a)=\\frac{-(a-2)^2}{2a}=\\frac{-a^2+4a-4}{2a}$ (przy czym $a<0$).",
-   "latwosc_est": 0.39
+   "latwosc_est": 0.39,
+   "opowiesc": "Mamy wykazać wzór na pole trójkąta $ABC$ w zależności od współczynnika kierunkowego $a$ prostej $AB$. Trójkąt ma kąt prosty w początku układu, więc jego przyprostokątne leżą na osiach. Wystarczy wyznaczyć punkty, w których prosta przechodząca przez $K=(1,2)$ przecina osie, i pomnożyć połówkę jednej odległości przez drugą.\n\n---\n\nProsta o współczynniku kierunkowym $a$ przechodząca przez punkt $K=(1,2)$ ma równanie\n$$y=a(x-1)+2.$$\nDla $x=0$ otrzymujemy $y=2-a$, więc $B=(0,\\,2-a)$. Dla $y=0$ otrzymujemy $x=1-\\frac2a=\\frac{a-2}{a}$, więc $A=\\left(\\frac{a-2}{a},\\,0\\right)$.\n\nObie współrzędne mają być dodatnie. Warunek $2-a>0$ daje $a<2$, a wtedy $a-2<0$, więc ułamek $\\frac{a-2}{a}$ jest dodatni tylko dla $a<0$. Prosta musi więc opadać.\n\n---\n\nPole trójkąta prostokątnego to połowa iloczynu przyprostokątnych:\n$$\\begin{aligned}P(a)&=\\frac12\\cdot\\frac{a-2}{a}\\cdot(2-a)\\\\&=-\\frac{(a-2)^2}{2a}.\\end{aligned}$$\nPo rozwinięciu kwadratu\n$$P(a)=\\frac{-a^2+4a-4}{2a},$$\nco należało wykazać. Dla $a<0$ licznik jest ujemny i mianownik też, więc pole wychodzi dodatnie, tak jak powinno."
   },
   {
    "id": "PR-2026-06-13.2",
@@ -598,7 +611,8 @@
     "$P'(a)=-\\frac12+\\frac2{a^2}$; zbadaj znak w $(-\\infty,0)$."
    ],
    "rozwiazanie": "$P'(a)=\\frac{8-2a^2}{4a^2}<0$ dla $a<-2$ i $>0$ dla $-2<a<0$, więc minimum w $a=-2$ ($P=4$). Prosta: $y=-2(x-1)+2=-2x+4$.",
-   "latwosc_est": 0.43
+   "latwosc_est": 0.43,
+   "opowiesc": "Mamy wskazać prostą przez punkt $K=(1,2)$, która odcina od pierwszej ćwiartki trójkąt o najmniejszym polu. Gdy prosta jest bardzo stroma, trójkąt robi się wysoki i wąski. Gdy prosta jest prawie pozioma, trójkąt jest niski, ale bardzo długi. Najmniejsze pole kryje się gdzieś pomiędzy.\n\nZanim policzymy, pokręćmy prostą wokół punktu $K$. Obserwujmy pole trójkąta i kropki na wykresie poniżej.\n\n@ruch prosta-k\n\nKropki tworzą dolinę z dnem przy $a=-2$, gdzie pole spada do $4$. Potwierdzimy to pochodną.\n\n---\n\nWzór na pole rozdzielamy na trzy prostsze składniki:\n$$P(a)=-\\frac a2+2-\\frac2a.$$\nPochodna jest równa\n$$P'(a)=-\\frac12+\\frac{2}{a^2}=\\frac{4-a^2}{2a^2}.$$\nDla $a<-2$ mamy $a^2>4$, więc pochodna jest ujemna i pole maleje. Dla $-2<a<0$ mamy $a^2<4$, więc pochodna jest dodatnia i pole rośnie. Najmniejsze pole otrzymujemy zatem dla $a=-2$; wynosi ono $P(-2)=1+2+1=4$.\n\n---\n\nProsta o współczynniku kierunkowym $-2$ przechodząca przez $K=(1,2)$ ma równanie $y=-2(x-1)+2$, czyli\n$$y=-2x+4.$$\nTaka prosta zawiera przeciwprostokątną najmniejszego z rozważanych trójkątów.\n\nTen trójkąt ma wierzchołki $A=(2,0)$ i $B=(0,4)$. Punkt $K=(1,2)$ jest dokładnie środkiem przeciwprostokątnej $AB$. To piękna reguła do zapamiętania: prosta przez dany punkt odcina od kąta najmniejszy trójkąt wtedy, gdy ten punkt jest środkiem odciętego odcinka."
   },
   {
    "id": "PR-2026-06-1-B",
