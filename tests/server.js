@@ -32,6 +32,7 @@ class Sheet {
   constructor(ss, name, d, dv) { this.ss = ss; this.name = name; this.d = d || []; this.dv = dv || {}; }
   getName() { return this.name; }
   put(r, c, x) { while (this.d.length < r) this.d.push([]); const row = this.d[r - 1]; while (row.length < c) row.push(''); row[c - 1] = x; }
+  getLastColumn() { return Math.max(0, ...this.d.map(r => { for (let j = (r || []).length; j > 0; j--) if (r[j - 1] !== '' && r[j - 1] !== undefined && r[j - 1] !== null) return j; return 0; })); }
   getLastRow() { for (let i = this.d.length; i > 0; i--) if ((this.d[i - 1] || []).some(v => v !== '' && v !== undefined && v !== null)) return i; return 0; }
   getRange(a, b, c, d) {
     if (typeof a === 'string') { const m = a.match(/^([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?$/); const c1 = colNum(m[1]), r1 = +m[2], c2 = m[3] ? colNum(m[3]) : c1, r2 = m[4] ? +m[4] : r1; return new Range(this, r1, c1, r2 - r1 + 1, c2 - c1 + 1); }
@@ -76,7 +77,7 @@ function makeEnv(fx) {
       remove: k => { delete cache[k]; }, removeAll: ks => ks.forEach(k => delete cache[k]) }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, tryLock() { return true; }, releaseLock() {} }), getDocumentLock: () => ({ waitLock() {}, tryLock() { return true; }, releaseLock() {} }) },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: t => ({ t, setMimeType() { return this; } }) },
-    Utilities: { formatDate: (d, tz, f) => { const p = n => String(n).padStart(2, '0'); return f.replace('yyyy', d.getFullYear()).replace('MM', p(d.getMonth() + 1)).replace('dd', p(d.getDate())).replace('HH', p(d.getHours())).replace('mm', p(d.getMinutes())); } },
+    Utilities: { formatDate: (d, tz, f) => { const p = n => String(n).padStart(2, '0'); return f.replace('yyyy', d.getFullYear()).replace('MM', p(d.getMonth() + 1)).replace('dd', p(d.getDate())).replace('HH', p(d.getHours())).replace('mm', p(d.getMinutes())).replace('ss', p(d.getSeconds())); } },
     Session: { getScriptTimeZone: () => 'Europe/Warsaw' },
     DriveApp: { Access: {}, Permission: {}, getFolderById: () => { throw new Error('brak Dysku w mocku'); }, getFileById: () => { throw new Error('brak'); } },
     UrlFetchApp: { fetch: () => ({ getContentText: () => '{"results":[]}' }) },

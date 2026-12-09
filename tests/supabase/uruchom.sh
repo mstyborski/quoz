@@ -32,3 +32,4 @@ for i in $(seq 1 60); do curl -sf http://localhost:$PORT/exec?action=config >/de
 curl -sf http://localhost:$PORT/exec?action=config >/dev/null || { cat /tmp/quoz_supabase.log; exit 1; }
 if [[ "${1:-}" == serwer ]]; then echo "Serwer: http://localhost:$PORT/matura/  (Ctrl+C kończy)"; wait $SRV; exit; fi
 python3 tests/e2e_matura.py http://localhost:$PORT "${@:2}"
+node tests/supabase/import_test.js http://localhost:$PORT

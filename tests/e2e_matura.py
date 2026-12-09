@@ -13,7 +13,9 @@ KATEX, MARKED = os.environ.get('KATEX'), os.environ.get('MARKED') or 'vendor/mar
 # pomoce.html: najpierw kategoria (górny pasek), potem narzędzie (drugi pasek)
 _GR = [re.findall(r"\['(\w+)','", g) for g in re.findall(r"\['[^']+',\[(.*?)\]\]\]", re.search(r"const GROUPS=\[(.*?)\];\nconst TOOLS", open(os.path.join(os.path.dirname(__file__), '..', 'matura', 'pomoce.html'), encoding='utf8').read(), re.S).group(1))]
 def narz(fr, t):
-    fr.locator(f'header .hr1 [data-g="{next(i for i, g in enumerate(_GR) if t in g)}"]').click(); fr.locator(f'header .hr2 [data-t="{t}"]').click()
+    g = next(i for i, g in enumerate(_GR) if t in g)
+    fr.locator(f'header .hr1 [data-g="{g}"]').click(); fr.locator(f'header .hr1 [data-g="{g}"].on').wait_for()   # przejście do kategorii (zmiana adresu) skończone
+    fr.locator(f'header .hr2 [data-t="{t}"]').click(); fr.locator(f'header .hr2 [data-t="{t}"].on').wait_for()
 
 def api(o):
     r = urllib.request.Request(BASE + '/exec', data=json.dumps(o).encode(), method='POST')

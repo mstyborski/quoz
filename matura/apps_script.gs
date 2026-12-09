@@ -521,6 +521,10 @@ function doPost(e) {
   return doPostApp_(e);
 }
 function doPostApp_(e) {
+  // Po przeniesieniu do bazy QUOZ arkusz jest już tylko raportem: stary serwer niczego nie zapisuje (zapis zginąłby
+  // przy nocnym pobraniu raportu), a strona z nowym adresem prosi o odświeżenie.
+  if (PropertiesService.getScriptProperties().getProperty('QUOZ_PRZENIESIONO'))
+    return json_({ ok: 0, relogin: 1, error: 'Q Matura działa już pod nowym adresem. Odśwież stronę (zamknij i otwórz aplikację ponownie).' });
   try {
     var d = JSON.parse(e.postData.contents), c = cfg_();
     if (d.type === 'login') return json_(login_(d, c));
@@ -542,6 +546,12 @@ function onOpen() {
     .addItem('Kopia zapasowa: zrób teraz', 'backupNowUi')
     .addItem('Kopia zapasowa: włącz co tydzień', 'backupOn')
     .addItem('Kopia zapasowa: wyłącz', 'backupOff')
+    .addSeparator()
+    .addItem('QUOZ: połącz z bazą (adres i tokeny)…', 'quozSetup')
+    .addItem('QUOZ: przenieś dane do bazy', 'quozImport')
+    .addItem('QUOZ: pobierz raport z bazy teraz', 'quozExportUi')
+    .addItem('QUOZ: pobieraj raport co noc', 'quozNightlyOn')
+    .addItem('QUOZ: nie pobieraj raportu co noc', 'quozNightlyOff')
     .addToUi();
 }
 function setup() {
@@ -570,6 +580,73 @@ function addTeacherUi() {
   if (r.getSelectedButton() !== ui.Button.OK || clean_(r.getResponseText(), 60).length < 3) return;
   var res = admin_({ op: 'addTeacher', name: r.getResponseText(), pin: cfg_().pin }, cfg_());
   ui.alert(res.ok ? 'Login: ' + res.login + '\nPIN: ' + res.pin + '\nNauczyciel wchodzi na stronę Q Matura z dopiskiem #admin.' : res.error);
+}
+
+// ---------- przeniesienie do bazy QUOZ (Supabase) ----------
+// Tokeny generuje ten skrypt i trzyma we właściwościach skryptu; właściciel wkleja je raz w Supabase
+// (Edge Functions → Secrets: QUOZ_IMPORT_TOKEN, QUOZ_EXPORT_TOKEN). Dane idą z arkusza prosto do bazy.
+var QZ_SHEETS = [SET, USERS, TCH, ATT, FEEL, EV, POMS, MEET, ANK, OPW];
+function qzToken_() { var a = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', o = ''; for (var i = 0; i < 40; i++) o += a.charAt(Math.floor(Math.random() * a.length)); return o; }
+function quozSetup() {
+  var ui = SpreadsheetApp.getUi(), P = PropertiesService.getScriptProperties();
+  var r = ui.prompt('Adres serwera Q Matury w QUOZ', 'np. https://abcdefgh.supabase.co/functions/v1/qmatura', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  var url = String(r.getResponseText()).trim();
+  if (!/^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/qmatura$/.test(url)) { ui.alert('To nie wygląda na adres serwera Q Matury w Supabase.'); return; }
+  P.setProperty('QUOZ_URL', url);
+  if (!P.getProperty('QUOZ_IMPORT_TOKEN')) P.setProperty('QUOZ_IMPORT_TOKEN', qzToken_());
+  if (!P.getProperty('QUOZ_EXPORT_TOKEN')) P.setProperty('QUOZ_EXPORT_TOKEN', qzToken_());
+  ui.alert('Adres zapisany. Teraz w Supabase: projekt quoz → Edge Functions → Secrets → „Add new secret” i dodaj dwa sekrety:\n\n' +
+    'QUOZ_IMPORT_TOKEN = ' + P.getProperty('QUOZ_IMPORT_TOKEN') + '\n\nQUOZ_EXPORT_TOKEN = ' + P.getProperty('QUOZ_EXPORT_TOKEN') +
+    '\n\nTokenów nie wysyłaj nikomu. Po przeniesieniu danych sekret QUOZ_IMPORT_TOKEN można w Supabase usunąć.');
+}
+function qzCell_(v) { return v instanceof Date ? Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss') : v; }
+function quozSheets_() {
+  var out = {};
+  QZ_SHEETS.forEach(function (n) { var s = sh_(n); if (s && s.getLastRow() >= 1) out[n] = s.getRange(1, 1, s.getLastRow(), s.getLastColumn()).getValues().map(function (r) { return r.map(qzCell_); }); });
+  return out;
+}
+function qzCall_(type, extra) {
+  var P = PropertiesService.getScriptProperties(), url = P.getProperty('QUOZ_URL'), tok = P.getProperty(type === 'import' ? 'QUOZ_IMPORT_TOKEN' : 'QUOZ_EXPORT_TOKEN');
+  if (!url || !tok) throw new Error('Najpierw użyj „QUOZ: połącz z bazą”.');
+  var o = { type: type, token: tok }; for (var k in extra) o[k] = extra[k];
+  var r = UrlFetchApp.fetch(url, { method: 'post', contentType: 'text/plain;charset=utf-8', payload: JSON.stringify(o), muteHttpExceptions: true });
+  var d; try { d = JSON.parse(r.getContentText()); } catch (e) { throw new Error('Serwer odpowiedział nieoczekiwanie (HTTP ' + r.getResponseCode() + ').'); }
+  if (!d.ok) throw new Error(d.error === 'token' ? 'Serwer nie przyjął tokenu. Sprawdź sekrety w Supabase.' : d.error);
+  return d;
+}
+function quozImport() {
+  var ui = SpreadsheetApp.getUi();
+  if (ui.alert('Przenieść dane Q Matury do bazy QUOZ?', 'Po przeniesieniu ten arkusz przestaje przyjmować zapisy uczniów i staje się raportem. ' +
+    'Zrób to tuż przed zmianą adresu serwera w aplikacji.', ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
+  try {
+    backupNow();
+    var d = qzCall_('import', { sheets: quozSheets_() });
+    PropertiesService.getScriptProperties().setProperty('QUOZ_PRZENIESIONO', Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm'));
+    ui.alert('Dane przeniesione (kopia arkusza jest w folderze „Kopie”).\n' + JSON.stringify(d.imported) + '\n\nArkusz nie przyjmuje już zapisów. Raport z bazy pobierzesz z menu QUOZ.');
+  } catch (e) { ui.alert('Przeniesienie nie powiodło się: ' + e.message); }
+}
+// Raport: karty arkusza nadpisane danymi z bazy (bez karty Sterowanie). Tylko po przeniesieniu, żeby nie zatrzeć żywych danych.
+function quozExport() {
+  if (!PropertiesService.getScriptProperties().getProperty('QUOZ_PRZENIESIONO')) throw new Error('Raport pobiera się dopiero po przeniesieniu danych do bazy.');
+  var d = qzCall_('export', {}), ss = SpreadsheetApp.getActive(), n = 0;
+  Object.keys(d.sheets).forEach(function (name) {
+    if (name === SET) return;
+    var rows = d.sheets[name], s = sh_(name) || ss.insertSheet(name), w = Math.max(rows[0].length, s.getLastColumn(), 1);
+    if (s.getLastRow()) s.getRange(1, 1, s.getLastRow(), w).clearContent();
+    rows = rows.map(function (r) { while (r.length < rows[0].length) r.push(''); return r; });
+    s.getRange(1, 1, rows.length, rows[0].length).setValues(qsecRows_(rows)); s.setFrozenRows(1); n += rows.length - 1;
+  });
+  setCfg_('Raport z bazy QUOZ', Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm'));
+  return n;
+}
+function quozExportUi() { try { SpreadsheetApp.getUi().alert('Raport pobrany: ' + quozExport() + ' wierszy.'); } catch (e) { SpreadsheetApp.getUi().alert(e.message); } }
+function quozNightly() { quozExport(); }
+function quozNightlyOff() { var n = 0; ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'quozNightly') { ScriptApp.deleteTrigger(t); n++; } }); SpreadsheetApp.getUi().alert(n ? 'Nocne pobieranie raportu wyłączone.' : 'Nocne pobieranie nie było włączone.'); }
+function quozNightlyOn() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'quozNightly') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('quozNightly').timeBased().everyDays(1).atHour(4).create();
+  SpreadsheetApp.getUi().alert('Raport z bazy będzie pobierany codziennie ok. 4:00.');
 }
 
 // Kopia całego arkusza trafia do podfolderu „Kopie” w folderze, w którym leży arkusz (np. Q/Q Matura/Kopie).

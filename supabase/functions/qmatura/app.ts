@@ -605,7 +605,8 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
       return json({ ok: 0, error: 'unknown action' });
     }
     const body = await req.text();
-    const g = await gate(sql, req, body, M); if (g) return json(g);
+    const big = body.startsWith('{"type":"import"') && body.length <= 20e6;   // import całego arkusza może być większy niż zwykłe żądanie
+    const g = await gate(sql, req, big ? '' : body, M); if (g) return json(g);
     let d: O; try { d = JSON.parse(body); } catch { return json({ ok: 0, error: 'json' }); }
     if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
     const c = await cfg(sql);
