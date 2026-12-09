@@ -361,6 +361,16 @@ with sync_playwright() as p:
     ok('2,011' in fr.locator('#info').inner_text() and 'Cavalier' in fr.locator('main').inner_text(), 'zasada Cavalieriego: równe przekroje π(1 − 0,36) ≈ 2,011')
     fr.locator('header [data-t="kulen"]').click(); fr.locator('#n').evaluate("e=>{e.value=5;e.oninput()}")
     ok('5,2638' in fr.locator('#info').inner_text(), 'kule n-wymiarowe: V₅(1) ≈ 5,2638')
+    fr.locator('header [data-t="fraktale"]').click(); fr.locator('#fm [data-m="koch"]').click(); fr.locator('#n').evaluate("e=>{e.value=2;e.oninput()}")
+    ok('48' in fr.locator('#info').inner_text() and '5,333' in fr.locator('#info').inner_text(), 'fraktale: płatek Kocha po 2 krokach – 48 boków, obwód 3 · (4/3)² ≈ 5,333')
+    fr.locator('#fm [data-m="cantor"]').click(); fr.locator('#n').evaluate("e=>{e.value=2;e.oninput()}")
+    ok('0,4444' in fr.locator('#info').inner_text(), 'fraktale: zbiór Cantora po 2 krokach – długość (2/3)² ≈ 0,4444')
+    fr.locator('#fm [data-m="mandel"]').click(); fr.locator('#c').evaluate("e=>{e.value=0.5;e.oninput()}")
+    ok('nie należy' in fr.locator('#info').inner_text(), 'fraktale: c = 0,5 poza zbiorem Mandelbrota')
+    fr.locator('header [data-t="buffon"]').click(); fr.locator('[data-add="1000"]').click()
+    ok('1000' in fr.locator('#info').inner_text().replace('\u00a0', '').replace(' ', ''), 'liczba π losowo: 1000 rzutów igły')
+    fr.locator('#bm [data-m="mc"]').click(); fr.locator('[data-add="100"]').click(); fr.locator('[data-add="100"]').click()
+    ok('n = 200' in fr.locator('#info').inner_text(), 'liczba π losowo: Monte Carlo, 200 punktów')
     fr.locator('header [data-t="bryly"]').click(); fr.locator('#bk [data-k="stozek"]').click(); ok('trzy razy' in fr.locator('#info').inner_text(), 'bryły: stożek a walec – czynnik ⅓')
     fr.locator('header [data-t="kratka"]').click(); fr.locator('#kd [data-i]').first.wait_for()
     ok(fr.locator('#kd [data-i]').count() == 6 and 'Etap 1 z 6' in fr.locator('#kt').inner_text(), 'wykres w kratce: sinus w sześciu etapach')
@@ -376,7 +386,7 @@ with sync_playwright() as p:
     pg.evaluate("flush()"); pg.wait_for_timeout(1500)
     pr = sheet('Pomoce')[1:]
     ok(any(r[3] >= 2 and r[4] == 'zadanie' and str(r[5]).startswith('P') for r in pr) and not any(r[3] < 2 for r in pr), 'statystyki pomocy: czas na ostatnim narzędziu, źródło „zadanie”, numer zadania; krótkie otwarcia (<2 s) pominięte')
-    pg.evaluate("go('pomoce')"); ok(pg.locator('.ptile').count() == 33, 'zakładka Pomoce: 33 narzędzia')
+    pg.evaluate("go('pomoce')"); ok(pg.locator('.ptile').count() == 35, 'zakładka Pomoce: 35 narzędzi')
     # --- pomiar: Rasch, kalibracja, powtórki, zakładka Metoda (dane syntetyczne w pamięci strony, bez zapisu) ---
     pg.goto(BASE + '/matura/'); pg.wait_for_selector('[data-q="1"]')
     m = pg.evaluate('''()=>{const keep=S.attempts;const ref=REF().slice(0,30);const d=ymd(new Date(Date.now()-3*864e5));
