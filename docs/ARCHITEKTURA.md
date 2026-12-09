@@ -120,6 +120,15 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   zdarzeniami i spotkaniami; kopie zapasowe Supabase znikają po 7 dniach. `wspolne.dziennik_dostepu` zapisuje
   oglądanie raportów, zmiany, usunięcia, import i eksport.
 
+- **Q Test** (`supabase/functions/qtest/`, schemat `qtest`). Adres testu: `…/functions/v1/qtest/<skrót>` (skrót jak
+  w `test/testy.js`; adres domyślny w `QUOZ_API.test`). Stan próby leży w wierszu `qtest.proby` i zmienia się pod
+  blokadą tego wiersza (`select … for update`), jedną próbę na album w terminie pilnuje częściowy indeks unikalny.
+  Arkusz Google zostaje miejscem redagowania i raportem: menu „QUOZ” w `test/apps_script.gs` (od v1.5) jednorazowo
+  przenosi test (karty Próby i Odpowiedzi trafiają do `qtest.archiwum`), potem co minutę publikuje zmiany kart
+  Sterowanie, Pytania i Uczestnicy (`publish`; ze Sterowania tylko wiersze zmienione od ostatniej publikacji, żeby nie
+  nadpisać terminu i kodu ustawionych w panelu) i co 5 minut pobiera raport (`report`: Próby, Odpowiedzi, Wyniki, pola
+  panelu). Obie operacje wymagają sekretu `QTEST_TOKEN`, wspólnego dla wszystkich arkuszy Q Testu właściciela.
+
 ## 5. Model bezpieczeństwa
 
 Strony są publiczne, a wszystkie decyzje zapadają na serwerze. Zasady obowiązujące przy każdej zmianie:

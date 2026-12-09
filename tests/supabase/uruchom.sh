@@ -2,6 +2,7 @@
 # Testy Q Matury na Postgresie (bez Supabase i bez Dockera): lokalny klaster Postgres 16, migracje z supabase/migrations,
 # serwer tests/supabase/serwer.ts (Deno) i ten sam test e2e co dla Apps Script.
 # Użycie: bash tests/supabase/uruchom.sh            (zakłada bazę, uruchamia serwer i tests/e2e_matura.py)
+#         bash tests/supabase/uruchom.sh qtest      (Q Test: e2e_test.py i 65 osób naraz; „qtest serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh serwer     (tylko baza i serwer na porcie 8794, do ręcznego oglądania)
 # Wymagania: Postgres 16 (initdb, pg_ctl), Deno (np. npm i -g deno), Python 3 z Playwright.
 set -euo pipefail
@@ -26,6 +27,17 @@ $P -d quoz_test -c "do \$\$ begin create role anon nologin; exception when dupli
 for f in supabase/migrations/*.sql; do $P -d quoz_test -f "$f"; done
 
 export DATABASE_URL="postgres://postgres@localhost:$PORT_PG/quoz_test"
+if [[ "${1:-}" == qtest ]]; then   # Q Test: serwer na porcie 8795, e2e_test.py i symulacja 65 osób naraz
+  "$DENO" run --allow-net --allow-read --allow-env tests/supabase/serwer_qtest.ts 8795 > /tmp/quoz_qtest.log 2>&1 &
+  SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT
+  for i in $(seq 1 60); do curl -sf http://localhost:8795/exec?action=config >/dev/null && break; sleep 1; done
+  curl -sf http://localhost:8795/exec?action=config >/dev/null || { cat /tmp/quoz_qtest.log; exit 1; }
+  if [[ "${2:-}" == serwer ]]; then echo "Serwer: http://localhost:8795/test/  (Ctrl+C kończy)"; wait $SRV; exit; fi
+  QT_DENO="$DENO" python3 tests/e2e_test.py http://localhost:8795
+  node tests/supabase/obciazenie_qtest.js http://localhost:8795
+  node tests/supabase/qtest_arkusz_test.js http://localhost:8795
+  exit
+fi
 "$DENO" run --allow-net --allow-read --allow-env tests/supabase/serwer.ts $PORT > /tmp/quoz_supabase.log 2>&1 &
 SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT
 for i in $(seq 1 60); do curl -sf http://localhost:$PORT/exec?action=config >/dev/null && break; sleep 1; done

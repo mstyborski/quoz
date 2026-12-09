@@ -11,6 +11,7 @@ SHOTS = sys.argv[2] if len(sys.argv) > 2 else None
 KATEX = os.environ.get('KATEX')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PIN = '1213'
+DENO = os.environ.get('QT_DENO')   # ścieżka do Deno: testy na serwerze Supabase zamiast mocka Apps Script
 
 def api(o, base=None):
     r = urllib.request.Request((base or BASE) + '/exec', data=json.dumps(o).encode(), method='POST')
@@ -76,7 +77,7 @@ ok(r['fin']['pts'] == 20 and r['fin']['max'] == 20 and r['fin']['answered'] == 1
 ok(save(att, 'tokentoken1', [{'i': 0, 'ans': 0}])['fin']['pts'] == 20, 'zmiana po zakończeniu niczego nie zmienia')
 ok(api({'type': 'start', 'alb': '111', 'name': 'Jan Kowalski', 'tok': 'innytelefon1', 'code': code}).get('error') == 'done', 'zakończony test nie startuje ponownie')
 ok(api({'type': 'resume', 'att': att, 'tok': 'zlytoken0000'})['ok'] == 0, 'wznowienie z cudzym tokenem odrzucone')
-ok(not [x for x in sheet('Odpowiedzi')[1:] if x[2] == att], 'żądania uczestnika nie piszą do arkusza (zapis paczkami)')
+if not DENO: ok(not [x for x in sheet('Odpowiedzi')[1:] if x[2] == att], 'żądania uczestnika nie piszą do arkusza (zapis paczkami)')
 host('state')   # panel prowadzącego przenosi oznaczone próby do arkusza
 A = [x for x in sheet('Próby')[1:] if x[1] == att][0]
 ok(A[6] == 20 and A[8] == 2 and A[9] == 4 and A[10] == 'done' and A[11] == '15/15' and A[12] == 'przez uczestnika', 'karta Próby: punkty, wyjścia, odpowiedzi, sposób zakończenia')
@@ -135,9 +136,15 @@ for row in fx['sheets']['Sterowanie']['data']:
     if row[0] == 'Test otwarty do': row[1] = '2099-01-01 00:00'
 tmp = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); json.dump(fx, tmp); tmp.close()
 PORT2 = 8793; B2 = 'http://localhost:%d' % PORT2
-srv = subprocess.Popen(['node', os.path.join(ROOT, 'tests', 'server.js'), str(PORT2)], env=dict(os.environ, GS='test/apps_script.gs', FIX=tmp.name), cwd=ROOT, stdout=subprocess.DEVNULL)
+if DENO:   # serwer Q Testu na Postgresie (tests/supabase/uruchom.sh qtest): osobny test 'czas' w tej samej bazie
+    srv = subprocess.Popen([DENO, 'run', '--allow-net', '--allow-read', '--allow-env', os.path.join(ROOT, 'tests', 'supabase', 'serwer_qtest.ts'), str(PORT2)],
+                           env=dict(os.environ, FIX=tmp.name, KEY='czas'), cwd=ROOT, stdout=subprocess.DEVNULL)
+else:
+    srv = subprocess.Popen(['node', os.path.join(ROOT, 'tests', 'server.js'), str(PORT2)], env=dict(os.environ, GS='test/apps_script.gs', FIX=tmp.name), cwd=ROOT, stdout=subprocess.DEVNULL)
 try:
-    time.sleep(1.2)
+    for _ in range(60):
+        try: urllib.request.urlopen(B2 + '/exec?action=config'); break
+        except Exception: time.sleep(0.5)
     r = api({'type': 'start', 'alb': '444', 'name': 'Adam Wolny', 'tok': 'tokentoken4'}, B2); a4 = r['att']; q0 = r['run']['qs'][0]
     ok(r['run']['left'] <= 2, 'czas testu = suma czasów pytań')
     api({'type': 'save', 'att': a4, 'tok': 'tokentoken4', 'items': [{'i': 0, 'ans': right(q0)}]}, B2)

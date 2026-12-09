@@ -456,6 +456,8 @@ function doPost(e) {
   return doPostApp_(e);
 }
 function doPostApp_(e) {
+  // Po przeniesieniu do bazy QUOZ arkusz jest redaktorem treści i raportem: stary serwer niczego nie zapisuje.
+  if (props_().getProperty('QUOZ_PRZENIESIONO')) return json_({ ok: 0, error: 'Q Test działa już pod nowym adresem. Odśwież stronę.' });
   QMEMO = null; CMEMO = null; LATER = []; ensure_();
   var d; try { d = JSON.parse(e.postData.contents); } catch (x) { return json_({ ok: 0, error: 'json' }); }
   var c = cfg_(), t = d.type, out;
@@ -476,6 +478,11 @@ function onOpen() {
     .addItem('Przygotuj arkusz i ustaw PIN…', 'setup')
     .addItem('Sprawdź pytania', 'checkQuestions')
     .addItem('Odśwież kartę Wyniki', 'refreshResults')
+    .addSeparator()
+    .addItem('QUOZ: połącz z bazą (adres i token)…', 'quozSetup')
+    .addItem('QUOZ: przenieś test do bazy', 'quozImport')
+    .addItem('QUOZ: opublikuj zmiany teraz', 'quozPublishUi')
+    .addItem('QUOZ: pobierz wyniki teraz', 'quozReportUi')
     .addSeparator()
     .addItem('Kopia zapasowa: zrób teraz', 'backupNowUi')
     .addItem('Kopia zapasowa: włącz co tydzień', 'backupOn')
@@ -500,7 +507,104 @@ function checkQuestions() {
     ', łączny czas: ' + Math.floor(sm.time / 60) + ' min ' + (sm.time % 60) + ' s, maksimum: ' + sm.max + ' pkt.' + (warn.length ? '\n\nUwagi:\n' + warn.join('\n') : '') +
     '\n\nWiersz jest pomijany, gdy brak treści, Nr, poprawnej odpowiedzi (A–D) albo wartości liczbowej.');
 }
-function refreshResults() { cdrop_(); flushWrites_(true); props_().deleteProperty('RES_DIRTY'); writeResults_(cfg_()); }
+function refreshResults() { if (props_().getProperty('QUOZ_PRZENIESIONO')) { quozReportUi(); return; } cdrop_(); flushWrites_(true); props_().deleteProperty('RES_DIRTY'); writeResults_(cfg_()); }
+
+// ---------- baza QUOZ (Supabase) ----------
+// Po przeniesieniu test działa na serwerze QUOZ, a ten arkusz zostaje miejscem redagowania i raportem:
+// zmiany w kartach Sterowanie, Pytania i Uczestnicy publikują się same w ciągu minuty (albo od razu z menu),
+// a karty Próby, Odpowiedzi i Wyniki oraz pola panelu (termin, kod, sesja) wracają z bazy co 5 minut.
+// Token QTEST_TOKEN jest wspólny dla wszystkich arkuszy Q Testu właściciela; leży we właściwościach skryptu i w Supabase.
+function qzToken_() { var a = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', o = ''; for (var i = 0; i < 40; i++) o += a.charAt(Math.floor(Math.random() * a.length)); return o; }
+function qzCell_(v) { return v instanceof Date ? Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss') : v; }
+function quozSetup() {
+  var ui = SpreadsheetApp.getUi(), P = props_();
+  var r = ui.prompt('Adres tego testu w QUOZ', 'np. https://abcdefgh.supabase.co/functions/v1/qtest/ariz (na końcu skrót testu: małe litery i cyfry)', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  var url = String(r.getResponseText()).trim();
+  if (!/^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/qtest\/[a-z0-9]{1,20}$/.test(url)) { ui.alert('To nie wygląda na adres testu w QUOZ (…/functions/v1/qtest/<skrót>).'); return; }
+  P.setProperty('QUOZ_URL', url);
+  if (!P.getProperty('QTEST_TOKEN')) {
+    var t = ui.prompt('Token Q Testu', 'Jeśli inny arkusz Q Testu jest już połączony, wklej jego token (menu w tamtym arkuszu pokazuje go przy łączeniu). Zostaw puste, aby utworzyć nowy.', ui.ButtonSet.OK_CANCEL);
+    if (t.getSelectedButton() !== ui.Button.OK) return;
+    var v = String(t.getResponseText()).trim();
+    if (v && v.length < 32) { ui.alert('Token ma co najmniej 32 znaki.'); return; }
+    P.setProperty('QTEST_TOKEN', v || qzToken_());
+    if (!v) { ui.alert('Adres zapisany. Teraz w Supabase: projekt quoz → Edge Functions → Secrets → „Add new secret”:\n\nQTEST_TOKEN = ' + P.getProperty('QTEST_TOKEN') + '\n\nTokenu nie wysyłaj nikomu.'); return; }
+  }
+  ui.alert('Adres zapisany. Token: ' + P.getProperty('QTEST_TOKEN') + '\n(ten sam w Supabase jako sekret QTEST_TOKEN)');
+}
+function qtSter_() { var r = cfgRaw_().c, o = {}; Object.keys(r).forEach(function (k) { o[k] = qzCell_(r[k]); }); return o; }
+function qtRows_(n) { var s = sh_(n); return s && s.getLastRow() ? s.getRange(1, 1, s.getLastRow(), s.getLastColumn()).getValues().map(function (r) { return r.map(qzCell_); }) : []; }
+function qzCall_(type, extra) {
+  var P = props_(), url = P.getProperty('QUOZ_URL'), tok = P.getProperty('QTEST_TOKEN');
+  if (!url || !tok) throw new Error('Najpierw użyj „QUOZ: połącz z bazą”.');
+  var o = { type: type, token: tok }; for (var k in extra) o[k] = extra[k];
+  var r = UrlFetchApp.fetch(url, { method: 'post', contentType: 'text/plain;charset=utf-8', payload: JSON.stringify(o), muteHttpExceptions: true });
+  var d; try { d = JSON.parse(r.getContentText()); } catch (e) { throw new Error('Serwer odpowiedział nieoczekiwanie (HTTP ' + r.getResponseCode() + ').'); }
+  if (!d.ok) throw new Error(d.error === 'token' ? 'Serwer nie przyjął tokenu. Sprawdź sekret QTEST_TOKEN w Supabase.' : d.error);
+  return d;
+}
+// Publikacja: zmienione wiersze Sterowania (względem ostatniej publikacji) oraz całe karty Pytania i Uczestnicy.
+function quozPublish_(full, arch) {
+  var P = props_(), cur = qtSter_(), snap = full ? {} : JSON.parse(P.getProperty('QUOZ_STER') || '{}'), diff = {};
+  Object.keys(cur).forEach(function (k) { if (cur[k] !== snap[k]) diff[k] = cur[k]; });
+  var o = { cfg: diff, qs: qtRows_(QS), users: qtRows_(USERS) }; if (arch) o.arch = arch;
+  var d = qzCall_('publish', o);
+  P.setProperty('QUOZ_STER', JSON.stringify(cur));
+  return d;
+}
+function qtSum_(d) { return 'Pozycji w teście: ' + d.sum.n + ', łączny czas: ' + Math.floor(d.sum.time / 60) + ' min, maksimum: ' + d.sum.max + ' pkt.' + (d.pin ? '' : '\nUwaga: brak PIN-u prowadzącego, panel jest zamknięty.'); }
+// Raport: karty Próby, Odpowiedzi, Wyniki z bazy; pola panelu wracają do Sterowania, o ile nie czekają tu na publikację.
+function quozReport_() {
+  var P = props_(), d = qzCall_('report', { since: P.getProperty('QUOZ_AT') || '' }), n = 0;
+  if (d.same) return -1;
+  var ss = SpreadsheetApp.getActive();
+  [ATT, ANS, RES].forEach(function (name) {
+    var rows = d.sheets[name], s = sh_(name) || ss.insertSheet(name), w = Math.max(rows[0].length, s.getLastColumn(), 1);
+    if (s.getLastRow()) s.getRange(1, 1, s.getLastRow(), w).clearContent();
+    rows = rows.map(function (r) { r = r.slice(0, rows[0].length); while (r.length < rows[0].length) r.push(''); return r; });
+    s.getRange(1, 1, rows.length, rows[0].length).setValues(qsecRows_(rows)); s.setFrozenRows(1); n += rows.length - 1;
+  });
+  var snap = JSON.parse(P.getProperty('QUOZ_STER') || '{}'), cur = qtSter_(), str = function (v) { return v === undefined || v === null ? '' : String(v); }, done = [];
+  Object.keys(d.panel).forEach(function (k) { if (str(cur[k]) === str(snap[k]) && str(cur[k]) !== str(d.panel[k])) { setCfg_(k, d.panel[k]); done.push(k); } });
+  setCfg_('Raport z bazy QUOZ', Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm')); done.push('Raport z bazy QUOZ');
+  var after = qtSter_(); done.forEach(function (k) { snap[k] = after[k]; });
+  P.setProperty('QUOZ_STER', JSON.stringify(snap)); P.setProperty('QUOZ_AT', d.at);
+  return n;
+}
+function quozImport() {
+  var ui = SpreadsheetApp.getUi(), P = props_();
+  if (P.getProperty('QUOZ_PRZENIESIONO')) { ui.alert('Ten test jest już w bazie (od ' + P.getProperty('QUOZ_PRZENIESIONO') + ').'); return; }
+  if (ui.alert('Przenieść test do bazy QUOZ?', 'Zrób to między terminami, gdy nikt nie pisze testu. Potem ten arkusz służy do redagowania pytań i jako raport, a stary adres przestaje przyjmować odpowiedzi.', ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
+  try {
+    flushWrites_(true); backupNow();
+    var d = quozPublish_(true, { 'Próby': qtRows_(ATT), 'Odpowiedzi': qtRows_(ANS) });
+    P.setProperty('QUOZ_PRZENIESIONO', Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm'));
+    P.deleteProperty('QUOZ_AT'); quozTriggers_(); quozReport_();
+    ui.alert('Test przeniesiony (kopia arkusza jest w folderze „Kopie”).\n' + qtSum_(d) + '\n\nZmiany w kartach Sterowanie, Pytania i Uczestnicy publikują się same w ciągu minuty, a wyniki wracają co 5 minut.');
+  } catch (e) { ui.alert('Przeniesienie nie powiodło się: ' + e.message); }
+}
+function quozTriggers_() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (['quozTick', 'quozEdited'].indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('quozEdited').forSpreadsheet(SpreadsheetApp.getActive()).onEdit().create();
+  ScriptApp.newTrigger('quozTick').timeBased().everyMinutes(1).create();
+}
+function quozEdited(e) {
+  try { var n = e && e.range ? e.range.getSheet().getName() : ''; if (n === SET || n === QS || n === USERS) props_().setProperty('QUOZ_BRUD', '1'); } catch (x) {}
+}
+function quozTick() {
+  var P = props_(); if (!P.getProperty('QUOZ_PRZENIESIONO')) return;
+  if (P.getProperty('QUOZ_BRUD')) { P.deleteProperty('QUOZ_BRUD'); try { quozPublish_(false); } catch (e) { P.setProperty('QUOZ_BRUD', '1'); console.error(e); } }
+  if (new Date().getMinutes() % 5 === 0) { try { quozReport_(); } catch (e) { console.error(e); } }
+}
+function quozPublishUi() {
+  try { props_().deleteProperty('QUOZ_BRUD'); SpreadsheetApp.getUi().alert('Opublikowano.\n' + qtSum_(quozPublish_(false))); }
+  catch (e) { props_().setProperty('QUOZ_BRUD', '1'); SpreadsheetApp.getUi().alert(e.message); }
+}
+function quozReportUi() {
+  try { var n = quozReport_(); SpreadsheetApp.getUi().alert(n < 0 ? 'Od ostatniego pobrania nic się nie zmieniło.' : 'Wyniki pobrane: ' + n + ' wierszy.'); }
+  catch (e) { SpreadsheetApp.getUi().alert(e.message); }
+}
 
 // ---------- kopia zapasowa (wspólna dla rodziny QUOZ) ----------
 var BK_KEEP = 8;

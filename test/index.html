@@ -256,7 +256,7 @@ function hostDraw(keep){
  $("hop").onclick=function(){var m=$("hmin").value;ls("hmin",m);hcmd("open",{min:m})};
  $("hcl").onclick=function(){hcmd("close")};
  $("hcd").onclick=function(){hcmd("code")};if($("hcx"))$("hcx").onclick=function(){hcmd("code",{off:1})};
- $("hres").onclick=function(){hcmd("results").then(function(){var e=$("hnet");if(e)e.textContent="Karta Wyniki w arkuszu jest aktualna."})};
+ $("hres").onclick=function(){hcmd("results").then(function(){var e=$("hnet");if(e)e.textContent=(HS&&HS.msg)||"Karta Wyniki w arkuszu jest aktualna."})};
  $("hcsv").onclick=csv;
  $("hnew").onclick=function(){if(confirm("Nowy termin: zaczynamy od pustej listy prób, a test zostaje zamknięty. Dotychczasowe próby i odpowiedzi zostają w arkuszu (karty Próby i Odpowiedzi). Kontynuować?"))hcmd("session")};
  $("hsp").onchange=function(){showP=this.checked;hostDraw(true)};
