@@ -30,6 +30,8 @@ svg.pl{width:100%;height:auto;display:block;background:var(--card);border-radius
 .tk{font-size:11px;fill:var(--mut)}
 .lbl{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 .c1{stroke:var(--acc);stroke-width:3.2;fill:none;stroke-linecap:round}
+.cl2{stroke:var(--ok);stroke-width:3.2;fill:none;stroke-linecap:round} .c2t{color:var(--ok)}
+.rk{stroke:var(--ink);stroke-width:2;fill:none} .par{stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .tg{stroke:var(--ok);stroke-width:2.6;fill:none}
 .c2{stroke:var(--lv4);stroke-width:3.2;fill:none;stroke-linecap:round}
 .gh{stroke:var(--mut);stroke-width:2;stroke-dasharray:6 5;fill:none;opacity:.75}
@@ -299,13 +301,21 @@ function tKartezjusz(){const P=plane({x0:-6,x1:6,y0:-6,y1:6,W:480});const S={p:[
  draw()}
 
 // =================== FUNKCJA LINIOWA ===================
-function tLiniowa(){const P=plane({x0:-8,x1:8,y0:-8,y1:8,W:480});const S={a:1,b:2,gh:true,ch:null};
+function tLiniowa(){const P=plane({x0:-8,x1:8,y0:-8,y1:8,W:480});const S={a:1,b:2,gh:true,ch:null,two:false,a2:-1,b2:-1};
  M.innerHTML=`<div class="card"><h1>Funkcja liniowa y = ax + b</h1><div class="mut">Przesuwaj suwaki i obserwuj, jak współczynnik kierunkowy <b class="ca">a</b> obraca prostą, a wyraz wolny <b class="cb">b</b> przesuwa ją w górę i w dół.</div></div>
  <div class="lay"><div class="card"><div id="pl"></div></div><div class="card">${ctl('a','a',-5,5,0.25,S.a,'ca')}${ctl('b','b',-6,6,0.5,S.b,'cb')}
-  <div class="chips"><label class="chip"><input type="checkbox" id="gh" checked> pokaż y = ax (b = 0)</label><button class="btn sec" id="chb">🎯 Wyzwanie</button></div><div id="chi"></div><div id="info"></div></div></div>`;
+  <div class="chips"><label class="chip"><input type="checkbox" id="gh" checked> pokaż y = ax (b = 0)</label><label class="chip"><input type="checkbox" id="two"> druga prosta</label><button class="btn sec" id="chb">🎯 Wyzwanie</button></div>
+  <div id="twoc" hidden>${ctl('a2','a₂',-5,5,0.25,S.a2,'c2t')}${ctl('b2','b₂',-6,6,0.5,S.b2,'c2t')}</div><div id="chi"></div><div id="info"></div></div></div>`;
  function draw(){const{a,b}=S;let g='';if(S.gh&&b!==0){const xl=Math.min(6.5,6.5/Math.max(1e-9,Math.abs(a)));g+=P.fn(x=>a*x,'gh')+P.txt([xl,a*xl],'y = '+(a?poly([0,a,0]):'0'),-6,a>=0?18:-10,'end','style="fill:var(--mut)"')}
   if(S.ch)S.ch.pts.forEach(p=>g+=P.dot(p,'var(--ok)',7,true));
   g+=P.fn(x=>a*x+b,'c1');
+  const{a2,b2}=S,prost=S.two&&Math.abs(a*a2+1)<1e-9,row=S.two&&Math.abs(a-a2)<1e-9;
+  if(S.two){g+=P.fn(x=>a2*x+b2,'cl2');
+   // kąt prosty w punkcie przecięcia: kwadracik o boku 0,5 jednostki wzdłuż obu prostych
+   if(prost){const x=(b2-b)/(a-a2),q=[x,a*x+b],u=(m,k)=>{const n=Math.hypot(1,m);return[k/n,k*m/n]},s1=u(a,.6),s2=u(a2,.6),pt=v=>`${P.X(v[0])},${P.Y(v[1])}`;
+    if(P.inside(q))g+=`<polyline class="rk" points="${pt([q[0]+s1[0],q[1]+s1[1]])} ${pt([q[0]+s1[0]+s2[0],q[1]+s1[1]+s2[1]])} ${pt([q[0]+s2[0],q[1]+s2[1]])}"/>`+P.dot(q,'var(--ink)',3.5)}
+   // proste równoległe: podwójne strzałki w tym samym kierunku na obu prostych
+   if(row&&Math.abs(b-b2)>1e-9){const deg=-Math.atan(a)*180/Math.PI;[[b,'var(--acc)'],[b2,'var(--ok)']].forEach(([bb,c])=>{const xm=[3,-3,2,-2,0,4,-4].find(x=>{const y=a*x+bb;return y>P.y0+1&&y<P.y1-1&&x>P.x0+1&&x<P.x1-1});if(xm!==undefined)g+=`<g transform="translate(${P.X(xm)},${P.Y(a*xm+bb)}) rotate(${deg})"><path class="par" style="stroke:${c}" d="M-9 -6L-2 0L-9 6M-2 -6L5 0L-2 6"/></g>`})}}
   if(Math.abs(a)>1e-9&&Math.abs(a)<=7){const p0=[0,b],p1=[1,b],p2=[1,b+a];g+=P.seg(p0,p1,'tri')+P.seg(p1,p2,'tri','marker-end="url(#at)"')+`<text class="lbl" x="${P.X(.5)}" y="${P.Y(b)+(a>0?16:-7)}" text-anchor="middle">1</text><text class="lbl" x="${P.X(1)+7}" y="${P.Y(b+a/2)+4}" style="fill:#b0761a;font-weight:700">a = ${F(a)}</text>`}
   g+=P.dot([0,b],'var(--lv4)',6)+P.txt([0,b],`(0, ${F(b)})`,-8,a>0?-8:18,'end');
   if(Math.abs(a)>1e-9){const x0=-b/a;if(x0>=P.x0&&x0<=P.x1)g+=P.dot([x0,0],'var(--acc)',5,true)+P.txt([x0,0],'x₀ = '+F(x0),a>0?-8:8,-9,a>0?'end':'start')}
@@ -316,10 +326,13 @@ function tLiniowa(){const P=plane({x0:-8,x1:8,y0:-8,y1:8,W:480});const S={a:1,b:
    <li><b class="cb">b = ${F(b)}</b>: prosta przecina oś Oy w punkcie (0, ${F(b)}).</li>
    <li>Miejsce zerowe: ${a?`x₀ = −b/a = ${F(-b/a)}`:b?'brak (prosta równoległa do osi Ox)':'każda liczba rzeczywista'}.</li>
    <li>Kąt nachylenia do osi Ox: α ≈ ${F(Math.round((ang<0?ang+180:ang)*10)/10)}°, tg α = a${a<0?' (kąt rozwarty, bo a &lt; 0)':''}.</li></ul>
-   <div class="note">Proste o tym samym <b class="ca">a</b> są <b>równoległe</b> (przerywana prosta y = ax ma ten sam kierunek). Proste prostopadłe: a₁ · a₂ = −1.</div>`;
+   ${S.two?`<div class="fx c2t">y = ${poly([0,a2,b2])||'0'}</div><div class="${prost||row?'okm':'note'}">${prost?`<b>Proste są prostopadłe:</b> ${KX(`a_1\\cdot a_2=${KF(a)}\\cdot ${KF(a2,1)}=-1`)}.`:row?(Math.abs(b-b2)>1e-9?`<b>Proste są równoległe:</b> ${KX(`a_1=a_2=${KF(a)}`)}, a wyrazy wolne są różne.`:'<b>Proste się pokrywają:</b> mają ten sam współczynnik kierunkowy i ten sam wyraz wolny.'):`Iloczyn współczynników kierunkowych: ${KX(`a_1\\cdot a_2=${KF(a)}\\cdot ${KF(a2,1)}=${KF(a*a2)}`)}. Proste przecinają się, ale nie są prostopadłe.`}</div>`:''}
+   <div class="note">Proste o tym samym współczynniku kierunkowym są <b>równoległe</b> (przerywana prosta y = ax ma ten sam kierunek).</div>
+   <div class="note">Proste ${KX('y=a_1x+b_1')} i ${KX('y=a_2x+b_2')} są <b>prostopadłe</b> wtedy i tylko wtedy, gdy ${KX('a_1\\cdot a_2=-1')}.</div>`;
   document.getElementById('info').innerHTML=h;
   if(S.ch){const ok=Math.abs(a-S.ch.a)<1e-9&&Math.abs(b-S.ch.b)<1e-9;document.getElementById('chi').innerHTML=`<div class="${ok?'okm':'note'}">${ok?'✓ Brawo! Prosta przechodzi przez oba punkty.':`Ustaw prostą przechodzącą przez punkty <b>(${F(S.ch.pts[0][0])}, ${F(S.ch.pts[0][1])})</b> i <b>(${F(S.ch.pts[1][0])}, ${F(S.ch.pts[1][1])})</b>.`}</div>`}}
  bindCtl(M,S,draw);document.getElementById('gh').onchange=e=>{S.gh=e.target.checked;draw()};
+ document.getElementById('two').onchange=e=>{S.two=e.target.checked;document.getElementById('twoc').hidden=!S.two;draw()};
  document.getElementById('chb').onclick=()=>{const A=[-2,-1.5,-1,-0.5,0.5,1,1.5,2,3][Math.floor(Math.random()*9)],B=Math.floor(Math.random()*9)-4;const x1=Math.floor(Math.random()*3)-3,x2=x1+(Math.abs(A*2)%1?4:2)+2;S.ch={a:A,b:B,pts:[[x1,A*x1+B],[x2,A*x2+B]].map(([x,y])=>[x,y])};if(S.ch.pts.some(p=>!P.inside(p)))S.ch.pts=[[0,B],[2,B+2*A]];draw()};
  draw()}
 
@@ -918,6 +931,7 @@ function tOczek(){let rows=EPR.gra.map(r=>r.slice()),pr='gra';
  table();draw()}
 
 // =================== GRANICA FUNKCJI (Heine, Cauchy) ===================
+const KF=(v,p)=>{const t=String(Math.round(v*1e4)/1e4).replace('.','{,}');return p&&v<0?`(${t})`:t};
 const KX=(t,d)=>window.katex?katex.renderToString(t,{throwOnError:false,displayMode:!!d}):t;
 const GFUN={
  dziura:{t:'\\frac{x^2-4}{x-2}',a:2,g:4,f:x=>Math.abs(x-2)<1e-12?NaN:(x*x-4)/(x-2),P:{x0:-2,x1:6,y0:-1,y1:7},hole:[2,4],opis:'Funkcja nie jest określona w punkcie 2, a jednak jej wartości zbliżają się do 4: po skróceniu ułamka f(x) = x + 2 dla x ≠ 2.'},
