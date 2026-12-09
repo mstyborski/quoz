@@ -617,7 +617,8 @@
     "$N(3)=8000\\cdot k^3$.",
     "$\\frac{13\\,824}{8000}=1{,}728=1{,}2^3$."
    ],
-   "rozwiazanie": "$k^3=1{,}728$, $k=1{,}2$: co godzinę liczebność rośnie o $20\\%$."
+   "rozwiazanie": "$k^3=1{,}728$, $k=1{,}2$: co godzinę liczebność rośnie o $20\\%$.",
+   "opowiesc": "Mamy obliczyć, o ile procent co godzinę rośnie liczebność populacji. W zależności wykładniczej liczba $k$ mówi, ile razy populacja zwiększa się w ciągu godziny. Wyznaczymy ją z dwóch podanych liczebności, a potem zamienimy na procenty.\n\n---\n\nZ warunków zadania $N_0=8000$ oraz $N(3)=8000\\cdot k^3=13\\,824$. Stąd\n$$k^3=\\frac{13\\,824}{8000}=1{,}728.$$\n\n---\n\nPonieważ $1{,}2^3=1{,}728$, mamy $k=1{,}2$. Co godzinę liczebność mnoży się przez $1{,}2$, czyli rośnie o $0{,}2$ swojej wartości.\n\nOdpowiedź: liczebność populacji wzrastała co godzinę o $20\\%$.\n\n---\n\nLiczbę $1728$ warto rozpoznawać: to $12^3$. Pomaga tu, a także przy każdym zadaniu, w którym pojawia się tuzin tuzinów tuzinów."
   },
   {
    "id": "PR-2025-05-2-B",
@@ -655,7 +656,8 @@
     "Po rozpisaniu: $a^3-3a^2b-9ab^2+27b^3\\gt0$.",
     "Grupuj: $a^2(a-3b)-9b^2(a-3b)$."
    ],
-   "rozwiazanie": "$a^3-3a^2b-9ab^2+27b^3=(a-3b)(a^2-9b^2)=(a-3b)^2(a+3b)\\gt0$, bo $a+3b\\gt0$ i $a\\ne3b$."
+   "rozwiazanie": "$a^3-3a^2b-9ab^2+27b^3=(a-3b)(a^2-9b^2)=(a-3b)^2(a+3b)\\gt0$, bo $a+3b\\gt0$ i $a\\ne3b$.",
+   "opowiesc": "Mamy wykazać nierówność z dwiema dodatnimi zmiennymi. Rozwiniemy sześcian sumy, przeniesiemy wszystko na jedną stronę i rozłożymy wynik na czynniki, których znak łatwo ustalić. Warunek $b\\ne\\frac13a$ podpowiada, że w rozkładzie pojawi się czynnik $a-3b$.\n\n---\n\nZe wzoru na sześcian sumy\n$$(a+3b)^3=a^3+9a^2b+27ab^2+27b^3.$$\nRóżnica lewej i prawej strony nierówności wynosi więc\n$$a^3-3a^2b-9ab^2+27b^3.$$\n\n---\n\nGrupujemy wyrazy parami:\n$$\\begin{aligned}&a^2(a-3b)-9b^2(a-3b)\\\\&\\quad=(a-3b)\\left(a^2-9b^2\\right)\\\\&\\quad=(a-3b)^2(a+3b).\\end{aligned}$$\n\n---\n\nCzynnik $(a-3b)^2$ jest dodatni, bo $a\\ne3b$, a czynnik $a+3b$ jest dodatni, bo obie liczby są dodatnie. Różnica jest więc dodatnia, co oznacza, że $(a+3b)^3\\gt12a^2b+36ab^2$, co należało wykazać.\n\n---\n\nDla $a=3b$ obie strony są równe, na przykład dla $a=3$, $b=1$ mamy $216=108+108$. Wykluczenie tego przypadku w treści jest więc konieczne."
   },
   {
    "id": "PR-2025-05-3-B",
@@ -693,7 +695,8 @@
     "$\\frac{P_{ABD}}{P_{ADC}}=\\frac{\\sin(60^\\circ-\\alpha)}{\\sin\\alpha}$.",
     "Wyznacz $\\operatorname{ctg}\\alpha$ i rozpoznaj kąt: $\\operatorname{ctg}15^\\circ=2+\\sqrt3$."
    ],
-   "rozwiazanie": "$\\frac{\\sqrt3}2\\operatorname{ctg}\\alpha=\\sqrt3+\\frac32$, $\\operatorname{ctg}\\alpha=2+\\sqrt3$, $\\alpha=15^\\circ$."
+   "rozwiazanie": "$\\frac{\\sqrt3}2\\operatorname{ctg}\\alpha=\\sqrt3+\\frac32$, $\\operatorname{ctg}\\alpha=2+\\sqrt3$, $\\alpha=15^\\circ$.",
+   "opowiesc": "Mamy obliczyć kąt $DAC$, wiedząc, w jakim stosunku dzielą pole trójkąta równobocznego trójkąty $ABD$ i $ADC$. Oznaczymy szukany kąt przez $\\alpha$; wtedy kąt $BAD$ ma miarę $60^\\circ-\\alpha$. Oba trójkąty mają wspólny bok $AD$, a boki $AB$ i $AC$ są równe, więc stosunek ich pól to stosunek sinusów kątów przy wierzchołku $A$.\n\n---\n\nZe wzoru na pole trójkąta przez dwa boki i kąt między nimi:\n$$\\begin{aligned}\\frac{P_{ABD}}{P_{ADC}}&=\\frac{\\frac12|AB|\\,|AD|\\sin(60^\\circ-\\alpha)}{\\frac12|AC|\\,|AD|\\sin\\alpha}\\\\&=\\frac{\\sin(60^\\circ-\\alpha)}{\\sin\\alpha}.\\end{aligned}$$\n\n---\n\nRozwijamy sinus różnicy i dzielimy przez $\\sin\\alpha$:\n$$\\frac{\\sqrt3}2\\operatorname{ctg}\\alpha-\\frac12=\\sqrt3+1,$$\nczyli\n$$\\operatorname{ctg}\\alpha=2+\\sqrt3.$$\n\n---\n\nCotangens kąta $15^\\circ$ jest równy właśnie $2+\\sqrt3$. Kąt $\\alpha$ jest ostry, bo leży wewnątrz kąta $60^\\circ$, więc $\\alpha=15^\\circ$.\n\nOdpowiedź: kąt $DAC$ ma miarę $15^\\circ$.\n\n---\n\nWartość $\\operatorname{ctg}15^\\circ=2+\\sqrt3$ można sprawdzić ze wzoru na tangens różnicy: $\\operatorname{tg}15^\\circ=\\operatorname{tg}(45^\\circ-30^\\circ)=2-\\sqrt3$, a $(2-\\sqrt3)(2+\\sqrt3)=1$."
   },
   {
    "id": "PR-2025-05-4-B",
@@ -731,7 +734,8 @@
     "$|B|$: miejsca dwóch piątek i dowolne (nie-piątki) na pozostałych trzech miejscach.",
     "Od $|B|$ odejmij wyniki bez szóstki."
    ],
-   "rozwiazanie": "$|B|=10\\cdot125=1250$, $|A\\cap B|=10(125-64)=610$, $P=\\frac{610}{1250}=\\frac{61}{125}$."
+   "rozwiazanie": "$|B|=10\\cdot125=1250$, $|A\\cap B|=10(125-64)=610$, $P=\\frac{610}{1250}=\\frac{61}{125}$.",
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo warunkowe: wiemy, że piątka wypadła dokładnie dwa razy, i pytamy o szansę na co najmniej jedną szóstkę. Ograniczymy się do wyników, w których są dokładnie dwie piątki, i wśród nich policzymy te z szóstką.\n\n---\n\nZdarzenie $B$: dokładnie dwie piątki. Rzuty z piątkami wybieramy na $\\binom52=10$ sposobów, a w każdym z pozostałych trzech rzutów może wypaść jedna z pięciu innych liczb:\n$$|B|=10\\cdot5^3=1250.$$\n\n---\n\nZdarzenie $A\\cap B$: dokładnie dwie piątki i co najmniej jedna szóstka. W trzech pozostałych rzutach odejmujemy od wszystkich możliwości te bez szóstki, w których wypadają tylko liczby $1$, $2$, $3$, $4$:\n$$\\begin{aligned}|A\\cap B|&=10\\left(5^3-4^3\\right)\\\\&=10\\cdot61=610.\\end{aligned}$$\n\n---\n\nZatem\n$$P(A\\,|\\,B)=\\frac{610}{1250}=\\frac{61}{125}.$$\n\nOdpowiedź: szukane prawdopodobieństwo wynosi $\\frac{61}{125}$.\n\n---\n\nWynik nie zależy od tego, w których rzutach padły piątki. Liczy się tylko to, że w trzech wolnych rzutach mamy do wyboru pięć wyników, z czego jeden to szóstka."
   },
   {
    "id": "PR-2025-05-5-B",
@@ -773,7 +777,8 @@
     "Punkty podziału: $-2$ i $1$.",
     "W każdym przedziale weź część wspólną rozwiązania z przedziałem."
    ],
-   "rozwiazanie": "$x\\lt-2$: $2x+7\\lt-4$, $x\\lt-\\frac{11}2$. $-2\\le x\\lt1$: $-4x-5\\lt-4$, $x\\gt-\\frac14$. $x\\ge1$: $-2x-7\\lt-4$, $x\\gt-\\frac32$ – cały przedział."
+   "rozwiazanie": "$x\\lt-2$: $2x+7\\lt-4$, $x\\lt-\\frac{11}2$. $-2\\le x\\lt1$: $-4x-5\\lt-4$, $x\\gt-\\frac14$. $x\\ge1$: $-2x-7\\lt-4$, $x\\gt-\\frac32$ – cały przedział.",
+   "opowiesc": "Mamy rozwiązać nierówność z dwiema wartościami bezwzględnymi. Punkty $1$ i $-2$, w których wyrażenia pod modułami zmieniają znak, dzielą oś liczbową na trzy przedziały. W każdym z nich opuścimy wartości bezwzględne i rozwiążemy zwykłą nierówność liniową.\n\n---\n\nDla $x\\lt-2$ oba wyrażenia są ujemne:\n$$\\begin{aligned}&(1-x)+3(x+2)\\lt-4\\\\&\\iff2x+7\\lt-4,\\end{aligned}$$\nczyli $x\\lt-\\frac{11}2$. Ten wynik mieści się w przedziale $x\\lt-2$.\n\n---\n\nDla $-2\\le x\\lt1$ pierwsze wyrażenie jest ujemne, drugie nieujemne:\n$$\\begin{aligned}&(1-x)-3(x+2)\\lt-4\\\\&\\iff-4x-5\\lt-4,\\end{aligned}$$\nczyli $x\\gt-\\frac14$. W tym przedziale daje to $-\\frac14\\lt x\\lt1$.\n\n---\n\nDla $x\\ge1$ oba wyrażenia są nieujemne:\n$$\\begin{aligned}&(x-1)-3(x+2)\\lt-4\\\\&\\iff-2x-7\\lt-4,\\end{aligned}$$\nczyli $x\\gt-\\frac32$. Ten warunek spełniają wszystkie $x\\ge1$.\n\n---\n\nŁączymy wyniki z trzech przedziałów.\n\nOdpowiedź: $x\\in\\left(-\\infty,-\\frac{11}2\\right)\\cup\\left(-\\frac14,\\infty\\right)$."
   },
   {
    "id": "PR-2025-05-6-B",
@@ -815,7 +820,8 @@
     "Podstaw $a_3=10-a_1$.",
     "Odrzuć przypadki z $|q|\\ge1$."
    ],
-   "rozwiazanie": "$a_1^2-10a_1+9=0$, $a_1\\in\\{1,9\\}$. Dla $a_1=1$: $q=\\pm3$ – ciąg rozbieżny. Dla $a_1=9$: $q=\\pm\\frac13$, $S=\\frac{9}{2/3}=\\frac{27}2$ lub $S=\\frac9{4/3}=\\frac{27}4$."
+   "rozwiazanie": "$a_1^2-10a_1+9=0$, $a_1\\in\\{1,9\\}$. Dla $a_1=1$: $q=\\pm3$ – ciąg rozbieżny. Dla $a_1=9$: $q=\\pm\\frac13$, $S=\\frac{9}{2/3}=\\frac{27}2$ lub $S=\\frac9{4/3}=\\frac{27}4$.",
+   "opowiesc": "Mamy obliczyć sumę wszystkich wyrazów zbieżnego ciągu geometrycznego. Z dwóch warunków wyznaczymy $a_1$ i $a_3$, potem iloraz, a na końcu wybierzemy przypadki, w których ciąg jest zbieżny.\n\n---\n\nZ tożsamości $(a_1+a_3)^2=a_1^2+a_3^2+2a_1a_3$ mamy $100=82+2a_1a_3$, czyli $a_1a_3=9$. Liczby $a_1$ i $a_3$ mają sumę $10$ i iloczyn $9$, więc są pierwiastkami równania\n$$t^2-10t+9=0,$$\nczyli są równe $1$ i $9$ w pewnej kolejności.\n\n---\n\nJeśli $a_1=1$ i $a_3=9$, to $q^2=9$ i $|q|=3$. Ciąg jest rozbieżny i ten przypadek odrzucamy.\n\nJeśli $a_1=9$ i $a_3=1$, to $q^2=\\frac19$, czyli $q=\\frac13$ lub $q=-\\frac13$. W obu przypadkach $|q|\\lt1$.\n\n---\n\nDla $q=\\frac13$:\n$$S=\\frac9{1-\\frac13}=\\frac{27}2.$$\nDla $q=-\\frac13$:\n$$S=\\frac9{1+\\frac13}=\\frac{27}4.$$\n\nOdpowiedź: suma wszystkich wyrazów ciągu jest równa $\\frac{27}2$ lub $\\frac{27}4$.\n\n---\n\nPolecenie „rozważ wszystkie przypadki” jest uczciwym ostrzeżeniem. Znak ilorazu nie wpływa na $a_1$ ani $a_3$, ale zmienia sumę o połowę."
   },
   {
    "id": "PR-2025-05-7-B",
@@ -857,7 +863,8 @@
     "$|EF|=\\frac{a+b}{2}$, oba trapezy mają wysokość $\\frac h2$.",
     "$\\frac{d+b}{a+d}=\\frac35$ – podstaw $d$ i uprość."
    ],
-   "rozwiazanie": "$\\frac{\\frac{a+b}2+b}{a+\\frac{a+b}2}=\\frac{a+3b}{3a+b}=\\frac35\\Rightarrow5a+15b=9a+3b\\Rightarrow a=3b$."
+   "rozwiazanie": "$\\frac{\\frac{a+b}2+b}{a+\\frac{a+b}2}=\\frac{a+3b}{3a+b}=\\frac35\\Rightarrow5a+15b=9a+3b\\Rightarrow a=3b$.",
+   "opowiesc": "Mamy wykazać, że stosunek podstaw trapezu wynosi $\\frac13$. Odcinek łączący środki ramion dzieli trapez na dwa mniejsze trapezy o tej samej wysokości. Długość tego odcinka to średnia arytmetyczna podstaw. Zapiszemy stosunek pól i rozwiążemy otrzymane równanie.\n\n---\n\nOznaczmy $|AB|=a$, $|CD|=b$ i wysokość trapezu przez $h$. Odcinek $EF$ ma długość $\\frac{a+b}2$, a oba małe trapezy mają wysokość $\\frac h2$.\n\n---\n\nPola trapezów mają wspólny czynnik $\\frac12\\cdot\\frac h2$, który się skraca:\n$$\\frac{P_{EFCD}}{P_{ABFE}}=\\frac{\\frac{a+b}2+b}{a+\\frac{a+b}2}=\\frac{a+3b}{3a+b}.$$\n\n---\n\nZ warunku zadania $\\frac{a+3b}{3a+b}=\\frac35$, czyli $5a+15b=9a+3b$. Stąd $12b=4a$, czyli $a=3b$, a więc\n$$\\frac{|CD|}{|AB|}=\\frac13,$$\nco należało wykazać.\n\n---\n\nStosunek pól nie zależy od wysokości trapezu ani od kształtu ramion. Liczą się wyłącznie podstawy."
   },
   {
    "id": "PR-2025-05-8-B",
@@ -904,7 +911,8 @@
     "Odejmij równania okręgów: prosta $AB$ ma równanie $y=3x-5$.",
     "$M-A=3(M-B)$, więc $M=\\frac{3B-A}{2}$."
    ],
-   "rozwiazanie": "$y=3x-5$ w $\\mathcal O_1$: $(x-2)^2+(3x-6)^2=10\\Rightarrow(x-2)^2=1$, $x=3$ lub $x=1$. $A=(3,4)$, $B=(1,-2)$, $M=\\frac{3B-A}2=(0,-5)$."
+   "rozwiazanie": "$y=3x-5$ w $\\mathcal O_1$: $(x-2)^2+(3x-6)^2=10\\Rightarrow(x-2)^2=1$, $x=3$ lub $x=1$. $A=(3,4)$, $B=(1,-2)$, $M=\\frac{3B-A}2=(0,-5)$.",
+   "opowiesc": "Mamy wyznaczyć punkty przecięcia dwóch okręgów i punkt $M$ określony równością wektorów. Odejmując równania okręgów, otrzymamy równanie prostej $AB$. Wstawimy je do jednego z równań okręgów i znajdziemy punkty $A$ i $B$. Punkt $M$ wyznaczymy z zależności wektorowej.\n\n---\n\nPo rozwinięciu równania okręgów mają postać\n$$x^2+y^2-4x-2y-5=0,$$\n$$x^2+y^2+2x-4y-15=0.$$\nOdejmujemy drugie od pierwszego: $-6x+2y+10=0$, czyli $y=3x-5$.\n\n---\n\nWstawiamy to do równania $\\mathcal O_1$:\n$$(x-2)^2+(3x-6)^2=10,$$\nczyli $10(x-2)^2=10$. Stąd $x=3$ lub $x=1$. Punkty przecięcia to $(3,4)$ i $(1,-2)$. Punkt $A$ ma drugą współrzędną dodatnią, więc $A=(3,4)$ i $B=(1,-2)$.\n\n---\n\nZ warunku $\\overrightarrow{AM}=3\\overrightarrow{BM}$ mamy $M-A=3M-3B$, czyli\n$$\\begin{aligned}M&=\\frac{3B-A}2=\\left(\\frac{3-3}2,\\ \\frac{-6-4}2\\right)\\\\&=(0,-5).\\end{aligned}$$\n\nOdpowiedź: $A=(3,4)$, $B=(1,-2)$, $M=(0,-5)$.\n\n---\n\nPunkt $M$ leży na prostej $AB$ za punktem $B$: jest od $A$ trzy razy dalej niż od $B$. Rzeczywiście, $0=3\\cdot0-5+5$, czyli $M$ spełnia równanie $y=3x-5$."
   },
   {
    "id": "PR-2025-05-9-B",
@@ -950,7 +958,8 @@
     "$\\cos^2x-\\sin^2x=\\cos2x$.",
     "Gdy $\\cos2x=0$, to $\\sin2x=\\pm1$ i równość nie zachodzi – można dzielić."
    ],
-   "rozwiazanie": "$\\cos2x=\\sqrt3\\sin2x\\Rightarrow\\operatorname{tg}2x=\\frac{\\sqrt3}3$, $2x=\\frac\\pi6+k\\pi$, $x=\\frac\\pi{12}+\\frac{k\\pi}2$; w $[-\\pi,\\pi]$: $k=-2,-1,0,1$."
+   "rozwiazanie": "$\\cos2x=\\sqrt3\\sin2x\\Rightarrow\\operatorname{tg}2x=\\frac{\\sqrt3}3$, $2x=\\frac\\pi6+k\\pi$, $x=\\frac\\pi{12}+\\frac{k\\pi}2$; w $[-\\pi,\\pi]$: $k=-2,-1,0,1$.",
+   "opowiesc": "Mamy rozwiązać równanie trygonometryczne w przedziale $[-\\pi,\\pi]$. Różnica $\\cos^2x-\\sin^2x$ to cosinus podwojonego kąta, więc całe równanie da się zapisać przez kąt $2x$. Otrzymamy równanie z tangensem, a potem wybierzemy rozwiązania z przedziału.\n\n---\n\nPonieważ $\\cos^2x-\\sin^2x=\\cos2x$, równanie przyjmuje postać\n$$\\cos2x=\\sqrt3\\sin2x.$$\nGdyby $\\cos2x=0$, to $\\sin2x$ też musiałby być zerem, a to niemożliwe. Możemy więc podzielić przez $\\cos2x$:\n$$\\operatorname{tg}2x=\\frac{\\sqrt3}3.$$\n\n---\n\nStąd $2x=\\frac\\pi6+k\\pi$, czyli\n$$x=\\frac\\pi{12}+\\frac{k\\pi}2,\\quad k\\in\\mathbb Z.$$\n\n---\n\nW przedziale $[-\\pi,\\pi]$ leżą rozwiązania dla $k=-2,-1,0,1$.\n\nOdpowiedź: $x\\in\\left\\{-\\frac{11\\pi}{12},\\ -\\frac{5\\pi}{12},\\ \\frac\\pi{12},\\ \\frac{7\\pi}{12}\\right\\}$.\n\n---\n\nRozwiązania są oddalone od siebie o $\\frac\\pi2$, czyli o ćwierć okresu. Przedział długości $2\\pi$ mieści ich dokładnie cztery."
   },
   {
    "id": "PR-2025-05-10-B",
@@ -997,7 +1006,8 @@
     "Kąt między ścianami to kąt $BED$, $BE\\perp SC$, $DE\\perp SC$.",
     "Wykaż, że $\\cos\\beta=-\\frac{a^2}{|SB|^2}$: z tego $|SB|=13$, a $|SA|=\\sqrt{169-25}$."
    ],
-   "rozwiazanie": "$|BE|=\\frac{a\\cdot|SB|}{|SC|}$, $\\cos\\beta=1-\\frac{a^2}{|BE|^2}=1-\\frac{|SC|^2}{|SB|^2}=-\\frac{a^2}{|SB|^2}$, więc $|SB|=13$, $|SA|=12$. $P_b=2\\cdot\\frac12\\cdot5\\cdot12+2\\cdot\\frac12\\cdot5\\cdot13=125$."
+   "rozwiazanie": "$|BE|=\\frac{a\\cdot|SB|}{|SC|}$, $\\cos\\beta=1-\\frac{a^2}{|BE|^2}=1-\\frac{|SC|^2}{|SB|^2}=-\\frac{a^2}{|SB|^2}$, więc $|SB|=13$, $|SA|=12$. $P_b=2\\cdot\\frac12\\cdot5\\cdot12+2\\cdot\\frac12\\cdot5\\cdot13=125$.",
+   "opowiesc": "Mamy obliczyć pole powierzchni bocznej ostrosłupa, w którym krawędź $SA$ jest wysokością. Brakuje nam tylko długości tej krawędzi, a wyznaczymy ją z cosinusa kąta między ścianami $CDS$ i $BCS$. Ten kąt mierzymy w płaszczyźnie prostopadłej do krawędzi $SC$, prowadząc na nią wysokości z wierzchołków $B$ i $D$.\n\n---\n\nKrawędź $BC$ jest prostopadła do $AB$ i do $SA$, więc trójkąt $SBC$ jest prostokątny z kątem prostym przy $B$. Wysokość opuszczona z $B$ na $SC$ ma długość\n$$|BE|=\\frac{|SB|\\cdot|BC|}{|SC|}.$$\nZ symetrii względem płaszczyzny $SAC$ wysokość z $D$ ma tę samą długość i pada w ten sam punkt $E$.\n\n---\n\nZ twierdzenia cosinusów w trójkącie $BED$, gdzie $|BD|^2=2a^2$, a $a=5$:\n$$\\cos\\beta=1-\\frac{a^2}{|BE|^2}=1-\\frac{|SC|^2}{|SB|^2}.$$\nPonieważ $|SC|^2=|SB|^2+a^2$, otrzymujemy\n$$\\cos\\beta=-\\frac{a^2}{|SB|^2}=-\\frac{25}{|SB|^2}.$$\nZ warunku zadania $|SB|^2=169$, czyli $|SB|=13$, a $|SA|=\\sqrt{169-25}=12$.\n\n---\n\nŚciany $SAB$ i $SAD$ to trójkąty prostokątne o przyprostokątnych $5$ i $12$. Ściany $SBC$ i $SCD$ to trójkąty prostokątne o przyprostokątnych $5$ i $13$. Pole powierzchni bocznej:\n$$\\begin{aligned}P_b&=2\\cdot\\tfrac12\\cdot5\\cdot12+2\\cdot\\tfrac12\\cdot5\\cdot13\\\\&=60+65.\\end{aligned}$$\n\nOdpowiedź: pole powierzchni bocznej ostrosłupa jest równe $125$.\n\n---\n\nTrójkąt $5$, $12$, $13$ ukrył się w tej bryle dwukrotnie: raz jako ściana $SAB$, a raz w liczbie $169$ z treści zadania."
   },
   {
    "id": "PR-2025-05-11-B",
@@ -1048,7 +1058,8 @@
     "$\\Delta=20(m+3)(m-1)$, $x_1x_2=\\frac{m-6}{-(m+4)}$.",
     "$(x_1-x_2)^2=\\frac{\\Delta}{(m+4)^2}$."
    ],
-   "rozwiazanie": "$\\Delta\\gt0\\iff m\\lt-3\\vee m\\gt1$; $\\frac{6-m}{m+4}\\gt0\\iff m\\in(-4,6)$; $(m+3)(m-1)\\le9(m+4)^2\\iff8m^2+70m+147\\ge0\\iff m\\le-\\frac{21}4\\vee m\\ge-\\frac72$. Część wspólna: $\\left[-\\frac72,-3\\right)\\cup(1,6)$."
+   "rozwiazanie": "$\\Delta\\gt0\\iff m\\lt-3\\vee m\\gt1$; $\\frac{6-m}{m+4}\\gt0\\iff m\\in(-4,6)$; $(m+3)(m-1)\\le9(m+4)^2\\iff8m^2+70m+147\\ge0\\iff m\\le-\\frac{21}4\\vee m\\ge-\\frac72$. Część wspólna: $\\left[-\\frac72,-3\\right)\\cup(1,6)$.",
+   "opowiesc": "Mamy wyznaczyć wartości parametru $m$, dla których funkcja kwadratowa ma dwa miejsca zerowe tego samego znaku, a kwadrat ich różnicy nie przekracza $180$. Zapiszemy trzy warunki: dodatni wyróżnik, dodatni iloczyn pierwiastków i nierówność dla $(x_1-x_2)^2$. Tę ostatnią wyrazimy przez wyróżnik, bo $(x_1-x_2)^2=\\frac{\\Delta}{a^2}$.\n\n---\n\nWyróżnik:\n$$\\begin{aligned}\\Delta&=4(2m+3)^2+4(m+4)(m-6)\\\\&=20\\left(m^2+2m-3\\right)\\\\&=20(m+3)(m-1).\\end{aligned}$$\nJest dodatni dla $m\\lt-3$ lub $m\\gt1$.\n\n---\n\nIloczyn pierwiastków ze wzorów Viète’a [czyt. wieta]:\n$$x_1x_2=\\frac{m-6}{-(m+4)}=\\frac{6-m}{m+4}.$$\nJest dodatni dla $m\\in(-4,6)$.\n\n---\n\nWarunek na różnicę pierwiastków:\n$$\\frac{20(m+3)(m-1)}{(m+4)^2}\\le180.$$\nMnożymy przez dodatnie $(m+4)^2$ i dzielimy przez $20$:\n$$(m+3)(m-1)\\le9(m+4)^2,$$\nco po uporządkowaniu daje $8m^2+70m+147\\ge0$. Pierwiastki tego trójmianu to $-\\frac{21}4$ i $-\\frac72$, więc warunek zachodzi dla $m\\le-\\frac{21}4$ lub $m\\ge-\\frac72$.\n\n---\n\nZbieramy warunki. Z przedziału $(-4,6)$ wyróżnik zostawia $(-4,-3)\\cup(1,6)$, a trzeci warunek usuwa z tego zbioru liczby mniejsze od $-\\frac72$.\n\nOdpowiedź: $m\\in\\left[-\\frac72,-3\\right)\\cup(1,6)$.\n\n---\n\nLiczba $-\\frac{21}4$ okazała się zbędna, bo leży poza przedziałem $(-4,6)$. Tak bywa z warunkami: niektóre wykonują całą pracę, a inne tylko potwierdzają to, co już wiemy."
   },
   {
    "id": "PR-2025-05-12.1-B",
@@ -1083,7 +1094,8 @@
     "Odległość $6$ to wysokość trójkąta prostokątnego o przyprostokątnych $r$ i $h$.",
     "Pole liczone dwoma sposobami: $rh=6\\sqrt{r^2+h^2}$."
    ],
-   "rozwiazanie": "$r^2h^2=36(r^2+h^2)\\Rightarrow r^2=\\frac{36h^2}{h^2-36}$, $V=\\frac13\\pi r^2h$."
+   "rozwiazanie": "$r^2h^2=36(r^2+h^2)\\Rightarrow r^2=\\frac{36h^2}{h^2-36}$, $V=\\frac13\\pi r^2h$.",
+   "opowiesc": "Mamy wykazać wzór na objętość stożka, w którym środek podstawy jest odległy od tworzącej o $6$. W przekroju osiowym ta odległość to wysokość trójkąta prostokątnego o przyprostokątnych $r$ i $h$, opuszczona na przeciwprostokątną. Zapiszemy pole tego trójkąta na dwa sposoby i wyrazimy $r^2$ przez $h$.\n\n---\n\nTrójkąt prostokątny o przyprostokątnych $r$, $h$ i przeciwprostokątnej $l=\\sqrt{r^2+h^2}$ ma pole $\\frac12rh$, a także $\\frac12\\cdot l\\cdot6$. Stąd $rh=6l$, a po podniesieniu do kwadratu\n$$r^2h^2=36\\left(r^2+h^2\\right).$$\n\n---\n\nGrupujemy wyrazy z $r^2$:\n$$r^2\\left(h^2-36\\right)=36h^2,$$\na ponieważ $h\\gt6$, możemy podzielić:\n$$r^2=\\frac{36h^2}{h^2-36}.$$\n\n---\n\nObjętość stożka:\n$$V(h)=\\frac13\\pi r^2h=\\frac\\pi3\\cdot\\frac{36h^3}{h^2-36},$$\nco należało wykazać."
   },
   {
    "id": "PR-2025-05-12.2-B",
@@ -1131,7 +1143,8 @@
     "Licznik pochodnej: $36h^2(h^2-108)$.",
     "Znak pochodnej zmienia się w $h=6\\sqrt3$ z ujemnego na dodatni."
    ],
-   "rozwiazanie": "$V'(h)=\\frac\\pi3\\cdot\\frac{36h^2(h^2-108)}{(h^2-36)^2}$; minimum $V(6\\sqrt3)=\\frac\\pi3\\cdot\\frac{36\\cdot648\\sqrt3}{72}=108\\sqrt3\\pi$."
+   "rozwiazanie": "$V'(h)=\\frac\\pi3\\cdot\\frac{36h^2(h^2-108)}{(h^2-36)^2}$; minimum $V(6\\sqrt3)=\\frac\\pi3\\cdot\\frac{36\\cdot648\\sqrt3}{72}=108\\sqrt3\\pi$.",
+   "opowiesc": "Mamy znaleźć wysokość stożka o najmniejszej objętości. Obliczymy pochodną, znajdziemy jej miejsce zerowe w przedziale $(6,\\infty)$ i zbadamy znak.\n\n---\n\nZe wzoru na pochodną ilorazu:\n$$\\begin{aligned}V'(h)&=\\frac\\pi3\\cdot\\frac{108h^2\\left(h^2-36\\right)-72h^4}{\\left(h^2-36\\right)^2}\\\\&=\\frac{12\\pi h^2\\left(h^2-108\\right)}{\\left(h^2-36\\right)^2}.\\end{aligned}$$\n\n---\n\nPochodna zeruje się dla $h=\\sqrt{108}=6\\sqrt3$. Na przedziale $\\left(6,6\\sqrt3\\right)$ jest ujemna, a dla $h\\gt6\\sqrt3$ dodatnia, więc w punkcie $6\\sqrt3$ objętość jest najmniejsza.\n\n---\n\nObliczamy ją:\n$$\\begin{aligned}V\\left(6\\sqrt3\\right)&=\\frac\\pi3\\cdot\\frac{36\\cdot648\\sqrt3}{72}\\\\&=108\\sqrt3\\,\\pi.\\end{aligned}$$\n\nOdpowiedź: najmniejszą objętość ma stożek o wysokości $6\\sqrt3$, a jego objętość wynosi $108\\sqrt3\\,\\pi$.\n\n---\n\nPromień podstawy tego stożka to $r=\\sqrt{\\frac{36\\cdot108}{72}}=3\\sqrt6$, więc $h=r\\sqrt2$. Ta proporcja nie zależy od liczby $6$ w treści: tak samo wygląda najmniejszy stożek dla każdej odległości środka podstawy od tworzącej."
   }
  ]
 }
