@@ -13,7 +13,7 @@
     impo: '',      // Q Impo
     pytania: '',   // Q Pytania
     fiszki: '',    // Q Fiszki
-    test: '',      // Q Test (test domyślny; pozostałe testy: test/testy.js)
+    test: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qtest/ariz',      // Q Test (test domyślny ARiZ na Supabase od 2026-12-09; pozostałe testy: test/testy.js)
     matura: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qmatura'     // Q Matura (Supabase od 2026-12-09)
   };
   // Prace serwisowe: tekst komunikatu wstrzymuje połączenia modułu z serwerem (wyniki czekają na urządzeniu). Puste = normalna praca.
