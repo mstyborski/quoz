@@ -62,7 +62,7 @@ jobs:
         with: { version: latest }
       - name: Połączenie z projektem
         if: steps.cfg.outputs.ok == '1'
-        run: supabase link --project-ref "$SUPABASE_PROJECT_ID" -p "$SUPABASE_DB_PASSWORD"
+        run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
       - name: Migracje bazy
         if: steps.cfg.outputs.ok == '1'
         run: supabase db push --linked -p "$SUPABASE_DB_PASSWORD" --yes
