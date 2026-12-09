@@ -22,6 +22,7 @@ Jeden plik na arkusz: `matura/data/opowiesci/<ID arkusza>.md`. Każde zadanie za
 - Pełne, proste zdania; spójniki rozumowania („ponieważ”, „zatem”, „stąd”, „wtedy”) w miejsce strzałek i skrótów.
 - Bez fabuły i bez ozdobnych metafor. Skojarzenia są mile widziane, gdy pomagają zrozumieć lub zapamiętać (symetria równań, reguła znaku przy potędze nieparzystej).
 - Bez sloganów i sztucznych przeciwstawień; komunikat opisuje matematykę, nie ocenia ucznia.
+- Odrobina humoru jest mile widziana (decyzja właściciela, 2026-12-09): krótka, życzliwa uwaga, najwyżej jedna lub dwie w opowieści, nigdy kosztem ucznia ani precyzji. Żart dotyczy matematyki lub sytuacji z zadania, np. bakterii, które „znają procent składany”.
 - Polska typografia: cudzysłów „…”, półpauza –, przecinek dziesiętny `{,}` we wzorach, wymowa trudnych nazwisk w nawiasie: Viète [czyt. wiet].
 - Wzór wyświetlany musi zmieścić się na ekranie telefonu (około 300 px): jedna równość w wierszu, dłuższe przekształcenia w `aligned` z łamaniem `\\`.
 - Długość: zadanie zamknięte zwykle 80–200 słów, otwarte do około 400.
