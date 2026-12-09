@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<title>Q Matura · graf zależności wymagań</title>
+<style>
+:root{--bg:#f3f6f6;--card:#fff;--ink:#1c2526;--mut:#5d6b6d;--acc:#1f7a8c;--acc2:#e9f4f6;--line:#d6e2e4;--up:#c77d12;--upb:#fdf1dc;--dn:#2e7d5b;--dnb:#e3f3ea;--r:#7a4fa3;--hero:#16535f}
+@media (prefers-color-scheme:dark){:root{--bg:#111a1c;--card:#1a2629;--ink:#e6eeef;--mut:#9fb0b3;--acc:#5cc3d6;--acc2:#21363b;--line:#2f4448;--up:#f0b04a;--upb:#3a2e17;--dn:#6fd3a2;--dnb:#173328;--r:#c39bea;--hero:#0d3a42}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--hero);color:#fff;padding:12px 14px}
+header h1{font-size:1.15em;margin:0}
+header p{margin:2px 0 0;opacity:.85;font-size:.9em}
+main{max-width:1500px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.mut{color:var(--mut);font-size:.9em}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{background:var(--acc2);border-color:var(--acc);font-weight:600}
+label.chk{display:flex;gap:6px;align-items:center;font-size:14px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:12px;align-items:start}
+@media (max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}}
+.lay>div{min-width:0}
+#add{width:100%}
+.wrap{overflow:auto;border-radius:12px;background:var(--card);border:1px solid var(--line);max-height:78vh}
+svg{display:block}
+.row-l{font-size:12px;fill:var(--mut);font-weight:600}
+.row-b{fill:var(--acc2);opacity:.45}
+.col-l{font-size:11px;fill:var(--mut)}
+.e{fill:none;stroke:var(--mut);stroke-width:1.1;opacity:.35}
+.e.szkic{stroke-dasharray:4 3}
+.e.mst{stroke:var(--acc);opacity:.6}
+.e.up{stroke:var(--up);opacity:1;stroke-width:2}
+.e.dn{stroke:var(--dn);opacity:1;stroke-width:2}
+.e.fade{opacity:.07}
+.n rect{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.n text{font-size:12px;fill:var(--ink);font-weight:600;pointer-events:none}
+.n.R rect{stroke:var(--r);stroke-dasharray:3 2}
+.n.R text{fill:var(--r)}
+.n{cursor:pointer}
+.n.sel rect{fill:var(--acc);stroke:var(--acc)} .n.sel text{fill:#fff}
+.n.up rect{fill:var(--upb);stroke:var(--up)}
+.n.dn rect{fill:var(--dnb);stroke:var(--dn)}
+.n.fade{opacity:.25}
+.n.hit rect{stroke:var(--acc);stroke-width:2.5}
+#pan h2{font-size:1.05em;margin:0 0 4px}
+#pan ul{margin:6px 0;padding-left:18px}
+#pan li{margin:3px 0}
+.x{border:0;background:none;color:var(--mut);padding:0 6px;font-size:16px}
+.tag{display:inline-block;font-size:11px;border-radius:6px;padding:0 6px;margin-left:4px;background:var(--acc2);color:var(--mut)}
+select,input[type=search]{font:inherit;font-size:14px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:6px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1.5px solid}
+.code{font-weight:700}
+a{color:var(--acc)}
+#msg{font-size:13px}
+</style></head><body>
+<header><h1>Graf zależności wymagań</h1><p>Q Matura · podstawa programowa z 2024 r. · strzałka prowadzi od fundamentu do wymagania, które z niego korzysta</p></header>
+<main>
+<div class="card">
+ <div class="bar">
+  <input type="search" id="q" placeholder="Szukaj kodu lub słowa, np. VII.3, ciąg" style="flex:1;min-width:200px">
+  <label class="chk"><input type="checkbox" id="pp"> tylko poziom podstawowy</label>
+ </div>
+ <div class="leg">
+  <span><i style="border-color:var(--acc);background:var(--acc)"></i>wybrane wymaganie</span>
+  <span><i style="border-color:var(--up);background:var(--upb)"></i>jego fundamenty (wszystkie poziomy w dół)</span>
+  <span><i style="border-color:var(--dn);background:var(--dnb)"></i>wymagania, które z niego korzystają</span>
+  <span><i style="border-color:var(--r);border-style:dashed"></i>poziom rozszerzony</span>
+  <span>linia ciągła: z kart przygotowania, przerywana: szkic do sprawdzenia, niebieska: Twoja poprawka</span>
+ </div>
+</div>
+<div class="lay">
+ <div class="wrap" id="wrap"><svg id="g"></svg></div>
+ <div>
+  <div class="card" id="pan"><h2>Wybierz wymaganie</h2><div class="mut">Dotknij kodu na grafie. Zobaczysz jego treść, fundamenty i wymagania, które z niego korzystają. Tu też dodasz lub usuniesz fundament.</div></div>
+  <div class="card">
+   <h2 style="font-size:1.05em;margin:0 0 6px">Poprawki</h2>
+   <div class="mut" id="stat"></div>
+   <div class="bar" style="margin-top:8px">
+    <button class="pri" id="dl">Pobierz CSV</button>
+    <label class="btn">Wczytaj CSV<input type="file" id="up" accept=".csv,text/csv" hidden></label>
+    <button id="rs">Wróć do wersji z repozytorium</button>
+   </div>
+   <div class="mut" style="margin-top:8px">Poprawki zapisują się w tej przeglądarce. Pobrany plik <b>zaleznosci.csv</b> wystarczy przesłać albo podmienić w <code>matura/data/</code>. Format: jeden wiersz na krawędź, <code>kod;fundament;zrodlo;uwaga</code>. Plik można też edytować w arkuszu kalkulacyjnym i wczytać tutaj do podglądu.</div>
+   <div id="msg"></div>
+  </div>
+ </div>
+</div>
+</main>
+<script>
+const DZ={I:'Liczby rzeczywiste',II:'Wyrażenia algebraiczne',III:'Równania i nierówności',IV:'Układy równań',V:'Funkcje',VI:'Ciągi',VII:'Trygonometria',VIII:'Planimetria',IX:'Geometria analityczna',X:'Stereometria',XI:'Kombinatoryka',XII:'Prawdopodobieństwo i statystyka',XIII:'Optymalizacja i rachunek różniczkowy'};
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII'];
+const LS='qm_zaleznosci_v1';
+let W={},BASE=[],E=[],SEL=null,codes=[];
+const dzOf=c=>c.replace(/^SP-/,'').split('.')[0];
+const isR=c=>/\.R/.test(c)||c==='I.R';
+const keyOf=c=>{const m=/^(SP-)?([IVX]+)(?:\.(R)?(\d+)?)?/.exec(c);return [ROM.indexOf(m[2]),m[1]?1:0,m[3]?1:0,+(m[4]||0)]};
+const cmp=(a,b)=>{const x=keyOf(a),y=keyOf(b);for(let i=0;i<4;i++)if(x[i]!==y[i])return x[i]-y[i];return 0};
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function parse(t){const out=[];t.replace(/^﻿/,'').split(/\r?\n/).forEach((l,i)=>{if(!l.trim()||i===0&&/^kod/i.test(l))return;const p=l.split(/[;,\t]/).map(s=>s.trim());if(p[0]&&p[1])out.push({k:p[0],f:p[1],z:p[2]||'MSt',u:p[3]||''})});return out}
+function csv(){return 'kod;fundament;zrodlo;uwaga\n'+E.slice().sort((a,b)=>cmp(a.k,b.k)||cmp(a.f,b.f)).map(e=>[e.k,e.f,e.z,e.u.replace(/;/g,',')].join(';')).join('\n')+'\n'}
+function save(){try{localStorage.setItem(LS,JSON.stringify(E))}catch(e){}}
+function msg(t){document.getElementById('msg').innerHTML=t?`<p>${t}</p>`:''}
+function fund(c){return E.filter(e=>e.k===c)}
+function closure(c,dir){const seen=new Set,st=[c];while(st.length){const u=st.pop();E.forEach(e=>{const [a,b]=dir==='up'?[e.k,e.f]:[e.f,e.k];if(a===u&&!seen.has(b)){seen.add(b);st.push(b)}})}seen.delete(c);return seen}
+function cycleWith(k,f){return k===f||closure(f,'up').has(k)}
+function check(){const bad=E.filter(e=>!W[e.k]||!W[e.f]);return bad}
+function depth(){const d={},vis={};const go=c=>{if(d[c]!=null)return d[c];if(vis[c])return 0;vis[c]=1;const fs=fund(c).map(e=>e.f).filter(f=>W[f]&&shown(f));d[c]=fs.length?1+Math.max(...fs.map(go)):0;return d[c]};codes.filter(shown).forEach(go);return d}
+function shown(c){return !(document.getElementById('pp').checked&&isR(c))}
+function draw(){
+ const D=depth(),C=codes.filter(shown),maxD=Math.max(0,...C.map(c=>D[c]));
+ const narrow=innerWidth<600,NW=70,NH=22,CW=96,GAP=5,LX=narrow?46:176,TOP=26;
+ let y=TOP,rows=[];
+ ROM.forEach(r=>{const rc=C.filter(c=>dzOf(c)===r);if(!rc.length)return;const cells={};rc.forEach(c=>{(cells[D[c]]=cells[D[c]]||[]).push(c)});const h=Math.max(...Object.values(cells).map(a=>a.length))*(NH+GAP)+GAP+6;rows.push({r,y,h,cells});y+=h+4});
+ const P={};rows.forEach(R=>Object.entries(R.cells).forEach(([d,a])=>a.sort(cmp).forEach((c,i)=>{P[c]={x:LX+d*CW,y:R.y+6+i*(NH+GAP)}})));
+ const Wd=LX+(maxD+1)*CW+10,H=y+6;
+ const up=SEL?closure(SEL,'up'):new Set,dn=SEL?closure(SEL,'down'):new Set;
+ const q=document.getElementById('q').value.trim().toLowerCase();
+ const hit=c=>q&&(c.toLowerCase()===q||c.toLowerCase().startsWith(q)&&q.includes('.')||(q.length>2&&(W[c]||'').toLowerCase().includes(q)));
+ let s=`<rect width="${Wd}" height="${H}" fill="transparent"/>`;
+ for(let d=0;d<=maxD;d++)s+=`<text class="col-l" x="${LX+d*CW+NW/2}" y="16" text-anchor="middle">${d===0?'podstawy':'poziom '+d}</text>`;
+ rows.forEach((R,i)=>{s+=`<rect class="row-b" x="4" y="${R.y}" width="${Wd-8}" height="${R.h}" rx="8" ${i%2?'style="opacity:.2"':''}/><text class="row-l" x="12" y="${R.y+18}">${R.r}${narrow?'':'. '+esc(DZ[R.r])}</text>`});
+ E.forEach(e=>{const a=P[e.f],b=P[e.k];if(!a||!b)return;const x1=a.x+NW,y1=a.y+NH/2,x2=b.x,y2=b.y+NH/2,mx=(x1+x2)/2;
+  let cl='e '+(e.z==='karta'?'':e.z==='szkic'?'szkic':'mst');
+  if(SEL){if((e.k===SEL||up.has(e.k))&&up.has(e.f))cl+=' up';else if((e.f===SEL||dn.has(e.f))&&dn.has(e.k))cl+=' dn';else cl+=' fade'}
+  const back=x2<=x1;const dpath=back?`M${x1},${y1} C${x1+40},${y1} ${x2-40},${y2} ${x2},${y2}`:`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+  s+=`<path class="${cl}" d="${dpath}"/>`});
+ C.forEach(c=>{const p=P[c];let cl='n'+(isR(c)?' R':'');if(SEL){cl+=c===SEL?' sel':up.has(c)?' up':dn.has(c)?' dn':' fade'}if(hit(c))cl+=' hit';
+  s+=`<g class="${cl}" data-c="${c}" transform="translate(${p.x},${p.y})"><title>${esc(c+' – '+(W[c]||''))}</title><rect width="${NW}" height="${NH}" rx="7"/><text x="${NW/2}" y="15.5" text-anchor="middle">${c}</text></g>`});
+ const g=document.getElementById('g');g.setAttribute('width',Wd);g.setAttribute('height',H);g.setAttribute('viewBox',`0 0 ${Wd} ${H}`);g.innerHTML=s;
+ g.querySelectorAll('.n').forEach(n=>n.onclick=()=>pick(n.dataset.c));
+ stat();
+ if(SEL&&P[SEL]){const w=document.getElementById('wrap');w.scrollTo({left:Math.max(0,P[SEL].x-w.clientWidth/2+NW/2),top:Math.max(0,P[SEL].y-w.clientHeight/2),behavior:'smooth'})}}
+function li(c,extra=''){return `<li><a href="#" data-go="${c}" class="code">${c}</a> ${esc((W[c]||'').slice(0,90))}${(W[c]||'').length>90?'…':''}${extra}</li>`}
+function pick(c){SEL=SEL===c?null:c;draw();panel()}
+function panel(){const p=document.getElementById('pan');if(!SEL){p.innerHTML='<h2>Wybierz wymaganie</h2><div class="mut">Dotknij kodu na grafie. Zobaczysz jego treść, fundamenty i wymagania, które z niego korzystają. Tu też dodasz lub usuniesz fundament.</div>';return}
+ const F=fund(SEL),up=closure(SEL,'up'),dn=closure(SEL,'down'),D=E.filter(e=>e.f===SEL).map(e=>e.k);
+ const opts=codes.filter(c=>c!==SEL&&!F.some(e=>e.f===c)&&!cycleWith(SEL,c));
+ p.innerHTML=`<h2><span class="code">${SEL}</span> · ${esc(DZ[dzOf(SEL)])}${isR(SEL)?' · R':''}</h2><div id="wt">${esc(W[SEL]||'')}</div>
+ <h3 style="font-size:.95em;margin:12px 0 0">Bezpośrednie fundamenty (${F.length})</h3><ul>${F.map(e=>li(e.f,`<span class="tag">${e.z==='karta'?'karta':e.z==='szkic'?'szkic':'Twoja'}</span><button class="x" title="Usuń fundament" data-del="${e.f}">×</button>`)).join('')||'<li class="mut">brak – wymaganie jest podstawą</li>'}</ul>
+ <div class="bar"><select id="add"><option value="">Dodaj fundament…</option>${opts.map(c=>`<option value="${c}">${c} – ${esc((W[c]||'').slice(0,50))}</option>`).join('')}</select></div>
+ <div class="mut" style="margin-top:6px">Na liście nie ma kodów, które utworzyłyby pętlę.</div>
+ <h3 style="font-size:.95em;margin:12px 0 0">Korzystają z niego bezpośrednio (${D.length})</h3><ul>${D.sort(cmp).map(c=>li(c)).join('')||'<li class="mut">żadne</li>'}</ul>
+ <div class="mut">Wszystkich fundamentów w głąb: ${up.size}. Wszystkich wymagań zależnych: ${dn.size}.</div>`;
+ try{renderMathInElement(p,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}
+ p.querySelectorAll('[data-go]').forEach(a=>a.onclick=ev=>{ev.preventDefault();SEL=null;pick(a.dataset.go)});
+ p.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{E=E.filter(e=>!(e.k===SEL&&e.f===b.dataset.del));save();draw();panel()});
+ p.querySelector('#add').onchange=ev=>{const f=ev.target.value;if(!f)return;E.push({k:SEL,f,z:'MSt',u:''});save();draw();panel()}}
+function diff(){const key=e=>e.k+'>'+e.f,b=new Set(BASE.map(key)),n=new Set(E.map(key));return {add:E.filter(e=>!b.has(key(e))),del:BASE.filter(e=>!n.has(key(e)))}}
+function stat(){const d=diff(),bad=check();document.getElementById('stat').innerHTML=`${codes.length} wymagań, ${E.length} krawędzi (z kart przygotowania ${E.filter(e=>e.z==='karta').length}, ze szkicu ${E.filter(e=>e.z==='szkic').length}, Twoich ${E.filter(e=>e.z!=='karta'&&e.z!=='szkic').length}). Względem repozytorium: dodane ${d.add.length}, usunięte ${d.del.length}.${bad.length?`<br><b>Nieznane kody:</b> ${bad.map(e=>esc(e.k+'←'+e.f)).join(', ')}`:''}`}
+document.getElementById('dl').onclick=()=>{const b=new Blob(['﻿'+csv()],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='zaleznosci.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+document.getElementById('up').onchange=ev=>{const f=ev.target.files[0];if(!f)return;f.text().then(t=>{const n=parse(t);if(!n.length){msg('W pliku nie ma żadnej krawędzi.');return}E=n;save();SEL=null;draw();panel();msg(`Wczytano ${n.length} krawędzi z pliku ${esc(f.name)}.`)})};
+document.getElementById('rs').onclick=()=>{E=BASE.map(e=>({...e}));try{localStorage.removeItem(LS)}catch(e){}SEL=null;draw();panel();msg('Przywrócono wersję z repozytorium.')};
+document.getElementById('q').oninput=()=>draw();
+document.getElementById('pp').onchange=()=>{if(SEL&&!shown(SEL))SEL=null;draw();panel()};
+Promise.all([fetch('data/content.json').then(r=>r.json()),fetch('data/zaleznosci.csv',{cache:'no-cache'}).then(r=>r.text())]).then(([c,t])=>{
+ W=c.wym||{};codes=Object.keys(W).sort(cmp);BASE=parse(t);let st=null;try{st=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
+ E=Array.isArray(st)&&st.length?st:BASE.map(e=>({...e}));if(st)msg('Pokazuję Twoje poprawki zapisane w tej przeglądarce.');
+ const h=new URLSearchParams(location.search).get('kod');draw();if(h&&W[h])pick(h)}).catch(()=>msg('Nie udało się wczytać danych. Strona musi działać z serwera (np. GitHub Pages), nie z pliku.'));
+</script>
+</body></html>

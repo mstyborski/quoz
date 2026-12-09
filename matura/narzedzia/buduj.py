@@ -188,6 +188,29 @@ def main():
             if disp is None: err('wym ' + c, f'niezamknięty znak $ przy „{tex}”')
             else: mathq.append(['wym ' + c, 'wym', disp, tex])
         if re.search('[\U0001D400-\U0001D7FF]', s): err('wym ' + c, 'znaki matematyczne Unicode skopiowane z PDF – zapisz wzór w LaTeX')
+    zal = os.path.join(DATA, 'zaleznosci.csv')   # graf zależności wymagań: kod;fundament;zrodlo;uwaga
+    if os.path.exists(zal):
+        G = {}
+        for i, line in enumerate(open(zal, encoding='utf-8-sig').read().splitlines()):
+            p = [x.strip() for x in line.split(';')]
+            if not line.strip() or (i == 0 and p[0].lower() == 'kod'): continue
+            if len(p) < 2 or not p[1]: err('zaleznosci.csv', f'wiersz {i + 1}: brak fundamentu'); continue
+            for c in p[:2]:
+                if c not in WYM: err('zaleznosci.csv', f'wiersz {i + 1}: nieznany kod wymagania {c}')
+            G.setdefault(p[0], set()).add(p[1])
+        stan = {}
+        def petla(u, droga):
+            stan[u] = 1
+            for v in G.get(u, ()):
+                if stan.get(v) == 1: return droga + [u, v]
+                if not stan.get(v):
+                    r = petla(v, droga + [u])
+                    if r: return r
+            stan[u] = 2
+        for u in list(G):
+            if not stan.get(u):
+                r = petla(u, [])
+                if r: err('zaleznosci.csv', 'pętla zależności: ' + ' → '.join(r)); break
     errors.extend(katex_check(mathq))
     sheets.sort(key=lambda m: (m.get('kolejnosc', 99), m['id']))
     print(f'Arkusze: {len(files)}, zadania: {len(rows)}, wzory sprawdzone w KaTeX: {len(mathq)}')
