@@ -598,7 +598,8 @@
     "$\\binom{n+1}{n-2}=\\binom{n+1}{3}$.",
     "Licznik to wielomian stopnia trzeciego o współczynniku wiodącym $\\frac16$; podziel przez $n^3$."
    ],
-   "rozwiazanie": "$\\dfrac{(n-1)n(n+1)/6}{2n^3+5n-1}\\to\\dfrac{1/6}{2}=\\dfrac1{12}$."
+   "rozwiazanie": "$\\dfrac{(n-1)n(n+1)/6}{2n^3+5n-1}\\to\\dfrac{1/6}{2}=\\dfrac1{12}$.",
+   "opowiesc": "Mamy obliczyć granicę ciągu, w którego liczniku stoi symbol Newtona. Zamienimy go na iloczyn, zobaczymy, że licznik i mianownik są wielomianami trzeciego stopnia względem $n$, i podzielimy oba przez $n^3$.\n\n---\n\nPonieważ $\\binom{n+1}{n-2}=\\binom{n+1}{3}$, mamy\n$$\\binom{n+1}{n-2}=\\frac{(n+1)n(n-1)}{6}.$$\nLicznik jest więc wielomianem stopnia trzeciego o współczynniku wiodącym $\\frac16$.\n\n---\n\nDzielimy licznik i mianownik przez $n^3$:\n$$\\frac{\\frac16\\left(1+\\frac1n\\right)\\left(1-\\frac1n\\right)}{2+\\frac5{n^2}-\\frac1{n^3}}\\ \\longrightarrow\\ \\frac{\\frac16}{2}.$$\n\nOdpowiedź: granica jest równa $\\frac1{12}$.\n\n---\n\nPrzy ilorazie wielomianów tego samego stopnia granica to iloraz współczynników wiodących. Cała praca polegała na tym, żeby zobaczyć ten wielomian w symbolu Newtona."
   },
   {
    "id": "PR-2026-05-2-B",
@@ -636,7 +637,8 @@
     "Iloczyn dwóch liczb jest nieparzysty tylko wtedy, gdy obie są nieparzyste – nieparzyste nie mogą sąsiadować.",
     "Cztery nieparzyste na ośmiu miejscach bez sąsiadowania: między nimi muszą stać parzyste. Ile jest takich układów miejsc?"
    ],
-   "rozwiazanie": "Miejsca liczb nieparzystych: $\\{1,3,5,7\\},\\{1,3,5,8\\},\\{1,3,6,8\\},\\{1,4,6,8\\},\\{2,4,6,8\\}$ – $5$ układów. $|A|=5\\cdot4!\\cdot4!=2880$, $P(A)=\\frac{2880}{40320}=\\frac1{14}$."
+   "rozwiazanie": "Miejsca liczb nieparzystych: $\\{1,3,5,7\\},\\{1,3,5,8\\},\\{1,3,6,8\\},\\{1,4,6,8\\},\\{2,4,6,8\\}$ – $5$ układów. $|A|=5\\cdot4!\\cdot4!=2880$, $P(A)=\\frac{2880}{40320}=\\frac1{14}$.",
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że w losowym ustawieniu liczb od $1$ do $8$ iloczyn każdych dwóch sąsiednich wyrazów jest parzysty. Iloczyn jest nieparzysty tylko wtedy, gdy oba czynniki są nieparzyste. Warunek zadania oznacza więc, że żadne dwie liczby nieparzyste nie stoją obok siebie. Policzymy, na ile sposobów można rozmieścić miejsca dla liczb nieparzystych, a potem ustawimy na nich konkretne liczby.\n\n---\n\nWszystkich ustawień jest $8!=40\\,320$.\n\n---\n\nLiczb nieparzystych jest cztery i mają zająć cztery miejsca spośród ośmiu, z których żadne dwa nie sąsiadują. Wypiszmy wszystkie możliwości:\n$$\\{1,3,5,7\\},\\ \\{1,3,5,8\\},\\ \\{1,3,6,8\\},$$\n$$\\{1,4,6,8\\},\\ \\{2,4,6,8\\}.$$\nJest ich pięć.\n\n---\n\nNa wybranych miejscach liczby nieparzyste można ustawić na $4!$ sposobów, a liczby parzyste na pozostałych miejscach również na $4!$ sposobów. Zatem\n$$|A|=5\\cdot4!\\cdot4!=2880,$$ $$P(A)=\\frac{2880}{40\\,320}=\\frac1{14}.$$\n\nOdpowiedź: $P(A)=\\frac1{14}$.\n\n---\n\nLiczbę pięciu rozmieszczeń można też otrzymać bez wypisywania: cztery liczby parzyste tworzą pięć „szczelin” (przed, między i za nimi), a liczby nieparzyste wybierają cztery z nich, czyli $\\binom54=5$."
   },
   {
    "id": "PR-2026-05-3-B",
@@ -674,7 +676,8 @@
     "Pomnóż obie strony przez $xy\\gt 0$.",
     "$x^3+y^3-x^2y-xy^2=(x+y)(x-y)^2$."
    ],
-   "rozwiazanie": "$x^3+y^3\\ge x^2y+xy^2\\iff x^2(x-y)-y^2(x-y)\\ge0\\iff(x+y)(x-y)^2\\ge0$ – prawda dla $x,y\\gt 0$."
+   "rozwiazanie": "$x^3+y^3\\ge x^2y+xy^2\\iff x^2(x-y)-y^2(x-y)\\ge0\\iff(x+y)(x-y)^2\\ge0$ – prawda dla $x,y\\gt 0$.",
+   "opowiesc": "Mamy wykazać nierówność z dwiema dodatnimi zmiennymi. Pozbędziemy się mianowników, mnożąc przez dodatnie $xy$, a potem rozłożymy różnicę obu stron na czynniki, których znak widać od razu.\n\n---\n\nMnożymy obie strony przez $xy\\gt0$, co nie zmienia zwrotu nierówności:\n$$x^3+y^3\\ge x^2y+xy^2.$$\n\n---\n\nPrzenosimy wszystko na lewą stronę i grupujemy wyrazy:\n$$\\begin{aligned}&x^3-x^2y-xy^2+y^3\\\\&\\quad=x^2(x-y)-y^2(x-y)\\\\&\\quad=(x-y)^2(x+y).\\end{aligned}$$\n\n---\n\nKwadrat $(x-y)^2$ jest nieujemny, a suma $x+y$ dodatnia, więc ich iloczyn jest nieujemny. Nierówność, którą otrzymaliśmy przez równoważne przekształcenia, jest prawdziwa, zatem prawdziwa jest także nierówność wyjściowa, co należało wykazać.\n\n---\n\nRówność zachodzi tylko dla $x=y$. Gdy obie liczby są równe, obie strony wynoszą $2x$ i nierówność nie ma czego dowodzić."
   },
   {
    "id": "PR-2026-05-4-B",
@@ -714,7 +717,8 @@
     "Trójkąty $DAK$ i $ABL$ są przystające (cecha bkb) – porównaj ich kąty.",
     "W trójkącie prostokątnym $DAK$ odcinek $AP$ jest wysokością: $|DP|\\cdot|DK|=|DA|^2$."
    ],
-   "rozwiazanie": "$\\triangle DAK\\cong\\triangle ABL$, więc $|\\sphericalangle ADK|=|\\sphericalangle BAL|$ i $|\\sphericalangle APD|=90^\\circ$. $|DK|=\\frac{\\sqrt5}2a$, $|DP|=\\frac{a^2}{|DK|}=\\frac{2a}{\\sqrt5}=\\frac45|DK|$."
+   "rozwiazanie": "$\\triangle DAK\\cong\\triangle ABL$, więc $|\\sphericalangle ADK|=|\\sphericalangle BAL|$ i $|\\sphericalangle APD|=90^\\circ$. $|DK|=\\frac{\\sqrt5}2a$, $|DP|=\\frac{a^2}{|DK|}=\\frac{2a}{\\sqrt5}=\\frac45|DK|$.",
+   "opowiesc": "Mamy wykazać dwie rzeczy: że odcinki $AL$ i $DK$ są prostopadłe oraz że punkt $P$ dzieli odcinek $DK$ w stosunku $4:1$, licząc od $D$. Prostopadłość wyprowadzimy z przystawania dwóch trójkątów prostokątnych. Potem zauważymy, że $AP$ jest wysokością trójkąta prostokątnego $DAK$, i skorzystamy z zależności między przyprostokątną a jej rzutem na przeciwprostokątną.\n\n---\n\nTrójkąty $DAK$ i $ABL$ są prostokątne, z kątami prostymi przy $A$ i przy $B$. Ich przyprostokątne mają długości $a$ i $\\frac a2$, więc trójkąty są przystające. Stąd\n$$|\\sphericalangle ADK|=|\\sphericalangle BAL|.$$\n\n---\n\nW trójkącie $APD$ kąt przy wierzchołku $A$ dopełnia kąt $BAL$ do kąta prostego, czyli jest równy $90^\\circ-|\\sphericalangle ADK|$. Kąt przy $D$ to $\\sphericalangle ADK$. Na kąt przy $P$ zostaje\n$$\\begin{aligned}&180^\\circ-|\\sphericalangle ADK|\\\\&\\quad-\\left(90^\\circ-|\\sphericalangle ADK|\\right)=90^\\circ.\\end{aligned}$$\nOdcinki $AL$ i $DK$ są więc prostopadłe.\n\n---\n\nOdcinek $AP$ jest zatem wysokością trójkąta prostokątnego $DAK$ poprowadzoną na przeciwprostokątną. Z podobieństwa trójkątów $DPA$ i $DAK$ wynika, że $|DA|^2=|DP|\\cdot|DK|$. Przeciwprostokątna ma długość\n$$|DK|=\\sqrt{a^2+\\tfrac{a^2}4}=\\frac{\\sqrt5}2a,$$\nwięc\n$$|DP|=\\frac{a^2}{|DK|}=\\frac{2a}{\\sqrt5}.$$\n\n---\n\nDzielimy jedno przez drugie:\n$$\\frac{|DP|}{|DK|}=\\frac{2a}{\\sqrt5}\\cdot\\frac{2}{\\sqrt5\\,a}=\\frac45,$$\nczyli $|DP|=\\frac45|DK|$, co należało wykazać.\n\nProstopadłość odcinków łączących wierzchołki kwadratu ze środkami boków warto zapamiętać. Pojawia się w zadaniach o kwadratach zaskakująco często."
   },
   {
    "id": "PR-2026-05-5-B",
@@ -756,7 +760,8 @@
     "$|3x-6|=3|x-2|$, $|x^2-4|=|x-2|\\cdot|x+2|$.",
     "Dla $x\\ne2$ podziel przez $|x-2|\\gt 0$."
    ],
-   "rozwiazanie": "$|x-2|(3-|x+2|)\\lt 0\\iff x\\ne2\\ \\wedge\\ |x+2|\\gt 3\\iff x\\ne2\\ \\wedge\\ (x\\lt -5\\ \\vee\\ x\\gt 1)$."
+   "rozwiazanie": "$|x-2|(3-|x+2|)\\lt 0\\iff x\\ne2\\ \\wedge\\ |x+2|\\gt 3\\iff x\\ne2\\ \\wedge\\ (x\\lt -5\\ \\vee\\ x\\gt 1)$.",
+   "opowiesc": "Mamy rozwiązać nierówność z dwiema wartościami bezwzględnymi. Zamiast rozpatrywać wiele przedziałów, zauważymy, że oba wyrażenia mają wspólny czynnik $|x-2|$. Po jego wyłączeniu zostanie bardzo prosta nierówność.\n\n---\n\nPonieważ $|3x-6|=3|x-2|$ oraz $\\left|x^2-4\\right|=|x-2|\\cdot|x+2|$, nierówność przyjmuje postać\n$$|x-2|\\left(3-|x+2|\\right)\\lt0.$$\n\n---\n\nCzynnik $|x-2|$ jest nieujemny. Iloczyn jest ujemny, gdy ten czynnik jest dodatni, czyli $x\\ne2$, a drugi czynnik ujemny:\n$$\\begin{aligned}&|x+2|\\gt3\\\\&\\iff x+2\\gt3\\ \\vee\\ x+2\\lt-3.\\end{aligned}$$\nStąd $x\\gt1$ lub $x\\lt-5$.\n\n---\n\nUwzględniając warunek $x\\ne2$, otrzymujemy odpowiedź: $x\\in(-\\infty,-5)\\cup(1,2)\\cup(2,\\infty)$.\n\nLiczba $2$ łatwo umyka uwadze, bo nie widać jej w końcowej nierówności. Dla $x=2$ obie wartości bezwzględne są równe zeru, a zero nie jest mniejsze od zera."
   },
   {
    "id": "PR-2026-05-6-B",
@@ -798,7 +803,8 @@
     "$a_2=2+r$, $a_3=2+2r$, $a_6=2+5r$.",
     "$(2+2r)^2=(2+r)(2+5r)$; odrzuć $r=0$ (ciąg stały nie kończy się na $-2022$), potem $2+(n-1)r=-2022$."
    ],
-   "rozwiazanie": "$r^2+4r=0$, $r=-4$. $2-4(n-1)=-2022\\Rightarrow n=507$. $S=\\frac{2-2022}{2}\\cdot507=-512\\,070$."
+   "rozwiazanie": "$r^2+4r=0$, $r=-4$. $2-4(n-1)=-2022\\Rightarrow n=507$. $S=\\frac{2-2022}{2}\\cdot507=-512\\,070$.",
+   "opowiesc": "Mamy obliczyć sumę wszystkich wyrazów skończonego ciągu arytmetycznego. Znamy pierwszy i ostatni wyraz, brakuje różnicy i liczby wyrazów. Różnicę wyznaczymy z warunku, że drugi, trzeci i szósty wyraz tworzą ciąg geometryczny. Liczbę wyrazów odczytamy z ostatniego wyrazu, a sumę obliczymy ze wzoru.\n\n---\n\nWyrazy, o które chodzi, to $a_2=2+r$, $a_3=2+2r$ i $a_6=2+5r$. Warunek ciągu geometrycznego:\n$$(2+2r)^2=(2+r)(2+5r).$$\nPo wymnożeniu $4+8r+4r^2=4+12r+5r^2$, czyli $r^2+4r=0$.\n\n---\n\nStąd $r=0$ lub $r=-4$. Różnica nie może być zerem, bo ciąg byłby stały, a pierwszy wyraz różni się od ostatniego. Zatem $r=-4$. Wyrazy $a_2$, $a_3$, $a_6$ to wtedy $-2$, $-6$, $-18$, ciąg geometryczny o ilorazie $3$.\n\n---\n\nLiczbę wyrazów $n$ wyznaczamy z równania\n$$2-4(n-1)=-2022,$$\nskąd $n-1=506$, czyli $n=507$. Ciąg ma więcej niż sześć wyrazów, zgodnie z treścią.\n\n---\n\nSuma wyrazów:\n$$S=\\frac{2+(-2022)}2\\cdot507=-1010\\cdot507.$$\n\nOdpowiedź: suma wszystkich wyrazów ciągu jest równa $-512\\,070$."
   },
   {
    "id": "PR-2026-05-7-B",
@@ -840,7 +846,8 @@
     "Różnica sinusów: $\\sin\\alpha-\\sin\\beta=2\\cos\\frac{\\alpha+\\beta}2\\sin\\frac{\\alpha-\\beta}2$.",
     "$2\\cos4x\\sin2x=0$."
    ],
-   "rozwiazanie": "$2\\cos4x\\sin2x=0$: $\\sin2x=0\\Rightarrow x=\\frac{\\pi k}2$; $\\cos4x=0\\Rightarrow4x=\\frac\\pi2+\\pi k\\Rightarrow x=\\frac\\pi8+\\frac{\\pi k}4$."
+   "rozwiazanie": "$2\\cos4x\\sin2x=0$: $\\sin2x=0\\Rightarrow x=\\frac{\\pi k}2$; $\\cos4x=0\\Rightarrow4x=\\frac\\pi2+\\pi k\\Rightarrow x=\\frac\\pi8+\\frac{\\pi k}4$.",
+   "opowiesc": "Mamy rozwiązać równanie, w którym występuje różnica sinusów. Wzór na różnicę sinusów zamieni ją na iloczyn, a iloczyn jest równy zeru, gdy zeruje się którykolwiek czynnik. Otrzymamy dwa proste równania.\n\n---\n\nZe wzoru $\\sin\\alpha-\\sin\\beta=2\\cos\\frac{\\alpha+\\beta}2\\sin\\frac{\\alpha-\\beta}2$:\n$$\\sin6x-\\sin2x=2\\cos4x\\sin2x.$$\nRównanie przyjmuje postać $\\cos4x\\cdot\\sin2x=0$.\n\n---\n\nPierwszy przypadek: $\\sin2x=0$, czyli $2x=k\\pi$, a więc $x=\\frac{k\\pi}2$.\n\nDrugi przypadek: $\\cos4x=0$, czyli $4x=\\frac\\pi2+k\\pi$, a więc $x=\\frac\\pi8+\\frac{k\\pi}4$.\n\n---\n\nOdpowiedź: $x=\\frac{k\\pi}2$ lub $x=\\frac\\pi8+\\frac{k\\pi}4$, gdzie $k\\in\\mathbb Z$.\n\nObie rodziny rozwiązań nie mają wspólnych elementów, więc niczego nie liczymy dwa razy. Na okręgu jednostkowym pierwsza rodzina to cztery punkty, a druga osiem, rozłożonych równomiernie między nimi."
   },
   {
    "id": "PR-2026-05-8-B",
@@ -882,7 +889,8 @@
     "$R=2\\sqrt3$, a w trójkącie równobocznym $a=R\\sqrt3$.",
     "Z twierdzenia cosinusów w ścianie: $a^2=2b^2\\left(1-\\frac13\\right)$; potem wysokość $h$ ściany opuszczona na krawędź $SC$."
    ],
-   "rozwiazanie": "$R=2\\sqrt3$, $a=6$. $36=2b^2\\cdot\\frac23\\Rightarrow b^2=27$. Wysokości ścian $SAC$ i $SBC$ opuszczone na $SC$: $h=b\\sin\\alpha=3\\sqrt3\\cdot\\frac{2\\sqrt2}3=2\\sqrt6$; spotykają się w jednym punkcie krawędzi $SC$. Twierdzenie cosinusów: $36=24+24-48\\cos\\beta\\Rightarrow\\cos\\beta=\\frac14$."
+   "rozwiazanie": "$R=2\\sqrt3$, $a=6$. $36=2b^2\\cdot\\frac23\\Rightarrow b^2=27$. Wysokości ścian $SAC$ i $SBC$ opuszczone na $SC$: $h=b\\sin\\alpha=3\\sqrt3\\cdot\\frac{2\\sqrt2}3=2\\sqrt6$; spotykają się w jednym punkcie krawędzi $SC$. Twierdzenie cosinusów: $36=24+24-48\\cos\\beta\\Rightarrow\\cos\\beta=\\frac14$.",
+   "opowiesc": "Mamy obliczyć krawędź podstawy ostrosłupa prawidłowego trójkątnego i cosinus kąta między ścianami bocznymi $SAC$ i $SBC$. Krawędź podstawy wyznaczymy z długości okręgu opisanego. Kąt między ścianami mierzymy w płaszczyźnie prostopadłej do wspólnej krawędzi $SC$, dlatego poprowadzimy na nią wysokości ścian z wierzchołków $A$ i $B$ i zastosujemy twierdzenie cosinusów.\n\n---\n\nZ równości $2\\pi R=4\\sqrt3\\,\\pi$ mamy $R=2\\sqrt3$. W trójkącie równobocznym $a=R\\sqrt3$, więc\n$$a=2\\sqrt3\\cdot\\sqrt3=6.$$\n\n---\n\nNiech $b$ oznacza krawędź boczną, a $\\alpha$ kąt $BSC$. Z twierdzenia cosinusów w ścianie $SBC$:\n$$36=2b^2-2b^2\\cdot\\tfrac13=\\tfrac43b^2,$$\nskąd $b^2=27$ i $b=3\\sqrt3$. Ponadto $\\sin\\alpha=\\sqrt{1-\\frac19}=\\frac{2\\sqrt2}3$.\n\n---\n\nWysokość ściany $SBC$ opuszczona z $B$ na krawędź $SC$ ma długość\n$$h=b\\sin\\alpha=3\\sqrt3\\cdot\\frac{2\\sqrt2}3=2\\sqrt6.$$\nŚciany $SAC$ i $SBC$ są przystające, więc wysokość z $A$ ma tę samą długość i pada w ten sam punkt $E$ krawędzi $SC$. Kąt $AEB$ jest szukanym kątem $\\beta$.\n\n---\n\nZ twierdzenia cosinusów w trójkącie $AEB$:\n$$\\cos\\beta=\\frac{2h^2-a^2}{2h^2}=\\frac{48-36}{48}=\\frac14.$$\n\nOdpowiedź: krawędź podstawy ma długość $6$, a cosinus kąta między ścianami $SAC$ i $SBC$ jest równy $\\frac14$."
   },
   {
    "id": "PR-2026-05-9-B",
@@ -929,7 +937,8 @@
     "Sprawdź, przez który z punktów $A$, $B$ przechodzi prosta $x+3y-8=0$ – to ramię wychodzące z tego wierzchołka.",
     "$C$ leży na symetralnej odcinka $AB$; $M=A+\\frac14(C-A)$."
    ],
-   "rozwiazanie": "Prosta przechodzi przez $B$, więc zawiera ramię $BC$. Symetralna $AB$: $2x+y-6=0$; z $x+3y-8=0$: $C=(2,2)$. $M=\\left(\\frac54,-\\frac14\\right)$, $|MC|^2=\\frac9{16}+\\frac{81}{16}=\\frac{45}8$."
+   "rozwiazanie": "Prosta przechodzi przez $B$, więc zawiera ramię $BC$. Symetralna $AB$: $2x+y-6=0$; z $x+3y-8=0$: $C=(2,2)$. $M=\\left(\\frac54,-\\frac14\\right)$, $|MC|^2=\\frac9{16}+\\frac{81}{16}=\\frac{45}8$.",
+   "opowiesc": "Mamy wyznaczyć równanie okręgu o środku $M$ przechodzącego przez $C$. Wierzchołek $C$ leży na symetralnej podstawy $AB$ i na prostej zawierającej jedno z ramion. Ustalimy, które to ramię, znajdziemy $C$, potem punkt $M$, a na końcu promień.\n\n---\n\nProsta $x+3y-8=0$ nie przechodzi przez $A$, bo $1-3-8\\ne0$, ale przechodzi przez $B$, bo $5+3-8=0$. Zawiera więc ramię $BC$.\n\nSymetralna odcinka $AB$ przechodzi przez jego środek $(3,0)$ i jest prostopadła do wektora $\\overrightarrow{AB}=[4,2]$. Jej równanie to $4(x-3)+2y=0$, czyli\n$$2x+y-6=0.$$\n\n---\n\nZ równania symetralnej $y=6-2x$. Po wstawieniu do równania prostej $BC$: $x+18-6x-8=0$, skąd $x=2$, $y=2$. Zatem $C=(2,2)$.\n\nPunkt $M$ leży w jednej czwartej drogi z $A$ do $C$:\n$$\\begin{aligned}M&=(1,-1)+\\tfrac14[1,3]\\\\&=\\left(\\tfrac54,-\\tfrac14\\right).\\end{aligned}$$\n\n---\n\nPromień to $|MC|$:\n$$r^2=\\left(\\tfrac34\\right)^2+\\left(\\tfrac94\\right)^2=\\tfrac{90}{16}=\\tfrac{45}8.$$\n\nOdpowiedź: okrąg ma równanie\n$$\\left(x-\\tfrac54\\right)^2+\\left(y+\\tfrac14\\right)^2=\\tfrac{45}8.$$\n\nWynik można sprawdzić inną drogą: $|AC|^2=1+9=10$, a $|MC|=\\frac34|AC|$, więc $r^2=\\frac9{16}\\cdot10=\\frac{45}8$."
   },
   {
    "id": "PR-2026-05-10-B",
@@ -978,7 +987,8 @@
     "Ramiona w górę ($m^2\\gt 0$): potrzebne $\\Delta\\gt 0$, $-3\\lt p\\lt 1$, $f(-3)\\gt 0$, $f(1)\\gt 0$.",
     "$\\Delta=4m^3$, $p=\\frac1m$, $f(-3)=9m^2+5m+1$, $f(1)=m^2-3m+1$."
    ],
-   "rozwiazanie": "$\\Delta\\gt 0\\iff m\\gt 0$; $p=\\frac1m\\lt 1\\iff m\\gt 1$ (dla $m\\gt 0$; $p\\gt -3$ zachodzi zawsze); $f(-3)=9m^2+5m+1\\gt 0$ zawsze ($\\Delta\\lt 0$); $f(1)=m^2-3m+1\\gt 0\\iff m\\lt \\frac{3-\\sqrt5}2\\vee m\\gt \\frac{3+\\sqrt5}2$. Razem $m\\gt \\frac{3+\\sqrt5}2$."
+   "rozwiazanie": "$\\Delta\\gt 0\\iff m\\gt 0$; $p=\\frac1m\\lt 1\\iff m\\gt 1$ (dla $m\\gt 0$; $p\\gt -3$ zachodzi zawsze); $f(-3)=9m^2+5m+1\\gt 0$ zawsze ($\\Delta\\lt 0$); $f(1)=m^2-3m+1\\gt 0\\iff m\\lt \\frac{3-\\sqrt5}2\\vee m\\gt \\frac{3+\\sqrt5}2$. Razem $m\\gt \\frac{3+\\sqrt5}2$.",
+   "opowiesc": "Mamy wyznaczyć wartości parametru $m$, dla których funkcja kwadratowa ma dwa różne miejsca zerowe w przedziale $(-3,1)$. Współczynnik $m^2$ jest dodatni, więc parabola ma ramiona skierowane w górę. Oba miejsca zerowe leżą w przedziale, gdy wyróżnik jest dodatni, wierzchołek leży nad przedziałem, a wartości funkcji na obu końcach są dodatnie. Zapiszemy te warunki i znajdziemy ich część wspólną.\n\n---\n\nWyróżnik:\n$$\\Delta=4m^2-4m^2(1-m)=4m^3.$$\nJest dodatni dla $m\\gt0$.\n\nWierzchołek ma pierwszą współrzędną $p=\\frac{2m}{2m^2}=\\frac1m$. Dla $m\\gt0$ jest ona dodatnia, więc warunek $-3\\lt p$ jest spełniony, a warunek $p\\lt1$ oznacza $m\\gt1$.\n\n---\n\nNa lewym końcu przedziału:\n$$f(-3)=9m^2+5m+1.$$\nWyróżnik tego trójmianu, $25-36$, jest ujemny, więc $f(-3)\\gt0$ dla każdego $m$.\n\nNa prawym końcu:\n$$f(1)=m^2-3m+1.$$\nTen trójmian ma pierwiastki $\\frac{3\\pm\\sqrt5}2$ i jest dodatni dla $m\\lt\\frac{3-\\sqrt5}2$ lub $m\\gt\\frac{3+\\sqrt5}2$.\n\n---\n\nCzęść wspólna warunków $m\\gt0$, $m\\gt1$ i warunku dla $f(1)$ to $m\\gt\\frac{3+\\sqrt5}2$, bo $\\frac{3-\\sqrt5}2\\approx0{,}38$ jest mniejsze od $1$.\n\nOdpowiedź: $m\\in\\left(\\frac{3+\\sqrt5}2,\\infty\\right)$.\n\nDla $m=3$ funkcja ma postać $9x^2-6x-2$, a jej miejsca zerowe $\\frac{1\\pm\\sqrt3}3$ wynoszą około $-0{,}24$ i $0{,}91$. Oba leżą w przedziale $(-3,1)$."
   },
   {
    "id": "PR-2026-05-11-B",
@@ -1029,7 +1039,8 @@
     "Opisany na okręgu: $|AB|+|CD|=|AD|+|BC|$. Wpisany w okrąg: $|\\sphericalangle BCD|=120^\\circ$.",
     "$|BD|^2=36+81-54=63$; twierdzenie cosinusów w trójkącie $BCD$."
    ],
-   "rozwiazanie": "$|CD|=|BC|+3$; $63=c^2+(c+3)^2+c(c+3)\\Rightarrow3c^2+9c-54=0\\Rightarrow c=3$, $|CD|=6$. $P=\\frac12\\cdot6\\cdot9\\cdot\\frac{\\sqrt3}2+\\frac12\\cdot3\\cdot6\\cdot\\frac{\\sqrt3}2=\\frac{27\\sqrt3}2+\\frac{9\\sqrt3}2=18\\sqrt3$."
+   "rozwiazanie": "$|CD|=|BC|+3$; $63=c^2+(c+3)^2+c(c+3)\\Rightarrow3c^2+9c-54=0\\Rightarrow c=3$, $|CD|=6$. $P=\\frac12\\cdot6\\cdot9\\cdot\\frac{\\sqrt3}2+\\frac12\\cdot3\\cdot6\\cdot\\frac{\\sqrt3}2=\\frac{27\\sqrt3}2+\\frac{9\\sqrt3}2=18\\sqrt3$.",
+   "opowiesc": "Mamy obliczyć dwa boki czworokąta i jego pole. Czworokąt jest jednocześnie wpisany w okrąg i opisany na okręgu. Z warunku opisania wyrazimy $|CD|$ przez $|BC|$. Z warunku wpisania wiemy, że kąt $BCD$ ma $120^\\circ$. Przekątna $BD$ połączy oba trójkąty, na które dzieli czworokąt.\n\n---\n\nW czworokącie opisanym na okręgu sumy przeciwległych boków są równe: $6+|CD|=|BC|+9$. Oznaczmy $c=|BC|$. Wtedy $|CD|=c+3$.\n\nW czworokącie wpisanym w okrąg przeciwległe kąty dopełniają się do $180^\\circ$, więc $|\\sphericalangle BCD|=120^\\circ$.\n\n---\n\nZ twierdzenia cosinusów w trójkącie $ABD$:\n$$|BD|^2=36+81-2\\cdot6\\cdot9\\cdot\\tfrac12=63.$$\nTo samo w trójkącie $BCD$, gdzie $\\cos120^\\circ=-\\frac12$:\n$$63=c^2+(c+3)^2+c(c+3).$$\n\n---\n\nPo uporządkowaniu $3c^2+9c-54=0$, czyli $c^2+3c-18=0$. Dodatni pierwiastek to $c=3$, więc $|BC|=3$ i $|CD|=6$.\n\n---\n\nPole czworokąta to suma pól trójkątów $ABD$ i $BCD$:\n$$\\begin{aligned}P&=\\tfrac12\\cdot6\\cdot9\\cdot\\tfrac{\\sqrt3}2+\\tfrac12\\cdot3\\cdot6\\cdot\\tfrac{\\sqrt3}2\\\\&=\\tfrac{27\\sqrt3}2+\\tfrac{9\\sqrt3}2=18\\sqrt3.\\end{aligned}$$\n\nOdpowiedź: $|BC|=3$, $|CD|=6$, a pole czworokąta wynosi $18\\sqrt3$."
   },
   {
    "id": "PR-2026-05-12.1-B",
@@ -1070,7 +1081,8 @@
     "Pole trójkąta: $P=r\\cdot p$, gdzie $p$ – połowa obwodu, $r=3$.",
     "$P=\\frac12xh$ i $P=3\\left(\\frac x2+b\\right)$, $b=\\sqrt{\\frac{x^2}4+h^2}$; wyznacz $h$."
    ],
-   "rozwiazanie": "$\\frac12xh=\\frac32x+3b\\Rightarrow b=\\frac{x(h-3)}{6}$; z $b^2=\\frac{x^2}4+h^2$: $x^2(h^2-6h)=36h^2\\Rightarrow h=\\frac{6x^2}{x^2-36}$, więc $P=\\frac12xh=\\frac{3x^3}{x^2-36}$."
+   "rozwiazanie": "$\\frac12xh=\\frac32x+3b\\Rightarrow b=\\frac{x(h-3)}{6}$; z $b^2=\\frac{x^2}4+h^2$: $x^2(h^2-6h)=36h^2\\Rightarrow h=\\frac{6x^2}{x^2-36}$, więc $P=\\frac12xh=\\frac{3x^3}{x^2-36}$.",
+   "opowiesc": "Mamy wykazać wzór na pole trawnika w kształcie trójkąta równoramiennego, w który wpisano koło o promieniu $3$. Oznaczymy wysokość trójkąta przez $h$, a ramię przez $b$. Pole zapiszemy na dwa sposoby: przez podstawę i wysokość oraz przez promień koła wpisanego i obwód. Twierdzenie Pitagorasa pozwoli potem usunąć $b$ i wyrazić $h$ przez $x$.\n\n---\n\nPole trójkąta opisanego na okręgu o promieniu $r$ jest równe $r$ razy połowa obwodu. Mamy więc\n$$\\tfrac12xh=3\\cdot\\tfrac{x+2b}2,$$\nskąd\n$$b=\\frac{x(h-3)}6.$$\n\n---\n\nWysokość dzieli trójkąt na dwa trójkąty prostokątne o przyprostokątnych $\\frac x2$ i $h$, więc $b^2=\\frac{x^2}4+h^2$. Podstawiamy wyrażenie na $b$:\n$$\\frac{x^2(h-3)^2}{36}=\\frac{x^2}4+h^2.$$\nPo pomnożeniu przez $36$ i uporządkowaniu\n$$x^2\\left(h^2-6h\\right)=36h^2.$$\n\n---\n\nDzielimy przez $h\\gt0$: $x^2(h-6)=36h$, czyli $h\\left(x^2-36\\right)=6x^2$, a więc\n$$h=\\frac{6x^2}{x^2-36}.$$\nPole trawnika:\n$$P(x)=\\frac12x\\cdot\\frac{6x^2}{x^2-36}=\\frac{3x^3}{x^2-36},$$\nco należało wykazać.\n\n---\n\nMianownik przypomina, że podstawa musi być dłuższa niż $6$ metrów. Przy krótszej podstawie staw o średnicy $6$ metrów po prostu by się nie zmieścił."
   },
   {
    "id": "PR-2026-05-12.2-B",
@@ -1118,7 +1130,8 @@
     "Pochodna ilorazu.",
     "$P'(x)=\\frac{3x^2(x^2-108)}{(x^2-36)^2}$."
    ],
-   "rozwiazanie": "$P'\\lt 0$ dla $x\\in(6,6\\sqrt3)$, $P'\\gt 0$ dla $x\\in(6\\sqrt3,15]$; $P(6\\sqrt3)=\\frac{3\\cdot648\\sqrt3}{72}=27\\sqrt3$ (trójkąt równoboczny)."
+   "rozwiazanie": "$P'\\lt 0$ dla $x\\in(6,6\\sqrt3)$, $P'\\gt 0$ dla $x\\in(6\\sqrt3,15]$; $P(6\\sqrt3)=\\frac{3\\cdot648\\sqrt3}{72}=27\\sqrt3$ (trójkąt równoboczny).",
+   "opowiesc": "Mamy znaleźć długość podstawy, przy której pole trawnika jest najmniejsze. Obliczymy pochodną funkcji $P$, wyznaczymy jej miejsce zerowe w przedziale $(6,15]$ i zbadamy znak.\n\n---\n\nZe wzoru na pochodną ilorazu:\n$$\\begin{aligned}P'(x)&=\\frac{9x^2\\left(x^2-36\\right)-3x^3\\cdot2x}{\\left(x^2-36\\right)^2}\\\\&=\\frac{3x^2\\left(x^2-108\\right)}{\\left(x^2-36\\right)^2}.\\end{aligned}$$\n\n---\n\nZnak pochodnej zależy od znaku $x^2-108$. Pochodna zeruje się dla $x=\\sqrt{108}=6\\sqrt3\\approx10{,}4$, a ta liczba należy do przedziału $(6,15]$. Na przedziale $\\left(6,6\\sqrt3\\right)$ pochodna jest ujemna, a na $\\left(6\\sqrt3,15\\right]$ dodatnia. Funkcja ma więc w punkcie $6\\sqrt3$ najmniejszą wartość.\n\n---\n\nObliczamy ją:\n$$P\\left(6\\sqrt3\\right)=\\frac{3\\cdot648\\sqrt3}{108-36}=27\\sqrt3.$$\n\nOdpowiedź: pole trawnika jest najmniejsze dla podstawy długości $6\\sqrt3$ m i wynosi $27\\sqrt3\\ \\text{m}^2$.\n\n---\n\nTrójkąt o podstawie $6\\sqrt3$ i wysokości $\\frac{6\\cdot108}{72}=9$ ma ramiona $\\sqrt{27+81}=6\\sqrt3$, jest więc równoboczny. Spośród trójkątów opisanych na danym kole najmniejsze pole ma zawsze trójkąt równoboczny."
   }
  ]
 }
