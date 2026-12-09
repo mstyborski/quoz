@@ -70,7 +70,7 @@ jobs:
         run: |
           supabase db push --linked -p "$SUPABASE_DB_PASSWORD" --yes && exit 0
           PW=$(python3 -c 'import os,urllib.parse;print(urllib.parse.quote(os.environ["SUPABASE_DB_PASSWORD"],safe=""))')
-          for h in aws-1-eu-central-1 aws-0-eu-central-1; do
+          for h in aws-0-eu-central-1 aws-1-eu-central-1; do
             echo "Próba przez pooler $h"
             supabase db push --db-url "postgresql://postgres.$SUPABASE_PROJECT_ID:$PW@$h.pooler.supabase.com:5432/postgres" --yes && exit 0
           done
