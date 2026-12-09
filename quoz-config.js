@@ -16,6 +16,10 @@
     test: '',      // Q Test (test domyślny; pozostałe testy: test/testy.js)
     matura: ''     // Q Matura
   };
+  // Prace serwisowe: tekst komunikatu wstrzymuje połączenia modułu z serwerem (wyniki czekają na urządzeniu). Puste = normalna praca.
+  window.QUOZ_SERWIS = window.QUOZ_SERWIS || {
+    matura: 'Trwają prace serwisowe: przenosimy Q Maturę na szybszy serwer. Możesz rozwiązywać zadania, a wyniki zapiszą się na tym urządzeniu i wyślą same, gdy skończymy (zwykle w ciągu godziny).'
+  };
   // Serwer „centralny” (quiz, v2): motyw świąteczny i licznik wejść.
   window.QUOZ_HUB = QUOZ_API.v2 || 'https://script.google.com/macros/s/AKfycbz4e9oBETSZ1E2W5HgDCMPa7KP2Uzk7VcQupOLNoCw4yFNaVEXits1yqmRA9E-XT5jb/exec';
 

@@ -409,6 +409,10 @@ const esc=s=>String(s===undefined||s===null?'':s).replace(/[&<>"']/g,c=>({'&':'&
 // Q Matura (rodzina QUOZ). Uczeń: kod od prowadzącego; prowadzący: #admin + PIN. Dane uczniów w arkuszu (Apps Script),
 // treść zadań w data/content.json. Zdarzenia czekają w kolejce w przeglądarce i są wysyłane paczkami (brak zasięgu niczego nie gubi).
 var SCRIPT_URL="https://script.google.com/macros/s/AKfycbyFzNfZ644DbjbxnXLrgidUfa30G3rT2AM2yWwmAloMhUImGSuyw_QzQxF9CF7Z2cSa/exec";if(window.QUOZ_API&&QUOZ_API.matura)SCRIPT_URL=QUOZ_API.matura;
+// Prace serwisowe (QUOZ_SERWIS.matura w quoz-config.js): aplikacja nie łączy się z serwerem, wyniki czekają na urządzeniu
+// i wysyłają się same po zakończeniu prac. Uczeń z zapisanymi danymi pracuje dalej jak bez internetu.
+var SERWIS=(window.QUOZ_SERWIS&&QUOZ_SERWIS.matura)||'';
+if(SERWIS)document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.id='serwis';b.setAttribute('role','status');b.textContent='🛠 '+SERWIS;b.style.cssText='position:sticky;top:0;z-index:50;background:#fff4d6;color:#4a3b00;border-bottom:1px solid #e8d48a;padding:10px 14px;text-align:center;font-size:.95em;line-height:1.4';document.body.prepend(b)});
 let RADY=[],CIEK=[],WZ=null,PD=null,WZT='cke',TOPICS=[],ALOGIN=ls('login'),ME=null;
 let TASKS=[],KB={},WYM={},HINTS={},QUOTES=[],METHODS=[],byId={},ARKS=[],FACTS=[],OMAT={},IDX={kol:[],wiersze:[]},DRIVE='';
 const GEN={"I":"Sprawność rachunkowa","II":"Informacje","III":"Reprezentacje","IV":"Rozumowanie"};
@@ -433,7 +437,7 @@ if(PREVIEW)CODE='';
 function fromServer(st){const set=Object.assign({},SDEF,st.settings||{});let loc={};try{loc=JSON.parse(ls('set')||'{}')}catch(e){}
  return {name:st.name,code:st.code,last:st.last,level:st.level,mode:st.mode,attempts:st.attempts||{},feel:st.feel||{},skips:st.skips||[],early:st.early||0,days:st.days||[],
   lesson:st.lesson||nextLessonDefault(),poolN:st.poolN||8,pool:st.pool,mv:!!st.mv,meet:st.meet||[],settings:Object.assign(set,loc),get inter(){return this.settings.ni||0},set inter(v){this.settings.ni=v}}}
-function save(){if(!S||ADMIN||PREVIEW)return;try{ls('cache_'+S.code,JSON.stringify(S));ls('set',JSON.stringify(S.settings))}catch(e){}}
+function save(){if(!S||ADMIN||PREVIEW)return;try{ls('cache_'+(CODE||S.code),JSON.stringify(S));if(CODE&&S.code&&S.code!==CODE)ls('cache_'+S.code,null);ls('set',JSON.stringify(S.settings))}catch(e){}}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function queue(){try{return JSON.parse(ls('q_'+CODE)||'[]')}catch(e){return []}}
 function push(it){if(ADMIN||PREVIEW)return;it.uid=uid();it.d=it.d||today();const q=queue();q.push(it);ls('q_'+CODE,JSON.stringify(q.slice(-500)));save();clearTimeout(push.t);push.t=setTimeout(flush,1200)}
@@ -443,7 +447,7 @@ function flush(){if(flushing||!SCRIPT_URL||!CODE)return;const q=queue();if(!q.le
  .catch(()=>sync(false)).then(()=>{flushing=false;if(queue().length&&navigator.onLine!==false)setTimeout(flush,4000)})}
 function sync(ok){const el=document.getElementById('sync');if(el)el.textContent=queue().length?'⟳ '+queue().length+' do wysłania':(ok?'✓ zapisane':'')}
 function syncSettings(){save();push({k:'settings',v:S.settings})}
-function postJ(o){return fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+function postJ(o){if(SERWIS)return Promise.reject(new Error('serwis'));return fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
 const dni=n=>n===1?'1 dzień':n+' dni';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -1557,7 +1561,7 @@ function vMetoda(a){if(!BOOK)return bookLoad(()=>vMetoda(a));const L=[];BOOK.rep
  M.innerHTML=(ADMIN?`<div class="card"><b>Podgląd:</b> tak uczeń widzi zakładkę „Jak to działa”. <button class="btn sec" id="gb">← Wróć do podręcznika</button></div>`:'')+`<div class="card hero"><h2>Jak to działa</h2><p class="motto">Nie zadania, a wyzwania!</p><p style="margin:0">Q Matura nie tylko sprawdza odpowiedzi. Z każdego rozwiązanego zadania odczytuje kilka informacji i na ich podstawie dobiera kolejne zadania, przygotowuje spotkania z prowadzącym i pokazuje prognozę wyniku z zakresem niepewności. Poniżej opisujemy, jak to działa i dlaczego.</p></div>`+L.map(([id,b])=>`<div class="card guide" id="m-${id}">${md(b)}</div>`).join('');
  rend(M);const gb=document.getElementById('gb');if(gb)gb.onclick=vGuide;if(a){const e=document.getElementById('m-'+a);if(e)e.scrollIntoView()}else window.scrollTo(0,0)}
 // ---------- logowanie ucznia ----------
-function login(msg){document.getElementById('nav').innerHTML='';const tbx=document.getElementById('tabbar');if(tbx)tbx.innerHTML='';document.body.classList.remove('hasTabs');const k=new URLSearchParams(location.search).get('k')||'';
+function login(msg){if(SERWIS)msg='Logowanie wróci po zakończeniu prac serwisowych, zwykle w ciągu godziny.';document.getElementById('nav').innerHTML='';const tbx=document.getElementById('tabbar');if(tbx)tbx.innerHTML='';document.body.classList.remove('hasTabs');const k=new URLSearchParams(location.search).get('k')||'';
  M.innerHTML=`<div class="card hero" style="max-width:420px;margin:30px auto"><h2 style="font-size:1.6em;margin-bottom:2px">Q Matura</h2><p class="motto" style="font-size:1.25em">Nie zadania, a wyzwania!</p><p class="mut">Matematyka do matury – po trochu, codziennie, bez stresu.</p></div>
  <div class="card" style="max-width:420px;margin:0 auto">${msg?`<div class="fb r">${msg}</div>`:''}<label>Twój kod od prowadzącego<input id="code" value="${k}" autocapitalize="characters" autocomplete="off" placeholder="np. ABC-123" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-size:1.2em;letter-spacing:.1em;margin:8px 0"></label><button class="btn" id="go" style="width:100%">Zaczynam</button><p class="mut">Kod wpisujesz tylko raz na tym urządzeniu.</p><p class="mut" style="text-align:right;margin:0"><a href="#admin">Panel prowadzącego →</a></p></div>`;
  const f=()=>{const c=document.getElementById('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<6){login('Kod ma 6 znaków.');return}
@@ -1591,7 +1595,7 @@ function boot(){let loc={};try{loc=JSON.parse(ls('set')||'{}')}catch(e){}S={sett
   if(PREVIEW){S=fromServer({name:'Podgląd ucznia',code:'',level:'PP',mode:'kurs',lesson:nextLessonDefault(),poolN:8});applySettings();
    const b=document.createElement('div');b.id='pvbar';b.innerHTML='👁 Podgląd ucznia – bez personalizacji, nic nie jest zapisywane · <a href="#admin">Wróć do panelu</a>';document.body.prepend(b);go('start');return}
   if(!CODE){login();return}
-  let cached=null;try{cached=JSON.parse(ls('cache_'+CODE)||'null')}catch(e){}
+  let cached=null;try{cached=JSON.parse(ls('cache_'+CODE)||'null');if(!cached)for(const k of Object.keys(localStorage))if(/cache_/.test(k)&&k.replace(/^.*cache_/,'').toUpperCase().replace(/[^A-Z0-9]/g,'')===CODE){cached=JSON.parse(localStorage.getItem(k));break}}catch(e){}
   postJ({type:'login',code:CODE}).then(d=>{if(d.ok)start(d.state);else logout(d.error)}).catch(()=>{if(cached){S=fromServer(cached);S.attempts=cached.attempts;applySettings();go('start')}else login('Brak połączenia z serwerem.')})})
  .catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać zadań. Sprawdź połączenie i odśwież stronę.</div>'})}
 window.addEventListener('online',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
