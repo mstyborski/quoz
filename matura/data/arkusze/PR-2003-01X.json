@@ -574,7 +574,8 @@
     "Wierzchołek w środku między $-2$ i $4$.",
     "Porównaj $f(1)$, $f(-3)$, $f(5)$."
    ],
-   "rozwiazanie": "$f(1)=9$, $f(-3)=f(5)=-7$."
+   "rozwiazanie": "$f(1)=9$, $f(-3)=f(5)=-7$.",
+   "opowiesc": "Mamy znaleźć najmniejszą i największą wartość funkcji kwadratowej na przedziale domkniętym. Porównamy wartości na końcach przedziału z wartością w wierzchołku, o ile wierzchołek leży w przedziale.\n\n---\n\nFunkcja $f(x)=(x+2)(4-x)$ ma miejsca zerowe $-2$ i $4$, a ramiona paraboli są skierowane w dół. Wierzchołek leży w połowie między miejscami zerowymi, czyli dla $x=1$, a ten punkt należy do przedziału $\\langle-3;5\\rangle$.\n\n---\n\nObliczamy wartości:\n$$f(1)=3\\cdot3=9,$$\n$$f(-3)=(-1)\\cdot7=-7,$$\n$$f(5)=7\\cdot(-1)=-7.$$\n\n---\n\nOdpowiedź: największa wartość funkcji w przedziale $\\langle-3;5\\rangle$ jest równa $9$, a najmniejsza $-7$.\n\nOba końce przedziału leżą w tej samej odległości od osi symetrii $x=1$, dlatego wartości na nich są równe. Najmniejszą wartość funkcja przyjmuje więc w dwóch punktach."
   },
   {
    "id": "PR-2003-01X-12-B",
@@ -616,7 +617,8 @@
     "$(a^2-4)x=a-2$.",
     "Osobno $a=2$ i $a=-2$."
    ],
-   "rozwiazanie": "$a=2$: $0=0$; $a=-2$: $0=-4$; inaczej $x=\\frac1{a+2}$."
+   "rozwiazanie": "$a=2$: $0=0$; $a=-2$: $0=-4$; inaczej $x=\\frac1{a+2}$.",
+   "opowiesc": "Mamy zbadać liczbę rozwiązań równania liniowego z parametrem. Zapiszemy je w postaci $A\\cdot x=B$ i rozpatrzymy przypadki, w których współczynnik $A$ jest zerem.\n\n---\n\nPo przeniesieniu wyrazów:\n$$\\left(a^2-4\\right)x=a-2,$$\nczyli\n$$(a-2)(a+2)\\,x=a-2.$$\n\n---\n\nDla $a=2$ równanie ma postać $0\\cdot x=0$ i spełnia je każda liczba rzeczywista.\n\nDla $a=-2$ równanie ma postać $0\\cdot x=-4$ i nie ma rozwiązań.\n\nDla pozostałych $a$ jedynym rozwiązaniem jest $x=\\frac1{a+2}$.\n\n---\n\nOdpowiedź: dla $a=2$ równanie ma nieskończenie wiele rozwiązań, dla $a=-2$ nie ma rozwiązań, a dla $a\\ne\\pm2$ ma dokładnie jedno rozwiązanie."
   },
   {
    "id": "PR-2003-01X-13-B",
@@ -661,7 +663,8 @@
     "Licznik musi się zerować w $-3$: $9+a=0$.",
     "$\\frac{x^2-9}{x+3}=x-3$."
    ],
-   "rozwiazanie": "$\\lim\\limits_{x\\to-3}(x-3)=-6=b$."
+   "rozwiazanie": "$\\lim\\limits_{x\\to-3}(x-3)=-6=b$.",
+   "opowiesc": "Mamy dobrać parametry tak, aby funkcja była ciągła w punkcie $x=-3$. Granica musi istnieć, być skończona i równać się $g(-3)=b$. Mianownik dąży do zera, więc licznik też musi się zerować w punkcie $-3$.\n\n---\n\nWarunek zerowania licznika: $9+a=0$, czyli $a=-9$.\n\n---\n\nDla $a=-9$ i $x\\ne-3$:\n$$\\frac{x^2-9}{x+3}=\\frac{(x-3)(x+3)}{x+3}=x-3.$$\nStąd\n$$\\lim_{x\\to-3}g(x)=-3-3=-6.$$\n\n---\n\nCiągłość wymaga, aby $b=-6$.\n\nOdpowiedź: funkcja $g$ jest ciągła w punkcie $x=-3$ dla $a=-9$ i $b=-6$."
   },
   {
    "id": "PR-2003-01X-14-B",
@@ -708,7 +711,8 @@
     "$a_{n+1}=S_{n+1}-S_n$.",
     "Sprawdź $a_1=S_1$."
    ],
-   "rozwiazanie": "$S_{n+1}-S_n=4n+1$, $a_n=4n-3$, $a_{n+1}-a_n=4$."
+   "rozwiazanie": "$S_{n+1}-S_n=4n+1$, $a_n=4n-3$, $a_{n+1}-a_n=4$.",
+   "opowiesc": "Mamy wyznaczyć ogólny wyraz ciągu ze wzoru na sumę jego początkowych wyrazów i wykazać, że ciąg jest arytmetyczny. Wyraz $a_n$ to różnica dwóch kolejnych sum. Pierwszy wyraz sprawdzimy osobno.\n\n---\n\nPierwszy wyraz: $a_1=S_1=2-1=1$.\n\nDla $n\\ge2$:\n$$\\begin{aligned}a_n&=S_n-S_{n-1}\\\\&=2n^2-n-2(n-1)^2+(n-1)\\\\&=4n-3.\\end{aligned}$$\nDla $n=1$ wzór daje $1$, czyli $a_1$. Zatem $a_n=4n-3$ dla każdego $n\\ge1$.\n\n---\n\nRóżnica kolejnych wyrazów\n$$a_{n+1}-a_n=4$$\nnie zależy od $n$, więc ciąg jest arytmetyczny o różnicy $4$, co należało wykazać.\n\nOdpowiedź: $a_n=4n-3$."
   },
   {
    "id": "PR-2003-01X-15-B",
@@ -755,7 +759,8 @@
     "$0+1+\\ldots+14=105=15\\cdot7$.",
     "$a_1q^7=a_8$."
    ],
-   "rozwiazanie": "$(a_1q^7)^{15}=3^{15}$."
+   "rozwiazanie": "$(a_1q^7)^{15}=3^{15}$.",
+   "opowiesc": "Mamy obliczyć iloczyn piętnastu początkowych wyrazów ciągu geometrycznego, znając tylko ósmy wyraz. Ósmy wyraz leży dokładnie pośrodku piętnastu, więc spodziewamy się, że wystarczy.\n\n---\n\nIloczyn wyrazów $a_1,\\ a_1q,\\ \\ldots,\\ a_1q^{14}$:\n$$a_1^{15}\\,q^{0+1+\\ldots+14}=a_1^{15}\\,q^{105},$$\nbo $0+1+\\ldots+14=\\frac{14\\cdot15}2=105$.\n\n---\n\nPonieważ $105=15\\cdot7$:\n$$a_1^{15}q^{105}=\\left(a_1q^7\\right)^{15}=a_8^{15}.$$\n\nOdpowiedź: iloczyn piętnastu początkowych wyrazów jest równy $3^{15}$.\n\n---\n\nTak jak poprzednio: wyrazy położone symetrycznie wokół środka dają w iloczynie $a_8^2$, a siedem takich par i środkowy wyraz to razem $a_8^{15}$."
   },
   {
    "id": "PR-2003-01X-16-B",
@@ -797,7 +802,8 @@
     "$n=6$, $p=\\frac16$, $k\\in\\{5,6\\}$.",
     "$\\binom65\\cdot\\frac5{6^6}+\\frac1{6^6}$."
    ],
-   "rozwiazanie": "$\\frac{30+1}{6^6}=\\frac{31}{46\\,656}$."
+   "rozwiazanie": "$\\frac{30+1}{6^6}=\\frac{31}{46\\,656}$.",
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że w sześciu rzutach kostką szóstka wypadnie co najmniej pięć razy. Rozpatrzymy dwa przypadki: dokładnie pięć szóstek i sześć szóstek.\n\n---\n\nWszystkich wyników jest $6^6=46\\,656$.\n\n---\n\nDokładnie pięć szóstek: rzut bez szóstki wybieramy na $6$ sposobów, a wypada w nim jedna z pięciu innych liczb. Daje to $6\\cdot5=30$ wyników.\n\nSześć szóstek: jeden wynik.\n\n---\n\nOdpowiedź: prawdopodobieństwo wynosi\n$$\\frac{30+1}{46\\,656}=\\frac{31}{46\\,656}.$$\n\nTo mniej niż jedna tysięczna. W grach planszowych taki wynik zdarza się chyba tylko w opowieściach przegranych."
   },
   {
    "id": "PR-2003-01X-17-B",
@@ -840,7 +846,8 @@
     "$|CA|^2+|CB|^2=|AB|^2$.",
     "$36+(y+1)^2+4+(y-3)^2=64+16$."
    ],
-   "rozwiazanie": "$2y^2-4y+50=80\\iff y^2-2y-15=0$."
+   "rozwiazanie": "$2y^2-4y+50=80\\iff y^2-2y-15=0$.",
+   "opowiesc": "Mamy znaleźć na osi $Oy$ punkt $C$, z którego odcinek $AB$ widać pod kątem prostym. Warunek kąta prostego zapiszemy jako zerowy iloczyn skalarny wektorów $\\overrightarrow{CA}$ i $\\overrightarrow{CB}$.\n\n---\n\nNiech $C=(0,y)$. Wtedy\n$$\\overrightarrow{CA}=[-6,\\,-1-y],$$\n$$\\overrightarrow{CB}=[2,\\,3-y].$$\n\n---\n\nIloczyn skalarny:\n$$-12+(-1-y)(3-y)=y^2-2y-15.$$\nPrzyrównujemy do zera: $(y-5)(y+3)=0$, czyli $y=5$ lub $y=-3$.\n\nOdpowiedź: $C=(0,5)$ lub $C=(0,-3)$.\n\n---\n\nOba punkty leżą na okręgu o średnicy $AB$, zgodnie z twierdzeniem Talesa. Środek tego okręgu to $(-2,1)$, a promień $\\sqrt{20}$. Rzeczywiście, $4+16=20$ dla obu punktów."
   },
   {
    "id": "PR-2003-01X-18-B",
@@ -879,7 +886,8 @@
     "Krawędź, przekątna ściany i przekątna sześcianu tworzą trójkąt prostokątny.",
     "Kąt prosty leży przy końcu przekątnej ściany."
    ],
-   "rozwiazanie": "$\\cos\\alpha=\\frac{a\\sqrt2}{a\\sqrt3}=\\frac{\\sqrt6}3$."
+   "rozwiazanie": "$\\cos\\alpha=\\frac{a\\sqrt2}{a\\sqrt3}=\\frac{\\sqrt6}3$.",
+   "opowiesc": "Mamy obliczyć cosinus kąta między przekątną sześcianu a przekątną ściany wychodzącą z tego samego wierzchołka. Weźmy sześcian $ABCDEFGH$ o krawędzi $a$, przekątną $AG$ i przekątną podstawy $AC$. Kąt $GAC$ leży w trójkącie prostokątnym $ACG$, bo krawędź $CG$ jest prostopadła do podstawy.\n\n---\n\nW trójkącie $ACG$ przyprostokątna $AC$ to przekątna kwadratu, $|AC|=a\\sqrt2$, a przeciwprostokątna $AG$ to przekątna sześcianu, $|AG|=a\\sqrt3$. Na rysunku zaznaczamy kąt $GAC$ przy wierzchołku $A$.\n\n---\n\nCosinus kąta $\\alpha=\\sphericalangle GAC$:\n$$\\cos\\alpha=\\frac{|AC|}{|AG|}=\\frac{a\\sqrt2}{a\\sqrt3}=\\frac{\\sqrt6}3.$$\n\nOdpowiedź: cosinus szukanego kąta jest równy $\\frac{\\sqrt6}3$.\n\n---\n\nTo jest kąt nachylenia przekątnej sześcianu do płaszczyzny ściany, około $35{,}3^\\circ$. Przekątne ścian $AF$ i $AH$ dają ten sam kąt, bo sześcian wygląda tak samo z każdej strony."
   },
   {
    "id": "PR-2003-01X-19-B",
@@ -922,7 +930,8 @@
     "$a+b=2c$, a $a+b+2c=40$.",
     "$h^2+\\left(\\frac{a+b}2\\right)^2=181$."
    ],
-   "rozwiazanie": "$h^2=181-100=81$, $P=10\\cdot9=90$."
+   "rozwiazanie": "$h^2=181-100=81$, $P=10\\cdot9=90$.",
+   "opowiesc": "Mamy obliczyć pole trapezu równoramiennego opisanego na okręgu, znając obwód i przekątną. Z warunku opisania na okręgu wyznaczymy sumę podstaw, a z przekątnej wysokość.\n\n---\n\nW czworokącie opisanym na okręgu $a+b=2c$. Z obwodu $a+b+2c=40$ mamy $a+b=20$ i $c=10$.\n\n---\n\nRzut przekątnej na dłuższą podstawę ma długość $\\frac{a+b}2=10$. Z twierdzenia Pitagorasa:\n$$h^2=181-100=81,\\qquad h=9.$$\n\n---\n\nPole:\n$$P=\\frac{a+b}2\\cdot h=10\\cdot9=90.$$\n\nOdpowiedź: pole trapezu jest równe $90\\ \\text{cm}^2$."
   },
   {
    "id": "PR-2003-01X-20-B",
@@ -970,7 +979,8 @@
     "Dziedzina: $x\\gt3$.",
     "$x^2-kx+3k-1=0$ ma mieć dwa pierwiastki większe od $3$."
    ],
-   "rozwiazanie": "$\\Delta=k^2-12k+4$, $f(3)=8\\gt0$, $\\frac k2\\gt3$."
+   "rozwiazanie": "$\\Delta=k^2-12k+4$, $f(3)=8\\gt0$, $\\frac k2\\gt3$.",
+   "opowiesc": "Mamy wyznaczyć wartości parametru $k$, dla których równanie logarytmiczne ma dwa różne pierwiastki. Ustalimy dziedzinę, zamienimy różnicę logarytmów na logarytm ilorazu i przejdziemy do równania kwadratowego, którego oba pierwiastki muszą być większe od $3$.\n\n---\n\nDziedzina: $x^2-1\\gt0$ i $x-3\\gt0$, czyli $x\\gt3$. Ponadto $k\\gt0$.\n\n---\n\nRównanie jest równoważne warunkowi $\\frac{x^2-1}{x-3}=k$, czyli\n$$x^2-kx+3k-1=0.$$\n\n---\n\nTrójmian $f(x)=x^2-kx+3k-1$ ma mieć dwa różne pierwiastki większe od $3$.\n\nWyróżnik: $\\Delta=k^2-12k+4\\gt0$, czyli $k\\lt6-4\\sqrt2$ lub $k\\gt6+4\\sqrt2$.\n\nWartość w punkcie $3$: $f(3)=9-3k+3k-1=8\\gt0$ dla każdego $k$.\n\nWierzchołek na prawo od $3$: $\\frac k2\\gt3$, czyli $k\\gt6$.\n\n---\n\nCzęść wspólna to $k\\gt6+4\\sqrt2$.\n\nOdpowiedź: $k\\in\\left(6+4\\sqrt2,\\infty\\right)$.\n\nZnów wartość $f(3)$ okazała się stała. Autorzy dobierają liczby tak, by parametr znikał w tym miejscu, i to jest najprzyjemniejszy moment całego zadania."
   },
   {
    "id": "PR-2003-01X-21-B",
@@ -1025,7 +1035,8 @@
     "$r^2=\\frac{R^2H}{H-2R}$.",
     "$V'(H)=0\\iff H=4R$."
    ],
-   "rozwiazanie": "$V(12)=\\frac{3\\pi\\cdot144}6=72\\pi$, $r^2=18$."
+   "rozwiazanie": "$V(12)=\\frac{3\\pi\\cdot144}6=72\\pi$, $r^2=18$.",
+   "opowiesc": "Mamy znaleźć stożek opisany na kuli o promieniu $3$, który ma najmniejszą objętość. Z przekroju osiowego wyrazimy promień podstawy przez wysokość, zapiszemy objętość jako funkcję wysokości i znajdziemy jej minimum.\n\n---\n\nPrzekrój osiowy to trójkąt równoramienny z okręgiem wpisanym o promieniu $3$. Z podobieństwa trójkątów, tak jak w zadaniu z kulą o promieniu $4$, otrzymujemy\n$$\\frac3{H-3}=\\frac r{\\sqrt{r^2+H^2}},$$\na po przekształceniach\n$$r^2=\\frac{9H}{H-6},\\qquad H\\gt6.$$\n\n---\n\nObjętość:\n$$V(H)=\\frac13\\pi r^2H=\\frac{3\\pi H^2}{H-6}.$$\nPochodna:\n$$V'(H)=\\frac{3\\pi H(H-12)}{(H-6)^2}.$$\nJest ujemna na $(6,12)$ i dodatnia dla $H\\gt12$, więc minimum przypada na $H=12$.\n\n---\n\nWtedy $r^2=\\frac{108}6=18$, czyli $r=3\\sqrt2$, a\n$$V=\\frac{3\\pi\\cdot144}6=72\\pi.$$\n\nOdpowiedź: najmniejszą objętość ma stożek o wysokości $12$ cm i promieniu podstawy $3\\sqrt2$ cm. Jego objętość wynosi $72\\pi\\ \\text{cm}^3$.\n\n---\n\nZnów wysokość jest równa czterem promieniom kuli, a objętość stożka jest dwa razy większa od objętości kuli, równej $36\\pi$. Te proporcje nie zależą od rozmiaru kuli."
   }
  ]
 }
