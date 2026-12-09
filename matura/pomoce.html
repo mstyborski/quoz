@@ -1025,7 +1025,7 @@ function tKulen(){const S={n:5};
   document.getElementById('pl').innerHTML=`<svg class="pl" viewBox="0 0 ${W} ${H+20}" role="img">${s}</svg>`;
   const v=vball(n),q=v/2**n;let tab='';for(let k=1;k<=8;k++)tab+=`<div class="${k===n?'ca':''}" style="margin:2px 0">${KX(vballTex(k))}</div>`;
   document.getElementById('info').innerHTML=`<div class="fx">${KX(vballTex(n))}</div><ul class="props"><li>Dla R = 1: V<sub>${n}</sub> ≈ <b class="cp">${F(v,4)}</b></li><li>Kula zajmuje ≈ <b>${q<0.001?q.toExponential(2).replace('.',','):F(q*100,2)+'%'}</b> sześcianu o boku 2 opisanego na niej.</li><li>Warstwa przy brzegu (od 0,9R do R) to ${F((1-0.9**n)*100,1)}% objętości kuli.</li></ul>
-   <div class="note"><b>Zaskoczenia:</b> objętość kuli jednostkowej rośnie tylko do wymiaru 5 (≈ 5,26), potem maleje do zera. W wysokich wymiarach niemal cała objętość kuli leży tuż przy jej brzegu, a w sześcianie – w pobliżu narożników.</div>
+   <div class="note"><b>Zaskoczenia:</b> objętość kuli jednostkowej rośnie tylko do wymiaru 5 (≈ 5,26), potem maleje do zera. W wysokich wymiarach niemal cała objętość kuli leży tuż przy jej brzegu, a kula wpisana w sześcian zajmuje znikomą część jego objętości: prawie wszystko mieści się w jego rogach, poza kulą.</div>
    <details><summary>Wzory dla n = 1…8</summary>${tab}<div class="mut">Ogólnie: ${KX('V_{2k}=\\frac{\\pi^k}{k!}R^{2k}')}, ${KX('V_{2k+1}=\\frac{2^{k+1}\\pi^k}{(2k+1)!!}R^{2k+1}')}, gdzie ${KX('(2k+1)!!=1\\cdot3\\cdot5\\cdots(2k+1)')}.</div></details>`}
  bindCtl(M,S,draw);draw()}
 
