@@ -1,0 +1,1020 @@
+{
+ "wersja": "2026-12-09a",
+ "opis": "Tryb „Rozpoznaj metodę”: pary zadań, które uczniowie mylą. Dla każdego zadania trafny pierwszy krok (ok), trzy błędne (zle, z diagnozą d) i uzasadnienie (bo). s – strona pary (a albo b). Sprawdza buduj.py.",
+ "pary": [
+  {
+   "id": "ciagi",
+   "n": "Ciąg arytmetyczny i ciąg geometryczny",
+   "poziom": "PP",
+   "a": "ciąg arytmetyczny",
+   "b": "ciąg geometryczny",
+   "kontrast": "W ciągu arytmetycznym kolejne wyrazy różnią się o stałą liczbę $r$, więc odległość między wyrazami pokonujemy dodawaniem: $a_n=a_k+(n-k)r$. W ciągu geometrycznym kolejne wyrazy powstają przez mnożenie przez $q$, więc $a_n=a_k\\cdot q^{n-k}$, a dwa dane wyrazy najlepiej przez siebie podzielić."
+  },
+  {
+   "id": "ustaw",
+   "n": "Ustawiamy czy wybieramy?",
+   "poziom": "PR",
+   "a": "kolejność ma znaczenie",
+   "b": "kolejność nie ma znaczenia",
+   "kontrast": "Gdy liczy się kolejność (ciąg, kod, kolejne losowania zapisane po kolei), mnożymy liczby możliwości na kolejnych miejscach albo liczymy permutacje. Gdy wybieramy podzbiór, a kolejność nie ma znaczenia (zakład w grze liczbowej, miejsca dla jednakowych cyfr), używamy symbolu Newtona [czyt. niutona]."
+  },
+  {
+   "id": "bern",
+   "n": "Model klasyczny i schemat Bernoulliego",
+   "poziom": "PR",
+   "a": "model klasyczny",
+   "b": "schemat Bernoulliego",
+   "kontrast": "Schemat Bernoulliego [czyt. bernulego] pasuje wtedy, gdy powtarzamy tę samą próbę, niezależnie i z tym samym prawdopodobieństwem sukcesu (partie, rzuty, kolejne przesyłki). Gdy losujemy bez zwracania z jednego zbioru albo pytamy o układ wyników, a nie o liczbę sukcesów, liczymy jednakowo prawdopodobne zdarzenia elementarne w modelu klasycznym."
+  },
+  {
+   "id": "tales",
+   "n": "Twierdzenie Talesa i podobieństwo trójkątów",
+   "poziom": "PP",
+   "a": "proste równoległe",
+   "b": "trójkąty podobne bez równoległych",
+   "kontrast": "Gdy proste równoległe przecinają ramiona kąta albo dwie przecinające się proste, powstają trójkąty podobne, a odcinki porównujemy, licząc je od wspólnego wierzchołka. Gdy prostych równoległych nie ma, szukamy dwóch trójkątów o równych kątach i dopasowujemy boki leżące naprzeciw równych kątów."
+  },
+  {
+   "id": "tryg",
+   "n": "Trójkąt prostokątny czy dowolny",
+   "poziom": "PP",
+   "a": "trójkąt prostokątny",
+   "b": "trójkąt dowolny",
+   "kontrast": "W trójkącie prostokątnym boki i kąty wiążą definicje sinusa, cosinusa i tangensa. Gdy trójkąt nie jest prostokątny, a znamy dwa boki i kąt między nimi, trzeci bok daje twierdzenie cosinusów, a pole wzór $P=\\frac12ab\\sin\\gamma$."
+  },
+  {
+   "id": "sincos",
+   "n": "Twierdzenie sinusów i twierdzenie cosinusów",
+   "poziom": "PR",
+   "a": "twierdzenie sinusów",
+   "b": "twierdzenie cosinusów",
+   "kontrast": "Twierdzenie sinusów łączy bok z kątem leżącym naprzeciw niego i z promieniem okręgu opisanego: $\\frac{a}{\\sin\\alpha}=2R$. Twierdzenie cosinusów łączy trzy boki z jednym kątem; sięgamy po nie, gdy znamy dwa boki i kąt między nimi albo trzy boki."
+  },
+  {
+   "id": "nierow",
+   "n": "Nierówność kwadratowa i nierówność wymierna",
+   "poziom": "PR",
+   "a": "nierówność kwadratowa",
+   "b": "nierówność wymierna",
+   "kontrast": "W nierówności kwadratowej wystarczą miejsca zerowe i kierunek ramion paraboli. W nierówności wymiernej nie wolno mnożyć przez mianownik o nieznanym znaku: ustalamy dziedzinę, przenosimy wszystko na jedną stronę, sprowadzamy do wspólnego mianownika i badamy znak iloczynu licznika i mianownika."
+  },
+  {
+   "id": "ekstr",
+   "n": "Wierzchołek czy koniec przedziału",
+   "poziom": "PP",
+   "a": "wierzchołek paraboli",
+   "b": "końce przedziału",
+   "kontrast": "Na całej prostej funkcja kwadratowa przyjmuje wartość największą albo najmniejszą tylko w wierzchołku. W przedziale domkniętym porównujemy wartości na końcach przedziału i w wierzchołku, o ile jego pierwsza współrzędna należy do przedziału."
+  },
+  {
+   "id": "katy",
+   "n": "Kąt nachylenia ściany i krawędzi bocznej",
+   "poziom": "PP",
+   "a": "ściana boczna",
+   "b": "krawędź boczna",
+   "kontrast": "Kąt nachylenia ściany bocznej leży w trójkącie z wysokością ostrosłupa i odcinkiem od spodka wysokości do środka krawędzi podstawy; w ostrosłupie prawidłowym czworokątnym to połowa boku kwadratu. Kąt nachylenia krawędzi bocznej leży w trójkącie z wysokością i odcinkiem od spodka wysokości do wierzchołka podstawy, czyli z połową przekątnej."
+  },
+  {
+   "id": "procent",
+   "n": "Procent składany i procenty części",
+   "poziom": "PP",
+   "a": "kolejne zmiany procentowe",
+   "b": "procenty różnych części",
+   "kontrast": "Gdy jedna wielkość zmienia się o procent kilka razy po kolei, każdy procent liczymy od nowej wartości, więc mnożymy przez czynniki $1+\\frac{p}{100}$. Gdy całość dzieli się na dwie nieznane części, a każdy procent dotyczy innej części, oznaczamy części niewiadomymi i układamy układ równań."
+  },
+  {
+   "id": "warunek",
+   "n": "Prawdopodobieństwo całkowite i warunkowe",
+   "poziom": "PR",
+   "a": "prawdopodobieństwo całkowite",
+   "b": "prawdopodobieństwo warunkowe",
+   "kontrast": "Wzór na prawdopodobieństwo całkowite stosujemy, gdy wynik zależy od tego, który z kilku wariantów zaszedł wcześniej, a pytamy o sam wynik. Gdy znamy wynik i pytamy o przyczynę, liczymy prawdopodobieństwo warunkowe: często wzorem Bayesa [czyt. bejsa], a w modelu klasycznym przez zawężenie zbioru zdarzeń elementarnych."
+  }
+ ],
+ "zadania": [
+  {
+   "z": "PP-2025-08-16",
+   "p": "ciagi",
+   "s": "a",
+   "ok": "Cofnąć się od $a_{10}$ o cztery wyrazy: $a_6=a_{10}-4r$.",
+   "zle": [
+    {
+     "t": "Podzielić $a_{10}$ przez $r^4$, bo między wyrazami są cztery kroki.",
+     "d": "Tak postępujemy w ciągu geometrycznym, w którym każdy krok to mnożenie przez iloraz. Tutaj każdy krok to dodanie różnicy."
+    },
+    {
+     "t": "Obliczyć $a_6$ jako $\\frac{6}{10}\\cdot a_{10}$, bo wyrazy są proporcjonalne do numerów.",
+     "d": "Wyrazy ciągu arytmetycznego nie są proporcjonalne do swoich numerów. Taka proporcja daje tu zły wynik."
+    },
+    {
+     "t": "Wyznaczyć $a_1$ ze wzoru na sumę $S_{10}$ dziesięciu wyrazów.",
+     "d": "W zadaniu nie ma żadnej sumy, więc wzór na $S_n$ niczego nie da."
+    }
+   ],
+   "bo": "Między szóstym a dziesiątym wyrazem są cztery kroki, a każdy krok w ciągu arytmetycznym to dodanie różnicy $r$. Dlatego $a_6=a_{10}-4r=-24+16=-8$."
+  },
+  {
+   "z": "PP-2026-05-16",
+   "p": "ciagi",
+   "s": "a",
+   "ok": "Z równości $a_5=a_1+4r$ wyznaczyć różnicę $r$, a potem $a_9=a_1+8r$.",
+   "zle": [
+    {
+     "t": "Z równości $a_5=a_1q^4$ wyznaczyć iloraz $q$, a potem $a_9=a_1q^8$.",
+     "d": "To droga dla ciągu geometrycznego. W ciągu arytmetycznym wyrazy zmieniają się przez dodawanie, a nie przez mnożenie."
+    },
+    {
+     "t": "Przyjąć $a_9=2a_5$, bo dziewiąty wyraz leży dwa razy dalej od początku.",
+     "d": "Dwa razy dalej od pierwszego wyrazu znaczy tyle, że $a_9-a_1=2(a_5-a_1)$. Nie wynika z tego, że $a_9=2a_5$."
+    },
+    {
+     "t": "Obliczyć średnią $\\frac{a_1+a_5}{2}$ i uznać ją za różnicę ciągu.",
+     "d": "Średnia dwóch wyrazów to wyraz leżący w środku, tutaj $a_3$, a nie różnica ciągu."
+    }
+   ],
+   "bo": "Od pierwszego do piątego wyrazu są cztery kroki, więc $4r=17-1=16$ i $r=4$. Stąd $a_9=1+8\\cdot4=33$."
+  },
+  {
+   "z": "PP-2025-08-17",
+   "p": "ciagi",
+   "s": "b",
+   "ok": "Zapisać $a_6=a_3\\cdot q^3$ i podstawić do warunku: $a_3=-8a_3q^3$.",
+   "zle": [
+    {
+     "t": "Zapisać $a_6=a_3+3r$ i wyznaczyć różnicę $r$.",
+     "d": "Ciąg jest geometryczny, więc kolejne wyrazy powstają przez mnożenie. Różnica nie opisuje tego ciągu."
+    },
+    {
+     "t": "Zapisać $a_6=a_3\\cdot q^6$, bo chodzi o szósty wyraz.",
+     "d": "Od trzeciego do szóstego wyrazu są trzy kroki, więc iloraz występuje w trzeciej potędze, a nie w szóstej."
+    },
+    {
+     "t": "Przyjąć $q=-8$, bo ta liczba stoi w warunku przy wyrazie.",
+     "d": "Liczba $-8$ wiąże wyrazy odległe o trzy kroki, więc jest równa $\\frac{1}{q^3}$, a nie samemu ilorazowi."
+    }
+   ],
+   "bo": "Wyrazy trzeci i szósty dzielą trzy kroki, więc $a_6=a_3q^3$. Po podzieleniu warunku przez $a_3\\ne0$ otrzymujemy $1=-8q^3$, czyli $q^3=-\\frac18$ i $q=-\\frac12$."
+  },
+  {
+   "z": "PP-2026-03-16",
+   "p": "ciagi",
+   "s": "b",
+   "ok": "Zapisać $a_8=a_6q^2$, wyznaczyć $q^2$ i sprawdzić, który znak $q$ daje ciąg malejący.",
+   "zle": [
+    {
+     "t": "Zapisać $a_8=a_6+2r$ i wyznaczyć różnicę $r$.",
+     "d": "To wzór dla ciągu arytmetycznego. W ciągu geometrycznym wyrazy odległe o dwa kroki różnią się czynnikiem $q^2$."
+    },
+    {
+     "t": "Wyznaczyć $q^2=\\frac{1}{25}$ i przyjąć, że oba znaki ilorazu są dobre.",
+     "d": "Ciąg o ujemnym ilorazie ma wyrazy na przemian dodatnie i ujemne, więc nie jest malejący. Warunek monotoniczności odrzuca jedną wartość."
+    },
+    {
+     "t": "Przyjąć $q=25$, bo wyraz $a_6$ jest $25$ razy większy od $a_8$.",
+     "d": "Wyrazy $a_6$ i $a_8$ dzielą dwa kroki, więc liczba $25$ to $\\frac{1}{q^2}$. Iloraz $25$ dałby zresztą przy dodatnich wyrazach ciąg rosnący."
+    }
+   ],
+   "bo": "Między wyrazami szóstym i ósmym są dwa kroki, więc $a_8=a_6q^2$ i $q^2=\\frac1{25}$. Ciąg o ilorazie $-\\frac15$ zmienia znaki, więc nie jest malejący; zostaje $q=\\frac15$."
+  },
+  {
+   "z": "PR-2026-05-2",
+   "p": "ustaw",
+   "s": "a",
+   "ok": "Policzyć wszystkie ustawienia ośmiu liczb ($8!$) i ustalić, na których miejscach muszą stać $3$ i $6$.",
+   "zle": [
+    {
+     "t": "Przyjąć $|\\Omega|=\\binom{8}{3}$, bo warunek dotyczy trójek kolejnych wyrazów.",
+     "d": "Losujemy całe ustawienie ośmiu liczb, a w ciągu kolejność ma znaczenie. Trójki wyrazów należą do warunku, a nie do opisu zdarzeń elementarnych."
+    },
+    {
+     "t": "Zastosować schemat Bernoulliego z prawdopodobieństwem $\\frac28$ w każdym losowaniu.",
+     "d": "Losujemy bez zwracania, więc kolejne losowania nie są niezależne i nie mają stałego prawdopodobieństwa."
+    },
+    {
+     "t": "Sprawdzić warunek na kilku przykładowych ustawieniach i oszacować częstość.",
+     "d": "Przykłady pomagają zrozumieć warunek, ale nie dają prawdopodobieństwa. Trzeba policzyć wszystkie ustawienia sprzyjające."
+    }
+   ],
+   "bo": "Zdarzeniem elementarnym jest ustawienie liczb od $1$ do $8$, czyli permutacja; wszystkich jest $8!$. Warunek spełniają tylko ustawienia, w których $3$ i $6$ stoją na miejscach trzecim i szóstym."
+  },
+  {
+   "z": "PP-2026-06-31-B",
+   "p": "ustaw",
+   "s": "a",
+   "ok": "Przyjąć za zdarzenia elementarne pary uporządkowane różnych liczb: $|\\Omega|=6\\cdot5$.",
+   "zle": [
+    {
+     "t": "Przyjąć $|\\Omega|=\\binom62$, bo losujemy dwie liczby z sześciu.",
+     "d": "Symbol Newtona liczy pary bez kolejności. Tutaj zapisujemy liczby w kolejności losowania, a warunek dotyczy liczby wylosowanej za pierwszym razem."
+    },
+    {
+     "t": "Przyjąć $|\\Omega|=6^2$, bo w każdym losowaniu jest sześć możliwości.",
+     "d": "Tak byłoby przy losowaniu ze zwracaniem. Bez zwracania w drugim losowaniu zostaje pięć liczb."
+    },
+    {
+     "t": "Zastosować schemat Bernoulliego z dwiema próbami.",
+     "d": "Losowania bez zwracania nie są niezależne, a warunek nie dotyczy liczby sukcesów w powtarzanej próbie."
+    }
+   ],
+   "bo": "Liczby zapisujemy w kolejności losowania, a drugiej nie można powtórzyć. Zdarzeniami elementarnymi są więc pary uporządkowane różnych liczb, których jest $6\\cdot5=30$."
+  },
+  {
+   "z": "PR-2026-06-2",
+   "p": "ustaw",
+   "s": "b",
+   "ok": "Wybrać spośród ośmiu wolnych miejsc trzy miejsca dla czwórek, na $\\binom83$ sposobów.",
+   "zle": [
+    {
+     "t": "Rozstawić czwórki na wolnych miejscach na $8\\cdot7\\cdot6$ sposobów.",
+     "d": "Czwórki są jednakowe, więc zamiana ich miejscami nie daje nowego kodu. Iloczyn $8\\cdot7\\cdot6$ liczy każdy układ $3!$ razy."
+    },
+    {
+     "t": "Policzyć wszystkie ustawienia ośmiu cyfr jako $8!$.",
+     "d": "Wśród cyfr są powtórzenia (trzy czwórki i dwie ósemki), więc $8!$ liczy te same kody wiele razy."
+    },
+    {
+     "t": "Wpisać na każdym z ośmiu miejsc jedną z dziesięciu cyfr: $10^8$.",
+     "d": "Ta liczba obejmuje wszystkie kody, także niespełniające warunków. Warunki ustalają skład kodu, więc trzeba liczyć wybory miejsc."
+    }
+   ],
+   "bo": "Trzy czwórki są nierozróżnialne, więc o kodzie decyduje tylko zbiór miejsc, na których stoją. To wybór bez kolejności, czyli $\\binom83$. Potem tak samo wybieramy miejsca dla ósemek, a cyfry nieparzyste wpisujemy z reguły mnożenia."
+  },
+  {
+   "z": "PR-2003-05X-16-B",
+   "p": "ustaw",
+   "s": "b",
+   "ok": "Przyjąć za zdarzenia elementarne pięcioelementowe podzbiory: $|\\Omega|=\\binom{35}{5}$.",
+   "zle": [
+    {
+     "t": "Przyjąć $|\\Omega|=35\\cdot34\\cdot33\\cdot32\\cdot31$, bo liczby zakreślamy po kolei.",
+     "d": "W zakładzie kolejność liczb nie ma znaczenia, a ten iloczyn liczy każdy zakład $5!$ razy. Wtedy także zdarzenia sprzyjające trzeba by liczyć z kolejnością."
+    },
+    {
+     "t": "Zastosować schemat Bernoulliego: pięć prób z prawdopodobieństwem sukcesu $\\frac{5}{35}$.",
+     "d": "Trafienia nie są niezależne: każda trafiona liczba zmienia szanse pozostałych. Losowanie bez zwracania liczymy kombinacjami."
+    },
+    {
+     "t": "Przyjąć $|\\Omega|=35^5$, bo każdą z pięciu liczb wybieramy spośród $35$.",
+     "d": "Liczby w zakładzie nie mogą się powtarzać, a kolejność nie ma znaczenia, więc $35^5$ liczy zakłady niemożliwe i powtórzone."
+    }
+   ],
+   "bo": "Zakład to zbiór pięciu liczb, a kolejność ich zakreślania nie ma znaczenia. Wszystkich zakładów jest $\\binom{35}{5}$; sprzyjające liczymy tak samo, wybierając liczby trafione i nietrafione."
+  },
+  {
+   "z": "PR-2003-05X-16",
+   "p": "bern",
+   "s": "a",
+   "ok": "Policzyć zakłady jako kombinacje, $|\\Omega|=\\binom{42}{5}$, a sprzyjające rozbić na $4$ i $5$ trafień.",
+   "zle": [
+    {
+     "t": "Zastosować schemat Bernoulliego: $n=5$, $p=\\frac{5}{42}$, co najmniej $4$ sukcesy.",
+     "d": "Pytanie brzmi podobnie jak w zadaniu o partiach szachów, ale trafienia nie są niezależne. Liczby losuje się bez zwracania, więc szanse zmieniają się po każdej z nich."
+    },
+    {
+     "t": "Obliczyć szansę trafienia jednej liczby i podnieść ją do czwartej potęgi.",
+     "d": "Mnożenie prawdopodobieństw wymaga zdarzeń niezależnych. Pominęlibyśmy też wybór, które liczby są trafione."
+    },
+    {
+     "t": "Przyjąć $|\\Omega|=42^5$ i liczyć ciągi zakreślonych liczb.",
+     "d": "Liczby w zakładzie się nie powtarzają, a kolejność nie ma znaczenia, więc $42^5$ nie opisuje możliwych zakładów."
+    }
+   ],
+   "bo": "Każdy zestaw pięciu liczb spośród $42$ jest jednakowo prawdopodobny, więc to model klasyczny z kombinacjami. Liczby losuje się bez zwracania, dlatego schemat Bernoulliego tu nie pasuje, choć pytanie brzmi „co najmniej $4$ z $5$”."
+  },
+  {
+   "z": "PP-2025-05-28-B",
+   "p": "bern",
+   "s": "a",
+   "ok": "Wypisać pary $(a,b)$ o sumie $10$ spośród $36$ jednakowo prawdopodobnych wyników.",
+   "zle": [
+    {
+     "t": "Zastosować schemat Bernoulliego z dwiema próbami i sukcesem „wypadło $5$”.",
+     "d": "Sumę $10$ dają nie tylko dwie piątki. Pytanie nie dotyczy liczby sukcesów w jednej powtarzanej próbie."
+    },
+    {
+     "t": "Uznać, że możliwych sum jest $11$, więc szansa każdej to $\\frac1{11}$.",
+     "d": "Sumy nie są jednakowo prawdopodobne: sumę $7$ dają sześć wyników, a sumę $2$ tylko jeden. Jednakowo prawdopodobne są pary wyników."
+    },
+    {
+     "t": "Policzyć pary nieuporządkowane: $\\{4,6\\}$ i $\\{5,5\\}$, czyli $2$ z $21$.",
+     "d": "Pary nieuporządkowane nie są jednakowo prawdopodobne: wynik $\\{4,6\\}$ zdarza się dwa razy częściej niż $\\{5,5\\}$."
+    }
+   ],
+   "bo": "Wszystkich wyników dwóch rzutów jest $36$ i są jednakowo prawdopodobne. Sumę $10$ dają trzy z nich: $(4,6)$, $(5,5)$ i $(6,4)$. To model klasyczny: liczymy wyniki, a nie sukcesy."
+  },
+  {
+   "z": "PR-2023-05-2",
+   "p": "bern",
+   "s": "b",
+   "ok": "Zastosować schemat Bernoulliego: $n=5$, $p=\\frac14$, i dodać przypadki $k=4$ oraz $k=5$.",
+   "zle": [
+    {
+     "t": "Przyjąć model klasyczny: $2^5$ jednakowo prawdopodobnych układów wyników partii.",
+     "d": "Układy wyników nie są jednakowo prawdopodobne, bo Tomek wygrywa partię z prawdopodobieństwem $\\frac14$, a nie $\\frac12$."
+    },
+    {
+     "t": "Policzyć tylko przypadek dokładnie czterech wygranych partii.",
+     "d": "„Co najmniej cztery” obejmuje także pięć wygranych. Trzeba dodać oba przypadki."
+    },
+    {
+     "t": "Obliczyć $\\binom{5}{4}\\cdot\\frac14$, bo wybieramy cztery wygrane partie.",
+     "d": "Wybór partii to dopiero część wzoru. Brakuje prawdopodobieństw wszystkich wygranych i przegranej: $\\left(\\frac14\\right)^4\\cdot\\frac34$."
+    }
+   ],
+   "bo": "Partie są niezależne, a w każdej Tomek wygrywa z tym samym prawdopodobieństwem $\\frac14$. To schemat Bernoulliego z $n=5$; „co najmniej cztery” to $k=4$ albo $k=5$."
+  },
+  {
+   "z": "PR-2025-06-1",
+   "p": "bern",
+   "s": "b",
+   "ok": "Zastosować schemat Bernoulliego: $n=10$, $p=0{,}02$, i dodać przypadki $k=0$ oraz $k=1$.",
+   "zle": [
+    {
+     "t": "Obliczyć $1-0{,}02$, bo to szansa, że pralka dojedzie cała.",
+     "d": "To prawdopodobieństwo dotyczy jednej pralki, a pytanie dotyczy dziesięciu pralek naraz."
+    },
+    {
+     "t": "Obliczyć $10\\cdot0{,}02$, bo każda z dziesięciu pralek może się uszkodzić.",
+     "d": "Iloczyn $10\\cdot0{,}02$ to średnia liczba uszkodzonych pralek, a nie prawdopodobieństwo. Pominęlibyśmy też przypadek, w którym nie psuje się żadna."
+    },
+    {
+     "t": "Policzyć tylko przypadek, w którym uszkodzi się dokładnie jedna pralka.",
+     "d": "„Co najwyżej jedna” obejmuje też sytuację, w której nie uszkodzi się żadna, a ta ma największe prawdopodobieństwo."
+    }
+   ],
+   "bo": "Transport każdej pralki to niezależna próba z tym samym prawdopodobieństwem uszkodzenia $0{,}02$. To schemat Bernoulliego z $n=10$; „co najwyżej jedna” to $k=0$ albo $k=1$."
+  },
+  {
+   "z": "PP-2026-06-19",
+   "p": "tales",
+   "s": "a",
+   "ok": "Zauważyć, że trójkąty $ABC$ i $ADE$ są podobne, i ułożyć $\\frac{|DE|}{|BC|}=\\frac{|AD|}{|AB|}$.",
+   "zle": [
+    {
+     "t": "Ułożyć proporcję $\\frac{|DE|}{|BC|}=\\frac{|BD|}{|AB|}$.",
+     "d": "Odcinki na ramieniu trzeba liczyć od wierzchołka $A$. Odcinek $BD$ to tylko część ramienia, więc ta proporcja jest błędna."
+    },
+    {
+     "t": "Przyjąć $|DE|=|BC|+|BD|$, bo prosta $l$ leży dalej od wierzchołka.",
+     "d": "Długości odcinków na prostych równoległych zmieniają się proporcjonalnie, a nie przez dodanie odcinka."
+    },
+    {
+     "t": "Zastosować twierdzenie Pitagorasa w trójkącie $ADE$.",
+     "d": "Nic nie wskazuje, że któryś kąt jest prosty. Proste równoległe prowadzą do podobieństwa."
+    }
+   ],
+   "bo": "Proste $k$ i $l$ są równoległe, więc trójkąty $ABC$ i $ADE$ mają równe kąty. Odcinki liczymy od wierzchołka: $|AD|=6+2=8$, zatem $|DE|=4\\cdot\\frac86=\\frac{16}{3}$."
+  },
+  {
+   "z": "PP-2026-05-20",
+   "p": "tales",
+   "s": "a",
+   "ok": "Zauważyć, że trójkąty $AOD$ i $COB$ są podobne, i ułożyć $\\frac{|OD|}{|OB|}=\\frac{|OA|}{|OC|}$.",
+   "zle": [
+    {
+     "t": "Ułożyć proporcję $\\frac{|OD|}{|OC|}=\\frac{|OB|}{|OA|}$.",
+     "d": "Ta proporcja łączy boki, które sobie nie odpowiadają. Wierzchołkowi $A$ odpowiada $C$, a wierzchołkowi $D$ odpowiada $B$, więc $OD$ porównujemy z $OB$."
+    },
+    {
+     "t": "Uznać, że $O$ jest środkiem obu odcinków, więc $|OD|=|OB|$.",
+     "d": "Punkt $O$ nie jest środkiem odcinków, bo $|OA|=12$, a $|OC|=8$. Odcinki dzielą się w tym samym stosunku, ale nie na połowy."
+    },
+    {
+     "t": "Zastosować twierdzenie cosinusów w trójkącie $AOD$.",
+     "d": "Nie znamy żadnego kąta ani boku $AD$. Proste równoległe dają równe kąty, a więc podobieństwo."
+    }
+   ],
+   "bo": "Kąty przy $O$ są wierzchołkowe, a kąty przy $A$ i $C$ naprzemianległe, bo $k\\parallel l$. Trójkąty $AOD$ i $COB$ są więc podobne i $|OD|=6\\cdot\\frac{12}{8}=9$."
+  },
+  {
+   "z": "PP-2025-05-20",
+   "p": "tales",
+   "s": "b",
+   "ok": "Dopasować wierzchołki według zapisu $ABC\\sim BDA$ i ułożyć $\\frac{|BD|}{|AB|}=\\frac{|AB|}{|AC|}$.",
+   "zle": [
+    {
+     "t": "Poszukać prostych równoległych i zastosować twierdzenie Talesa.",
+     "d": "Na rysunku nie ma prostych równoległych. Podobieństwo wynika tu z równych kątów."
+    },
+    {
+     "t": "Ułożyć $\\frac{|BD|}{|BC|}=\\frac{|AB|}{|AC|}$, bo punkt $D$ leży na boku $BC$.",
+     "d": "Odcinek $BD$ jest bokiem trójkąta $BDA$ i odpowiada mu bok $AB$ trójkąta $ABC$. Porównanie z $BC$ łączy boki, które sobie nie odpowiadają."
+    },
+    {
+     "t": "Przyjąć, że $D$ jest środkiem boku $BC$.",
+     "d": "Nic w treści na to nie wskazuje. Położenie punktu $D$ wynika z podobieństwa trójkątów."
+    }
+   ],
+   "bo": "Zapis $ABC\\sim BDA$ mówi, które wierzchołki sobie odpowiadają: $A\\to B$, $B\\to D$, $C\\to A$. Bokowi $AB$ odpowiada więc $BD$, a bokowi $AC$ bok $BA$, skąd $|BD|=\\frac{|AB|^2}{|AC|}=\\frac94$."
+  },
+  {
+   "z": "PP-2026-08-21",
+   "p": "tales",
+   "s": "b",
+   "ok": "Obliczyć skalę podobieństwa jako stosunek obwodów: $k=\\frac{36}{27}$.",
+   "zle": [
+    {
+     "t": "Przyjąć skalę $k=\\frac{36}{6}$, dzieląc obwód $KLM$ przez najkrótszy bok $ABC$.",
+     "d": "Skala to stosunek dwóch wielkości tego samego rodzaju: obwodu do obwodu albo boku do odpowiadającego mu boku."
+    },
+    {
+     "t": "Poszukać prostych równoległych i zastosować twierdzenie Talesa.",
+     "d": "Trójkąty nie leżą na jednym rysunku i nie ma tu prostych równoległych. Wystarczy skala podobieństwa."
+    },
+    {
+     "t": "Przyjąć $k^2=\\frac{36}{27}$, bo chodzi o figury podobne.",
+     "d": "Kwadrat skali to stosunek pól. Obwody zmieniają się tak samo jak boki, czyli w skali $k$."
+    }
+   ],
+   "bo": "Obwód trójkąta $ABC$ jest równy $27$, a obwody trójkątów podobnych są w tym samym stosunku co boki. Skala $k=\\frac43$, więc najkrótszy bok $KLM$ ma długość $6\\cdot\\frac43=8$."
+  },
+  {
+   "z": "PP-2026-03-18",
+   "p": "tryg",
+   "s": "a",
+   "ok": "Zapisać $\\operatorname{tg}\\sphericalangle BCA=\\frac{|AB|}{|AC|}$, bo $AB$ leży naprzeciw kąta, a $AC$ przy nim.",
+   "zle": [
+    {
+     "t": "Zapisać $\\operatorname{tg}\\sphericalangle BCA=\\frac{|AC|}{|AB|}$.",
+     "d": "Tangens to przyprostokątna leżąca naprzeciw kąta podzielona przez przyprostokątną leżącą przy nim. Naprzeciw kąta przy $C$ leży $AB$."
+    },
+    {
+     "t": "Zastosować twierdzenie cosinusów w trójkącie $ABC$.",
+     "d": "Trójkąt jest prostokątny, więc wystarczy definicja tangensa. Do twierdzenia cosinusów brakuje nam zresztą danych."
+    },
+    {
+     "t": "Obliczyć $|AB|$ z twierdzenia Pitagorasa.",
+     "d": "Twierdzenie Pitagorasa wymaga dwóch boków, a znamy tylko jeden. Drugą informacją jest tangens kąta."
+    }
+   ],
+   "bo": "Trójkąt jest prostokątny, a przeciwprostokątną jest $BC$. Naprzeciw kąta przy $C$ leży $AB$, a przy nim $AC$, więc $\\frac{|AB|}{6}=\\frac32$ i $|AB|=9$."
+  },
+  {
+   "z": "PP-2026-06-17",
+   "p": "tryg",
+   "s": "a",
+   "ok": "Z definicji sinusa obliczyć przyprostokątną leżącą naprzeciw kąta $\\alpha$: $8\\sin\\alpha$.",
+   "zle": [
+    {
+     "t": "Obliczyć przyprostokątną jako $\\frac{8}{\\sin\\alpha}$.",
+     "d": "Sinus to przyprostokątna podzielona przez przeciwprostokątną, więc przyprostokątną otrzymujemy przez mnożenie, a nie przez dzielenie."
+    },
+    {
+     "t": "Zastosować twierdzenie cosinusów z kątem $\\alpha$.",
+     "d": "W trójkącie prostokątnym wystarczą definicje funkcji trygonometrycznych. Twierdzenie cosinusów niczego tu nie skraca."
+    },
+    {
+     "t": "Obliczyć $\\cos\\alpha$ i od razu pomnożyć przez $8$.",
+     "d": "Iloczyn $8\\cos\\alpha$ to przyprostokątna leżąca przy kącie $\\alpha$, dłuższa z dwóch. Krótsza leży naprzeciw mniejszego kąta."
+    }
+   ],
+   "bo": "W trójkącie prostokątnym przyprostokątna leżąca naprzeciw kąta $\\alpha$ jest równa $8\\sin\\alpha=2$. Druga przyprostokątna ma długość $\\sqrt{64-4}=2\\sqrt{15}$, więc krótsza jest pierwsza."
+  },
+  {
+   "z": "PP-2025-08-22.2",
+   "p": "tryg",
+   "s": "b",
+   "ok": "Zastosować twierdzenie cosinusów: $|BC|^2=|AB|^2+|AC|^2-2|AB||AC|\\cos60^\\circ$.",
+   "zle": [
+    {
+     "t": "Zastosować twierdzenie Pitagorasa: $|BC|^2=|AB|^2+|AC|^2$.",
+     "d": "Kąt przy $A$ ma $60^\\circ$, a nie $90^\\circ$. Twierdzenie Pitagorasa działa tylko w trójkącie prostokątnym."
+    },
+    {
+     "t": "Obliczyć $|BC|=|AB|\\sin60^\\circ$.",
+     "d": "Ten wzór zakłada kąt prosty przy $C$. Trójkąt nie jest prostokątny, więc definicja sinusa nie wystarczy."
+    },
+    {
+     "t": "Obliczyć pole ze wzoru $P=\\frac12ab\\sin\\gamma$, a z niego wysokość.",
+     "d": "To droga okrężna, bo potem i tak trzeba rozwiązać trójkąt. Twierdzenie cosinusów daje $|BC|$ w jednym kroku."
+    }
+   ],
+   "bo": "Znamy dwa boki i kąt między nimi, a trójkąt nie jest prostokątny. Trzeci bok daje twierdzenie cosinusów: $|BC|^2=36+16-2\\cdot6\\cdot4\\cdot\\frac12=28$."
+  },
+  {
+   "z": "PP-2025-08-22.1",
+   "p": "tryg",
+   "s": "b",
+   "ok": "Obliczyć pole ze wzoru $P=\\frac12\\cdot|AB|\\cdot|AC|\\cdot\\sin60^\\circ$.",
+   "zle": [
+    {
+     "t": "Obliczyć pole jako $\\frac12\\cdot|AB|\\cdot|AC|$.",
+     "d": "Ten wzór działa tylko wtedy, gdy kąt między bokami jest prosty. Przy kącie $60^\\circ$ trzeba jeszcze pomnożyć przez $\\sin60^\\circ$."
+    },
+    {
+     "t": "Najpierw obliczyć $|BC|$ z twierdzenia cosinusów, a potem wysokość.",
+     "d": "To droga okrężna. Dwa boki i kąt między nimi wystarczą, by od razu obliczyć pole."
+    },
+    {
+     "t": "Wstawić do wzoru na pole $\\cos60^\\circ$ zamiast $\\sin60^\\circ$.",
+     "d": "We wzorze na pole trójkąta występuje sinus kąta między bokami. Cosinus pojawia się w twierdzeniu cosinusów."
+    }
+   ],
+   "bo": "Znamy dwa boki i kąt między nimi, więc pole daje od razu wzór $P=\\frac12ab\\sin\\gamma=\\frac12\\cdot6\\cdot4\\cdot\\frac{\\sqrt3}{2}=6\\sqrt3$."
+  },
+  {
+   "z": "PR-2022-12-11",
+   "p": "sincos",
+   "s": "a",
+   "ok": "Zastosować twierdzenie sinusów w trójkącie $ABC$, bo okrąg opisany na trapezie jest też okręgiem opisanym na tym trójkącie.",
+   "zle": [
+    {
+     "t": "Zastosować twierdzenie cosinusów w trójkącie $ABC$ z nieznanym kątem $ABC$.",
+     "d": "Znamy jeden bok i promień okręgu opisanego, a nie dwa boki z kątem między nimi. Promień $R$ wskazuje twierdzenie sinusów."
+    },
+    {
+     "t": "Uznać, że trapez jest prostokątny, i skorzystać z definicji funkcji trygonometrycznych.",
+     "d": "Trapez wpisany w okrąg jest równoramienny. Nic nie wskazuje, że jest prostokątny."
+    },
+    {
+     "t": "Obliczyć wysokość trapezu z twierdzenia Pitagorasa w trójkącie o przeciwprostokątnej $BC$.",
+     "d": "Do tego potrzebna jest druga przyprostokątna, której jeszcze nie znamy. Najpierw trzeba wyznaczyć kąty."
+    }
+   ],
+   "bo": "Promień okręgu opisanego i stosunek sinusów kątów to wyraźny sygnał twierdzenia sinusów: $\\frac{|BC|}{\\sin|\\sphericalangle BAC|}=2R$ daje $\\sin|\\sphericalangle BAC|=\\frac35$, a potem $\\sin|\\sphericalangle ABC|=\\frac{24}{25}$."
+  },
+  {
+   "z": "PR-2021-03S-9",
+   "p": "sincos",
+   "s": "a",
+   "ok": "Zastosować twierdzenie sinusów do przekątnej $BD$: $\\frac{|BD|}{\\sin|\\sphericalangle BAD|}=2R$.",
+   "zle": [
+    {
+     "t": "Zastosować twierdzenie cosinusów w trójkącie $ABD$.",
+     "d": "Nie znamy boków $AB$ ani $AD$. Mamy cięciwę i promień okręgu, a to prowadzi do twierdzenia sinusów."
+    },
+    {
+     "t": "Uznać, że czworokąt jest prostokątem, bo jest wpisany w okrąg.",
+     "d": "W okrąg można wpisać wiele czworokątów, które nie są prostokątami. Wiemy tylko, że przeciwległe kąty dają razem $180^\\circ$."
+    },
+    {
+     "t": "Przyjąć, że $BD$ jest średnicą, a kąt $BAD$ jest prosty.",
+     "d": "Średnica ma długość $2R=10\\sqrt2$, a $|BD|=10$, więc $BD$ nie jest średnicą."
+    }
+   ],
+   "bo": "Przekątna $BD$ jest cięciwą okręgu o znanym promieniu, więc $\\sin|\\sphericalangle BAD|=\\frac{10}{10\\sqrt2}=\\frac{\\sqrt2}{2}$. Kąt $BAD$ jest ostry, czyli ma $45^\\circ$."
+  },
+  {
+   "z": "PR-2026-05S-14",
+   "p": "sincos",
+   "s": "b",
+   "ok": "Obliczyć $|BD|$ z twierdzenia cosinusów w trójkącie $ABD$, w którym znamy dwa boki i kąt między nimi.",
+   "zle": [
+    {
+     "t": "Zastosować twierdzenie sinusów w trójkącie $ABD$.",
+     "d": "Nie znamy promienia okręgu opisanego ani kąta leżącego naprzeciw znanego boku. Dwa boki z kątem między nimi to sygnał twierdzenia cosinusów."
+    },
+    {
+     "t": "Przyjąć $|BC|=|AB|$ i $|CD|=|AD|$, bo czworokąt jest opisany na okręgu.",
+     "d": "Czworokąt opisany na okręgu ma równe sumy przeciwległych boków: $|AB|+|CD|=|BC|+|AD|$. Nie wynika z tego równość sąsiednich boków."
+    },
+    {
+     "t": "Obliczyć pole trójkąta $ABD$ jako $\\frac12\\cdot9\\cdot10$.",
+     "d": "Kąt między tymi bokami ma $60^\\circ$, a nie $90^\\circ$, więc trzeba pomnożyć jeszcze przez $\\sin60^\\circ$."
+    }
+   ],
+   "bo": "W trójkącie $ABD$ znamy dwa boki i kąt między nimi, więc $|BD|^2=81+100-90=91$. Tę samą przekątną zapiszemy drugi raz w trójkącie $BCD$, w którym kąt przy $C$ ma $120^\\circ$."
+  },
+  {
+   "z": "PR-2002-05X-19",
+   "p": "sincos",
+   "s": "b",
+   "ok": "Zapisać boki jako $b-r$, $b$, $b+r$, z sumy wyznaczyć $b$, a do kąta $120^\\circ$ zastosować twierdzenie cosinusów.",
+   "zle": [
+    {
+     "t": "Zastosować twierdzenie sinusów do kąta $120^\\circ$, by od razu wyznaczyć boki.",
+     "d": "Twierdzenie sinusów wymaga promienia albo drugiego kąta, których nie znamy. Związek trzech boków z kątem daje twierdzenie cosinusów."
+    },
+    {
+     "t": "Przyjąć, że kąt $120^\\circ$ leży naprzeciw środkowego boku $b$.",
+     "d": "Naprzeciw kąta rozwartego leży najdłuższy bok, czyli $b+r$."
+    },
+    {
+     "t": "Przyjąć boki $9$, $10$ i $11$, bo tworzą ciąg arytmetyczny o sumie $30$.",
+     "d": "Takich ciągów jest nieskończenie wiele. Różnicę ciągu wyznacza dopiero warunek z kątem $120^\\circ$."
+    }
+   ],
+   "bo": "Suma $3b=30$ daje środkowy bok $b=10$. Kąt $120^\\circ$ leży naprzeciw najdłuższego boku, więc z twierdzenia cosinusów $(10+r)^2=(10-r)^2+100+10(10-r)$, skąd $r=4$."
+  },
+  {
+   "z": "PP-2025-05-10",
+   "p": "nierow",
+   "s": "a",
+   "ok": "Przenieść wszystko na jedną stronę, $6x^2-11x+3\\lt0$, znaleźć miejsca zerowe i odczytać znak z paraboli.",
+   "zle": [
+    {
+     "t": "Podzielić obie strony przez $x$, by otrzymać nierówność liniową.",
+     "d": "Nie znamy znaku $x$, więc dzielenie może odwrócić nierówność, a dla $x=0$ jest niemożliwe."
+    },
+    {
+     "t": "Ustalić dziedzinę i sprowadzić wyrażenia do wspólnego mianownika.",
+     "d": "W tej nierówności nie ma mianownika z niewiadomą, więc dziedziną są wszystkie liczby rzeczywiste. To nierówność kwadratowa."
+    },
+    {
+     "t": "Rozwiązać równanie $6x^2+3=11x$ i podać jego pierwiastki jako odpowiedź.",
+     "d": "Pierwiastki są tylko końcami przedziału. Odpowiedzią jest zbiór, który odczytujemy z wykresu paraboli."
+    }
+   ],
+   "bo": "Po przeniesieniu wyrazów otrzymujemy $6x^2-11x+3\\lt0$. Miejsca zerowe to $\\frac13$ i $\\frac32$, ramiona paraboli są skierowane w górę, więc $x\\in\\left(\\frac13,\\frac32\\right)$."
+  },
+  {
+   "z": "PP-2026-03-8",
+   "p": "nierow",
+   "s": "a",
+   "ok": "Wymnożyć nawiasy, przenieść $9$ na lewą stronę i rozwiązać nierówność $x^2+2x-24\\gt0$.",
+   "zle": [
+    {
+     "t": "Odczytać rozwiązanie z nawiasów: $x\\gt3$ lub $x\\lt-5$.",
+     "d": "Postać iloczynowa wystarcza tylko wtedy, gdy po prawej stronie stoi zero. Tutaj stoi $9$."
+    },
+    {
+     "t": "Rozwiązać osobno nierówności $x-3\\gt9$ i $x+5\\gt9$.",
+     "d": "Iloczyn większy od $9$ nie oznacza, że każdy czynnik jest większy od $9$. Najpierw trzeba przenieść $9$ na jedną stronę."
+    },
+    {
+     "t": "Ustalić dziedzinę: $x\\ne3$ i $x\\ne-5$.",
+     "d": "Nawiasy nie są mianownikami, więc żadna liczba nie jest wyłączona z dziedziny."
+    }
+   ],
+   "bo": "Po prawej stronie stoi $9$, a nie zero, więc najpierw wymnażamy i przenosimy: $x^2+2x-24\\gt0$. Miejsca zerowe to $-6$ i $4$, ramiona w górę, więc $x\\in(-\\infty,-6)\\cup(4,+\\infty)$."
+  },
+  {
+   "z": "PR-2021-05S-7",
+   "p": "nierow",
+   "s": "b",
+   "ok": "Ustalić dziedzinę, przenieść wszystko na lewą stronę i sprowadzić do wspólnego mianownika $5x(1-x)$.",
+   "zle": [
+    {
+     "t": "Pomnożyć na krzyż: $5x(2x-1)\\le(1-x)(2+2x)$.",
+     "d": "Mnożenie przez mianowniki jest dozwolone tylko przy znanym znaku. Tutaj $x$ i $1-x$ mogą być ujemne, a wtedy nierówność zmienia kierunek."
+    },
+    {
+     "t": "Pomnożyć obie strony przez $5x(1-x)$ bez zmiany znaku nierówności.",
+     "d": "Wyrażenie $5x(1-x)$ bywa ujemne, a mnożenie przez liczbę ujemną odwraca nierówność."
+    },
+    {
+     "t": "Rozwiązać nierówność kwadratową $12x^2-5x-2\\le0$ dla samego licznika.",
+     "d": "Znak ułamka zależy także od mianownika. Jego pominięcie gubi część rozwiązań i liczby wyłączone z dziedziny."
+    }
+   ],
+   "bo": "Mianowniki $1-x$ i $5x$ mogą mieć różne znaki, więc nie mnożymy przez nie. Po sprowadzeniu do wspólnego mianownika badamy znak iloczynu $(12x^2-5x-2)\\cdot5x(1-x)$ przy $x\\ne0$ i $x\\ne1$."
+  },
+  {
+   "z": "PR-2022-12-8",
+   "p": "nierow",
+   "s": "b",
+   "ok": "Ustalić dziedzinę, zauważyć, że $x^2-4=(x-2)(x+2)$, i sprowadzić wszystko do mianownika $x^2-4$.",
+   "zle": [
+    {
+     "t": "Pomnożyć obie strony przez $x^2-4$, zostawiając znak nierówności.",
+     "d": "Wyrażenie $x^2-4$ jest ujemne dla $x\\in(-2,2)$, a wtedy mnożenie odwraca nierówność."
+    },
+    {
+     "t": "Rozwiązać nierówność $x^2-4\\ge0$, bo to najbardziej złożony mianownik.",
+     "d": "Znak samego mianownika nie rozstrzyga o znaku całego wyrażenia. Trzeba połączyć wszystkie składniki w jeden ułamek."
+    },
+    {
+     "t": "Pominąć dziedzinę, bo wyłączone liczby same odpadną w obliczeniach.",
+     "d": "Liczby $2$ i $-2$ mogą trafić do odpowiedzi odczytanej z osi, jeśli wcześniej nie wyłączymy ich z dziedziny."
+    }
+   ],
+   "bo": "Mianowniki $x^2-4$, $2-x$ i $2+x$ są spokrewnione, bo $x^2-4=(x-2)(x+2)$. Po sprowadzeniu do wspólnego mianownika otrzymujemy $\\frac{(2x-5)(x+3)}{(x-2)(x+2)}\\le0$, a znak odczytujemy z osi liczbowej."
+  },
+  {
+   "z": "PP-2026-03-32.1",
+   "p": "ekstr",
+   "s": "a",
+   "ok": "Odczytać z postaci kanonicznej $p=\\pi$ i sprawdzić, czy $\\pi$ należy do przedziału $[0,6]$.",
+   "zle": [
+    {
+     "t": "Obliczyć $f(0)$ i $f(6)$ i wybrać większą z tych wartości.",
+     "d": "Przy ramionach skierowanych w dół wartość największa leży w wierzchołku, jeśli należy on do przedziału. Same końce przedziału jej nie dadzą."
+    },
+    {
+     "t": "Przyjąć argument $x=\\sqrt2$, bo ta liczba występuje we wzorze funkcji.",
+     "d": "Liczba $\\sqrt2$ to druga współrzędna wierzchołka, czyli sama wartość największa, a nie argument."
+    },
+    {
+     "t": "Przyjąć $x=3$, bo to środek przedziału $[0,6]$.",
+     "d": "Środek przedziału nie ma tu znaczenia. Liczy się położenie wierzchołka paraboli."
+    }
+   ],
+   "bo": "Ramiona paraboli są skierowane w dół, a $p=\\pi\\approx3{,}14$ należy do przedziału $[0,6]$. Wartość największą funkcja przyjmuje więc w wierzchołku, dla $x=\\pi$."
+  },
+  {
+   "z": "PP-2026-03-32.2",
+   "p": "ekstr",
+   "s": "b",
+   "ok": "Porównać końce przedziału: wartość najmniejsza jest w końcu dalszym od $x=\\pi$.",
+   "zle": [
+    {
+     "t": "Przyjąć $x=\\pi$, bo w wierzchołku jest wartość skrajna.",
+     "d": "Przy ramionach skierowanych w dół w wierzchołku jest wartość największa, a nie najmniejsza."
+    },
+    {
+     "t": "Uznać, że funkcja nie ma wartości najmniejszej, bo ramiona idą w dół.",
+     "d": "Na całej prostej rzeczywiście jej nie ma, ale w przedziale domkniętym zawsze istnieje. Trzeba sprawdzić końce przedziału."
+    },
+    {
+     "t": "Wybrać koniec $x=6$, bo jest większą liczbą.",
+     "d": "Liczy się odległość od wierzchołka, a nie wielkość liczby: $\\pi-0\\approx3{,}14$, a $6-\\pi\\approx2{,}86$."
+    }
+   ],
+   "bo": "Ramiona są skierowane w dół, więc w przedziale wartości maleją wraz z odległością od $x=\\pi$. Dalej od wierzchołka leży $0$, bo $\\pi-0\\gt6-\\pi$, i tam jest wartość najmniejsza."
+  },
+  {
+   "z": "PP-2025-06-31",
+   "p": "ekstr",
+   "s": "a",
+   "ok": "Odczytać miejsca zerowe z postaci iloczynowej i wziąć ich średnią jako pierwszą współrzędną wierzchołka.",
+   "zle": [
+    {
+     "t": "Przyjąć $x=14$, bo to największa dopuszczalna obniżka.",
+     "d": "Duża obniżka zwiększa sprzedaż, ale zmniejsza zysk z jednej latarki. Zysk jest największy w wierzchołku paraboli."
+    },
+    {
+     "t": "Porównać tylko wartości $\\mathcal Z(1)$ i $\\mathcal Z(14)$ na końcach przedziału.",
+     "d": "Wierzchołek $x=3$ należy do przedziału $[1,14]$, a przy ramionach w dół to w nim jest wartość największa."
+    },
+    {
+     "t": "Przyjąć $x=16$, bo dla tej liczby nawias $16-x$ się zeruje.",
+     "d": "Dla $x=16$ zysk jest równy zeru. Miejsca zerowe wyznaczają wierzchołek, ale same nim nie są."
+    }
+   ],
+   "bo": "Miejsca zerowe funkcji $\\mathcal Z$ to $-10$ i $16$, więc wierzchołek leży w $x=\\frac{-10+16}{2}=3$. Ta liczba należy do przedziału $[1,14]$, a ramiona są skierowane w dół, więc zysk jest największy dla $x=3$."
+  },
+  {
+   "z": "PR-2003-01X-11",
+   "p": "ekstr",
+   "s": "b",
+   "ok": "Obliczyć wartości na końcach przedziału i w wierzchołku $x=3$, a potem je porównać.",
+   "zle": [
+    {
+     "t": "Obliczyć tylko wartość w wierzchołku i uznać ją za najmniejszą.",
+     "d": "Ramiona są skierowane w dół, więc w wierzchołku jest wartość największa. Najmniejszą trzeba znaleźć na końcach przedziału."
+    },
+    {
+     "t": "Obliczyć tylko $f(0)$ i $f(7)$.",
+     "d": "Wierzchołek $x=3$ należy do przedziału, więc może w nim leżeć wartość największa. Bez niego porównanie jest niepełne."
+    },
+    {
+     "t": "Wyznaczyć zbiór wartości funkcji na całej prostej.",
+     "d": "Na całej prostej funkcja nie ma wartości najmniejszej. Pytanie dotyczy przedziału $\\langle0;7\\rangle$."
+    }
+   ],
+   "bo": "Wartości skrajne w przedziale domkniętym leżą na końcach albo w wierzchołku, jeśli należy on do przedziału. Tutaj $f(0)=-5$, $f(3)=4$, $f(7)=-12$, więc największa wartość to $4$, a najmniejsza $-12$."
+  },
+  {
+   "z": "PP-2024-12-24",
+   "p": "katy",
+   "s": "a",
+   "ok": "Wziąć trójkąt z wysokością $H$ i połową boku podstawy: $\\operatorname{tg}\\alpha=\\frac{H}{2}$.",
+   "zle": [
+    {
+     "t": "Wziąć trójkąt z wysokością i połową przekątnej: $\\operatorname{tg}\\alpha=\\frac{H}{2\\sqrt2}$.",
+     "d": "Połowa przekątnej wyznacza kąt nachylenia krawędzi bocznej. Kąt ściany mierzymy przy środku krawędzi podstawy."
+    },
+    {
+     "t": "Zapisać $\\operatorname{tg}\\alpha=\\frac{H}{4}$, biorąc cały bok podstawy.",
+     "d": "Spodek wysokości leży w środku kwadratu, więc od niego do środka boku jest $2$, a nie $4$."
+    },
+    {
+     "t": "Zapisać $\\operatorname{tg}\\alpha=\\frac{2}{H}$.",
+     "d": "Tangens to przyprostokątna leżąca naprzeciw kąta przez przyprostokątną leżącą przy nim. Naprzeciw kąta nachylenia leży wysokość $H$."
+    }
+   ],
+   "bo": "Kąt nachylenia ściany bocznej leży w trójkącie prostokątnym, którego przyprostokątnymi są wysokość $H$ i odcinek od środka podstawy do środka boku, równy $2$. Stąd $H=2\\operatorname{tg}\\alpha=6$."
+  },
+  {
+   "z": "PP-2026-03-26",
+   "p": "katy",
+   "s": "a",
+   "ok": "Wyznaczyć wysokość z trójkąta o przyprostokątnej $6$ (połowa boku) i kącie $30^\\circ$.",
+   "zle": [
+    {
+     "t": "Wyznaczyć wysokość z trójkąta o przyprostokątnej $6\\sqrt2$ (połowa przekątnej).",
+     "d": "Połowa przekątnej należy do kąta nachylenia krawędzi bocznej. Ściana boczna tworzy kąt z podstawą przy środku krawędzi podstawy."
+    },
+    {
+     "t": "Przyjąć, że wysokość ściany bocznej jest wysokością ostrosłupa.",
+     "d": "Wysokość ściany bocznej jest przeciwprostokątną trójkąta, w którym leży kąt $30^\\circ$. Wysokość ostrosłupa jest w nim przyprostokątną."
+    },
+    {
+     "t": "Obliczyć $H=12\\operatorname{tg}30^\\circ$, biorąc cały bok podstawy.",
+     "d": "Od spodka wysokości do środka boku jest połowa boku, czyli $6$."
+    }
+   ],
+   "bo": "Kąt ściany z podstawą leży w trójkącie z wysokością $H$ i odcinkiem $6$ od środka kwadratu do środka boku. Stąd $H=6\\operatorname{tg}30^\\circ=2\\sqrt3$ i $V=\\frac13\\cdot144\\cdot2\\sqrt3=96\\sqrt3$."
+  },
+  {
+   "z": "PP-2026-05-27",
+   "p": "katy",
+   "s": "b",
+   "ok": "Wyznaczyć wysokość z trójkąta o przyprostokątnej $4\\sqrt3$ (połowa przekątnej) i kącie $30^\\circ$.",
+   "zle": [
+    {
+     "t": "Wyznaczyć wysokość z trójkąta, którego przyprostokątna jest połową boku podstawy.",
+     "d": "Połowa boku należy do kąta nachylenia ściany bocznej. Krawędź boczna kończy się w wierzchołku podstawy, więc potrzebna jest połowa przekątnej."
+    },
+    {
+     "t": "Obliczyć $H=8\\sqrt3\\operatorname{tg}30^\\circ$, biorąc całą przekątną.",
+     "d": "Spodek wysokości leży w środku przekątnej, więc odcinek do wierzchołka podstawy ma długość $4\\sqrt3$."
+    },
+    {
+     "t": "Obliczyć $H=4\\sqrt3\\sin30^\\circ$.",
+     "d": "Odcinek $4\\sqrt3$ jest przyprostokątną leżącą przy kącie, a nie przeciwprostokątną. Wysokość otrzymamy z tangensa."
+    }
+   ],
+   "bo": "Kąt krawędzi bocznej z podstawą leży w trójkącie z wysokością $H$ i połową przekątnej, równą $4\\sqrt3$. Stąd $H=4\\sqrt3\\operatorname{tg}30^\\circ=4$."
+  },
+  {
+   "z": "PP-2026-08-26",
+   "p": "katy",
+   "s": "b",
+   "ok": "W trójkącie, w którym krawędź boczna jest przeciwprostokątną, obliczyć $H=12\\sin60^\\circ$.",
+   "zle": [
+    {
+     "t": "Obliczyć $H=12\\cos60^\\circ$.",
+     "d": "Cosinus daje przyprostokątną leżącą przy kącie, czyli połowę przekątnej podstawy. Wysokość leży naprzeciw kąta $60^\\circ$."
+    },
+    {
+     "t": "Obliczyć $H=12\\operatorname{tg}60^\\circ$.",
+     "d": "Krawędź boczna jest przeciwprostokątną, a nie przyprostokątną. Tangens wiąże dwie przyprostokątne."
+    },
+    {
+     "t": "Wziąć trójkąt z połową boku podstawy, bo tak mierzymy kąt nachylenia.",
+     "d": "Połowa boku podstawy należy do kąta nachylenia ściany. Krawędź boczna tworzy kąt z połową przekątnej."
+    }
+   ],
+   "bo": "Kąt krawędzi bocznej z podstawą leży w trójkącie, w którym krawędź $12$ jest przeciwprostokątną, a wysokość $H$ leży naprzeciw kąta $60^\\circ$. Stąd $H=12\\sin60^\\circ=6\\sqrt3$."
+  },
+  {
+   "z": "PP-2024-12-5",
+   "p": "procent",
+   "s": "a",
+   "ok": "Zapisać równanie $60\\,000\\cdot\\left(1+\\frac{p}{100}\\right)^2=67\\,925{,}76$.",
+   "zle": [
+    {
+     "t": "Zapisać równanie $60\\,000\\cdot\\left(1+2\\cdot\\frac{p}{100}\\right)=67\\,925{,}76$.",
+     "d": "Tak liczymy procent prosty. W procencie składanym odsetki z pierwszego roku też są oprocentowane w drugim."
+    },
+    {
+     "t": "Ułożyć układ równań z dwiema niewiadomymi: kapitałem i odsetkami.",
+     "d": "Kapitał znamy, a nieznane jest tylko oprocentowanie. Wystarczy jedno równanie z czynnikiem $\\left(1+\\frac{p}{100}\\right)^2$."
+    },
+    {
+     "t": "Obliczyć przyrost $7925{,}76$ zł i podzielić go przez $60\\,000$.",
+     "d": "Ten iloraz to przyrost z dwóch lat razem, a pytanie dotyczy oprocentowania w jednym roku."
+    }
+   ],
+   "bo": "Co roku kapitał rośnie $\\left(1+\\frac{p}{100}\\right)$ razy, więc po dwóch latach jest równy $60\\,000\\left(1+\\frac{p}{100}\\right)^2$. Z równania $\\left(1+\\frac{p}{100}\\right)^2=1{,}132096$ otrzymujemy $1+\\frac{p}{100}=1{,}064$, czyli $p=6{,}4$."
+  },
+  {
+   "z": "PP-2026-05-2",
+   "p": "procent",
+   "s": "a",
+   "ok": "Obliczyć kapitał po dwóch latach jako $10\\,000\\cdot1{,}06^2$ i odjąć wpłatę.",
+   "zle": [
+    {
+     "t": "Obliczyć odsetki jako $2\\cdot6\\%$ od $10\\,000$ zł.",
+     "d": "To procent prosty. W drugim roku odsetki nalicza się od kwoty powiększonej o odsetki z pierwszego roku."
+    },
+    {
+     "t": "Obliczyć $10\\,000\\cdot1{,}06^2$ i podać ten wynik jako odsetki.",
+     "d": "Ten iloczyn to cały kapitał po dwóch latach. Odsetki to jego nadwyżka ponad wpłatę."
+    },
+    {
+     "t": "Obliczyć $10\\,000\\cdot0{,}06^2$.",
+     "d": "Liczba $0{,}06$ to sama stopa procentowa. Kapitał mnożymy przez $1{,}06$, bo do kwoty doliczamy $6\\%$."
+    }
+   ],
+   "bo": "Po dwóch latach na lokacie jest $10\\,000\\cdot1{,}06^2=11\\,236$ zł, więc łączne odsetki wynoszą $1236$ zł."
+  },
+  {
+   "z": "PP-2025-06-8",
+   "p": "procent",
+   "s": "b",
+   "ok": "Oznaczyć liczby drzew w sadach przez $x$ i $y$ i ułożyć układ: $x+y=1410$ oraz $0{,}85y=0{,}7\\cdot0{,}8x$.",
+   "zle": [
+    {
+     "t": "Obliczyć, ile drzew uschło razem: $35\\%$ z $1410$.",
+     "d": "Procenty dotyczą różnych sadów, więc nie wolno ich dodawać ani liczyć od wszystkich drzew."
+    },
+    {
+     "t": "Obliczyć $1410\\cdot0{,}8\\cdot0{,}85$, bo drzew ubywało dwa razy.",
+     "d": "Ubytki dotyczą dwóch różnych sadów, a nie tej samej grupy drzew po kolei. Mnożenie przez kolejne czynniki pasuje do procentu składanego."
+    },
+    {
+     "t": "Przyjąć, że drugi sad miał $70\\%$ drzew pierwszego już w chwili sadzenia.",
+     "d": "Stosunek $70\\%$ dotyczy drzew, które pozostały po roku, a nie drzew posadzonych."
+    }
+   ],
+   "bo": "Całość dzieli się na dwie nieznane części, a każdy procent dotyczy innej części. Oznaczamy je przez $x$ i $y$: $x+y=1410$ oraz $0{,}85y=0{,}7\\cdot0{,}8x$, skąd $x=850$."
+  },
+  {
+   "z": "PP-2025-05-9",
+   "p": "procent",
+   "s": "b",
+   "ok": "Oznaczyć kwoty zespołów przez $x$ i $y$ i ułożyć układ: $x+y=1\\,200\\,000$ oraz $0{,}13x+0{,}11y=146\\,700$.",
+   "zle": [
+    {
+     "t": "Obliczyć $24\\%$ z $1\\,200\\,000$ zł, bo zespoły wykorzystały $13\\%+11\\%$.",
+     "d": "Procenty dotyczą różnych kwot, więc nie wolno ich dodawać."
+    },
+    {
+     "t": "Obliczyć $12\\%$ z $1\\,200\\,000$ zł jako średnią z $13\\%$ i $11\\%$.",
+     "d": "Średnia procentów ma sens tylko przy równych kwotach. Zespoły dostały różne kwoty, które właśnie mamy wyznaczyć."
+    },
+    {
+     "t": "Zastosować procent składany: $1\\,200\\,000\\cdot0{,}13\\cdot0{,}11$.",
+     "d": "Procenty nie działają tu kolejno na tę samą kwotę, tylko każdy na inną część budżetu."
+    }
+   ],
+   "bo": "Budżet dzieli się na dwie nieznane kwoty, a każdy procent dotyczy innej z nich. Układ $x+y=1\\,200\\,000$, $0{,}13x+0{,}11y=146\\,700$ daje $x=735\\,000$ zł."
+  },
+  {
+   "z": "PR-2022-05S-4",
+   "p": "warunek",
+   "s": "a",
+   "ok": "Rozbić doświadczenie na dwa warianty według monety i obliczyć $\\frac12\\cdot\\frac17+\\frac12\\cdot\\frac47$.",
+   "zle": [
+    {
+     "t": "Podać $\\frac17$, bo reszka wskazuje pierwszą urnę.",
+     "d": "To tylko jeden z dwóch wariantów. Kula może pochodzić z każdej urny, więc trzeba uwzględnić oba."
+    },
+    {
+     "t": "Pomnożyć prawdopodobieństwa: $\\frac17\\cdot\\frac47$.",
+     "d": "Iloczyn opisywałby wylosowanie białej kuli z obu urn naraz. Tymczasem losujemy jedną kulę z jednej urny."
+    },
+    {
+     "t": "Zastosować wzór Bayesa.",
+     "d": "Wzór Bayesa odpowiada na pytanie o przyczynę, gdy znamy wynik. Tutaj pytamy o sam wynik, więc wystarczy prawdopodobieństwo całkowite."
+    }
+   ],
+   "bo": "Wynik zależy od tego, którą urnę wskaże moneta. Dlatego sumujemy dwa warianty: $\\frac12\\cdot\\frac17+\\frac12\\cdot\\frac47=\\frac5{14}$."
+  },
+  {
+   "z": "PR-2021-03S-2",
+   "p": "warunek",
+   "s": "b",
+   "ok": "Obliczyć $P(C)$ z prawdopodobieństwa całkowitego, a potem wzorem Bayesa udział pierwszej urny.",
+   "zle": [
+    {
+     "t": "Podać $P(C\\mid U_1)=\\frac2{10}$.",
+     "d": "To prawdopodobieństwo czarnej kuli, gdy wiemy, że losujemy z pierwszej urny. Pytanie jest odwrotne: wiemy, że kula jest czarna."
+    },
+    {
+     "t": "Podać $\\frac{2}{2+3}$, bo w urnach są razem $2+3$ czarne kule.",
+     "d": "Urny mają różne liczby kul, więc czarne kule z różnych urn nie są jednakowo prawdopodobne."
+    },
+    {
+     "t": "Obliczyć tylko $P(C)$ ze wzoru na prawdopodobieństwo całkowite.",
+     "d": "To dopiero pierwszy krok. Pytamy o urnę, z której pochodzi kula, więc potrzebny jest jeszcze wzór Bayesa."
+    }
+   ],
+   "bo": "Znamy wynik, czarną kulę, i pytamy o przyczynę. To prawdopodobieństwo warunkowe liczone wzorem Bayesa: $P(U_1\\mid C)=\\frac{\\frac12\\cdot\\frac2{10}}{\\frac{23}{80}}=\\frac8{23}$."
+  },
+  {
+   "z": "PR-2026-06-6",
+   "p": "warunek",
+   "s": "b",
+   "ok": "Obliczyć z prawdopodobieństwa całkowitego, jaka część chleba jest razowa, a potem wzorem Bayesa udział piekarni $\\mathcal P_1$.",
+   "zle": [
+    {
+     "t": "Podać $10\\%$, bo tyle chleba razowego piecze piekarnia $\\mathcal P_1$.",
+     "d": "To prawdopodobieństwo, że chleb z $\\mathcal P_1$ jest razowy. Pytanie jest odwrotne: wiemy, że chleb jest razowy."
+    },
+    {
+     "t": "Podać $\\frac29$, bo taką część chleba dostarcza piekarnia $\\mathcal P_1$.",
+     "d": "Ta liczba pomija informację, że chleb jest razowy. Warunek zmienia szanse, bo piekarnie pieką różne ilości chleba razowego."
+    },
+    {
+     "t": "Obliczyć iloczyn $\\frac29\\cdot0{,}1$ i podać go jako wynik.",
+     "d": "Ten iloczyn to prawdopodobieństwo, że losowy bochenek jest razowy i pochodzi z $\\mathcal P_1$. Trzeba go jeszcze podzielić przez prawdopodobieństwo chleba razowego."
+    }
+   ],
+   "bo": "Znamy skutek, chleb razowy, i pytamy o piekarnię. Najpierw $P(R)=\\frac29\\cdot0{,}1+\\frac39\\cdot0{,}12+\\frac49\\cdot0{,}15$, a potem $P(\\mathcal P_1\\mid R)=\\frac{\\frac29\\cdot0{,}1}{P(R)}=\\frac5{29}$."
+  },
+  {
+   "z": "PR-2021-05S-9",
+   "p": "warunek",
+   "s": "b",
+   "ok": "Zawęzić zbiór do czterocyfrowych wielokrotności $18$ i policzyć, ile z nich dzieli się przez $90$.",
+   "zle": [
+    {
+     "t": "Pomnożyć prawdopodobieństwa podzielności przez $15$ i przez $18$.",
+     "d": "Iloczyn opisywałby zdarzenia niezależne, a te dwie podzielności zależą od siebie. Poza tym pytamy o prawdopodobieństwo warunkowe."
+    },
+    {
+     "t": "Policzyć wielokrotności liczby $15\\cdot18=270$ wśród liczb czterocyfrowych.",
+     "d": "Liczba podzielna przez $15$ i przez $18$ dzieli się przez ich najmniejszą wspólną wielokrotność, czyli $90$, a nie przez iloczyn."
+    },
+    {
+     "t": "Zastosować wzór na prawdopodobieństwo całkowite.",
+     "d": "Nie ma tu kilku wariantów doświadczenia. Warunek zawęża zbiór liczb, z którego losujemy."
+    }
+   ],
+   "bo": "Warunek „liczba dzieli się przez $18$” zawęża zbiór do $500$ liczb. Spośród nich przez $15$ dzielą się wielokrotności $90$, a jest ich $100$. Szukane prawdopodobieństwo to $\\frac15$."
+  }
+ ]
+}

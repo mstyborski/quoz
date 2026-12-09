@@ -501,6 +501,27 @@ with sync_playwright() as p:
     due = pg.evaluate('''()=>{const q=JSON.parse(localStorage.getItem('qm_quiz_ABC234'));const t=Date.now()-3*864e5;Object.keys(q.err).forEach(k=>q.err[k]=t);localStorage.setItem('qm_quiz_ABC234',JSON.stringify(q));
       const fresh=reviews().filter(x=>x.quiz).map(x=>x.t.id);const exp=Object.keys(q.err).filter(k=>!(S.attempts[k]||[]).some(a=>a.ts>t));return [fresh.length,exp.length]}''')
     ok(due[0] == due[1] >= 1, 'quiz: błędy z quizu wracają po dwóch dniach w powtórkach (%d)' % due[0])
+    # --- Rozpoznaj metodę: seria dziesięciu wyborów pierwszego kroku, zapis w dzienniku zdarzeń ---
+    pg.evaluate("go('cwicz')"); pg.wait_for_selector('#rmgo'); pg.click('#rmgo'); pg.wait_for_selector('#rmok')
+    ok('Nie wpływają na prognozę' in pg.inner_text('main'), 'rozpoznaj metodę: wstęp przy pierwszej serii')
+    pg.click('#rmok'); pg.wait_for_selector('#rmq button.o')
+    ok(pg.locator('#rmq button.o').count() == 4 and pg.locator('#rmz .opts').count() == 0, 'rozpoznaj metodę: cztery pierwsze kroki, treść zadania bez odpowiedzi do wyboru')
+    pary = set()
+    for i in range(10):
+        pary.add(pg.evaluate('RM.list[RM.i].p'))
+        pg.click('#rmq button.o[data-k="%d"]' % (2 if i < 2 else 0)); pg.wait_for_selector('#rmn')
+        if i == 0: ok('nie prowadzi prosto do celu' in pg.inner_text('#rmf') and 'Dlaczego ten pierwszy krok' in pg.inner_text('#rmf'), 'rozpoznaj metodę: diagnoza błędnego kroku i uzasadnienie')
+        if i == 1: ok('jak je odróżnić' in pg.inner_text('#rmf'), 'rozpoznaj metodę: przy drugim zadaniu pary opis różnicy')
+        pg.click('#rmn'); pg.wait_for_timeout(120)
+    pg.wait_for_selector('#rms'); ok('8 / 10' in pg.inner_text('main') and len(pary) == 5, 'rozpoznaj metodę: podsumowanie 8/10, pięć par po dwa zadania')
+    pg.evaluate('flush()'); pg.wait_for_timeout(1200)
+    st = api({'type': 'login', 'code': 'ABC234'})['state']
+    if 'met' in st:   # serwer Supabase (stary serwer Apps Script nie zapisuje tego zdarzenia)
+        ok(len(st['met']) == 10 and sum(x['ok'] for x in st['met']) == 8 and {x['p'] for x in st['met']} == pary, 'rozpoznaj metodę: wybory zapisane w dzienniku zdarzeń')
+        ok(api({'type': 'sync', 'code': 'ABC234', 'items': [{'k': 'metoda', 'uid': 'm-zla', 'id': 'PP-2026-05-1', 'p': 'Zła Para!', 'ok': 1}]})['saved'] == 0, 'rozpoznaj metodę: zdarzenie z błędną nazwą pary odrzucone')
+        r = api({'type': 'admin', 'pin': '1213', 'op': 'student', 'code': 'ABC-234'})
+        ok(len(r['state']['met']) == 10, 'rozpoznaj metodę: wybory w raporcie prowadzącego')
+    pg.click('#rms'); pg.wait_for_selector('#tc'); ok(pg.evaluate('SES.tr') == 'w', 'rozpoznaj metodę: rozwiązania zadań z serii z wagą zadań wybranych')
     # --- spotkania widoczne dla ucznia ---
     OW = {'type': 'admin', 'pin': '1213'}
     api(dict(OW, op='set', code='ABC-234', mv=True)); mu = api(dict(OW, op='meetAdd', code='ABC-234', date=D(4), time='16:00', dur=60))

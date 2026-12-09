@@ -39,6 +39,8 @@ Deno.serve({ port: PORT, onListen: () => console.log(`Q Matura na Postgresie: ht
     let data: BodyInit = await Deno.readFile(fp) as Uint8Array<ArrayBuffer>;
     const ext = fp.slice(fp.lastIndexOf('.'));
     if (ext === '.html') data = new TextDecoder().decode(data as Uint8Array).replace(/var SCRIPT_URL="[^"]*"/, 'var SCRIPT_URL="/exec"');
+    // adresy serwerów z quoz-config.js (QUOZ_API) zastępują SCRIPT_URL na stronach, więc w testach też kierujemy je na /exec
+    if (f.endsWith('/quoz-config.js')) data = new TextDecoder().decode(data as Uint8Array).replace(/'https:\/\/[^']+'/g, "'/exec'");
     return new Response(data, { headers: CT[ext] ? { 'Content-Type': CT[ext] } : {} });
   } catch {
     return new Response(null, { status: 404 });

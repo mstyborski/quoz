@@ -435,7 +435,7 @@ let S=null,ADMIN=null,CODE=ls('code');
 const PREVIEW=location.hash==='#podglad';   // podgląd ucznia z panelu prowadzącego: bez konta, nic nie jest zapisywane
 if(PREVIEW)CODE='';
 function fromServer(st){const set=Object.assign({},SDEF,st.settings||{});let loc={};try{loc=JSON.parse(ls('set')||'{}')}catch(e){}
- return {name:st.name,code:st.code,last:st.last,level:st.level,mode:st.mode,attempts:st.attempts||{},feel:st.feel||{},skips:st.skips||[],early:st.early||0,days:st.days||[],
+ return {name:st.name,code:st.code,last:st.last,level:st.level,mode:st.mode,attempts:st.attempts||{},feel:st.feel||{},skips:st.skips||[],early:st.early||0,met:st.met||[],days:st.days||[],
   lesson:st.lesson||nextLessonDefault(),poolN:st.poolN||8,pool:st.pool,mv:!!st.mv,meet:st.meet||[],settings:Object.assign(set,loc),get inter(){return this.settings.ni||0},set inter(v){this.settings.ni=v}}}
 function save(){if(!S||ADMIN||PREVIEW)return;try{ls('cache_'+(CODE||S.code),JSON.stringify(S));if(CODE&&S.code&&S.code!==CODE)ls('cache_'+S.code,null);ls('set',JSON.stringify(S.settings))}catch(e){}}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
@@ -960,12 +960,12 @@ function arkTL(ark){const ses={},rodz=n=>/diagnost/i.test(n)?'diagnostyczna':/pr
    return `<button class="ak ${a.poziom==='PR'?'pr':'pp'}" data-ark="${a.id}" title="${(a.nazwa||'')} · 180 minut">poziom ${a.poziom==='PR'?'rozszerzony':'podstawowy'}${f?`<small>${f}</small>`:''}</button>`}).join('')}</div></div>`});
  return h+'</div>'}
 function vCwicz(){const prOK=LVL()==='PR',ark=ARKS.filter(a=>a.poziom==='PP'||prOK);
- let h=`<div class="card"><h2>Ćwicz</h2><div class="row"><button class="btn" id="w">Dobrane dla Ciebie · 5 zadań</button></div><p class="mut" style="margin:6px 0 0">Z działów, które sprawiają Ci najwięcej trudności.</p></div>${ark.length?pathCard()+`<div class="card" id="arkc"><h2>Arkusze maturalne</h2><p class="mut" style="margin-top:0">Dotknij arkusza, aby rozwiązać go w całości jako próbę generalną albo wybrać pojedyncze zadania.</p>${arkTL(ark)}</div>`:''}
+ let h=`<div class="card"><h2>Ćwicz</h2><div class="row"><button class="btn" id="w">Dobrane dla Ciebie · 5 zadań</button></div><p class="mut" style="margin:6px 0 0">Z działów, które sprawiają Ci najwięcej trudności.</p></div>${metCard()}${ark.length?pathCard()+`<div class="card" id="arkc"><h2>Arkusze maturalne</h2><p class="mut" style="margin-top:0">Dotknij arkusza, aby rozwiązać go w całości jako próbę generalną albo wybrać pojedyncze zadania.</p>${arkTL(ark)}</div>`:''}
  <div class="card"><h2>Czego chcesz poćwiczyć?</h2><input id="tq" placeholder="np. twierdzenie sinusów, logarytmy, ciąg geometryczny, okrąg…" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--ink)"><div id="tl" class="chips"></div><div id="tw" class="mut" style="margin-top:8px"></div></div>`;
  if(!prOK)h+=`<div class="card"><h2>Zmierz się z poziomem rozszerzonym</h2><p class="mut">Dla chętnych: zadanie z matury rozszerzonej. Nie wpływa na Twoją prognozę z poziomu podstawowego.</p><button class="btn sec" id="prc">Jedno zadanie z poziomu rozszerzonego</button></div>`;
  h+=`<div class="card"><h2>Wybierz dział</h2><div class="map">`;
  Object.entries(DZ).forEach(([k,v])=>{const ts=MYT().filter(t=>t.wym_szczegolowe.some(c=>c.split('.')[0]===k));if(ts.length)h+=`<button class="tile" data-dz="${k}" style="cursor:pointer;text-align:left;font:inherit;color:inherit"><b>${v}</b><span class="mut">${ts.length} zad.</span></button>`});
- M.innerHTML=h+'</div></div>';document.getElementById('w').onclick=()=>session(pick(5),'Dobrane dla Ciebie');M.querySelectorAll('[data-ark]').forEach(b=>b.onclick=()=>arkSheet(b.dataset.ark));bindPath(M);
+ M.innerHTML=h+'</div></div>';document.getElementById('w').onclick=()=>session(pick(5),'Dobrane dla Ciebie');document.getElementById('rmgo').onclick=rmStart;M.querySelectorAll('[data-ark]').forEach(b=>b.onclick=()=>arkSheet(b.dataset.ark));bindPath(M);
  M.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>session(pick(10,{ids:MYT().filter(t=>t.wym_szczegolowe.some(c=>c.split('.')[0]===b.dataset.dz)).map(t=>t.id)}),DZ[b.dataset.dz]));
  const pc=document.getElementById('prc');if(pc)pc.onclick=()=>session(pick(1,{ids:TASKS.filter(t=>t.poziom==='PR'&&CKE(t)).map(t=>t.id)}),'Zadanie z poziomu rozszerzonego');
  const q=document.getElementById('tq'),draw=()=>{const v=q.value.trim().toLowerCase();const L=topicList(v);document.getElementById('tl').innerHTML=L.slice(0,v?30:40).map(o=>`<button class="chip" data-tp="${o.id}">${o.n} <span class="mut">(${o.ids.length})</span></button>`).join('')||'<span class="mut">Nic nie znalazłem – spróbuj innego słowa albo wybierz dział poniżej.</span>';
@@ -1120,6 +1120,62 @@ function qzEnd(){const q=qzLoad(),td=today(),rec=QZ.pts>q.best;QZ.list.forEach(t
  <div class="card">${QZ.wrong.length?`<p style="margin-top:0">${QZ.wrong.length} ${pl(QZ.wrong.length,'pytanie wróci','pytania wrócą','pytań wróci')} za dwa dni w powtórkach jako zwykłe zadania.</p>`:'<p style="margin-top:0">Bez błędów – brawo!</p>'}<p class="mut">🔒 Wynik zapisany tylko na tym telefonie.</p><div class="row"><button class="btn" id="qza">Jeszcze raz</button><button class="btn sec" id="qzh">Wróć na start</button></div></div>`;
  if(rec&&QZ.pts>0&&!S.settings.calm&&!document.body.classList.contains('calm'))flowerRain&&S.settings.theme&&['maki','stokrotki'].includes(S.settings.theme)&&flowerRain(S.settings.theme==='maki'?'poppy':'daisy');
  document.getElementById('qza').onclick=qzStart;document.getElementById('qzh').onclick=()=>go('start')}
+// ---------- Rozpoznaj metodę: uczeń przy treści zadania wybiera pierwszy krok (pary zadań mylonych, data/metody.json) ----------
+// Wybór trafia do dziennika zdarzeń (k:'metoda') i do raportu prowadzącego; nie wpływa na prognozę.
+let MET=null,RM=null;const RMN=10,RMP=5;
+function metLoad(){return MET?Promise.resolve(MET):fetch('data/metody.json?v=2026-12-09a').then(r=>r.json()).then(m=>{m.P=Object.fromEntries(m.pary.map(p=>[p.id,p]));MET=m;return m})}
+function metMine(){const PR=LVL()==='PR';return MET.zadania.filter(z=>byId[z.z]&&(PR||(MET.P[z.p].poziom==='PP'&&byId[z.z].poziom!=='PR')))}
+function metHist(){return (S&&S.met)||[]}
+function metCard(){const H=metHist(),ok=H.filter(x=>x.ok).length;
+ return `<div class="card" id="rmc"><h2>Rozpoznaj metodę</h2><p class="mut" style="margin-top:0">Dziesięć zadań, które łatwo ze sobą pomylić. Przy każdym wybierasz tylko pierwszy krok rozwiązania, bez liczenia. Seria trwa około trzech minut.</p><button class="btn" id="rmgo">Zacznij serię · ${RMN} zadań</button>${H.length?`<p class="mut" style="margin:8px 0 0">Dotąd ${H.length} ${pl(H.length,'wybór','wybory','wyborów')}, w tym ${ok} ${pl(ok,'trafny','trafne','trafnych')}.</p>`:''}</div>`}
+function rmStart(){if(!MET){loadingCard('Wczytuję zadania…');metLoad().then(rmStart).catch(()=>loadErr(rmStart));return}
+ const H=metHist(),last={},bad={};H.forEach(x=>{last[x.id]=x.d;if(x.p)bad[x.p]=(bad[x.p]||0)+(x.ok?-.5:1)});
+ const G={};metMine().forEach(z=>{(G[z.p]=G[z.p]||{a:[],b:[]})[z.s].push(z)});
+ const ps=Object.keys(G).filter(p=>G[p].a.length&&G[p].b.length);
+ // najpierw pary z błędami i z zadaniami jeszcze niewidzianymi, z odrobiną losowości
+ const sc=p=>Math.max(0,bad[p]||0)+[...G[p].a,...G[p].b].filter(z=>!last[z.z]).length*.5+Math.random()*1.5;
+ const chosen=ps.map(p=>[p,sc(p)]).sort((a,b)=>b[1]-a[1]).slice(0,RMP).map(x=>x[0]);
+ const one=L=>L.slice().sort((a,b)=>((last[a.z]||'')>(last[b.z]||'')?1:(last[a.z]||'')<(last[b.z]||'')?-1:Math.random()-.5))[0];
+ const list=[];chosen.forEach(p=>{const pr=[one(G[p].a),one(G[p].b)];if(Math.random()<.5)pr.reverse();list.push(...pr)});
+ if(list.length<RMN){const rest=metMine().filter(z=>!list.includes(z)&&chosen.includes(z.p)).sort(()=>Math.random()-.5);list.push(...rest.slice(0,RMN-list.length))}
+ if(!list.length){go('cwicz');return}
+ const ids=list.map(z=>z.z);if(ids.some(id=>!byId[id]._full)){loadingCard('Wczytuję zadania…');need(ids).then(rmStart2.bind(null,list)).catch(()=>loadErr(rmStart));return}rmStart2(list)}
+function rmStart2(list){RM={list,i:0,ok:0,res:[]};const q=ls('rm_seen');if(!q&&!ADMIN&&!PREVIEW){rmIntro();return}rmShow()}
+function rmIntro(){nav();M.innerHTML=`<div class="card hero"><h2>Rozpoznaj metodę</h2><p style="margin:0">Na maturze najtrudniejsza bywa pierwsza decyzja: od czego zacząć. Ta seria ćwiczy wyłącznie ją.</p></div>
+ <div class="card"><p style="margin-top:0">Zobaczysz treść zadania i cztery propozycje pierwszego kroku. Wybierz tę, od której zaczęłoby się dobre rozwiązanie. Niczego nie musisz liczyć. Po wyborze przeczytasz, dlaczego ten krok prowadzi do celu, a co jest nie tak z pozostałymi.</p><p>Zadania przychodzą parami, które łatwo pomylić, na przykład ciąg arytmetyczny i geometryczny. Właśnie porównanie podobnych zadań uczy najwięcej.</p><p class="mut">Wybory widzi Twój prowadzący, bo pokazują, które metody warto omówić. Nie wpływają na prognozę wyniku. <button class="lnk" data-met="rozpoznaj">Więcej w zakładce „Jak to działa”</button></p><button class="btn" id="rmok" style="margin-top:6px">Zaczynamy</button></div>`;
+ metLinks();document.getElementById('rmok').onclick=()=>{ls('rm_seen','1');rmShow()}}
+function rmShow(){const z=RM.list[RM.i],t=byId[z.z],P=MET.P[z.p];document.body.classList.remove('focus');
+ const op=[{k:0,t:z.ok},...z.zle.map((x,i)=>({k:i+1,t:x.t,d:x.d}))].sort(()=>Math.random()-.5);
+ M.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><b>Rozpoznaj metodę</b><span class="mut">${RM.i+1} / ${RM.list.length}</span></div><div class="prog">${RM.list.map((_,i)=>`<i class="${i<RM.i?'d':''}"></i>`).join('')}</div></div>
+ <div class="card" id="rmz"><div class="mut" style="margin-bottom:6px">${lbl(t,1)}</div>${t.wstep?`<div class="wst">${md(t.wstep)}</div>`:''}${t.rysunek?`<div class="fig">${t.rysunek}</div>`:''}${md(qzTxt(t.tresc))}</div>
+ <div class="card" id="rmq"><h3 style="margin:0">Jaki pierwszy krok wybierzesz?</h3><p class="mut" style="margin:4px 0 0">Niczego nie licz, wybierz tylko początek drogi.</p><div class="opts w">${op.map(o=>`<button class="o" data-k="${o.k}">${mdi(o.t)}</button>`).join('')}</div><div id="rmf"></div></div>`;
+ rend(M);window.scrollTo(0,0);const t0=Date.now(),c=document.getElementById('rmq');
+ c.querySelectorAll('button.o').forEach(b=>b.onclick=()=>{if(c.dataset.done)return;c.dataset.done=1;const k=+b.dataset.k,ok=k===0,sec=Math.round((Date.now()-t0)/1000);
+  c.querySelectorAll('button.o').forEach(x=>{if(x.dataset.k==='0')x.classList.add('ok')});if(!ok)b.classList.add('no');if(window.qHaptic)qHaptic(ok?'ok':'no');if(ok)chime();
+  if(ok)RM.ok++;RM.res.push({z,ok});const rec={id:t.id,p:z.p,ok:ok?1:0,w:k,d:today()};if(S){(S.met=S.met||[]).push(rec);save()}push({k:'metoda',id:t.id,p:z.p,ok:ok?1:0,w:k,dt:sec,ts:Date.now()});
+  const ch=op.find(o=>o.k===k),pair=RM.list.slice(0,RM.i).some(y=>y.p===z.p),intro=t.opowiesc?t.opowiesc.split(/\n-{3,}\s*\n/)[0].replace(/^@ruch.*$/gm,'').trim():'';
+  document.getElementById('rmf').innerHTML=`<div class="fb ${ok?'g':'r'}">${ok?'<b>Dobry wybór.</b>':`<b>Ta droga nie prowadzi prosto do celu.</b> ${mdi(ch.d)}`}</div>
+   <div class="kb"><b>Dlaczego ten pierwszy krok:</b> ${mdi(z.bo)}</div>${pair?`<div class="kb"><b>${esc(P.n)}: jak je odróżnić?</b> ${mdi(P.kontrast)}</div>`:''}
+   ${intro?`<details style="margin-top:8px"><summary>Początek opowieści o tym zadaniu</summary><div class="opow">${md(intro)}</div></details>`:''}
+   <button class="btn" id="rmn" style="margin-top:10px">${RM.i+1<RM.list.length?'Dalej':'Podsumowanie'}</button>`;
+  rend(document.getElementById('rmf'));pdMark(document.getElementById('rmf'));{const f=document.getElementById('rmf');if(f.scrollIntoView)f.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  document.getElementById('rmn').onclick=()=>{RM.i++;RM.i<RM.list.length?rmShow():rmEnd()}})}
+function rmEnd(){const by={};RM.res.forEach(r=>{(by[r.z.p]=by[r.z.p]||[]).push(r)});const n=RM.list.length;
+ const msg=RM.ok===n?'Wszystkie wybory trafne.':RM.ok>=n*.7?'Większość wyborów trafna.':'Te pary warto jeszcze raz porównać. Właśnie po to jest ta seria.';
+ M.innerHTML=`<div class="card hero"><h2>Koniec serii</h2><div style="font-size:1.8em;font-weight:800">${RM.ok} / ${n}</div><div>${msg}</div></div>
+ <div class="card"><h2>Pary z tej serii</h2>${Object.entries(by).map(([p,L])=>{const P=MET.P[p];return `<details class="kb"><summary><b>${esc(P.n)}</b> <span class="mut">${L.map(r=>r.ok?'✓':'✗').join(' ')}</span></summary><p style="margin:6px 0 0">${mdi(P.kontrast)}</p></details>`}).join('')}</div>
+ <div class="card"><h2>Rozwiąż te zadania do końca</h2><p class="mut" style="margin-top:0">Znasz już pierwszy krok, dlatego te rozwiązania liczą się w prognozie z mniejszą wagą, tak jak zadania wybrane samodzielnie.</p><div class="row"><button class="btn" id="rms">Rozwiąż zadania z serii</button><button class="btn sec" id="rma">Jeszcze jedna seria</button><button class="btn sec" id="rmh">Wróć do ćwiczeń</button></div></div>`;
+ rend(M);window.scrollTo(0,0);
+ document.getElementById('rms').onclick=()=>session(RM.list.map(z=>byId[z.z]),'Rozpoznaj metodę: rozwiązania',{tr:'w'});document.getElementById('rma').onclick=rmStart;document.getElementById('rmh').onclick=()=>go('cwicz')}
+// raport prowadzącego: trafność wyboru metody w parach i porównanie z rozwiązaniami tych samych zadań
+function metReport(){const H=metHist();if(!H.length||!MET)return '';const G={};H.forEach(x=>{const g=(G[x.p]=G[x.p]||{n:0,ok:0,last:''});g.n++;if(x.ok)g.ok++;if(x.d>g.last)g.last=x.d});
+ const lastM={};H.forEach(x=>{lastM[x.id]=x});const both=Object.values(lastM).filter(x=>byId[x.id]&&lastScore(x.id));
+ const okBad=both.filter(x=>x.ok&&lastScore(x.id).p<byId[x.id].pkt),badOk=both.filter(x=>!x.ok&&lastScore(x.id).p>=byId[x.id].pkt);
+ const ps=Object.keys(G).sort((a,b)=>(G[a].ok/G[a].n)-(G[b].ok/G[b].n));
+ return `<div class="card"><h2>Rozpoznaj metodę</h2><div class="mut">Trafność wyboru pierwszego kroku w parach zadań, które uczniowie mylą (${H.length} ${pl(H.length,'wybór','wybory','wyborów')}). Najsłabsze pary na górze.</div>
+ ${ps.map(p=>{const g=G[p],P=MET.P[p]||{n:p};return `<div class="sw"><span>${esc(P.n)} <span class="mut">· ostatnio ${esc(g.last)}</span></span><b>${g.ok}/${g.n}</b></div>`}).join('')}
+ ${okBad.length?`<p style="margin:8px 0 0"><b>Trafna metoda, niepełne rozwiązanie:</b> ${okBad.map(x=>lbl(byId[x.id])).join(', ')}. Uczeń wie, od czego zacząć, ale gubi się dalej: w rachunku albo w kolejnych krokach.</p>`:''}
+ ${badOk.length?`<p style="margin:8px 0 0"><b>Pełne rozwiązanie, nietrafna metoda w serii:</b> ${badOk.map(x=>lbl(byId[x.id])).join(', ')}. Możliwe, że uczeń rozpoznaje zadanie po wyglądzie, a nie po strukturze; warto poprosić o nazwanie metody własnymi słowami.</p>`:''}</div>`}
 let SES=null;
 // o.tr – tryb (a: arkusz po kolei, w: zadania wybrane samodzielnie), o.ark – arkusz trybu a, o.lim – czas w sekundach, o.path – numer części ścieżki
 function session(list,title,o={}){if(!list.length){go('start');return}
@@ -1233,6 +1289,7 @@ function signals(){const out=[];const L=[];TASKS.forEach(t=>(S.attempts[t.id]||[
  return out}
 // ---------- panel nauczyciela ----------
 function vNaucz(){ensurePool();
+ if(metHist().length&&!MET){loadingCard('Wczytywanie raportu…');metLoad().then(vNaucz).catch(()=>{MET={P:{},zadania:[],pary:[]};vNaucz()});return}
  {const ids=[...Object.keys(S.feel),...TASKS.filter(t=>{const a=lastScore(t.id);return a&&a.p<t.pkt}).map(t=>t.id)].filter(id=>byId[id]&&!byId[id]._full);if(ids.length){loadingCard('Wczytywanie zadań ucznia…');need(ids).then(vNaucz).catch(()=>loadErr(vNaucz));return}}
  const fl=Object.entries(S.feel).filter(([,v])=>v.f!=='ok'&&v.f!=='slip'&&!v.done);const pd=poolDone();
  const byReq={};fl.forEach(([id,v])=>byId[id].wym_szczegolowe.forEach(c=>{(byReq[c]=byReq[c]||[]).push([id,v])}));
@@ -1247,6 +1304,7 @@ function vNaucz(){ensurePool();
  if(ADMIN&&ROSTER){const su=(ROSTER.students||[]).find(u=>u.code===S.code)||{};h+=`<div class="card"><label class="sw"><span><b>Uczeń widzi swoje spotkania</b><br><span class="mut">na stronie startowej zobaczy najbliższe spotkanie, może potwierdzić termin, napisać, że nie pasuje, zaproponować inny albo poprosić o spotkanie; nie widzi płatności ani Twoich notatek</span></span><input type="checkbox" id="mvis" ${su.mv?'checked':''}></label></div><div class="card" id="mc"><h2>Spotkania</h2>${meetHTML(S.code,'all')}</div>`}
  {const f=forecast(),RV=reviews(),F=x=>x.toFixed(2).replace('.',',');h+=`<div class="card"><h2>Pomiar</h2>${f.th!=null?`<div class="sw"><span>Umiejętność θ (model Rascha, skala logitowa; 0 = przeciętny maturzysta 2026)</span><b>${F(f.th)} ± ${F(f.se)}</b></div><div class="sw"><span>Prognoza i zakres 80%</span><b>${f.pct}% (${f.lo}–${f.hi}%)</b></div>${LVL()==='PP'?`<div class="sw"><span>Szansa na wynik ≥ 30% (model)</span><b>${Math.round(f.pass*100)}%</b></div>`:''}`:'<div class="mut">Za mało prób do pomiaru (potrzebne 3 zadania z łatwością CKE).</div>'}<div class="sw"><span>Powtórki zaległe (2/5/12 dni po błędzie)</span><b>${RV.length}</b></div><div class="mut">Metoda i ograniczenia: Podręcznik, rozdz. 4–7.</div></div>`+calHTML(true)}
  const sg=signals();h+=`<div class="card"><h2>Sygnały diagnostyczne</h2><div class="mut">Wzorce odczytane z wyników, czasu, podpowiedzi, samooceny i pominięć. Każdy sygnał ma interpretację i propozycję interwencji.</div>${sg.length?sg.map(x=>`<details class="kb"><summary><b>${x.ico} ${x.n}</b> <span class="mut">(${x.it.length})</span></summary><div class="mut" style="margin:6px 0">${x.it.join(' · ')}</div><div><b>Co to może znaczyć:</b> ${x.i}</div><div style="margin-top:4px"><b>Co zrobić:</b> ${x.v}</div></details>`).join(''):'<div class="mut">Za mało danych – sygnały pojawią się po kilku zadaniach.</div>'}</div>`;
+ h+=metReport();
  h+=`<div class="card"><h2>Agenda (wg priorytetu)</h2>${reqs.length?'':'<div class="mut">Brak zgłoszeń. Uczeń nie oznaczył żadnego zadania do omówienia.</div>'}`;
  reqs.forEach(([c,items],i)=>{const kb=KB[c];const traps=new Set();TASKS.filter(t=>t.wym_szczegolowe.includes(c)).forEach(t=>{Object.values(t.bledy||{}).forEach(b=>traps.add(b));Object.values(t.bledy_pf||{}).forEach(b=>traps.add(b));Object.values(t.bledy_luk||{}).forEach(o=>Object.values(o).forEach(b=>traps.add(b)))});
   h+=`<h3>${i+1}. ${c} – ${esc(WYM[c]||'')}</h3>${items.map(([id,v])=>`<div class="flag"><b>${lbl(byId[id],1)}</b> · ${v.f==='talk'?'chce omówić':'ma wątpliwość'} · ${v.p}/${v.pkt} pkt${v.r.length?' · '+v.r.map(r=>RN[r]).join('; '):''}${v.note?`<br>„${esc(v.note)}”`:''}${v.diag?`<br><span class="diag">Wykryty błąd:</span> ${mdi(v.diag)}`:''}</div>`).join('')}
@@ -1548,7 +1606,7 @@ function vStats(){S=null;nav();M.innerHTML='<div class="card">Liczę statystyki�
 // ---------- podręcznik metodologiczny (prowadzący) i zakładka „Jak to działa” (uczeń) ----------
 // jedno źródło: data/podrecznik.md; bloki „:::uczen <id>” … „:::” trafiają też do zakładki ucznia
 let BOOK='';const UCZ=/^:::uczen[ \t]*([\w-]*)[ \t]*\n([\s\S]*?)^:::[ \t]*$/gm;
-function bookLoad(cb){if(BOOK)return cb();M.innerHTML='<div class="card">Wczytuję podręcznik…</div>';fetch('data/podrecznik.md?v=1').then(r=>r.text()).then(t=>{BOOK=t;cb()}).catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać podręcznika.</div>'})}
+function bookLoad(cb){if(BOOK)return cb();M.innerHTML='<div class="card">Wczytuję podręcznik…</div>';fetch('data/podrecznik.md?v=2026-12-09r').then(r=>r.text()).then(t=>{BOOK=t;cb()}).catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać podręcznika.</div>'})}
 const slug=x=>x.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function vGuide(){S=null;nav();if(!BOOK)return bookLoad(vGuide);const P=[];
  const src=BOOK.replace(UCZ,(_,id,b)=>{P.push(b);return '\n\n@@UCZ'+(P.length-1)+'@@\n\n'});
@@ -1570,7 +1628,7 @@ function login(msg){if(SERWIS)msg='Logowanie wróci po zakończeniu prac serwiso
 function logout(msg){ls('code',null);CODE='';S=null;login(msg)}
 function start(st){const pend=queue();S=fromServer(st);
  // zdarzenia jeszcze niewysłane (np. bez zasięgu) dokładamy do stanu z serwera
- pend.forEach(it=>{if(it.k==='attempt')(S.attempts[it.id]=S.attempts[it.id]||[]).push({p:it.p,d:it.d,ts:it.ts,dt:it.dt,h:it.h,diag:it.diag,tr:it.tr});else if(it.k==='feel')S.feel[it.id]=it;else if(it.k==='skip')S.skips.push(it);else if(it.k==='early')S.early++;else if(it.k==='pool')S.pool={ids:it.ids,lesson:it.lesson,since:it.d}});
+ pend.forEach(it=>{if(it.k==='attempt')(S.attempts[it.id]=S.attempts[it.id]||[]).push({p:it.p,d:it.d,ts:it.ts,dt:it.dt,h:it.h,diag:it.diag,tr:it.tr});else if(it.k==='feel')S.feel[it.id]=it;else if(it.k==='skip')S.skips.push(it);else if(it.k==='early')S.early++;else if(it.k==='metoda')S.met.push({id:it.id,p:it.p,ok:it.ok,w:it.w,d:it.d});else if(it.k==='pool')S.pool={ids:it.ids,lesson:it.lesson,since:it.d}});
  pend.filter(x=>x.k==='attempt').forEach(x=>{if(!S.days.includes(x.d))S.days.push(x.d)});
  save();applySettings();const tm=(location.hash.match(/^#temat=(.+)$/)||[])[1];if(tm){history.replaceState(null,'',location.pathname);go('cwicz');startTopic(decodeURIComponent(tm))}else go('start');flush()}
 // ---------- baza zadań: katalog (metadane wszystkich zadań) + arkusze pobierane na żądanie ----------

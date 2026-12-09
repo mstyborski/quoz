@@ -104,14 +104,15 @@ async function feels(sql: Sql, kod: string | null) {
 async function state(sql: Sql, u: O, c0: Cfg): Promise<O> {
   const c = await tcfg(sql, u.nauczyciel, c0);
   const ev = await sql`select rodzaj, zadanie, dzien::text as dzien, ts, dane from qmatura.zdarzenia
-    where kod = ${u.kod} and rodzaj in ('attempt', 'skip', 'early') order by ts nulls first, id`;
-  const attempts: O = {}, days: O = {}, skips: O[] = []; let early = 0;
+    where kod = ${u.kod} and rodzaj in ('attempt', 'skip', 'early', 'metoda') order by ts nulls first, id`;
+  const attempts: O = {}, days: O = {}, skips: O[] = [], met: O[] = []; let early = 0;
   for (const e of ev) {
     const x = e.dane || {};
     if (e.rodzaj === 'attempt') {
       days[e.dzien] = 1;
       (attempts[e.zadanie] = attempts[e.zadanie] || []).push({ p: num(x.p), d: e.dzien, ts: num(e.ts), dt: num(x.dt) || null, h: num(x.h), diag: x.diag || null, c: num(x.c), tr: TRYB[x.tr] ? x.tr : null });
-    } else if (e.rodzaj === 'skip') skips.push({ id: e.zadanie || '', d: e.dzien, typ: String(x.typ || '') });
+    } else if (e.rodzaj === 'metoda') met.push({ id: e.zadanie, p: x.p || '', ok: x.ok ? 1 : 0, w: num(x.w), d: e.dzien });
+    else if (e.rodzaj === 'skip') skips.push({ id: e.zadanie || '', d: e.dzien, typ: String(x.typ || '') });
     else early++;
   }
   const feel: O = {};
@@ -121,7 +122,7 @@ async function state(sql: Sql, u: O, c0: Cfg): Promise<O> {
   }
   const lesson = u.data_lekcji || c.lesson;
   return {
-    name: u.imie, code: u.kod, level: u.poziom, mode: u.tryb, attempts, feel, skips, early, days: Object.keys(days).filter(String),
+    name: u.imie, code: u.kod, level: u.poziom, mode: u.tryb, attempts, feel, skips, early, met: met.slice(-1000), days: Object.keys(days).filter(String),
     lesson, poolN: c.poolN, pool: u.pula.length ? { ids: u.pula, since: u.pula_od || '', lesson } : null, settings: u.ustawienia || {},
     last: stamp(u.ostatnio), mv: u.widzi_spotkania, meet: u.widzi_spotkania ? await smeets(sql, u) : [],
   };
@@ -147,6 +148,9 @@ async function sync(sql: Sql, d: O) {
     } else if (it.k === 'feel' && id && FEELS[it.f]) {
       row('feel', id, { f: it.f, r: (Array.isArray(it.r) ? it.r : []).map((x: unknown) => clean(x, 20)).filter(String), note: clean(it.note, 300), p: num(it.p), pkt: Math.max(1, num(it.pkt) || 1), diag: clean(it.diag, 300) || null });
     } else if (it.k === 'skip' && id) row('skip', id, { typ: clean(it.typ, 20) });
+    else if (it.k === 'metoda' && id && /^[a-z]{2,20}$/.test(String(it.p))) {   // „Rozpoznaj metodę”: wybór pierwszego kroku
+      row('metoda', id, { p: String(it.p), ok: it.ok ? 1 : 0, w: it.ok ? 0 : clamp(Math.round(num(it.w)), 1, 3), dt: clamp(Math.round(num(it.dt)), 0, 600) || null }, num(it.ts) || now);
+    }
     else if (it.k === 'early') row('early', null, {});
     else if (it.k === 'pom' && /^[a-z]{2,20}$/.test(String(it.t))) row('pom', id || null, { t: String(it.t), s: clamp(Math.round(num(it.s)), 1, 3600), src: PSRC[it.src] ? it.src : 'menu' });
     else if (it.k === 'pool') row('pool', null, { ids: (Array.isArray(it.ids) ? it.ids : []).map(tid).filter(String).slice(0, 20), lesson: day(it.lesson) });

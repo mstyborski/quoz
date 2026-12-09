@@ -379,7 +379,17 @@ Są dwa powody. Pierwszy: quiz ma być ćwiczeniem bez stresu, a samo przypomina
 Pytania, na które odpowiesz źle, wrócą po dwóch dniach w powtórkach jako zwykłe zadania.
 :::
 
-**Dane i przejrzystość.** Arkusz przechowuje wyłącznie próby, samooceny, pominięcia, zadania na bieżący tydzień i ustawienia ucznia. Treść zadań jest publiczna w repozytorium. Uczeń zna wszystkie zbierane sygnały i ich cel (zakładka „Jak to działa”). Sygnał nie jest oceną szkolną. Dane ucznia widzą tylko jego prowadzący i autor Q Matury.
+**Rozpoznaj metodę.** Seria dziesięciu decyzji w zakładce „Ćwicz” ćwiczy wyłącznie wybór pierwszego kroku, czyli klasyfikację bez rozwiązywania (tabela w rozdziale o sygnałach, wiersz „Wystarczył kierunek”). Uczeń widzi samą treść zadania i wybiera jeden z czterech pierwszych kroków; po wyborze czyta uzasadnienie, diagnozę wybranego błędnego kroku i początek opowieści. Zadania pochodzą z par, które uczniowie mylą (ciąg arytmetyczny i geometryczny, twierdzenie sinusów i cosinusów, model klasyczny i schemat Bernoulliego [czyt. bernulego] i inne), a w serii oba zadania pary stoją obok siebie, bo kontrast uczy najwięcej (przeplatanie: Rohrer i in. 2020). Pary i treści są w pliku `matura/data/metody.json`. Wybory trafiają do dziennika zdarzeń i do raportu prowadzącego, ale nie do prognozy. Raport pokazuje trafność w każdej parze i dwa sygnały: trafna metoda przy niepełnym rozwiązaniu tego samego zadania (uczeń wie, od czego zacząć, gubi się dalej) oraz pełne rozwiązanie przy nietrafnej metodzie w serii (możliwe rozpoznawanie zadania po wyglądzie). Zadania z serii uczeń może potem rozwiązać do końca; liczą się w prognozie z wagą 0,5, bo pierwszy krok jest już znany.
+
+:::uczen rozpoznaj
+### Rozpoznaj metodę – po co ta seria
+
+Na maturze najtrudniejsza bywa pierwsza decyzja: od czego zacząć. W tej serii widzisz treść zadania i wybierasz tylko pierwszy krok, bez liczenia. Zadania przychodzą parami, które łatwo pomylić, bo porównanie podobnych zadań pomaga zauważyć, czym naprawdę się różnią. W badaniach uczniowie, którzy ćwiczyli na zadaniach przemieszanych, po miesiącu rozwiązywali poprawnie 61% zadań, a ćwiczący jednym rodzajem zadań naraz – 38% (Rohrer [czyt. rorer] i in., 2020).
+
+Twoje wybory widzi prowadzący, bo pokazują, które metody warto razem omówić. Nie wpływają na prognozę wyniku. Jeśli po serii rozwiążesz te zadania do końca, policzą się w prognozie z mniejszą wagą, ponieważ znasz już pierwszy krok.
+:::
+
+**Dane i przejrzystość.** Serwer przechowuje wyłącznie próby, samooceny, wybory z serii „Rozpoznaj metodę”, pominięcia, zadania na bieżący tydzień i ustawienia ucznia. Treść zadań jest publiczna w repozytorium. Uczeń zna wszystkie zbierane sygnały i ich cel (zakładka „Jak to działa”). Sygnał nie jest oceną szkolną. Dane ucznia widzą tylko jego prowadzący i autor Q Matury.
 
 :::uczen motywacja
 ### Dlaczego nie ma rankingu

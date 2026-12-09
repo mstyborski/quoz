@@ -211,6 +211,32 @@ def main():
             if not stan.get(u):
                 r = petla(u, [])
                 if r: err('zaleznosci.csv', 'pętla zależności: ' + ' → '.join(r)); break
+    met = os.path.join(DATA, 'metody.json')   # tryb „Rozpoznaj metodę”: pary zadań mylonych przez uczniów
+    if os.path.exists(met):
+        M = json.load(open(met, encoding='utf-8'))
+        ids, pary, byl = set(r[0] for r in rows), {p['id']: p for p in M.get('pary', [])}, set()
+        for p in pary.values():
+            if p.get('poziom') not in ('PP', 'PR'): err('metody.json', f'para {p["id"]}: poziom musi być PP albo PR')
+            for disp, tex in math_segments(p.get('kontrast', '')): mathq.append(['metody ' + p['id'], 'kontrast', disp, tex])
+        for z in M.get('zadania', []):
+            k = 'metody ' + z.get('z', '?')
+            if z.get('z') not in ids: err(k, 'nieznane zadanie')
+            if z.get('p') not in pary: err(k, f'nieznana para {z.get("p")}')
+            if z.get('s') not in ('a', 'b'): err(k, 'strona pary s musi być a albo b')
+            if (z.get('z'), z.get('p')) in byl: err(k, 'zadanie powtórzone w tej samej parze')
+            byl.add((z.get('z'), z.get('p')))
+            zle = z.get('zle') or []
+            if len(zle) != 3 or not all(x.get('t') and x.get('d') for x in zle): err(k, 'potrzebne trzy błędne kroki z diagnozą (t, d)')
+            if not z.get('ok') or not z.get('bo'): err(k, 'brak trafnego kroku (ok) albo uzasadnienia (bo)')
+            for f, s in [('ok', z.get('ok', '')), ('bo', z.get('bo', ''))] + [(f'zle{i}', x.get('t', '') + ' ' + x.get('d', '')) for i, x in enumerate(zle)]:
+                for disp, tex in math_segments(s):
+                    if disp is None: err(k, f'{f}: niezamknięty znak $ przy „{tex}”')
+                    else: mathq.append([k, f, disp, tex])
+        lv = {r[0]: r[2] for r in rows}   # zadanie PR w parze PP widzą tylko uczniowie poziomu rozszerzonego
+        for p in pary:
+            for s in 'ab':
+                if not any(z.get('p') == p and z.get('s') == s and (pary[p].get('poziom') == 'PR' or lv.get(z.get('z')) == 'PP') for z in M.get('zadania', [])):
+                    err('metody.json', f'para {p}: brak zadań po stronie {s} na poziomie {pary[p].get("poziom")}')
     errors.extend(katex_check(mathq))
     sheets.sort(key=lambda m: (m.get('kolejnosc', 99), m['id']))
     print(f'Arkusze: {len(files)}, zadania: {len(rows)}, wzory sprawdzone w KaTeX: {len(mathq)}')
