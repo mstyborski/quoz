@@ -75,6 +75,64 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .lnk{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px 0}
 @media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.host .wrap{padding:20px 12px 80px}.code{font-size:48px}table{font-size:13px}}
 .skl{color:var(--accent);font-weight:600}
+.btn:disabled{opacity:1;background:var(--card);color:var(--muted);box-shadow:inset 0 0 0 1px var(--border)}
+.sub.tsub{margin-top:6px}
+/* Pytanie: zegar przy krawędzi ekranu, nawigator ze stanami, oznaczanie do powrotu */
+.qhead{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 2px;margin-top:-6px}
+.qnav button{position:relative}
+.qnav button.a::after{content:"";position:absolute;right:4px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.qnav button.f{border-color:var(--mid);border-style:dashed}
+.qnav button.f::before{content:"↺";position:absolute;left:3px;top:0;font-size:11px;color:var(--mid)}
+.qnav button.cur{border-color:var(--accent);border-style:solid;color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:13px;margin:2px 0 0}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;border:2px solid var(--border);background:var(--card);vertical-align:-2px;margin-right:5px;position:relative}
+.leg i.a{background:var(--bar);border-color:var(--bar)}.leg i.f{border-color:var(--mid);border-style:dashed}
+.flag{background:none;border:2px solid var(--border);color:var(--text);border-radius:10px;padding:7px 12px;font-size:15px;font-weight:600;cursor:pointer;touch-action:manipulation;margin-top:12px}
+.flag.on{border-color:var(--mid);color:var(--mid)}
+.tw{background:var(--mid);color:#2A230A;border-radius:12px;padding:10px 14px;font-weight:700;margin:8px 0 0}
+.rd{font-size:14px;margin-top:-6px;min-height:1.3em;color:var(--muted)}.rd.bad{color:var(--bad)}
+.lnkb{display:block;width:100%;margin-top:14px;background:none;border:2px solid var(--border);color:var(--text);border-radius:12px;padding:12px;font-weight:700;font-size:16px;cursor:pointer;touch-action:manipulation}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin:14px 0}
+.rgrid button{border:2px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;padding:12px 0;font-weight:700;font-size:17px;cursor:pointer;position:relative;touch-action:manipulation}
+.rgrid button.a{background:var(--bar);border-color:var(--bar)}.rgrid button.f{border-color:var(--mid);border-style:dashed}
+.rgrid button.a::after{content:"";position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--ok)}
+/* Panel: etap testu, filtry, szczegóły uczestnika, analiza pytań, ekran dla sali */
+.stage{background:var(--card);border-radius:16px;padding:18px 20px;margin-top:16px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between}
+.stage .st{font-size:18px;font-weight:700}.stage .st small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:3px}
+.stage .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stage .cbox{text-align:center}.stage .cbox .pp{display:block}
+.ctl input[type=number]{width:72px;padding:9px;border-radius:10px;border:2px solid var(--border);background:var(--bg);color:var(--text)}
+.more{position:relative;display:inline-block}.more summary{list-style:none;cursor:pointer;white-space:nowrap}.more summary::-webkit-details-marker{display:none}
+.more .mbox{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:6px;min-width:250px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.more .mbox button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:11px 12px;border-radius:9px;font-size:15px;cursor:pointer}
+.more .mbox button:hover{background:var(--bar)}.more .mbox .dz{color:var(--bad)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px}
+.chip{border:2px solid var(--border);background:none;color:var(--text);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--bar);border-color:var(--bar)}
+.srch{flex:1;min-width:160px;max-width:280px;padding:8px 12px;border-radius:10px;border:2px solid var(--border);background:var(--card);color:var(--text);font-size:15px}
+tr.row{cursor:pointer}@media(hover:hover){tr.row:hover td{background:rgba(255,255,255,.04)}}tr.row.open td{border-bottom:0}
+tr.det td{background:var(--card);border-radius:0 0 12px 12px}
+.det .dl{display:flex;flex-wrap:wrap;gap:6px 26px;color:var(--muted);font-size:14px}.det .dl b{color:var(--text)}
+.danger{background:none;border:2px solid var(--bad);color:var(--bad);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;margin-top:10px}
+.why{font-size:12px;color:var(--muted)}
+.ana{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.ana div{background:var(--card);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted)}.ana b{color:var(--text);font-size:16px;font-family:'Space Grotesk',Arial,sans-serif}
+.ana .bar{height:6px;border-radius:3px;background:var(--bg);margin:6px 0 4px;overflow:hidden}.ana .bar i{display:block;height:100%;background:var(--accent)}
+.ana div.low .bar i{background:var(--bad)}
+.room{position:fixed;inset:0;z-index:100000;background:var(--bg);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;padding:4vh 4vw;text-align:center;overflow:auto}
+.room h2{font-size:clamp(24px,4vw,52px)}.room .rc{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:clamp(70px,16vw,220px);letter-spacing:.12em;color:var(--accent);line-height:1}
+.room .ru{font-size:clamp(18px,2.6vw,34px);font-weight:600;word-break:break-all}.room .rs{font-size:clamp(16px,2.2vw,28px);color:var(--muted)}
+.room .rq{background:#fff;padding:14px;border-radius:14px;line-height:0}.room .rx{position:fixed;top:14px;right:14px}
+.room .rr{display:flex;gap:5vw;align-items:center;justify-content:center;flex-wrap:wrap}
+@media(max-width:800px){
+ .stage{padding:16px}
+ table.ppl thead{display:none}table.ppl,table.ppl tbody,table.ppl tr,table.ppl td{display:block;width:100%}
+ table.ppl tr.row{border:1px solid var(--border);border-radius:12px;padding:8px 10px;margin-top:10px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+ table.ppl tr.row td{border:0;padding:2px 0}table.ppl tr.row td.c-alb{grid-column:2;grid-row:1;text-align:right;color:var(--muted)}
+ table.ppl tr.row td.c-nm{grid-column:1;grid-row:1}table.ppl tr.row td.c-st,table.ppl tr.row td.c-lv{text-align:left}
+ table.ppl tr.row.open{border-radius:12px 12px 0 0;border-bottom:0}
+ table.ppl tr.det{border:1px solid var(--border);border-top:0;border-radius:0 0 12px 12px;margin-top:0}table.ppl tr.det td{border:0;background:none}
+}
 </style>
 <script src="../quoz-swieta.js"></script><script src="../quoz-japonia.js"></script>
 <script src="../quoz-profil.js"></script><script src="../quoz-logo.js"></script>
@@ -111,77 +169,114 @@ function show(h){app.innerHTML='<div class="wrap">'+h+'</div>';math(app);window.
 function ls(k,v){k="qt_"+(TK?TK+"_":"")+k;try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return ""}}
 function get(q){return fetch(SCRIPT_URL+"?"+q+"&t="+Date.now()).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
 function postJ(o){return fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
-function brand(sub){return'<div class="brand">'+TMARK+'<div><div class="bt">'+esc(QT)+'</div><small>'+esc(sub||"z platformy QUOZ")+'</small></div></div>'}
+function brand(sub,t){return'<div class="brand">'+TMARK+'<div><div class="bt">'+esc(t||QT)+'</div><small>'+esc(sub||"z platformy QUOZ")+'</small></div></div>'}
 function mmss(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60);return m+":"+(s%60<10?"0":"")+(s%60)}
 function minTxt(s){var m=Math.round(s/60);return m+" min"}
 function newTok(){var a=new Uint8Array(12),o="";(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.floor(Math.random()*256)}}).getRandomValues(a);for(var i=0;i<a.length;i++)o+=("0"+a[i].toString(16)).slice(-2);return o}
 
 /* ===================== UCZESTNIK ===================== */
 var ATT=ls("att"),TOK=ls("tok")||(function(){var t=newTok();ls("tok",t);return t})(),tmr=null;
-// Wyjścia z aplikacji: każde ukrycie strony (inna karta, inny program, wygaszony ekran) zwiększa licznik.
+// Wyjścia ze strony: każde ukrycie strony (inna karta, inny program, wygaszony ekran) zwiększa licznik.
 var LV=Number(ls("lv"))||0,LMS=Number(ls("lms"))||0,hidAt=0,watching=false;
 function leaveWatch(on){watching=on}
 document.addEventListener("visibilitychange",function(){if(!watching)return;
  if(document.visibilityState==="hidden"){hidAt=Date.now();LV++;ls("lv",LV);if(R&&Object.keys(PEND).length)flush()}
- else{if(hidAt){LMS+=Date.now()-hidAt;ls("lms",LMS);hidAt=0}if(ATT)postJ({type:"ping",att:ATT,tok:TOK,lv:LV,lms:LMS}).catch(function(){});var w=$("lvw");if(w){w.style.display="";w.textContent="Wyjście z aplikacji zostało zarejestrowane (razem: "+LV+")."}}});
+ else{if(hidAt){LMS+=Date.now()-hidAt;ls("lms",LMS);hidAt=0}if(ATT)postJ({type:"ping",att:ATT,tok:TOK,lv:LV,lms:LMS}).catch(function(){});var w=$("lvw");if(w){w.style.display="";w.textContent="Wyjście ze strony zostało zarejestrowane (razem: "+LV+")."}}});
 document.addEventListener("copy",function(e){if(watching)e.preventDefault()});
 document.addEventListener("contextmenu",function(e){if(watching)e.preventDefault()});
 
 function winText(w){if(!w)return"";if(w.status==="before")return"Test zostanie otwarty "+esc(w.from)+".";if(w.status==="after")return"Test został zamknięty"+(w.to?" ("+esc(w.to)+")":"")+".";if(w.status==="closed")return"Test nie jest jeszcze otwarty. Prowadzący otworzy go na sali.";return""}
+// Kod dostępu z linku (kod QR na ekranie dla sali): ?k=KOD wypełnia pole kodu; z paska adresu znika od razu.
+(function(){var p=new URLSearchParams(location.search),k=(p.get("k")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);if(!k)return;ls("kq",k);p.delete("k");try{history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:"")+location.hash)}catch(e){}})();
 function startScreen(err){
  var c=CFG,w=c.win;
  if(w.status!=="open"&&w.status!=="before"){QT="Q Test";document.title="Q Test – testy i sprawdziany online";show(brand("Testy i sprawdziany online")+'<h1 class="big">Teraz nie trwa żaden test</h1><div class="msg">Gdy prowadzący otworzy test, na tej stronie pojawi się formularz startu. Jeśli masz link do konkretnego testu, otwórz go.</div><p class="sub">Strona sprawdza to sama co kilka sekund.</p>'+skinLink()+'<p><button class="btn ghost" id="rf">Odśwież</button></p>');$("rf").onclick=boot;clearTimeout(tmr);tmr=setTimeout(boot,8000);return}
  QT=c.title||"Q Test";document.title=QT;
- if(w.status!=="open"){show(brand(c.sub)+'<h1 class="big">'+esc(c.title)+'</h1><div class="msg">'+winText(w)+'</div><p class="sub">Strona sprawdza to sama co kilka sekund.</p>'+skinLink()+'<p><button class="btn ghost" id="rf">Odśwież</button></p>');$("rf").onclick=boot;clearTimeout(tmr);tmr=setTimeout(boot,8000);return}
- var h=brand(c.sub)+'<h1 class="big">'+esc(c.title)+'</h1>'+
+ var head='<h1 class="big">'+esc(c.title)+'</h1>'+(c.sub?'<p class="sub tsub">'+esc(c.sub)+'</p>':'');
+ if(w.status!=="open"){show(brand(null,"Q Test")+head+'<div class="msg">'+winText(w)+'</div><p class="sub">Strona sprawdza to sama co kilka sekund.</p>'+skinLink()+'<p><button class="btn ghost" id="rf">Odśwież</button></p>');$("rf").onclick=boot;clearTimeout(tmr);tmr=setTimeout(boot,8000);return}
+ var h=brand(null,"Q Test")+head+
   '<div class="facts"><div><b>'+c.n+'</b>pytań</div><div><b>'+minTxt(c.time)+'</b>na cały test</div><div><b>'+c.max+'</b>pkt</div></div>'+
-  '<div class="msg"><b>Zasady</b><ul><li>Możesz swobodnie przechodzić między pytaniami i zmieniać odpowiedzi do końca czasu. Odpowiedzi zapisują się na bieżąco.</li><li>Zegar biegnie od rozpoczęcia, także gdy strona jest zamknięta. Po upływie czasu test kończy się sam z zapisanymi odpowiedziami.</li><li>Obliczenia rób na kartce; podpisz ją i oddaj po teście.</li><li>Wyjście z tej strony (inna karta, inny program, wygaszenie ekranu) jest rejestrowane i widoczne dla prowadzącego.</li><li>Odpowiedzi liczbowe wpisuj jako liczbę całkowitą, ułamek zwykły (np. 3/8) lub dziesiętny z dokładnością do trzech miejsc.</li></ul></div>'+
-  skinLink()+'<label class="lab" for="alb">Numer albumu</label><input class="in" id="alb" inputmode="numeric" autocomplete="off" maxlength="20" value="'+esc(ls("alb"))+'">'+
+  '<label class="lab" for="alb">Numer albumu</label><input class="in" id="alb" inputmode="numeric" autocomplete="off" maxlength="20" value="'+esc(ls("alb"))+'">'+
   (c.roster?'':'<label class="lab" for="nm">Imię i nazwisko</label><input class="in" id="nm" autocomplete="name" maxlength="60" value="'+esc(ls("nm"))+'">')+
-  (c.needCode?'<label class="lab" for="cd">Kod dostępu (podaje prowadzący)</label><input class="in" id="cd" autocomplete="off" maxlength="8" style="text-transform:uppercase;letter-spacing:.2em">':'')+
-  '<label class="chk"><input type="checkbox" id="ag"><span>Znam zasady. Rozpoczęcie testu jest jednorazowe.</span></label>'+
-  '<button class="btn wide" id="go" disabled>Rozpocznij test</button><div class="err" id="er">'+(err||"")+'</div>';
+  (c.needCode?'<label class="lab" for="cd">Kod dostępu (widać go na ekranie w sali)</label><input class="in" id="cd" autocomplete="off" maxlength="8" style="text-transform:uppercase;letter-spacing:.2em" value="'+esc(ls("kq"))+'">':'')+
+  '<div class="msg" style="margin-top:6px"><b>Zasady</b><ul><li>Odpowiedzi zapisują się na bieżąco. Do końca czasu można wracać do pytań i zmieniać odpowiedzi.</li><li>Zegar biegnie od startu, także przy zamkniętej stronie. Po upływie czasu test kończy się sam z zapisanymi odpowiedziami.</li><li>Wyjście ze strony (inna karta, inny program, wygaszony ekran) widzi prowadzący.</li><li>Obliczenia rób na kartce; podpisz ją i oddaj po teście.</li></ul></div>'+
+  '<label class="chk"><input type="checkbox" id="ag"><span>Znam zasady. Test można rozpocząć tylko raz.</span></label>'+
+  '<button class="btn wide" id="go" disabled>Rozpocznij test</button><div class="err" id="er">'+(err||"")+'</div>'+skinLink();
  show(h);
  $("ag").onchange=function(){$("go").disabled=!this.checked};
  $("go").onclick=function(){var alb=$("alb").value.trim(),nm=c.roster?"":$("nm").value.replace(/\s+/g," ").trim(),cd=c.needCode?$("cd").value.trim():"";
   if(!alb){$("er").textContent="Podaj numer albumu.";return}if(!c.roster&&(nm.length<3||nm.indexOf(" ")<0)){$("er").textContent="Podaj imię i nazwisko.";return}if(c.needCode&&!cd){$("er").textContent="Podaj kod dostępu.";return}
   ls("alb",alb);if(nm)ls("nm",nm);var b=this;b.disabled=true;$("er").textContent="";
   postJ({type:"start",alb:alb,name:nm,code:cd,tok:TOK}).then(function(r){
-   if(r.ok){ATT=r.att;ls("att",ATT);LV=0;LMS=0;ls("lv",0);ls("lms",0);ls("pend",null);if(r.fin)finish(r.fin);else run(r.run);return}
-   b.disabled=false;var m={code:"Nieprawidłowy kod dostępu.",roster:"Tego numeru albumu nie ma na liście uczestników.",name:"Podaj imię i nazwisko.",alb:"Podaj numer albumu.",taken:"Test na ten numer albumu został już rozpoczęty na innym urządzeniu. Zgłoś się do prowadzącego.",done:"Test na ten numer albumu został już zakończony.",noq:"Test nie ma jeszcze pytań."}[r.error];if(r.busy)m="Serwer jest chwilowo zajęty. Spróbuj ponownie za kilka sekund.";
+   if(r.ok){ATT=r.att;ls("att",ATT);ls("kq",null);LV=0;LMS=0;ls("lv",0);ls("lms",0);ls("pend",null);ls("flag",null);if(r.fin)finish(r.fin);else run(r.run);return}
+   b.disabled=false;var m={code:"Kod dostępu się nie zgadza. Sprawdź go na ekranie w sali.",roster:"Tego numeru albumu nie ma na liście uczestników.",name:"Podaj imię i nazwisko.",alb:"Podaj numer albumu.",taken:"Test na ten numer albumu został już rozpoczęty na innym urządzeniu. Zgłoś się do prowadzącego.",done:"Test na ten numer albumu został już zakończony.",noq:"Test nie ma jeszcze pytań."}[r.error];if(r.busy)m="Serwer jest chwilowo zajęty. Spróbuj ponownie za kilka sekund.";
    if(r.win){CFG.win=r.win;startScreen(winText(r.win));return}$("er").textContent=m||"Nie udało się rozpocząć testu.";
   }).catch(function(){b.disabled=false;$("er").textContent="Brak połączenia z serwerem. Spróbuj ponownie."})};
 }
 
 // Test: wszystkie pytania naraz (bez kluczy), swobodna nawigacja, zapis każdej zmiany (paczki z ponawianiem).
-var R=null,CI=0,END=0,PEND={},flushT=null,flushing=false,finishing=false,tries=0;
+// REV: ekran przeglądu przed oddaniem. FLAG: pytania oznaczone „wrócę do tego” (tylko na tym telefonie).
+var R=null,CI=0,END=0,PEND={},flushT=null,flushing=false,finishing=false,tries=0,REV=false,FLAG={},TW="",twT=null,TWD={};
 function run(r){
- R=r;END=r.end||Date.now()+r.left*1000;leaveWatch(true);
+ R=r;END=r.end||Date.now()+r.left*1000;leaveWatch(true);REV=false;
  try{ls("run",JSON.stringify({att:ATT,qs:r.qs,ans:r.ans,total:r.total,end:END}))}catch(e){}
  try{var pd=JSON.parse(ls("pend")||"{}");for(var k in pd){PEND[k]=1;R.ans[+k]=pd[k]}}catch(e){}
+ try{FLAG=JSON.parse(ls("flag")||"{}")||{}}catch(e){FLAG={}}
+ var l0=(END-Date.now())/1000;TWD={300:l0<=300,60:l0<=60};
  CI=Math.min(Number(ls("ci"))||0,R.qs.length-1);if(CI<0)CI=0;
  draw();clearInterval(tmr);tmr=setInterval(tick,250);if(Object.keys(PEND).length)flush();
 }
 function isAns(v){return v!==null&&v!==undefined&&!(Array.isArray(v)&&!v.some(function(x){return String(x).trim()}))}
-function tick(){var l=(END-Date.now())/1000,e=$("tm"),b=$("tb");if(e){e.textContent=mmss(l);e.classList.toggle("low",l<=120)}if(b)b.style.width=Math.max(0,100*l/R.total)+"%";if(l<=0&&!finishing){clearInterval(tmr);doFinish(true)}}
+// Ostrzeżenia o czasie: 5 minut i 1 minuta przed końcem, przez kilka sekund nad pytaniem.
+function warnTime(l){[300,60].forEach(function(s){if(!TWD[s]&&l<=s&&l>0){TWD[s]=true;TW=s===300?"Zostało 5 minut do końca testu.":"Została 1 minuta do końca testu.";if(window.qHaptic)qHaptic("no");var e=$("tw");if(e){e.textContent=TW;e.style.display=""}clearTimeout(twT);twT=setTimeout(function(){TW="";var e=$("tw");if(e)e.style.display="none"},9000)}})}
+function tick(){var l=(END-Date.now())/1000,e=$("tm"),b=$("tb");if(e){e.textContent=mmss(l);e.classList.toggle("low",l<=120)}if(b)b.style.width=Math.max(0,100*l/R.total)+"%";warnTime(l);if(l<=0&&!finishing){clearInterval(tmr);doFinish(true)}}
+// Odczyt liczby tak jak na serwerze (przecinek, ułamek a/b); telefon nie zna poprawnej odpowiedzi, pokazuje tylko, co odczytał.
+function numVal(v){var s=String(v||"").replace(/\s/g,"").replace(/,/g,".").replace(/−/g,"-");if(!s)return NaN;var m=s.match(/^([+-]?\d*\.?\d+)\/([+-]?\d*\.?\d+)$/);if(m){var d=Number(m[2]);return d===0?NaN:Number(m[1])/d}return/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s)?Number(s):NaN}
+function numTxt(x){var t=Math.abs(x)>=1e6||(x!==0&&Math.abs(x)<1e-4)?x.toExponential(4):String(Math.round(x*1e6)/1e6);return t.replace(".",",").replace("-","−")}
+function readout(v){if(!String(v||"").trim())return"";var x=numVal(v);return isFinite(x)?"Odczytano: "+numTxt(x):"Nie rozpoznano liczby."}
+function flagged(k){return !!FLAG[k]}
+function navCls(k){return(isAns(R.ans[k])?'a':'')+(flagged(k)?' f':'')}
 function draw(){
+ if(REV){review();return}
  var q=R.qs[CI],n=R.qs.length,a=R.ans[CI];ls("ci",CI);
- var body=q.kind==="num"?q.labels.map(function(l,k){return'<div class="nf"><label class="lab" for="f'+k+'">'+esc(l)+'</label><input class="in" id="f'+k+'" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" placeholder="np. 3/8" value="'+esc(Array.isArray(a)?a[k]||"":"")+'"></div>'}).join("")+'<div class="hintn">Liczba całkowita, ułamek zwykły (3/8) lub dziesiętny (0,375).</div>'
+ var cnt=R.ans.filter(isAns).length;
+ var body=q.kind==="num"?q.labels.map(function(l,k){var v=Array.isArray(a)?a[k]||"":"",r=readout(v);return'<div class="nf"><label class="lab" for="f'+k+'">'+esc(l)+'</label><input class="in" id="f'+k+'" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" value="'+esc(v)+'"><div class="rd'+(r.indexOf("Nie")===0?' bad':'')+'" id="r'+k+'">'+esc(r)+'</div></div>'}).join("")+'<div class="hintn">Liczba całkowita, ułamek zwykły (3/8) lub dziesiętny (0,375).</div>'
   :'<div class="opts">'+q.o.map(function(o,k){return'<button class="opt'+(a===k?' pick':'')+'" data-i="'+k+'"><span class="l">'+LET[k]+'</span><span class="tx">'+esc(o)+'</span></button>'}).join("")+'</div>'+(isAns(a)?'<p style="text-align:center;margin:8px 0 0"><button class="lnk" id="clr">Wyczyść odpowiedź</button></p>':'');
- show('<div class="qtop"><span>Pozostały czas</span><span class="timer" id="tm">'+mmss((END-Date.now())/1000)+'</span></div><div class="tbar"><i id="tb"></i></div>'+
-  '<div class="qnav">'+R.qs.map(function(x,k){return'<button data-g="'+k+'" class="'+(isAns(R.ans[k])?'a':'')+(k===CI?' cur':'')+'" aria-label="Pytanie '+(k+1)+'">'+(k+1)+'</button>'}).join("")+'</div>'+
+ var last=CI===n-1;
+ show('<div class="qhead"><div class="qtop"><span>Pozostały czas</span><span class="timer" id="tm">'+mmss((END-Date.now())/1000)+'</span></div><div class="tbar"><i id="tb"></i></div></div>'+
+  '<div class="tw" id="tw"'+(TW?'':' style="display:none"')+'>'+esc(TW)+'</div>'+
+  '<div class="qnav">'+R.qs.map(function(x,k){return'<button data-g="'+k+'" class="'+navCls(k)+(k===CI?' cur':'')+'" aria-label="Pytanie '+(k+1)+(isAns(R.ans[k])?', z odpowiedzią':'')+(flagged(k)?', do powrotu':'')+'">'+(k+1)+'</button>'}).join("")+'</div>'+
+  '<div class="leg"><span id="cnt">Odpowiedzi: '+cnt+' z '+n+'</span><span><i class="a"></i>z odpowiedzią</span><span><i class="f"></i>do powrotu</span></div>'+
   '<div class="qtop" style="margin-top:14px"><span>Pytanie <b>'+(CI+1)+'</b> z '+n+' · '+String(q.pts).replace(".",",")+' pkt</span>'+(q.time?'<span class="sugg">sugerowany czas ok. '+String(Math.round(q.time/30)/2).replace(".",",")+' min</span>':'')+'</div>'+
   '<div class="nocopy"><div class="qtext">'+esc(q.q)+'</div>'+body+'</div>'+
-  '<div class="navb"><button class="btn ghost" id="pv"'+(CI===0?' disabled':'')+'>← Poprzednie</button><button class="btn ghost" id="nx"'+(CI===n-1?' disabled':'')+'>Następne →</button></div>'+
-  '<p style="margin-top:12px"><button class="btn wide" id="fin">Zakończ test</button></p><div class="saved" id="sv"></div><div class="warn" id="lvw" style="display:none"></div>');
+  '<button class="flag'+(flagged(CI)?' on':'')+'" id="flg" aria-pressed="'+flagged(CI)+'">'+(flagged(CI)?'↺ Oznaczone do powrotu':'↺ Wrócę do tego pytania')+'</button>'+
+  '<div class="navb"><button class="btn ghost" id="pv"'+(CI===0?' disabled':'')+'>← Poprzednie</button>'+(last?'<button class="btn" id="nx">Przegląd →</button>':'<button class="btn ghost" id="nx">Następne →</button>')+'</div>'+
+  '<button class="lnkb" id="fin">Przejrzyj odpowiedzi i zakończ test</button><div class="saved" id="sv"></div><div class="warn" id="lvw" style="display:none"></div>');
  tick();svInfo();
  Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){setAns(+b.getAttribute("data-i"));draw()}});
  if($("clr"))$("clr").onclick=function(){setAns(null);draw()};
- if(q.kind==="num")q.labels.forEach(function(l,k){$("f"+k).oninput=function(){setAns(q.labels.map(function(x,j){return $("f"+j).value.trim()}));var g=document.querySelector('[data-g="'+CI+'"]');if(g)g.classList.toggle("a",isAns(R.ans[CI]))}});
+ if(q.kind==="num")q.labels.forEach(function(l,k){$("f"+k).oninput=function(){setAns(q.labels.map(function(x,j){return $("f"+j).value.trim()}));var r=readout(this.value),re=$("r"+k);re.textContent=r;re.className="rd"+(r.indexOf("Nie")===0?" bad":"");var g=document.querySelector('[data-g="'+CI+'"]');if(g)g.classList.toggle("a",isAns(R.ans[CI]));$("cnt").textContent="Odpowiedzi: "+R.ans.filter(isAns).length+" z "+n}});
  Array.prototype.forEach.call(document.querySelectorAll("[data-g]"),function(b){b.onclick=function(){go(+b.getAttribute("data-g"))}});
- $("pv").onclick=function(){go(CI-1)};$("nx").onclick=function(){go(CI+1)};
- $("fin").onclick=function(){var miss=[];R.ans.forEach(function(v,k){if(!isAns(v))miss.push(k+1)});
-  if(confirm((miss.length?"Bez odpowiedzi: "+miss.join(", ")+".\n\n":"")+"Zakończyć test? Po zakończeniu nie można zmienić odpowiedzi."))doFinish(false)};
+ $("flg").onclick=function(){if(FLAG[CI])delete FLAG[CI];else FLAG[CI]=1;ls("flag",JSON.stringify(FLAG));draw()};
+ $("pv").onclick=function(){go(CI-1)};$("nx").onclick=function(){if(last)openReview();else go(CI+1)};
+ $("fin").onclick=openReview;
+}
+function openReview(){REV=true;if(Object.keys(PEND).length){clearTimeout(flushT);flushT=setTimeout(flush,300)}draw()}
+// Przegląd przed oddaniem: siatka pytań (dotknięcie wraca do pytania) i jedno wyraźne „Oddaj test”.
+function review(){
+ var n=R.qs.length,miss=[],fl=[];R.ans.forEach(function(v,k){if(!isAns(v))miss.push(k+1);if(flagged(k))fl.push(k+1)});
+ var info='Odpowiedzi: <b>'+(n-miss.length)+' z '+n+'</b>.'+(miss.length?' Bez odpowiedzi: '+miss.join(", ")+'.':' Wszystkie pytania mają odpowiedź.')+(fl.length?' Oznaczone do powrotu: '+fl.join(", ")+'.':'');
+ show('<div class="qhead"><div class="qtop"><span>Pozostały czas</span><span class="timer" id="tm">'+mmss((END-Date.now())/1000)+'</span></div><div class="tbar"><i id="tb"></i></div></div>'+
+  '<div class="tw" id="tw"'+(TW?'':' style="display:none"')+'>'+esc(TW)+'</div>'+
+  '<h1 class="big" style="margin-top:14px">Przegląd przed oddaniem</h1><div class="msg" id="rinfo">'+info+'</div>'+
+  '<div class="rgrid">'+R.qs.map(function(x,k){return'<button data-g="'+k+'" class="'+navCls(k)+'" aria-label="Pytanie '+(k+1)+'">'+(k+1)+'</button>'}).join("")+'</div>'+
+  '<div class="leg"><span><i class="a"></i>z odpowiedzią</span><span><i></i>bez odpowiedzi</span><span><i class="f"></i>do powrotu</span></div>'+
+  '<p class="sub" style="font-size:15px">Dotknij numeru, aby wrócić do pytania. Po oddaniu testu odpowiedzi nie można już zmienić.</p>'+
+  '<p style="margin-top:16px"><button class="btn wide" id="hand">Oddaj test</button></p><p><button class="btn ghost wide" id="back">← Wróć do pytań</button></p><div class="saved" id="sv"></div><div class="warn" id="lvw" style="display:none"></div>');
+ tick();svInfo();
+ Array.prototype.forEach.call(document.querySelectorAll("[data-g]"),function(b){b.onclick=function(){REV=false;go(+b.getAttribute("data-g"))}});
+ $("back").onclick=function(){REV=false;draw()};
+ $("hand").onclick=function(){doFinish(false)};
 }
 function go(k){if(k<0||k>=R.qs.length)return;CI=k;if(Object.keys(PEND).length){clearTimeout(flushT);flushT=setTimeout(flush,600)}draw()}
 function setAns(v){R.ans[CI]=isAns(v)?v:null;PEND[CI]=1;savePend();clearTimeout(flushT);flushT=setTimeout(flush,2000);svInfo()}
@@ -200,7 +295,7 @@ function flush(fin){
  .catch(function(){flushing=false;tries++;svInfo();flushT=setTimeout(function(){flush(fin||finishing)},Math.min(1500*Math.pow(1.6,tries-1),12000)*(0.7+Math.random()*0.6))});
 }
 function doFinish(auto){finishing=true;Array.prototype.forEach.call(document.querySelectorAll("button,input"),function(x){x.disabled=true});var e=$("sv");if(e)e.textContent=auto?"Koniec czasu, zapisuję test…":"Kończę test…";flush(true)}
-function forget(){ATT="";ls("att",null);ls("pend",null);ls("ci",null);ls("run",null);PEND={}}
+function forget(){ATT="";ls("att",null);ls("pend",null);ls("ci",null);ls("run",null);ls("flag",null);PEND={};FLAG={};REV=false}
 function finish(f){
  leaveWatch(false);clearInterval(tmr);forget();
  show(brand(CFG&&CFG.sub)+'<h1 class="big">Test zakończony</h1>'+(f.pts!==undefined?'<div class="facts" style="grid-template-columns:1fr"><div><b>'+String(f.pts).replace(".",",")+' / '+String(f.max).replace(".",",")+'</b>punktów</div></div>':'')+
@@ -228,42 +323,111 @@ function testsHelp(){
  '<li>Dopisz test do rejestru: w repozytorium plik test/testy.js, wiersz w rodzaju <code>rr2: { n: \'Równania różniczkowe 2\', url: \'https://script.google.com/macros/s/…/exec\' },</code> (skrót: małe litery i cyfry). Możesz też przekazać skrót, nazwę i adres Claude\'owi.</li>'+
  '<li>Po minucie działa link dla uczestników …/quoz/test/?t=rr2, a panel …/quoz/test/?t=rr2#host. Profil wyglądu studentów działa we wszystkich testach jednakowo.</li></ol>'+
  '<p class="pp">Każdy skoroszyt ma swój PIN i swoje wyniki, więc dwa testy mogą trwać jednocześnie. Oba serwery działają jednak na tym samym koncie Google i dzielą limit 30 jednoczesnych wykonań, dlatego dwa duże kolokwia naraz mogą zwolnić.</p></div>'}
+// odświeżanie panelu co 8 s (także po zalogowaniu PIN-em, bez przeładowania strony)
+function hostPoll(){clearInterval(htm);htm=setInterval(function(){if(!document.hidden)hcmd("state")},8000)}
 function hostLogin(err){document.body.className="host";show(brand("Panel prowadzącego")+'<h1 class="big">Panel prowadzącego</h1><label class="lab" for="pn">PIN</label><input class="in" id="pn" type="password" inputmode="numeric" style="max-width:240px"><br><button class="btn" id="pg">Wejdź</button><div class="err">'+(err||"")+'</div>');
- function go(){PIN=$("pn").value.trim();ls("pin",PIN);hcmd("state")}$("pg").onclick=go;$("pn").onkeydown=function(e){if(e.key==="Enter")go()};$("pn").focus()}
+ function go(){PIN=$("pn").value.trim();ls("pin",PIN);hcmd("state");hostPoll()}$("pg").onclick=go;$("pn").onkeydown=function(e){if(e.key==="Enter")go()};$("pn").focus()}
 function hcmd(cmd,extra){if(hbusy&&cmd==="state")return;hbusy=true;var o={type:"host",pin:PIN,cmd:cmd};for(var k in extra||{})o[k]=extra[k];
  return postJ(o).then(function(r){hbusy=false;if(!r.ok){clearInterval(htm);if(r.error==="pin"){ls("pin",null);hostLogin("Nieprawidłowy PIN (po 10 błędach panel blokuje się na 10 minut).")}return}
   // odświeżanie w tle: bez zmian danych nic nie przerysowujemy; przy zmianie zostaje miejsce na stronie, a pole w trakcie pisania nie traci fokusu
-  var js=JSON.stringify(r);if(cmd==="state"&&HS&&js===HJS)return;var ae=document.activeElement;if(cmd==="state"&&HS&&ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=="checkbox")return;HJS=js;HS=r;hostDraw(true)}).catch(function(){hbusy=false;var e=$("hnet");if(e)e.textContent="Brak połączenia z serwerem, ponawiam…"})}
+  var js=JSON.stringify(r);if(cmd==="state"&&HS&&js===HJS)return;var ae=document.activeElement;if(cmd==="state"&&HS&&ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=="checkbox"){HS=r;if(ae.id==="hq"){HJS=js;drawTable()}if(ROOM)roomDraw();return}HJS=js;HS=r;hostDraw(true)}).catch(function(){hbusy=false;var e=$("hnet");if(e)e.textContent="Brak połączenia z serwerem, ponawiam…"})}
+// Panel według etapów: na górze stan startu i jedno główne działanie, rzadkie polecenia w menu „Więcej”.
+var FILT="all",HQ="",OPEN={},ROOM=false,roomT=null;
+function tsOf(s){var m=String(s||"").match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/);return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)).getTime():0}
+function minsLeft(w){var t=tsOf(w&&w.to);return t?Math.max(0,Math.ceil((t-Date.now())/60000)):0}
+function hm(s){return esc(String(s||"").slice(11,16))}
+function pnum(x){return String(Math.round(x*100)/100).replace(".",",")}
+function stageHtml(s){
+ var w=s.win,L=s.list,minIn='<input id="hmin" type="number" min="1" max="600" value="'+esc(ls("hmin")||10)+'" aria-label="Liczba minut"> min',st,ctl;
+ if(w.status==="open"){var ml=minsLeft(w);
+  st='<span class="ok">Start otwarty'+(w.to?' do '+hm(w.to):'')+'</span><small>'+(w.to?'Nowe osoby mogą zaczynać jeszcze ok. '+ml+' min. ':'')+'Zamknięcie startu nie przerywa trwających prób.</small>';
+  ctl='<button class="btn sm" id="hcl">Zamknij start</button>'+(w.to?'<button class="btn sm ghost" id="hext">Przedłuż o 5 min</button>':'')+'<button class="btn sm ghost" id="hroom">Pokaż na rzutniku</button>';
+ }else if(w.status==="before"){
+  st='Start zaplanowany od '+esc(w.from)+'<small>Uczestnicy zobaczą formularz o tej godzinie.</small>';
+  ctl='<button class="btn sm" id="hop">Otwórz teraz na</button>'+minIn+'<button class="btn sm ghost" id="hcl">Odwołaj</button><button class="btn sm ghost" id="hroom">Pokaż na rzutniku</button>';
+ }else{
+  st='<span class="bad">Start zamknięty</span><small>'+(L.some(function(a){return a.state==="run"})?'Trwające próby kończą się w swoim limicie czasu.':L.length?'Wszystkie próby są zakończone.':'Otwórz start, gdy sala jest gotowa. Kod i link pokażesz przyciskiem „Pokaż na rzutniku”.')+'</small>';
+  ctl='<button class="btn sm" id="hop">Otwórz start na</button>'+minIn+'<button class="btn sm ghost" id="hroom">Pokaż na rzutniku</button>';
+ }
+ var cb='<div class="cbox"><span class="pp">KOD DOSTĘPU</span><div class="code" style="font-size:44px">'+(s.code?esc(s.code):'—')+'</div><div style="margin-top:4px">'+
+  (s.code?'<button class="lnk" id="hcd">nowy kod</button> · <button class="lnk" id="hcx">bez kodu</button>':'<button class="lnk" id="hcd">włącz kod</button>')+'</div></div>';
+ return '<div class="stage"><div><div class="st">'+st+'</div><div class="ctl" style="margin-top:12px">'+ctl+'</div></div>'+cb+'</div>';
+}
 function hostDraw(keep){
  var y=keep?window.scrollY:0;
- var s=HS,w=s.win,L=s.list,run=L.filter(function(a){return a.state==="run"}).length,done=L.filter(function(a){return a.state==="done"}).length,lv=L.filter(function(a){return a.lv>0}).length;
- var st=w.status==="open"?'<span class="ok">otwarty'+(w.to?" do "+esc(w.to.slice(11)):"")+'</span>':w.status==="before"?'zaplanowany od '+esc(w.from):'<span class="bad">zamknięty</span>';
- var h=brand("Panel prowadzącego")+'<div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end"><div><h1 class="big">'+esc(s.title)+'</h1><p class="sub">'+esc(s.sub)+(s.sub?' · ':'')+s.sum.n+' pytań, '+minTxt(s.sum.time)+', '+s.sum.max+' pkt · start testu: '+st+'</p></div>'+
-  '<div style="text-align:right"><div class="pp">KOD DOSTĘPU</div><div class="code">'+(s.code?esc(s.code):'—')+'</div></div></div>'+
-  '<div class="hbar"><button class="btn sm" id="hop">Otwórz start na</button><input id="hmin" type="number" min="1" max="600" value="'+(ls("hmin")||10)+'"> min'+
-  '<button class="btn sm ghost" id="hcl">Zamknij start</button><button class="btn sm ghost" id="hcd">'+(s.code?'Nowy kod':'Włącz kod')+'</button>'+(s.code?'<button class="btn sm ghost" id="hcx">Bez kodu</button>':'')+
-  '<button class="btn sm ghost" id="hres">Zapisz kartę Wyniki</button><button class="btn sm ghost" id="hcsv">Pobierz CSV</button><button class="btn sm ghost" id="hnew">Nowy termin</button><button class="btn sm ghost" id="htst">'+(showT?'Ukryj: testy i nowy przedmiot':'Testy i nowy przedmiot')+'</button></div>'+(showT?testsHelp():'')+
-  '<p class="sub" style="font-size:14px">Zamknięcie startu nie przerywa trwających prób: każdy kończy test w swoim limicie czasu.</p>'+
-  '<div class="cards"><div>Rozpoczęło<b>'+L.length+'</b></div><div>W trakcie<b>'+run+'</b></div><div>Zakończyło<b>'+done+'</b></div><div>Z wyjściem z aplikacji<b>'+lv+'</b></div></div>'+
-  '<p style="margin:14px 0 0"><label style="color:var(--muted);font-size:15px"><input type="checkbox" id="hsp"'+(showP?' checked':'')+'> pokaż punkty (ekran może być widoczny dla sali)</label></p>'+
-  '<table><thead><tr><th>Nr albumu</th><th>Imię i nazwisko</th><th title="Pytania z zapisaną odpowiedzią">Odpowiedzi</th>'+(showP?'<th class="n">Punkty</th>':'')+'<th class="n" title="Liczba wyjść z aplikacji / łączny czas poza nią">Wyjścia</th><th>Stan</th><th></th></tr></thead><tbody>'+
-  (L.length?L.map(function(a){return'<tr><td>'+esc(a.alb)+'</td><td>'+esc(a.name)+'<div class="pp">start '+esc(a.start.slice(11))+'</div></td><td><span class="prog"><i style="width:'+Math.round(100*Math.min(a.i,a.n)/a.n)+'%"></i></span>'+a.i+'/'+a.n+(a.state==="run"?' <span class="pp">zostało '+mmss(a.left)+'</span>':'')+'</td>'+
-   (showP?'<td class="n"><b>'+a.pts+'</b> / '+a.max+'<div class="pp">'+a.got.map(function(g){return g===null?'·':g}).join(' ')+'</div></td>':'')+
-   '<td class="n"><span class="lv'+(a.lv?' y':'')+'">'+a.lv+'</span>'+(a.lms?'<div class="pp">'+a.lms+' s</div>':'')+'</td><td>'+({run:'w trakcie',done:'<span class="ok">zakończony</span>','void':'anulowany'}[a.state]||a.state)+'</td>'+
-   '<td>'+(a.state!=="void"?'<button class="lnk" data-r="'+esc(a.alb)+'" data-n="'+esc(a.name)+'">zezwól na ponowny start</button>':'')+'</td></tr>'}).join(""):'<tr><td colspan="7" class="pp" style="padding:18px 8px">Nikt jeszcze nie rozpoczął testu.</td></tr>')+
-  '</tbody></table><div class="net" id="hnet"></div>';
- show(h);if(keep&&y)window.scrollTo(0,y);
- $("hop").onclick=function(){var m=$("hmin").value;ls("hmin",m);hcmd("open",{min:m})};
- $("hcl").onclick=function(){hcmd("close")};
+ var s=HS,L=s.list,run=L.filter(function(a){return a.state==="run"}).length,done=L.filter(function(a){return a.state==="done"}).length,lv=L.filter(function(a){return a.lv>0}).length;
+ var h=brand("Panel prowadzącego")+'<div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start"><div><h1 class="big">'+esc(s.title)+'</h1><p class="sub">'+esc(s.sub)+(s.sub?' · ':'')+s.sum.n+' pytań, '+minTxt(s.sum.time)+', '+s.sum.max+' pkt</p></div>'+
+  '<details class="more" id="hmore"><summary class="btn sm ghost">Więcej ▾</summary><div class="mbox"><button id="htst">'+(showT?'Ukryj instrukcję testów':'Testy i nowy przedmiot')+'</button><button id="hres">Wyniki w arkuszu Google</button><button class="dz" id="hnew">Nowy termin…</button></div></details></div>'+
+  (showT?testsHelp():'')+stageHtml(s)+
+  '<div class="cards"><div>Rozpoczęło<b>'+L.length+'</b></div><div>W trakcie<b>'+run+'</b></div><div>Zakończyło<b>'+done+'</b></div><div>Wyszło ze strony<b>'+lv+'</b></div></div>'+
+  '<div class="toolbar"><h2 style="font-size:20px;margin-right:8px">Uczestnicy</h2>'+
+  [["all","Wszyscy",L.length],["run","W trakcie",run],["done","Zakończeni",done],["lv","Z wyjściami",lv]].map(function(f){return'<button class="chip'+(FILT===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+' ('+f[2]+')</button>'}).join("")+
+  '<input class="srch" id="hq" type="search" placeholder="Szukaj: nazwisko lub numer" value="'+esc(HQ)+'" aria-label="Szukaj uczestnika"></div>'+
+  '<div class="toolbar" style="margin-top:10px"><label style="color:var(--muted);font-size:15px"><input type="checkbox" id="hsp"'+(showP?' checked':'')+'> pokaż punkty i analizę pytań (ekran może być widoczny dla sali)</label><span style="flex:1"></span><button class="btn sm ghost" id="hcsv">Pobierz CSV</button></div>'+
+  '<div id="ptab"></div>'+(showP?anaHtml(s):'')+'<div class="net" id="hnet"></div>';
+ show(h);if(keep&&y)window.scrollTo(0,y);drawTable();if(ROOM)roomDraw();
+ var hm_=$("hmin");function mins(){var m=hm_?hm_.value:10;ls("hmin",m);return m}
+ if($("hop"))$("hop").onclick=function(){hcmd("open",{min:mins()})};
+ if($("hcl"))$("hcl").onclick=function(){hcmd("close")};
+ if($("hext"))$("hext").onclick=function(){hcmd("open",{min:Math.min(600,Math.max(1,minsLeft(HS.win))+5)})};
+ if($("hroom"))$("hroom").onclick=function(){roomOpen()};
  $("hcd").onclick=function(){hcmd("code")};if($("hcx"))$("hcx").onclick=function(){hcmd("code",{off:1})};
- $("hres").onclick=function(){hcmd("results").then(function(){var e=$("hnet");if(e)e.textContent=(HS&&HS.msg)||"Karta Wyniki w arkuszu jest aktualna."})};
+ $("hres").onclick=function(){$("hmore").open=false;hcmd("results").then(function(){var e=$("hnet");if(e)e.textContent=(HS&&HS.msg)||"Karta Wyniki w arkuszu jest aktualna."})};
  $("hcsv").onclick=csv;
- $("hnew").onclick=function(){if(confirm("Nowy termin: zaczynamy od pustej listy prób, a test zostaje zamknięty. Dotychczasowe próby i odpowiedzi zostają w arkuszu (karty Próby i Odpowiedzi). Kontynuować?"))hcmd("session")};
+ $("hnew").onclick=function(){$("hmore").open=false;if(confirm("Nowy termin: panel zaczyna od pustej listy prób, a start testu zostaje zamknięty. Dotychczasowe próby i odpowiedzi zostają w arkuszu (karty Próby i Odpowiedzi). Kontynuować?"))hcmd("session")};
  $("hsp").onchange=function(){showP=this.checked;hostDraw(true)};
  $("htst").onclick=function(){showT=!showT;hostDraw(true)};
- Array.prototype.forEach.call(document.querySelectorAll("[data-r]"),function(b){b.onclick=function(){if(confirm("Zezwolić na ponowny start dla: "+b.getAttribute("data-n")+"? Bieżąca próba zostanie anulowana (zostaje w arkuszu), a uczestnik zacznie test od początku z nowym losowaniem."))hcmd("reset",{alb:b.getAttribute("data-r")})}});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-f]"),function(b){b.onclick=function(){FILT=b.getAttribute("data-f");hostDraw(true)}});
+ $("hq").oninput=function(){HQ=this.value;drawTable()};
 }
-function csv(){var s=HS,n=s.sum.n,rows=[["Nr albumu","Imię i nazwisko","Start","Punkty","Maks.","Wyjścia z aplikacji","Czas poza aplikacją (s)","Stan"]];for(var k=1;k<=n;k++)rows[0].push("P"+k);
+function stTxt(a){return{run:'w trakcie',done:'<span class="ok">zakończony</span>','void':'anulowany'}[a.state]||esc(a.state)}
+function drawTable(){
+ var L=HS.list,q=HQ.trim().toLowerCase(),cols=showP?7:6;
+ var rows=L.filter(function(a){return(FILT==="all"||(FILT==="lv"?a.lv>0:a.state===FILT))&&(!q||String(a.name).toLowerCase().indexOf(q)>=0||String(a.alb).toLowerCase().indexOf(q)>=0)});
+ var h='<table class="ppl"><thead><tr><th>Nr albumu</th><th>Imię i nazwisko</th><th title="Pytania z zapisaną odpowiedzią">Odpowiedzi</th>'+(showP?'<th class="n">Punkty</th>':'')+'<th class="n" title="Liczba wyjść ze strony">Wyjścia</th><th>Stan</th><th></th></tr></thead><tbody>'+
+ (rows.length?rows.map(function(a){var o=!!OPEN[a.alb];
+  return'<tr class="row'+(o?' open':'')+'" data-o="'+esc(a.alb)+'" tabindex="0" aria-expanded="'+o+'"><td class="c-alb">'+esc(a.alb)+'</td><td class="c-nm"><b style="font-weight:600">'+esc(a.name)+'</b></td><td class="c-pr"><span class="prog"><i style="width:'+Math.round(100*Math.min(a.i,a.n)/a.n)+'%"></i></span>'+a.i+'/'+a.n+(a.state==="run"?' <span class="pp">zostało '+mmss(a.left)+'</span>':'')+'</td>'+
+   (showP?'<td class="n c-pt">'+(a.state==="done"?'<b>'+pnum(a.pts)+'</b> / '+pnum(a.max):'<span class="pp">po zakończeniu</span>')+'</td>':'')+
+   '<td class="n c-lv"><span class="lv'+(a.lv?' y':'')+'" title="Wyjścia ze strony">'+a.lv+'</span></td><td class="c-st">'+stTxt(a)+'</td><td class="pp">'+(o?'▴':'▾')+'</td></tr>'+
+   (o?'<tr class="det"><td colspan="'+cols+'"><div class="dl"><span>Start: <b>'+hm(a.start)+'</b></span><span>Wyjścia ze strony: <b>'+a.lv+'</b>'+(a.lms?' (łącznie '+a.lms+' s)':'')+'</span><span>Odpowiedzi: <b>'+a.i+' z '+a.n+'</b></span>'+(a.state==="run"?'<span>Zostało: <b>'+mmss(a.left)+'</b></span>':'')+'</div>'+
+    (showP&&a.state==="done"?'<div class="pp" style="margin-top:6px">Punkty za pozycje: '+a.got.map(function(g,k){return(k+1)+': '+(g===null?'–':pnum(g))}).join(' · ')+'</div>':'')+
+    (a.state!=="void"?'<button class="danger" data-r="'+esc(a.alb)+'" data-n="'+esc(a.name)+'">Zezwól na ponowny start</button><div class="why">Na wypadek awarii telefonu: bieżąca próba zostanie anulowana, a uczestnik zacznie od nowa.</div>':'')+'</td></tr>':'')}).join("")
+  :'<tr><td colspan="'+cols+'" class="pp" style="padding:18px 8px">'+(L.length?'Nikt nie pasuje do wybranego filtra.':'Nikt jeszcze nie rozpoczął testu.')+'</td></tr>')+'</tbody></table>';
+ $("ptab").innerHTML=h;
+ Array.prototype.forEach.call(document.querySelectorAll("[data-o]"),function(r){function t(){var k=r.getAttribute("data-o");if(OPEN[k])delete OPEN[k];else OPEN[k]=1;drawTable()}r.onclick=t;r.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}}});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-r]"),function(b){b.onclick=function(e){e.stopPropagation();if(confirm("Zezwolić na ponowny start dla: "+b.getAttribute("data-n")+"? Bieżąca próba zostanie anulowana (zostaje w arkuszu), a uczestnik zacznie test od początku z nowym losowaniem."))hcmd("reset",{alb:b.getAttribute("data-r")})}});
+}
+// Analiza pytań z zakończonych prób: średnia punktów i odsetek osób z punktami za każdą pozycję (numer jak w karcie Pytania).
+function anaHtml(s){
+ var D=s.list.filter(function(a){return a.state==="done"});if(!D.length)return'<p class="pp" style="margin-top:18px">Analiza pytań pojawi się po pierwszej zakończonej próbie.</p>';
+ var n=s.sum.n,h='';
+ for(var k=0;k<n;k++){var v=D.map(function(a){return a.got[k]}).filter(function(g){return g!==null&&g!==undefined});
+  var m=v.length?v.reduce(function(x,y){return x+y},0)/v.length:0,p=v.length?Math.round(100*v.filter(function(g){return g>0}).length/v.length):0;
+  h+='<div class="'+(p<40?'low':'')+'"><b>Pozycja '+(k+1)+'</b><div class="bar"><i style="width:'+p+'%"></i></div>z punktami: '+p+'%<br>średnio '+pnum(m)+' pkt</div>'}
+ return'<h2 style="font-size:20px;margin-top:26px">Analiza pytań</h2><p class="pp" style="margin-top:4px">Zakończone próby: '+D.length+'. Numery pozycji odpowiadają kolumnie Nr w karcie Pytania; czerwony pasek oznacza pozycję, za którą punkty dostało mniej niż 40% osób.</p><div class="ana">'+h+'</div>';
+}
+// Ekran dla sali: kod, krótki adres, kod QR z kodem w linku, stan startu i liczba osób. Bez nazwisk i numerów albumów.
+function roomLink(full){var c=HS&&HS.code,b=location.origin+location.pathname+(TK?"?t="+TK:"");return full&&c?b+(TK?"&":"?")+"k="+c:b}
+function roomOpen(){ROOM=true;if(!window.QRCode&&!$("qrjs")){var sc=document.createElement("script");sc.id="qrjs";sc.src="../vendor/qrcode.min.js";sc.onload=roomDraw;document.head.appendChild(sc)}
+ try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){})}catch(e){}
+ roomDraw();clearInterval(roomT);roomT=setInterval(roomDraw,15000)}
+function roomClose(){ROOM=false;clearInterval(roomT);var r=$("room");if(r)r.remove();try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+function roomDraw(){
+ if(!ROOM||!HS)return;var s=HS,w=s.win,r=$("room");if(!r){r=document.createElement("div");r.id="room";r.className="room";document.body.appendChild(r)}
+ var link=roomLink(true),st=w.status==="open"?'Start otwarty'+(w.to?' do '+hm(w.to)+' (jeszcze ok. '+minsLeft(w)+' min)':''):w.status==="before"?'Start od '+esc(w.from):'Start zamknięty';
+ var key=link+"|"+st+"|"+s.list.length+"|"+s.code+"|"+!!window.QRCode;if(r.getAttribute("data-k")===key)return;r.setAttribute("data-k",key);
+ r.innerHTML='<button class="btn sm ghost rx" id="rx">Zamknij ekran (Esc)</button><h2>'+esc(s.title)+'</h2>'+
+  '<div class="rr"><div class="rq" id="rqr"></div><div><div class="rs">Wejdź na stronę</div><div class="ru">'+esc(roomLink(false).replace(/^https?:\/\//,""))+'</div>'+
+  (s.code?'<div class="rs" style="margin-top:3vh">Kod dostępu</div><div class="rc">'+esc(s.code)+'</div>':'')+'</div></div>'+
+  '<div class="rs"><b style="color:var(--text)">'+st+'</b> · rozpoczęło: '+s.list.length+'</div>'+
+  (s.code?'<div class="rs" style="font-size:clamp(14px,1.6vw,20px)">Kod QR wpisuje kod dostępu automatycznie.</div>':'');
+ var q=$("rqr"),z=Math.max(160,Math.min(380,Math.floor(Math.min(window.innerWidth,window.innerHeight)*0.42)));
+ if(window.QRCode)new QRCode(q,{text:link,width:z,height:z,correctLevel:QRCode.CorrectLevel.M});else q.style.display="none";
+ $("rx").onclick=roomClose;
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ROOM)roomClose()});
+document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement&&ROOM)roomClose()});
+function csv(){var s=HS,n=s.sum.n,rows=[["Nr albumu","Imię i nazwisko","Start","Punkty","Maks.","Wyjścia ze strony","Czas poza stroną (s)","Stan"]];for(var k=1;k<=n;k++)rows[0].push("P"+k);
  s.list.forEach(function(a){var r=[a.alb,a.name,a.start,String(a.pts).replace(".",","),String(a.max).replace(".",","),a.lv,a.lms,a.state];a.got.forEach(function(g){r.push(g===null?"":String(g).replace(".",","))});rows.push(r)});
  var t="﻿"+rows.map(function(r){return r.map(function(x){x=String(x);return/[";\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(";")}).join("\r\n");
  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv;charset=utf-8"}));a.download=(s.title||"test").replace(/[^\wąćęłńóśźżĄĆĘŁŃÓŚŹŻ -]/g,"")+" – wyniki.csv";document.body.appendChild(a);a.click();a.remove()}
@@ -278,7 +442,7 @@ function boot(){
  clearTimeout(tmr);
  if(!SCRIPT_URL){show(brand()+'<h1 class="big">Q Test nie jest jeszcze podłączony</h1><div class="msg">Brak adresu serwera (SCRIPT_URL w pliku test/index.html).</div>');return}
  if(TBAD){show(brand()+'<h1 class="big">Nie ma takiego testu</h1><div class="msg">Link zawiera nieznany skrót testu („'+esc(TK)+'”). Sprawdź link od prowadzącego.</div>');return}
- if(location.hash.indexOf("#host")===0){document.body.className="host";if(!PIN)hostLogin();else{hcmd("state");clearInterval(htm);htm=setInterval(function(){if(!document.hidden)hcmd("state")},8000)}return}
+ if(location.hash.indexOf("#host")===0){document.body.className="host";if(!PIN)hostLogin();else{hcmd("state");hostPoll()}return}
  get("action=config").then(function(c){ls("cfg",JSON.stringify(c));CFG=c;applyPal(c.palette);
   if(ATT)resumeOrCache();
   else startScreen()}).catch(function(){if(ATT&&cachedRun()){try{CFG=JSON.parse(ls("cfg"))}catch(e){}resumeOrCache();return}show(brand()+'<h1 class="big">Brak połączenia</h1><div class="msg">Nie udało się połączyć z serwerem testu.</div><p><button class="btn" onclick="boot()">Spróbuj ponownie</button></p>')});

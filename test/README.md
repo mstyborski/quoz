@@ -40,10 +40,13 @@ Adresy: `test/` (uczestnik: numer albumu, imię i nazwisko, ewentualnie kod dost
 
 ## Na sali
 
-1. Panel `#host`: „Włącz kod” (kod wyświetla się dużymi znakami, można go pokazać na rzutniku), potem „Otwórz start na … min”.
-2. Uczestnicy otwierają `…/quoz/test/`, wpisują numer albumu, imię i nazwisko oraz kod i zaczynają.
-3. „Zamknij start”, gdy wszyscy zaczęli. Trwające próby kończą się normalnie.
-4. Wyniki: karta Wyniki w arkuszu albo „Pobierz CSV” w panelu. „Nowy termin” czyści listę prób w panelu (dane zostają w arkuszu).
+1. Panel `#host`: w karcie startu „Otwórz start na … min” i ewentualnie „włącz kod”. „Pokaż na rzutniku” otwiera ekran dla sali: nazwa testu, adres, kod dostępu i kod QR, stan startu i liczba osób, bez nazwisk i numerów albumów (Esc zamyka). Kod QR prowadzi do `test/?k=KOD` (z `?t=` przy innych testach) i sam wpisuje kod w formularz; parametr znika z paska adresu.
+2. Uczestnicy otwierają `…/quoz/test/` albo skanują kod QR, wpisują numer albumu, imię i nazwisko (i kod) i zaczynają.
+3. Gdy start jest otwarty, karta startu pokazuje „Zamknij start” i „Przedłuż o 5 min”. Trwające próby kończą się normalnie.
+4. Lista uczestników ma filtry (w trakcie, zakończeni, z wyjściami) i wyszukiwanie; dotknięcie wiersza pokazuje szczegóły i „Zezwól na ponowny start”. „Pokaż punkty i analizę pytań” dodaje punkty oraz dla każdej pozycji odsetek osób z punktami i średnią z zakończonych prób.
+5. Wyniki: „Pobierz CSV” w panelu albo karta Wyniki w arkuszu. „Nowy termin” (menu „Więcej”) czyści listę prób w panelu (dane zostają w arkuszu).
+
+Uczestnik może oznaczyć pytanie „Wrócę do tego pytania” (tylko na swoim telefonie). „Przejrzyj odpowiedzi i zakończ test” (oraz „Przegląd” na ostatnim pytaniu) pokazuje siatkę pytań z odpowiedziami i oznaczeniami; test oddaje się dopiero tam. Na 5 minut i na minutę przed końcem pojawia się ostrzeżenie. Pole liczbowe pokazuje pod spodem, jak aplikacja odczytała wpis (bez informacji o poprawności).
 
 Zmiany wysłane później niż 8 s po terminie nie są przyjmowane. Próbę porzuconą po terminie (zamknięty telefon) kończy panel prowadzącego przy najbliższym odświeżeniu, z odpowiedziami zapisanymi wcześniej. Karta Próby pokazuje, czy test zakończył uczestnik, czy upływ czasu.
 
