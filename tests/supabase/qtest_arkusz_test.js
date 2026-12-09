@@ -23,7 +23,7 @@ const cfg = async () => (await fetch(BASE + '/exec?action=config')).json();
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'test/apps_script.gs'), 'utf8'), env);
   vm.runInContext('backupNow = function () { return "kopia"; }', env);
   const gs = (o) => JSON.parse(env.doPost({ postData: { contents: JSON.stringify(o) } }).t);
-  const rows = (n) => env.__ss.getSheetByName(n).d;
+  const rows = (n) => env.__ss.getSheetByName(n).d.filter((r) => r.some((x) => x !== '' && x !== null && x !== undefined));   // clearContent w mocku zostawia puste wiersze
   const ster = (k) => { const r = rows('Sterowanie').find((x) => x[0] === k); return r ? r[1] : undefined; };
   const setSter = (k, v) => { rows('Sterowanie').find((x) => x[0] === k)[1] = v; vm.runInContext('cdrop_()', env); env.quozEdited({ range: { getSheet: () => ({ getName: () => 'Sterowanie' }) } }); };
 
@@ -75,6 +75,12 @@ const cfg = async () => (await fetch(BASE + '/exec?action=config')).json();
   ok(/nic się nie zmieniło/.test(alerts.pop()), 'raport bez zmian nie przepisuje kart');
   env.quozTick();
   ok((await cfg()).needCode === false, 'pola pobrane z panelu nie wracają do bazy jako zmiana z arkusza');
+  env.quozClearUi();
+  const c2 = alerts.pop();
+  ok(/Wyczyszczone: 0 prób z bazy i 16 wierszy/.test(c2) && rows('Próby').length === 2 && rows('Próby')[1][3] === 'Nowa Próba' && rows('Odpowiedzi').length === 15, 'czyszczenie: znika historia sprzed przeniesienia, bieżący termin zostaje');
+  setSter('Sesja (nadaje panel prowadzącego)', 's-drugi'); env.quozTick();   // nowy termin (panel nadaje nazwę z dokładnością do minuty)
+  env.quozClearUi(); alerts.pop();
+  ok(rows('Próby').length === 1 && rows('Odpowiedzi').length === 1 && rows('Wyniki').length === 1, 'po nowym terminie czyszczenie zostawia same nagłówki');
   await fetch(BASE + '/__reset');
   console.log('Q Test: arkusz ↔ baza – wszystkie testy zaliczone');
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -483,6 +483,7 @@ function onOpen() {
     .addItem('QUOZ: przenieś test do bazy', 'quozImport')
     .addItem('QUOZ: opublikuj zmiany teraz', 'quozPublishUi')
     .addItem('QUOZ: pobierz wyniki teraz', 'quozReportUi')
+    .addItem('QUOZ: wyczyść wyniki z wcześniejszych terminów…', 'quozClearUi')
     .addSeparator()
     .addItem('Kopia zapasowa: zrób teraz', 'backupNowUi')
     .addItem('Kopia zapasowa: włącz co tydzień', 'backupOn')
@@ -600,6 +601,15 @@ function quozTick() {
 function quozPublishUi() {
   try { props_().deleteProperty('QUOZ_BRUD'); SpreadsheetApp.getUi().alert('Opublikowano.\n' + qtSum_(quozPublish_(false))); }
   catch (e) { props_().setProperty('QUOZ_BRUD', '1'); SpreadsheetApp.getUi().alert(e.message); }
+}
+// Usuwa z bazy wyniki sprzed bieżącego terminu (i sprzed przeniesienia); wcześniej kopia arkusza trafia do folderu „Kopie”.
+function quozClearUi() {
+  var ui = SpreadsheetApp.getUi();
+  if (ui.alert('Wyczyścić wyniki z wcześniejszych terminów?', 'Karty Próby, Odpowiedzi i Wyniki zostaną wyczyszczone w arkuszu i w bazie, z wyjątkiem bieżącego terminu. Najpierw zapiszę kopię arkusza w folderze „Kopie”. Tego nie da się cofnąć w bazie.', ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
+  try {
+    backupNow(); var d = qzCall_('clear', {}); props_().deleteProperty('QUOZ_AT'); quozReport_();
+    ui.alert('Wyczyszczone: ' + d.proby + ' prób z bazy i ' + d.archiwum + ' wierszy sprzed przeniesienia. Kopia arkusza jest w folderze „Kopie”.');
+  } catch (e) { ui.alert(e.message); }
 }
 function quozReportUi() {
   try { var n = quozReport_(); SpreadsheetApp.getUi().alert(n < 0 ? 'Od ostatniego pobrania nic się nie zmieniło.' : 'Wyniki pobrane: ' + n + ' wierszy.'); }

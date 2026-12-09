@@ -365,6 +365,16 @@ export async function report(sql: Sql, key: string, since = ''): Promise<O> {
   return { ok: 1, at: atS, panel, sheets: { 'Próby': P, 'Odpowiedzi': N, 'Wyniki': W } };
 }
 
+// Czyszczenie wyników: archiwum z arkusza i próby z wcześniejszych terminów. Próby bieżącego terminu zostają.
+export async function clearOld(sql: Sql, key: string): Promise<O> {
+  const t = await loadTest(sql, key); if (!t) return { ok: 0, error: 'Nie ma takiego testu w bazie.' };
+  const a = await sql`delete from qtest.archiwum where test = ${key}`;
+  const p = await sql`delete from qtest.proby where test = ${key} and sesja <> ${t.sesja}`;
+  await sql`update qtest.testy set zmiana = now() where skrot = ${key}`;
+  await log(sql, M, 'arkusz', 'usunięcie wyników z wcześniejszych terminów', key + ': ' + (a.count + p.count));
+  return { ok: 1, archiwum: a.count, proby: p.count };
+}
+
 // ---------- wejście ----------
 // key: skrót testu z adresu (…/qtest/<skrót>); dla adresu bez skrótu zmienna QTEST_DOMYSLNY albo 'domyslny'.
 export function keyOf(req: Request, env: (k: string) => string | undefined): string {
@@ -387,9 +397,10 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     const g = await gate(sql, req, big ? '' : body, M); if (g) return json(g);
     let d: O; try { d = JSON.parse(body); } catch { return json({ ok: 0, error: 'json' }); }
     if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
-    if (d.type === 'publish' || d.type === 'report') {
+    if (d.type === 'publish' || d.type === 'report' || d.type === 'clear') {
       const tok = env('QTEST_TOKEN') || '';
       if (tok.length < 32 || !safeEq(String(d.token ?? ''), tok)) { await bump(sql, 'qt_token_blad', 600); return json({ ok: 0, error: 'token' }); }
+      if (d.type === 'clear') return json(await clearOld(sql, key));
       return json(d.type === 'publish' ? await publish(sql, key, d) : await report(sql, key, String(d.since || '')));
     }
     const t = await loadTest(sql, key); if (!t) return json({ ok: 0, error: 'Nie ma takiego testu.' });
