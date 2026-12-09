@@ -232,7 +232,8 @@
     "Grupuj: $4x^2(2x+y)-y^2(2x+y)=(2x+y)(2x-y)(2x+y)$."
    ],
    "rozwiazanie": "$8x^3+4x^2y-2xy^2-y^3=(2x+y)(4x^2-y^2)=(2x-y)(2x+y)^2\\ge0$, bo $2x-y\\gt0$ i $(2x+y)^2\\ge0$.",
-   "latwosc_est": 0.42
+   "latwosc_est": 0.42,
+   "opowiesc": "Mamy wykazać nierówność dla liczb spełniających warunek $2x>y$. Przeniesiemy wszystkie wyrazy na jedną stronę i rozłożymy otrzymany wielomian na czynniki. Liczymy na to, że pojawi się czynnik $2x-y$, którego znak znamy z założenia, a pozostałe czynniki będą miały znak oczywisty.\n\n---\n\nPo przeniesieniu wyrazów prawej strony na lewą otrzymujemy\n$$8x^3+4x^2y-2xy^2-y^3\\ge0.$$\nGrupujemy wyrazy w pary. Z pierwszych dwóch wyłączamy $4x^2$, z dwóch ostatnich $-y^2$:\n$$\\begin{aligned}&4x^2(2x+y)-y^2(2x+y)\\\\&=(2x+y)\\left(4x^2-y^2\\right).\\end{aligned}$$\nRóżnica kwadratów rozkłada się dalej na $(2x-y)(2x+y)$, więc lewa strona jest równa\n$$(2x-y)(2x+y)^2.$$\n\n---\n\nZ założenia $2x-y>0$, a kwadrat $(2x+y)^2$ jest nieujemny. Iloczyn liczby dodatniej i nieujemnej jest nieujemny, więc nierówność jest prawdziwa, co należało wykazać.\n\nLewa strona wyjściowej nierówności zawierała $7x^3$, a prawa $-x^3$. Po przeniesieniu dały razem $8x^3=(2x)^3$, i właśnie ten sześcian podpowiedział, że warto szukać czynników z $2x$."
   },
   {
    "id": "PR-2022-05S-7",
@@ -273,7 +274,8 @@
     "Sprawdź, czy otrzymane rozwiązanie należy do rozważanego przedziału (prawa strona musi być nieujemna)."
    ],
    "rozwiazanie": "$x\\ge3$: $x-3=2x+11$, $x=-14$ – poza przedziałem. $x\\lt3$: $3-x=2x+11$, $x=-\\frac83$.",
-   "latwosc_est": 0.52
+   "latwosc_est": 0.52,
+   "opowiesc": "Mamy rozwiązać równanie z wartością bezwzględną. Wyrażenie $x-3$ zmienia znak w punkcie $3$, więc rozpatrzymy dwa przypadki: $x\\ge3$ i $x<3$. W każdym opuścimy wartość bezwzględną z właściwym znakiem i rozwiążemy równanie liniowe. Zachowamy tylko te rozwiązania, które leżą w rozważanym przedziale.\n\n---\n\nDla $x\\ge3$ mamy $|x-3|=x-3$, więc $x-3=2x+11$, czyli $x=-14$. Ta liczba nie spełnia warunku $x\\ge3$, więc ją odrzucamy.\n\nDla $x<3$ mamy $|x-3|=3-x$, więc $3-x=2x+11$, czyli $-3x=8$ i $x=-\\frac83$. Ta liczba jest mniejsza od $3$, więc jest rozwiązaniem.\n\n---\n\nRównanie ma jedno rozwiązanie: $x=-\\frac83$. Sprawdzenie: lewa strona to $\\left|-\\frac83-3\\right|=\\frac{17}{3}$, a prawa $-\\frac{16}{3}+11=\\frac{17}{3}$. Zgadza się.\n\nWarto zauważyć, że prawa strona musi być nieujemna, bo równa się wartości bezwzględnej. To daje $x\\ge-\\frac{11}{2}$ i od razu pozwala odrzucić $x=-14$, nawet bez patrzenia na przedziały."
   },
   {
    "id": "PR-2022-05S-8",
@@ -312,7 +314,8 @@
     "Odejmij: $2=6\\sin\\varphi$. Lewa strona tezy to z twierdzenia cosinusów $2|DP||CP|\\cos\\varphi$."
    ],
    "rozwiazanie": "$|AB|-|CD|=2(R-r)\\sin\\varphi=6\\sin\\varphi=2$, $\\sin\\varphi=\\frac13$, trójkąt $CPD$ ostrokątny, więc $\\cos\\varphi=\\frac{2\\sqrt2}3$. Z twierdzenia cosinusów: $|DP|^2+|CP|^2-|CD|^2=2|DP||CP|\\cos\\varphi=\\frac{4\\sqrt2}3|DP||CP|$.",
-   "latwosc_est": 0.32
+   "latwosc_est": 0.32,
+   "opowiesc": "Mamy wykazać równość, która jest bardzo podobna do twierdzenia cosinusów w trójkącie $CPD$. Wystarczy więc pokazać, że cosinus kąta $CPD$ jest równy $\\frac{2\\sqrt2}{3}$. Kąt ten obliczymy z twierdzenia sinusów zastosowanego do dwóch trójkątów, $CPD$ i $APB$, które mają przy wierzchołku $P$ równe kąty.\n\n---\n\nOznaczmy kąt $CPD$ przez $\\varphi$. Kąt $APB$ jest z nim wierzchołkowy, więc ma tę samą miarę. Niech $r$ i $R$ będą promieniami okręgów opisanych na trójkątach $CPD$ i $APB$. Z twierdzenia sinusów\n$$|CD|=2r\\sin\\varphi,\\quad |AB|=2R\\sin\\varphi.$$\nOdejmujemy stronami i korzystamy z danych: $|AB|-|CD|=2$ oraz $R-r=3$:\n$$2=2(R-r)\\sin\\varphi=6\\sin\\varphi,$$\nczyli $\\sin\\varphi=\\frac13$.\n\n---\n\nTrójkąt $CPD$ jest ostrokątny, więc kąt $\\varphi$ jest ostry i jego cosinus jest dodatni:\n$$\\cos\\varphi=\\sqrt{1-\\tfrac19}=\\frac{2\\sqrt2}{3}.$$\nZ twierdzenia cosinusów w trójkącie $CPD$\n$$\\begin{aligned}|CD|^2&=|DP|^2+|CP|^2\\\\&\\quad-2|DP|\\cdot|CP|\\cos\\varphi.\\end{aligned}$$\nPo przeniesieniu wyrazów i wstawieniu cosinusa otrzymujemy\n$$\\begin{aligned}&|DP|^2+|CP|^2-|CD|^2\\\\&=\\frac{4\\sqrt2}{3}\\cdot|DP|\\cdot|CP|,\\end{aligned}$$\nco należało wykazać.\n\n---\n\nZałożenie o ostrokątności nie było ozdobą. Bez niego kąt $\\varphi$ mógłby być rozwarty, a wtedy cosinus byłby ujemny i po prawej stronie pojawiłby się znak minus."
   },
   {
    "id": "PR-2022-05S-9",
@@ -355,7 +358,8 @@
     "Dla $m=3$: $W(x)=4x^3-6x^2-16x-6$; szukaj pierwiastka wśród dzielników – sprawdź $x=-1$."
    ],
    "rozwiazanie": "$W(-2)=8m-54=-30$, $m=3$. $W(x)=2(2x^3-3x^2-8x-3)=2(x+1)(2x+1)(x-3)\\ge0\\iff x\\in\\left[-1,-\\frac12\\right]\\cup[3,\\infty)$.",
-   "latwosc_est": 0.42
+   "latwosc_est": 0.42,
+   "opowiesc": "Mamy najpierw wyznaczyć parametr $m$ z informacji o reszcie z dzielenia, a potem rozwiązać nierówność wielomianową. Reszta z dzielenia wielomianu przez $x+2$ jest równa wartości wielomianu w punkcie $-2$; to twierdzenie Bézouta [czyt. bezu]. Obliczymy więc $W(-2)$ i przyrównamy do $-30$. Następnie rozłożymy wielomian na czynniki, szukając pierwiastka wśród małych liczb całkowitych, i odczytamy znak z osi liczbowej.\n\n---\n\nObliczamy:\n$$\\begin{aligned}W(-2)&=-32-24+2(5m+1)-2m\\\\&=8m-54.\\end{aligned}$$\nZ warunku $8m-54=-30$ otrzymujemy $m=3$. Wielomian ma wtedy postać\n$$\\begin{aligned}W(x)&=4x^3-6x^2-16x-6\\\\&=2\\left(2x^3-3x^2-8x-3\\right).\\end{aligned}$$\n\n---\n\nLiczba $-1$ zeruje nawias, bo $-2-3+8-3=0$. Dzielimy przez $x+1$ i otrzymujemy trójmian $2x^2-5x-3$, którego pierwiastki to $3$ i $-\\frac12$. Zatem\n$$W(x)=2(x+1)(2x+1)(x-3).$$\n\n---\n\nPierwiastki $-1$, $-\\frac12$ i $3$ są pojedyncze, a współczynnik przy $x^3$ jest dodatni. Wykres zaczyna więc od dołu, przecina oś w punkcie $-1$, wraca pod oś w punkcie $-\\frac12$ i znów wychodzi nad nią w punkcie $3$. Nierówność $W(x)\\ge0$ zachodzi dla\n$$x\\in\\left[-1,-\\tfrac12\\right]\\cup[3,+\\infty).$$\nParametr jest równy $m=3$, a nierówność spełniają liczby z podanego zbioru."
   },
   {
    "id": "PR-2022-05S-10",
@@ -401,7 +405,8 @@
     "Suma szeregu $S=\\frac{675}{1-q}$; dla ciągu arytmetycznego $S_{25}=\\frac{2b_1+24r}{2}\\cdot25$."
    ],
    "rozwiazanie": "$25q^2-20q+4=0$, $q=\\frac25$. $S=\\frac{675}{3/5}=1125$, $a_3=675\\cdot\\frac4{25}=108$. $b_1+3r=108$, $b_1+12r=45$: $r=-7$, $b_1=129$.",
-   "latwosc_est": 0.41
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy obliczyć pierwszy wyraz ciągu arytmetycznego $(b_n)$. Informacje o nim pochodzą z ciągu geometrycznego $(a_n)$, więc najpierw wyznaczymy iloraz $q$ z podanej zależności między trzema kolejnymi wyrazami. Potem obliczymy sumę wszystkich wyrazów ciągu $(a_n)$ i jego trzeci wyraz. Te dwie liczby dadzą nam dwa równania z niewiadomymi $b_1$ i $r$.\n\n---\n\nWyrazy $a_{21}$, $a_{22}$, $a_{23}$ to kolejno $a_{21}$, $a_{21}q$ i $a_{21}q^2$. Warunek z treści dzielimy przez $a_{21}>0$:\n$$q=\\tfrac54q^2+\\tfrac15.$$\nPo pomnożeniu przez $20$ i uporządkowaniu mamy $25q^2-20q+4=0$, czyli $(5q-2)^2=0$. Iloraz jest więc równy $q=\\frac25$.\n\n---\n\nSuma wszystkich wyrazów ciągu $(a_n)$ jest równa\n$$S=\\frac{675}{1-\\frac25}=\\frac{675}{\\frac35}=1125,$$\na trzeci wyraz to $a_3=675\\cdot\\frac{4}{25}=108$.\n\n---\n\nSuma dwudziestu pięciu początkowych wyrazów ciągu arytmetycznego to $25$ razy wyraz środkowy, czyli $b_{13}$. Zatem $25b_{13}=1125$ i $b_{13}=45$. Mamy więc układ\n$$b_1+3r=108,\\qquad b_1+12r=45.$$\nOdejmując równania, otrzymujemy $9r=-63$, czyli $r=-7$, a stąd $b_1=108+21=129$.\n\n---\n\nPierwszy wyraz ciągu $(b_n)$ jest równy $129$. Spostrzeżenie, że suma nieparzystej liczby wyrazów ciągu arytmetycznego to liczba wyrazów razy wyraz środkowy, oszczędziło nam rachunków. Ciąg $(b_n)$ zaczyna się od $129$, a co krok traci siedem."
   },
   {
    "id": "PR-2022-05S-11",
@@ -444,7 +449,8 @@
     "Wyłącz $\\sin2x$ przed nawias."
    ],
    "rozwiazanie": "$2\\sin2x\\cos x+\\sin2x=\\sin2x(2\\cos x+1)=0$: $\\sin2x=0$ ($0,\\frac\\pi2,\\pi$) lub $\\cos x=-\\frac12$ ($\\frac{2\\pi}3$).",
-   "latwosc_est": 0.32
+   "latwosc_est": 0.32,
+   "opowiesc": "Mamy rozwiązać równanie z sinusami kątów $x$, $2x$ i $3x$ w przedziale $\\langle0,\\pi\\rangle$. Kąty $x$ i $3x$ leżą symetrycznie wokół kąta $2x$, co podpowiada wzór na sumę sinusów. Po jego zastosowaniu pojawi się wspólny czynnik $\\sin2x$ i równanie rozpadnie się na dwa proste.\n\n---\n\nZe wzoru na sumę sinusów\n$$\\sin x+\\sin3x=2\\sin2x\\cos x.$$\nRównanie przyjmuje postać $2\\sin2x\\cos x+\\sin2x=0$, czyli\n$$\\sin2x\\,(2\\cos x+1)=0.$$\n\n---\n\nPierwszy czynnik zeruje się, gdy $2x=k\\pi$. W przedziale $\\langle0,\\pi\\rangle$ daje to $x=0$, $x=\\frac\\pi2$ i $x=\\pi$. Drugi czynnik zeruje się dla $\\cos x=-\\frac12$, a w tym przedziale tylko dla $x=\\frac{2\\pi}{3}$.\n\n---\n\nRównanie ma w przedziale $\\langle0,\\pi\\rangle$ cztery rozwiązania: $0$, $\\frac\\pi2$, $\\frac{2\\pi}{3}$ i $\\pi$. Końce przedziału też się liczą, bo przedział jest domknięty. Łatwo to przeoczyć, a zero i $\\pi$ to rozwiązania tak oczywiste, że aż wstyd je zgubić."
   },
   {
    "id": "PR-2022-05S-12",
@@ -494,7 +500,8 @@
     "Podstaw $x_1=1$, $x_2=m$: $3+\\frac1m=1+\\frac1{m^2}$."
    ],
    "rozwiazanie": "Pierwiastki: $1$ i $m$, $m\\ne1$, $m\\ne0$. $3+\\frac1m=1+\\frac1{m^2}\\iff2m^2+m-1=0\\iff m=\\frac12\\vee m=-1$.",
-   "latwosc_est": 0.39
+   "latwosc_est": 0.39,
+   "opowiesc": "Mamy wyznaczyć wartości parametru $m$, dla których równanie kwadratowe ma dwa różne niezerowe rozwiązania spełniające podany warunek. Zanim sięgniemy po wyróżnik i wzory Viète’a [czyt. wieta], przyjrzyjmy się równaniu. Suma jego współczynników jest równa zeru, więc liczba $1$ jest pierwiastkiem. To ogromne ułatwienie: znamy oba pierwiastki wprost.\n\n---\n\nRównanie rozkłada się na czynniki:\n$$\\begin{aligned}&x^2-(m+1)x+m\\\\&=(x-1)(x-m)=0.\\end{aligned}$$\nPierwiastki to $1$ i $m$. Są różne, gdy $m\\ne1$, a oba różne od zera, gdy $m\\ne0$.\n\n---\n\nWstawiamy $x_1=1$ i $x_2=m$ do warunku:\n$$1+\\frac1m+2=1+\\frac{1}{m^2}.$$\nPo uproszczeniu i pomnożeniu przez $m^2$ otrzymujemy $2m^2+m-1=0$. Rozwiązania to $m=\\frac12$ i $m=-1$. Obie liczby spełniają warunki $m\\ne0$ i $m\\ne1$.\n\n---\n\nSzukane wartości parametru to $m=-1$ oraz $m=\\frac12$. Rozpoznanie pierwiastka $1$ zamieniło zadanie za pięć punktów w krótki rachunek. Warto zawsze najpierw sprawdzić, czy suma współczynników nie jest zerem."
   },
   {
    "id": "PR-2022-05S-13",
@@ -542,7 +549,8 @@
     "Z pola: $|AF||AH|=\\frac{2\\cdot26{,}4}{\\sin\\alpha}$; twierdzenie cosinusów w trójkącie $AFH$ eliminuje $a$ i $b$."
    ],
    "rozwiazanie": "$|AF||AH|=\\frac{52{,}8\\cdot13}{12}=57{,}2$. $a^2+b^2=a^2+b^2+2h^2-2\\cdot57{,}2\\cdot\\frac5{13}\\Rightarrow2h^2=44$, $h=\\sqrt{22}$.",
-   "latwosc_est": 0.28
+   "latwosc_est": 0.28,
+   "opowiesc": "Mamy obliczyć wysokość graniastosłupa, gdy znamy sinus kąta między przekątnymi dwóch ścian bocznych i pole trójkąta $AFH$. Wszystkie trzy boki tego trójkąta są przekątnymi ścian graniastosłupa, więc wyrazimy je przez wymiary podstawy $a$, $b$ i wysokość $h$. Z pola obliczymy iloczyn $|AF|\\cdot|AH|$, a twierdzenie cosinusów da równanie, w którym $a$ i $b$ się skrócą.\n\n---\n\nNiech $|AB|=a$, $|AD|=b$, a wysokość graniastosłupa to $h$. Z twierdzenia Pitagorasa\n$$|AF|^2=a^2+h^2,\\quad |AH|^2=b^2+h^2,$$\n$$|FH|^2=a^2+b^2.$$\n\nPole trójkąta $AFH$ to $\\frac12|AF|\\cdot|AH|\\sin\\alpha=26{,}4$, więc\n$$|AF|\\cdot|AH|=\\frac{52{,}8\\cdot13}{12}=57{,}2.$$\nKąt $\\alpha$ jest ostry, więc $\\cos\\alpha=\\frac{5}{13}$.\n\n---\n\nZ twierdzenia cosinusów w trójkącie $AFH$\n$$\\begin{aligned}|FH|^2&=|AF|^2+|AH|^2\\\\&\\quad-2|AF|\\cdot|AH|\\cos\\alpha.\\end{aligned}$$\nWstawiamy wyrażenia przez $a$, $b$ i $h$:\n$$a^2+b^2=a^2+b^2+2h^2-2\\cdot57{,}2\\cdot\\tfrac{5}{13}.$$\nWyrazy $a^2$ i $b^2$ znikają i zostaje $2h^2=44$, czyli $h^2=22$.\n\n---\n\nWysokość graniastosłupa jest równa $\\sqrt{22}$. Wymiary podstawy pozostały nieznane i wcale nie były potrzebne. Zadanie dało nam dokładnie tyle informacji, ile trzeba, ani odrobiny więcej."
   },
   {
    "id": "PR-2022-05S-14",
@@ -593,7 +601,8 @@
     "$|AC|=|BC|=5\\sqrt2$ i $C=(t,t-1)$; potem $B$ na prostej w odległości $5\\sqrt2$ od $C$."
    ],
    "rozwiazanie": "$d(A,BC)=\\frac{|-3-2-1|}{\\sqrt2}=3\\sqrt2$, $|BC|=\\frac{30}{3\\sqrt2}=5\\sqrt2$. $(t+3)^2+(t-3)^2=50$, $t=\\pm4$. $B=C\\pm(5,5)$.",
-   "latwosc_est": 0.38
+   "latwosc_est": 0.38,
+   "opowiesc": "Mamy obliczyć współrzędne wierzchołków $B$ i $C$ trójkąta równoramiennego, którego bok $BC$ leży na danej prostej. Znamy pole trójkąta i odległość wierzchołka $A$ od tej prostej, więc obliczymy długość boku $BC$. Ponieważ $|AC|=|BC|$, punkt $C$ leży na prostej w odległości $|BC|$ od $A$. Gdy znajdziemy $C$, punkt $B$ odłożymy na prostej w tej samej odległości od $C$, w jedną albo w drugą stronę.\n\n---\n\nProsta $BC$ ma równanie $x-y-1=0$. Odległość punktu $A=(-3,2)$ od niej to\n$$d=\\frac{|-3-2-1|}{\\sqrt2}=\\frac{6}{\\sqrt2}=3\\sqrt2.$$\nTo wysokość trójkąta opuszczona na bok $BC$. Z pola $\\frac12\\cdot|BC|\\cdot3\\sqrt2=15$ otrzymujemy\n$$|BC|=\\frac{30}{3\\sqrt2}=5\\sqrt2.$$\n\n---\n\nPunkt $C$ leży na prostej, więc $C=(t,\\,t-1)$. Warunek $|AC|=5\\sqrt2$ daje\n$$(t+3)^2+(t-3)^2=50,$$\nczyli $2t^2+18=50$ i $t^2=16$. Stąd $t=4$ lub $t=-4$, czyli $C=(4,3)$ albo $C=(-4,-5)$.\n\n---\n\nProsta ma kierunek wektora $[1,1]$, a wektor $[5,5]$ ma długość $5\\sqrt2$. Punkt $B$ powstaje więc przez dodanie lub odjęcie wektora $[5,5]$ od $C$.\n\nDla $C=(4,3)$ otrzymujemy $B=(9,8)$ albo $B=(-1,-2)$. Dla $C=(-4,-5)$ otrzymujemy $B=(1,0)$ albo $B=(-9,-10)$.\n\n---\n\nZadanie ma cztery rozwiązania: $C=(4,3)$ i $B=(9,8)$ lub $B=(-1,-2)$ oraz $C=(-4,-5)$ i $B=(1,0)$ lub $B=(-9,-10)$. Wszystkie cztery trójkąty mają to samo pole i równe boki $AC$ oraz $BC$, ale nie są takie same: podstawa $AB$ ma w nich długość $\\sqrt{20}$ albo $\\sqrt{180}$. Pole i dwa ramiona to jeszcze za mało, by wyznaczyć trójkąt jednoznacznie."
   },
   {
    "id": "PR-2022-05S-15",
@@ -652,7 +661,8 @@
     "Maksymalizuj $f(b)=P(b)^2=(9-b)^2(18b-81)$ – łatwiej różniczkować."
    ],
    "rozwiazanie": "a) $P=\\frac12(18-2b)\\sqrt{18b-81}$. b) $18b-81\\gt0$ i $18-2b\\gt0$: $b\\in\\left(\\frac92,9\\right)$. c) $\\left[(9-b)^2(18b-81)\\right]'=-54(9-b)(b-6)$: dodatnia na $\\left(\\frac92,6\\right)$, ujemna na $(6,9)$. Maksimum dla $b=6$: trójkąt równoboczny o boku $6$.",
-   "latwosc_est": 0.41
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy zbadać pole trójkąta równoramiennego o obwodzie $18$ jako funkcję długości ramienia $b$: wykazać wzór, wyznaczyć dziedzinę i znaleźć trójkąt o największym polu. Wzór otrzymamy z twierdzenia Pitagorasa dla wysokości opuszczonej na podstawę. Dziedzinę wyznaczą warunki istnienia trójkąta. Największe pole znajdziemy za pomocą pochodnej, ale najpierw zobaczmy, jak zmienia się trójkąt.\n\n@ruch trojkat-18\n\nPrzesuwając suwak, widzimy, że przy krótkich ramionach trójkąt jest płaski, a przy długich wąski i wysoki. Kropki osiągają szczyt w okolicy $b=6$. Czy to przypadek, że wtedy podstawa też ma długość $6$?\n\n---\n\nPodstawa trójkąta ma długość $18-2b$, a jej połowa to $9-b$. Wysokość opuszczona na podstawę dzieli trójkąt na dwa trójkąty prostokątne, więc\n$$h^2=b^2-(9-b)^2=18b-81.$$\nPole trójkąta to połowa podstawy razy wysokość:\n$$P(b)=\\frac{(18-2b)\\cdot\\sqrt{18b-81}}{2},$$\nco należało wykazać.\n\n---\n\nTrójkąt istnieje, gdy wysokość jest dodatnia, czyli $18b-81>0$, oraz gdy podstawa jest dodatnia, czyli $18-2b>0$. Pierwszy warunek daje $b>\\frac92$, drugi $b<9$. Dziedziną funkcji $P$ jest przedział $\\left(\\frac92,9\\right)$.\n\n---\n\nPole jest dodatnie, więc jest największe wtedy, gdy największy jest jego kwadrat. Pozbędziemy się w ten sposób pierwiastka. Rozważmy funkcję\n$$f(b)=(9-b)^2(18b-81),$$\nbo $P(b)^2=f(b)$. Jej pochodna jest równa\n$$\\begin{aligned}f'(b)&=-2(9-b)(18b-81)\\\\&\\quad+18(9-b)^2.\\end{aligned}$$\nWyłączamy $9-b$ i porządkujemy nawias:\n$$\\begin{aligned}f'(b)&=(9-b)(324-54b)\\\\&=54(9-b)(6-b).\\end{aligned}$$\nW dziedzinie czynnik $9-b$ jest dodatni, więc znak pochodnej zależy od $6-b$. Na przedziale $\\left(\\frac92,6\\right)$ pochodna jest dodatnia, a na $(6,9)$ ujemna. Pole jest więc największe dla $b=6$.\n\n---\n\nDla $b=6$ podstawa ma długość $18-12=6$. Największe pole ma trójkąt o bokach $6$, $6$ i $6$, czyli trójkąt równoboczny. Jego pole to $9\\sqrt3\\approx15{,}6$.\n\nWynik jest bardzo naturalny. Spośród wszystkich trójkątów o danym obwodzie największe pole ma właśnie trójkąt równoboczny. W tym zadaniu ograniczyliśmy się do trójkątów równoramiennych, ale nawet w tym węższym gronie zwycięzca okazał się ten sam."
   },
   {
    "id": "PR-2022-05S-1-B",

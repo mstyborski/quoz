@@ -344,6 +344,31 @@
     inp.addEventListener('input', draw); draw();
   };
 
+
+  // PR-2022-05S-15: trójkąty równoramienne o obwodzie 18; ramię b, podstawa 18 − 2b, pole P(b)
+  F['trojkat-18'] = el => {
+    const h = b => Math.sqrt(Math.max(0, 18 * b - 81)), P = b => (18 - 2 * b) * h(b) / 2;
+    const S = 18, X = x => 150 + x * S, Y = y => 172 - y * S;
+    const G = slady({ x0: 4.5, x1: 9, y0: 0, y1: 16, xt: [5, 6, 7, 8, 9], yt: [0, 8, 16], xl: 'b', yl: 'P' });
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 190" role="img" aria-label="Trójkąt równoramienny o obwodzie 18">
+      <polygon class="r-t"/><polygon class="r-o"/><g class="r-lb"><text class="r-l1 i"></text><text class="r-l2 i"></text><text class="r-l3"></text></g></svg>
+      <label class="rsl"><span>Przesuń suwak: ramię <i>b</i> = <b class="r-bv"></b></span>
+      <input type="range" min="4.6" max="8.9" step="0.1" value="5" aria-label="długość ramienia b"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const b = +inp.value, a = 18 - 2 * b, pts = [[-a / 2, 0], [a / 2, 0], [0, h(b)]].map(p => X(p[0]) + ',' + Y(p[1])).join(' ');
+      q('.r-t').setAttribute('points', pts); q('.r-o').setAttribute('points', pts);
+      const t = (c, x, y, s) => { const e = q(c); e.setAttribute('x', x); e.setAttribute('y', y); e.textContent = s };
+      t('.r-l1', X(-a / 4) - 14, Y(h(b) / 2), 'b'); t('.r-l2', X(a / 4) + 6, Y(h(b) / 2), 'b'); t('.r-l3', X(0) - 20, Y(0) + 15, pl(a, 1).replace(/,0$/, ''));
+      q('.r-bv').textContent = pl(b, 1);
+      q('.rout').innerHTML = `Podstawa ${pl(a, 1)}, pole trójkąta ≈ <b>${pl(P(b), 2)}</b>`;
+      G.add(b, P(b));
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   window.QRuch = {
     F,
     // „@ruch nazwa” → miejsce na rysunek (przed parsowaniem Markdown)
