@@ -397,6 +397,35 @@
     inp.addEventListener('input', draw); draw();
   };
 
+
+  // PR-2021-03S-15: trójkąt ABC, A i B symetrycznie na wykresie f(x) = 9/x⁴, C = (0, −1/3)
+  F['trojkat-c'] = el => {
+    const f = x => 9 / Math.pow(x, 4), P = a => 9 / (a * a * a) + a / 3;
+    const X = x => 140 + x * 20, Y = y => 150 - y * 62;
+    const G = slady({ x0: 1.5, x1: 5.5, y0: 1, y1: 3, xt: [2, 3, 4, 5], yt: [1, 2, 3], xl: 'a', yl: 'P' });
+    const br = s => { let d = ''; for (let i = 0; i <= 60; i++) { const x = s * (1.43 + 4.7 * i / 60); d += (i ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(f(x)).toFixed(1) } return d };
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 280 186" role="img" aria-label="Trójkąt ABC wpisany pod wykres funkcji 9 przez x do czwartej">
+      <line x1="${X(-6.3)}" y1="${Y(0)}" x2="${X(6.3)}" y2="${Y(0)}" class="r-axs"/><line x1="${X(0)}" y1="${Y(-0.55)}" x2="${X(0)}" y2="${Y(2.25)}" class="r-axs"/>
+      <text x="${X(6.3) - 6}" y="${Y(0) + 14}" class="i">x</text><text x="${X(0) + 6}" y="${Y(2.25) + 8}" class="i">y</text>
+      <path d="${br(1)}" class="r-cv"/><path d="${br(-1)}" class="r-cv"/><polygon class="r-t" points=""/><polygon class="r-o" points=""/>
+      <g class="r-lb"><text x="${X(0) + 6}" y="${Y(-1 / 3) + 14}">C</text><text class="r-lA"></text><text class="r-lB"></text></g></svg>
+      <label class="rsl"><span>Przesuń suwak: <i>a</i> = <b class="r-av"></b></span>
+      <input type="range" min="1.6" max="5.5" step="0.1" value="2" aria-label="pierwsza współrzędna punktu A"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const a = +inp.value, y = f(a), pts = [[a, y], [-a, y], [0, -1 / 3]].map(p => X(p[0]) + ',' + Y(p[1])).join(' ');
+      q('.r-t').setAttribute('points', pts); q('.r-o').setAttribute('points', pts);
+      const t = (c, x, yy, s) => { const e = q(c); e.setAttribute('x', x); e.setAttribute('y', yy); e.textContent = s };
+      t('.r-lA', X(a) + 4, Y(y) - 6, 'A'); t('.r-lB', X(-a) - 14, Y(y) - 6, 'B');
+      q('.r-av').textContent = pl(a, 1);
+      q('.rout').innerHTML = `Podstawa <i>AB</i> = ${pl(2 * a, 1)}, pole trójkąta ≈ <b>${pl(P(a), 3)}</b>`;
+      G.add(a, P(a));
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   window.QRuch = {
     F,
     // „@ruch nazwa” → miejsce na rysunek (przed parsowaniem Markdown)

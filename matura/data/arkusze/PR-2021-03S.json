@@ -227,7 +227,8 @@
     "Uzupełnij do kwadratu: $3(y-x)^2+2x^2-2x-4$, a $2x^2-2x-4=2(x-2)(x+1)$."
    ],
    "rozwiazanie": "$5x^2-6xy+3y^2-2x-4=3(y-x)^2+2(x-2)(x+1)$. Dla $x\\gt2$ drugi składnik jest dodatni, a pierwszy nieujemny.",
-   "latwosc_est": 0.46
+   "latwosc_est": 0.46,
+   "opowiesc": "Mamy wykazać, że wyrażenie z dwiema zmiennymi jest dodatnie dla każdego $y$ i każdego $x\\gt2$. Takie nierówności najłatwiej dowodzi się, zapisując wyrażenie jako sumę składników, których znak widać od razu. Wydzielimy więc kwadrat, w którym schowają się wszystkie wyrazy z $y$, a resztę rozłożymy na czynniki.\n\n---\n\nWyrazy z $y$ to $3y^2-6xy$. Uzupełniamy je do pełnego kwadratu:\n$$3y^2-6xy=3(y-x)^2-3x^2.$$\nPo podstawieniu wyrażenie przyjmuje postać\n$$3(y-x)^2+2x^2-2x-4.$$\n\n---\n\nTrójmian $2x^2-2x-4=2\\left(x^2-x-2\\right)$ ma pierwiastki $2$ i $-1$, więc\n$$\\begin{aligned}&5x^2-6xy+3y^2-2x-4\\\\&\\quad=3(y-x)^2+2(x-2)(x+1).\\end{aligned}$$\n\n---\n\nPierwszy składnik jest nieujemny jako potrojony kwadrat. Drugi jest dodatni, bo dla $x\\gt2$ oba czynniki $x-2$ i $x+1$ są dodatnie. Suma liczby nieujemnej i dodatniej jest dodatnia, co należało wykazać.\n\n---\n\nWarto zauważyć, skąd w treści wzięło się założenie $x\\gt2$: to dokładnie ten warunek, przy którym drugi składnik nie może być ujemny. Autorzy zadania znali rozkład, zanim go nam zadali."
   },
   {
    "id": "PR-2021-03S-7",
@@ -270,7 +271,8 @@
     "$\\sin\\left(2x+\\frac\\pi2\\right)=\\cos2x$."
    ],
    "rozwiazanie": "$\\frac12\\sin\\left(2x+\\frac\\pi2\\right)=\\frac{\\sqrt2}4\\iff\\cos2x=\\frac{\\sqrt2}2\\iff2x=\\pm\\frac\\pi4+2k\\pi$.",
-   "latwosc_est": 0.32
+   "latwosc_est": 0.32,
+   "opowiesc": "Mamy rozwiązać równanie trygonometryczne, w którym sinus i cosinus tego samego kąta są przez siebie pomnożone. Taki iloczyn od razu przywodzi na myśl wzór na sinus podwojonego kąta. Zamienimy więc lewą stronę na jedną funkcję, a potem skorzystamy ze wzoru redukcyjnego.\n\n---\n\nZe wzoru $\\sin\\alpha\\cos\\alpha=\\frac12\\sin2\\alpha$, zastosowanego do $\\alpha=x+\\frac\\pi4$, otrzymujemy\n$$\\frac12\\sin\\left(2x+\\frac\\pi2\\right)=\\frac{\\sqrt2}4.$$\n\n---\n\nWzór redukcyjny $\\sin\\left(\\beta+\\frac\\pi2\\right)=\\cos\\beta$ upraszcza równanie do\n$$\\cos2x=\\frac{\\sqrt2}2.$$\nCosinus przyjmuje wartość $\\frac{\\sqrt2}2$ dla kątów $\\pm\\frac\\pi4$ i wszystkich kątów od nich odległych o wielokrotność $2\\pi$:\n$$2x=\\pm\\frac\\pi4+2k\\pi,\\quad k\\in\\mathbb Z.$$\n\n---\n\nDzieląc przez $2$, dostajemy odpowiedź: rozwiązaniami równania są liczby $x=\\frac\\pi8+k\\pi$ oraz $x=-\\frac\\pi8+k\\pi$, gdzie $k$ jest dowolną liczbą całkowitą.\n\n---\n\nNa dzieleniu przez $2$ łatwo się potknąć: okres $2k\\pi$ zamienia się w $k\\pi$. Kto o tym zapomni, zgubi połowę rozwiązań."
   },
   {
    "id": "PR-2021-03S-8",
@@ -314,7 +316,8 @@
     "Twierdzenie Pitagorasa: $a^2+b^2=c^2$, a $k=\\frac{ab/2}{c^2}$."
    ],
    "rozwiazanie": "$\\frac{a^2+b^2}{ab}=\\frac{c^2}{ab}=\\frac{1}{2\\cdot\\frac{ab}{2c^2}}=\\frac1{2k}$.",
-   "latwosc_est": 0.29
+   "latwosc_est": 0.29,
+   "opowiesc": "Mamy wykazać, że suma tangensów kątów ostrych trójkąta prostokątnego zależy tylko od stosunku $k$ pola trójkąta do pola kwadratu zbudowanego na przeciwprostokątnej. Oznaczymy przyprostokątne przez $a$ i $b$, przeciwprostokątną przez $c$, wyrazimy obie wielkości przez te długości i porównamy wyniki. Kluczową rolę odegra twierdzenie Pitagorasa.\n\n---\n\nTangens kąta ostrego to stosunek przyprostokątnej przeciwległej do przyległej. Dla obu kątów ostrych otrzymujemy więc ułamki $\\frac ab$ i $\\frac ba$, a ich suma wynosi\n$$\\frac ab+\\frac ba=\\frac{a^2+b^2}{ab}=\\frac{c^2}{ab}.$$\nW ostatnim kroku zastąpiliśmy $a^2+b^2$ przez $c^2$.\n\n---\n\nPole trójkąta jest równe $\\frac{ab}2$, a pole kwadratu $ABDE$ wynosi $c^2$. Stąd\n$$k=\\frac{ab}{2c^2},\\qquad\\text{czyli}\\qquad\\frac1{2k}=\\frac{c^2}{ab}.$$\n\n---\n\nObie wielkości okazały się równe temu samemu ułamkowi $\\frac{c^2}{ab}$, zatem suma tangensów kątów ostrych trójkąta jest równa $\\frac1{2k}$, co należało wykazać.\n\n---\n\nKwadrat z rysunku nie bierze udziału w żadnym rachunku. Jest tylko po to, żeby liczba $c^2$ miała w zadaniu swoją nazwę."
   },
   {
    "id": "PR-2021-03S-9",
@@ -357,7 +360,8 @@
     "Kąty przeciwległe sumują się do $180^\\circ$, więc ich sinusy są równe."
    ],
    "rozwiazanie": "$\\alpha=45^\\circ$, $\\gamma=135^\\circ$; $\\frac{\\sqrt2}2\\cdot\\frac{\\sqrt2}2\\sin^2\\delta=\\frac38$, $\\sin\\delta=\\frac{\\sqrt3}2$, $\\delta$ ostry: $60^\\circ$, $\\beta=120^\\circ$.",
-   "latwosc_est": 0.37
+   "latwosc_est": 0.37,
+   "opowiesc": "Mamy wyznaczyć wszystkie kąty czworokąta wpisanego w okrąg. Wykorzystamy dwie własności takich czworokątów: przekątna jest cięciwą okręgu, więc twierdzenie sinusów powiąże ją z kątami, a przeciwległe kąty dopełniają się do $180^\\circ$, więc ich sinusy są równe. Oznaczmy kąty przy wierzchołkach $A$, $B$, $C$, $D$ odpowiednio przez $\\alpha$, $\\beta$, $\\gamma$, $\\delta$.\n\n---\n\nPrzekątna $BD$ jest bokiem trójkąta $ABD$ wpisanego w ten sam okrąg. Z twierdzenia sinusów\n$$\\frac{|BD|}{\\sin\\alpha}=2R,$$ czyli $$\\sin\\alpha=\\frac{10}{10\\sqrt2}=\\frac{\\sqrt2}2.$$\nKąt $\\alpha$ jest ostry, zatem $\\alpha=45^\\circ$, a kąt przeciwległy $\\gamma=135^\\circ$.\n\n---\n\nPonieważ $\\beta+\\delta=180^\\circ$, mamy $\\sin\\beta=\\sin\\delta$. Iloczyn sinusów wszystkich kątów przyjmuje więc postać\n$$\\frac{\\sqrt2}2\\cdot\\frac{\\sqrt2}2\\cdot\\sin^2\\delta=\\frac38,$$\nskąd $\\sin^2\\delta=\\frac34$ i $\\sin\\delta=\\frac{\\sqrt3}2$, bo sinus kąta wewnętrznego jest dodatni.\n\n---\n\nKąt $\\delta=\\sphericalangle ADC$ jest z założenia ostry, więc $\\delta=60^\\circ$, a $\\beta=120^\\circ$.\n\nOdpowiedź: kąty czworokąta mają miary $\\sphericalangle A=45^\\circ$, $\\sphericalangle B=120^\\circ$, $\\sphericalangle C=135^\\circ$, $\\sphericalangle D=60^\\circ$.\n\n---\n\nOba założenia o kątach ostrych są w treści potrzebne: sinus nie odróżnia kąta od jego dopełnienia do $180^\\circ$, dlatego treść musiała dwukrotnie wskazać, który z dwóch kątów wybrać."
   },
   {
    "id": "PR-2021-03S-10",
@@ -399,7 +403,8 @@
     "Po wyznaczeniu $b$ i $c$ oblicz $W(4)$."
    ],
    "rozwiazanie": "$2b+c=-6$, $3b+c=-11$: $b=-5$, $c=4$; $W(4)=256-320+64=0$.",
-   "latwosc_est": 0.41
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy znaleźć resztę z dzielenia wielomianu przez $x-4$. Z twierdzenia o reszcie wiemy, że jest nią wartość $W(4)$. Musimy więc najpierw poznać współczynniki $b$ i $c$, a do tego wystarczą dwie podane reszty: każda z nich daje jedno równanie.\n\n---\n\nReszta z dzielenia przez $x-2$ jest równa $W(2)$, a reszta z dzielenia przez $x-3$ jest równa $W(3)$:\n$$\\begin{aligned}16+8b+4c&=-8,\\\\81+27b+9c&=-18.\\end{aligned}$$\nPo podzieleniu pierwszego równania przez $4$, a drugiego przez $9$ otrzymujemy prosty układ\n$$2b+c=-6,\\qquad3b+c=-11.$$\n\n---\n\nOdejmując stronami, dostajemy $b=-5$, a stąd $c=4$. Wielomian ma postać $W(x)=x^4-5x^3+4x^2$, zatem\n$$W(4)=256-320+64=0.$$\n\nOdpowiedź: reszta z dzielenia wielomianu $W$ przez dwumian $x-4$ jest równa $0$.\n\n---\n\nZero oznacza, że $4$ jest pierwiastkiem wielomianu. Rzeczywiście, $W(x)=x^2(x-1)(x-4)$. Zadanie pytało o resztę, a w nagrodę dostaliśmy cały rozkład."
   },
   {
    "id": "PR-2021-03S-11",
@@ -443,7 +448,8 @@
     "Twierdzenie cosinusów w trójkącie $ABF$ albo połowa kąta w trójkącie prostokątnym."
    ],
    "rozwiazanie": "$|AF|=2\\sqrt{13}$; $\\cos\\sphericalangle AFB=\\frac{52+52-16}{104}=\\frac{11}{13}$, $\\sin=\\frac{\\sqrt{169-121}}{13}=\\frac{4\\sqrt3}{13}$.",
-   "latwosc_est": 0.29
+   "latwosc_est": 0.29,
+   "opowiesc": "Mamy obliczyć sinus kąta $AFB$ w graniastosłupie prawidłowym trójkątnym. Kąt ten leży w trójkącie $ABF$, który przecina bryłę na ukos. Obliczymy długości jego boków, zauważymy, że jest równoramienny, i znajdziemy sinus z pola trójkąta.\n\n---\n\nOdcinki $AF$ i $BF$ są przekątnymi ścian bocznych, czyli prostokątów o wymiarach $4\\times6$. Z twierdzenia Pitagorasa\n$$|AF|=|BF|=\\sqrt{16+36}=2\\sqrt{13}.$$\nTrójkąt $ABF$ jest więc równoramienny o podstawie $|AB|=4$.\n\n---\n\nWysokość poprowadzona z wierzchołka $F$ pada na środek podstawy $AB$ i ma długość\n$$\\sqrt{52-4}=\\sqrt{48}=4\\sqrt3.$$\nPole trójkąta $ABF$ jest zatem równe $\\frac12\\cdot4\\cdot4\\sqrt3=8\\sqrt3$.\n\n---\n\nTo samo pole możemy zapisać przez ramiona i kąt między nimi:\n$$\\tfrac12\\cdot2\\sqrt{13}\\cdot2\\sqrt{13}\\cdot\\sin\\sphericalangle AFB=8\\sqrt3,$$\nczyli $26\\sin\\sphericalangle AFB=8\\sqrt3$.\n\nOdpowiedź: $\\sin\\sphericalangle AFB=\\frac{4\\sqrt3}{13}$.\n\n---\n\nTen sam wynik daje twierdzenie cosinusów: $\\cos\\sphericalangle AFB=\\frac{11}{13}$, a potem jedynka trygonometryczna. Obie drogi prowadzą do celu, ale pole pozwala obejść jeden pierwiastek."
   },
   {
    "id": "PR-2021-03S-12",
@@ -493,7 +499,8 @@
     "W ciągu geometrycznym o wyrazie zerowym iloraz nie istnieje – odrzuć przypadek $b=0$."
    ],
    "rozwiazanie": "$a=-\\frac r5$: $b=\\frac45r$, $c=\\frac95r$; $\\frac{16}{25}r^2=\\left(100-\\frac r5\\right)\\frac95r\\Rightarrow r=180$. Ciąg: $(-36,144,324,504)$; $(64,144,324)$ – geometryczny z ilorazem $\\frac94$.",
-   "latwosc_est": 0.43
+   "latwosc_est": 0.43,
+   "opowiesc": "Mamy wyznaczyć cztery wyrazy ciągu arytmetycznego, o którym wiemy dwie rzeczy: jak kwadrat ostatniego wyrazu ma się do kwadratów pozostałych i że po dodaniu $100$ do pierwszego wyrazu trzy początkowe tworzą ciąg geometryczny. Opiszemy ciąg za pomocą pierwszego wyrazu $a$ i różnicy $r\\gt0$. Pierwszy warunek powie nam, jak $a$ zależy od $r$, drugi wyznaczy $r$.\n\n---\n\nWyrazy ciągu to $a$, $a+r$, $a+2r$, $a+3r$. Pierwszy warunek:\n$$\\begin{aligned}(a+3r)^2=2\\big(&a^2+(a+r)^2\\\\&+(a+2r)^2\\big).\\end{aligned}$$\nPo wymnożeniu i uporządkowaniu otrzymujemy\n$$5a^2+6ar+r^2=0,$$\nczyli $(5a+r)(a+r)=0$. Stąd $a=-r$ albo $a=-\\frac r5$.\n\n---\n\nGdyby $a=-r$, ciąg miałby postać $(-r,0,r,2r)$ i drugi wyraz byłby zerem. Ciąg $(100-r,\\,0,\\,r)$ nie może jednak być geometryczny, bo zero w środku wymusza zero na końcu, a $r\\gt0$. Ten przypadek odrzucamy.\n\n---\n\nZostaje $a=-\\frac r5$. Wtedy $b=\\frac45r$ i $c=\\frac95r$, a warunek ciągu geometrycznego $b^2=(a+100)\\,c$ przyjmuje postać\n$$\\frac{16}{25}r^2=\\left(100-\\frac r5\\right)\\cdot\\frac95r.$$\nDzielimy przez $\\frac r{25}$, bo $r\\ne0$:\n$$16r=4500-9r,$$\nskąd $r=180$ i $a=-36$.\n\n---\n\nOdpowiedź: szukany ciąg to $(-36,\\,144,\\,324,\\,504)$.\n\nSprawdzenie jest przyjemne: $(64,\\,144,\\,324)$ to kwadraty liczb $8$, $12$, $18$, a ciąg geometryczny o ilorazie $\\frac94$. Także $504^2=254\\,016=2\\cdot127\\,008$, zgodnie z pierwszym warunkiem."
   },
   {
    "id": "PR-2021-03S-13",
@@ -540,7 +547,8 @@
     "Na prostej $y=2$ proste ukośne przecinają ją w $x=2-b$ i $x=2-2b$ – długość boku to $|b|$."
    ],
    "rozwiazanie": "$P=|b|\\,|2-b|=1\\iff b(2-b)=\\pm1$: $b=1$ lub $b^2-2b-1=0$, $b=1\\pm\\sqrt2$.",
-   "latwosc_est": 0.37
+   "latwosc_est": 0.37,
+   "opowiesc": "Mamy znaleźć wartości parametru $b$, dla których równoległobok wyznaczony przez cztery proste ma pole $1$. Dwie z tych prostych są poziome, dwie pozostałe są do siebie równoległe i nachylone pod kątem $45^\\circ$. Pole policzymy jako iloczyn boku leżącego na prostej poziomej i odległości między prostymi poziomymi.\n\n---\n\nWysokość równoległoboku to odległość między prostymi $y=b$ i $y=2$, czyli $|2-b|$.\n\n---\n\nBok leżący na prostej $y=b$ ma końce w punktach przecięcia tej prostej z prostymi ukośnymi. Z równań $b=x+b$ i $b=x+2b$ dostajemy $x=0$ oraz $x=-b$, więc długość tego boku wynosi $|b|$.\n\n---\n\nPole równoległoboku jest równe $|b|\\cdot|2-b|$, a warunek zadania to\n$$|b(2-b)|=1,$$\nczyli $b(2-b)=1$ albo $b(2-b)=-1$.\n\nPierwsze równanie to $(b-1)^2=0$, skąd $b=1$. Drugie to $b^2-2b-1=0$, skąd $b=1-\\sqrt2$ lub $b=1+\\sqrt2$. Żadna z tych liczb nie jest równa $0$ ani $2$.\n\n---\n\nOdpowiedź: pole równoległoboku jest równe $1$ dla $b\\in\\left\\{1-\\sqrt2,\\ 1,\\ 1+\\sqrt2\\right\\}$.\n\nWarunki $b\\ne0$ i $b\\ne2$ z treści nie są ozdobą: dla tych wartości równoległobok spłaszcza się do odcinka."
   },
   {
    "id": "PR-2021-03S-14",
@@ -587,7 +595,8 @@
     "$\\frac\\Delta4=a^2-a^3+2a=-a(a-2)(a+1)$."
    ],
    "rozwiazanie": "$\\Delta\\gt0\\iff a\\in(-\\infty,-1)\\cup(0,2)$; $a\\gt0$; $a(a^2-2)\\gt0\\iff a\\in(-\\sqrt2,0)\\cup(\\sqrt2,\\infty)$. Część wspólna: $(\\sqrt2,2)$.",
-   "latwosc_est": 0.39
+   "latwosc_est": 0.39,
+   "opowiesc": "Mamy wyznaczyć wartości parametru $a$, dla których trójmian kwadratowy ma dwa różne pierwiastki dodatnie. Zapiszemy trzy warunki: wyróżnik dodatni, suma pierwiastków dodatnia i iloczyn pierwiastków dodatni. Wzory Viète’a [czyt. wieta] pozwolą wyrazić sumę i iloczyn bez obliczania samych pierwiastków. Na końcu znajdziemy część wspólną otrzymanych zbiorów.\n\n---\n\nWyróżnik:\n$$\\begin{aligned}\\Delta&=4a^2-4\\left(a^3-2a\\right)\\\\&=-4a(a-2)(a+1).\\end{aligned}$$\nWarunek $\\Delta\\gt0$ oznacza $a(a-2)(a+1)\\lt0$, czyli $a\\in(-\\infty,-1)\\cup(0,2)$.\n\n---\n\nSuma pierwiastków wynosi $2a$, więc musi być $a\\gt0$.\n\nIloczyn pierwiastków wynosi $a^3-2a=a\\left(a^2-2\\right)$. Jest dodatni dla $a\\in\\left(-\\sqrt2,0\\right)\\cup\\left(\\sqrt2,\\infty\\right)$.\n\n---\n\nCzęść wspólna trzech warunków to przedział od $\\sqrt2$ do $2$. Liczba $\\sqrt2\\approx1{,}41$ rzeczywiście leży w przedziale $(0,2)$, więc przedział nie jest pusty.\n\nOdpowiedź: równanie ma dwa różne rozwiązania dodatnie dla $a\\in\\left(\\sqrt2,2\\right)$.\n\n---\n\nDla $a=1{,}5$ równanie ma postać $x^2-3x+0{,}375=0$, a jego pierwiastki $\\frac{3\\pm\\sqrt{7{,}5}}2$ są oba dodatnie. Taki szybki test z wnętrza przedziału warto zrobić zawsze, bo kosztuje mniej niż utrata punktu."
   },
   {
    "id": "PR-2021-03S-15",
@@ -643,7 +652,8 @@
     "$P(a)=\\frac9{a^3}+\\frac a3$; zbadaj znak pochodnej."
    ],
    "rozwiazanie": "$P'(a)=-\\frac{27}{a^4}+\\frac13=\\frac{a^4-81}{3a^4}$: ujemna na $(0,3)$, dodatnia dla $a\\gt3$. $P(3)=\\frac13+1=\\frac43$.",
-   "latwosc_est": 0.41
+   "latwosc_est": 0.41,
+   "opowiesc": "@ruch trojkat-c\n\nPrzesuńmy suwak i obserwujmy pole trójkąta. Gdy punkty $A$ i $B$ zbliżają się do osi $Oy$, wykres wystrzeliwuje w górę i trójkąt robi się wysoki. Gdy się oddalają, trójkąt jest niski, ale coraz szerszy. Gdzieś pomiędzy pole powinno być najmniejsze.\n\n---\n\nMamy znaleźć położenie punktów $A$ i $B$, dla którego pole trójkąta $ABC$ jest najmniejsze. Opiszemy pole jako funkcję pierwszej współrzędnej punktu $A$, obliczymy pochodną i zbadamy jej znak.\n\n---\n\nNiech $A=\\left(a,\\frac9{a^4}\\right)$, gdzie $a\\gt0$. Punkt $B$ jest symetryczny względem osi $Oy$, więc $B=\\left(-a,\\frac9{a^4}\\right)$. Podstawa $AB$ ma długość $2a$. Wysokość opuszczona z wierzchołka $C=\\left(0,-\\frac13\\right)$ to odległość między prostymi poziomymi: $\\frac9{a^4}+\\frac13$. Stąd\n$$P(a)=\\frac12\\cdot2a\\left(\\frac9{a^4}+\\frac13\\right)=\\frac9{a^3}+\\frac a3.$$\n\n---\n\nPochodna:\n$$P'(a)=-\\frac{27}{a^4}+\\frac13=\\frac{a^4-81}{3a^4}.$$\nMianownik jest dodatni, a licznik $a^4-81$ zmienia znak z ujemnego na dodatni w punkcie $a=3$. Funkcja $P$ maleje więc na przedziale $(0,3]$ i rośnie na $[3,\\infty)$, zatem w punkcie $a=3$ osiąga najmniejszą wartość.\n\n---\n\nDla $a=3$ druga współrzędna punktów wynosi $\\frac9{81}=\\frac19$, a pole\n$$P(3)=\\frac9{27}+1=\\frac43.$$\n\nOdpowiedź: pole trójkąta jest najmniejsze dla $A=\\left(3,\\frac19\\right)$ i $B=\\left(-3,\\frac19\\right)$ i wynosi $\\frac43$.\n\n---\n\nNa wykresie śladów prób widać, że okolica minimum jest bardzo płaska: od $a=2{,}5$ do $a=3{,}5$ pole zmienia się mniej niż o jedną dziesiątą. Bez pochodnej trudno byłoby wskazać dokładnie trójkę."
   },
   {
    "id": "PR-2021-03S-1-B",
