@@ -513,7 +513,8 @@
     "Dla $m=0$ równanie $-4x=0$ ma rozwiązanie.",
     "$\\Delta=16(m+1)^2-4m^2=4(m+2)(3m+2)$."
    ],
-   "rozwiazanie": "$(m+2)(3m+2)\\lt0\\iff m\\in\\left(-2,-\\frac23\\right)$."
+   "rozwiazanie": "$(m+2)(3m+2)\\lt0\\iff m\\in\\left(-2,-\\frac23\\right)$.",
+   "opowiesc": "Mamy wyznaczyć wartości parametru $m$, dla których równanie nie ma rozwiązań rzeczywistych. Osobno rozpatrzymy $m=0$, bo wtedy równanie przestaje być kwadratowe. W pozostałych przypadkach brak rozwiązań oznacza ujemny wyróżnik.\n\n---\n\nDla $m=0$ równanie ma postać $-4x=0$ i ma rozwiązanie $x=0$. Ta wartość parametru odpada.\n\n---\n\nDla $m\\ne0$ wyróżnik rozkładamy jako różnicę kwadratów:\n$$\\begin{aligned}\\Delta&=16(m+1)^2-4m^2\\\\&=(2m+4)(6m+4)\\\\&=4(m+2)(3m+2).\\end{aligned}$$\n\n---\n\nWyróżnik jest ujemny między pierwiastkami $-2$ i $-\\frac23$. Ten przedział nie zawiera zera.\n\nOdpowiedź: równanie nie ma rozwiązań rzeczywistych dla $m\\in\\left(-2,-\\frac23\\right)$."
   },
   {
    "id": "PR-2002-05X-12-B",
@@ -555,7 +556,8 @@
     "$P(A\\cap B)=P(A)+P(B)-P(A\\cup B)\\ge P(A)+P(B)-1$.",
     "$P(A)-1=-P(A')$; podziel przez $P(B)\\gt0$."
    ],
-   "rozwiazanie": "$P(A|B)=\\frac{P(A\\cap B)}{P(B)}\\ge\\frac{P(B)-P(A')}{P(B)}=1-\\frac{P(A')}{P(B)}$."
+   "rozwiazanie": "$P(A|B)=\\frac{P(A\\cap B)}{P(B)}\\ge\\frac{P(B)-P(A')}{P(B)}=1-\\frac{P(A')}{P(B)}$.",
+   "opowiesc": "Mamy wykazać, że prawdopodobieństwo warunkowe $P(A\\,|\\,B)$ jest nie mniejsze od $1-\\frac{P(A')}{P(B)}$. Zapiszemy je z definicji i oszacujemy licznik z dołu. Pomoże nam rozbicie zdarzenia $B$ na część wspólną z $A$ i część wspólną z $A'$.\n\n---\n\nZ definicji\n$$P(A\\,|\\,B)=\\frac{P(A\\cap B)}{P(B)}.$$\n\n---\n\nZdarzenie $B$ jest sumą rozłącznych zdarzeń $A\\cap B$ i $A'\\cap B$, więc\n$$P(A\\cap B)=P(B)-P(A'\\cap B).$$\nZdarzenie $A'\\cap B$ zawiera się w $A'$, zatem $P(A'\\cap B)\\le P(A')$, a stąd\n$$P(A\\cap B)\\ge P(B)-P(A').$$\n\n---\n\nDzielimy przez dodatnie $P(B)$:\n$$\\begin{aligned}P(A\\,|\\,B)&\\ge\\frac{P(B)-P(A')}{P(B)}\\\\&=1-\\frac{P(A')}{P(B)},\\end{aligned}$$\nco należało wykazać.\n\n---\n\nNierówność mówi coś rozsądnego: jeśli $A$ jest bardzo prawdopodobne, czyli $P(A')$ jest małe, to także wiedząc, że zaszło $B$, nie spodziewamy się, że $A$ nagle stanie się mało prawdopodobne."
   },
   {
    "id": "PR-2002-05X-13-B",
@@ -605,7 +607,8 @@
     "$|P(A)P(B)|^2=(x_1-x_2)^2+(y_1-y_2)^2$.",
     "Okrąg: $(x-2)^2+y^2=4$; obraz środka to $(-2,2)$."
    ],
-   "rozwiazanie": "Środek $(2,0)\\mapsto(-2,2)$, promień $2$."
+   "rozwiazanie": "Środek $(2,0)\\mapsto(-2,2)$, promień $2$.",
+   "opowiesc": "Mamy sprawdzić, że przekształcenie zachowuje odległości, i znaleźć obraz okręgu. Pierwszą część załatwi wzór na odległość punktów. W drugiej wystarczy znaleźć obraz środka, bo izometria nie zmienia promienia.\n\n---\n\nDla punktów $A=(x_1,y_1)$ i $B=(x_2,y_2)$ obrazy to $(-x_1,y_1+2)$ i $(-x_2,y_2+2)$. Kwadrat ich odległości:\n$$(-x_2+x_1)^2+(y_2-y_1)^2=|AB|^2.$$\nPrzekształcenie zachowuje odległości, jest więc izometrią.\n\n---\n\nUzupełniamy równanie okręgu do pełnego kwadratu:\n$$\\begin{aligned}&x^2-4x+y^2=0\\\\&\\iff(x-2)^2+y^2=4.\\end{aligned}$$\nŚrodek to $(2,0)$, promień $2$.\n\n---\n\nObrazem środka jest punkt $(-2,2)$, a promień się nie zmienia.\n\nOdpowiedź: obrazem okręgu jest okrąg o równaniu $(x+2)^2+(y-2)^2=4$.\n\n---\n\nTo przekształcenie to symetria względem osi $Oy$ złożona z przesunięciem wzdłuż tej osi o $2$. Znów symetria z poślizgiem, tym razem w pionie."
   },
   {
    "id": "PR-2002-05X-14-B",
@@ -656,7 +659,8 @@
     "$-1=\\log_{\\frac13}3$, a $\\log_{\\frac13}$ jest malejąca.",
     "Dziedzina: $|x|\\gt2$."
    ],
-   "rozwiazanie": "$2\\lt|x|\\le5$, $y\\ne0$."
+   "rozwiazanie": "$2\\lt|x|\\le5$, $y\\ne0$.",
+   "opowiesc": "Mamy zaznaczyć zbiór punktów opisany warunkiem dla $x$ i warunkiem dla $y$ oraz znaleźć osie symetrii tej figury. Każdy warunek rozwiążemy osobno.\n\n---\n\nLogarytm jest określony dla $|x|-2\\gt0$. Podstawa $\\frac13$ jest mniejsza od $1$, więc przy przejściu do argumentów zmieniamy zwrot nierówności:\n$$\\begin{aligned}&\\log_{\\frac13}(|x|-2)\\ge-1\\\\&\\iff|x|-2\\le3.\\end{aligned}$$\nRazem z dziedziną otrzymujemy $2\\lt|x|\\le5$, czyli $x\\in[-5,-2)\\cup(2,5]$.\n\n---\n\nWarunek $|y|\\gt0$ oznacza $y\\ne0$.\n\n---\n\nFigura $F$ to dwa pionowe pasy: między prostymi $x=-5$ i $x=-2$ oraz między prostymi $x=2$ i $x=5$. Proste $x=\\pm5$ należą do figury, proste $x=\\pm2$ nie należą, a z obu pasów usuwamy punkty osi $Ox$.\n\nOba warunki zależą tylko od $|x|$ i $|y|$, więc figura jest symetryczna względem obu osi układu.\n\nOdpowiedź: osie symetrii figury $F$ to proste $x=0$ i $y=0$."
   },
   {
    "id": "PR-2002-05X-15-B",
@@ -707,7 +711,8 @@
     "$h=\\frac{128}{r^2}$.",
     "$P'(r)=4\\pi r-\\frac{256\\pi}{r^2}$."
    ],
-   "rozwiazanie": "$r^3=64$, $r=4$; $P'\\lt0$ na $(0,4)$, $P'\\gt0$ dla $r\\gt4$."
+   "rozwiazanie": "$r^3=64$, $r=4$; $P'\\lt0$ na $(0,4)$, $P'\\gt0$ dla $r\\gt4$.",
+   "opowiesc": "Mamy zapisać pole powierzchni całkowitej walca o objętości $128\\pi$ jako funkcję promienia i znaleźć walec o najmniejszym polu. Wysokość wyrazimy przez promień, a minimum znajdziemy za pomocą pochodnej.\n\n---\n\nZ warunku $\\pi r^2h=128\\pi$ mamy $h=\\frac{128}{r^2}$. Pole powierzchni całkowitej:\n$$P(r)=2\\pi r^2+2\\pi rh=2\\pi r^2+\\frac{256\\pi}r,$$\ndla $r\\gt0$.\n\n---\n\nPochodna:\n$$P'(r)=4\\pi r-\\frac{256\\pi}{r^2}=\\frac{4\\pi\\left(r^3-64\\right)}{r^2}.$$\nJest ujemna dla $r\\lt4$ i dodatnia dla $r\\gt4$, więc pole jest najmniejsze dla $r=4$.\n\n---\n\nOdpowiedź: $P(r)=2\\pi r^2+\\frac{256\\pi}r$ dla $r\\in(0,\\infty)$, a najmniejsze pole ma walec o promieniu $4$ cm.\n\nJego wysokość to $\\frac{128}{16}=8$ cm, czyli znów tyle, ile średnica. Przekrój osiowy najoszczędniejszego walca jest kwadratem, niezależnie od objętości."
   },
   {
    "id": "PR-2002-05X-16-B",
@@ -763,7 +768,8 @@
     "$g(x)=\\left|1-\\frac1x\\right|$; dla $x\\lt0$ jest $g(x)\\gt1$, a $f(x)\\lt\\frac12$.",
     "Dla $x\\ge1$: $f(x)\\ge1\\gt g(x)$; na $(0,1)$ $g$ maleje od $\\infty$ do $0$."
    ],
-   "rozwiazanie": "Jedyne przecięcie leży w przedziale $(0,1)$."
+   "rozwiazanie": "Jedyne przecięcie leży w przedziale $(0,1)$.",
+   "opowiesc": "Mamy naszkicować wykresy dwóch funkcji i ustalić, ile razy przecinają się one na lewo, a ile na prawo od osi $Oy$. Opiszemy kształt każdego wykresu, a potem porównamy wartości funkcji na kolejnych przedziałach. Okaże się, że liczbę rozwiązań można uzasadnić bez dokładnego rysunku.\n\n---\n\nWykres $f(x)=2^{x-1}$ to wykres $y=2^x$ przesunięty o $1$ w prawo. Funkcja jest rosnąca, $f(0)=\\frac12$, $f(1)=1$.\n\nPonieważ $\\frac{x-1}x=1-\\frac1x$, wykres funkcji $y=\\frac{x-1}x$ to hiperbola $y=-\\frac1x$ przesunięta o $1$ w górę. Wykres $g$ powstaje z niego przez odbicie względem osi $Ox$ części leżącej pod osią, czyli dla $x\\in(0,1)$.\n\n---\n\nDla $x\\lt0$ mamy $g(x)=1-\\frac1x\\gt1$, a $f(x)\\lt\\frac12$. Wykresy nie mają punktów wspólnych.\n\nDla $x\\in(0,1)$ funkcja $g(x)=\\frac1x-1$ maleje od nieskończoności do zera, a $f$ rośnie od $\\frac12$ do $1$. Wykresy przecinają się dokładnie raz.\n\nDla $x\\ge1$ mamy $g(x)=1-\\frac1x\\lt1\\le f(x)$. Punktów wspólnych nie ma.\n\n---\n\nOdpowiedź: równanie $f(x)=g(x)$ nie ma rozwiązań ujemnych i ma jedno rozwiązanie dodatnie.\n\nZadanie każe korzystać z rysunku, ale tu rysunek tylko potwierdza to, co wynika z porównania wartości. Tym lepiej dla rysunku."
   },
   {
    "id": "PR-2002-05X-17-B",
@@ -822,7 +828,8 @@
     "Wyłącz $\\sin x$: $\\sin x\\left(4\\cos x+\\frac1{\\cos x}-4\\right)=0$.",
     "$4\\cos^2x-4\\cos x+1=(2\\cos x-1)^2$."
    ],
-   "rozwiazanie": "Pięć rozwiązań; zdarzenie przeciwne: $\\left\\{\\frac\\pi3,\\frac{5\\pi}3\\right\\}$, $P=1-\\frac1{10}$."
+   "rozwiazanie": "Pięć rozwiązań; zdarzenie przeciwne: $\\left\\{\\frac\\pi3,\\frac{5\\pi}3\\right\\}$, $P=1-\\frac1{10}$.",
+   "opowiesc": "Mamy rozwiązać równanie trygonometryczne w przedziale $\\langle0,2\\pi\\rangle$, a potem z jego rozwiązań wylosować dwie liczby. Tangens zapiszemy jako iloraz i wyłączymy $\\sin x$ przed nawias. Prawdopodobieństwo obliczymy przez zdarzenie przeciwne.\n\n---\n\nTangens jest określony dla $\\cos x\\ne0$. Korzystając z tożsamości $2\\sin2x=4\\sin x\\cos x$, otrzymujemy\n$$\\sin x\\left(4\\cos x+\\frac1{\\cos x}-4\\right)=0.$$\n\n---\n\nJeśli $\\sin x=0$, to $x\\in\\{0,\\pi,2\\pi\\}$.\n\nJeśli zeruje się nawias, to po pomnożeniu przez $\\cos x$ mamy $4\\cos^2x-4\\cos x+1=0$, czyli $(2\\cos x-1)^2=0$. Stąd $\\cos x=\\frac12$, a więc $x=\\frac\\pi3$ lub $x=\\frac{5\\pi}3$.\n\nRozwiązaniami są $0$, $\\frac\\pi3$, $\\pi$, $\\frac{5\\pi}3$, $2\\pi$.\n\n---\n\nDwie liczby spośród pięciu wybieramy na $\\binom52=10$ sposobów. Wielokrotnościami $\\pi$ są $0$, $\\pi$ i $2\\pi$. Zdarzenie przeciwne, czyli wybór dwóch liczb, z których żadna nie jest wielokrotnością $\\pi$, zachodzi tylko dla pary $\\left\\{\\frac\\pi3,\\frac{5\\pi}3\\right\\}$. Zatem\n$$P=1-\\frac1{10}=\\frac9{10}.$$\n\nOdpowiedź: rozwiązania to $0$, $\\frac\\pi3$, $\\pi$, $\\frac{5\\pi}3$, $2\\pi$, a szukane prawdopodobieństwo wynosi $\\frac9{10}$.\n\n---\n\nLiczba $0$ też jest wielokrotnością $\\pi$, bo $0=0\\cdot\\pi$. Bez niej wynik byłby inny."
   },
   {
    "id": "PR-2002-05X-18-B",
@@ -873,7 +880,8 @@
     "Zbieżność: $3^{-x}\\lt1$, czyli $x\\gt0$. $0{,}(9)=1$.",
     "Suma: $\\frac1{3^x-1}$; podstaw $u=3^x-1\\gt0$."
    ],
-   "rozwiazanie": "$\\frac1u\\gt u\\iff u\\lt1\\iff3^x\\lt2$."
+   "rozwiazanie": "$\\frac1u\\gt u\\iff u\\lt1\\iff3^x\\lt2$.",
+   "opowiesc": "Mamy rozwiązać nierówność z sumą nieskończonego szeregu geometrycznego po lewej stronie i ułamkiem okresowym po prawej. Ustalimy, kiedy szereg jest zbieżny, obliczymy jego sumę i skorzystamy z tego, że $0{,}(9)=1$.\n\n---\n\nSzereg ma pierwszy wyraz i iloraz równe $\\frac1{3^x}$. Jest zbieżny, gdy $3^x\\gt1$, czyli dla $x\\gt0$. Jego suma:\n$$\\frac{\\frac1{3^x}}{1-\\frac1{3^x}}=\\frac1{3^x-1}.$$\n\n---\n\nPrawa strona to $3^x-1$. Oznaczmy $t=3^x-1$. Dla $x\\gt0$ mamy $t\\gt0$, a nierówność ma postać $\\frac1t\\gt t$, czyli $t^2\\lt1$ i $0\\lt t\\lt1$.\n\n---\n\nWracając do $x$: $1\\lt3^x\\lt2$, czyli $0\\lt x\\lt\\log_32$.\n\nOdpowiedź: $x\\in\\left(0,\\log_32\\right)$.\n\n---\n\nW wersji z dwójką górną granicą była liczba $1$, bo $2^1=2$. Przy trójce granica nie jest już całkowita i trzeba ją zapisać logarytmem."
   },
   {
    "id": "PR-2002-05X-19-B",
@@ -925,7 +933,8 @@
     "Boki $15-d$, $15$, $15+d$; kąt $120^\\circ$ naprzeciw najdłuższego.",
     "Stosunek pól kół to $\\left(\\frac Rr\\right)^2$."
    ],
-   "rozwiazanie": "$d=6$; $R=\\frac{21}{\\sqrt3}=7\\sqrt3$, $P=\\frac{135\\sqrt3}4$, $r=\\frac{3\\sqrt3}2$; $\\left(\\frac{14}3\\right)^2=\\frac{196}9$."
+   "rozwiazanie": "$d=6$; $R=\\frac{21}{\\sqrt3}=7\\sqrt3$, $P=\\frac{135\\sqrt3}4$, $r=\\frac{3\\sqrt3}2$; $\\left(\\frac{14}3\\right)^2=\\frac{196}9$.",
+   "opowiesc": "Mamy obliczyć stosunek pól kół opisanego i wpisanego w trójkąt z kątem $120^\\circ$, którego boki tworzą ciąg arytmetyczny o sumie $45$. Wyznaczymy boki, potem oba promienie, a stosunek pól to kwadrat stosunku promieni.\n\n---\n\nBoki to $15-d$, $15$, $15+d$, bo ich suma $3\\cdot15=45$. Kąt $120^\\circ$ leży naprzeciw najdłuższego boku. Z twierdzenia cosinusów:\n$$\\begin{aligned}(15+d)^2=\\ &(15-d)^2+225\\\\&+15(15-d).\\end{aligned}$$\nPo uporządkowaniu $75d=450$, czyli $d=6$. Boki mają długości $9$, $15$ i $21$.\n\n---\n\nPromień okręgu opisanego:\n$$R=\\frac{21}{2\\sin120^\\circ}=\\frac{21}{\\sqrt3}=7\\sqrt3.$$\nPole trójkąta to $\\frac12\\cdot9\\cdot15\\cdot\\frac{\\sqrt3}2=\\frac{135\\sqrt3}4$, a połowa obwodu $\\frac{45}2$, więc\n$$r=\\frac{135\\sqrt3}4\\cdot\\frac2{45}=\\frac{3\\sqrt3}2.$$\n\n---\n\nStosunek promieni to $\\frac{7\\sqrt3}{\\frac{3\\sqrt3}2}=\\frac{14}3$, a stosunek pól kół\n$$\\left(\\frac{14}3\\right)^2=\\frac{196}9.$$\n\nOdpowiedź: pole koła opisanego jest $\\frac{196}9$ razy większe od pola koła wpisanego.\n\n---\n\nTrójkąt $9$, $15$, $21$ to trójkąt $3$, $5$, $7$ powiększony trzykrotnie. Stosunek promieni nie zależy od skali, dlatego wyszło tyle samo, co dla trójkąta $6$, $10$, $14$."
   }
  ]
 }
