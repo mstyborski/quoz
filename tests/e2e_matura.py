@@ -340,6 +340,13 @@ with sync_playwright() as p:
     ok(pg.evaluate("SES.tr==='a'&&SES.path===0&&SES.list.every(t=>t.arkusz===S.settings.path.a[0])"), 'część ścieżki otwiera kolejne zadania arkusza w trybie arkusza')
     pg.click('#stop') if pg.locator('#stop').count() else None
     pg.evaluate("delete S.settings.path;save()")
+    # --- cel ucznia ---
+    pg.evaluate("go('start')"); pg.click('.hero [data-goal]'); pg.wait_for_selector('.sheet #gsv')
+    pg.click('[data-gl="PP"][data-gv="70"]'); pg.click('#gsv'); pg.wait_for_timeout(200)
+    ok(pg.evaluate("S.settings.goal&&S.settings.goal.PP===70") and 'Twój cel: 70%' in pg.inner_text('.hero') and pg.locator('.hero .rgoal').count() == 1, 'cel ucznia: zapis w ustawieniach, kreska na pierścieniu prognozy i opis drogi')
+    ok('Twój cel: 70%' in pg.inner_text('#tlc'), 'cel na osi czasu przy dniu matury')
+    pg.evaluate("go('ust')"); ok('podstawowy 70%' in pg.inner_text('main'), 'cel widoczny w Ustawieniach')
+    pg.evaluate("delete S.settings.goal;save()")
     pg.evaluate("go('cwicz')"); pg.fill('#tq', 'sinus'); pg.wait_for_timeout(200)
     ok(pg.locator('[data-tp="sinusow"]').count() == 1 and pg.locator('[data-wz]').count() >= 1, 'wyszukiwarka tematów znajduje „twierdzenie sinusów” i hasło we wzorach')
     pg.click('[data-tp="sinusow"]'); pg.wait_for_selector('#tc')
