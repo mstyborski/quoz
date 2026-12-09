@@ -454,6 +454,34 @@
     inp.addEventListener('input', draw); draw();
   };
 
+
+  // PR-2003-01X-21: przekrój osiowy stożka opisanego na kuli o promieniu 4; r² = 16H/(H − 8)
+  F['stozek-kula'] = el => {
+    const S = 5.5, X = x => 150 + x * S, Y = y => 182 - y * S;
+    const rr = H => Math.sqrt(16 * H / (H - 8)), V = H => Math.PI / 3 * 16 * H * H / (H - 8);
+    const G = slady({ x0: 9, x1: 30, y0: 500, y1: 1400, xt: [9, 16, 23, 30], yt: [500, 950, 1400], xl: 'H', yl: 'V' });
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 198" role="img" aria-label="Przekrój osiowy stożka opisanego na kuli o promieniu 4">
+      <polygon class="r-t" points=""/><circle cx="${X(0)}" cy="${Y(4)}" r="${4 * S}" class="r-arc"/><polygon class="r-o" points=""/>
+      <line class="r-h"/><line class="r-d" x1="${X(0)}" y1="${Y(4)}" x2="${X(0)}" y2="${Y(0)}"/><circle cx="${X(0)}" cy="${Y(4)}" r="3" class="r-pt"/>
+      <text class="r-l5" x="${X(0) + 4}" y="${Y(2) + 4}">4</text><text class="r-lh i"></text><text class="r-lr i"></text></svg>
+      <label class="rsl"><span>Przesuń suwak: wysokość <i>H</i> = <b class="r-hv"></b></span>
+      <input type="range" min="9" max="30" step="0.1" value="11" aria-label="wysokość stożka H"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const H = +inp.value, r = rr(H), pts = [[-r, 0], [r, 0], [0, H]].map(p => X(p[0]) + ',' + Y(p[1])).join(' ');
+      q('.r-t').setAttribute('points', pts); q('.r-o').setAttribute('points', pts);
+      const h = q('.r-h'); h.setAttribute('x1', X(0)); h.setAttribute('y1', Y(0)); h.setAttribute('x2', X(0)); h.setAttribute('y2', Y(H));
+      const tx = (c, x, y, s) => { const e = q(c); e.setAttribute('x', x); e.setAttribute('y', y); e.textContent = s };
+      tx('.r-lh', X(0) - 14, Y(H * 0.7) + 4, 'H'); tx('.r-lr', X(-r / 2), Y(0) + 13, 'r');
+      q('.r-hv').textContent = pl(H, 1);
+      q('.rout').innerHTML = `Promień podstawy <i>r</i> ≈ <b>${pl(r, 2)}</b>, objętość <i>V</i> ≈ <b>${pl(V(H), 1)}</b>`;
+      G.add(H, V(H));
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   window.QRuch = {
     F,
     // „@ruch nazwa” → miejsce na rysunek (przed parsowaniem Markdown)

@@ -47,7 +47,8 @@
     "Porównaj $f(3)$ z wartościami na końcach: $f(0)$ i $f(7)$."
    ],
    "rozwiazanie": "$f(3)=4$, $f(0)=-5$, $f(7)=-12$; $3\\in\\langle0;7\\rangle$, więc $f_{\\max}=4$, $f_{\\min}=-12$.",
-   "latwosc_est": 0.43
+   "latwosc_est": 0.43,
+   "opowiesc": "Mamy znaleźć najmniejszą i największą wartość funkcji kwadratowej na przedziale domkniętym. Takie wartości funkcja przyjmuje albo na końcach przedziału, albo w wierzchołku paraboli, jeśli leży on w tym przedziale. Wystarczy więc obliczyć trzy liczby i je porównać.\n\n---\n\nFunkcja $f(x)=(x-1)(5-x)$ ma miejsca zerowe $1$ i $5$, a współczynnik przy $x^2$ jest ujemny, więc parabola ma ramiona skierowane w dół. Wierzchołek leży w połowie między miejscami zerowymi, czyli dla $x=3$, i ten punkt należy do przedziału $\\langle0;7\\rangle$.\n\n---\n\nObliczamy wartości:\n$$f(3)=2\\cdot2=4,$$\n$$f(0)=(-1)\\cdot5=-5,$$\n$$f(7)=6\\cdot(-2)=-12.$$\n\n---\n\nOdpowiedź: największa wartość funkcji w przedziale $\\langle0;7\\rangle$ jest równa $4$, a najmniejsza $-12$.\n\nNajmniejsza wartość przypadła na prawy koniec, bo $7$ leży dalej od wierzchołka niż $0$. Przy paraboli o ramionach skierowanych w dół najmniejszą wartość przyjmuje ten koniec przedziału, który leży dalej od osi symetrii."
   },
   {
    "id": "PR-2003-01X-12",
@@ -89,7 +90,8 @@
     "Osobno rozpatrz $a=1$ i $a=-1$."
    ],
    "rozwiazanie": "$(a-1)(a+1)x=a+1$. $a=1$: $0=2$; $a=-1$: $0=0$; w pozostałych przypadkach $x=\\frac1{a-1}$.",
-   "latwosc_est": 0.31
+   "latwosc_est": 0.31,
+   "opowiesc": "Mamy zbadać, ile rozwiązań ma równanie liniowe z parametrem. Przeniesiemy wyrazy z $x$ na jedną stronę i zapiszemy równanie w postaci $A\\cdot x=B$. Liczba rozwiązań zależy wtedy od tego, czy współczynnik $A$ jest zerem, a jeśli tak, to czy zerem jest także $B$.\n\n---\n\nPo przeniesieniu wyrazów otrzymujemy\n$$\\left(a^2-1\\right)x=a+1,$$\nczyli\n$$(a-1)(a+1)\\,x=a+1.$$\n\n---\n\nDla $a=1$ równanie ma postać $0\\cdot x=2$ i nie ma rozwiązań.\n\nDla $a=-1$ równanie ma postać $0\\cdot x=0$ i spełnia je każda liczba rzeczywista.\n\nDla pozostałych $a$ współczynnik przy $x$ jest różny od zera i możemy przez niego podzielić. Jedynym rozwiązaniem jest $x=\\frac1{a-1}$.\n\n---\n\nOdpowiedź: dla $a=1$ równanie nie ma rozwiązań, dla $a=-1$ ma nieskończenie wiele rozwiązań, a dla $a\\ne\\pm1$ ma dokładnie jedno rozwiązanie.\n\n---\n\nCzynnik $a+1$ występuje po obu stronach i kusi, żeby go skrócić od razu. Kto to zrobi, nie zauważy przypadku $a=-1$, czyli najciekawszej części zadania."
   },
   {
    "id": "PR-2003-01X-13",
@@ -134,7 +136,8 @@
     "$\\frac{x^2-4}{x-2}=x+2$ dla $x\\ne2$."
    ],
    "rozwiazanie": "$a=-4$, $\\lim\\limits_{x\\to2}(x+2)=4=g(2)=b$.",
-   "latwosc_est": 0.4
+   "latwosc_est": 0.4,
+   "opowiesc": "Mamy dobrać parametry tak, aby funkcja była ciągła w punkcie $x=2$. Ciągłość oznacza, że granica funkcji w tym punkcie istnieje, jest skończona i jest równa wartości $g(2)=b$. Najpierw zapewnimy skończoną granicę, potem ją obliczymy.\n\n---\n\nGdy $x$ zbliża się do $2$, mianownik $x-2$ dąży do zera. Gdyby licznik dążył do liczby różnej od zera, ułamek rósłby nieograniczenie co do wartości bezwzględnej. Licznik musi więc zerować się w punkcie $2$:\n$$4+a=0,\\qquad a=-4.$$\n\n---\n\nDla $a=-4$ licznik rozkłada się na czynniki i dla $x\\ne2$ możemy skrócić ułamek:\n$$\\frac{x^2-4}{x-2}=\\frac{(x-2)(x+2)}{x-2}=x+2.$$\nStąd\n$$\\lim_{x\\to2}g(x)=\\lim_{x\\to2}(x+2)=4.$$\n\n---\n\nWarunek ciągłości wymaga, aby $g(2)=b$ było równe tej granicy, czyli $b=4$.\n\nOdpowiedź: funkcja $g$ jest ciągła w punkcie $x=2$ dla $a=-4$ i $b=4$.\n\n---\n\nWykres funkcji $\\frac{x^2-4}{x-2}$ to prosta $y=x+2$ z jednym wyjętym punktem $(2,4)$. Parametr $b$ służy tylko do tego, żeby tę dziurkę zalepić."
   },
   {
    "id": "PR-2003-01X-14",
@@ -181,7 +184,8 @@
     "Oblicz $a_{n+1}-a_n$ – jeśli nie zależy od $n$, ciąg jest arytmetyczny."
    ],
    "rozwiazanie": "$S_{n+1}-S_n=2n+4$, więc $a_n=2n+2$ (również $a_1=S_1=4$); $a_{n+1}-a_n=2$.",
-   "latwosc_est": 0.35
+   "latwosc_est": 0.35,
+   "opowiesc": "Mamy wyznaczyć ogólny wyraz ciągu, znając wzór na sumę jego początkowych wyrazów, a potem wykazać, że ciąg jest arytmetyczny. Zauważymy, że $n$-ty wyraz to różnica dwóch kolejnych sum. Osobno sprawdzimy pierwszy wyraz, bo dla niego nie ma sumy poprzedniej.\n\n---\n\nPierwszy wyraz jest równy pierwszej sumie: $a_1=S_1=1+3=4$.\n\n---\n\nDla $n\\ge2$ mamy $a_n=S_n-S_{n-1}$:\n$$\\begin{aligned}a_n&=n^2+3n-(n-1)^2-3(n-1)\\\\&=2n+2.\\end{aligned}$$\nDla $n=1$ ten wzór daje $4$, czyli właśnie $a_1$. Zatem $a_n=2n+2$ dla każdego $n\\ge1$.\n\n---\n\nRóżnica dwóch kolejnych wyrazów\n$$a_{n+1}-a_n=(2n+4)-(2n+2)=2$$\nnie zależy od $n$, więc ciąg $(a_n)$ jest arytmetyczny o różnicy $2$, co należało wykazać.\n\nOdpowiedź: $a_n=2n+2$.\n\n---\n\nSprawdzenie pierwszego wyrazu nie jest formalnością. Gdyby suma była dana wzorem $S_n=n^2+3n+1$, różnice dawałyby ten sam wzór $2n+2$ dla $n\\ge2$, ale $a_1$ byłoby równe $5$ i ciąg przestałby być arytmetyczny."
   },
   {
    "id": "PR-2003-01X-15",
@@ -228,7 +232,8 @@
     "$0+1+\\ldots+18=171=19\\cdot9$."
    ],
    "rozwiazanie": "$a_1^{19}q^{171}=(a_1q^9)^{19}=a_{10}^{19}=10^{19}$.",
-   "latwosc_est": 0.39
+   "latwosc_est": 0.39,
+   "opowiesc": "Mamy obliczyć iloczyn dziewiętnastu początkowych wyrazów ciągu geometrycznego, znając tylko jego dziesiąty wyraz. Wygląda to na zbyt mało danych, ale dziesiąty wyraz stoi dokładnie pośrodku tych dziewiętnastu. Zapiszemy iloczyn przez $a_1$ i $q$ i zobaczymy, że daje się on wyrazić przez samo $a_{10}$.\n\n---\n\nWyrazy ciągu to $a_1,\\ a_1q,\\ a_1q^2,\\ \\ldots,\\ a_1q^{18}$. Ich iloczyn jest równy\n$$a_1^{19}\\,q^{0+1+2+\\ldots+18}=a_1^{19}\\,q^{171},$$\nbo suma liczb od $0$ do $18$ wynosi $\\frac{18\\cdot19}2=171$.\n\n---\n\nPonieważ $171=19\\cdot9$, iloczyn możemy zapisać jako\n$$a_1^{19}q^{171}=\\left(a_1q^9\\right)^{19}=a_{10}^{19}.$$\n\nOdpowiedź: iloczyn dziewiętnastu początkowych wyrazów ciągu jest równy $10^{19}$.\n\n---\n\nTo samo widać bez rachunków: wyrazy położone symetrycznie względem środka mają iloczyn $a_k\\cdot a_{20-k}=a_{10}^2$. Dziewiętnaście czynników łączy się w dziewięć takich par i zostaje sam środek. Ciąg zdradza swój iloczyn jednym wyrazem."
   },
   {
    "id": "PR-2003-01X-16",
@@ -270,7 +275,8 @@
     "$\\binom54\\cdot\\frac5{6^5}+\\frac1{6^5}$."
    ],
    "rozwiazanie": "$\\frac{25+1}{7776}=\\frac{13}{3888}$.",
-   "latwosc_est": 0.4
+   "latwosc_est": 0.4,
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że w pięciu rzutach kostką jedynka wypadnie co najmniej cztery razy. Zdarzenie to rozpada się na dwa przypadki: dokładnie cztery jedynki albo pięć jedynek. Policzymy wyniki sprzyjające w każdym z nich i podzielimy przez liczbę wszystkich wyników.\n\n---\n\nWynikiem doświadczenia jest ciąg pięciu liczb od $1$ do $6$, więc wszystkich wyników jest\n$$6^5=7776.$$\n\n---\n\nDokładnie cztery jedynki: wybieramy rzut, w którym jedynka nie wypadnie, na $5$ sposobów, a w tym rzucie może wypaść jedna z pięciu pozostałych liczb. Daje to $5\\cdot5=25$ wyników.\n\nPięć jedynek: jeden wynik.\n\n---\n\nOdpowiedź: szukane prawdopodobieństwo jest równe\n$$\\frac{25+1}{7776}=\\frac{13}{3888}.$$\n\n---\n\nTo mniej niż trzy tysięczne. Gdyby komuś przy planszówce cztery razy na pięć wypadła jedynka, ma prawo czuć się wyjątkowo, choć raczej nie wyjątkowo szczęśliwie."
   },
   {
    "id": "PR-2003-01X-17",
@@ -320,7 +326,8 @@
     "$81+(y+2)^2+16+(y-2)^2=169+16$."
    ],
    "rozwiazanie": "$2y^2+105=185\\iff y^2=40$, $y=\\pm2\\sqrt{10}$.",
-   "latwosc_est": 0.34
+   "latwosc_est": 0.34,
+   "opowiesc": "Mamy znaleźć na osi $Oy$ punkt $C$, z którego odcinek $AB$ widać pod kątem prostym. Warunek kąta prostego zapiszemy za pomocą iloczynu skalarnego wektorów $\\overrightarrow{CA}$ i $\\overrightarrow{CB}$: dla wektorów prostopadłych jest on równy zeru. Otrzymamy równanie z jedną niewiadomą, drugą współrzędną punktu $C$.\n\n---\n\nNiech $C=(0,y)$. Wtedy\n$$\\overrightarrow{CA}=[-9,\\,-2-y],$$ $$\\overrightarrow{CB}=[4,\\,2-y].$$\n\n---\n\nIloczyn skalarny tych wektorów jest równy\n$$\\begin{aligned}&-36+(-2-y)(2-y)\\\\&\\quad=-36+y^2-4=y^2-40.\\end{aligned}$$\nKąt $ACB$ jest prosty, gdy $y^2=40$, czyli $y=2\\sqrt{10}$ lub $y=-2\\sqrt{10}$.\n\n---\n\nOdpowiedź: $C=\\left(0,2\\sqrt{10}\\right)$ lub $C=\\left(0,-2\\sqrt{10}\\right)$.\n\n---\n\nTen sam wynik daje twierdzenie Talesa: wszystkie punkty, z których odcinek $AB$ widać pod kątem prostym, leżą na okręgu o średnicy $AB$. Okrąg ten przecina oś $Oy$ w dwóch punktach i to są właśnie nasze rozwiązania."
   },
   {
    "id": "PR-2003-01X-18",
@@ -359,7 +366,8 @@
     "Rozpatrz trójkąt o bokach $\\frac{a\\sqrt3}2$, $\\frac{a\\sqrt3}2$ i krawędzi $a$."
    ],
    "rozwiazanie": "$a^2=2\\cdot\\frac34a^2(1-\\cos\\alpha)\\Rightarrow\\cos\\alpha=\\frac13$.",
-   "latwosc_est": 0.29
+   "latwosc_est": 0.29,
+   "opowiesc": "Mamy obliczyć cosinus kąta między dwiema przekątnymi sześcianu. Przekątne sześcianu przecinają się w jego środku i dzielą się nawzajem na połowy. Wybierzemy dwie przekątne wychodzące z sąsiednich wierzchołków, na przykład $AG$ i $BH$, gdzie $ABCD$ jest dolną podstawą, a $EFGH$ górną, przy czym $E$ leży nad $A$, $F$ nad $B$ i tak dalej. Kąt między nimi znajdziemy w trójkącie, którego wierzchołkami są $A$, $B$ i środek sześcianu $S$.\n\n---\n\nPrzekątna sześcianu o krawędzi $a$ ma długość $a\\sqrt3$, więc $|SA|=|SB|=\\frac{a\\sqrt3}2$. Trzeci bok trójkąta to krawędź $|AB|=a$. Na rysunku zaznaczamy kąt $ASB$ przy środku sześcianu.\n\n---\n\nZ twierdzenia cosinusów dla kąta $\\alpha=\\sphericalangle ASB$:\n$$a^2=2\\cdot\\frac34a^2-2\\cdot\\frac34a^2\\cos\\alpha.$$\nPo podzieleniu przez $a^2$ otrzymujemy $1=\\frac32(1-\\cos\\alpha)$, czyli $\\cos\\alpha=\\frac13$.\n\n---\n\nOdpowiedź: cosinus kąta ostrego między przekątnymi sześcianu jest równy $\\frac13$.\n\nKąt przyległy, na przykład $\\sphericalangle BSG$, ma cosinus $-\\frac13$. Jako kąt między prostymi przyjmuje się zwykle kąt ostry. Kąt ostry ma około $70{,}5^\\circ$, a przyległy około $109{,}5^\\circ$. Ten drugi znają chemicy: pod takim kątem rozchodzą się wiązania w cząsteczce metanu, bo atomy wodoru można umieścić w czterech wierzchołkach sześcianu, z których żadne dwa nie leżą na jednej krawędzi, a atom węgla w jego środku."
   },
   {
    "id": "PR-2003-01X-19",
@@ -402,7 +410,8 @@
     "Przekątna jest przeciwprostokątną trójkąta o przyprostokątnych $h$ i $\\frac{a+b}2$."
    ],
    "rozwiazanie": "$h^2+5^2=41\\Rightarrow h=4$; $P=\\frac{a+b}2\\cdot h=5\\cdot4=20$.",
-   "latwosc_est": 0.35
+   "latwosc_est": 0.35,
+   "opowiesc": "Mamy obliczyć pole trapezu równoramiennego opisanego na okręgu, znając jego obwód i długość przekątnej. Warunek opisania na okręgu powie nam, ile wynosi suma podstaw. Potem rzut przekątnej na podstawę i twierdzenie Pitagorasa dadzą wysokość.\n\n---\n\nCzworokąt jest opisany na okręgu wtedy i tylko wtedy, gdy sumy długości jego przeciwległych boków są równe. Oznaczmy podstawy przez $a$ i $b$, a ramię przez $c$. Wtedy $a+b=2c$, a z obwodu $a+b+2c=20$ wynika, że $a+b=10$ i $c=5$.\n\n---\n\nW trapezie równoramiennym rzut przekątnej na dłuższą podstawę ma długość równą połowie sumy podstaw, czyli $\\frac{a+b}2=5$. Przekątna, ten rzut i wysokość tworzą trójkąt prostokątny:\n$$h^2+5^2=41,\\qquad h=4.$$\n\n---\n\nPole trapezu:\n$$P=\\frac{a+b}2\\cdot h=5\\cdot4=20.$$\n\nOdpowiedź: pole trapezu jest równe $20\\ \\text{cm}^2$.\n\n---\n\nNie znamy długości żadnej z podstaw i nie musimy ich znać. Zadanie nagradza tych, którzy nie rzucają się od razu na układ równań."
   },
   {
    "id": "PR-2003-01X-20",
@@ -458,7 +467,8 @@
     "Równanie $x^2-kx+5k-4=0$ musi mieć dwa różne pierwiastki większe od $5$: $\\Delta\\gt0$, $\\frac k2\\gt5$, $f(5)\\gt0$."
    ],
    "rozwiazanie": "$\\Delta=k^2-20k+16$, $f(5)=21\\gt0$ zawsze, $k\\gt10$. Część wspólna: $k\\gt10+2\\sqrt{21}$.",
-   "latwosc_est": 0.45
+   "latwosc_est": 0.45,
+   "opowiesc": "Mamy wyznaczyć wartości parametru $k$, dla których równanie logarytmiczne ma dwa różne pierwiastki. Najpierw ustalimy dziedzinę, potem zamienimy różnicę logarytmów na logarytm ilorazu i przejdziemy do równania kwadratowego. Ostatecznie będziemy potrzebować dwóch różnych pierwiastków tego równania, oba większe od $5$.\n\n---\n\nFunkcja $h$ jest określona, gdy $x^2-4\\gt0$ i $x-5\\gt0$. Drugi warunek pociąga za sobą pierwszy, więc dziedziną jest przedział $(5,\\infty)$. Logarytm $\\log_2k$ istnieje dla $k\\gt0$.\n\n---\n\nDla $x\\gt5$ i $k\\gt0$ równanie przyjmuje postać\n$$\\log_2\\frac{x^2-4}{x-5}=\\log_2k.$$\nFunkcja logarytmiczna jest różnowartościowa, więc równanie jest równoważne warunkowi $x^2-4=k(x-5)$, czyli\n$$x^2-kx+5k-4=0.$$\n\n---\n\nTrójmian $f(x)=x^2-kx+5k-4$ ma mieć dwa różne pierwiastki większe od $5$. Zapisujemy trzy warunki.\n\nWyróżnik dodatni: $\\Delta=k^2-20k+16\\gt0$, czyli $k\\lt10-2\\sqrt{21}$ lub $k\\gt10+2\\sqrt{21}$.\n\nLiczba $5$ leży poza przedziałem między pierwiastkami: $f(5)=21\\gt0$, co zachodzi dla każdego $k$.\n\nWierzchołek leży na prawo od $5$: $\\frac k2\\gt5$, czyli $k\\gt10$.\n\n---\n\nCzęść wspólna warunków, razem z $k\\gt0$, to $k\\gt10+2\\sqrt{21}$.\n\nOdpowiedź: równanie ma dwa różne pierwiastki dla $k\\in\\left(10+2\\sqrt{21},\\infty\\right)$.\n\n---\n\nZadanie było warte dziesięć punktów i zasłużyło na nie dziedziną, równoważnością przekształceń i położeniem pierwiastków. Każdy z tych etapów to inna pułapka, a wartość $f(5)=21$ jest jedynym miejscem, w którym autorzy dali chwilę wytchnienia."
   },
   {
    "id": "PR-2003-01X-21",
@@ -521,7 +531,8 @@
     "$V(H)=\\frac{16\\pi}3\\cdot\\frac{H^2}{H-8}$ dla $H\\gt8$; zbadaj znak pochodnej."
    ],
    "rozwiazanie": "$V'\\lt0$ na $(8,16)$, $V'\\gt0$ na $(16,\\infty)$; $V(16)=\\frac{16\\pi}3\\cdot32=\\frac{512\\pi}3$, $r^2=32$.",
-   "latwosc_est": 0.35
+   "latwosc_est": 0.35,
+   "opowiesc": "@ruch stozek-kula\n\nPrzesuńmy suwak. Niski stożek musi być bardzo szeroki, żeby kula się w nim zmieściła. Wysoki jest smukły, ale za to długi. W obu skrajnościach objętość rośnie, więc gdzieś pośrodku czeka stożek najmniejszy.\n\n---\n\nMamy znaleźć stożek opisany na kuli o promieniu $4$, który ma najmniejszą objętość. Wyrazimy promień podstawy $r$ przez wysokość $H$, korzystając z przekroju osiowego, zapiszemy objętość jako funkcję jednej zmiennej i znajdziemy jej minimum za pomocą pochodnej.\n\n---\n\nPrzekrój osiowy to trójkąt równoramienny z okręgiem wpisanym o promieniu $R=4$. Środek okręgu leży na wysokości $4$ nad podstawą, czyli w odległości $H-4$ od wierzchołka stożka. Promień poprowadzony do punktu styczności z tworzącą jest do niej prostopadły. Trójkąt utworzony przez wierzchołek, środek okręgu i ten punkt styczności jest więc podobny do trójkąta utworzonego przez wierzchołek, środek podstawy i koniec promienia podstawy:\n$$\\frac{4}{H-4}=\\frac{r}{\\sqrt{r^2+H^2}}.$$\n\n---\n\nPo podniesieniu do kwadratu i uporządkowaniu otrzymujemy\n$$16H^2=r^2H(H-8),$$\nczyli\n$$r^2=\\frac{16H}{H-8},\\qquad H\\gt8.$$\nWarunek $H\\gt8$ ma prosty sens: stożek musi być wyższy niż średnica kuli.\n\n---\n\nObjętość jako funkcja wysokości:\n$$V(H)=\\frac13\\pi r^2H=\\frac{16\\pi}3\\cdot\\frac{H^2}{H-8}.$$\nPochodna:\n$$V'(H)=\\frac{16\\pi}3\\cdot\\frac{H(H-16)}{(H-8)^2}.$$\nNa przedziale $(8,16)$ pochodna jest ujemna, a dla $H\\gt16$ dodatnia, więc najmniejsza objętość odpowiada wysokości $H=16$.\n\n---\n\nDla $H=16$ mamy $r^2=\\frac{16\\cdot16}8=32$, czyli $r=4\\sqrt2$, oraz\n$$V=\\frac{16\\pi}3\\cdot\\frac{256}8=\\frac{512\\pi}3.$$\n\nOdpowiedź: najmniejszą objętość ma stożek o wysokości $16$ cm i promieniu podstawy $4\\sqrt2$ cm. Jego objętość wynosi $\\frac{512\\pi}3\\ \\text{cm}^3$.\n\n---\n\nNajoszczędniejszy stożek ma wysokość równą czterem promieniom kuli, a jego objętość jest dokładnie dwa razy większa od objętości kuli, równej $\\frac{256\\pi}3$. Taka okrągła proporcja rzadko trafia się przypadkiem."
   },
   {
    "id": "PR-2003-01X-11-B",
