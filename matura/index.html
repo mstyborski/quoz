@@ -45,6 +45,17 @@ h2{font-size:1.15em;margin:0 0 8px} h3{font-size:1em;margin:12px 0 6px}
 .lvls{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .lvl{border-radius:999px;padding:4px 10px;font-size:.8em;border:1.5px solid var(--line);color:var(--mut)}
 .lvl.got{color:#fff;border-color:transparent} .hero .lvl:not(.got){color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.45)}
+/* wykres w tle karty powitalnej na Starcie: tylko skórki gładkie */
+.hmat{display:none}
+:is([data-theme=morze],[data-theme=piasek],[data-theme=daltonizm],[data-theme=noc]) .hero.hm{position:relative;overflow:hidden}
+:is([data-theme=morze],[data-theme=piasek],[data-theme=daltonizm],[data-theme=noc]) .hero.hm>:not(.hmat){position:relative;z-index:1}
+:is([data-theme=morze],[data-theme=piasek],[data-theme=daltonizm],[data-theme=noc]) .hmat{display:block;position:absolute;right:-8px;top:-6px;width:min(400px,82%);height:auto;pointer-events:none;opacity:.9}
+.hmat .hc{fill:none;stroke:#cdeef4;stroke-width:2.6;stroke-linecap:round;stroke-opacity:.5}
+[data-theme=piasek] .hmat .hc{stroke:#f6dcb8}[data-theme=daltonizm] .hmat .hc{stroke:#a8d8f3}[data-theme=noc] .hmat .hc{stroke:#7fd3e2;stroke-opacity:.42}
+.hmat .hf{font:italic 15px "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;fill:#fff;fill-opacity:.42}
+.hmat.anim .hc{stroke-dasharray:1;animation:hmd 2.6s ease-out both}.hmat.anim circle,.hmat.anim .hf{animation:hmf 1.2s 2s ease-out both}
+@media (max-width:560px){:is([data-theme=morze],[data-theme=piasek],[data-theme=daltonizm],[data-theme=noc]) .hmat{top:176px;right:-14px;width:108%;opacity:.75}}
+@keyframes hmd{from{stroke-dashoffset:1}}@keyframes hmf{from{opacity:0}}
 .bar{height:12px;background:var(--acc2);border-radius:99px;overflow:hidden;position:relative}
 .bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .6s}
 .bar .tk{position:absolute;top:-3px;width:2px;height:18px;background:var(--ink);opacity:.35}
@@ -672,11 +683,27 @@ function selShare(){let s=0,m=0;TASKS.forEach(t=>{const a=lastScore(t.id);if(!a|
 function tmrTick(){const el=document.getElementById('tmr');if(!el||!SES||!SES.lim)return;const left=Math.ceil((SES.lim*1000-(Date.now()-SES.t0))/60000);el.textContent=left>0?'⏱ zostało '+hm(left):'⏱ czas minął, dokończ spokojnie'}
 setInterval(tmrTick,15000);
 // ---------- widoki ----------
+// delikatny wykres w tle karty powitalnej (skórki gładkie); funkcja zmienia się codziennie
+const HMAT=[
+ {f:'y = sin x',sx:6/Math.PI,sy:3,a:-1.6,b:12.5,g:x=>Math.sin(x),pt:[[0,0],[Math.PI/2,1],[Math.PI,0],[1.5*Math.PI,-1]],lx:[11.6,-2.3]},
+ {f:'y = ½(x − 5)² − 2',sx:1,sy:1,a:0.6,b:9.4,g:x=>(x-5)**2/2-2,pt:[[3,0],[5,-2],[7,0]],lx:[9.4,6.9]},
+ {f:'y = x³ − 3x',sx:2,sy:1,a:-1.9,b:2.25,g:x=>x**3-3*x,pt:[[-1,2],[0,0],[1,-2],[Math.sqrt(3),0]],lx:[4.6,-2.9]},
+ {f:'y = 2ˣ',sx:1,sy:1,a:-3.5,b:2.65,g:x=>2**x,pt:[[0,1],[1,2],[2,4]],lx:[2.4,5.2]},
+ {f:'y = 4 / x',sx:1,sy:1,a:0.62,b:12.5,g:x=>4/x,pt:[[1,4],[2,2],[4,1]],lx:[8.6,1.5],neg:1},
+ {f:'y = log₂ x',sx:1,sy:1,a:0.012,b:12.5,g:x=>Math.log2(x),pt:[[1,0],[2,1],[4,2],[8,3]],lx:[8.9,4.1]}];
+let hmatShown=false;
+function heroMat(){const k=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%HMAT.length,F=HMAT[k],U=20,O=[70,130];
+ const X=x=>O[0]+x*F.sx*U,Y=y=>O[1]-y*F.sy*U;
+ const seg=(a,b)=>{let d='';for(let i=0;i<=160;i++){const x=a+(b-a)*i/160,y=F.g(x),py=Y(y);if(py<-30||py>230){d+=' ';continue}d+=(d.trim()&&!d.endsWith(' ')?'L':'M')+X(x).toFixed(1)+' '+py.toFixed(1)}return d.replace(/ +/g,' ').trim()};
+ let d=seg(F.a,F.b);if(F.neg)d+=' '+seg(-3.5,-0.62);
+ const cs=['--lv1','--lv2','--lv3','--lv4'];
+ const anim=!hmatShown&&!S.settings.calm&&!matchMedia('(prefers-reduced-motion: reduce)').matches;hmatShown=true;
+ return `<svg class="hmat${anim?' anim':''}" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><defs><pattern id="hmk" width="20" height="20" patternUnits="userSpaceOnUse" x="10" y="10"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".09"/></pattern></defs><rect width="320" height="200" fill="url(#hmk)"/><path d="M0 130H320M70 0V200" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><path d="M316 126l4 4-4 4M66 4l4-4 4 4" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><path class="hc" pathLength="1" d="${d}"/>${F.pt.map((p,i)=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4" fill="var(${cs[i%4]})" fill-opacity=".75"/>`).join('')}<text class="hf" x="${Math.min(312,X(F.lx[0])).toFixed(1)}" y="${Y(F.lx[1]).toFixed(1)}" text-anchor="end">${F.f}</text></svg>`}
 // skórki z „Minutą oddechu” na Starcie (dźwięk i kolory dobiera ../quoz-misa.js)
 const ODD=['misa','alhambra','japonia'];
 function vStart(){ensurePool();const f=forecast(),st=streak(),s=S.settings;const lv=f.ready?LEVELS.filter(L=>f.pct>=L.p).length:0;const nxt=LEVELS[lv];
  const pd=poolDone(),pn=S.pool.ids.length;const due=new Date((S.pool?S.pool.lesson:S.lesson)+'T12:00');const left=Math.max(0,Math.ceil((due-new Date())/864e5));
- let h=`<div class="card hero"><div class="row"><div class="ring" style="color:#fff">${ringSVG(f.ready?f.pct:0)}<div class="c">${f.ready?`<span class="v">${f.pct}%</span><span style="font-size:.75em">prognoza ${LVL()}</span>`:`<span class="v">?</span><span style="font-size:.75em;padding:0 22px">zrób jeszcze ${3-f.n} ${3-f.n===1?'zadanie':'zadania'}, a pokażę prognozę</span>`}</div></div>
+ let h=`<div class="card hero hm">${heroMat()}<div class="row"><div class="ring" style="color:#fff">${ringSVG(f.ready?f.pct:0)}<div class="c">${f.ready?`<span class="v">${f.pct}%</span><span style="font-size:.75em">prognoza ${LVL()}</span>`:`<span class="v">?</span><span style="font-size:.75em;padding:0 22px">zrób jeszcze ${3-f.n} ${3-f.n===1?'zadanie':'zadania'}, a pokażę prognozę</span>`}</div></div>
  <div style="flex:1;min-width:200px"><h2>Cześć, ${esc(S.name)}!</h2><div class="motto">Nie zadania, a wyzwania!</div>${ODD.includes(s.theme)&&window.QMisa?'<button class="qm-start" onclick="QMisa.breathe()">◎ Minuta oddechu</button>':''}${s.countdown?`<div class="mut">Do matury z matematyki: <b>${days()} dni</b> (5 maja 2027, 9:00)</div>`:''}
  <div class="lvls">${LEVELS.map((L,i)=>`<span class="lvl ${i<lv?'got':''}" style="${i<lv?`background:var(--${L.k})`:''}">${L.p}% · ${L.n}</span>`).join('')}</div>
  <div class="mut" style="margin-top:8px">${!f.ready?'Prognoza pojawi się po trzech zadaniach.':nxt?`Do poziomu <b>„${nxt.n}”</b> brakuje ok. <b>${Math.max(1,Math.ceil((nxt.p-f.pct)/2))} pkt</b> na arkuszu.`:'Wszystkie poziomy zdobyte. Teraz najwięcej dadzą Ci spokojne powtórki.'} ${f.lo!=null?`Prawdopodobny zakres: <b>${f.lo}–${f.hi}%</b> <button class="lnk" data-met="prognoza">dlaczego zakres?</button>`:`Pewność prognozy: ${f.conf}.`}${f.ready&&selShare()>=.25?`<br>Część wyników pochodzi z zadań wybranych samodzielnie. Liczą się one słabiej, dlatego zakres jest szerszy. Najpewniejszy obraz da próba generalna, czyli cały arkusz po kolei.`:''}</div></div></div></div>`;
