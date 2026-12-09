@@ -197,6 +197,10 @@ details{margin-top:8px} details.przypis{margin:10px 0;padding:8px 12px;border-le
 .tln .tset{display:inline-block;margin:4px 4px 0 0}.tln .tc.lnk{margin:0;border:1px solid var(--acc);padding:1px 9px;text-decoration:none;background:none;cursor:pointer;font:inherit;font-size:.82em;color:var(--acc);border-color:var(--acc)}
 .tln .when{font-size:.8em;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
 .tln .tc{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:.82em;margin:4px 4px 0 0}.tln .tc.w{border-color:var(--warn);color:var(--warn)}.tln .tc.r{border-color:var(--no);color:var(--no)}.tln .tc.g{border-color:var(--ok);color:var(--ok)}
+.nowc{border-left:5px solid var(--acc)}.nowc .nowhi{font-weight:700;margin-bottom:8px}.nowc .nowlb{font-size:.76em;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--acc)}
+.nowc h2{margin:2px 0;font-size:1.3em;line-height:1.25}.nowc .nowwhy{margin:8px 0 12px}.nowc>.row{align-items:center;gap:10px}.nowc>.row .btn:not(.sec){padding:12px 28px;font-size:1.05em}
+.nowmore{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.nmi{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}.nmi .btn{flex:none;padding:6px 14px;margin:0}
+.tln .ev.mtg:before{border-radius:3px;background:var(--acc2,var(--card))}
 .steps{counter-reset:s;list-style:none;padding:0;margin:6px 0 0}.steps li{counter-increment:s;padding:8px 0 8px 36px;position:relative;border-top:1px solid var(--line)}.steps li:first-child{border-top:0}
 .steps li:before{content:counter(s);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--acc2);color:var(--acc);font-weight:700;text-align:center;line-height:26px}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}.kpi div{background:var(--acc2);border-radius:12px;padding:8px;text-align:center;font-size:.85em}.kpi b{display:block;font-size:1.4em;color:var(--acc)}
@@ -564,32 +568,80 @@ function ringSVG(pct,size=170,goal){const r=size/2-12,C=2*Math.PI*r;let ticks=''
 function days(){return Math.max(0,Math.ceil((EXAM-new Date())/864e5))}
 // ---------- oś czasu ucznia: następne kroki i droga do matury ----------
 function isoAdd(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function tlStudent(){const s=S.settings,t0=today(),RV=reviews(),d7=isoAdd(-7),A=[].concat(...Object.values(S.attempts||{})).filter(a=>a&&a.d>=d7),dn=new Set(A.map(a=>a.d)).size;
- const mAll=(S.mv?(S.meet||[]):[]).filter(m=>m.date>=t0&&m.st!=='prośba').sort(mSort),now=Date.now(),mPast=mAll.filter(m=>mEnd(m)<=now),meets=mAll.filter(m=>mEnd(m)>now),st=[],Z=pathState();
- if(Z&&Z.todo.length){const it=Z.todo[0];st.push(`<b>${Z.late.length?'Ścieżka: część do nadrobienia':'Ścieżka na dziś'}</b> · ${itemName(it)} · ${itemMeta(it)}<br><button class="btn" data-tl="path" data-i="${it.i}" style="margin-top:6px">${it.n?'Dokończ':'Zacznij'}</button>${Z.late.length?'':' <button class="btn sec" data-tl="later" style="margin-top:6px">Dziś nie dam rady</button>'}`)}
- else if(Z&&Z.weekDone)st.push(`<b>Plan tygodnia na ścieżce zrobiony.</b><br><span class="mut">Teraz ćwicz to, na co masz ochotę: zadania z dowolnego arkusza, opowieści albo quiz.</span>`);
- if(RV.length){const k=Math.min(5,RV.length);st.push(`<b>${k} ${pl(k,'powtórka','powtórki','powtórek')} na dziś</b> · ok. ${k*3} min<br><button class="btn" data-tl="rev" style="margin-top:6px">Powtórz</button>`)}
- if(S.mode==='kurs'&&S.pool){const pd=poolDone(),pn=S.pool.ids.length;if(pd<pn)st.push(`<b>Zadania na ten tydzień: ${pd} z ${pn}</b> · do ${esc(mDay(S.pool.lesson))}<br><button class="btn${st.length?' sec':''}" data-tl="pool" style="margin-top:6px">${pd?'Kontynuuj':'Zacznij'}</button>`)}
- if(meets[0])st.push(`<b>Przed spotkaniem ${esc(mDay(meets[0].date))}</b><br><span class="mut">Przy zadaniach, które chcesz omówić, wybierz „Chcę omówić”.</span>`);
- if(st.length<3)st.push(`<b>Jedno zadanie z tematu do poprawy</b> · ok. 3 min<br><button class="btn${st.length?' sec':''}" data-tl="one" style="margin-top:6px">Jedno zadanie</button>`);
+// ---------- Start: jedno główne działanie „Teraz” i najbliższe dni ----------
+// Wszystkie sygnały (spotkanie, ścieżka, powtórki, zadania na tydzień, cel, brak danych) układamy w jedną kolejkę;
+// pierwsza pozycja to działanie „Teraz”, dwie następne to propozycje na więcej czasu. Bez upominania: zaległość to tylko informacja.
+function dayLbl(d){const t0=today();return d===t0?'Dziś':d===dAdd(t0,1)?'Jutro':dTxt(d).replace(/^./,c=>c.toUpperCase())}
+// powtórki, które wrócą w najbliższych dniach: {data: liczba zadań}
+function revAhead(n){const td=today(),end=dAdd(td,n),out={};MYT().forEach(t=>{const A=S.attempts[t.id]||[];let lf=-1;A.forEach((a,i)=>{if(a.p<t.pkt)lf=i});if(lf<0)return;
+ const k=new Set(A.slice(lf+1).filter(a=>a.p===t.pkt).map(a=>a.d)).size;if(k>=REV.length)return;const dd=dAdd(A[A.length-1].d,REV[k]);if(dd>td&&dd<=end)out[dd]=(out[dd]||0)+1});return out}
+const mKind=m=>m.kind==='konsultacje'?'Konsultacje':'Spotkanie z prowadzącym';
+const mAns=m=>!['pasuje','nie pasuje','prośba'].includes(m.st);   // termin czeka na odpowiedź ucznia
+function myMeets(){const t0=today(),now=Date.now();return (S.mv?(S.meet||[]):[]).filter(m=>m.date>=t0&&m.st!=='prośba'&&mEnd(m)>now).sort(mSort)}
+function nowPlan(){const t0=today(),now=Date.now(),Z=pathState(),RV=reviews(),f=forecast(),M=myMeets(),C=[],talk=Object.values(S.feel||{}).filter(x=>x.f==='talk').length;
+ const m0=M[0];
+ if(m0&&m0.time&&mT(m0)-now<90*6e4)C.push({k:'meet',t:mT(m0)<=now?mKind(m0)+' trwa':`${mKind(m0)} o ${m0.time}`,m:`${m0.time}–${mEndHM(m0)}`,w:'Przygotuj zeszyt i zadania, o które chcesz zapytać.'+(talk?` Do omówienia zaznaczono ${talk} ${pl(talk,'zadanie','zadania','zadań')}.`:'')});
+ if(Z&&Z.todo.length){const it=Z.todo[0],late=it.date<t0,n=dDiff(it.date,t0);
+  C.push({k:'path',t:'Ścieżka: '+itemName(it,1),m:itemMeta(it)+(it.n?` · zrobione ${it.n} z ${it.ids.length}`:''),w:late?`Ta część czeka ${n===1?'od wczoraj':'od '+n+' dni'}. Nic się nie stało: możesz ją zrobić dziś albo spokojnie rozłożyć zaległości na kolejne dni.`:'Ta część Twojej ścieżki arkuszy jest zaplanowana na dziś.',b:it.n?'Dokończ':'Zacznij',act:'path',i:it.i,alt:late?['shift','Rozłóż zaległości od jutra']:['later','Dziś nie dam rady']})}
+ let pool=null;if(S.mode==='kurs'&&S.pool){const pd=poolDone(),pn=S.pool.ids.length;if(pd<pn)pool={k:'pool',t:'Zadania na ten tydzień',m:`${pn-pd} z ${pn} do zrobienia · ok. ${(pn-pd)*4} min`,w:`Termin to najbliższa lekcja: ${dayLbl(S.pool.lesson).toLowerCase()}. Nie trzeba robić wszystkiego naraz; wystarczy kilka zadań dziennie.`,b:pd?'Kontynuuj':'Zacznij',act:'pool',soon:dDiff(t0,S.pool.lesson)<=2}}
+ if(pool&&pool.soon)C.push(pool);
+ if(RV.length){const k=Math.min(5,RV.length);C.push({k:'rev',t:'Powtórki',m:`${k} ${pl(k,'zadanie','zadania','zadań')} · ok. ${k*3} min`,w:'Te zadania sprawiły Ci kłopot kilka dni temu. Przypomnienie po przerwie utrwala wiedzę mocniej niż powtórka od razu.',b:'Powtórz',act:'rev'})}
+ if(pool&&!pool.soon)C.push(pool);
+ if(!f.ready){const k=Math.max(1,3-f.n);C.push({k:'first',t:k===3?'Trzy pierwsze zadania':`Jeszcze ${k} ${pl(k,'zadanie','zadania','zadania')}`,m:`ok. ${k*3+1} min`,w:'Po trzech zadaniach pokażę prognozę wyniku i zacznę dobierać zadania do Ciebie.',b:'Zacznij',act:'first',n:k})}
+ const g=goalOf(LVL()),D=g&&f.ready&&f.pct<g?goalDz(LVL()):null;
+ if(D)C.push({k:'gdz',t:'Dział: '+DZ[D.k],m:'5 zadań · ok. 15 min',w:`Ten dział daje teraz najwięcej punktów potrzebnych do Twojego celu (${g}%).`,b:'Ćwicz ten dział',act:'gdz',dz:D.k});
+ const conf=M.filter(mAns)[0],more=[];
+ if(conf)more.push({k:'conf',t:'Odpowiedz na termin spotkania',m:slotTxt(conf.date+(conf.time?' '+conf.time:'')),b:'Pokaż',act:'smc'});
+ // dział z celu to praca bez końca: gdy uczeń już dziś ćwiczył i nic innego nie czeka, dzień uznajemy za zrobiony, a dział zostaje propozycją
+ const doneToday=(S.days||[]).includes(t0);let main=C.length===1&&C[0].k==='gdz'&&doneToday?null:C[0];
+ if(!main){
+  main=doneToday||(Z&&Z.weekDone)?{k:'done',t:'Na dziś zrobione',w:'Dzisiejszy plan jest wykonany. Możesz odpocząć ze spokojną głową.'+(Z&&Z.next?` Następna część ścieżki: ${dayLbl(Z.next.date).toLowerCase()}.`:'')+' Jeśli masz jeszcze ochotę, wybierz krótkie zadanie albo quiz.'}
+   :{k:'one',t:'Jedno zadanie na dziś',m:'ok. 3 min',w:'Dziś nic nie czeka. Krótka, codzienna praca utrwala wiedzę lepiej niż długa nauka raz w tygodniu.',b:'Zacznij',act:'one'}}
+ C.filter(x=>x!==main).forEach(x=>{if(more.length<2)more.push(x)});
+ return {main,more}}
+function nowHTML(){const {main:x,more}=nowPlan(),b=(y,sec)=>y.b?`<button class="btn${sec?' sec':''}" data-tl="${y.act}"${y.i!=null?` data-i="${y.i}"`:''}${y.n?` data-n="${y.n}"`:''}${y.dz?` data-dz="${y.dz}"`:''}>${y.b}</button>`:'';
+ let h=`<div class="card nowc" id="nowc"><div class="nowhi">Cześć, ${esc(S.name)}!</div><div class="nowlb">Teraz</div><h2>${esc(x.t)}</h2>${x.m?`<div class="mut">${esc(x.m)}</div>`:''}<p class="nowwhy">${x.w}</p>`;
+ if(x.k==='done')h+=`<div class="row"><button class="btn sec" data-tl="one">Jedno zadanie</button><button class="btn sec" data-tl="quiz">Quiz ABCD</button>${ODD.includes(S.settings.theme)&&window.QMisa?'<button class="btn sec" data-tl="breathe">◎ Minuta oddechu</button>':''}</div>`;
+ else if(x.b)h+=`<div class="row">${b(x)}${x.alt?`<button class="lnk" data-tl="${x.alt[0]}">${x.alt[1]}</button>`:''}</div>`;
+ if(more.length)h+=`<div class="nowmore"><div class="mut">${x.k==='done'?'Jeśli chcesz popracować dłużej':'Jeśli masz więcej czasu'}:</div>${more.map(y=>`<div class="nmi"><div><b>${esc(y.t)}</b>${y.m?` <span class="mut">· ${esc(y.m)}</span>`:''}</div>${b(y,1)}</div>`).join('')}</div>`;
+ return h+'</div>'}
+function tlStudent(){const s=S.settings,t0=today(),d7=isoAdd(-7),A=[].concat(...Object.values(S.attempts||{})).filter(a=>a&&a.d>=d7),dn=new Set(A.map(a=>a.d)).size;
+ const now=Date.now(),mAll=(S.mv?(S.meet||[]):[]).filter(m=>m.date>=t0&&m.st!=='prośba').sort(mSort),mPast=mAll.filter(m=>mEnd(m)<=now),meets=mAll.filter(m=>mEnd(m)>now),Z=pathState(),RV=reviews(),RA=revAhead(6),end=dAdd(t0,6),E={};
+ const add=(d,html,c)=>{(E[d]=E[d]||{L:[],c:''}).L.push(html);if(c)E[d].c=c};
+ const stat=m=>m.st==='pasuje'?'<span class="tc g">potwierdzone</span>':m.st==='nie pasuje'?'<span class="tc w">czeka na nowy termin</span>':m.st==='do wyboru'?'<span class="tc w">wybierz termin</span>':'<span class="tc w">potwierdź termin</span>';
+ meets.forEach((m,j)=>{if(m.date>end)return;add(m.date,`<b>${mKind(m)}</b>${m.time?', '+m.time+(mT(m)<=now?' (trwa)':''):' · godzinę poda prowadzący'}${m.dur?' · '+hm(m.dur):''}<br>${stat(m)}${j===0&&S.mode==='konsultacje'?'<br><span class="mut">Przy zadaniach, które chcesz omówić, wybierz „Chcę omówić”.</span>':''}`,'mtg')});
+ if(S.mode==='kurs'&&S.pool&&S.pool.lesson>=t0&&S.pool.lesson<=end){const pd=poolDone(),pn=S.pool.ids.length;add(S.pool.lesson,`${meets.some(m=>m.date===S.pool.lesson)?'':'<b>Lekcja z prowadzącym</b><br>'}Termin zadań na ten tydzień <span class="mut">· zrobione ${pd} z ${pn}</span>`,'mtg')}
+ if(Z){Z.late.forEach(it=>add(t0,`Ścieżka: ${itemName(it,1)} <span class="tc w">zaległa</span>`));Z.U.filter(it=>it.date>=t0&&it.date<=end).forEach(it=>add(it.date,`Ścieżka: ${itemName(it,1)} <span class="mut">· ok. ${hm(it.min)}</span>`));if(Z.P.e>=t0&&Z.P.e<=end)add(Z.P.e,`<b>Termin ścieżki</b> <span class="mut">· ${Z.P.a.length} ${pl(Z.P.a.length,'arkusz','arkusze','arkuszy')}</span>`)}
+ if(RV.length)add(t0,`${RV.length} ${pl(RV.length,'zadanie czeka','zadania czekają','zadań czeka')} na powtórkę`);
+ Object.entries(RA).forEach(([d,n])=>add(d,`${n===1?'Wróci':'Wrócą'} ${n} ${pl(n,'zadanie','zadania','zadań')} do powtórki`));
  const ev=[];
  if(A.length)ev.push(['done','Ostatnie 7 dni',`${A.length} ${pl(A.length,'rozwiązanie','rozwiązania','rozwiązań')} w ${dn} ${pl(dn,'dniu','dniach','dniach')}`]);
- mPast.forEach(m=>ev.push(['past',`Dziś, ${m.time}–${mEndHM(m)}`,(m.kind==='konsultacje'?'Konsultacje':'Spotkanie z prowadzącym')+' · odbyło się']));
+ mPast.forEach(m=>ev.push(['past',`Dziś, ${m.time}–${mEndHM(m)}`,mKind(m)+' · odbyło się']));
  ev.push(['nowln']);
- ev.push(['now','Dziś, '+mDay(t0),Z&&Z.todo.length?'Ścieżka: '+itemName(Z.todo[0],1)+(RV.length?` · ${RV.length} ${pl(RV.length,'powtórka','powtórki','powtórek')}`:''):RV.length?`${RV.length} ${pl(RV.length,'powtórka czeka','powtórki czekają','powtórek czeka')}`:'Nic zaległego. Wystarczy jedno zadanie.']);
- const fut=[];meets.slice(0,3).forEach(m=>fut.push([m.date+(m.time||'~'),m.time&&mT(m)<=now?'now':'',mWhen(m,''),(m.kind==='konsultacje'?'Konsultacje':'Spotkanie z prowadzącym')+(m.dur?' · '+hm(m.dur):'')+(m.time?'':' · godzinę poda prowadzący')]));
- if(S.mode==='kurs'&&S.pool&&S.pool.lesson>=t0&&!meets.some(m=>m.date===S.pool.lesson))fut.push([S.pool.lesson,'',mDay(S.pool.lesson),'Termin zadań na ten tydzień (najbliższa lekcja)']);
- if(Z&&Z.U.length){Z.U.filter(it=>it.date>t0).slice(0,3).forEach(it=>fut.push([it.date,'',mDay(it.date),'Ścieżka: '+itemName(it,1)]));if(Z.P.e>=t0)fut.push([Z.P.e+'~','',mDay(Z.P.e),`Termin ścieżki: ${Z.P.a.length} ${pl(Z.P.a.length,'arkusz','arkusze','arkuszy')}`])}
- fut.sort((a,b)=>a[0]<b[0]?-1:1).forEach(x=>ev.push([x[1],x[2],x[3]]));
+ ev.push(['now','Dziś · '+mDay(t0).replace(/ \d{4}$/,''),E[t0]?E[t0].L.join('<br>'):'<span class="mut">Bez planu na dziś. Jedno zadanie wystarczy, jeśli masz ochotę.</span>']);
+ for(let d=dAdd(t0,1);d<=end;d=dAdd(d,1))if(E[d])ev.push([E[d].c,dayLbl(d),E[d].L.join('<br>')]);
+ const later=meets.filter(m=>m.date>end).slice(0,3).map(m=>[m.date+(m.time||'~'),'mtg',dayLbl(m.date)+(m.time?', '+m.time:''),`<b>${mKind(m)}</b>${m.dur?' · '+hm(m.dur):''}<br>${stat(m)}`]);
+ if(Z&&Z.P.e>end)later.push([Z.P.e+'~','',dayLbl(Z.P.e),`<b>Termin ścieżki</b> <span class="mut">· ${Z.P.a.length} ${pl(Z.P.a.length,'arkusz','arkusze','arkuszy')}</span>`]);
+ if(!Object.keys(E).some(d=>d>t0)&&!later.length)ev.push(['quiet','Kolejne dni','<span class="mut">Nic nie jest zaplanowane. Ćwicz wtedy, kiedy Ci pasuje.</span>']);
+ later.sort((a,b)=>a[0]<b[0]?-1:1).forEach(x=>ev.push(x.slice(1)));
  const cd=n=>s.countdown?` · za ${n} ${pl(n,'dzień','dni','dni')}`:'';
  const gl=(l,p)=>goalOf(l)?`<br><span class="tc g">Twój cel: ${goalOf(l)}%</span>${p!=null?` <span class="mut">dziś prognoza ${p}%</span>`:''}`:'',fP=forecast('PP');
- ev.push(['big','Środa 5 maja 2027, 9:00'+cd(days()),'<b>Matura z matematyki, poziom podstawowy</b>'+gl('PP',fP.ready&&LVL()==='PP'?fP.pct:null)]);
- if(LVL()==='PR'){const n=Math.max(0,Math.ceil((new Date('2027-05-11T09:00:00')-new Date())/864e5));const fR=forecast('PR');ev.push(['big','Wtorek 11 maja 2027, 9:00'+cd(n),'<b>Poziom rozszerzony</b>'+gl('PR',fR.ready?fR.pct:null)])}
- return `<div class="card" id="tlc"><h2>Następne kroki</h2><ol class="steps">${st.slice(0,3).map(x=>`<li>${x}</li>`).join('')}</ol>
- <h2 style="margin-top:14px">Twoja droga do matury</h2><div class="tln">${ev.map(([c,w,t])=>c==='nowln'?nowLine():`<div class="ev ${c}"><div class="when">${esc(w)}</div>${t}</div>`).join('')}</div>
+ const big=[['big','Środa 5 maja 2027, 9:00'+cd(days()),'<b>Matura z matematyki, poziom podstawowy</b>'+gl('PP',fP.ready&&LVL()==='PP'?fP.pct:null)]];
+ if(LVL()==='PR'){const n=Math.max(0,Math.ceil((new Date('2027-05-11T09:00:00')-new Date())/864e5));const fR=forecast('PR');big.push(['big','Wtorek 11 maja 2027, 9:00'+cd(n),'<b>Poziom rozszerzony</b>'+gl('PR',fR.ready?fR.pct:null)])}
+ const row=([c,w,t])=>c==='nowln'?nowLine():`<div class="ev ${c}"><div class="when">${esc(w)}</div>${t}</div>`;
+ const tm=S.mv?(meets.length?'':'<div class="mut" style="margin-top:10px">Nie masz zaplanowanego spotkania z prowadzącym. Termin możesz zaproponować w karcie „Spotkania” poniżej.</div>'):'';
+ return `<div class="card" id="tlc"><h2>Najbliższe dni</h2><div class="tln">${ev.map(row).join('')}</div>${tm}
+ <h2 style="margin-top:16px">Do matury</h2><div class="tln">${big.map(row).join('')}</div>
  <div class="mut" style="margin-top:10px">${Z?'':'Możesz <button class="lnk" data-tl="newpath">ułożyć własną ścieżkę arkuszy</button>: wybierasz liczbę arkuszy i termin, a plan pojawi się tutaj. '}Plan działów i próby generalne pojawią się tutaj, gdy ustali je prowadzący.</div></div>`}
-function bindTl(){const c=document.getElementById('tlc');if(!c)return;c.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{const k=b.dataset.tl;
- if(k==='rev')session(reviews().slice(0,5).map(x=>x.t),'Powtórki');else if(k==='path')startItem(+b.dataset.i);else if(k==='later')laterSheet();else if(k==='newpath')pathForm();else if(k==='pool'){const p=document.getElementById('bPool');if(p)p.click()}else{const q=document.querySelector('[data-q="1"]');if(q)q.click()}})}
+function bindTl(){['nowc','tlc'].forEach(id=>{const c=document.getElementById(id);if(!c)return;c.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{const k=b.dataset.tl,Z=pathState();
+ if(k==='rev')session(reviews().slice(0,5).map(x=>x.t),'Powtórki');else if(k==='path')startItem(+b.dataset.i);else if(k==='later')laterSheet();else if(k==='newpath')pathForm();
+ else if(k==='shift'){pathPlan(Z.P,dAdd(today(),1)>Z.P.e?today():dAdd(today(),1));syncSettings();rerender()}
+ else if(k==='pool')session(S.pool.ids.filter(id=>!(S.attempts[id]||[]).some(a=>a.d>=S.pool.since)).map(i=>byId[i]),'Zadania na ten tydzień');
+ else if(k==='first')session(pick(+b.dataset.n||3,{offline:true}),'Pierwsze zadania');
+ else if(k==='gdz'){const z=b.dataset.dz;session(pick(5,{ids:MYT().filter(t=>t.wym_szczegolowe.some(c=>c.split('.')[0]===z)).map(t=>t.id)}),DZ[z])}
+ else if(k==='quiz')go('quiz');else if(k==='breathe'){if(window.QMisa)QMisa.breathe()}
+ else if(k==='smc'){const e=document.getElementById('smc');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
+ else session(pick(1,{offline:true}),'Jedno zadanie')})})}
 // ---------- cel ucznia: docelowy wynik z PP (i z PR u ucznia rozszerzenia); zapis w ustawieniach (goal: {PP, PR}) ----------
 const APTS={PP:46,PR:50};   // liczba punktów na arkuszu formuły 2023
 function goalOf(l){const g=S&&S.settings.goal;return g&&g[l]?+g[l]:null}
@@ -773,14 +825,14 @@ function heroMat(){const k=Math.floor((Date.now()-new Date().getTimezoneOffset()
 const ODD=['misa','alhambra','japonia'];
 function vStart(){ensurePool();const f=forecast(),st=streak(),s=S.settings;const lv=f.ready?LEVELS.filter(L=>f.pct>=L.p).length:0;const nxt=LEVELS[lv];
  const pd=poolDone(),pn=S.pool.ids.length;const due=new Date((S.pool?S.pool.lesson:S.lesson)+'T12:00');const left=Math.max(0,Math.ceil((due-new Date())/864e5));
- let h=`<div class="card hero hm">${heroMat()}<div class="row"><div class="ring" style="color:#fff">${ringSVG(f.ready?f.pct:0,170,goalOf(LVL()))}<div class="c">${f.ready?`<span class="v">${f.pct}%</span><span style="font-size:.75em">prognoza ${LVL()}</span>${goalOf(LVL())?`<span style="font-size:.7em;opacity:.9">cel ${goalOf(LVL())}%</span>`:''}`:`<span class="v">?</span><span style="font-size:.75em;padding:0 22px">zrób jeszcze ${3-f.n} ${3-f.n===1?'zadanie':'zadania'}, a pokażę prognozę</span>`}</div></div>
- <div style="flex:1;min-width:200px"><h2>Cześć, ${esc(S.name)}!</h2><div class="motto">Nie zadania, a wyzwania!</div>${ODD.includes(s.theme)&&window.QMisa?'<button class="qm-start" onclick="QMisa.breathe()">◎ Minuta oddechu</button>':''}${s.countdown?`<div class="mut">Do matury z matematyki: <b>${days()} dni</b> (5 maja 2027, 9:00)</div>`:''}
+ let h=nowHTML()+`<div class="card hero hm">${heroMat()}<div class="row"><div class="ring" style="color:#fff">${ringSVG(f.ready?f.pct:0,170,goalOf(LVL()))}<div class="c">${f.ready?`<span class="v">${f.pct}%</span><span style="font-size:.75em">prognoza ${LVL()}</span>${goalOf(LVL())?`<span style="font-size:.7em;opacity:.9">cel ${goalOf(LVL())}%</span>`:''}`:`<span class="v">?</span><span style="font-size:.75em;padding:0 22px">zrób jeszcze ${3-f.n} ${3-f.n===1?'zadanie':'zadania'}, a pokażę prognozę</span>`}</div></div>
+ <div style="flex:1;min-width:200px"><div class="motto">Nie zadania, a wyzwania!</div>${ODD.includes(s.theme)&&window.QMisa?'<button class="qm-start" onclick="QMisa.breathe()">◎ Minuta oddechu</button>':''}${s.countdown?`<div class="mut">Do matury z matematyki: <b>${days()} dni</b> (5 maja 2027, 9:00)</div>`:''}
  <div class="lvls">${LEVELS.map((L,i)=>`<span class="lvl ${i<lv?'got':''}" style="${i<lv?`background:var(--${L.k})`:''}">${L.p}% · ${L.n}</span>`).join('')}</div>
  <div class="mut" style="margin-top:8px">${!f.ready?'Prognoza pojawi się po trzech zadaniach.':nxt?`Do poziomu <b>„${nxt.n}”</b> brakuje ok. <b>${Math.max(1,Math.ceil((nxt.p-f.pct)/2))} pkt</b> na arkuszu.`:'Wszystkie poziomy zdobyte. Teraz najwięcej dadzą Ci spokojne powtórki.'} ${f.lo!=null?`Prawdopodobny zakres: <b>${f.lo}–${f.hi}%</b> <button class="lnk" data-met="prognoza">dlaczego zakres?</button>`:`Pewność prognozy: ${f.conf}.`}${goalHTML(f)}${f.ready&&selShare()>=.25?`<br>Część wyników pochodzi z zadań wybranych samodzielnie. Liczą się one słabiej, dlatego zakres jest szerszy. Najpewniejszy obraz da próba generalna, czyli cały arkusz po kolei.`:''}</div></div></div></div>`;
  if(!s.focus)h+=tlStudent();
  if(S.mv)h+=`<div class="card" id="smc" style="border-left:5px solid var(--acc)">${smeetHTML()}</div>`;
  if(!s.metAsk)h+=`<div class="card" style="border-left:5px solid var(--lv4)"><h2>Q Matura działa inaczej niż zbiór zadań</h2><p class="mut" style="margin:4px 0 8px">Aplikacja zapisuje nie tylko wynik, ale też czas, użyte podpowiedzi i to, jak pewnie oceniasz swoją odpowiedź. Na tej podstawie dobiera zadania, przypomina zadania z błędami i pokazuje prognozę wyniku z zakresem niepewności. Opis metod znajdziesz w zakładce „Jak to działa”.</p><div class="row"><button class="btn" id="metGo">Zobacz, jak to działa</button><button class="btn sec" id="metNo">Później</button></div></div>`;
- {const RV=reviews();if(RV.length)h+=`<div class="card" style="border-left:5px solid var(--lv2)"><h2>Powtórki na dziś</h2><div class="mut">${RV.length} ${pl(RV.length,'zadanie wraca','zadania wracają','zadań wraca')} po przerwie (2, 5 i 12 dni po błędzie). Przypomnienie po przerwie utrwala wiedzę mocniej niż powtórka od razu. <button class="lnk" data-met="powtorki">dlaczego?</button></div><button class="btn" id="bRev" style="margin-top:10px">Powtórz ${Math.min(5,RV.length)} ${pl(Math.min(5,RV.length),'zadanie','zadania','zadań')}</button></div>`}
+
  if(S.mode==='kurs')h+=`<div class="card"><h2>Zadania na ten tydzień</h2><div class="mut">Do lekcji ${due.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})} · zostało ${left} dni</div>
  <div class="prog">${S.pool.ids.map(id=>`<i class="${(S.attempts[id]||[]).some(a=>a.d>=S.pool.since)?'d':''}"></i>`).join('')}</div><div class="mut">${pd} z ${pn} zadań${pd===pn?' – wszystkie zrobione! 🎉':''}</div>
  <div class="row" style="margin-top:10px"><button class="btn" id="bPool">${pd?'Kontynuuj':'Zacznij'}</button><span class="mut">🔥 Seria: <b>${dni(st)}</b> (jeden dzień przerwy w tygodniu nie przerywa serii)</span></div></div>`;

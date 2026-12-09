@@ -330,8 +330,8 @@ with sync_playwright() as p:
     pg.evaluate("go('start')")
     ok('Ścieżka:' in pg.inner_text('#tlc') and 'Termin ścieżki' in pg.inner_text('#tlc'), 'oś czasu na Starcie pokazuje części ścieżki i termin')
     pg.evaluate("(()=>{const P=S.settings.path;P.d[0]=dDiff(P.s,today());save()})()"); pg.evaluate("go('start')")
-    ok(pg.locator('#tlc [data-tl="later"]').count() == 1, 'krok „Ścieżka na dziś” z przyciskiem „Dziś nie dam rady”')
-    pg.click('#tlc [data-tl="later"]'); pg.wait_for_selector('.sheet #lsm')
+    ok(pg.locator('#nowc [data-tl="later"]').count() == 1 and 'Ścieżka:' in pg.inner_text('#nowc h2'), 'karta „Teraz”: dzisiejsza część ścieżki z przyciskiem „Dziś nie dam rady”')
+    pg.click('#nowc [data-tl="later"]'); pg.wait_for_selector('.sheet #lsm')
     ok('Wskazówka' in pg.inner_text('.sheet'), 'odkładanie: dobre słowo i wskazówka')
     pg.click('#lsm'); pg.wait_for_timeout(150)
     ok(pg.evaluate("pathItems()[0].date>today()"), 'dzisiejsza część przesunięta na kolejne dni')
@@ -347,6 +347,12 @@ with sync_playwright() as p:
     ok('Twój cel: 70%' in pg.inner_text('#tlc'), 'cel na osi czasu przy dniu matury')
     pg.evaluate("go('ust')"); ok('podstawowy 70%' in pg.inner_text('main'), 'cel widoczny w Ustawieniach')
     pg.evaluate("delete S.settings.goal;save()")
+    # karta „Teraz”: zawsze jedno główne działanie; spotkania z prowadzącym na osi najbliższych dni
+    tn = pg.evaluate("""(()=>{const k=JSON.stringify([S.mv,S.meet,S.days]);S.mv=true;S.meet=[{id:'t1',date:isoAdd(1),time:'17:30',dur:60,kind:'spotkanie',st:'',opts:[]},{id:'t2',date:isoAdd(10),time:'17:30',dur:45,kind:'spotkanie',st:'pasuje',opts:[]}];go('start');
+      const n=document.getElementById('nowc'),t=document.getElementById('tlc').innerText,r=[!!n&&n.querySelectorAll('h2').length===1,n.textContent.includes('Teraz'),!!n.querySelector('[data-tl="smc"]'),t.includes('JUTRO')||t.includes('Jutro'),t.includes('potwierdź termin'),t.includes('potwierdzone')];
+      const o=JSON.parse(k);S.mv=o[0];S.meet=o[1];S.days=o[2];return r})()""")
+    ok(all(tn), 'karta „Teraz” z jednym działaniem i prośbą o potwierdzenie terminu; spotkania na osi najbliższych dni %s' % tn)
+    ok(pg.evaluate("(()=>{const p=nowPlan();return ['pool','rev','first','gdz','one','done','path','meet'].includes(p.main.k)&&p.more.length<=2})()"), 'plan „Teraz”: jedno główne działanie i najwyżej dwie propozycje')
     pg.evaluate("go('cwicz')"); pg.fill('#tq', 'sinus'); pg.wait_for_timeout(200)
     ok(pg.locator('[data-tp="sinusow"]').count() == 1 and pg.locator('[data-wz]').count() >= 1, 'wyszukiwarka tematów znajduje „twierdzenie sinusów” i hasło we wzorach')
     pg.click('[data-tp="sinusow"]'); pg.wait_for_selector('#tc')
