@@ -582,7 +582,8 @@
     "$\\log_94=\\frac{\\log_34}{\\log_39}=\\log_32$.",
     "$\\log_32=\\log_35\\cdot\\log_52$ (zamiana podstawy)."
    ],
-   "rozwiazanie": "$\\log_94=\\frac{2\\log_32}{2}=\\log_32=\\log_35\\cdot\\log_52=ab$."
+   "rozwiazanie": "$\\log_94=\\frac{2\\log_32}{2}=\\log_32=\\log_35\\cdot\\log_52=ab$.",
+   "opowiesc": "Mamy wyrazić $\\log_94$ przez $a=\\log_35$ i $b=\\log_52$. Najpierw uprościmy $\\log_94$, zauważając, że $9$ i $4$ to kwadraty. Potem połączymy $a$ i $b$ wzorem na zmianę podstawy, który pozwala „przejść” przez piątkę.\n\n---\n\nPonieważ $9=3^2$ i $4=2^2$, mamy\n$$\\log_94=\\frac{\\log_34}{\\log_39}=\\frac{2\\log_32}{2}=\\log_32.$$\n\n---\n\nZ wzoru na zmianę podstawy $\\log_52=\\frac{\\log_32}{\\log_35}$, czyli\n$$\\log_32=\\log_35\\cdot\\log_52=ab.$$\n\nOdpowiedź: $\\log_94=ab$.\n\n---\n\nIloczyn $\\log_35\\cdot\\log_52$ działa jak przesiadka: z trójki jedziemy do piątki, z piątki do dwójki, a w rachunku zostaje podróż bezpośrednia z trójki do dwójki."
   },
   {
    "id": "PR-2023-P-2-B",
@@ -621,7 +622,8 @@
     "Pochodna ilorazu.",
     "Styczna: $y=f'(0)\\cdot x-\\frac52$."
    ],
-   "rozwiazanie": "$f'(0)=\\frac{-5}{4}$, styczna $y=-\\frac54x-\\frac52$."
+   "rozwiazanie": "$f'(0)=\\frac{-5}{4}$, styczna $y=-\\frac54x-\\frac52$.",
+   "opowiesc": "Mamy wyznaczyć równanie stycznej do wykresu funkcji wymiernej w punkcie o pierwszej współrzędnej $0$. Współczynnik kierunkowy stycznej to wartość pochodnej w tym punkcie. Pochodną obliczymy ze wzoru na pochodną ilorazu.\n\n---\n\nSprawdzamy, że punkt $P$ leży na wykresie: $f(0)=\\frac5{-2}=-\\frac52$.\n\nPochodna:\n$$\\begin{aligned}f'(x)&=\\frac{2x(x-2)-\\left(x^2+5\\right)}{(x-2)^2}\\\\&=\\frac{x^2-4x-5}{(x-2)^2}.\\end{aligned}$$\nW punkcie $0$:\n$$f'(0)=\\frac{-5}{4}=-\\frac54.$$\n\n---\n\nStyczna przechodzi przez punkt $\\left(0,-\\frac52\\right)$, który leży na osi $Oy$, więc wyraz wolny to $-\\frac52$.\n\nOdpowiedź: styczna ma równanie $y=-\\frac54x-\\frac52$."
   },
   {
    "id": "PR-2023-P-3-B",
@@ -663,7 +665,8 @@
     "$1-q^3=\\frac{S_3}{S}=\\frac{26}{27}$.",
     "$\\frac{q^n}{1-q^n}=\\frac1{3^n-1}$."
    ],
-   "rozwiazanie": "$q=\\frac13$, $a_1=9$; $3^n-1\\gt1000\\iff3^n\\gt1001\\iff n\\ge7$."
+   "rozwiazanie": "$q=\\frac13$, $a_1=9$; $3^n-1\\gt1000\\iff3^n\\gt1001\\iff n\\ge7$.",
+   "opowiesc": "Mamy znaleźć wszystkie $n$, dla których suma częściowa $S_n$ przybliża sumę całego szeregu z błędem względnym mniejszym niż jedna tysięczna. Najpierw z dwóch danych wyznaczymy pierwszy wyraz i iloraz. Potem zapiszemy różnicę $S-S_n$ i otrzymamy prostą nierówność wykładniczą.\n\n---\n\nZ warunków $a_1\\left(1+q+q^2\\right)=13$ i $\\frac{a_1}{1-q}=\\frac{27}2$. Dzieląc pierwsze przez drugie, dostajemy\n$$\\left(1+q+q^2\\right)(1-q)=1-q^3=\\frac{26}{27},$$\nczyli $q^3=\\frac1{27}$ i $q=\\frac13$. Stąd $a_1=\\frac{27}2\\cdot\\frac23=9$.\n\n---\n\nRóżnica $S-S_n$ to suma wyrazów od $(n+1)$-szego dalej, czyli $S\\cdot q^n$. Zatem $S_n=S\\left(1-q^n\\right)$ i\n$$\\frac{S-S_n}{S_n}=\\frac{q^n}{1-q^n}=\\frac1{3^n-1}.$$\n\n---\n\nWarunek $\\frac1{3^n-1}\\lt0{,}001$ oznacza $3^n-1\\gt1000$, czyli $3^n\\gt1001$. Ponieważ $3^6=729$ i $3^7=2187$, nierówność zachodzi dla $n\\ge7$.\n\nOdpowiedź: $n\\ge7$.\n\n---\n\nSiedem wyrazów wystarcza, żeby różnica między sumą częściową a sumą całego szeregu była mniejsza niż promil. Szereg o ilorazie $\\frac13$ zbiega naprawdę szybko."
   },
   {
    "id": "PR-2023-P-4-B",
@@ -710,7 +713,8 @@
     "$-4\\lt0$, więc pozostałe dwa rozwiązania muszą być ujemne i różne od $-4$.",
     "Wartość trójmianu w $-4$: $9m-27$."
    ],
-   "rozwiazanie": "$\\frac\\Delta4=6m-2\\gt0$; $\\frac{m-3}{m-1}\\gt0$; $\\frac{-2(m+1)}{m-1}\\lt0$; $m\\ne3$. Część wspólna: $m\\gt3$."
+   "rozwiazanie": "$\\frac\\Delta4=6m-2\\gt0$; $\\frac{m-3}{m-1}\\gt0$; $\\frac{-2(m+1)}{m-1}\\lt0$; $m\\ne3$. Część wspólna: $m\\gt3$.",
+   "opowiesc": "Mamy wyznaczyć wartości parametru $m$, dla których równanie ma trzy różne rozwiązania tego samego znaku. Jedno rozwiązanie, $x=-4$, widać od razu i jest ujemne. Pozostałe dwa muszą więc pochodzić z nawiasu kwadratowego, być różne, ujemne i różne od $-4$. Zapiszemy te warunki po kolei.\n\n---\n\nDla $m=1$ nawias jest funkcją liniową $4x-2$ i daje tylko jedno rozwiązanie. Dalej zakładamy $m\\ne1$.\n\nDwa różne pierwiastki: \n$$\\begin{aligned}\\tfrac\\Delta4&=(m+1)^2-(m-1)(m-3)\\\\&=6m-2\\gt0,\\end{aligned}$$\nczyli $m\\gt\\frac13$.\n\n---\n\nOba pierwiastki ujemne: iloczyn dodatni i suma ujemna. Ze wzorów Viète’a [czyt. wieta]\n$$\\frac{m-3}{m-1}\\gt0,\\qquad-\\frac{2(m+1)}{m-1}\\lt0.$$\nPierwszy warunek daje $m\\lt1$ lub $m\\gt3$, drugi $m\\lt-1$ lub $m\\gt1$.\n\n---\n\nLiczba $-4$ nie może być pierwiastkiem nawiasu. Po podstawieniu otrzymujemy $16(m-1)-8(m+1)+m-3=9m-27$, więc musi być $m\\ne3$.\n\n---\n\nCzęść wspólna wszystkich warunków to $m\\gt3$.\n\nOdpowiedź: $m\\in(3,\\infty)$.\n\nDla $m=5$ nawias ma postać $4x^2+12x+2$, a jego pierwiastki $\\frac{-3\\pm\\sqrt7}2$ wynoszą około $-0{,}18$ i $-2{,}82$. Razem z $-4$ są to trzy różne liczby ujemne."
   },
   {
    "id": "PR-2023-P-5-B",
@@ -748,7 +752,8 @@
     "$(n-1)^3+n^3+(n+1)^3=3n^3+6n$.",
     "Wykaż, że $3\\mid n(n^2+2)$ – rozważ reszty z dzielenia $n$ przez $3$."
    ],
-   "rozwiazanie": "Suma $=3n(n^2+2)$. Jeśli $3\\mid n$ – koniec; inaczej $n^2\\equiv1\\pmod3$, więc $3\\mid n^2+2$. Zatem $9$ dzieli sumę."
+   "rozwiazanie": "Suma $=3n(n^2+2)$. Jeśli $3\\mid n$ – koniec; inaczej $n^2\\equiv1\\pmod3$, więc $3\\mid n^2+2$. Zatem $9$ dzieli sumę.",
+   "opowiesc": "Mamy udowodnić, że suma sześcianów trzech kolejnych liczb całkowitych dzieli się przez $9$. Oznaczymy środkową liczbę przez $n$, bo wtedy rachunek jest symetryczny i wiele wyrazów się skraca. Potem rozpatrzymy reszty z dzielenia $n$ przez $3$.\n\n---\n\nSuma sześcianów liczb $n-1$, $n$, $n+1$:\n$$\\begin{aligned}&(n-1)^3+n^3+(n+1)^3\\\\&\\quad=3n^3+6n=3n\\left(n^2+2\\right).\\end{aligned}$$\nWyrazy z $n^2$ i wyrazy wolne zniosły się parami.\n\n---\n\nWystarczy wykazać, że iloczyn $n\\left(n^2+2\\right)$ jest podzielny przez $3$.\n\nJeśli $3$ dzieli $n$, sprawa jest jasna.\n\nJeśli nie, to $n$ daje resztę $1$ lub $2$ z dzielenia przez $3$, a wtedy $n^2$ daje resztę $1$. Wówczas $n^2+2$ daje resztę $0$, czyli jest podzielne przez $3$.\n\n---\n\nW obu przypadkach $3$ dzieli $n\\left(n^2+2\\right)$, więc $9$ dzieli $3n\\left(n^2+2\\right)$, co należało udowodnić.\n\nPrzykład: $1+8+27=36=4\\cdot9$, a $8+27+64=99=11\\cdot9$."
   },
   {
    "id": "PR-2023-P-6.1-B",
@@ -783,7 +788,8 @@
     "$|PR|^2=(x-1)^2+(g(x)-1)^2$.",
     "$g(x)-1=-\\frac12x^2-\\frac12x+\\frac{23}8$."
    ],
-   "rozwiazanie": "$(x-1)^2+\\left(-\\frac12x^2-\\frac12x+\\frac{23}8\\right)^2$ po uporządkowaniu daje wzór."
+   "rozwiazanie": "$(x-1)^2+\\left(-\\frac12x^2-\\frac12x+\\frac{23}8\\right)^2$ po uporządkowaniu daje wzór.",
+   "opowiesc": "Mamy wykazać wzór na odległość punktu $P=(1,1)$ od punktu $R$ leżącego na wykresie funkcji $g$. Zapiszemy współrzędne punktu $R$, wstawimy je do wzoru na odległość punktów i uporządkujemy wyrażenie pod pierwiastkiem.\n\n---\n\nRozwijamy wzór funkcji $g$:\n$$\\begin{aligned}g(x)&=-\\tfrac12\\left(x^2+x+\\tfrac14\\right)+4\\\\&=-\\tfrac12x^2-\\tfrac12x+\\tfrac{31}8.\\end{aligned}$$\nPunkt $R$ ma współrzędne $\\left(x,g(x)\\right)$, a różnica drugich współrzędnych punktów $R$ i $P$ wynosi\n$$g(x)-1=-\\tfrac12x^2-\\tfrac12x+\\tfrac{23}8.$$\n\n---\n\nKwadrat odległości:\n$$|PR|^2=(x-1)^2+\\left(\\tfrac12x^2+\\tfrac12x-\\tfrac{23}8\\right)^2.$$\nDrugi składnik po rozwinięciu daje\n$$\\tfrac14x^4+\\tfrac12x^3-\\tfrac{21}8x^2-\\tfrac{23}8x+\\tfrac{529}{64},$$\na pierwszy $x^2-2x+1$.\n\n---\n\nPo dodaniu:\n$$\\begin{aligned}|PR|^2=\\ &\\tfrac14x^4+\\tfrac12x^3-\\tfrac{13}8x^2\\\\&-\\tfrac{39}8x+\\tfrac{593}{64}.\\end{aligned}$$\nPierwiastek z tego wyrażenia to wzór z treści zadania, co należało wykazać."
   },
   {
    "id": "PR-2023-P-6.2-B",
@@ -836,7 +842,8 @@
     "$h'(x)=\\left(x+\\frac32\\right)\\left(x^2-\\frac{13}4\\right)$.",
     "Pierwiastki $\\pm\\frac{\\sqrt{13}}2$ są poza dziedziną."
    ],
-   "rozwiazanie": "Maksimum kwadratu odległości w $x=-\\frac32$: $K=\\left(-\\frac32,\\frac72\\right)$, $|PK|=\\frac{5\\sqrt2}2$."
+   "rozwiazanie": "Maksimum kwadratu odległości w $x=-\\frac32$: $K=\\left(-\\frac32,\\frac72\\right)$, $|PK|=\\frac{5\\sqrt2}2$.",
+   "opowiesc": "Mamy znaleźć na brzegu jeziora punkt $K$ najbardziej oddalony od punktu startu $P=(1,1)$. Brzeg składa się z dolnego łuku na paraboli $f$ i górnego łuku na paraboli $g$. Najpierw wyznaczymy końce łuków, potem zbadamy kwadrat odległości od $P$ na górnym łuku, a na końcu sprawdzimy, że dolny łuk nie daje większej odległości.\n\n---\n\nŁuki spotykają się tam, gdzie $x^2=g(x)$, czyli $12x^2+4x-31=0$. Rozwiązania to\n$$x=\\frac{-1\\pm\\sqrt{94}}6,$$\nczyli około $-1{,}78$ i $1{,}45$.\n\n---\n\nNa górnym łuku kwadrat odległości to wielomian $h(x)$ z poprzedniej części zadania. Jego pochodna:\n$$h'(x)=x^3+\\tfrac32x^2-\\tfrac{13}4x-\\tfrac{39}8.$$\nGrupujemy wyrazy:\n$$h'(x)=\\left(x+\\tfrac32\\right)\\left(x^2-\\tfrac{13}4\\right).$$\n\n---\n\nLiczby $\\pm\\frac{\\sqrt{13}}2\\approx\\pm1{,}80$ leżą poza przedziałem, więc w nim czynnik $x^2-\\frac{13}4$ jest ujemny. Pochodna jest dodatnia dla $x\\lt-\\frac32$ i ujemna dla $x\\gt-\\frac32$. Największą wartość $h$ osiąga w punkcie $x=-\\frac32$, gdzie $g\\left(-\\frac32\\right)=-\\frac12+4=\\frac72$.\n\n---\n\nNa dolnym łuku kwadrat odległości od $P$ to $(x-1)^2\\left(1+(x+1)^2\\right)$, a jego pochodna jest równa $2(x-1)\\left(2x^2+2x+1\\right)$. Drugi nawias jest zawsze dodatni, więc dla $x\\lt1$ odległość maleje wraz ze wzrostem $x$, a dla $x\\gt1$ rośnie. Najdalej od $P$ leżą więc końce łuku, a te należą też do górnego łuku.\n\n---\n\nOdpowiedź: $K=\\left(-\\frac32,\\frac72\\right)$, a najdłuższy tor ma długość\n$$|PK|=\\sqrt{\\left(\\tfrac52\\right)^2+\\left(\\tfrac52\\right)^2}=\\frac{5\\sqrt2}2.$$\n\nTor biegnie pod kątem $45^\\circ$ do osi, tym razem na północny zachód. To lustrzane odbicie sytuacji z oryginalnego zadania: jezioro odbiło się w osi $Oy$, a punkt startu został na miejscu."
   },
   {
    "id": "PR-2023-P-7-B",
@@ -879,7 +886,8 @@
     "$\\cos3x=4\\cos^3x-3\\cos x$.",
     "$\\cos x(4\\cos^2x-1)=0$."
    ],
-   "rozwiazanie": "$\\cos x=0$: $\\frac\\pi2$; $\\cos x=\\pm\\frac12$: $\\frac\\pi3$, $\\frac{2\\pi}3$."
+   "rozwiazanie": "$\\cos x=0$: $\\frac\\pi2$; $\\cos x=\\pm\\frac12$: $\\frac\\pi3$, $\\frac{2\\pi}3$.",
+   "opowiesc": "Mamy rozwiązać równanie z cosinusem potrojonego kąta. Wzór $\\cos3x=4\\cos^3x-3\\cos x$ zamieni równanie w równanie wielomianowe względem $\\cos x$. Rozłożymy je na czynniki i wybierzemy rozwiązania z przedziału $[0,\\pi]$.\n\n---\n\nPo podstawieniu wzoru:\n$$4\\cos^3x-3\\cos x=-2\\cos x,$$\nczyli\n$$\\cos x\\left(4\\cos^2x-1\\right)=0.$$\n\n---\n\nPierwszy czynnik: $\\cos x=0$, a w przedziale $[0,\\pi]$ daje to $x=\\frac\\pi2$.\n\nDrugi czynnik: $\\cos x=\\frac12$ lub $\\cos x=-\\frac12$, czyli $x=\\frac\\pi3$ lub $x=\\frac{2\\pi}3$.\n\n---\n\nOdpowiedź: $x\\in\\left\\{\\frac\\pi3,\\ \\frac\\pi2,\\ \\frac{2\\pi}3\\right\\}$.\n\nNa przedziale $[0,\\pi]$ cosinus jest różnowartościowy, więc każda wartość daje dokładnie jedno rozwiązanie. Nie trzeba dopisywać okresów ani się martwić, że coś umknęło."
   },
   {
    "id": "PR-2023-P-8-B",
@@ -922,7 +930,8 @@
     "$c=\\frac l4$, rzut przekątnej na dłuższą podstawę: $\\frac{a+b}2=\\frac l4$.",
     "Okrąg opisany na trapezie jest opisany na trójkącie $ABC$."
    ],
-   "rozwiazanie": "$d=\\sqrt{h^2+\\frac{l^2}{16}}$, $\\sin\\sphericalangle B=\\frac{4h}{l}$, $R=\\frac{d}{2\\sin B}=\\frac{l\\sqrt{16h^2+l^2}}{4\\cdot8h}$."
+   "rozwiazanie": "$d=\\sqrt{h^2+\\frac{l^2}{16}}$, $\\sin\\sphericalangle B=\\frac{4h}{l}$, $R=\\frac{d}{2\\sin B}=\\frac{l\\sqrt{16h^2+l^2}}{4\\cdot8h}$.",
+   "opowiesc": "Mamy wykazać wzór na promień okręgu opisanego na trapezie równoramiennym, który jest też opisany na okręgu. Z warunku opisania na okręgu wyrazimy ramię przez obwód. Potem obliczymy przekątną i sinus kąta przy podstawie, a promień wyznaczymy z twierdzenia sinusów w trójkącie $ABC$.\n\n---\n\nOznaczmy podstawy przez $a$ i $b$, a ramię przez $c$. W czworokącie opisanym na okręgu $a+b=2c$, a z obwodu $a+b+2c=l$. Stąd $c=\\frac l4$ i $a+b=\\frac l2$.\n\n---\n\nRzut przekątnej $AC$ na podstawę $AB$ ma długość $\\frac{a+b}2=\\frac l4$, więc\n$$|AC|^2=h^2+\\frac{l^2}{16}=\\frac{16h^2+l^2}{16}.$$\nSinus kąta przy wierzchołku $B$ to stosunek wysokości do ramienia:\n$$\\sin\\sphericalangle B=\\frac hc=\\frac{4h}l.$$\n\n---\n\nOkrąg opisany na trapezie jest okręgiem opisanym na trójkącie $ABC$. Z twierdzenia sinusów\n$$\\begin{aligned}R&=\\frac{|AC|}{2\\sin\\sphericalangle B}=\\frac{\\sqrt{16h^2+l^2}}4\\cdot\\frac l{8h}\\\\&=\\frac{l\\sqrt{l^2+16h^2}}{32h},\\end{aligned}$$\nco należało wykazać.\n\n---\n\nObwód i wysokość wyznaczają taki trapez jednoznacznie: ramię ma długość $\\frac l4$, suma podstaw wynosi $\\frac l2$, a różnicę podstaw daje twierdzenie Pitagorasa. Dzięki twierdzeniu sinusów nie musieliśmy jednak obliczać samych podstaw."
   },
   {
    "id": "PR-2023-P-9-B",
@@ -974,7 +983,8 @@
     "Prosta $AB$ jest styczna przez $A$ i przecina $y=2x$ w $B$.",
     "Prosta $BC$ to druga styczna z $B$."
    ],
-   "rozwiazanie": "Styczne przez $A$: $y=\\frac34x$ (przez $(0,0)$) i $y=-\\frac{5}{12}x+14$. $B=(0,0)$; druga styczna z $B$: $x=0$, punkt styczności $(0,8)$."
+   "rozwiazanie": "Styczne przez $A$: $y=\\frac34x$ (przez $(0,0)$) i $y=-\\frac{5}{12}x+14$. $B=(0,0)$; druga styczna z $B$: $x=0$, punkt styczności $(0,8)$.",
+   "opowiesc": "Mamy znaleźć punkt styczności prostej $BC$ z okręgiem wpisanym. Boki $AB$ i $AC$ to styczne do okręgu poprowadzone z punktu $A$. Wyznaczymy je, potem znajdziemy wierzchołek $B$ na dwusiecznej $y=2x$, a na końcu drugą styczną z punktu $B$.\n\n---\n\nProsta przez $A=(12,9)$ ma równanie $y-9=k(x-12)$. Jest styczna do okręgu, gdy jej odległość od środka $(4,8)$ jest równa $4$:\n$$\\frac{|8k-1|}{\\sqrt{1+k^2}}=4.$$\nPo podniesieniu do kwadratu $48k^2-16k-15=0$, skąd $k=\\frac34$ lub $k=-\\frac5{12}$. Styczne mają równania $y=\\frac34x$ i $y=-\\frac5{12}x+14$.\n\n---\n\nWierzchołek $B$ leży na dwusiecznej $y=2x$ i na jednej z tych stycznych. Prosta $y=\\frac34x$ przecina dwusieczną w punkcie $(0,0)$. Druga styczna przecina ją w punkcie leżącym między $A$ a punktem styczności, więc odcinek od $A$ do tego punktu nie dotykałby okręgu i nie mógłby być bokiem trójkąta. Zatem $B=(0,0)$.\n\n---\n\nZ punktu $B=(0,0)$ prowadzimy drugą styczną do okręgu. Okrąg ma środek $(4,8)$ i promień $4$, więc oś $Oy$, czyli prosta $x=0$, jest od środka odległa o $4$ i jest styczna. Dotyka okręgu w punkcie $(0,8)$.\n\nOdpowiedź: prosta $BC$ jest styczna do okręgu w punkcie $(0,8)$.\n\n---\n\nTrójkąt ma wierzchołki $A=(12,9)$, $B=(0,0)$ i $C=(0,14)$. Bok $AB$ ma długość $15$, a $|AC|=13$, $|BC|=14$. To znany trójkąt o bokach $13$, $14$, $15$ i promieniu okręgu wpisanego $4$."
   },
   {
    "id": "PR-2023-P-10-B",
@@ -1025,7 +1035,8 @@
     "Spodki wysokości sąsiednich ścian dzieli $\\frac{a\\sqrt2}2$: $\\sin30^\\circ=\\frac{a\\sqrt2/4}{h}$.",
     "$P=2ah$."
    ],
-   "rozwiazanie": "$a=\\sqrt2h$, $2\\sqrt2h^2=2\\sqrt2$: $h=1$, $a=\\sqrt2$, $H=\\sqrt{1-\\frac12}=\\frac{\\sqrt2}2$, $V=\\frac13\\cdot2\\cdot\\frac{\\sqrt2}2=\\frac{\\sqrt2}3$."
+   "rozwiazanie": "$a=\\sqrt2h$, $2\\sqrt2h^2=2\\sqrt2$: $h=1$, $a=\\sqrt2$, $H=\\sqrt{1-\\frac12}=\\frac{\\sqrt2}2$, $V=\\frac13\\cdot2\\cdot\\frac{\\sqrt2}2=\\frac{\\sqrt2}3$.",
+   "opowiesc": "Mamy obliczyć objętość ostrosłupa prawidłowego czworokątnego. Warunek o kącie $60^\\circ$ między wysokościami sąsiednich ścian bocznych powie nam, jak wysokość ściany zależy od krawędzi podstawy. Pole powierzchni bocznej da wtedy obie długości, a twierdzenie Pitagorasa wysokość ostrosłupa.\n\n---\n\nNiech $a$ oznacza krawędź podstawy, a $h$ wysokość ściany bocznej. Spodki wysokości sąsiednich ścian to środki dwóch sąsiednich krawędzi podstawy, odległe od siebie o $\\frac{a\\sqrt2}2$. Te dwie wysokości i odcinek między spodkami tworzą trójkąt równoramienny z kątem $60^\\circ$ przy wierzchołku, czyli trójkąt równoboczny. Zatem\n$$h=\\frac{a\\sqrt2}2,\\qquad a=\\sqrt2\\,h.$$\n\n---\n\nPole powierzchni bocznej:\n$$4\\cdot\\tfrac12ah=2\\sqrt2\\,h^2=2\\sqrt2,$$\nskąd $h=1$ i $a=\\sqrt2$.\n\n---\n\nWysokość ostrosłupa obliczamy z trójkąta prostokątnego o przeciwprostokątnej $h$ i przyprostokątnej $\\frac a2$:\n$$H=\\sqrt{1-\\tfrac12}=\\frac{\\sqrt2}2.$$\nObjętość:\n$$V=\\tfrac13a^2H=\\tfrac13\\cdot2\\cdot\\frac{\\sqrt2}2=\\frac{\\sqrt2}3.$$\n\nOdpowiedź: objętość ostrosłupa jest równa $\\frac{\\sqrt2}3$."
   },
   {
    "id": "PR-2023-P-11-B",
@@ -1067,7 +1078,8 @@
     "$n=10$, $p=\\frac13$.",
     "$\\frac{\\binom{10}8\\cdot4+\\binom{10}9\\cdot2+1}{3^{10}}$."
    ],
-   "rozwiazanie": "$\\frac{45\\cdot4+10\\cdot2+1}{59\\,049}=\\frac{201}{59\\,049}=\\frac{67}{19\\,683}$."
+   "rozwiazanie": "$\\frac{45\\cdot4+10\\cdot2+1}{59\\,049}=\\frac{201}{59\\,049}=\\frac{67}{19\\,683}$.",
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że zgadując, uczeń odpowie poprawnie na co najmniej osiem z dziesięciu pytań. Każda odpowiedź jest poprawna z prawdopodobieństwem $\\frac13$, niezależnie od innych. Zastosujemy schemat Bernoulliego [czyt. bernulego] dla ośmiu, dziewięciu i dziesięciu sukcesów.\n\n---\n\nWszystkie składniki mają mianownik $3^{10}=59\\,049$. Liczniki to:\n$$\\binom{10}8\\cdot2^2=180,\\quad\\binom{10}9\\cdot2=20,\\quad1.$$\nDwójki w licznikach odpowiadają błędnym odpowiedziom, z których każda może być jedną z dwóch.\n\n---\n\nSumujemy:\n$$\\begin{aligned}P&=\\frac{180+20+1}{59\\,049}=\\frac{201}{59\\,049}\\\\&=\\frac{67}{19\\,683}.\\end{aligned}$$\n\nOdpowiedź: prawdopodobieństwo zaliczenia testu wynosi $\\frac{67}{19\\,683}\\approx0{,}0034$.\n\n---\n\nTo mniej więcej jedna szansa na trzysta. Tyle jest warte zgadywanie w teście z trzema odpowiedziami do wyboru."
   }
  ]
 }
