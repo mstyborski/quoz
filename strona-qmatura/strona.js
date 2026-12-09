@@ -7,6 +7,19 @@
 
   if (!C.robocza) d.documentElement.classList.remove('tryb-roboczy');
 
+  // skórka strony: ?skora=… (podgląd) albo QM_STRONA.skora; logo i ekran startowy w hero w tej samej skórce
+  var SK = ['misa', 'morze', 'daltonizm', 'stokrotki', 'japonia', 'alhambra'];
+  var sk = d.documentElement.getAttribute('data-skora');
+  if (SK.indexOf(sk) < 0) { sk = 'misa'; d.documentElement.setAttribute('data-skora', sk); }
+  all('img[data-logo]', function (e) { e.src = 'obrazy/logo-' + sk + '.svg'; });
+  all('link[data-logo]', function (e) { e.href = 'obrazy/logo-' + sk + '.svg'; });
+  all('img[data-start]', function (e) { e.src = 'obrazy/start-' + sk + '.webp'; });
+  var TC = { misa: '#5a3d55', morze: '#16535f', daltonizm: '#005a8c', stokrotki: '#f4efe4', japonia: '#7a6584', alhambra: '#22344e' };
+  var mt = d.querySelector('meta[name=theme-color]'); if (mt) mt.content = TC[sk];
+  all('[data-sk]', function (e) { if (e.getAttribute('data-sk') === sk) { e.classList.add('on'); e.setAttribute('aria-current', 'true'); } });
+  // linki do dokumentów zachowują wybraną skórkę
+  if (/[?&]skora=/.test(location.search)) all('a[href$=".html"]', function (e) { e.href = e.getAttribute('href') + '?skora=' + sk; });
+
   // termin dostępu i adres aplikacji
   if (C.dostepDo) all('[data-dostep]', function (e) { e.textContent = C.dostepDo; });
   if (C.aplikacjaUrl) all('[data-aplikacja]', function (e) { e.href = C.aplikacjaUrl; });
@@ -39,6 +52,23 @@
       e.hidden = false;
     });
   }
+
+  // nagrania z aplikacji: wersja w skórce strony; odtwarzane tylko wtedy, gdy są na ekranie
+  var spokoj = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  all('video[data-anim]', function (v) {
+    var n = v.getAttribute('data-anim');
+    v.poster = 'animacje/' + n + '-' + sk + '.jpg';
+    v.querySelector('source').src = 'animacje/' + n + '-' + sk + '.mp4';
+    v.load();
+  });
+  all('video', function (v) {
+    if (spokoj) { v.controls = true; return; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+      }, { threshold: 0.35 }).observe(v);
+    } else v.play();
+  });
 
   // Minuta oddechu: wdech 4 s, wydech 6 s, zgodnie z animacją kręgu w styl.css
   var napis = d.querySelector('[data-oddech]');
