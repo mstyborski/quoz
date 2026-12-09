@@ -312,6 +312,38 @@
     inp.addEventListener('input', draw); draw();
   };
 
+
+  // PR-2023-P-6.2: jezioro między parabolami f(x) = x² i g(x) = −½(x − ½)² + 4; tor regatowy z punktu P = (−1, 1) do punktu R na brzegu g
+  F['jezioro'] = el => {
+    const f = x => x * x, g = x => -0.5 * (x - 0.5) * (x - 0.5) + 4, x1 = (1 - Math.sqrt(94)) / 6, x2 = (1 + Math.sqrt(94)) / 6;
+    const S = 50, X = x => 110 + x * S, Y = y => 212 - y * S;
+    const G = slady({ x0: -1.5, x1: 1.8, y0: 1, y1: 4, xt: [-1, 0, 1], yt: [1, 2, 3, 4], xl: 'x', yl: '|PR|', rom: 1, fmt: v => String(v).replace('-', '−') });
+    let lake = '', up = '', dn = '';
+    for (let i = 0; i <= 60; i++) { const x = x1 + (x2 - x1) * i / 60; up += (i ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(g(x)).toFixed(1); dn = 'L' + X(x).toFixed(1) + ',' + Y(f(x)).toFixed(1) + dn }
+    lake = up + dn.replace(/^L/, 'L') + 'Z';
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 226" role="img" aria-label="Jezioro i tor regatowy">
+      <line x1="${X(-1.8)}" y1="${Y(0)}" x2="${X(2.6)}" y2="${Y(0)}" class="r-axs"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(4.2)}" class="r-axs"/>
+      <text x="${X(2.6) - 8}" y="${Y(0) - 6}" class="i">x</text><text x="${X(0) + 6}" y="${Y(4.2) + 8}" class="i">y</text>
+      <path d="${lake}" class="r-t"/><path d="${up}" class="r-cv"/><path d="M${dn.slice(1)}" class="r-cv" style="opacity:.5"/>
+      <line class="r-d"/><circle cx="${X(-1)}" cy="${Y(1)}" r="5" class="r-pt"/><circle class="r-pt r-R" r="6"/>
+      <g class="r-lb"><text x="${X(-1) - 16}" y="${Y(1) + 5}">P</text><text class="r-lR">R</text></g></svg>
+      <label class="rsl"><span>Przesuń suwak: pierwsza współrzędna punktu <i>R</i> = <b class="r-xv"></b></span>
+      <input type="range" min="${x1.toFixed(2)}" max="${x2.toFixed(2)}" step="0.05" value="0" aria-label="pierwsza współrzędna punktu R"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const x = +inp.value, y = g(x), d = Math.hypot(x + 1, y - 1);
+      const l = q('.r-d'); l.setAttribute('x1', X(-1)); l.setAttribute('y1', Y(1)); l.setAttribute('x2', X(x)); l.setAttribute('y2', Y(y));
+      const c = q(".r-R"); c.setAttribute('cx', X(x)); c.setAttribute('cy', Y(y));
+      const t = q('.r-lR'); t.setAttribute('x', X(x) + 6); t.setAttribute('y', Y(y) - 8);
+      q('.r-xv').textContent = (x < 0 ? '−' : '') + pl(Math.abs(x), 2);
+      q('.rout').innerHTML = `Długość toru |<i>PR</i>| ≈ <b>${pl(d, 3)}</b>`;
+      G.add(x, d);
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   window.QRuch = {
     F,
     // „@ruch nazwa” → miejsce na rysunek (przed parsowaniem Markdown)
