@@ -130,7 +130,7 @@ input.name{width:100%;padding:16px;border-radius:12px;border:2px solid var(--bor
 .atab.on{color:var(--text);border-bottom-color:var(--accent)}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start}
 .acard{background:var(--card);border-radius:16px;padding:18px 18px 8px}
-.aseason{margin-bottom:18px;padding-bottom:16px}
+.aseason{margin:18px 0 0;padding-bottom:16px}
 .trtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
 .trt{padding:14px 16px}.trn{font-size:34px;font-weight:800;color:var(--accent);line-height:1.1;margin:4px 0}
 .trr .chip{cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px}.trr .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -212,6 +212,58 @@ select.ain{cursor:pointer}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ok);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:30;transition:opacity .3s;opacity:0;pointer-events:none;max-width:90vw}
 .toast.bad{background:var(--bad);color:var(--bg)}
 body.busy{cursor:progress}body.busy .wrap{opacity:.85}
+/* Pasek czasu i postęp odpowiedzi (ekran dla sali, telefon, pilot) */
+.tbar{height:10px;background:var(--card);border-radius:6px;overflow:hidden;margin:6px 0 12px}.host .tbar{height:14px}
+.tbar i{display:block;height:100%;width:100%;background:var(--accent);transition:width .3s linear,background .3s}.tbar.warn i{background:var(--bad)}
+.pbar{height:12px;background:var(--card);border-radius:7px;overflow:hidden;margin:10px 0 4px;max-width:720px}.pbar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.timer.warn{color:var(--bad)}
+/* Ekran dla sali: duże kafelki, kod QR w rogu przez całą grę, pasek sterowania chowany */
+.host .tiles.fill .tile{min-height:clamp(64px,19vh,230px);font-size:clamp(22px,3.8vh,42px)}
+.host .tiles.fill .tile .sym{font-size:clamp(30px,5vh,52px)}
+.host.withqr .wrap{padding-right:200px}.corner .cqr{color:#0F2A43;display:block;text-align:center;font-size:13px}
+.hostbar{transition:transform .25s,opacity .25s;z-index:40}
+body.barhide .hostbar{transform:translateY(110%);opacity:0}
+.hostbar .more{position:relative}.hostbar .menu{position:absolute;bottom:52px;left:0;background:var(--hostbar);border:1px solid var(--border);border-radius:12px;padding:8px;display:none;min-width:250px;gap:6px;flex-direction:column}
+.hostbar .menu.on{display:flex}.hostbar .menu .btn,.hostbar .menu a{text-align:left;white-space:nowrap}
+.hostbar .hint{color:var(--muted);font-size:14px;margin-left:auto}.hostbar .menu .msec{display:none}
+.rmv{position:relative;margin-left:12px;font-size:.55em;font-weight:700}.rmv.up{color:var(--ok)}.rmv.dn{color:var(--bad)}
+.expl.box{border-left:6px solid var(--accent)}
+html.qn-has .hostbar{bottom:calc(70px + env(safe-area-inset-bottom))}
+html.qn-has .asave{bottom:calc(70px + env(safe-area-inset-bottom))}
+/* Telefon uczestnika: kafelki pod kciuk */
+body:not(.host):not(.admin) .tiles.fill .tile{min-height:clamp(64px,10.5vh,110px);font-size:19px}
+body:not(.host):not(.admin) .tiles.fill .tile .sym{font-size:28px}
+.note{color:var(--muted);font-size:16px;line-height:1.4;margin:12px 0 0}.note b{color:var(--ok)}
+/* Panel: zakładka Prowadzenie (pilot) */
+.atab.run{color:var(--accent)}.atab.run.on{color:var(--text)}
+.pil{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.pil .acard{padding:18px}
+.pstage{font-size:15px;color:var(--muted);margin:0 0 6px}.pstage b{color:var(--text)}
+.pq{font-size:21px;font-weight:700;line-height:1.3;margin:4px 0 8px}
+.pans{display:grid;gap:6px;margin:10px 0}.pans div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:16px;display:flex;justify-content:space-between;gap:10px}
+.pans .good{outline:2px solid var(--ok)}.pans small{color:var(--muted)}
+.pmain{width:100%;font-size:22px;padding:20px;border-radius:16px;margin:12px 0 10px}
+.psec{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.psec .btn{font-size:16px;padding:12px}
+.pnum{font-size:44px;font-weight:800;color:var(--accent);line-height:1}
+.pmeta{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin:6px 0}
+.pmeta small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.pnext{font-size:15px;color:var(--muted);border-top:1px solid var(--border);margin-top:12px;padding-top:10px}.pnext b{color:var(--text)}
+.plinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.plinks .btn{font-size:15px;padding:10px 14px;text-decoration:none}
+.prk{margin:6px 0 0;padding:0;list-style:none;font-size:16px}.prk li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)}
+.pdanger{margin-top:14px;font-size:14px}.pdanger button{background:none;border:0;color:var(--bad);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.awarn{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border-left:6px solid var(--bad);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:15px}.awarn a{color:var(--accent)}
+details.acard>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px}
+details.acard>summary::-webkit-details-marker{display:none}details.acard>summary .asec{margin:0}
+details.acard>summary small{color:var(--muted);font-size:13px}details.acard>summary:after{content:'▾';color:var(--muted)}details.acard[open]>summary:after{content:'▴'}
+.akey{grid-column:1/-1}.akey .akgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 16px}
+.rvw{max-width:900px}.rvw .tiles{margin-top:14px}.rvnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+@media(max-width:720px){.pil{grid-template-columns:1fr}.pq{font-size:18px}.pmain{font-size:20px;padding:18px}
+.atabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;margin:14px 0 14px}.atabs::-webkit-scrollbar{display:none}.atab{white-space:nowrap;padding:10px 12px;font-size:16px}.atab.lk{margin-left:0}
+.astat{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px 0 0}.astat::-webkit-scrollbar{display:none}.astat .chip{white-space:nowrap;font-size:13px;padding:6px 10px}
+.alinks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.alinks .btn{white-space:nowrap;font-size:14px;padding:8px 11px}
+.ahead h1.big{font-size:22px}.ahead .asub{display:block;font-size:16px}
+.host.withqr .wrap{padding-right:14px}.host .corner{display:none}
+.hostbar .hint{display:none}.hostbar .sec{display:none}.hostbar .menu .msec{display:block}.hostbar .menu{right:0;left:auto}}
 @media(max-width:720px){.abar{grid-template-columns:1fr 1fr}.abar #fq{grid-column:1/-1}.qrow{grid-template-columns:auto 1fr;}.qpos{display:none}.qact2{grid-column:1/-1;justify-content:flex-end}.aform{grid-template-columns:1fr}.agrid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
@@ -237,7 +289,7 @@ var PAL={"Morska":{},"Jasna":{bg:"#F6F4EF",card:"#FFFFFF",text:"#1B2A3A",muted:"
 var palKey="";
 function applyPal(n){if(n===palKey)return;palKey=n;var base=PAL["Morska"],p=PAL[n]||base,r=document.documentElement.style,k;var all={bg:"#0F2A43",card:"#17395A",text:"#F4F1EA",muted:"#C9D6E2",accent:"#F09A5E",btn:"#E8742B",btntext:"#0F2A43",border:"#4A6A8A",bar:"#2C5C8A",hostbar:"#0b1e31",ok:"#6FD08C",bad:"#FF9A8A",pick:"#FFFFFF"};for(k in all)r.setProperty("--"+k,p[k]||all[k]);if(window.QProfil)QProfil.apply()}
 /* Tytuł karty: „Q · <widok>”, niezależnie od nazwy quizu i wydarzenia */
-function tabTitle(mode){var h=location.hash.replace("#","");document.title="Q · "+(h.split("/")[0]==="admin"?"Panel sterowania":h==="tv"?"Ekran prowadzącego":h==="gp"?"Grand Prix":(mode==="poll"||FORCEP)?"Głosowanie i opinie":"Quiz")}
+function tabTitle(mode){var h=location.hash.replace("#","");document.title="Q · "+(h.split("/")[0]==="admin"?"Panel sterowania":h==="tv"?"Ekran dla sali":h==="gp"?"Grand Prix":(mode==="poll"||FORCEP)?"Głosowanie i opinie":"Quiz")}
 function setT(d){if(d&&d.title){QT=d.title;QS=d.sub||"";tabTitle(d.mode)}if(d){LOGO=d.logo||"";IDL=d.idl||null;if(d.brk)BRK=d.brk;applyPal(d.palette||"")}}
 var QMARK='<svg class="amark" role="img" aria-label="Logo quizu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0F2A43"/><circle cx="31" cy="30" r="17" fill="none" stroke="#F4F1EA" stroke-width="8"/><path d="M38 38 L50 50" stroke="#E8742B" stroke-width="9" stroke-linecap="round"/></svg>';
 var SYM=["▲","◆","●","■"],LET=["A","B","C","D"];
@@ -297,10 +349,31 @@ function stripHtml(vals,q,showC,label){if(!vals||!vals.length)return'<div class=
  return'<div class="stripw">'+(label?'<p class="sub" style="margin:0">'+esc(label)+'</p>':'')+g+'<p class="sub" style="margin:0">Odpowiedzi: '+n+' · mediana: '+fmtN(+med.toPrecision(6))+'</p></div>'}
 /* rozkład na ekranie TV: kafelki z licznikami albo oś liczbowa; przy dwóch głosowaniach „1. → 2.” */
 function distHtml(q,st,rev){if(q.kind==="num"){if(!rev)return stripHtml(st.dist1,q,false,"Pierwsze głosowanie");return(st.dist1&&st.round>1?stripHtml(st.dist1,q,true,"Pierwsze głosowanie"):"")+stripHtml(st.dist,q,true,st.dist1&&st.round>1?"Po dyskusji":"")}
- var d=rev?st.dist||[]:st.dist1||[],cnt=q.o.map(function(x,k){return rev&&st.dist1&&st.round>1?(st.dist1[k]||0)+" → "+(d[k]||0):(d[k]||0)}),dim=null;if(rev){dim=q.o.map(function(){return 1});dim[q.c]=0}return tilesHtml(q,{dim:dim,cnt:cnt})}
-function tilesHtml(q,o){var h='<div class="tiles">';for(var k=0;k<nOpt(q);k++){var c="tile "+clsOf(q,k)+(q.kind==="poll"?" nosym":"")+(o.dim&&o.dim[k]?" dim":"")+(o.pick===k?" pick":"");var inner=(q.kind==="poll"?'':'<span class="sym">'+symOf(q,k)+'</span>')+'<span class="tx">'+esc(q.o[k])+'</span>'+(o.cnt?'<span class="cnt">'+o.cnt[k]+'</span>':"");var stl=q.kind==="poll"?' style="background:'+optColor(q.o[k],k)+';color:#fff"':'';h+=o.btn?'<button class="'+c+'" data-i="'+k+'"'+stl+(o.off?" disabled":"")+'>'+inner+'</button>':'<div class="'+c+'"'+stl+'>'+inner+'</div>'}return h+"</div>"}
-function rankHtml(rows,n,max){var h="";rows.slice(0,n).forEach(function(r,k){var w=max?Math.round(100*r.pts/max):0;h+='<div class="rk"><span>'+(k+1)+'.</span><span class="nm"><i style="width:'+w+'%"></i><b>'+esc(r.name)+'</b>'+(r.team?'<small class="rteam">'+esc(r.team)+'</small>':'')+(r.streak>=2?'<small class="rstk" title="Seria poprawnych odpowiedzi">🔥 '+r.streak+'</small>':'')+'</span><span class="pt">'+r.pts+' pkt</span></div>'});return h}
+ var d=rev?st.dist||[]:st.dist1||[],tot=d.reduce(function(a,b){return a+(b||0)},0),cnt=q.o.map(function(x,k){return rev&&st.dist1&&st.round>1?(st.dist1[k]||0)+" → "+(d[k]||0):(d[k]||0)+(rev&&tot?' <small style="font-size:.6em;opacity:.85">'+Math.round(100*(d[k]||0)/tot)+'%</small>':'')}),dim=null;if(rev){dim=q.o.map(function(){return 1});dim[q.c]=0}return tilesHtml(q,{dim:dim,cnt:cnt,fill:1})}
+function tilesHtml(q,o){var h='<div class="tiles'+(o.fill?' fill':'')+'">';for(var k=0;k<nOpt(q);k++){var c="tile "+clsOf(q,k)+(q.kind==="poll"?" nosym":"")+(o.dim&&o.dim[k]?" dim":"")+(o.pick===k?" pick":"");var inner=(q.kind==="poll"?'':'<span class="sym">'+symOf(q,k)+'</span>')+'<span class="tx">'+esc(q.o[k])+'</span>'+(o.cnt?'<span class="cnt">'+o.cnt[k]+'</span>':"");var stl=q.kind==="poll"?' style="background:'+optColor(q.o[k],k)+';color:#fff"':'';h+=o.btn?'<button class="'+c+'" data-i="'+k+'"'+stl+(o.off?" disabled":"")+'>'+inner+'</button>':'<div class="'+c+'"'+stl+'>'+inner+'</div>'}return h+"</div>"}
+function rankHtml(rows,n,max){var h="";rows.slice(0,n).forEach(function(r,k){var w=max?Math.round(100*r.pts/max):0;h+='<div class="rk"><span>'+(k+1)+'.</span><span class="nm"><i style="width:'+w+'%"></i><b>'+esc(r.name)+'</b>'+(r.team?'<small class="rteam">'+esc(r.team)+'</small>':'')+(r.streak>=2?'<small class="rstk" title="Seria poprawnych odpowiedzi">🔥 '+r.streak+'</small>':'')+(r.mv?'<small class="rmv '+(r.mv>0?'up':'dn')+'" title="Zmiana miejsca od poprzedniego pytania">'+(r.mv>0?'↑':'↓')+Math.abs(r.mv)+'</small>':'')+'</span><span class="pt">'+r.pts+' pkt</span></div>'});return h}
 function teamHtml(tr,title){if(!tr||!tr.length)return"";var mx=tr[0].pts||1;return'<h2 style="margin-top:30px;font-size:32px">'+(title||"Drużyny")+'</h2>'+tr.map(function(t,k){return'<div class="rk"><span>'+(k+1)+'.</span><span class="nm"><i style="width:'+Math.round(100*t.pts/mx)+'%"></i><b>'+esc(t.team)+'</b><small class="rteam">'+t.n+' os.</small></span><span class="pt">'+t.pts+' pkt</span></div>'}).join("")}
+
+/* Pasek czasu: ułamek pozostałego czasu, ostatnie 5 s na czerwono */
+function tbarHtml(){return'<div class="tbar" id="tbar"><i></i></div>'}
+function tbarSet(left,total){var b=document.getElementById("tbar"),t=document.getElementById("tm"),w=left<=5;if(b){b.querySelector("i").style.width=Math.max(0,Math.min(100,100*left/total)).toFixed(1)+"%";b.classList.toggle("warn",w)}if(t)t.classList.toggle("warn",w)}
+function pbarHtml(a,n){return'<div class="pbar"><i style="width:'+(n?Math.round(100*Math.min(a,n)/n):0)+'%"></i></div>'}
+/* Kroki prowadzącego: główny przycisk (następny krok) i przyciski dodatkowe; wspólne dla ekranu dla sali i zakładki Prowadzenie */
+function hostSteps(st,poll){var p=st.phase,last=st.i+1>=st.n,m=null,s=[];
+ if(poll){if(p==="lobby")m={c:"pstart",l:"Start"};else if(p==="topic"){m={c:"pnext",l:last?"Zakończ głosowanie":"Następny temat →"};if(st.i>0)s.push({c:"pprev",l:"← Poprzedni temat"})}else if(p==="end")s.push({c:"pprev",l:"← Wróć do ostatniego tematu"});
+  return{main:m,sec:s,reset:{c:"preset",l:"Nowa sesja głosowania",q:"Zacząć nową sesję? Ekran wróci do strony startowej, a dotychczasowe odpowiedzi zostaną w arkuszu."}}}
+ var peer=st.peer&&(st.round||1)<2;
+ if(p==="lobby")m={c:"start",l:"Start gry"};
+ else if(p==="question"){if(peer){m={c:"discuss",l:"Dyskusja w parach"};s.push({c:"reveal",l:"Pokaż odpowiedź"})}else{m={c:"reveal",l:"Pokaż odpowiedź"};if((st.round||1)<2)s.push({c:"discuss",l:"Dyskusja i ponowne głosowanie"})}}
+ else if(p==="discuss"){m={c:"revote",l:"Głosuj ponownie"};s.push({c:"reveal",l:"Pokaż odpowiedź"})}
+ else if(p==="reveal"){m={c:"next",l:last?"Wynik końcowy":"Następne pytanie"};s.push({c:"ranking",l:"Ranking"},{c:"break",l:"Przerwa"})}
+ else if(p==="ranking"){m={c:"next",l:last?"Wynik końcowy":"Następne pytanie"};s.push({c:"break",l:"Przerwa"})}
+ else if(p==="break")m={c:"next",l:"Wróć do gry"};
+ return{main:m,sec:s,reset:{c:"reset",l:"Zakończ grę i zacznij od nowa",q:"Zakończyć grę i zacząć od nowa? Ranking zostanie wyzerowany, a odpowiedzi tej gry trafią do historii w arkuszu."}}}
+/* Zmiana miejsc w rankingu względem poprzedniego pytania (zapamiętywana na urządzeniu prowadzącego) */
+var RKS={};
+function rankMoves(st,rows){if(!rows||!rows.length||st.i<0)return rows;var g=st.game,cur={};rows.forEach(function(r,k){cur[r.name]=k+1});RKS[g+"|"+st.i]=cur;var prev=RKS[g+"|"+(st.i-1)];
+ return rows.map(function(r,k){var o={};for(var x in r)o[x]=r[x];if(prev&&prev[r.name])o.mv=prev[r.name]-(k+1);return o})}
 
 /* ---------- Telefon: tryb Wyzwanie (dawniej „Dowolny moment”: każdy gra sam, kiedy chce) ---------- */
 function freePlayer(Q,TIME,openStart,change,FL,FB,STK,FR){
@@ -314,17 +387,17 @@ function freePlayer(Q,TIME,openStart,change,FL,FB,STK,FR){
  function next(){clearInterval(wt);if(i>=Q.length){fin();return}if(i>=open)wait();else ask()}
  function send(){post({type:"result",att:att,name:name,pts:pts,good:good,tok:tok(),id:IDL?(ls("uid")||""):""})}
  function wait(){if(i>0)send();show('<p class="eyebrow">'+(i===0?'Jesteś w grze':'Przerwa w quizie')+'</p><h1 class="big">'+(i===0?'Czekamy na start':esc(BRK))+'</h1><div class="msg">'+(i===0?'Prowadzący uruchomi pierwsze pytania.':'Masz '+pts+' pkt. Kolejne pytania pojawią się tutaj same.')+' Nie zamykaj tej strony.</div>');clearInterval(wt);wt=setInterval(function(){poll(function(){if(i<open)next()})},3000)}
- function ask(go){var q=Q[i];if(q.audio&&!go){gate(function(){ask(true)});return}left=TIME;t0=Date.now();show('<p class="eyebrow">Pytanie '+(i+1)+' z '+Q.length+'</p><div class="timer" id="tm">'+TIME+' s</div><h1 class="big" style="font-size:clamp(19px,4vw,30px)">'+esc(q.q)+'</h1>'+mediaHtml(q)+(q.kind==="num"?numHtml(q,{}):tilesHtml(q,{btn:1}))+(q.audio?'<p><button class="btn ghost" id="rp">↻ Posłuchaj ponownie</button></p>':'')+(change&&q.kind!=="num"?'<div class="msg">Możesz zmienić odpowiedź do końca czasu. Liczy się moment ostatniego wyboru, więc zmiana kosztuje punkty.</div><p><button class="btn" id="ok" disabled>Zatwierdź</button></p>':''));
+ function ask(go){var q=Q[i];if(q.audio&&!go){gate(function(){ask(true)});return}left=TIME;t0=Date.now();show('<p class="eyebrow">Pytanie '+(i+1)+' z '+Q.length+'</p><div class="timer" id="tm">'+TIME+' s</div>'+tbarHtml()+'<h1 class="big" style="font-size:clamp(19px,4vw,30px)">'+esc(q.q)+'</h1>'+mediaHtml(q)+(q.kind==="num"?numHtml(q,{}):tilesHtml(q,{btn:1,fill:1}))+(q.audio?'<p><button class="btn ghost" id="rp">↻ Posłuchaj ponownie</button></p>':'')+(change&&q.kind!=="num"?'<div class="msg">Możesz zmienić odpowiedź do końca czasu. Liczy się moment ostatniego wyboru, więc zmiana kosztuje punkty.</div><p><button class="btn" id="ok" disabled>Zatwierdź</button></p>':''));
   playAudio(q);sel=-1;selT=0;var tl=document.querySelectorAll("button.tile"),okb=document.getElementById("ok");
   Array.prototype.forEach.call(tl,function(b){b.onclick=function(){var k=+b.getAttribute("data-i");if(!change){pick(k);return}sel=k;selT=Date.now()-t0;Array.prototype.forEach.call(tl,function(x){x.classList.toggle("pick",+x.getAttribute("data-i")===k)});okb.disabled=false}});
   if(okb)okb.onclick=function(){pick(sel,selT/1000)};bindNum(function(v){pick(v)});
-  clearInterval(tm);tm=setInterval(function(){left=Math.max(0,TIME-Math.floor((Date.now()-t0)/1000));var e=document.getElementById("tm");if(e)e.textContent=left+" s";if(left<=0){if(sel>=0)pick(sel,selT/1000);else pick(q.kind==="num"?null:-1)}},250)}
+  clearInterval(tm);tm=setInterval(function(){left=Math.max(0,TIME-Math.floor((Date.now()-t0)/1000));var e=document.getElementById("tm");if(e)e.textContent=left+" s";tbarSet(TIME-(Date.now()-t0)/1000,TIME);if(left<=0){if(sel>=0)pick(sel,selT/1000);else pick(q.kind==="num"?null:-1)}},250)}
  function pick(k,elp){clearInterval(tm);stopAudio();var q=Q[i],el=elp!==undefined?elp:(Date.now()-t0)/1000,none=k===null||k===-1,sc=none?{ok:0,pts:0}:scoreQ(q,k,el*1000,TIME),ok=sc.ok,gain=sc.pts;lastB=0;if(ok){good++;fst++;if(STK){lastB=bonus(fst);gain+=lastB}}else fst=0;pts+=gain;
   var body;if(q.kind==="num")body=numHtml(q,{off:1,val:none?"":k})+'<div class="msg" style="margin-top:8px">Poprawna odpowiedź: <b>'+esc(corrText(q))+'</b></div>';else{var dim=q.o.map(function(){return 1});dim[q.c]=0;body=tilesHtml(q,{dim:dim,pick:k})}
   show('<p class="eyebrow">Pytanie '+(i+1)+' z '+Q.length+'</p><h1 class="big" style="font-size:clamp(19px,4vw,30px)">'+esc(q.q)+'</h1>'+mediaHtml(q)+body);
-  app.querySelector(".wrap").insertAdjacentHTML("beforeend",'<div class="msg">'+(none?'<span class="bad">Czas minął.</span>':ok?'<span class="ok">Dobrze!</span>':'<span class="bad">Niestety, źle.</span>')+' +'+gain+' pkt'+(lastB?' (w tym bonus za serię +'+lastB+')':'')+', razem '+pts+' pkt.'+(q.cap?'<br>'+esc(q.cap):'')+'</div>'+explHtml(q)+'<p><button class="btn" id="nx" style="margin-top:20px">'+(i+1>=Q.length?"Zobacz wynik":"Dalej")+'</button></p>');
+  app.querySelector(".wrap").insertAdjacentHTML("beforeend",'<div class="msg">'+(none?'<span class="bad">Czas minął.</span>':ok?'<span class="ok">Dobrze!</span>':'<span class="bad">Tym razem nie.</span>')+' +'+gain+' pkt'+(lastB?' (w tym bonus za serię +'+lastB+')':'')+', razem '+pts+' pkt.'+(q.cap?'<br>'+esc(q.cap):'')+'</div>'+explHtml(q)+'<p><button class="btn" id="nx" style="margin-top:20px">'+(i+1>=Q.length?"Zobacz wynik":"Dalej")+'</button></p>');
   document.getElementById("nx").onclick=function(){i++;next()}}
- function fin(){send();setTimeout(function(){var rb=document.getElementById("frk");if(rb)rb.disabled=false},1200);show('<p class="eyebrow">Koniec quizu</p><h1 class="big">'+esc(name)+', twój wynik: '+pts+' pkt</h1><div class="msg">Poprawnych odpowiedzi: '+good+' z '+Q.length+'. '+(FL<999?'<br>Wykorzystane podejścia: '+tries+' z '+FL+'.':'')+(!FB?'<br>W rankingu liczy się pierwsza próba.':'')+' Dziękujemy za grę!</div><p class="row" style="margin-top:20px">'+(FR?'<button class="btn" id="frk" disabled>Jak wypadam na tle innych?</button>':'')+(tries<FL?'<button class="btn ghost" id="again">Zagraj jeszcze raz</button>':'')+'</p><div id="frout"></div>');var ag=document.getElementById("again");if(ag)ag.onclick=intro;var rb=document.getElementById("frk");if(rb)rb.onclick=function(){rb.disabled=true;rb.textContent="Ładowanie rankingu…";showRank(0)}}
+ function fin(){send();setTimeout(function(){var rb=document.getElementById("frk");if(rb)rb.disabled=false},1200);show('<p class="eyebrow">Koniec quizu</p><h1 class="big">'+esc(name)+', Twój wynik: '+pts+' pkt</h1><div class="msg">Poprawnych odpowiedzi: '+good+' z '+Q.length+'. '+(FL<999?'<br>Wykorzystane podejścia: '+tries+' z '+FL+'.':'')+(!FB?'<br>W rankingu liczy się pierwsza próba.':'')+' Dziękujemy za grę!</div><p class="row" style="margin-top:20px">'+(FR?'<button class="btn" id="frk" disabled>Jak wypadam na tle innych?</button>':'')+(tries<FL?'<button class="btn ghost" id="again">Zagraj jeszcze raz</button>':'')+'</p><div id="frout"></div>');var ag=document.getElementById("again");if(ag)ag.onclick=intro;var rb=document.getElementById("frk");if(rb)rb.onclick=function(){rb.disabled=true;rb.textContent="Ładowanie rankingu…";showRank(0)}}
  /* ranking po grze: moje miejsce, odsetek graczy z niższym wynikiem i czołówka */
  function showRank(n){get("action=freerank&name="+encodeURIComponent(name)).then(function(d){var rb=document.getElementById("frk"),o=document.getElementById("frout");if(!o)return;
   if(!d.ok){o.innerHTML='<div class="msg">Ranking jest wyłączony.</div>';if(rb)rb.remove();return}
@@ -339,7 +412,7 @@ function freePlayer(Q,TIME,openStart,change,FL,FB,STK,FR){
 /* ---------- Telefon: tryb na żywo ---------- */
 function livePlayer(LC){
  var TEAMS=(LC&&LC.teams)||null;
- var name=ls("qn"),joined=false,st=null,off=0,ans={},conf={},pend={},fail={},lastTap=0,lastSig="",newGame=false,lastMe=null;
+ var name=ls("qn"),joined=false,st=null,off=0,ans={},conf={},pend={},fail={},lastTap=0,lastSig="",hapK="",newGame=false,lastMe=null;
  function key(){return st.game+"|"+st.i+"|"+(st.round||1)}
  function load(){try{ans=JSON.parse(ls("ans")||"{}")}catch(e){ans={}}}
  function saveAns(){ls("ans",JSON.stringify(ans))}
@@ -350,23 +423,24 @@ function livePlayer(LC){
   if(!st){show('<p class="sub">Łączenie…</p>');return}
   var K=key(),a=ans[K],ast=a===undefined?"":conf[K]===a?"ok":fail[K]?"fail":"send",sig=[st.phase,st.i,st.game,st.round,a,ast,st.change,st.me&&st.me.pts,st.first].join("|");if(sig===lastSig)return;lastSig=sig;
   var h="",q=st.q;
-  if(st.phase==="lobby")h='<p class="eyebrow">Jesteś w grze</p><h1 class="big">Cześć, '+esc(name)+'!</h1><div class="msg">Czekamy na start. Patrz na ekran główny.</div>';
+  if(st.phase==="lobby")h='<p class="eyebrow">'+QT+' · na żywo</p><h1 class="big">Cześć, '+esc(name)+'!</h1><div class="msg">Prowadzący zaraz rozpocznie grę. Pytania pojawią się tutaj same; zostaw tę stronę otwartą.'+(st.me&&st.me.of>1?'<br>W grze: <b>'+st.me.of+'</b> osób.':'')+'</div>';
   else if(st.phase==="question"){var over=remaining()<=0;
    var off=(a!==undefined&&!st.change&&ast!=="fail")||over;
-   h='<p class="eyebrow">Pytanie '+(st.i+1)+' z '+st.n+(st.round>1?' · ponowne głosowanie':'')+'</p><div class="timer" id="tm">'+remaining()+' s</div>';
+   h='<p class="eyebrow">Pytanie '+(st.i+1)+' z '+st.n+(st.round>1?' · ponowne głosowanie':'')+'</p><div class="timer" id="tm">'+remaining()+' s</div>'+tbarHtml();
    if(q.kind==="num")h+=(st.phone==="buttons"?'':'<h1 class="big" style="font-size:clamp(19px,4vw,30px)">'+esc(q.q)+'</h1>'+mediaHtml(q))+numHtml(q,{val:a,off:off,label:a!==undefined&&st.change?"Zmień":"Wyślij"});
    else if(st.phone==="buttons"){h+='<div class="btns">';for(var k=0;k<nOpt(q);k++)h+='<button class="bigbtn '+clsOf(q,k)+(a===k?" pick":"")+'" data-i="'+k+'"'+(off?" disabled":"")+'>'+symOf(q,k)+'</button>';h+="</div>"}
-   else h+='<h1 class="big" style="font-size:clamp(19px,4vw,30px)">'+esc(q.q)+'</h1>'+mediaHtml(q)+(q.audio?'<div class="msg">🎵 Słuchaj fragmentu na ekranie głównym.</div>':'')+tilesHtml(q,{btn:1,off:off,pick:a});
-   if(ast==="ok")h+='<div class="msg">Odpowiedź zapisana.'+(st.change&&!over?' Możesz ją jeszcze zmienić do końca czasu, ale kosztuje to punkty.':' Czekamy na pozostałych.')+'</div>';
+   else h+='<h1 class="big" style="font-size:clamp(19px,4vw,30px)">'+esc(q.q)+'</h1>'+mediaHtml(q)+(q.audio?'<div class="msg">🎵 Słuchaj fragmentu na ekranie głównym.</div>':'')+tilesHtml(q,{btn:1,off:off,pick:a,fill:1});
+   if(ast==="ok")h+='<p class="note"><b>✓ Zapisano.</b> '+(st.change&&!over?'Do końca czasu możesz zmienić odpowiedź, ale zmiana kosztuje punkty.':'Poczekaj na pozostałych.')+'</p>';
    else if(ast==="fail")h+='<div class="msg"><span class="bad">Odpowiedź nie dotarła do serwera.</span> Sprawdź połączenie z internetem'+(over?'.':' i wybierz odpowiedź ponownie.')+'</div>';
-   else if(ast==="send")h+='<div class="msg">Wysyłanie odpowiedzi…</div>'}
+   else if(ast==="send")h+='<p class="note">Wysyłanie odpowiedzi…</p>'}
   else if(st.phase==="discuss")h='<p class="eyebrow">Pytanie '+(st.i+1)+' z '+st.n+' · dyskusja</p><h1 class="big">Porozmawiaj z sąsiadem</h1><div class="msg">'+(q?esc(q.q)+'<br><br>':'')+(st.first!==null&&st.first!==undefined&&q?'Twoja odpowiedź w pierwszym głosowaniu: <b>'+esc(ansText(q,st.first))+'</b>. ':'')+'Za chwilę ponowne głosowanie: możesz zostać przy swojej odpowiedzi albo ją zmienić.</div>';
   else if(st.phase==="reveal"){var l=st.last,good=l&&l.ok;
-   h='<p class="eyebrow">Pytanie '+(st.i+1)+' z '+st.n+'</p><h1 class="big" style="font-size:clamp(24px,5vw,40px)">'+(l?(good?'<span class="ok">Dobrze!</span>':'<span class="bad">Niestety, źle.</span>'):'<span class="bad">'+(ans[K]!==undefined?'Odpowiedź nie dotarła do serwera.':'Brak odpowiedzi.')+'</span>')+'</h1><div class="msg">Poprawna odpowiedź: <b>'+esc(corrText(q))+'</b>'+(l&&q.kind==="num"?'<br>Twoja odpowiedź: '+fmtN(l.choice):'')+(q.cap?'<br>'+esc(q.cap):'')+(l?'<br>Za to pytanie: +'+l.pts+' pkt'+(l.bonus?' oraz bonus za serię <b>+'+l.bonus+'</b>':'')+'.':'')+(st.me&&st.me.streak>=2?'<br>🔥 Seria poprawnych odpowiedzi: <b>'+st.me.streak+'</b>':'')+(st.me&&st.me.tplace?'<br>Drużyna '+esc(st.me.team)+': miejsce '+st.me.tplace.place+' z '+st.me.tplace.of+' ('+st.me.tplace.pts+' pkt)':'')+(st.me?'<br>Razem '+st.me.pts+' pkt, miejsce '+st.me.place+' z '+st.me.of+'.':'')+'</div>'+explHtml(q)}
+   h='<p class="eyebrow">Pytanie '+(st.i+1)+' z '+st.n+'</p><h1 class="big" style="font-size:clamp(24px,5vw,40px)">'+(l?(good?'<span class="ok">Dobrze!</span>':'<span class="bad">Tym razem nie.</span>'):'<span class="bad">'+(ans[K]!==undefined?'Odpowiedź nie dotarła do serwera.':'Brak odpowiedzi.')+'</span>')+'</h1><div class="msg">Poprawna odpowiedź: <b>'+esc(corrText(q))+'</b>'+(l&&q.kind==="num"?'<br>Twoja odpowiedź: '+fmtN(l.choice):'')+(q.cap?'<br>'+esc(q.cap):'')+(l?'<br>Za to pytanie: +'+l.pts+' pkt'+(l.bonus?' oraz bonus za serię <b>+'+l.bonus+'</b>':'')+'.':'')+(st.me&&st.me.streak>=2?'<br>🔥 Seria poprawnych odpowiedzi: <b>'+st.me.streak+'</b>':'')+(st.me&&st.me.tplace?'<br>Drużyna '+esc(st.me.team)+': miejsce '+st.me.tplace.place+' z '+st.me.tplace.of+' ('+st.me.tplace.pts+' pkt)':'')+(st.me?'<br>Razem '+st.me.pts+' pkt, miejsce '+st.me.place+' z '+st.me.of+'.':'')+'</div>'+explHtml(q)}
   else if(st.phase==="break")h='<p class="eyebrow">Przerwa</p><h1 class="big">'+esc(BRK)+'</h1><div class="msg">'+(st.me?'Masz '+st.me.pts+' pkt, miejsce '+st.me.place+' z '+st.me.of+'. ':'')+'Nie zamykaj tej strony.</div>';
   else if(st.phase==="ranking")h='<p class="eyebrow">Ranking</p><h1 class="big">'+(st.me?'Miejsce '+st.me.place+' z '+st.me.of:'Ranking')+'</h1><div class="msg">'+(st.me?'Masz '+st.me.pts+' pkt. ':'')+'Sprawdź ranking na ekranie głównym.</div>';
   else h='<p class="eyebrow">Koniec quizu</p><h1 class="big">'+(st.me?'Twój wynik: '+st.me.pts+' pkt':'Koniec quizu')+'</h1><div class="msg">'+(st.me?'Miejsce '+st.me.place+' z '+st.me.of+'. ':'')+'Dziękujemy za grę!</div>';
-  show(h);
+  show(h);if(st.phase==="question")tbarSet((st.time*1000-(Date.now()+off-st.startedAt))/1000,st.time);
+  if(st.phase==="reveal"&&st.last&&hapK!==K&&window.qHaptic){hapK=K;qHaptic(st.last.ok?"ok":"no")}
   Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(b){b.onclick=function(){answer(+b.getAttribute("data-i"))}});bindNum(function(v){answer(v)})}
  /* Odpowiedź uznajemy za zapisaną dopiero po potwierdzeniu z serwera (odpowiedź na POST albo pole mine w stanie gry).
     Do tego czasu jest ponawiana; serwer traktuje ponowienie tej samej odpowiedzi jako potwierdzenie. Krótkie podwójne stuknięcie jest ignorowane. */
@@ -383,52 +457,66 @@ function livePlayer(LC){
  function tick(){get("action=state&name="+encodeURIComponent(name)).then(function(d){setT(d);off=d.now-Date.now();var prev=st;st=d;if(joined)syncAns(d);
   if(joined&&d.game){var jg=ls("jg");if(jg==="?"||!jg)ls("jg",d.game);else if(jg!==d.game){joined=false;ls("joined","- ");newGame=true;lastMe=prev&&prev.game===jg?prev.me:null;lastSig=""}}
   draw()}).catch(function(){})}
- setInterval(function(){var e=document.getElementById("tm");if(e&&st&&st.phase==="question"){e.textContent=remaining()+" s";if(remaining()<=0){lastSig="";draw()}}},300);
+ setInterval(function(){var e=document.getElementById("tm");if(e&&st&&st.phase==="question"){e.textContent=remaining()+" s";tbarSet((st.time*1000-(Date.now()+off-st.startedAt))/1000,st.time);if(remaining()<=0){lastSig="";draw()}}},300);
  load();
  if(name&&ls("joined")===name&&(!TEAMS||TEAMS.indexOf(ls("team"))>=0))joined=true;
  draw();tick();setInterval(tick,2000);
  if(joined)get("action=state").then(function(d){if(!d.game||ls("jg")!==d.game){joined=false;ls("joined","- ");newGame=!!ls("jg");lastSig="";draw();return}
   claim("live",name).then(function(r){if(r.ok)post({type:"join",name:name,tok:tok(),team:TEAMS?ls("team"):""});else{joined=false;ls("joined","- ");lastSig="";draw()}})}).catch(function(){})}
 
-/* ---------- Ekran na telewizor ---------- */
+/* ---------- Ekran dla sali (#tv) ---------- */
+/* Pasek sterowania: bez pola PIN (PIN pochodzi z logowania w panelu na tym urządzeniu); bez PIN-u ekran jest tylko podglądem,
+   sterowanym z zakładki Prowadzenie w panelu (np. z telefonu). Pasek chowa się po 3 s bez ruchu myszy. */
+function hostBarHtml(st,poll,extra){var pin=ls("pin"),adm='<a class="btn ghost" href="#admin" target="_blank" rel="noopener" style="text-decoration:none">⚙ Panel prowadzącego</a>';
+ if(!poll&&st.mode!=="live")return'<div class="hostbar">'+adm+'</div>';
+ if(!pin)return'<div class="hostbar"><span class="hint" style="margin-left:0;display:inline">Ten ekran jest podglądem. Grą sterujesz w panelu, w zakładce „Prowadzenie” (także z telefonu), albo tutaj po zalogowaniu się do panelu w tej przeglądarce.</span>'+adm+'</div>';
+ var S=hostSteps(st,poll),b='<div class="hostbar">';
+ if(S.main)b+='<button class="btn" data-c="'+S.main.c+'">'+S.main.l+'</button>';
+ S.sec.forEach(function(x){b+='<button class="btn ghost sec" data-c="'+x.c+'">'+x.l+'</button>'});
+ b+=(extra||'')+'<span class="more"><button class="btn ghost" data-more="1" aria-haspopup="true">Więcej ▾</button><div class="menu">'+S.sec.map(function(x){return'<button class="btn ghost msec" data-c="'+x.c+'">'+x.l+'</button>'}).join("")+'<button class="btn ghost" data-c="'+S.reset.c+'">'+S.reset.l+'</button>'+adm+'</div></span>';
+ return b+'<span class="hint">Spacja lub strzałka w prawo: '+(S.main?esc(S.main.l.replace(" →","").toLowerCase()):'następny krok')+(poll?'':' · R: ranking · P: przerwa')+'</span></div>'}
+function wireHostBar(st,poll,run){var S=hostSteps(st,poll);
+ Array.prototype.forEach.call(document.querySelectorAll(".hostbar [data-c]"),function(b){b.onclick=function(){var c=b.getAttribute("data-c");b.blur();var m=document.querySelector(".hostbar .menu");if(m)m.classList.remove("on");if(c===S.reset.c&&!confirm(S.reset.q))return;run(c)}});
+ var mb=document.querySelector("[data-more]");if(mb)mb.onclick=function(e){e.stopPropagation();mb.nextElementSibling.classList.toggle("on")}}
+var HB={st:null,poll:false,run:null,t:null,last:0};
+function hostChrome(){function wake(){document.body.classList.remove("barhide");clearTimeout(HB.t);HB.t=setTimeout(function(){if(!document.querySelector(".hostbar .menu.on"))document.body.classList.add("barhide")},3000)}
+ ["mousemove","touchstart"].forEach(function(e){document.addEventListener(e,wake,{passive:true})});wake();
+ document.addEventListener("click",function(){var m=document.querySelector(".hostbar .menu.on");if(m)m.classList.remove("on")});
+ /* skróty klawiszowe; piloty do prezentacji wysyłają PageDown/PageUp albo strzałki */
+ document.addEventListener("keydown",function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;var st=HB.st;if(!st||!ls("pin")||!HB.run)return;if(!HB.poll&&st.mode!=="live")return;
+  var S=hostSteps(st,HB.poll),k=e.key,c=null;function has(x){return S.sec.some(function(o){return o.c===x})?x:null}
+  if(k===" "||k==="ArrowRight"||k==="PageDown"||k==="Enter")c=S.main&&S.main.c;else if(HB.poll&&(k==="ArrowLeft"||k==="PageUp"))c=has("pprev");else if(k==="r"||k==="R")c=has("ranking");else if(k==="p"||k==="P")c=has("break");
+  if(!c)return;e.preventDefault();var t=Date.now();if(t-HB.last<900)return;HB.last=t;HB.run(c)})}
 function tvPage(){
  document.body.className="host";
- var st=null,off=0,lastSig="",auto={},pin=ls("pin"),tvKey="";
- function cmd(c){post({type:"host",cmd:c,pin:document.getElementById("pin")?document.getElementById("pin").value:pin});setTimeout(tick,700)}
- function remaining(){return Math.max(0,st.time-Math.floor((Date.now()+off-st.startedAt)/1000))}
- function bar(){var b="";var p=st.phase;
-  var adm='<a class="btn ghost" href="#admin" target="_blank" rel="noopener" style="margin-left:auto;text-decoration:none">⚙ Panel sterowania</a>';
-  if(st.mode!=="live")return'<div class="hostbar">'+adm+'</div>';
-  b='<div class="hostbar"><input id="pin" type="password" placeholder="PIN" value="'+esc(pin)+'">';
-  if(p==="lobby")b+='<button class="btn" data-c="start">Start gry</button>';
-  if(p==="question")b+=(st.q&&st.q.audio?'<button class="btn ghost" data-c="replay">▶ Odtwórz ponownie</button>':'')+((st.round||1)<2?'<button class="btn ghost" data-c="discuss">Dyskusja i ponowne głosowanie</button>':'')+'<button class="btn" data-c="reveal">Pokaż odpowiedź</button>';
-  if(p==="discuss")b+='<button class="btn" data-c="revote">Głosuj ponownie</button><button class="btn ghost" data-c="reveal">Pokaż odpowiedź</button>';
-  if(p==="reveal")b+='<button class="btn" data-c="ranking">Ranking</button><button class="btn ghost" data-c="break">Przerwa</button><button class="btn" data-c="next">'+(st.i+1>=st.n?"Wynik końcowy":"Następne pytanie")+'</button>';
-  if(p==="break")b+='<button class="btn" data-c="next">Wróć do gry</button>';
-  if(p==="ranking")b+='<button class="btn ghost" data-c="break">Przerwa</button><button class="btn" data-c="next">'+(st.i+1>=st.n?"Wynik końcowy":"Następne pytanie")+'</button>';
-  b+='<button class="btn ghost" data-c="reset">Nowa gra (reset)</button>'+adm+'</div>';return b}
+ var st=null,off=0,lastSig="",auto={},tvKey="";
+ function cmd(c){postJ({type:"host",cmd:c,pin:ls("pin")}).then(function(r){if(r&&r.error==="pin")alert("Nieprawidłowy PIN. Zaloguj się ponownie w panelu prowadzącego.");else if(r&&r.error)alert(r.error);lastSig="";tick()}).catch(function(){setTimeout(tick,700)})}
+ HB.poll=false;HB.run=function(c){if(c==="replay"){if(AU){AU.currentTime=0;AU.play().catch(function(){})}return}cmd(c)};hostChrome();
+ function left(){return(st.time*1000-(Date.now()+off-st.startedAt))/1000}
+ function remaining(){return Math.max(0,Math.ceil(left()))}
  function draw(){
   if(!st){show('<p class="sub">Łączenie…</p>');return}
-  var sig=JSON.stringify([st.mode,st.phase,st.i,st.game,st.round,st.joined,st.answered,st.dist,st.dist1,st.rank,st.names,st.nteam,st.trank,st.freerank]);if(sig===lastSig)return;lastSig=sig;
-  var h="",q=st.q,p=st.phase;
-  if(st.mode!=="live"){
+  var sig=JSON.stringify([st.mode,st.phase,st.i,st.game,st.round,st.joined,st.answered,st.dist,st.dist1,st.rank,st.names,st.nteam,st.trank,st.freerank,ls("pin")?1:0]);if(sig===lastSig)return;lastSig=sig;
+  var h="",q=st.q,p=st.phase,live=st.mode==="live",corner=live&&["question","discuss","reveal","ranking","break"].indexOf(p)>=0;
+  if(!live){
    var fr=st.freerank||[],mx=fr.length?fr[0].pts:0;
    h='<p class="eyebrow">'+QT+QSUB()+'</p><h1 class="big">Dołącz do gry!</h1><div class="lobby"><div><div class="qr" id="qr"></div></div><div><p class="sub">Zeskanuj kod aparatem telefonu lub tabletu. Bez logowania, w dowolnym momencie.</p>'+(fr.length?'<h2 style="margin-top:28px;font-size:36px">Najlepsze wyniki</h2>'+rankHtml(fr,10,mx):'')+'</div></div>'}
-  else if(p==="lobby")h='<p class="eyebrow">'+QT+' · na żywo</p><h1 class="big">Dołącz do gry!</h1><div class="lobby"><div><div class="qr" id="qr"></div></div><div><p class="sub">Zeskanuj kod aparatem telefonu lub tabletu, wpisz pseudonim i czekaj na pierwsze pytanie.</p><p class="sub">Dołączyło: <b>'+(st.joined||0)+'</b></p><div class="row" style="margin-top:20px">'+(st.teams&&st.nteam?'</div><div class="teamcol">'+st.teams.concat([""]).map(function(t){var m=(st.names||[]).filter(function(n,k){return(st.nteam[k]||"")===t});if(!t&&!m.length)return"";return'<div><h3>'+(t?esc(t):"Bez drużyny")+' ('+m.length+')</h3>'+m.map(function(n){return'<span class="chip" style="display:inline-block;margin:0 6px 6px 0">'+esc(n)+'</span>'}).join("")+'</div>'}).join(""):(st.names||[]).map(function(n){return'<span class="chip">'+esc(n)+'</span>'}).join(""))+'</div></div></div>';
-  else if(p==="question")h='<div class="row" style="justify-content:space-between"><p class="eyebrow">Pytanie '+(st.i+1)+' z '+st.n+(q&&q.cat?' · '+esc(q.cat):'')+(st.round>1?' · ponowne głosowanie':'')+'</p><div class="timer" id="tm">'+remaining()+'</div></div><h1 class="big">'+esc(q.q)+'</h1>'+mediaHtml(q)+((q.typ==="Muzyka"&&!q.audio)||(q.typ==="Zdjęcie"&&!q.img)?'<div class="msg" style="color:#FF9A8A">Brak pliku multimedialnego dla tego pytania. W arkuszu użyj menu Quiz → Sprawdź pytania ze zdjęciem i muzyką.</div>':"")+(q.audio?'<p class="sub">🎵 Fragment muzyczny (jeśli nie słychać, kliknij „Odtwórz ponownie")</p>':"")+(q.kind==="num"?'<div class="msg">Odpowiedź liczbową wpisuje się na telefonie.</div>':tilesHtml(q,{}))+'<p class="sub">Odpowiedziało: '+(st.answered||0)+' z '+(st.joined||0)+'</p>';
-  else if(p==="discuss")h='<p class="eyebrow">Pytanie '+(st.i+1)+' z '+st.n+' · dyskusja</p><h1 class="big">'+esc(q.q)+'</h1>'+mediaHtml(q)+distHtml(q,st,false)+'<p class="sub">Porozmawiajcie z sąsiadem i spróbujcie się przekonać. Za chwilę ponowne głosowanie.</p>';
-  else if(p==="reveal"){var r3=(st.rank||[]).slice(0,3);
-   h='<p class="eyebrow">Pytanie '+(st.i+1)+' z '+st.n+' · poprawna odpowiedź: '+esc(q.kind==="num"?corrText(q):q.kind==="tf"?q.o[q.c]:LET[q.c])+'</p><h1 class="big">'+esc(q.q)+'</h1>'+mediaHtml(q)+distHtml(q,st,true)+(q.expl?'<p class="sub expl">'+esc(q.expl)+'</p>':'')+(q.cap?'<p class="sub">'+esc(q.cap)+'</p>':'')+'<h2 style="margin-top:30px;font-size:36px">Najlepsza trójka</h2>'+rankHtml(r3,3,r3.length?r3[0].pts:0)+(st.trank?'<p class="sub">Drużyny: '+st.trank.map(function(t,k){return(k+1)+'. '+esc(t.team)+' '+t.pts+' pkt'}).join(" · ")+'</p>':'')}
+  else if(p==="lobby")h='<p class="eyebrow">'+QT+' · na żywo</p><h1 class="big">Dołącz do gry!</h1><div class="lobby"><div><div class="qr" id="qr"></div></div><div><p class="sub">Zeskanuj kod aparatem telefonu lub tabletu, wpisz pseudonim i poczekaj na pierwsze pytanie.</p><p class="sub">Uczestnicy: <b>'+(st.joined||0)+'</b></p><div class="row" style="margin-top:20px">'+(st.teams&&st.nteam?'</div><div class="teamcol">'+st.teams.concat([""]).map(function(t){var m=(st.names||[]).filter(function(n,k){return(st.nteam[k]||"")===t});if(!t&&!m.length)return"";return'<div><h3>'+(t?esc(t):"Bez drużyny")+' ('+m.length+')</h3>'+m.map(function(n){return'<span class="chip" style="display:inline-block;margin:0 6px 6px 0">'+esc(n)+'</span>'}).join("")+'</div>'}).join(""):(st.names||[]).map(function(n){return'<span class="chip">'+esc(n)+'</span>'}).join(""))+'</div></div></div>';
+  else if(p==="question")h='<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><p class="eyebrow" style="margin:0">Pytanie '+(st.i+1)+' z '+st.n+(q&&q.cat?' · '+esc(q.cat):'')+(st.round>1?' · ponowne głosowanie':'')+'</p><div class="timer" id="tm">'+remaining()+'</div></div>'+tbarHtml()+'<h1 class="big">'+esc(q.q)+'</h1>'+mediaHtml(q)+((q.typ==="Muzyka"&&!q.audio)||(q.typ==="Zdjęcie"&&!q.img)?'<div class="msg" style="color:var(--bad)">Brak pliku multimedialnego dla tego pytania. W arkuszu użyj menu Quiz → Sprawdź pytania ze zdjęciem i muzyką.</div>':"")+(q.audio?'<p class="sub">🎵 Fragment muzyczny (jeśli nie słychać, wybierz „Odtwórz ponownie”)</p>':"")+(q.kind==="num"?'<div class="msg">Odpowiedź liczbową wpisuje się na telefonie.</div>':tilesHtml(q,{fill:1}))+pbarHtml(st.answered||0,st.joined||0)+'<p class="sub" style="margin-top:4px">Odpowiedzi: <b>'+(st.answered||0)+'</b> z '+(st.joined||0)+'</p>';
+  else if(p==="discuss")h='<p class="eyebrow">Pytanie '+(st.i+1)+' z '+st.n+' · dyskusja</p><h1 class="big">'+esc(q.q)+'</h1>'+mediaHtml(q)+distHtml(q,st,false)+'<p class="sub">Porozmawiajcie z sąsiadem i spróbujcie się nawzajem przekonać. Za chwilę ponowne głosowanie.</p>';
+  else if(p==="reveal"){var r3=rankMoves(st,st.rank||[]).filter(function(r){return r.pts>0}).slice(0,3);
+   h='<p class="eyebrow">Pytanie '+(st.i+1)+' z '+st.n+' · poprawna odpowiedź: '+esc(q.kind==="num"?corrText(q):q.kind==="tf"?q.o[q.c]:LET[q.c])+'</p><h1 class="big">'+esc(q.q)+'</h1>'+mediaHtml(q)+distHtml(q,st,true)+(q.expl?'<div class="msg expl box"><b>Wyjaśnienie.</b> '+esc(q.expl)+'</div>':'')+(q.cap?'<p class="sub">'+esc(q.cap)+'</p>':'')+(r3.length?'<h2 style="margin-top:26px;font-size:clamp(24px,3.6vh,36px)">Czołówka</h2>'+rankHtml(r3,3,r3[0].pts):'')+(st.trank?'<p class="sub">Drużyny: '+st.trank.map(function(t,k){return(k+1)+'. '+esc(t.team)+' '+t.pts+' pkt'}).join(" · ")+'</p>':'')}
   else if(p==="break"){var rb=st.rank||[];h='<p class="eyebrow">Przerwa</p><h1 class="big" style="font-size:clamp(40px,7vw,96px)">'+esc(BRK)+'</h1>'+teamHtml(st.trank)+'<h2 style="margin-top:30px;font-size:32px">Najlepsi gracze</h2>'+rankHtml(rb,5,rb.length?rb[0].pts:0)}
-  else{var rk=st.rank||[];h='<p class="eyebrow">'+(p==="final"?"Koniec quizu":"Ranking po pytaniu "+(st.i+1))+'</p><h1 class="big">'+(p==="final"?"Wyniki końcowe":st.trank?"Ranking":"Najlepsi gracze")+'</h1>'+teamHtml(st.trank,p==="final"?"Klasyfikacja drużyn":"Drużyny")+(st.trank?'<h2 style="margin-top:30px;font-size:32px">Gracze</h2>':'')+rankHtml(rk,st.trank?8:10,rk.length?rk[0].pts:0)}
-  show(h+'<div style="height:90px"></div>');
-  if(st.mode==="live"){if(p==="question"&&q&&q.audio){var kk=st.game+"|"+st.i;if(tvKey!==kk){tvKey=kk;stopAudio();AU=new Audio(q.audio);AU.play().catch(function(){})}}else stopAudio()}
-  var qe=document.getElementById("qr");if(qe)qr(qe,380);
-  app.insertAdjacentHTML("beforeend",bar());
-  Array.prototype.forEach.call(document.querySelectorAll("[data-c]"),function(b){b.onclick=function(){var c=b.getAttribute("data-c");if(c==="replay"){if(AU){AU.currentTime=0;AU.play().catch(function(){})}return}if(c==="reset"&&!confirm("Zacząć nową grę? Obecne wyniki zostaną usunięte."))return;pin=document.getElementById("pin").value;ls("pin",pin);cmd(c)}})}
- function tick(){get("action=state&full=1").then(function(d){setT(d);if(d.mode==="poll"){location.reload();return}off=d.now-Date.now();st=d;draw()}).catch(function(){})}
- setInterval(function(){if(!st)return;var e=document.getElementById("tm");if(e&&st.phase==="question"){e.textContent=remaining();
-   var ak=st.game+"|"+st.i+"|"+(st.round||1);if(remaining()<=0&&pin&&!auto[ak]){auto[ak]=1;post({type:"host",cmd:st.peer&&(st.round||1)<2?"discuss":"reveal",pin:pin});setTimeout(tick,700)}}},300);
+  else{var rk=p==="final"?(st.rank||[]):rankMoves(st,st.rank||[]);h='<p class="eyebrow">'+(p==="final"?"Koniec quizu":"Ranking po pytaniu "+(st.i+1))+'</p><h1 class="big">'+(p==="final"?"Wyniki końcowe":st.trank?"Ranking":"Najlepsi gracze")+'</h1>'+teamHtml(st.trank,p==="final"?"Klasyfikacja drużyn":"Drużyny")+(st.trank?'<h2 style="margin-top:30px;font-size:32px">Gracze</h2>':'')+rankHtml(rk,st.trank?8:10,rk.length?rk[0].pts:0)}
+  document.body.classList.toggle("withqr",corner);
+  show(h+(corner?'<div class="corner"><div id="qrc"></div><small class="cqr">dołącz</small></div>':'')+'<div style="height:90px"></div>');
+  if(live){if(p==="question"&&q&&q.audio){var kk=st.game+"|"+st.i;if(tvKey!==kk){tvKey=kk;stopAudio();AU=new Audio(q.audio);AU.play().catch(function(){})}}else stopAudio()}
+  var qe=document.getElementById("qr");if(qe)qr(qe,380);var qc=document.getElementById("qrc");if(qc)qr(qc,120);
+  app.insertAdjacentHTML("beforeend",hostBarHtml(st,false,p==="question"&&q&&q.audio?'<button class="btn ghost" data-c="replay">▶ Odtwórz ponownie</button>':''));
+  wireHostBar(st,false,HB.run);if(p==="question")tbarSet(left(),st.time)}
+ function tick(){get("action=state&full=1").then(function(d){setT(d);if(d.mode==="poll"){location.reload();return}off=d.now-Date.now();st=d;HB.st=d;draw()}).catch(function(){})}
+ setInterval(function(){if(!st)return;var e=document.getElementById("tm");if(e&&st.phase==="question"){e.textContent=remaining();tbarSet(left(),st.time);
+   var ak=st.game+"|"+st.i+"|"+(st.round||1),pin=ls("pin");if(remaining()<=0&&pin&&!auto[ak]){auto[ak]=1;post({type:"host",cmd:st.peer&&(st.round||1)<2?"discuss":"reveal",pin:pin});setTimeout(tick,700)}}},250);
  draw();tick();setInterval(tick,1500)}
 
 
@@ -462,7 +550,7 @@ function pollPlayer(){
    else h+='<textarea class="name" id="pop" maxlength="280" rows="4" placeholder="Twoja opinia…" style="resize:vertical"></textarea><div class="row" style="justify-content:space-between"><small class="sub" id="pcnt" style="margin:0">0 / 280</small><button class="btn" id="psend">Wyślij opinię</button></div><div id="pmy" style="margin-top:12px"></div>';
    h+='<div class="msg" id="pst"></div>'}
   else if(st.phase==="end")h='<p class="eyebrow">'+QT+'</p><h1 class="big">Dziękujemy za udział!</h1><div class="msg">Głosowanie i zbieranie opinii zostało zakończone.</div>';
-  else h='<p class="eyebrow">'+QT+QSUB()+'</p><h1 class="big">Jesteś połączony</h1><div class="msg">Za chwilę zaczynamy. Tematy pojawią się tutaj same. Odpowiedzi są anonimowe. Nie zamykaj tej strony.</div>';
+  else h='<p class="eyebrow">'+QT+QSUB()+'</p><h1 class="big">Połączono</h1><div class="msg">Za chwilę zaczynamy. Tematy pojawią się tutaj same, a odpowiedzi są anonimowe. Nie zamykaj tej strony.</div>';
   show(h);
   Array.prototype.forEach.call(document.querySelectorAll("button.tile"),function(b){b.onclick=function(){vote(+b.getAttribute("data-i"))}});
   var pc=document.getElementById("pwch");if(pc)pc.onclick=function(e){e.preventDefault();ls("pwho","");struct="";draw()};
@@ -478,28 +566,23 @@ function optColor(o,k){var t=String(o).trim().toLowerCase();return /^(za|tak)$/.
 function cloudGroups(ops){var g={},order=[];ops.forEach(function(o,k){var n=o.text.toLowerCase().replace(/[.!?,;:]+$/,"").replace(/\s+/g," ").trim();if(!g[n]){g[n]={text:o.text,ids:[],last:k};order.push(n)}g[n].ids.push(o.id);g[n].last=k});
  return order.map(function(n){return g[n]}).sort(function(a,b){return b.ids.length-a.ids.length||b.last-a.last})}
 function tvPoll(){
- document.body.className="host";var st=null,lastSig="",pin=ls("pin");
- function cmd(c,x){var o={type:"host",cmd:c,pin:document.getElementById("pin")?document.getElementById("pin").value:pin};if(x)for(var k in x)o[k]=x[k];return postJ(o).then(function(r){if(r&&r.error&&r.error!=="pin")alert(r.error);if(r&&r.error==="pin")alert("Nieprawidłowy PIN.");lastSig="";setTimeout(tick,300)}).catch(function(){})}
- function bar(){var p=st.phase,b='<div class="hostbar"><input id="pin" type="password" placeholder="PIN" value="'+esc(pin)+'">';
-  if(p==="lobby")b+='<button class="btn" data-c="pstart">Start</button>';
-  if(p==="topic")b+=(st.i>0?'<button class="btn ghost" data-c="pprev">← Poprzedni temat</button>':'')+'<button class="btn" data-c="pnext">'+(st.i+1>=st.n?"Zakończ":"Następny temat →")+'</button>';
-  if(p==="end")b+='<button class="btn ghost" data-c="pprev">← Wróć do ostatniego tematu</button>';
-  b+='<button class="btn ghost" data-c="preset">Nowa sesja (reset)</button><a class="btn ghost" href="#admin" target="_blank" rel="noopener" style="margin-left:auto;text-decoration:none">⚙ Panel sterowania</a></div>';return b}
+ document.body.className="host";var st=null,lastSig="";
+ HB.poll=true;HB.run=function(c){cmd(c)};hostChrome();
+ function cmd(c,x){var o={type:"host",cmd:c,pin:ls("pin")};if(x)for(var k in x)o[k]=x[k];return postJ(o).then(function(r){if(r&&r.error&&r.error!=="pin")alert(r.error);if(r&&r.error==="pin")alert("Nieprawidłowy PIN.");lastSig="";setTimeout(tick,300)}).catch(function(){})}
  function voteHtml(t,a){var c=a.counts||[],tot=c.reduce(function(x,y){return x+y},0),mx=Math.max.apply(null,c.concat([1])),nm=a.names;
   return'<div class="vbars">'+t.o.map(function(o,k){var pc=tot?Math.round(100*c[k]/tot):0;return'<div class="vbar"><div class="vl"><span>'+esc(o)+'</span><b>'+c[k]+' · '+pc+'%</b></div><div class="vt"><i class="vf" style="width:'+Math.round(100*c[k]/mx)+'%;background:'+optColor(o,k)+'"></i></div>'+(nm?'<div class="vnames">'+(nm[k]||[]).map(esc).join(", ")+'</div>':'')+'</div>'}).join("")+'</div><p class="sub">Głosów: <b>'+tot+'</b>'+(nm?' · głosowanie jawne':'')+'</p>'}
  function cloudHtml(a){var gs=cloudGroups(a.opinions||[]);if(!gs.length)return'<div class="msg">Czekamy na pierwsze opinie…</div>';var n=(a.opinions||[]).length;
   return'<div class="cloud">'+gs.slice(0,80).map(function(g,k){var m=g.ids.length,fs=Math.max(18,Math.min(44,(m>1?26+6*Math.min(m,4):26)-Math.max(0,g.text.length-40)/8));
-   return'<div class="bub'+(g.last>=n-3?" new":"")+'" data-o="'+esc(g.ids.join(","))+'" style="font-size:'+fs.toFixed(0)+'px;border-color:'+BUBC[k%6]+'">'+esc(g.text)+(m>1?'<span class="bn">×'+m+'</span>':'')+'</div>'}).join("")+'</div><p class="sub">Opinii: <b>'+(a.total||n)+'</b> · osób: <b>'+(a.authors||0)+'</b>'+(pin?' · kliknij dymek, aby ukryć go z ekranu':'')+'</p>'}
+   return'<div class="bub'+(g.last>=n-3?" new":"")+'" data-o="'+esc(g.ids.join(","))+'" style="font-size:'+fs.toFixed(0)+'px;border-color:'+BUBC[k%6]+'">'+esc(g.text)+(m>1?'<span class="bn">×'+m+'</span>':'')+'</div>'}).join("")+'</div><p class="sub">Opinii: <b>'+(a.total||n)+'</b> · osób: <b>'+(a.authors||0)+'</b>'+(ls("pin")?' · kliknij dymek, aby ukryć go z ekranu':'')+'</p>'}
  function draw(){if(!st){show('<p class="sub">Łączenie…</p>');return}
   var sig=JSON.stringify([st.sid,st.phase,st.i,st.t,st.agg]);if(sig===lastSig)return;lastSig=sig;var h="",t=st.t,p=st.phase;
   if(p==="topic"&&t){h='<p class="eyebrow">Temat '+(st.i+1)+' z '+st.n+' · '+({vote:"głosowanie",open:"głosowanie jawne",opin:"opinie"}[t.kind])+'</p><h1 class="big" style="padding-right:170px">'+esc(t.t)+'</h1>'+(t.kind!=="opin"?voteHtml(t,st.agg||{}):cloudHtml(st.agg||{}))+'<div class="corner"><div id="qr"></div><small style="color:#0F2A43;display:block;text-align:center;font-size:13px">dołącz</small></div>'}
   else if(p==="end")h='<p class="eyebrow">'+QT+QSUB()+'</p><h1 class="big" style="font-size:clamp(40px,7vw,90px)">Dziękujemy!</h1><p class="sub">Głosowanie i zbieranie opinii zakończone. Odpowiedzi zapisano w arkuszu (karta „Odpowiedzi ankiet”).</p>';
   else h='<p class="eyebrow">'+QT+QSUB()+'</p><h1 class="big">Dołącz do głosowania</h1><div class="lobby"><div><div class="qr" id="qr"></div></div><div><p class="sub">Zeskanuj kod aparatem telefonu. Bez logowania i bez pseudonimu: odpowiedzi są anonimowe.</p><p class="sub">Tematy będą pojawiać się kolejno na tym ekranie i na telefonach.</p></div></div>';
   show(h+'<div style="height:90px"></div>');var qe=document.getElementById("qr");if(qe)qr(qe,p==="topic"?130:380);
-  app.insertAdjacentHTML("beforeend",bar());
-  Array.prototype.forEach.call(document.querySelectorAll("[data-c]"),function(b){b.onclick=function(){var c=b.getAttribute("data-c");if(c==="preset"&&!confirm("Zacząć nową sesję? Ekran wróci do strony startowej; dotychczasowe odpowiedzi zostają w arkuszu."))return;pin=document.getElementById("pin").value;ls("pin",pin);cmd(c)}});
-  Array.prototype.forEach.call(document.querySelectorAll(".bub"),function(e){e.onclick=function(){pin=document.getElementById("pin").value;if(!pin)return;if(!confirm("Ukryć tę opinię z ekranu?\n\n„"+e.textContent+"”\n\nPozostanie w arkuszu z oznaczeniem „ukryta”."))return;ls("pin",pin);var ids=e.getAttribute("data-o").split(",");ids.reduce(function(pr,id){return pr.then(function(){return cmd("phide",{oid:id})})},Promise.resolve())}})}
- function tick(){get("action=pstate&full=1").then(function(d){setP(d);if(d.mode!=="poll"&&!FORCEP){location.reload();return}st=d;draw()}).catch(function(){})}
+  app.insertAdjacentHTML("beforeend",hostBarHtml(st,true));wireHostBar(st,true,HB.run);
+  Array.prototype.forEach.call(document.querySelectorAll(".bub"),function(e){e.onclick=function(){if(!ls("pin"))return;if(!confirm("Ukryć tę opinię z ekranu?\n\n„"+e.textContent+"”\n\nPozostanie w arkuszu z oznaczeniem „ukryta”."))return;var ids=e.getAttribute("data-o").split(",");ids.reduce(function(pr,id){return pr.then(function(){return cmd("phide",{oid:id})})},Promise.resolve())}})}
+ function tick(){get("action=pstate&full=1").then(function(d){setP(d);if(d.mode!=="poll"&&!FORCEP){location.reload();return}st=d;HB.st=d;draw()}).catch(function(){})}
  draw();tick();setInterval(tick,2000)}
 
 /* ---------- Grand Prix (wiele rund, punkty się kumulują) ---------- */
@@ -522,11 +605,11 @@ function gpPage(){
   (idSave(),claim("gp",v)).then(function(r){if(!r.ok){b.disabled=false;document.getElementById("nm").insertAdjacentHTML("afterend",'<div class="msg" style="color:#c0392b">Ten pseudonim jest już zajęty przez inne urządzenie. Wybierz inny.</div>');return}
    name=v;ls("gpn",name);
    get("action=gpquestions").then(function(d){if(!d.ok||!d.questions||!d.questions.length){home();return}Q=d.questions;TIME=d.time||20;change=!!d.change;round=d.round;i=0;ch=[];ms=[];ask()}).catch(function(){err(home)})})}
- function ask(go){var q=Q[i];if(q.audio&&!go){gate(function(){ask(true)});return}t0=Date.now();show('<p class="eyebrow">Runda '+round+' · pytanie '+(i+1)+' z '+Q.length+'</p><div class="timer" id="tm">'+TIME+' s</div><h1 class="big" style="font-size:clamp(19px,4vw,30px)">'+esc(q.q)+'</h1>'+mediaHtml(q)+(q.kind==="num"?numHtml(q,{}):tilesHtml(q,{btn:1}))+(q.audio?'<p><button class="btn ghost" id="rp">↻ Posłuchaj ponownie</button></p>':'')+(change&&q.kind!=="num"?'<div class="msg">Możesz zmienić odpowiedź do końca czasu. Liczy się moment ostatniego wyboru, więc zmiana kosztuje punkty.</div><p><button class="btn" id="ok" disabled>Zatwierdź</button></p>':''));
+ function ask(go){var q=Q[i];if(q.audio&&!go){gate(function(){ask(true)});return}t0=Date.now();show('<p class="eyebrow">Runda '+round+' · pytanie '+(i+1)+' z '+Q.length+'</p><div class="timer" id="tm">'+TIME+' s</div>'+tbarHtml()+'<h1 class="big" style="font-size:clamp(19px,4vw,30px)">'+esc(q.q)+'</h1>'+mediaHtml(q)+(q.kind==="num"?numHtml(q,{}):tilesHtml(q,{btn:1,fill:1}))+(q.audio?'<p><button class="btn ghost" id="rp">↻ Posłuchaj ponownie</button></p>':'')+(change&&q.kind!=="num"?'<div class="msg">Możesz zmienić odpowiedź do końca czasu. Liczy się moment ostatniego wyboru, więc zmiana kosztuje punkty.</div><p><button class="btn" id="ok" disabled>Zatwierdź</button></p>':''));
   playAudio(q);sel=-1;selT=0;var tl=document.querySelectorAll("button.tile"),okb=document.getElementById("ok");
   Array.prototype.forEach.call(tl,function(b){b.onclick=function(){var k=+b.getAttribute("data-i");if(!change){pick(k);return}sel=k;selT=Date.now()-t0;Array.prototype.forEach.call(tl,function(x){x.classList.toggle("pick",+x.getAttribute("data-i")===k)});okb.disabled=false}});
   if(okb)okb.onclick=function(){pick(sel,selT)};bindNum(function(v){pick(v)});
-  clearInterval(tm);tm=setInterval(function(){var l=Math.max(0,TIME-Math.floor((Date.now()-t0)/1000)),e=document.getElementById("tm");if(e)e.textContent=l+" s";if(l<=0){if(sel>=0)pick(sel,selT);else pick(q.kind==="num"?null:-1)}},250)}
+  clearInterval(tm);tm=setInterval(function(){var l=Math.max(0,TIME-Math.floor((Date.now()-t0)/1000)),e=document.getElementById("tm");if(e)e.textContent=l+" s";tbarSet(TIME-(Date.now()-t0)/1000,TIME);if(l<=0){if(sel>=0)pick(sel,selT);else pick(q.kind==="num"?null:-1)}},250)}
  function pick(k,msv){clearInterval(tm);stopAudio();var none=k===null||k===-1;ch[i]=k;ms[i]=none?TIME*1000:(msv!==undefined?msv:Date.now()-t0);var q=Q[i];
   show('<p class="eyebrow">Runda '+round+' · pytanie '+(i+1)+' z '+Q.length+'</p><h1 class="big" style="font-size:clamp(19px,4vw,30px)">'+esc(q.q)+'</h1>'+(q.kind==="num"?numHtml(q,{off:1,val:none?"":k}):tilesHtml(q,{pick:k,dim:q.o.map(function(x,j){return j===k?0:1})})));
   setTimeout(function(){i++;if(i>=Q.length)send();else ask()},600)}
@@ -540,7 +623,7 @@ function gpPage(){
 /* ---------- Panel prowadzącego (#admin): ustawienia i pytania ---------- */
 function adminPage(){
  document.body.className="admin";
- var D=null,pin=ls("pin"),tab=hash==="admin/glosowanie"?"p":hash==="admin/podrecznik"?"m":hash==="admin/ruch"?"r":(ls("admtab")||"set"),dirty={},own={},F={cat:"",q:"",st:"all"},busy=false;
+ var D=null,pin=ls("pin"),tab=hash==="admin/glosowanie"?"p":hash==="admin/podrecznik"?"m":hash==="admin/ruch"?"r":hash==="admin/prowadzenie"?"run":(ls("admtab")||"run"),dirty={},own={},F={cat:"",q:"",st:"all"},busy=false;
  function api(o){o.type="admin";o.pin=pin;return postJ(o)}
  function toast(t,bad){var e=document.getElementById("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.className="toast"+(bad?" bad":"");e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0},bad?6000:2500)}
  function login(msg){show('<div class="alogin">'+QMARK.replace('amark','amark big')+'<div><p class="eyebrow">'+QT+'</p><h1 class="big">Panel prowadzącego</h1></div></div><div class="acard" style="max-width:420px;margin-top:24px"><label class="alab" for="apin">PIN prowadzącego</label><input class="ain" id="apin" type="password" inputmode="numeric" autocomplete="current-password" value=""><button class="btn" id="ago" style="margin-top:14px;width:100%">Zaloguj</button>'+(msg?'<p class="bad" style="margin:12px 0 0">'+esc(msg)+'</p>':'')+'</div>');
@@ -553,15 +636,71 @@ function adminPage(){
  var PH={lobby:"lobby (czekamy na start)",question:"pytanie na ekranie",reveal:"odpowiedź odsłonięta",ranking:"ranking",break:"przerwa",final:"wynik końcowy"};
  function setting(l){var r=null;D.settings.forEach(function(o){if(o.label===l)r=o});return r?r.value:""}
  function head(){var g=D.game,live=setting("Tryb gry")==="Na żywo";
-  return '<div class="ahead"><div class="abrand">'+QMARK+'<div><p class="eyebrow">Panel prowadzącego</p><h1 class="big">'+esc(QT)+(QS?' <span class="asub">· '+esc(QS)+'</span>':'')+'</h1></div></div><div class="alinks"><a class="btn ghost" href="#tv" target="_blank">Ekran TV ↗</a><a class="btn ghost" href="'+esc(pageUrl())+'" target="_blank">Strona uczestnika ↗</a><button class="btn ghost" id="arf" title="Pobierz aktualny stan z arkusza">Odśwież</button><button class="btn ghost" id="aout">Wyloguj</button></div></div>'+
-  '<div class="astat"><span class="chip">Tryb: <b>'+esc(setting("Tryb gry"))+'</b></span>'+(live?'<span class="chip">Gra na żywo: <b>'+esc(PH[g.phase]||g.phase)+'</b>'+(g.n&&g.i>=0?' · pytanie '+(g.i+1)+' z '+g.n:'')+'</span>':'')+(setting("Tryb gry").indexOf("Głosowanie")===0?'<span class="chip">Sesja: <b>'+({lobby:"strona startowa",topic:"temat "+((D.pgame||{}).i+1)+" z "+(D.pgame||{}).n,end:"zakończona"}[(D.pgame||{}).phase]||"")+'</b></span><span class="chip">Zestaw: <b>'+esc(setting("Zestaw głosowań i opinii")||"Wszystkie")+'</b></span>':'<span class="chip">Kategoria: <b>'+esc(setting("Kategoria do gry"))+'</b></span><span class="chip">Do gry trafi: <b>'+D.use.length+'</b> '+plPyt(D.use.length)+'</span>')+'</div>'+
-  '<div class="atabs"><button class="atab'+(tab==="set"?" on":"")+'" data-t="set">Ustawienia</button><button class="atab'+(tab==="q"?" on":"")+'" data-t="q">Pytania ('+D.questions.length+')</button><button class="atab'+(tab==="p"?" on":"")+'" data-t="p">Głosowania i opinie ('+(D.topics||[]).length+')</button><button class="atab'+(tab==="m"?" on":"")+'" data-t="m">Podręcznik</button><button class="atab'+(tab==="r"?" on":"")+'" data-t="r">Ruch</button><a class="atab lk" href="#historia" target="_blank">Historia głosowań ↗</a></div>'}
- function draw(){document.body.classList.toggle("manual",tab==="m");var h=head()+(tab==="set"?settingsHtml():tab==="p"?topicsHtml():tab==="m"?manualHtml():tab==="r"?trafficHtml():questionsHtml());show(h);wire();if(tab==="q")tex(document.getElementById("qlist"))}
+  return '<div class="ahead"><div class="abrand">'+QMARK+'<div><p class="eyebrow">Panel prowadzącego</p><h1 class="big">'+esc(QT)+(QS?' <span class="asub">· '+esc(QS)+'</span>':'')+'</h1></div></div><div class="alinks"><a class="btn ghost" href="'+(String(setting("Tryb gry")).indexOf("Głosowanie")===0?esc(pollUrl())+'#tv':'#tv')+'" target="_blank">Ekran dla sali ↗</a><a class="btn ghost" href="'+esc(pageUrl())+'" target="_blank">Strona uczestnika ↗</a><button class="btn ghost" id="arf" title="Pobierz aktualny stan z arkusza">Odśwież</button><button class="btn ghost" id="aout">Wyloguj</button></div></div>'+
+  '<div class="astat"><span class="chip">Tryb: <b>'+esc(setting("Tryb gry"))+'</b></span>'+(setting("Tryb gry").indexOf("Głosowanie")===0?'<span class="chip">Sesja: <b>'+({lobby:"strona startowa",topic:"temat "+((D.pgame||{}).i+1)+" z "+(D.pgame||{}).n,end:"zakończona"}[(D.pgame||{}).phase]||"")+'</b></span><span class="chip">Zestaw: <b>'+esc(setting("Zestaw głosowań i opinii")||"Wszystkie")+'</b></span>':'<span class="chip">Kategoria: <b>'+esc(setting("Kategoria do gry"))+'</b></span><span class="chip">Do gry trafi: <b>'+D.use.length+'</b> '+plPyt(D.use.length)+'</span>')+'</div>'+
+  '<div class="atabs"><button class="atab run'+(tab==="run"?" on":"")+'" data-t="run">▶ Prowadzenie</button><button class="atab'+(tab==="set"?" on":"")+'" data-t="set">Ustawienia</button><button class="atab'+(tab==="q"?" on":"")+'" data-t="q">Pytania ('+D.questions.length+')</button><button class="atab'+(tab==="p"?" on":"")+'" data-t="p">Głosowania i opinie ('+(D.topics||[]).length+')</button><button class="atab'+(tab==="m"?" on":"")+'" data-t="m">Podręcznik</button><button class="atab'+(tab==="r"?" on":"")+'" data-t="r">Ruch</button><a class="atab lk" href="#historia" target="_blank">Historia głosowań ↗</a></div>'}
+ function draw(){document.body.classList.toggle("manual",tab==="m");var h=head()+(tab==="run"?runHtml():tab==="set"?settingsHtml():tab==="p"?topicsHtml():tab==="m"?manualHtml():tab==="r"?trafficHtml():questionsHtml());show(h);wire();if(tab==="q")tex(document.getElementById("qlist"))}
+ /* --- Prowadzenie: sterowanie grą lub głosowaniem z panelu (także z telefonu jako pilot) --- */
+ var RS=null,RO=0,RSIG="",RAUTO={},RBUSY=false,RERR="";
+ function isPoll(){return String(setting("Tryb gry")).indexOf("Głosowanie")===0}
+ function runTick(){var pl=isPoll();get(pl?"action=pstate&full=1":"action=state&full=1").then(function(d){RS=d;RS._poll=pl;RO=d.now-Date.now();RERR="";if(tab==="run")runPaint()}).catch(function(){RERR="Brak połączenia z serwerem. Ponawiam…";if(tab==="run")runPaint()})}
+ function rLeft(){return RS?(RS.time*1000-(Date.now()+RO-RS.startedAt))/1000:0}
+ function corrOf(q){if(q.c!==undefined)return{c:q.c,val:q.val,tol:q.tol};var x=byRow(q.id);if(!x)return null;var v=x.v,k=kindOf(v[11]);return k==="num"?{c:-1,val:parseN(v[13]),tol:parseN(v[14])||0}:{c:"ABCD".indexOf(v[6])}}
+ function qOfRow(r){var x=byRow(r);if(!x)return null;var v=x.v,k=kindOf(v[11]),o=k==="tf"?["Prawda","Fałsz"]:[v[2],v[3],v[4],v[5]];while(o.length>2&&o[o.length-1]==="")o.pop();return{kind:k,q:v[1],o:o,c:"ABCD".indexOf(v[6]),val:parseN(v[13]),tol:parseN(v[14])||0,expl:v[12],cap:v[10],cat:v[0],typ:v[8],src:v[9]}}
+ function runInner(){var st=RS;if(!st)return'<div class="acard"><p class="sub" style="margin:0">Łączenie z grą…</p></div>';
+  var err=RERR?'<p class="bad" style="margin:0 0 10px">'+esc(RERR)+'</p>':'',links='<div class="plinks"><a class="btn ghost" href="'+(st._poll?esc(pollUrl())+'#tv':'#tv')+'" target="_blank">Ekran dla sali ↗</a><a class="btn ghost" href="'+esc(st._poll?pollUrl():pageUrl())+'" target="_blank">Strona uczestnika ↗</a>'+(st._poll?'':'<button class="btn ghost" id="rvw">Przejrzyj quiz</button>')+'</div>';
+  if(!st._poll&&st.mode!=="live"){var fr=st.freerank||[];
+   return'<div class="pil"><div class="acard">'+err+'<p class="pstage">Tryb: <b>Wyzwanie</b></p><p class="sub" style="margin:0">Każdy gra sam, w dowolnym momencie, więc tej gry się nie prowadzi. Ekran dla sali pokazuje kod QR i najlepsze wyniki. Godziny otwarcia i liczbę podejść ustawisz w zakładce Ustawienia.</p>'+links+'</div><div class="acard"><h3 class="asec">Najlepsze wyniki</h3>'+(fr.length?'<ol class="prk">'+fr.slice(0,10).map(function(r){return'<li><span>'+esc(r.name)+'</span><b>'+r.pts+' pkt</b></li>'}).join("")+'</ol>':'<p class="sub" style="margin:0">Nikt jeszcze nie zagrał.</p>')+'</div></div>'}
+  var S=hostSteps(st,st._poll),p=st.phase,h='<div class="pil"><div class="acard">'+err;
+  if(st._poll){var t=st.t,a=st.agg||{};
+   h+='<p class="pstage">'+(p==="topic"?'Temat <b>'+(st.i+1)+' z '+st.n+'</b>':p==="end"?'<b>Głosowanie zakończone</b>':'<b>Strona startowa</b>: uczestnicy dołączają')+'</p>';
+   if(p==="topic"&&t){var c=a.counts||[],tot=c.reduce(function(x,y){return x+y},0);h+='<div class="pq">'+esc(t.t)+'</div>'+(t.kind!=="opin"?'<div class="pans">'+t.o.map(function(o,k){return'<div><span>'+esc(o)+'</span><b>'+(c[k]||0)+(tot?' <small>'+Math.round(100*(c[k]||0)/tot)+'%</small>':'')+'</b></div>'}).join("")+'</div><p class="pstage">Głosów: <b>'+tot+'</b></p>':'<p class="pstage">Opinii: <b>'+(a.total||(a.opinions||[]).length)+'</b> · osób: <b>'+(a.authors||0)+'</b>. Dymek ukryjesz, klikając go na ekranie dla sali.</p>')}
+   else if(p==="lobby")h+='<p class="sub" style="margin:0">Na ekranie dla sali widać kod QR. Gdy uczestnicy dołączą, rozpocznij głosowanie.</p>'}
+  else{var q=st.q,cr=q?corrOf(q):null;
+   h+='<p class="pstage">'+(p==="lobby"?'<b>Lobby</b>: uczestnicy dołączają':p==="final"?'<b>Gra zakończona</b>':'Pytanie <b>'+(st.i+1)+' z '+st.n+'</b> · '+esc(PH[p]||p)+(st.round>1?' · ponowne głosowanie':''))+'</p>';
+   if(p==="lobby")h+='<div class="pmeta"><div><span class="pnum">'+(st.joined||0)+'</span><small>uczestników</small></div></div>'+((st.names||[]).length?'<div class="row" style="gap:6px;margin-top:8px">'+st.names.map(function(n){return'<span class="chip" style="font-size:14px;padding:4px 10px">'+esc(n)+'</span>'}).join("")+'</div>':'');
+   if(q&&p!=="lobby"&&p!=="final"){h+='<div class="pq">'+esc(q.q)+'</div>';
+    if(q.kind==="num")h+='<div class="pans"><div class="good"><span>Poprawna odpowiedź</span><b>'+(cr&&isFinite(cr.val)?esc(fmtN(cr.val)+(cr.tol?" ± "+fmtN(cr.tol):"")):"?")+'</b></div></div>';
+    else{var d=st.dist||[];h+='<div class="pans">'+q.o.map(function(o,k){var g=cr&&cr.c===k;return'<div'+(g?' class="good"':'')+'><span>'+(q.kind==="tf"?"":LET[k]+". ")+esc(o)+(g?' <small>✓ poprawna</small>':'')+'</span>'+(st.dist?'<b>'+(d[k]||0)+'</b>':'')+'</div>'}).join("")+'</div>'}
+    if(p==="question")h+='<div class="pmeta"><div><span class="pnum" id="rtm">'+Math.max(0,Math.ceil(rLeft()))+'</span><small>sekund</small></div><div><span class="pnum">'+(st.answered||0)+'<span style="font-size:.5em;color:var(--muted)"> / '+(st.joined||0)+'</span></span><small>odpowiedzi</small></div></div>'+tbarHtml()}
+   if(p==="final")h+='<p class="sub" style="margin:0">Wyniki końcowe są na ekranie dla sali. Kolejną grę rozpoczniesz przyciskiem poniżej.</p>'}
+  if(S.main)h+='<button class="btn pmain" data-rc="'+S.main.c+'">'+esc(S.main.l)+'</button>';
+  else if(p==="final")h+='<button class="btn pmain" data-rc="'+S.reset.c+'">Nowa gra</button>';
+  if(S.sec.length)h+='<div class="psec">'+S.sec.map(function(x){return'<button class="btn ghost" data-rc="'+x.c+'">'+esc(x.l)+'</button>'}).join("")+'</div>';
+  if(!st._poll&&!D.random&&D.use.length===st.n&&st.i+1<st.n&&["question","discuss","reveal","ranking","break"].indexOf(p)>=0){var nx=qOfRow(D.use[st.i+1]);if(nx)h+='<div class="pnext">Następne pytanie: <b>'+esc(nx.q)+'</b></div>'}
+  if(p!=="lobby"&&(p!=="final"||st._poll))h+='<p class="pdanger"><button data-rc="'+S.reset.c+'">'+esc(S.reset.l)+'</button></p>';
+  h+=links+'</div><div class="acard"><h3 class="asec">'+(st._poll?'Jak to działa':'Ranking')+'</h3>';
+  if(st._poll)h+='<p class="sub" style="margin:0;font-size:15px">Uczestnicy głosują anonimowo na telefonach. Główny przycisk przełącza tematy na ekranie dla sali i na telefonach. Na komputerze podłączonym do rzutnika ten sam krok wykonasz spacją albo pilotem do prezentacji.</p>';
+  else{var rk=st.rank||[];h+=rk.length?'<ol class="prk">'+rk.slice(0,10).map(function(r){return'<li><span>'+esc(r.name)+(r.team?' <small style="color:var(--muted)">'+esc(r.team)+'</small>':'')+'</span><b>'+r.pts+' pkt</b></li>'}).join("")+'</ol>':'<p class="sub" style="margin:0;font-size:15px">Ranking pojawi się po pierwszym odsłonięciu odpowiedzi.</p>';
+   h+='<p class="sub" style="margin:12px 0 0;font-size:14px">Wskazówka: na komputerze podłączonym do rzutnika ten sam krok wykonasz spacją albo pilotem do prezentacji, R pokazuje ranking, P przerwę.</p>'}
+  return h+'</div></div>'}
+ function runHtml(){if(!RS)runTick();RSIG="";return'<div id="runbox">'+runInner()+'</div>'}
+ function runPaint(){var b=document.getElementById("runbox");if(!b)return;var st=RS||{},sig=JSON.stringify([st.phase,st.i,st.game,st.round,st.joined,st.answered,st.dist,st.rank,st.names,st.sid,st.agg,st.t,st.freerank,st.mode,RERR]);if(sig===RSIG)return;RSIG=sig;b.innerHTML=runInner();wireRun();tbarSet(rLeft(),st.time||1)}
+ function rcmd(c){if(RBUSY)return;var S=RS?hostSteps(RS,RS._poll):null;if(S&&c===S.reset.c&&!confirm(S.reset.q))return;RBUSY=true;Array.prototype.forEach.call(document.querySelectorAll("[data-rc]"),function(b){b.disabled=true});
+  postJ({type:"host",cmd:c,pin:pin}).then(function(r){RBUSY=false;if(r&&r.error==="pin"){login("Sesja wygasła lub PIN został zmieniony. Zaloguj się ponownie.");return}if(r&&r.error)toast(r.error,1);RSIG="";runTick()}).catch(function(){RBUSY=false;RSIG="";toast("Brak połączenia z serwerem. Spróbuj ponownie.",1);runPaint()})}
+ function wireRun(){Array.prototype.forEach.call(document.querySelectorAll("[data-rc]"),function(b){b.onclick=function(){rcmd(b.getAttribute("data-rc"))}});var v=document.getElementById("rvw");if(v)v.onclick=review}
+ /* próba quizu: pytania w kolejności i wyglądzie z gry, bez uruchamiania gry */
+ function review(){var L=D.use.map(qOfRow).filter(function(x){return x}),i=0;if(!L.length){toast("Do gry nie trafia żadne pytanie. Sprawdź kategorię i aktywne pytania.",1);return}
+  var ov=document.createElement("div");ov.className="aover";document.body.appendChild(ov);
+  function paint(){var q=L[i],dim=q.kind==="num"?null:q.o.map(function(x,j){return j===q.c?0:1});
+   ov.innerHTML='<div class="amodal rvw" role="dialog" aria-label="Próba quizu"><div class="ahead" style="margin:0 0 6px"><p class="eyebrow" style="margin:0">Pytanie '+(i+1)+' z '+L.length+(q.cat?' · '+esc(q.cat):'')+'</p><button class="ib" id="rvx" title="Zamknij">✕</button></div>'+(D.random?'<p class="sub" style="font-size:14px;margin:0 0 8px">W grze kolejność będzie losowa.</p>':'')+
+    '<h2 class="big" style="font-size:clamp(20px,3vw,28px)">'+esc(q.q)+'</h2>'+(q.typ!=="Tekst"&&q.typ&&q.src?'<p class="sub" style="font-size:14px">'+(q.typ==="Muzyka"?"🎵":"🖼")+' '+esc(q.src)+'</p>':'')+
+    (q.kind==="num"?'<div class="msg">Poprawna odpowiedź: <b>'+esc(isFinite(q.val)?corrText(q):"(brak wartości)")+'</b></div>':tilesHtml(q,{dim:dim}))+(q.expl?explHtml(q):'')+(q.cap?'<p class="sub" style="font-size:15px">'+esc(q.cap)+'</p>':'')+
+    '<div class="rvnav"><button class="btn ghost" id="rvp"'+(i?'':' disabled')+'>← Poprzednie</button><button class="btn" id="rvn">'+(i+1<L.length?'Następne →':'Zakończ przegląd')+'</button></div></div>';
+   if(/\$|\\\(|\\\[/.test(ov.innerHTML))tex(ov);
+   document.getElementById("rvx").onclick=close;document.getElementById("rvp").onclick=function(){if(i){i--;paint()}};document.getElementById("rvn").onclick=function(){if(i+1<L.length){i++;paint()}else close()}}
+  function key(e){if(e.key==="Escape")close();else if(e.key==="ArrowRight"&&i+1<L.length){i++;paint()}else if(e.key==="ArrowLeft"&&i){i--;paint()}}
+  function close(){ov.remove();document.removeEventListener("keydown",key)}
+  ov.onclick=function(e){if(e.target===ov)close()};document.addEventListener("keydown",key);paint()}
+ setInterval(function(){if(D&&tab==="run")runTick()},1500);
+ setInterval(function(){if(!D||tab!=="run"||!RS||RS._poll||RS.phase!=="question")return;var l=rLeft(),e=document.getElementById("rtm");if(e)e.textContent=Math.max(0,Math.ceil(l));tbarSet(l,RS.time);
+  var ak=RS.game+"|"+RS.i+"|"+(RS.round||1);if(l<=0&&!RAUTO[ak]){RAUTO[ak]=1;postJ({type:"host",cmd:RS.peer&&(RS.round||1)<2?"discuss":"reveal",pin:pin}).then(function(){RSIG="";runTick()}).catch(function(){})}},250);
  /* --- ustawienia --- */
  /* tryb dowolny nazywa się teraz „Wyzwanie”; etykiety w arkuszu zostają, zmienia się tylko wyświetlana nazwa */
  function dispLabel(l){return String(l).replace(/^Tryb dowolny: /,"Wyzwanie: ").replace(" (tryb dowolny)"," (wyzwanie)")}
  function dtIn(v){return v?v.replace(" ","T"):""}
- function ctl(o,id){var v=dirty.hasOwnProperty(o.label)?dirty[o.label]:o.value;if(o.label==="Zestaw głosowań i opinii"&&!o.readonly)o={label:o.label,value:o.value,row:o.row,strict:true,opts:["Wszystkie"].concat(psets())};
+ function ctl(o,id){var v=dirty.hasOwnProperty(o.label)?dirty[o.label]:o.value;
+  if(/^(Nazwa quizu|Podtytuł)/.test(o.label)&&o.opts&&!o.strict)return'<input class="ain" id="'+id+'" list="'+id+'l" value="'+esc(v)+'"><datalist id="'+id+'l">'+o.opts.map(function(x){return'<option value="'+esc(x)+'">'}).join("")+'</datalist>';if(o.label==="Zestaw głosowań i opinii"&&!o.readonly)o={label:o.label,value:o.value,row:o.row,strict:true,opts:["Wszystkie"].concat(psets())};
   if(o.readonly)return /^https?:/.test(v)?'<a class="aval" href="'+esc(v)+'" target="_blank">'+esc(v)+'</a>':'<span class="aval">'+esc(v)+'</span>';
   if(o.kind==="datetime")return '<input class="ain" type="datetime-local" id="'+id+'" value="'+esc(dtIn(v))+'">';
   if(o.opts&&o.strict){var op=o.opts.slice();if(op.indexOf(v)<0)op.unshift(v);return '<select class="ain" id="'+id+'">'+op.map(function(x){return'<option'+(x===v?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select>'}
@@ -591,7 +730,7 @@ function adminPage(){
    '<p class="sub" style="font-size:14px;margin:6px 0 0"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--accent);opacity:.35"></span> wejścia &nbsp; <span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--accent)"></span> urządzenia (każde liczone raz dziennie)</p></div>';
   // tabela modułów
   var rows=Object.keys(TRN).map(function(m){var a=trSum(rng,function(k){return k===m}),pn=trSum(rng,function(k){return k===m+":panel"}),ek=trSum(rng,function(k){return k===m+":ekran"}),u=0;rng.forEach(function(x){if(x.p[m])u+=x.p[m][1]});return [m,a,pn,ek,u]}).filter(function(r){return r[1]+r[2]+r[3]>0}).sort(function(a,b){return (b[1]+b[2]+b[3])-(a[1]+a[2]+a[3])});
-  h+='<div class="acard" style="margin-top:16px;padding-bottom:14px"><h3 class="asec">Moduły (ostatnie '+TRD+' dni)</h3>'+(rows.length?'<div style="overflow-x:auto"><table class="trtab"><tr><th>Moduł</th><th>Uczestnicy: wejścia</th><th>Uczestnicy: urządzenia</th><th>Panel</th><th>Ekran prowadzącego</th></tr>'+rows.map(function(r){return '<tr><td>'+esc(TRN[r[0]])+'</td><td>'+r[1]+'</td><td>'+r[4]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join("")+'</table></div>':'<p class="sub">Brak wejść w tym okresie.</p>')+
+  h+='<div class="acard" style="margin-top:16px;padding-bottom:14px"><h3 class="asec">Moduły (ostatnie '+TRD+' dni)</h3>'+(rows.length?'<div style="overflow-x:auto"><table class="trtab"><tr><th>Moduł</th><th>Uczestnicy: wejścia</th><th>Uczestnicy: urządzenia</th><th>Panel</th><th>Ekran dla sali</th></tr>'+rows.map(function(r){return '<tr><td>'+esc(TRN[r[0]])+'</td><td>'+r[1]+'</td><td>'+r[4]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join("")+'</table></div>':'<p class="sub">Brak wejść w tym okresie.</p>')+
    '<p class="sub" style="font-size:14px;margin:10px 0 0">Licznik nie używa ciasteczek i nie zapisuje adresów IP ani danych osobowych. Pomija boty, przeglądarki sterowane automatycznie i wejścia z komputera deweloperskiego (localhost). Dane z bieżących minut mogą dojść z opóźnieniem do 2 minut.</p></div>';
   return h}
  function wireR(){var b=document.getElementById("trre");if(b)b.onclick=function(){TR=null;draw()};
@@ -606,19 +745,37 @@ function adminPage(){
  /* motyw świąteczny całego QUOZ: osobny przełącznik, zapisywany od razu (nie w karcie Sterowanie) */
  function seasonHtml(){var on=!!D.swieta,pv=window.QSwieta&&QSwieta.forced()!==null;
   return '<div class="acard aseason"><h3 class="asec">🎄 Motyw świąteczny całego QUOZ</h3><p class="sub" style="margin:0 0 12px;font-size:15px">Zimowa wioska z Mikołajem, choinka, girlanda i delikatny śnieg we wszystkich modułach. Uczestnicy bez własnej skórki dostają paletę czerwieni i zieleni; każdy może wyłączyć ozdoby w „Mój wygląd”. Zmiana dociera do telefonów w ciągu ok. 30 minut (od razu po ponownym otwarciu strony na tym urządzeniu). Działa od listopada do stycznia.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="chip">Teraz: <b>'+(on?"włączony":"wyłączony")+'</b></span><button class="btn'+(on?" ghost":"")+'" id="xmas">'+(on?"Wyłącz motyw":"Włącz motyw")+'</button><a class="btn ghost" href="../?swieta=1" target="_blank">Podgląd ↗</a></div>'+(pv?'<p class="sub" style="font-size:14px">Ta karta jest otwarta z podglądem (?swieta=…) i pokazuje go niezależnie od ustawienia.</p>':'')+'</div>'}
- function settingsHtml(){var h=(D.weakPin?'<div class="msg" style="margin-bottom:16px;border-left:6px solid var(--bad)"><b>PIN prowadzącego jest krótki.</b> Ustaw w polu „PIN prowadzącego” co najmniej 8 cyfr: panel i ekran TV są dostępne z internetu, a krótki PIN łatwiej odgadnąć. Taki sam długi PIN warto ustawić w pozostałych modułach (karta Sterowanie w ich arkuszach).</div>':'')+seasonHtml()+'<div class="agrid">',open=false,n=0;
-  D.settings.forEach(function(o,k){if(o.section){if(open)h+='</div>';h+='<div class="acard"><h3 class="asec">'+esc(o.section)+'</h3>';open=true;return}
-   if(!open){h+='<div class="acard">';open=true}
-   var id="f"+k,ch=dirty.hasOwnProperty(o.label);h+='<div class="afield'+(ch?" chg":"")+'"><label class="alab" for="'+id+'">'+esc(dispLabel(o.label))+'</label>'+ctl(o,id)+'</div>'});
-  if(open)h+='</div>';h+='</div>';
+ /* Ustawienia według trybu gry: najważniejsze pola na górze, sekcje innego trybu zwinięte (rozwijane jednym kliknięciem) */
+ var KEYS=[],SO={};
+ function keysNow(){return cur("Tryb gry").indexOf("Głosowanie")===0?["Tryb gry","Zestaw głosowań i opinii","Nazwa quizu","Podtytuł (np. nazwa wydarzenia)"]:["Tryb gry","Kategoria do gry","Liczba pytań w quizie","Czas na pytanie (s)","Nazwa quizu","Podtytuł (np. nazwa wydarzenia)"]}
+ function cur(l){return dirty.hasOwnProperty(l)?dirty[l]:setting(l)}
+ function secOff(name){var m=cur("Tryb gry"),live=m==="Na żywo",free=m==="Wyzwanie",poll=m.indexOf("Głosowanie")===0,n=String(name).toUpperCase();
+  if(n.indexOf("DRUŻYNY")>=0)return live?"":"dotyczy gry na żywo";
+  if(n.indexOf("WYZWANIE")>=0)return free?"":"dotyczy trybu Wyzwanie";
+  if(n.indexOf("GRAND PRIX")>=0)return cur("Grand Prix")==="Włączone"?"":"Grand Prix wyłączone";
+  if(poll&&/PYTANIA I CZAS|PRZERWY|UCZESTNICY|MULTIMEDIA/.test(n))return"nie dotyczy głosowania";
+  return""}
+ function fieldHtml(o,k){var id="f"+k,ch=dirty.hasOwnProperty(o.label);return'<div class="afield'+(ch?" chg":"")+'"><label class="alab" for="'+id+'">'+esc(dispLabel(o.label))+'</label>'+ctl(o,id)+'</div>'}
+ function settingsHtml(){var h=(D.weakPin?'<div class="awarn"><span><b>PIN prowadzącego jest krótki.</b> Ustaw co najmniej 8 cyfr, bo panel i ekran dla sali są dostępne z internetu. Taki sam PIN warto ustawić w pozostałych modułach.</span><a href="#" id="topin">Przejdź do pola PIN</a></div>':''),open=false,n=0,sec=null;
+  KEYS=keysNow();h+='<div class="agrid"><div class="acard akey"><h3 class="asec">Najważniejsze</h3><div class="akgrid">';
+  KEYS.forEach(function(l){D.settings.forEach(function(o,k){if(o.label===l&&!o.section)h+=fieldHtml(o,k)})});
+  h+='</div></div>';
+  D.settings.forEach(function(o,k){if(o.section){if(open)h+=sec;sec=null;var off=secOff(o.section);
+    if(off){var op=!!SO[o.section];h+='<details class="acard" data-sec="'+esc(o.section)+'"'+(op?" open":"")+'><summary><span><h3 class="asec">'+esc(o.section)+'</h3><small>'+esc(off)+'</small></span></summary>';sec='</details>'}
+    else{h+='<div class="acard"><h3 class="asec">'+esc(o.section)+'</h3>';sec='</div>'}open=true;return}
+   if(KEYS.indexOf(o.label)>=0)return;
+   if(!open){h+='<div class="acard">';sec='</div>';open=true}
+   h+=fieldHtml(o,k)});
+  if(open)h+=sec;h+='</div>'+seasonHtml();
   n=Object.keys(dirty).length;
   h+='<div class="asave'+(n?" on":"")+'"><span>'+(n?'Niezapisane zmiany: <b>'+n+'</b>':'Wszystkie zmiany zapisane')+'</span><button class="btn ghost" id="sdrop"'+(n?"":" disabled")+'>Odrzuć</button><button class="btn" id="ssave"'+(n?"":" disabled")+'>Zapisz zmiany</button></div>';
   return h}
  function onField(o,el){var v=el.value;if(o.kind==="datetime")v=v?v.replace("T"," ").slice(0,16):"";if(o.label==="Paleta kolorów")applyPal(v);if(v===o.value)delete dirty[o.label];else dirty[o.label]=v;
+  if(o.label==="Tryb gry"||o.label==="Grand Prix"){var y=window.scrollY;draw();window.scrollTo(0,y);return}
   var f=el.closest(".afield");if(f)f.classList.toggle("chg",dirty.hasOwnProperty(o.label));var n=Object.keys(dirty).length,b=document.querySelector(".asave");
   if(b){b.classList.toggle("on",!!n);b.querySelector("span").innerHTML=n?'Niezapisane zmiany: <b>'+n+'</b>':'Wszystkie zmiany zapisane';document.getElementById("ssave").disabled=!n;document.getElementById("sdrop").disabled=!n}}
  function saveSettings(){var ch=Object.keys(dirty).map(function(l){return{label:l,value:dirty[l]}});if(!ch.length)return;
-  var np=dirty["PIN prowadzącego"];if(np!==undefined&&!confirm("Zmieniasz PIN prowadzącego na "+np+". Nowy PIN będzie potrzebny do panelu i ekranu TV. Kontynuować?"))return;
+  var np=dirty["PIN prowadzącego"];if(np!==undefined&&!confirm("Zmieniasz PIN prowadzącego na "+np+". Nowy PIN będzie potrzebny do panelu i ekranu dla sali. Kontynuować?"))return;
   run({op:"set",changes:ch},"Ustawienia zapisane.").then(function(ok){if(ok&&np!==undefined){pin=np;ls("pin",np)}})}
  /* --- pytania --- */
  function cats(){var c=D.categories.slice();D.questions.forEach(function(q){if(q.v[0]&&c.indexOf(q.v[0])<0)c.push(q.v[0])});return c}
@@ -721,7 +878,10 @@ function adminPage(){
   document.getElementById("aout").onclick=function(){ls("pin","");pin="";D=null;login("")};
   if(tab==="set"){D.settings.forEach(function(o,k){var el=document.getElementById("f"+k);if(el){el.oninput=el.onchange=function(){if(el.value==="__own__"){own[o.label]=1;draw();var n=document.getElementById("f"+k);if(n){n.focus();n.select()}return}onField(o,el)}}});
    document.getElementById("xmas").onclick=function(){var v=!D.swieta;run({op:"season",on:v},v?"Motyw świąteczny włączony.":"Motyw świąteczny wyłączony.").then(function(ok){if(ok&&window.QSwieta)QSwieta.set(!!D.swieta)})};
+   Array.prototype.forEach.call(document.querySelectorAll("details[data-sec]"),function(d){d.ontoggle=function(){SO[d.getAttribute("data-sec")]=d.open}});
+   var tp=document.getElementById("topin");if(tp)tp.onclick=function(e){e.preventDefault();var f=null;D.settings.forEach(function(o,k){if(o.label==="PIN prowadzącego")f=document.getElementById("f"+k)});if(f){var dd=f.closest("details");if(dd)dd.open=true;f.scrollIntoView({block:"center"});f.focus()}};
    document.getElementById("ssave").onclick=saveSettings;document.getElementById("sdrop").onclick=function(){dirty={};own={};applyPal(setting("Paleta kolorów"));draw()};return}
+  if(tab==="run"){wireRun();return}
   if(tab==="p"){wireP();return}
   if(tab==="m"){wireM();return}
   if(tab==="r"){wireR();return}

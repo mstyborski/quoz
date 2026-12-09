@@ -26,13 +26,13 @@ with sync_playwright() as p:
     pg.goto(B + "/v2/#admin")
     pg.fill("#apin", "0000"); pg.click("#ago"); pg.wait_for_selector("text=Nieprawidłowy PIN")
     check("zły PIN odrzucony", True)
-    pg.fill("#apin", "1213"); pg.click("#ago"); pg.wait_for_selector(".agrid")
+    pg.fill("#apin", "1213"); pg.click("#ago"); pg.wait_for_selector(".atab"); pg.click(".atab[data-t=set]"); pg.wait_for_selector(".agrid")
     check("logowanie poprawnym PIN-em", True)
 
     # ustawienia: tryb gry, liczba pytań, data
     lab = lambda t: pg.locator(".afield", has=pg.locator("label", has_text=t)).locator(".ain")
     lab("Tryb gry").select_option("Wyzwanie")
-    check("Nazwa quizu: rozwijana lista z opcjami", lab("Nazwa quizu").locator("option").count() >= 4)
+    check("Nazwa quizu: pole tekstowe z podpowiedziami", pg.locator(".afield", has=pg.locator("label", has_text="Nazwa quizu")).locator("datalist option").count() >= 3)
     check("Odblokowane pytania: rozwijana lista", lab("Odblokowane pytania (wyzwanie)").locator("option").count() >= 4)
     lab("Liczba pytań w quizie").select_option("__own__")
     lab("Liczba pytań w quizie").fill("3")

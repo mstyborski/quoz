@@ -19,7 +19,7 @@ with sync_playwright() as p:
         if init: ctx.add_init_script(init)
         pg = ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("dialog", lambda d: d.accept()); return pg
     # --- panel: tematy i tryb ---
-    ad = page(1280, 900); ad.goto(B + "/v2/#admin"); ad.fill("#apin", "1213"); ad.click("#ago"); ad.wait_for_selector(".agrid")
+    ad = page(1280, 900); ad.goto(B + "/v2/#admin"); ad.fill("#apin", "1213"); ad.click("#ago"); ad.wait_for_selector(".atab"); ad.click(".atab[data-t=set]"); ad.wait_for_selector(".agrid")
     ad.click(".atab[data-t=p]"); ad.wait_for_selector("#pnew")
     ad.click("#pnew"); ad.fill("#p0", "Seminarium"); ad.fill("#p2", "Jak oceniasz wystąpienie?")
     for j, o in zip(range(3, 6), ["Bardzo dobrze", "Dobrze", "Słabo"]): ad.fill("#p%d" % j, o)
@@ -41,9 +41,9 @@ with sync_playwright() as p:
     check("TV: ekran startowy głosowania", True)
     P = []
     for k in range(3):
-        pg = page(390, 800); pg.goto(B + "/v2/"); pg.wait_for_selector("text=Jesteś połączony"); P.append(pg)
+        pg = page(390, 800); pg.goto(B + "/v2/"); pg.wait_for_selector("text=Połączono"); P.append(pg)
     check("telefon: dołączenie bez pseudonimu", True)
-    check("nagłówek „Głosowanie i opinie” zamiast nazwy quizu", "GŁOSOWANIE I OPINIE" in P[0].inner_text(".eyebrow").upper() and "Quiz" not in P[0].inner_text(".eyebrow") and P[0].title() == "Q · Głosowanie i opinie" and tv.title() == "Q · Ekran prowadzącego")
+    check("nagłówek „Głosowanie i opinie” zamiast nazwy quizu", "GŁOSOWANIE I OPINIE" in P[0].inner_text(".eyebrow").upper() and "Quiz" not in P[0].inner_text(".eyebrow") and P[0].title() == "Q · Głosowanie i opinie" and tv.title() == "Q · Ekran dla sali")
     check("panel: nagłówek „Głosowanie i opinie”", "Głosowanie i opinie" in ad.inner_text("h1"))
     tv.click('[data-c="pstart"]'); P[0].wait_for_selector("button.tile")
     check("sesja obejmuje tylko wybrany zestaw (2 tematy)", pst()["n"] == 2)
@@ -67,7 +67,7 @@ with sync_playwright() as p:
     check("moderacja: ukryta opinia znika z ekranu", "Za szybkie tempo" not in tv.inner_text("body"))
     hid = [r for r in api("/__sheet?n=Odpowiedzi%20ankiet") if len(r) > 7 and r[7] == "TAK"]
     check("moderacja: opinia zostaje w arkuszu z oznaczeniem", len(hid) == 1 and hid[0][5] == "Za szybkie tempo")
-    tv.click('[data-c="pnext"]'); P[1].wait_for_selector("text=Dziękujemy za udział")
+    tv.click('[data-c="pnext"]'); P[1].wait_for_selector("text=Dziękujemy za udział"); tv.wait_for_selector("text=Dziękujemy!", timeout=8000)
     check("koniec sesji na telefonie i ekranie", "Dziękujemy" in tv.inner_text("body"))
     check("brak błędów JavaScript", not errs)
     if errs: print(errs)

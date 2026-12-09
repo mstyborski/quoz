@@ -44,7 +44,7 @@ with sync_playwright() as p:
     check("odpowiedzi wszystkich trzech graczy zapisane (" + ",".join(who) + ")", who == ["Ala", "Bartek", "Celina"])
     for nm, pg in players.items():
         txt = pg.inner_text("body")
-        check(nm + ": telefon potwierdza zapis", "Odpowiedź zapisana" in txt)
+        check(nm + ": telefon potwierdza zapis", "Zapisano" in txt)
     host("reveal"); time.sleep(3)
     for nm, pg in players.items():
         txt = pg.inner_text("body")

@@ -57,7 +57,7 @@ with sync_playwright() as p:
     P["Ala"].fill("#nv", "29,5"); P["Ala"].click("#nsend")
     P["Bartek"].wait_for_selector("#nv"); P["Bartek"].fill("#nv", "40"); P["Bartek"].press("#nv", "Enter")
     time.sleep(2.5)
-    check("Liczba: telefon potwierdza zapis", "Odpowiedź zapisana" in P["Ala"].inner_text("body"))
+    check("Liczba: telefon potwierdza zapis", "Zapisano" in P["Ala"].inner_text("body"))
     host("reveal"); time.sleep(3)
     rows = [r for r in api("/__sheet?n=Odpowiedzi%20live")[1:] if r[3] == 1]
     a = [r for r in rows if r[2] == "Ala"][0]; b = [r for r in rows if r[2] == "Bartek"][0]
@@ -74,7 +74,7 @@ with sync_playwright() as p:
     f.click("#nx"); f.wait_for_selector("#nv"); f.fill("#nv", "29"); f.click("#nsend"); f.wait_for_selector("text=Dobrze")
     check("dowolny: Liczba dokładnie = 1000 pkt maks.", "29 (± 2)" in f.inner_text("body"))
     # --- panel: nowe pytanie liczbowe ---
-    ad = page(1280, 900); ad.goto(B + "/v2/#admin"); ad.fill("#apin", "1213"); ad.click("#ago"); ad.wait_for_selector(".agrid")
+    ad = page(1280, 900); ad.goto(B + "/v2/#admin"); ad.fill("#apin", "1213"); ad.click("#ago"); ad.wait_for_selector(".atab"); ad.click(".atab[data-t=set]"); ad.wait_for_selector(".agrid")
     ad.click(".atab[data-t=q]"); ad.click("#qnew"); ad.wait_for_selector(".amodal")
     ad.fill("#e0", "Test rodzajów"); ad.click('input[name=ek][value="Liczba"]', force=True)
     ad.fill("#e1", "Ile to 2+2?"); ad.fill("#e13", "4"); ad.fill("#e14", "0,5"); ad.fill("#e12", "Arytmetyka.")
