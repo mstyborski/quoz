@@ -259,6 +259,29 @@
     inp.addEventListener('input', draw); draw();
   };
 
+
+  // PR-2026-05-12.2: kwietnik – trójkąt równoramienny opisany na kole o promieniu 2; podstawa x, pole P(x) = 2x³/(x² − 16)
+  F['kwietnik'] = el => {
+    const h = x => 4 * x * x / (x * x - 16), P = x => 2 * x * x * x / (x * x - 16);
+    const S = 10.5, X = x => 150 + x * S, Y = y => 192 - y * S;
+    const G = slady({ x0: 4.5, x1: 10, y0: 15, y1: 40, xt: [5, 6, 7, 8, 9, 10], yt: [20, 30, 40], xl: 'x', yl: 'P' });
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 200" role="img" aria-label="Trójkąt równoramienny opisany na kole fontanny">
+      <polygon class="r-t"/><polygon class="r-o"/><circle cx="${X(0)}" cy="${Y(2)}" r="${2 * S}" class="r-arc" style="stroke-dasharray:none;fill:var(--acc2)"/></svg>
+      <label class="rsl"><span>Przesuń suwak: podstawa <i>x</i> = <b class="r-xv"></b> m</span>
+      <input type="range" min="4.6" max="10" step="0.1" value="5.5" aria-label="długość podstawy x"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const x = +inp.value, pts = [[-x / 2, 0], [x / 2, 0], [0, h(x)]].map(p => X(p[0]) + ',' + Y(p[1])).join(' ');
+      q('.r-t').setAttribute('points', pts); q('.r-o').setAttribute('points', pts);
+      q('.r-xv').textContent = pl(x, 1);
+      q('.rout').innerHTML = `Wysokość ≈ <b>${pl(h(x), 2)}&nbsp;m</b>, pole kwietnika ≈ <b>${pl(P(x), 2)}&nbsp;m²</b>`;
+      G.add(x, P(x));
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   window.QRuch = {
     F,
     // „@ruch nazwa” → miejsce na rysunek (przed parsowaniem Markdown)
