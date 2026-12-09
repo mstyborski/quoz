@@ -1230,21 +1230,20 @@ function cssRGB(v){const c=document.createElement('canvas').getContext('2d');c.f
  if(s[0]==='#')return [1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const m=s.match(/[\d.]+/g)||[0,0,0];return m.slice(0,3).map(Number)}
 let onTheme=null;new MutationObserver(()=>{if(onTheme)onTheme()}).observe(document.documentElement,{attributes:true,attributeFilter:['style']});
 function fitCanvas(cv,ratio){const w=Math.max(200,Math.round(cv.clientWidth||cv.parentNode.clientWidth||360)),d=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(w*d);cv.height=Math.round(w*d/ratio);return {W:cv.width,H:cv.height,d}}
-const FR={cantor:{n:'Zbiór Cantora',max:7},koch:{n:'Płatek Kocha',max:6},sier:{n:'Trójkąt Sierpińskiego',max:7},mandel:{n:'Zbiór Mandelbrota',max:0}};
-const FRS={m:'koch',n:3,c:-1,z:null};
+const FR={cantor:{n:'Zbiór Cantora',max:7},koch:{n:'Płatek Kocha',max:6},sier:{n:'Trójkąt Sierpińskiego',max:7}};
+const FRS={m:'koch',n:3};
 function tFraktale(m){if(m&&FR[m])FRS.m=m;const S=FRS,o=FR[S.m];S.n=Math.min(S.n,o.max||7);onTheme=null;
  M.innerHTML=`<div class="card"><h1>Fraktale</h1><div class="mut">Fraktal to figura, której fragment po powiększeniu przypomina całość. Najprostsze fraktale powstają przez powtarzanie bez końca jednego kroku. Ich długości i pola tworzą ciągi geometryczne, a wymiar wyraża się logarytmem.</div><div class="chips" id="fm">${Object.entries(FR).map(([k,v])=>`<button class="chip${k===S.m?' on':''}" data-m="${k}">${v.n}</button>`).join('')}</div></div>
- <div class="lay"><div class="card">${S.m==='mandel'?`<canvas id="cv" style="width:100%;aspect-ratio:1.4;display:block;border-radius:12px;touch-action:manipulation;cursor:zoom-in" aria-label="Zbiór Mandelbrota; dotknij, aby powiększyć"></canvas><div class="chips"><button class="btn sec" id="zr">Cały zbiór</button><span class="mut" id="zi" style="align-self:center"></span></div><div class="mut">Dotknij rysunku, aby powiększyć trzykrotnie wybrane miejsce.</div>${ctl('c','c',-2.5,1,0.05,S.c,'cp')}`:`<div id="pl"></div>${ctl('n','krok n',0,o.max,1,S.n,'ca')}<div class="chips"><button class="btn" id="an">▶ buduj krok po kroku</button></div>`}</div><div class="card" id="info"></div></div>`;
+ <div class="lay"><div class="card"><div id="pl"></div>${ctl('n','krok n',0,o.max,1,S.n,'ca')}<div class="chips"><button class="btn" id="an">▶ buduj krok po kroku</button></div></div><div class="card" id="info"></div></div>`;
  document.querySelectorAll('#fm .chip').forEach(b=>b.onclick=()=>{clearT();tFraktale(b.dataset.m)});
- if(S.m==='mandel')return mandel();
  const W=440,svg=(h,g)=>`<svg class="pl" viewBox="0 0 ${W} ${h}" role="img" aria-label="${o.n}, krok ${S.n}">${g}</svg>`;
  function draw(){const n=S.n;let g='',h=300;
   if(S.m==='cantor'){h=n*36+48;let I=[[0,1]];for(let k=0;k<=n;k++){const y=14+k*36;I.forEach(([a,b])=>g+=`<rect x="${20+a*400}" y="${y}" width="${Math.max(.6,(b-a)*400)}" height="18" rx="${(b-a)*400>3?2:0}" style="fill:${k===n?'var(--acc)':'var(--line)'}"/>`);
     g+=`<text class="tk" x="436" y="${y+13}" text-anchor="end">${k}</text>`;I=I.flatMap(([a,b])=>{const t=(b-a)/3;return [[a,a+t],[b-t,b]]})}
    g+=`<text class="tk" x="20" y="${h-6}">0</text><text class="tk" x="420" y="${h-6}" text-anchor="end">1</text>`}
-  else if(S.m==='koch'){const s=300,cx=220,top=34,P=[[cx,top],[cx+s/2,top+s*Math.sqrt(3)/2],[cx-s/2,top+s*Math.sqrt(3)/2]];let pts=[P[0],P[1],P[2],P[0]];
+  else if(S.m==='koch'){const s=290,cx=220,top=18,P=[[cx,top],[cx+s/2,top+s*Math.sqrt(3)/2],[cx-s/2,top+s*Math.sqrt(3)/2]];let pts=[P[0],P[1],P[2],P[0]];
    for(let k=0;k<n;k++){const q=[pts[0]];for(let i=0;i<pts.length-1;i++){const [x1,y1]=pts[i],[x2,y2]=pts[i+1],dx=(x2-x1)/3,dy=(y2-y1)/3,a=[x1+dx,y1+dy],b=[x1+2*dx,y1+2*dy],c=[a[0]+dx/2+dy*Math.sqrt(3)/2,a[1]+dy/2-dx*Math.sqrt(3)/2];q.push(a,c,b,[x2,y2])}pts=q}
-   h=360;g+=`<polygon points="${P.map(p=>p.join(',')).join(' ')}" style="fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4"/><polygon points="${pts.slice(0,-1).map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ')}" style="fill:var(--acc);fill-opacity:.16;stroke:var(--acc);stroke-width:${n>4?1.1:1.8};stroke-linejoin:round"/>`}
+   h=Math.ceil(top*2+2*s/Math.sqrt(3));g+=`<polygon points="${P.map(p=>p.join(',')).join(' ')}" style="fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4"/><polygon points="${pts.slice(0,-1).map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ')}" style="fill:var(--acc);fill-opacity:.16;stroke:var(--acc);stroke-width:${n>4?1.1:1.8};stroke-linejoin:round"/>`}
   else{const s=380,x0=30,y0=345;let T=[[[x0,y0],[x0+s,y0],[x0+s/2,y0-s*Math.sqrt(3)/2]]];
    for(let k=0;k<n;k++)T=T.flatMap(([A,B,C])=>{const m=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2],ab=m(A,B),bc=m(B,C),ca=m(C,A);return [[A,ab,ca],[ab,B,bc],[ca,bc,C]]});
    h=360;g+=`<polygon points="${x0},${y0} ${x0+s},${y0} ${x0+s/2},${y0-s*Math.sqrt(3)/2}" style="fill:var(--line);opacity:.45"/><path d="${T.map(t=>'M'+t.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join('L')+'Z').join('')}" style="fill:var(--acc);stroke:var(--acc);stroke-width:.3"/>`}
@@ -1269,32 +1268,6 @@ function infoSier(n){return `<h2>Trójkąt Sierpińskiego</h2><div class="mut">Z
  <div class="okm">Pola tworzą ciąg geometryczny o ilorazie ${KX('\\tfrac34')}, więc dążą do zera. Obwody tworzą ciąg o ilorazie ${KX('\\tfrac32')} i rosną nieograniczenie.</div>
  <div class="note">Wacław Sierpiński opisał tę figurę w 1915&nbsp;r. Ten sam kształt wyłania się z trójkąta Pascala, gdy zamalujemy w nim liczby nieparzyste: <a href="#pascal" style="color:var(--acc)">zobacz w pomocy „Trójkąt Pascala”</a>.</div>
  <div class="mut">Wymiar: 3 kopie w skali ${KX('\\tfrac12')}, więc ${KX('2^D=3')}, czyli ${KX('D=\\log_2 3\\approx1{,}58')}.</div>`}
-function mandel(){const S=FRS,cv=document.getElementById('cv'),ctx=cv.getContext('2d'),R0={x:-0.75,y:0,w:3.5};if(!S.z)S.z={...R0};
- function render(){const {W,H}=fitCanvas(cv,1.4),z=S.z,sc=z.w/W,x0=z.x-z.w/2,y0=z.y+sc*H/2,zoom=R0.w/z.w,it=Math.round(80+45*Math.log(zoom)/Math.log(3));
-  const bg=cssRGB('--card'),ac=cssRGB('--acc'),ink=cssRGB('--ink'),hi=cssRGB('--lv3'),img=ctx.createImageData(W,H),D=img.data;
-  for(let j=0;j<H;j++){const ci=y0-j*sc;for(let i=0;i<W;i++){const cr=x0+i*sc;let x=0,y=0,k=0,x2=0,y2=0;
-    while(k<it&&x2+y2<=4){y=2*x*y+ci;x=x2-y2+cr;x2=x*x;y2=y*y;k++}
-    const p=4*(j*W+i);let col;if(k>=it)col=ink;else{const t=Math.sqrt(k/it),u=Math.min(1,t*1.6);col=t<.6?bg.map((b,q)=>b+(ac[q]-b)*u):ac.map((a,q)=>a+(hi[q]-a)*((t-.6)/.4))}
-    D[p]=col[0];D[p+1]=col[1];D[p+2]=col[2];D[p+3]=255}}
-  ctx.putImageData(img,0,0);
-  // znacznik liczby c z suwaka (oś rzeczywista)
-  const mx=(S.c-x0)/sc,my=(y0-0)/sc;if(mx>-10&&mx<W+10&&my>-10&&my<H+10){const r=7*Math.min(2,window.devicePixelRatio||1);ctx.lineWidth=r/2.5;ctx.strokeStyle=`rgb(${cssRGB('--lv4')})`;ctx.fillStyle=`rgb(${bg})`;ctx.beginPath();ctx.arc(mx,my,r,0,7);ctx.fill();ctx.stroke()}
-  document.getElementById('zi').textContent=zoom>1.01?`powiększenie ×${F(zoom,0)}, ${it} iteracji`:''}
- function info(){const c=S.c,z=[0];for(let k=0;k<40&&Math.abs(z[k])<1e6;k++)z.push(z[k]*z[k]+c);const esc=z.some(v=>Math.abs(v)>2),inS=c>=-2-1e-9&&c<=0.25+1e-9;
-  const shown=z.slice(0,11).map(v=>Math.abs(v)>1e5?'…':F(v,3)).join('; ');
-  const W2=420,H2=150,ny=12,yy=v=>H2/2-Math.max(-2.6,Math.min(2.6,v))*H2/5.4;let g=`<line x1="20" y1="${yy(0)}" x2="${W2-6}" y2="${yy(0)}" class="ax"/><line x1="20" y1="${yy(2)}" x2="${W2-6}" y2="${yy(2)}" class="dsh"/><line x1="20" y1="${yy(-2)}" x2="${W2-6}" y2="${yy(-2)}" class="dsh"/><text class="tk" x="16" y="${yy(2)+4}" text-anchor="end">2</text><text class="tk" x="16" y="${yy(-2)+4}" text-anchor="end">−2</text>`;
-  let path='';for(let k=0;k<=ny&&k<z.length;k++){const x=20+k*(W2-30)/ny;path+=(k?'L':'M')+x.toFixed(1)+' '+yy(z[k]).toFixed(1);g+=`<circle cx="${x}" cy="${yy(z[k])}" r="3.6" style="fill:${Math.abs(z[k])>2?'var(--lv4)':'var(--acc)'}"/>`}
-  g=`<path d="${path}" style="fill:none;stroke:var(--mut);stroke-width:1.3"/>`+g;
-  document.getElementById('info').innerHTML=`<h2>Zbiór Mandelbrota</h2><div class="mut">Dla liczby ${KX('c')} budujemy ciąg rekurencyjny:</div><div class="fx">${KX('z_0=0,\\qquad z_{n+1}=z_n^2+c',1)}</div><div class="mut">Do zbioru Mandelbrota należą te ${KX('c')}, dla których ciąg jest ograniczony. Gdy któryś wyraz ma wartość bezwzględną większą niż 2, ciąg na pewno ucieka do nieskończoności.</div>
-   <div style="margin-top:8px">Dla ${KX('c='+tn(c))}: <span class="mut">${shown}${z.length>11?'; …':''}</span></div><svg class="pl" viewBox="0 0 ${W2} ${H2}" role="img" aria-label="Wyrazy ciągu">${g}</svg>
-   <div class="${inS?'okm':'nom'}">${inS?`Ciąg jest ograniczony, więc ${KX('c='+tn(c))} należy do zbioru.${Math.abs(c+1)<1e-9?' Wyrazy krążą: 0, −1, 0, −1, …':Math.abs(c+2)<1e-9?' Od trzeciego wyrazu ciąg jest stały: 0, −2, 2, 2, …':Math.abs(c-0.25)<1e-9?' To prawy kraniec zbioru na osi: wyrazy rosną do ½.':''}`:`Ciąg ucieka do nieskończoności${esc?'':' (powoli)'}, więc ${KX('c='+tn(c))} nie należy do zbioru.`}</div>
-   <div class="note">Na osi liczbowej zbiór Mandelbrota to przedział ${KX('[-2,\\tfrac14]')}. Jego prawdziwy kształt widać na płaszczyźnie liczb zespolonych ${KX('c=x+yi')}, gdzie ${KX('i^2=-1')}. Na rysunku oś pozioma to ${KX('x')}, pionowa to ${KX('y')}, a znacznik pokazuje liczbę ${KX('c')} z suwaka. Powiększany brzeg odsłania coraz nowe spirale i małe kopie całego zbioru.</div>
-   <div class="mut">Pierwsze komputerowe obrazy tego zbioru powstały w latach 1978–1980. Nazwa upamiętnia Benoît Mandelbrota <span class="wym">[czyt. benua mandelbrota]</span>, który w 1975&nbsp;r. wprowadził słowo „fraktal”. Brzeg zbioru ma wymiar 2 (Mitsuhiro Shishikura <span class="wym">[czyt. micuhiro sziszikura]</span>, 1998).</div>`}
- bindCtl(M,S,()=>{info();render()});
- cv.onclick=e=>{const r=cv.getBoundingClientRect(),z=S.z,fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,hw=z.w*r.height/r.width;S.z={x:z.x-z.w/2+fx*z.w,y:z.y+hw/2-fy*hw,w:z.w/3};render()};
- document.getElementById('zr').onclick=()=>{S.z={...R0};render()};
- onTheme=()=>{if(document.getElementById('cv')===cv)render()};info();render()}
-
 // =================== LICZBA π LOSOWO: IGŁA BUFFONA I MONTE CARLO ===================
 const BF={m:'igla',l:0.8};
 function tBuffon(m){if(m==='igla'||m==='mc')BF.m=m;const S=BF,ig=S.m==='igla';onTheme=null;
@@ -1342,7 +1315,7 @@ function tBuffon(m){if(m==='igla'||m==='mc')BF.m=m;const S=BF,ig=S.m==='igla';on
 // ---------- nawigacja ----------
 const VIEWS={kratka:()=>tKratka('sin'),kratkah:()=>tKratka('h1'),kratkaw:()=>tKratka('e2'),viete:tViete,prawd:tPrawd,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,przekroje:tPrzekroje,cavalieri:tCavalieri,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi,fraktale:tFraktale,buffon:tBuffon};
 // skróty z ciekawostek: otwierają narzędzie od razu we właściwym trybie
-const ALIAS={cantor:['fraktale','cantor'],koch:['fraktale','koch'],sierpinski:['fraktale','sier'],mandelbrot:['fraktale','mandel'],igla:['buffon','igla'],montecarlo:['buffon','mc']};
+const ALIAS={cantor:['fraktale','cantor'],koch:['fraktale','koch'],sierpinski:['fraktale','sier'],igla:['buffon','igla'],montecarlo:['buffon','mc']};
 function route(){clearT();onTheme=null;let k=(location.hash||'#pascal').slice(1),md;if(ALIAS[k])[k,md]=ALIAS[k];const v=VIEWS[k]?k:'pascal';
  const gi=Math.max(0,GROUPS.findIndex(g=>g[1].some(([id])=>id===v))),bt=(cls,attr,n)=>`<button class="${cls}" ${attr}>${n}</button>`;
  document.getElementById('tabs').innerHTML=`<div class="hr1">${GROUPS.map((g,i)=>bt(i===gi?'on':'',`data-g="${i}" aria-pressed="${i===gi}"`,g[0])).join('')}</div><div class="hr2">${GROUPS[gi][1].map(([id,n])=>bt(id===v?'on':'',`data-t="${id}"`,n)).join('')}</div>`;

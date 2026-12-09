@@ -393,8 +393,6 @@ with sync_playwright() as p:
     ok('48' in fr.locator('#info').inner_text() and '5,333' in fr.locator('#info').inner_text(), 'fraktale: płatek Kocha po 2 krokach – 48 boków, obwód 3 · (4/3)² ≈ 5,333')
     fr.locator('#fm [data-m="cantor"]').click(); fr.locator('#n').evaluate("e=>{e.value=2;e.oninput()}")
     ok('0,4444' in fr.locator('#info').inner_text(), 'fraktale: zbiór Cantora po 2 krokach – długość (2/3)² ≈ 0,4444')
-    fr.locator('#fm [data-m="mandel"]').click(); fr.locator('#c').evaluate("e=>{e.value=0.5;e.oninput()}")
-    ok('nie należy' in fr.locator('#info').inner_text(), 'fraktale: c = 0,5 poza zbiorem Mandelbrota')
     narz(fr, 'buffon'); fr.locator('[data-add="1000"]').click()
     ok('1000' in fr.locator('#info').inner_text().replace('\u00a0', '').replace(' ', ''), 'liczba π losowo: 1000 rzutów igły')
     fr.locator('#bm [data-m="mc"]').click(); fr.locator('[data-add="100"]').click(); fr.locator('[data-add="100"]').click()
