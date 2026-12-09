@@ -201,6 +201,36 @@
     inp.addEventListener('input', draw); draw();
   };
 
+
+  // PR-2024-12-13.2: czworokąt OBCD pod wykresem f(x) = (12x − 84)/(x − 8); wierzchołek C wędruje po wykresie
+  F['czworokat-f'] = el => {
+    const f = x => (12 * x - 84) / (x - 8), P = x => 21 / 4 * (x * x - 56) / (x - 8);
+    const S = 26, X = x => 30 + x * S, Y = y => 196 - y * S / 1.6;
+    const G = slady({ x0: 0, x1: 7, y0: 30, y1: 60, xt: [0, 3.5, 7], yt: [30, 45, 60], xl: 'x', yl: 'P', fmt: v => pl(v, 1).replace(/,0$/, '') });
+    let d = ''; for (let i = 0; i <= 80; i++) { const x = 7.6 * i / 80; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(Math.max(-1.5, f(x))).toFixed(1) }
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 270 214" role="img" aria-label="Czworokąt OBCD pod wykresem funkcji f">
+      <line x1="${X(0)}" y1="${Y(0)}" x2="${X(8.5)}" y2="${Y(0)}" class="r-axs"/><line x1="${X(0)}" y1="${Y(-1)}" x2="${X(0)}" y2="${Y(14)}" class="r-axs"/>
+      <text x="${X(8.5) - 6}" y="${Y(0) - 6}" class="i">x</text><text x="${X(0) + 6}" y="12" class="i">y</text>
+      <path d="${d}" class="r-cv"/><polygon class="r-t" points=""/><polygon class="r-o" points=""/>
+      <g class="r-lb"><text x="${X(0) - 14}" y="${Y(0) + 14}">O</text><text x="${X(7) - 4}" y="${Y(0) + 15}">B</text><text x="${X(0) - 16}" y="${Y(10.5) + 4}">D</text><text class="r-lC"></text></g>
+      <circle class="r-pt" r="6"/></svg>
+      <label class="rsl"><span>Przesuń suwak: <i>x</i> = <b class="r-xv"></b></span>
+      <input type="range" min="0.2" max="6.8" step="0.1" value="3" aria-label="pierwsza współrzędna punktu C"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const x = +inp.value, y = f(x), pts = [[0, 0], [7, 0], [x, y], [0, 10.5]].map(p => X(p[0]) + ',' + Y(p[1])).join(' ');
+      q('.r-t').setAttribute('points', pts); q('.r-o').setAttribute('points', pts);
+      const c = q('.r-pt'); c.setAttribute('cx', X(x)); c.setAttribute('cy', Y(y));
+      const l = q('.r-lC'); l.setAttribute('x', X(x) + 8); l.setAttribute('y', Y(y) - 8); l.textContent = 'C';
+      q('.r-xv').textContent = pl(x, 1);
+      q('.rout').innerHTML = `Pole czworokąta <i>OBCD</i> ≈ <b>${pl(P(x), 2)}</b>`;
+      G.add(x, P(x));
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   window.QRuch = {
     F,
     // „@ruch nazwa” → miejsce na rysunek (przed parsowaniem Markdown)
