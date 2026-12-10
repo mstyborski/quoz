@@ -1,9 +1,9 @@
-// Q Test: rejestr testów (skoroszytów). Każdy skoroszyt ma własny serwer Apps Script i własny link:
+// Q Test: rejestr testów (skoroszytów). Każdy skoroszyt to osobny test w bazie QUOZ (…/functions/v1/qtest/<skrót>) z własnym linkiem:
 //   uczestnik: https://mstyborski.github.io/quoz/test/?t=SKRÓT
 //   prowadzący: https://mstyborski.github.io/quoz/test/?t=SKRÓT#host
-// Link bez ?t= prowadzi do testu domyślnego (SCRIPT_URL w test/index.html, obecnie ARiZ).
-// Nowy wpis: skrót z małych liter i cyfr (bez polskich znaków), pełna nazwa i adres wdrożenia kończący się na /exec.
+// Link bez ?t= prowadzi do testu domyślnego (QUOZ_API.test w quoz-config.js, obecnie ARiZ).
+// Nowy wpis: skrót z małych liter i cyfr (bez polskich znaków), pełna nazwa i adres testu w bazie (skrót na końcu adresu).
 // Instrukcja zakładania skoroszytu dla nowego przedmiotu: panel prowadzącego → „Testy i nowy przedmiot”, albo test/README.md.
 window.QTESTY = {
-  // rr2: { n: 'Równania różniczkowe 2', url: 'https://script.google.com/macros/s/…/exec' },
+  // rr2: { n: 'Równania różniczkowe 2', url: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qtest/rr2' },
 };

@@ -28,7 +28,9 @@ var SETDEF = [
   { label: 'Wynik po zakończeniu', def: 'Pokaż punkty' },
   { label: 'Losowa kolejność odpowiedzi A–D', def: 'Tak' },
   { label: 'Tolerancja domyślna (odpowiedzi liczbowe)', def: '0.0006' },
-  { label: 'Sesja (nadaje panel prowadzącego)', def: 's1' }
+  { label: 'Sesja (nadaje panel prowadzącego)', def: 's1' },
+  { label: 'Kartka z obliczeniami', def: 'Tak' },
+  { label: 'Komunikat na koniec', def: '' }
 ];
 var GRACE_MS = 8000;   // zapas na opóźnienie sieci przy ostatniej sekundzie testu
 // Wydajność przy dużej grupie (65+ osób): ustawienia i pytania idą z pamięci podręcznej (unieważnianej przy edycji arkusza
@@ -98,7 +100,9 @@ function cfgObj_(c) {
     showScore: String(c['Wynik po zakończeniu'] || '').indexOf('Nie') !== 0,
     shuffle: String(c['Losowa kolejność odpowiedzi A–D'] || 'Tak') !== 'Nie',
     tol: (function (v) { var x = num_(v); return isFinite(x) && x >= 0 ? x : 0.0006; })(c['Tolerancja domyślna (odpowiedzi liczbowe)']),
-    sess: clean_(c['Sesja (nadaje panel prowadzącego)'] || 's1', 40) || 's1'
+    sess: clean_(c['Sesja (nadaje panel prowadzącego)'] || 's1', 40) || 's1',
+    paper: String(c['Kartka z obliczeniami'] || 'Tak') !== 'Nie',
+    endMsg: clean_(c['Komunikat na koniec'], 400)
   };
 }
 function setCfg_(label, value) {
@@ -406,7 +410,7 @@ function hostState_(c) {
   var pr = props_(); if (pr.getProperty('RES_DIRTY')) { pr.deleteProperty('RES_DIRTY'); pr.setProperty('RES_AT', String(Date.now())); try { writeResults_(c); } catch (e) {} }
   list = list.map(function (a) {
     return { alb: a.alb, name: a.name, i: a.pos.filter(answered_).length, n: a.pos.length, pts: a.pts, max: a.max, lv: a.lv || 0, lms: Math.round((a.lms || 0) / 1000),
-      state: a.state, left: a.state === 'run' ? leftS_(a) : 0, start: fmt_(new Date(a.start)), got: a.pos.map(function (p) { return p.got === undefined ? null : p.got; }) };
+      state: a.state, why: a.why || '', left: a.state === 'run' ? leftS_(a) : 0, start: fmt_(new Date(a.start)), got: a.pos.map(function (p) { return p.got === undefined ? null : p.got; }) };
   });
   return { ok: 1, title: c.title, sub: c.sub, win: window_(c), code: c.code, sess: c.sess, roster: c.roster, sum: sm, list: list,
     from: c.from ? fmt_(c.from) : '', to: c.to ? fmt_(c.to) : '' };
@@ -440,6 +444,15 @@ function host_(d, c) {
       pr.deleteProperty('A|' + id); pr.deleteProperty(ukey_(c.sess, alb));
     });
   } else if (cmd === 'results') { flushWrites_(true); props_().setProperty('RES_AT', String(Date.now())); props_().deleteProperty('RES_DIRTY'); writeResults_(c); }
+  else if (cmd === 'preview') {           // podgląd: losowanie jak przy starcie, bez zapisu próby (telefon i tak nie dostaje kluczy)
+    var ps = positions_(questions_(c)), id = newId_(), rnd = rng_(id), total = 0;
+    if (!ps.length) return { ok: 0, error: 'noq' };
+    var pos = ps.map(function (vs) {
+      var q = vs[Math.floor(rnd() * vs.length)]; total += q.time;
+      return { row: q.row, perm: q.kind === 'choice' ? (c.shuffle ? shuffled_(q.o.length, rnd) : q.o.map(function (x, k) { return k; })) : [] };
+    });
+    return { ok: 1, preview: runOut_({ id: id, start: Date.now(), total: total, pos: pos, state: 'run' }) };
+  }
   else if (cmd !== 'state') return { ok: 0, error: 'cmd' };
   return hostState_(cfg_());
 }
@@ -448,7 +461,7 @@ function host_(d, c) {
 function doGet(e) {
   QMEMO = null; CMEMO = null; LATER = []; ensure_();
   var p = (e && e.parameter) || {}, c = cfg_();
-  if (p.action === 'config') { var sm = summary_(c); return json_({ ok: 1, title: c.title, sub: c.sub, palette: c.palette, win: window_(c), needCode: !!c.code, roster: c.roster, n: sm.n, time: sm.time, max: sm.max }); }
+  if (p.action === 'config') { var sm = summary_(c); return json_({ ok: 1, title: c.title, sub: c.sub, palette: c.palette, win: window_(c), needCode: !!c.code, roster: c.roster, n: sm.n, time: sm.time, max: sm.max, paper: c.paper, endMsg: c.endMsg }); }
   return json_({ ok: 0, error: 'action' });
 }
 function doPost(e) {
@@ -474,21 +487,70 @@ function doPostApp_(e) {
 
 // ---------- menu arkusza ----------
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Q Test')
-    .addItem('Przygotuj arkusz i ustaw PIN…', 'setup')
-    .addItem('Sprawdź pytania', 'checkQuestions')
-    .addItem('Odśwież kartę Wyniki', 'refreshResults')
-    .addSeparator()
-    .addItem('QUOZ: połącz z bazą (adres i token)…', 'quozSetup')
-    .addItem('QUOZ: przenieś test do bazy', 'quozImport')
-    .addItem('QUOZ: opublikuj zmiany teraz', 'quozPublishUi')
-    .addItem('QUOZ: pobierz wyniki teraz', 'quozReportUi')
-    .addItem('QUOZ: wyczyść wyniki z wcześniejszych terminów…', 'quozClearUi')
-    .addSeparator()
-    .addItem('Kopia zapasowa: zrób teraz', 'backupNowUi')
-    .addItem('Kopia zapasowa: włącz co tydzień', 'backupOn')
-    .addItem('Kopia zapasowa: wyłącz', 'backupOff')
-    .addToUi();
+  // Po przeniesieniu do bazy menu pokazuje najpierw polecenia codzienne; przygotowanie i łączenie z bazą są na końcu.
+  var moved = false; try { moved = !!props_().getProperty('QUOZ_PRZENIESIONO'); } catch (e) {}
+  var m = SpreadsheetApp.getUi().createMenu('Q Test');
+  if (moved) {
+    m.addItem('Sprawdź pytania', 'checkQuestions')
+      .addItem('Opublikuj zmiany teraz', 'quozPublishUi')
+      .addItem('Pobierz wyniki teraz', 'quozReportUi')
+      .addSeparator()
+      .addItem('Kopia zapasowa: zrób teraz', 'backupNowUi')
+      .addItem('Kopia zapasowa: włącz co tydzień', 'backupOn')
+      .addItem('Kopia zapasowa: wyłącz', 'backupOff')
+      .addSeparator()
+      .addItem('Uzupełnij Sterowanie i listy wyboru', 'formatSheets')
+      .addItem('Wyczyść wyniki z wcześniejszych terminów…', 'quozClearUi')
+      .addItem('Połączenie z bazą (adres i token)…', 'quozSetup');
+  } else {
+    m.addItem('Przygotuj arkusz i ustaw PIN…', 'setup')
+      .addItem('Sprawdź pytania', 'checkQuestions')
+      .addItem('Odśwież kartę Wyniki', 'refreshResults')
+      .addItem('Uzupełnij Sterowanie i listy wyboru', 'formatSheets')
+      .addSeparator()
+      .addItem('QUOZ: połącz z bazą (adres i token)…', 'quozSetup')
+      .addItem('QUOZ: przenieś test do bazy', 'quozImport')
+      .addSeparator()
+      .addItem('Kopia zapasowa: zrób teraz', 'backupNowUi')
+      .addItem('Kopia zapasowa: włącz co tydzień', 'backupOn')
+      .addItem('Kopia zapasowa: wyłącz', 'backupOff');
+  }
+  m.addToUi();
+}
+// Listy wyboru i opisy pól: dopisuje brakujące wiersze Sterowania (np. „Kartka z obliczeniami”), ustawia listy rozwijane
+// w Sterowaniu i w kolumnach Rodzaj, Poprawna i Aktywne karty Pytania oraz notatki z objaśnieniem przy nagłówkach.
+var SETLIST = {
+  'Paleta kolorów': PALS, 'Lista uczestników': ['Dowolna', 'Wymagana'], 'Wynik po zakończeniu': ['Pokaż punkty', 'Nie pokazuj'],
+  'Losowa kolejność odpowiedzi A–D': ['Tak', 'Nie'], 'Kartka z obliczeniami': ['Tak', 'Nie']
+};
+var SETNOTE = {
+  'Kartka z obliczeniami': 'Tak: uczestnik widzi w zasadach i na końcu prośbę o podpisaną kartkę z obliczeniami. Nie: bez tej prośby.',
+  'Komunikat na koniec': 'Zdanie na ekranie po zakończeniu testu. Puste: „Poprawne odpowiedzi omówimy po zakończeniu testu przez wszystkich.”',
+  'Tolerancja domyślna (odpowiedzi liczbowe)': 'Największy dopuszczalny błąd odpowiedzi liczbowej, np. 0.0006 (trzy miejsca po przecinku).',
+  'Test otwarty od': 'Zwykle ustawia panel prowadzącego („Otwórz start”). Puste pola od i do: start zamknięty.',
+  'Sesja (nadaje panel prowadzącego)': 'Nie zmieniaj ręcznie: „Nowy termin” w panelu nadaje nową sesję.'
+};
+function formatSheets() {
+  ensure_();
+  var r = cfgRaw_(), s = sh_(SET);
+  SETDEF.forEach(function (o) { if (!r.at[o.label]) s.appendRow(qsecRow_([o.label, o.def])); });
+  r = cfgRaw_();
+  Object.keys(SETLIST).forEach(function (k) {
+    if (r.at[k]) s.getRange(r.at[k], 2).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(SETLIST[k], true).setAllowInvalid(false).build());
+  });
+  Object.keys(SETNOTE).forEach(function (k) { if (r.at[k]) s.getRange(r.at[k], 1).setNote(SETNOTE[k]); });
+  var q = sh_(QS), n = Math.max(q.getMaxRows() - 1, 1), list = function (v) { return SpreadsheetApp.newDataValidation().requireValueInList(v, true).setAllowInvalid(true).build(); };
+  q.getRange(2, 3, n, 1).setDataValidation(list(['A–D', 'Liczba']));
+  q.getRange(2, 9, n, 1).setDataValidation(list(['A', 'B', 'C', 'D']));
+  q.getRange(2, 15, n, 1).setDataValidation(list(['TAK', 'NIE']));
+  var notes = { 1: 'Numer pozycji w teście. Wiersze z tym samym Nr to wersje jednej pozycji (każdy uczestnik dostaje jedną).',
+    3: 'A–D: pytanie zamknięte. Liczba: odpowiedź liczbowa w polach z kolumny „Pola liczbowe”.',
+    9: 'Litera poprawnej odpowiedzi (tylko A–D).', 10: 'Etykiety pól oddzielone średnikiem, np. „Punkt x; Wartość”.',
+    11: 'Poprawne wartości oddzielone średnikiem; można wpisać ułamek, np. 27/256.', 13: 'Punkty za pozycję (przy kilku polach dzielą się po równo).',
+    14: 'Czas w sekundach; czas testu to suma czasów pozycji.', 15: 'NIE wyłącza wiersz z testu.' };
+  Object.keys(notes).forEach(function (c) { q.getRange(1, Number(c)).setNote(notes[c]); });
+  cdrop_();
+  SpreadsheetApp.getUi().alert('Gotowe. Sterowanie ma wszystkie pola i listy wyboru, a karta Pytania listy w kolumnach Rodzaj, Poprawna i Aktywne oraz objaśnienia w nagłówkach (najedź na nagłówek).');
 }
 function setup() {
   ensure_();
@@ -504,6 +566,11 @@ function checkQuestions() {
     if (Math.min.apply(null, t) !== Math.max.apply(null, t)) warn.push('Nr ' + vs[0].n + ': wersje mają różny czas.');
     if (Math.min.apply(null, p) !== Math.max.apply(null, p)) warn.push('Nr ' + vs[0].n + ': wersje mają różną liczbę punktów.');
   });
+  var ok = {}, skip = []; qs.forEach(function (q) { ok[q.row] = 1; });
+  if (all > 0) s.getRange(2, 1, all, QHEAD.length).getValues().forEach(function (r, k) {
+    if (String(r[3]).trim() && String(r[14]).trim().toUpperCase() !== 'NIE' && !ok[k + 2]) skip.push(k + 2);
+  });
+  if (skip.length) warn.push('Wiersze pomijane mimo treści (brak Nr, poprawnej odpowiedzi albo wartości liczbowej): ' + skip.slice(0, 30).join(', ') + (skip.length > 30 ? '…' : '') + '.');
   SpreadsheetApp.getUi().alert('Wierszy z treścią: ' + Math.max(0, all) + ', poprawnych i aktywnych: ' + qs.length + '.\nPozycji w teście: ' + sm.n +
     ', łączny czas: ' + Math.floor(sm.time / 60) + ' min ' + (sm.time % 60) + ' s, maksimum: ' + sm.max + ' pkt.' + (warn.length ? '\n\nUwagi:\n' + warn.join('\n') : '') +
     '\n\nWiersz jest pomijany, gdy brak treści, Nr, poprawnej odpowiedzi (A–D) albo wartości liczbowej.');
@@ -523,6 +590,13 @@ function quozSetup() {
   if (r.getSelectedButton() !== ui.Button.OK) return;
   var url = String(r.getResponseText()).trim();
   if (!/^https:\/\/[a-z0-9]+\.supabase\.co\/functions\/v1\/qtest\/[a-z0-9]{1,20}$/.test(url)) { ui.alert('To nie wygląda na adres testu w QUOZ (…/functions/v1/qtest/<skrót>).'); return; }
+  var old = P.getProperty('QUOZ_URL');
+  if (old && old !== url && P.getProperty('QUOZ_PRZENIESIONO')) {
+    // Kopia skoroszytu innego testu: właściwości skryptu przechodzą z kopią, więc nowy adres oznacza nowy test w bazie.
+    if (ui.alert('Nowy test w bazie?', 'Ten arkusz był połączony z adresem\n' + old + '\n\nPo zmianie adresu będzie nowym testem: trzeba go przenieść do bazy (następny krok), a stary test zostaje bez zmian.', ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
+    P.getKeys().forEach(function (k) { if (k.indexOf('QUOZ_') === 0) P.deleteProperty(k); });
+    ScriptApp.getProjectTriggers().forEach(function (t) { if (/^quoz/.test(t.getHandlerFunction())) ScriptApp.deleteTrigger(t); });
+  }
   P.setProperty('QUOZ_URL', url);
   if (!P.getProperty('QTEST_TOKEN')) {
     var t = ui.prompt('Token Q Testu', 'Jeśli inny arkusz Q Testu jest już połączony, wklej jego token (menu w tamtym arkuszu pokazuje go przy łączeniu). Zostaw puste, aby utworzyć nowy.', ui.ButtonSet.OK_CANCEL);
@@ -533,6 +607,7 @@ function quozSetup() {
     if (!v) { ui.alert('Adres zapisany. Teraz w Supabase: projekt quoz → Edge Functions → Secrets → „Add new secret”:\n\nQTEST_TOKEN = ' + P.getProperty('QTEST_TOKEN') + '\n\nTokenu nie wysyłaj nikomu.'); return; }
   }
   ui.alert('Adres zapisany. Token: ' + P.getProperty('QTEST_TOKEN') + '\n(ten sam w Supabase jako sekret QTEST_TOKEN)');
+  if (!P.getProperty('QUOZ_PRZENIESIONO')) quozImport();
 }
 function qtSter_() { var r = cfgRaw_().c, o = {}; Object.keys(r).forEach(function (k) { o[k] = qzCell_(r[k]); }); return o; }
 function qtRows_(n) { var s = sh_(n); return s && s.getLastRow() ? s.getRange(1, 1, s.getLastRow(), s.getLastColumn()).getValues().map(function (r) { return r.map(qzCell_); }) : []; }
