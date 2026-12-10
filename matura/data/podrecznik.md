@@ -354,7 +354,7 @@ Stan wymagania wynika z dziennika prób ucznia:
 
 **Prognoza** liczy się tak jak dotąd (rozdz. 5). Graf porządkuje naukę, ale nie zmienia pomiaru.
 
-**W raporcie** prowadzący widzi liczbę wymagań w każdym stanie i aktualne propozycje kroku wstecz, a w agendzie przy każdym wymaganiu jego fundamenty z grafu razem ze stanem ucznia. Na Mapie (zakładka „Postępy”) dotknięcie pola wymagania pokazuje, na czym ono się opiera i które wymagania z niego korzystają.
+**W raporcie** prowadzący widzi liczbę wymagań w każdym stanie i aktualne propozycje kroku wstecz, a w agendzie przy każdym wymaganiu jego fundamenty z grafu razem ze stanem ucznia. Na Mapie (zakładka „Postępy”) dotknięcie pola wymagania pokazuje, na czym ono się opiera i które wymagania z niego korzystają. Stan wymagania oznaczają znak i kolor pola (✓✓ utrwalone, ✓ opanowane, ~ w nauce, ! w nauce poniżej połowy punktów, kropka – jeszcze nie ćwiczone); pod mapą jest ich objaśnienie.
 
 Ograniczenie: przy wymaganiach z bardzo małą liczbą zadań w bazie (np. V.7, X.6) opanowania nie da się rzetelnie stwierdzić. Warto dopisać do nich bliźniaki.
 
@@ -365,7 +365,9 @@ Każde wymaganie z podstawy programowej ma na Mapie swój stan: jeszcze nie ćwi
 
 Umiejętności opierają się na sobie. Nierówność kwadratową trudno rozwiązać bez sprawnego zapisywania przedziałów, a równanie prostej bez wyznaczania wzoru funkcji liniowej. Gdy w dwóch kolejnych zadaniach z tej samej umiejętności zabraknie punktów, aplikacja może zaproponować krok wstecz: dwa krótkie zadania z umiejętności, na której ta się opiera. Decyzja należy do Ciebie.
 
-Na Mapie dotknij pola wymagania, a zobaczysz, na czym się opiera i które umiejętności z niego korzystają.
+**Jak czytać Mapę.** Pola są pogrupowane w działy. W każdym polu jest numer wymagania i znak: ✓✓ (pole z obwódką) oznacza umiejętność utrwaloną, ✓ opanowaną, ~ umiejętność w nauce, ! umiejętność w nauce poniżej połowy punktów, a kropka umiejętność jeszcze nie ćwiczoną. Kolor zawsze idzie w parze ze znakiem, a objaśnienie kolorów jest pod mapą. Nad paskiem działu widać, ile wymagań jest już opanowanych i ile ćwiczonych, a pasek pokazuje średni wynik w ćwiczonych wymaganiach.
+
+Na Mapie dotknij pola wymagania, a zobaczysz, na czym się opiera i które umiejętności z niego korzystają. Stamtąd możesz od razu przejść do trzech zadań z tego wymagania.
 :::
 
 ## 8. Przygotowanie do spotkania
