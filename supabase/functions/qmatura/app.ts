@@ -111,7 +111,7 @@ async function state(sql: Sql, u: O, c0: Cfg): Promise<O> {
     const x = e.dane || {};
     if (e.rodzaj === 'attempt') {
       days[e.dzien] = 1;
-      (attempts[e.zadanie] = attempts[e.zadanie] || []).push({ p: num(x.p), d: e.dzien, ts: num(e.ts), dt: num(x.dt) || null, h: num(x.h), diag: x.diag || null, c: num(x.c), tr: TRYB[x.tr] ? x.tr : null });
+      (attempts[e.zadanie] = attempts[e.zadanie] || []).push({ p: num(x.p), d: e.dzien, ts: num(e.ts), dt: num(x.dt) || null, h: num(x.h), diag: x.diag || null, c: num(x.c), tr: TRYB[x.tr] ? x.tr : null, ...(x.rv ? { rv: x.rv } : {}) });
     } else if (e.rodzaj === 'metoda') met.push({ id: e.zadanie, p: x.p || '', ok: x.ok ? 1 : 0, w: num(x.w), d: e.dzien });
     else if (e.rodzaj === 'skip') skips.push({ id: e.zadanie || '', d: e.dzien, typ: String(x.typ || '') });
     else early++;
@@ -239,7 +239,8 @@ async function sync(sql: Sql, d: O) {
     const row = (rodzaj: string, zadanie: string | null, dane: O, ts: number | null = null) => rows.push({ uid, kod: u.kod, rodzaj, zadanie, dzien: dz, ts, dane });
     if (it.k === 'attempt' && id) {
       row('attempt', id, { p: Math.max(0, num(it.p)), pkt: Math.max(1, num(it.pkt) || 1), dt: num(it.dt) || null, h: clamp(num(it.h), 0, 3), diag: clean(it.diag, 300) || null,
-        c: clamp(Math.round(num(it.c)), 0, 3) || null, tr: TRYB[String(it.tr)] ? String(it.tr) : null }, num(it.ts) || now);
+        c: clamp(Math.round(num(it.c)), 0, 3) || null, tr: TRYB[String(it.tr)] ? String(it.tr) : null,
+        ...(tid(it.rv) ? { rv: tid(it.rv) } : {}) }, num(it.ts) || now);   // rv – rodzina zadania, której dotyczy powtórka (zadanie podane w zastępstwie)
     } else if (it.k === 'feel' && id && FEELS[it.f]) {
       row('feel', id, { f: it.f, r: (Array.isArray(it.r) ? it.r : []).map((x: unknown) => clean(x, 20)).filter(String), note: clean(it.note, 300), p: num(it.p), pkt: Math.max(1, num(it.pkt) || 1), diag: clean(it.diag, 300) || null });
     } else if (it.k === 'skip' && id) row('skip', id, { typ: clean(it.typ, 20) });

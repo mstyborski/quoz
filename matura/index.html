@@ -496,18 +496,58 @@ function thetaAt(q,ref){let lo=-8,hi=8;for(let i=0;i<50;i++){const m=(lo+hi)/2;e
 const CONF=[[1,'Zgaduję',.25],[2,'Raczej tak',.6],[3,'Na pewno',.9]];
 function calib(){const L={1:[0,0],2:[0,0],3:[0,0]};let bs=0,n=0,sp=0,sy=0;TASKS.forEach(t=>(S.attempts[t.id]||[]).forEach(a=>{if(!a.c)return;const y=a.p/t.pkt,ph=CONF[a.c-1][2];L[a.c][0]++;L[a.c][1]+=y;bs+=(ph-y)*(ph-y);sp+=ph;sy+=y;n++}));
  return {L,n,brier:n?bs/n:null,over:n?(sp-sy)/n:null}}
-// powtórki rozłożone (rozdz. 7): po błędzie zadanie wraca po 2, 5 i 12 dniach; trzy poprawne powtórki w różne dni kończą cykl
-const REV=[2,5,12];
-function reviews(){const out=[],td=today();MYT().forEach(t=>{const A=S.attempts[t.id]||[];let lf=-1;A.forEach((a,i)=>{if(a.p<t.pkt)lf=i});if(lf<0)return;
- const k=new Set(A.slice(lf+1).filter(a=>a.p===t.pkt).map(a=>a.d)).size;if(k>=REV.length)return;const due=new Date(A[A.length-1].d+'T12:00');due.setDate(due.getDate()+REV[k]);const dd=ymd(due);if(dd<=td)out.push({t,k,od:daysAgo(dd)})});
- quizErr().forEach(([id,ts])=>{const t=byId[id];if(!t||out.some(x=>x.t.id===id)||(t.poziom==='PR'&&LVL()!=='PR'))return;const dd=new Date(ymd(new Date(ts))+'T12:00');dd.setDate(dd.getDate()+REV[0]);if(ymd(dd)<=td)out.push({t,k:0,od:daysAgo(ymd(dd)),quiz:true})});
- return out.sort((a,b)=>b.od-a.od)}
+// powtórki rozłożone (rozdz. 7). Jednostką jest rodzina zadania: oryginał CKE razem z bliźniakami.
+// Po błędzie rodzina wraca po 2, 5 i 12 dniach; trzy poprawne powtórki w różne dni zamykają ten cykl.
+// Potem przychodzą powtórki podtrzymujące aż do matury: odstęp to 15% dni pozostałych do egzaminu, od 3 do 21 dni (Cepeda i in. 2008),
+// najwyżej RVM dziennie. W ostatnich 14 dniach każde opanowane wymaganie wraca co najmniej raz.
+// Powtórka przychodzi innym zadaniem (revTask); jego próba ma pole rv z rodziną i liczy się tylko dla tej rodziny.
+const REV=[2,5,12],RVM=3;
+const examDay=t=>t&&t.poziom==='PR'?'2027-05-11':'2027-05-05';
+const mGap=(d,t)=>Math.max(3,Math.min(21,Math.round(.15*dDiff(d,examDay(t)))));
+// dziennik rodzin: {rodzina: [{a,t}]} w kolejności prób
+function famLog(){const L={};Object.entries(S.attempts||{}).forEach(([id,A])=>{const t=byId[id];if(!t)return;A.forEach(a=>{const F=a.rv&&byId[a.rv]?a.rv:FAM(t);(L[F]=L[F]||[]).push({a,t})})});
+ Object.values(L).forEach(E=>E.sort((x,y)=>x.a.d<y.a.d?-1:x.a.d>y.a.d?1:(x.a.ts||0)-(y.a.ts||0)));return L}
+// stan rodziny: k – poprawne powtórki (różne dni) po ostatnim błędzie, due – termin następnej, m – powtórka podtrzymująca
+function famDue(E,t){let lf=-1;E.forEach((x,i)=>{if(x.a.p<x.t.pkt)lf=i});if(lf<0)return null;const last=E[E.length-1].a.d,ex=examDay(t);
+ const k=new Set(E.slice(lf+1).filter(x=>x.a.p>=x.t.pkt).map(x=>x.a.d)).size,src=E[lf].t,ago=dDiff(E[lf].a.d,today());
+ if(k<REV.length)return {k,due:dAdd(last,REV[k]),m:false,src,ago};
+ const due=dAdd(last,mGap(last,t));return due<ex?{k,due,m:true,src,ago}:null}
+let RWC=null;   // waga wymagania: liczba zadań CKE, które je sprawdzają
+const famW=t=>{if(!RWC){RWC={};TASKS.forEach(c=>{if(CKE(c))c.wym_szczegolowe.forEach(w=>RWC[w]=(RWC[w]||0)+1)})}return Math.max(0,...t.wym_szczegolowe.map(w=>RWC[w]||0))};
+function reviews(){if(!S)return [];const out=[],M=[],td=today(),L=famLog(),my=new Set(MYT().map(t=>t.id));let mDone=0;
+ Object.entries(L).forEach(([F,E])=>{const t=byId[F];if(!t||!my.has(F))return;const s=famDue(E,t);
+  if(s&&s.due<=td)(s.m?M:out).push({t:s.src,F,k:s.k,m:s.m,od:dDiff(s.due,td),ago:s.ago});
+  else if(E[E.length-1].a.d===td){const s0=famDue(E.filter(x=>x.a.d<td),t);if(s0&&s0.m&&s0.due<=td)mDone++}});
+ // ostatnie 14 dni przed egzaminem: opanowane wymaganie (≥ 70%), którego nie ćwiczono w tym czasie, wraca w powtórce podtrzymującej
+ const has=new Set(out.concat(M).map(x=>x.F)),lastW={};
+ Object.entries(S.attempts||{}).forEach(([id,A])=>{const t=byId[id];if(t&&A.length){const d=A[A.length-1].d;t.wym_szczegolowe.forEach(w=>{if(!lastW[w]||lastW[w]<d)lastW[w]=d})}});
+ Object.keys(lastW).forEach(w=>{const ex=examDay(/\.R/.test(w)?{poziom:'PR'}:null),from=dAdd(ex,-14);if(td<from||td>=ex||lastW[w]>=from)return;const ms=reqMastery(w);if(ms===null||ms<.7)return;
+  const T=MYT().filter(t=>CKE(t)&&!has.has(t.id)&&t.wym_szczegolowe.includes(w)&&lastScore(t.id));if(!T.length)return;
+  const t=T.sort((a,b)=>(lastScore(b.id).ts||0)-(lastScore(a.id).ts||0))[0];has.add(t.id);M.push({t,F:t.id,k:REV.length,m:true,od:0,ago:daysAgo(lastScore(t.id).d),w})});
+ quizErr(L).forEach(([id,ts])=>{const t=byId[id];if(!t||has.has(FAM(t))||(t.poziom==='PR'&&LVL()!=='PR'))return;const dd=dAdd(ymd(new Date(ts)),REV[0]);if(dd<=td){has.add(FAM(t));out.push({t,F:FAM(t),k:0,od:dDiff(dd,td),ago:daysAgo(ymd(new Date(ts))),quiz:true})}});
+ M.sort((a,b)=>b.od-a.od||famW(b.t)-famW(a.t));
+ return out.sort((a,b)=>b.od-a.od).concat(M.slice(0,Math.max(0,RVM-mDone)))}
+// zadanie na powtórkę: nierozwiązany bliźniak, potem zadanie z tymi samymi wymaganiami z innego arkusza,
+// potem najdawniej rozwiązywany bliźniak; oryginał tylko wtedy, gdy innego nie ma. Pomijamy zadania z arkuszy czekających na ścieżce.
+function revTask(x,excl){const fam=MYT().filter(c=>FAM(c)===x.F&&!excl.has(c.id)),tw=fam.filter(c=>c.blizniak_od&&c.id!==x.t.id),seen=c=>(S.attempts[c.id]||[]).length;
+ const un=tw.filter(c=>!seen(c));if(un.length)return un[Math.floor(Math.random()*un.length)];
+ const Z=pathState(),busy=new Set([...excl,...(Z?[].concat(...Z.U.map(it=>it.ids)):[])]);const sim=similar(x.t,busy);if(sim)return sim;
+ const ts=c=>(lastScore(c.id)||{ts:0}).ts||0;if(tw.length)return tw.sort((a,b)=>ts(a)-ts(b))[0];
+ return fam.find(c=>!c.blizniak_od)||x.t}
+function revStart(n){const R=reviews().slice(0,n||5),ex=new Set(),rv={},rvi={},list=[];
+ R.forEach(x=>{const c=revTask(x,ex);ex.add(c.id);rv[c.id]=x.F;rvi[c.id]=x;list.push(c)});session(list,'Powtórki',{rv,rvi})}
+// opis powtórki nad zadaniem
+function revNote(t){const x=SES&&SES.rvi&&SES.rvi[t.id];if(!x)return '';const ago=x.ago===0?'dziś':x.ago===1?'wczoraj':x.ago+' dni temu',same=t.id===x.t.id;
+ const why=x.m?'Wracamy do umiejętności, którą masz już opanowaną, żeby pozostała pewna aż do matury.':(same?'W tym zadaniu':'W podobnym zadaniu')+(x.quiz?' w quizie ':' ')+ago+' pojawił się błąd.';
+ const how=same?(x.m?'':'Wraca to samo zadanie, bo innej wersji nie ma jeszcze w bazie.'):FAM(t)!==x.F?'To zadanie z innego arkusza, które sprawdza tę samą umiejętność.':t.blizniak_od?'To zadanie bliźniacze: ten sam pomysł, inne liczby.':'To oryginalne zadanie z matury: ten sam pomysł, inne liczby.';
+ return `<div class="rvn mut" style="font-size:.88em;margin-top:4px">🔁 ${x.m?'<b>Powtórka podtrzymująca.</b> ':''}${why} ${how}</div>`}
 // ---------- quiz ABCD (rozdz. 10 podręcznika): wyniki wyłącznie w pamięci tego urządzenia, nic nie trafia na serwer ----------
 let QZM=null;   // podgląd z panelu: stan w pamięci, bez zapisu
 function qzLoad(){if(ADMIN||PREVIEW)return QZM||(QZM={seen:false,best:0,games:0,err:{},last:{}});let q={};try{q=JSON.parse(ls('quiz_'+CODE)||'{}')}catch(e){}return Object.assign({seen:false,best:0,games:0,err:{},last:{}},q)}
 function qzSave(q){if(ADMIN||PREVIEW){QZM=q;return}try{ls('quiz_'+CODE,JSON.stringify(q))}catch(e){}}
 // błąd z quizu znika, gdy uczeń rozwiąże to zadanie w zwykłej sesji (po dacie błędu) albo trafi w kolejnym quizie
-function quizErr(){if(!S||ADMIN)return [];const q=qzLoad();let ch=false;Object.entries(q.err).forEach(([id,ts])=>{if(typeof ts!=='number'||(S.attempts[id]||[]).some(a=>(a.ts||0)>ts)){delete q.err[id];ch=true}});if(ch)qzSave(q);return Object.entries(q.err)}
+// błąd znika także po powtórce w zastępstwie (zadanie z tej samej rodziny albo z polem rv)
+function quizErr(L){if(!S||ADMIN)return [];const q=qzLoad();let ch=false;L=L||famLog();Object.entries(q.err).forEach(([id,ts])=>{const t=byId[id];if(typeof ts!=='number'||(S.attempts[id]||[]).some(a=>(a.ts||0)>ts)||(t&&(L[FAM(t)]||[]).some(x=>(x.a.ts||0)>ts))){delete q.err[id];ch=true}});if(ch)qzSave(q);return Object.entries(q.err)}
 const pl=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c;
 function streak(){const set=new Set(S.days);let d=new Date(),c=0,miss=0,free=0;if(!set.has(today()))d.setDate(d.getDate()-1);
  for(let i=0;i<400;i++){const k=ymd(d);if(set.has(k)){c++;miss=0}else{free++;if(free>Math.floor(c/7)+1||miss)break;miss=1}d.setDate(d.getDate()-1)}return c}
@@ -589,9 +629,13 @@ function isoAdd(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullY
 // Wszystkie sygnały (spotkanie, ścieżka, powtórki, zadania na tydzień, cel, brak danych) układamy w jedną kolejkę;
 // pierwsza pozycja to działanie „Teraz”, dwie następne to propozycje na więcej czasu. Bez upominania: zaległość to tylko informacja.
 function dayLbl(d){const t0=today();return d===t0?'Dziś':d===dAdd(t0,1)?'Jutro':dTxt(d).replace(/^./,c=>c.toUpperCase())}
+// powtórki podtrzymujące: ile umiejętności jest w cyklu i co ile dni wracają
+function revKeep(){const L=famLog(),my=new Set(MYT().map(t=>t.id));let n=0;Object.entries(L).forEach(([F,E])=>{const t=byId[F];if(t&&my.has(F)){const s=famDue(E,t);if(s&&s.m)n++}});if(!n)return '';
+ const g=mGap(today(),null);return `<div class="mut" style="margin-top:10px">🔁 ${n} ${pl(n,'opanowana umiejętność wraca','opanowane umiejętności wracają','opanowanych umiejętności wraca')} w powtórkach podtrzymujących, teraz mniej więcej co ${g} ${pl(g,'dzień','dni','dni')}. Im bliżej matury, tym krótsze odstępy: w ostatnich tygodniach co 3–5 dni.</div>`}
 // powtórki, które wrócą w najbliższych dniach: {data: liczba zadań}
-function revAhead(n){const td=today(),end=dAdd(td,n),out={};MYT().forEach(t=>{const A=S.attempts[t.id]||[];let lf=-1;A.forEach((a,i)=>{if(a.p<t.pkt)lf=i});if(lf<0)return;
- const k=new Set(A.slice(lf+1).filter(a=>a.p===t.pkt).map(a=>a.d)).size;if(k>=REV.length)return;const dd=dAdd(A[A.length-1].d,REV[k]);if(dd>td&&dd<=end)out[dd]=(out[dd]||0)+1});return out}
+function revAhead(n){const td=today(),end=dAdd(td,n),out={},mo={},L=famLog(),my=new Set(MYT().map(t=>t.id));
+ Object.entries(L).forEach(([F,E])=>{const t=byId[F];if(!t||!my.has(F))return;const s=famDue(E,t);if(!s||s.due<=td||s.due>end)return;(s.m?mo:out)[s.due]=((s.m?mo:out)[s.due]||0)+1});
+ Object.entries(mo).forEach(([d,k])=>out[d]=(out[d]||0)+Math.min(RVM,k));return out}
 const mKind=m=>m.kind==='konsultacje'?'Konsultacje':'Spotkanie z prowadzącym';
 const mAns=m=>!['pasuje','nie pasuje','prośba'].includes(m.st);   // termin czeka na odpowiedź ucznia
 function myMeets(){const t0=today(),now=Date.now();return (S.mv?(S.meet||[]):[]).filter(m=>m.date>=t0&&m.st!=='prośba'&&mEnd(m)>now).sort(mSort)}
@@ -602,7 +646,9 @@ function nowPlan(){const t0=today(),now=Date.now(),Z=pathState(),RV=reviews(),f=
   C.push({k:'path',t:'Ścieżka: '+itemName(it,1),m:itemMeta(it)+(it.n?` · zrobione ${it.n} z ${it.ids.length}`:''),w:late?`Ta część czeka ${n===1?'od wczoraj':'od '+n+' dni'}. Nic się nie stało: możesz ją zrobić dziś albo spokojnie rozłożyć zaległości na kolejne dni.`:'Ta część Twojej ścieżki arkuszy jest zaplanowana na dziś.',b:it.n?'Dokończ':'Zacznij',act:'path',i:it.i,alt:late?['shift','Rozłóż zaległości od jutra']:['later','Dziś nie dam rady']})}
  let pool=null;if(S.mode==='kurs'&&S.pool){const pd=poolDone(),pn=S.pool.ids.length;if(pd<pn)pool={k:'pool',t:'Zadania na ten tydzień',m:`${pn-pd} z ${pn} do zrobienia · ok. ${(pn-pd)*4} min`,w:`Termin to najbliższa lekcja: ${dayLbl(S.pool.lesson).toLowerCase()}. Nie trzeba robić wszystkiego naraz; wystarczy kilka zadań dziennie.`,b:pd?'Kontynuuj':'Zacznij',act:'pool',soon:dDiff(t0,S.pool.lesson)<=2}}
  if(pool&&pool.soon)C.push(pool);
- if(RV.length){const k=Math.min(5,RV.length);C.push({k:'rev',t:'Powtórki',m:`${k} ${pl(k,'zadanie','zadania','zadań')} · ok. ${k*3} min`,w:'Te zadania sprawiły Ci kłopot kilka dni temu. Przypomnienie po przerwie utrwala wiedzę mocniej niż powtórka od razu.',b:'Powtórz',act:'rev'})}
+ // powtórki nie dublują ścieżki: w dzień z częścią ścieżki wystarczą trzy
+ if(RV.length){const k=Math.min(Z&&Z.todo.length?3:5,RV.length),nm=RV.slice(0,k).filter(x=>x.m).length;
+  C.push({k:'rev',t:'Powtórki',m:`${k} ${pl(k,'zadanie','zadania','zadań')} · ok. ${k*3} min`,w:(nm===k?'To umiejętności, które masz już opanowane. Wracają co jakiś czas aż do matury, a im bliżej maja, tym częściej.':nm?'Część zadań wraca po błędzie sprzed kilku dni, a część to umiejętności już opanowane, które wracają co jakiś czas aż do matury.':'Przy tych umiejętnościach kilka dni temu pojawił się błąd.')+' Zadania wracają zwykle w nowej wersji, z innymi liczbami. Przypomnienie po przerwie utrwala wiedzę mocniej niż powtórka od razu.',b:'Powtórz',act:'rev',n:k})}
  if(pool&&!pool.soon)C.push(pool);
  if(!f.ready){const k=Math.max(1,3-f.n);C.push({k:'first',t:k===3?'Trzy pierwsze zadania':`Jeszcze ${k} ${pl(k,'zadanie','zadania','zadania')}`,m:`ok. ${k*3+1} min`,w:'Po trzech zadaniach pokażę prognozę wyniku i zacznę dobierać zadania do Ciebie.',b:'Zacznij',act:'first',n:k})}
  const g=goalOf(LVL()),D=g&&f.ready&&f.pct<g?goalDz(LVL()):null;
@@ -648,10 +694,10 @@ function tlStudent(){const s=S.settings,t0=today(),d7=isoAdd(-7),A=[].concat(...
  const row=([c,w,t])=>c==='nowln'?nowLine():`<div class="ev ${c}"><div class="when">${esc(w)}</div>${t}</div>`;
  const tm=S.mv?(meets.length?'':'<div class="mut" style="margin-top:10px">Nie masz zaplanowanego spotkania z prowadzącym. Termin możesz zaproponować w karcie „Spotkania” poniżej.</div>'):'';
  return `<div class="card" id="tlc"><h2>Najbliższe dni</h2><div class="tln">${ev.map(row).join('')}</div>${tm}
- <h2 style="margin-top:16px">Do matury</h2><div class="tln">${big.map(row).join('')}</div>
+ <h2 style="margin-top:16px">Do matury</h2><div class="tln">${big.map(row).join('')}</div>${revKeep()}
  <div class="mut" style="margin-top:10px">${Z?'':'Możesz <button class="lnk" data-tl="newpath">ułożyć własną ścieżkę arkuszy</button>: wybierasz liczbę arkuszy i termin, a plan pojawi się tutaj. '}Plan działów i próby generalne pojawią się tutaj, gdy ustali je prowadzący.</div></div>`}
 function bindTl(){['nowc','tlc'].forEach(id=>{const c=document.getElementById(id);if(!c)return;c.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{const k=b.dataset.tl,Z=pathState();
- if(k==='rev')session(reviews().slice(0,5).map(x=>x.t),'Powtórki');else if(k==='path')startItem(+b.dataset.i);else if(k==='later')laterSheet();else if(k==='newpath')pathForm();
+ if(k==='rev')revStart(+b.dataset.n||5);else if(k==='path')startItem(+b.dataset.i);else if(k==='later')laterSheet();else if(k==='newpath')pathForm();
  else if(k==='shift'){pathPlan(Z.P,dAdd(today(),1)>Z.P.e?today():dAdd(today(),1));syncSettings();rerender()}
  else if(k==='pool')session(S.pool.ids.filter(id=>!(S.attempts[id]||[]).some(a=>a.d>=S.pool.since)).map(i=>byId[i]),'Zadania na ten tydzień');
  else if(k==='first')session(pick(+b.dataset.n||3,{offline:true}),'Pierwsze zadania');
@@ -862,7 +908,7 @@ function vStart(){ensurePool();const f=forecast(),st=streak(),s=S.settings;const
  M.innerHTML=h;rend(M);metLinks();bindSMeet();bindTl();bindGoal(M);
  const mg=document.getElementById('metGo');if(mg){mg.onclick=()=>{s.metAsk=true;syncSettings();go('metoda')};document.getElementById('metNo').onclick=()=>{s.metAsk=true;syncSettings();vStart()}}
  const bq=document.getElementById('bQz');if(bq)bq.onclick=()=>go('quiz');
- const br=document.getElementById('bRev');if(br)br.onclick=()=>session(reviews().slice(0,5).map(x=>x.t),'Powtórki');
+ const br=document.getElementById('bRev');if(br)br.onclick=()=>revStart();
  const ck1=document.getElementById('ckon');if(ck1){ck1.onclick=()=>{s.ciek=true;s.ciekAsk=true;syncSettings();vStart()};document.getElementById('ckno').onclick=()=>{s.ciekAsk=true;syncSettings();vStart()}}
  const bp=document.getElementById('bPool');if(bp)bp.onclick=()=>session(S.pool.ids.filter(id=>!(S.attempts[id]||[]).some(a=>a.d>=S.pool.since)).map(i=>byId[i]),'Zadania na ten tydzień');
  M.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>session(pick(+b.dataset.q,{offline:document.getElementById('off').checked}),'Szybka sesja'))}
@@ -1186,9 +1232,9 @@ let SES=null;
 // o.tr – tryb (a: arkusz po kolei, w: zadania wybrane samodzielnie), o.ark – arkusz trybu a, o.lim – czas w sekundach, o.path – numer części ścieżki
 function session(list,title,o={}){if(!list.length){go('start');return}
  if(list.some(t=>!t._full)){loadingCard();need(list.map(t=>t.id)).then(()=>session(list,title,o)).catch(()=>loadErr(()=>session(list,title,o)));return}
- SES={list,i:0,title,got:0,max:0,before:forecast().ready?forecast().pct:'–',tr:o.tr||null,ark:o.ark||null,lim:o.lim||0,path:o.path,t0:Date.now(),back:{}};document.body.classList.toggle('focus',S.settings.focus);showTask()}
+ SES={list,i:0,title,got:0,max:0,before:forecast().ready?forecast().pct:'–',tr:o.tr||null,ark:o.ark||null,lim:o.lim||0,path:o.path,t0:Date.now(),back:{},rv:o.rv||null,rvi:o.rvi||null};document.body.classList.toggle('focus',S.settings.focus);showTask()}
 function record(t,p,x={}){const a={p,d:today(),ts:Date.now(),dt:x.dt||null,h:x.h||0,diag:x.diag||null,c:x.c||0};
- let tr=SES&&SES.tr&&(SES.tr!=='a'||t.arkusz===SES.ark)?SES.tr:null;if(!(S.attempts[t.id]||[]).length&&rdList().includes(t.id))tr='r';if(tr)a.tr=tr;(S.attempts[t.id]=S.attempts[t.id]||[]).push(a);push(Object.assign({k:'attempt',id:t.id,pkt:t.pkt},a));if(!S.days.includes(today()))S.days.push(today());SES.got+=p;SES.max+=t.pkt;save()}
+ let tr=SES&&SES.tr&&(SES.tr!=='a'||t.arkusz===SES.ark)?SES.tr:null;if(!(S.attempts[t.id]||[]).length&&rdList().includes(t.id))tr='r';if(tr)a.tr=tr;if(SES&&SES.rv&&SES.rv[t.id])a.rv=SES.rv[t.id];(S.attempts[t.id]=S.attempts[t.id]||[]).push(a);push(Object.assign({k:'attempt',id:t.id,pkt:t.pkt},a));if(!S.days.includes(today()))S.days.push(today());SES.got+=p;SES.max+=t.pkt;save()}
 // objaśnienie oznaczeń w nagłówku zadania (podręcznik, rozdz. 0.1): dotknięcie kodu wymagania pokazuje jego treść
 const TYPN={wybor:'zamknięte',pf:'prawda/fałsz',krotka:'krótka odpowiedź',uzupelnij:'do uzupełnienia',otwarte:'otwarte'};
 const DZN={I:'Liczby rzeczywiste',II:'Wyrażenia algebraiczne',III:'Równania i nierówności',IV:'Układy równań',V:'Funkcje',VI:'Ciągi',VII:'Trygonometria',VIII:'Planimetria',IX:'Geometria analityczna na płaszczyźnie',X:'Stereometria',XI:'Kombinatoryka',XII:'Rachunek prawdopodobieństwa i statystyka',XIII:'Optymalizacja i rachunek różniczkowy'};
@@ -1198,7 +1244,7 @@ function wymBind(t){const bx=document.getElementById('wymx');if(!bx)return;let c
  bx.innerHTML=`<b>${esc(w)}</b> · ${esc(DZN[d]||'')}${R?' · poziom rozszerzony':''}<br>${esc(WYM[w]||'')}<div class="mut" style="margin-top:4px;font-size:.9em">Kod to numer wymagania z podstawy programowej: cyfra rzymska oznacza dział, liczba – wymaganie w tym dziale, litera R – wymaganie tylko z poziomu rozszerzonego.${t.blizniak_od?' Znak ◇ oznacza zadanie bliźniacze, napisane w Q Maturze na wzór zadania CKE.':''}</div>`;renderMathInElement(bx,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false});bx.style.display='block'})}
 function showTask(){const t=SES.list[SES.i];const n=SES.list.length;
  if(!t._full){loadingCard();need([t.id]).then(showTask).catch(()=>loadErr(showTask));return}   // np. podobne zadanie z innego arkusza
- let h=`<div class="card"><div class="row" style="justify-content:space-between"><b>${SES.title}</b><span class="mut">${SES.i+1} / ${n}${SES.lim?' · <span id="tmr"></span>':''}</span></div>${SES.tr==='w'?'<div class="mut nofocus" style="font-size:.85em">Ćwiczenie: wyniki liczą się do prognozy z połową wagi.</div>':''}<div class="prog nofocus">${SES.list.map((_,i)=>`<i class="${i<SES.i?'d':''}"></i>`).join('')}</div></div>
+ let h=`<div class="card"><div class="row" style="justify-content:space-between"><b>${SES.title}</b><span class="mut">${SES.i+1} / ${n}${SES.lim?' · <span id="tmr"></span>':''}</span></div>${SES.tr==='w'?'<div class="mut nofocus" style="font-size:.85em">Ćwiczenie: wyniki liczą się do prognozy z połową wagi.</div>':''}${revNote(t)}<div class="prog nofocus">${SES.list.map((_,i)=>`<i class="${i<SES.i?'d':''}"></i>`).join('')}</div></div>
  <div class="card" id="tc"><div class="row" style="justify-content:space-between"><b>Zadanie ${t.nr}${t.arkusz?' <span class="mut">· '+arkN(t.arkusz)+'</span>':''}${t.blizniak_od?' <span class="mut" title="Zadanie bliźniacze Q Matura (wzorowane na arkuszu CKE)">◇</span>':''} <span class="mut">(0–${t.pkt} pkt)</span></b><span>${t.wym_szczegolowe.map(w=>`<button class="tag wt" title="${esc(wymTxt(w))}" aria-label="Wymaganie ${w}: pokaż treść">${w}</button>`).join('')}</span></div><div id="wymx" class="wymx nofocus" style="display:none"></div>
  ${t.latwosc_cke!=null?`<div class="mut nofocus">Rozwiązało ${Math.round(t.latwosc_cke*100)}% maturzystów w ${t.arkusz.split('-')[1]} r.</div>`:''}`;
  if(t.wstep)h+=`<div class="wst">${md(t.wstep)}</div>`;if(t.rysunek)h+=`<div class="fig">${t.rysunek}</div>`;h+='<div class="pdt">'+md(t.tresc)+'</div>';{const R=radaFor(t);if(R)h+=`<details class="rada"><summary>💡 <b>Dobra rada:</b> ${R.s}</summary><p style="margin:6px 0 0">${R.t}</p>${R.rys?TRYG_SVG:''}</details>`}h+=pomHTML(t);
@@ -1286,7 +1332,7 @@ function signals(){const out=[];const L=[];TASKS.forEach(t=>(S.attempts[t.id]||[
  if(rep.length)out.push({k:'rep',ico:'🔁',n:'Ten sam błąd się powtarza',it:rep.map(([d,v])=>mdi(d)+' ('+v.join(', ')+')'),i:'Błąd systematyczny, nie pomyłka: uczeń ma utrwalone błędne przekonanie (misconception). Samo pokazanie poprawnego rozwiązania zwykle nie wystarcza.',v:'Konflikt poznawczy: daj zadanie, w którym błędna reguła prowadzi do jawnej sprzeczności, i poproś o wyjaśnienie, skąd się wzięła.'});
  // 5. retencja
  const ret=TASKS.filter(t=>{const a=S.attempts[t.id]||[];return a.length>1&&a.slice(0,-1).some(x=>x.p===t.pkt)&&a[a.length-1].p<t.pkt});
- if(ret.length)out.push({k:'ret',ico:'⏳',n:'Umiał, zapomniał',it:ret.map(t=>lbl(t)),i:'Wcześniej poprawnie, teraz błędnie: wiedza nie została utrwalona – nauczona „na raz”.',v:'Wprowadź to wymaganie do powtórek rozłożonych w czasie (za 2, 5 i 12 dni).'});
+ if(ret.length)out.push({k:'ret',ico:'⏳',n:'Umiał, zapomniał',it:ret.map(t=>lbl(t)),i:'Wcześniej poprawnie, teraz błędnie: wiedza nie została utrwalona – nauczona „na raz”.',v:'Aplikacja sama przywróci to zadanie w powtórkach (po 2, 5 i 12 dniach, potem w odstępach zależnych od daty matury), zwykle jako bliźniaka. Na spotkaniu warto poprosić o ustne wyjaśnienie metody.'});
  // 6. transfer
  const tr=[];Object.keys(KB).forEach(c=>{const ts=TASKS.filter(t=>t.wym_szczegolowe.includes(c));const cl=ts.filter(t=>t.typ!=='otwarte'&&lastScore(t.id)&&lastScore(t.id).p===t.pkt);const op=ts.filter(t=>t.typ==='otwarte'&&lastScore(t.id)&&lastScore(t.id).p<t.pkt);if(cl.length&&op.length)tr.push(c+': zamknięte '+cl.map(t=>t.nr).join(',')+' ✓ / otwarte '+op.map(t=>t.nr).join(',')+' ✗')});
  if(tr.length)out.push({k:'tr',ico:'🌉',n:'Rozpoznaje, ale nie konstruuje',it:tr,i:'W zadaniach zamkniętych w tym wymaganiu jest dobrze, w otwartych źle. Wiedza „rozpoznawcza”, bez umiejętności zbudowania rozumowania.',v:'Poproś o pełne pisemne uzasadnienie zadania zamkniętego, które uczeń rozwiązał poprawnie – most między rozpoznaniem a konstrukcją.'});
@@ -1308,7 +1354,7 @@ function vNaucz(){ensurePool();
  if(ADMIN&&S.pomUse){const g={};S.pomUse.forEach(r=>{const a=(g[r.t]=g[r.t]||{n:0,s:0,z:0,last:''});a.n++;a.s+=r.s;if(r.src==='zadanie')a.z++;if(r.d>a.last)a.last=r.d});const ks=Object.keys(g).sort((a,b)=>g[b].n-g[a].n);
   h+=`<div class="card" id="pomu"><h2>Animacje</h2>${ks.length?`<div class="chips">${ks.map(t=>{const o=POM.find(x=>x.id===t)||{e:'',n:t},a=g[t];return `<span class="chip" title="ostatnio ${a.last}; z zadania: ${a.z}">${o.e} ${o.n} ×${a.n} · ${a.s<60?a.s+' s':Math.round(a.s/60)+' min'}</span>`}).join('')}</div><p class="mut" style="margin:6px 0 0">Otwarcia przy zadaniach pokazują, gdzie uczeń sam szukał wsparcia – warto porównać je z agendą zgłoszeń.</p>`:'<p class="mut">Uczeń nie otwierał jeszcze animacji.</p>'}</div>`}
  if(ADMIN&&ROSTER){const su=(ROSTER.students||[]).find(u=>u.code===S.code)||{};h+=`<div class="card"><label class="sw"><span><b>Uczeń widzi swoje spotkania</b><br><span class="mut">na stronie startowej zobaczy najbliższe spotkanie, może potwierdzić termin, napisać, że nie pasuje, zaproponować inny albo poprosić o spotkanie; nie widzi płatności ani Twoich notatek</span></span><input type="checkbox" id="mvis" ${su.mv?'checked':''}></label></div><div class="card" id="mc"><h2>Spotkania</h2>${meetHTML(S.code,'all')}</div>`}
- {const f=forecast(),RV=reviews(),F=x=>x.toFixed(2).replace('.',',');h+=`<div class="card"><h2>Pomiar</h2>${f.th!=null?`<div class="sw"><span>Umiejętność θ (model Rascha, skala logitowa; 0 = przeciętny maturzysta 2026)</span><b>${F(f.th)} ± ${F(f.se)}</b></div><div class="sw"><span>Prognoza i zakres 80%</span><b>${f.pct}% (${f.lo}–${f.hi}%)</b></div>${LVL()==='PP'?`<div class="sw"><span>Szansa na wynik ≥ 30% (model)</span><b>${Math.round(f.pass*100)}%</b></div>`:''}`:'<div class="mut">Za mało prób do pomiaru (potrzebne 3 zadania z łatwością CKE).</div>'}<div class="sw"><span>Powtórki zaległe (2/5/12 dni po błędzie)</span><b>${RV.length}</b></div><div class="mut">Metoda i ograniczenia: Podręcznik, rozdz. 4–7.</div></div>`+calHTML(true)}
+ {const f=forecast(),RV=reviews(),F=x=>x.toFixed(2).replace('.',',');h+=`<div class="card"><h2>Pomiar</h2>${f.th!=null?`<div class="sw"><span>Umiejętność θ (model Rascha, skala logitowa; 0 = przeciętny maturzysta 2026)</span><b>${F(f.th)} ± ${F(f.se)}</b></div><div class="sw"><span>Prognoza i zakres 80%</span><b>${f.pct}% (${f.lo}–${f.hi}%)</b></div>${LVL()==='PP'?`<div class="sw"><span>Szansa na wynik ≥ 30% (model)</span><b>${Math.round(f.pass*100)}%</b></div>`:''}`:'<div class="mut">Za mało prób do pomiaru (potrzebne 3 zadania z łatwością CKE).</div>'}<div class="sw"><span>Powtórki na dziś: po błędzie (2, 5, 12 dni) · podtrzymujące (15% dni do matury, 3–21 dni)</span><b>${RV.filter(x=>!x.m).length} · ${RV.filter(x=>x.m).length}</b></div><div class="mut">Metoda i ograniczenia: Podręcznik, rozdz. 4–7.</div></div>`+calHTML(true)}
  const sg=signals();h+=`<div class="card"><h2>Sygnały diagnostyczne</h2><div class="mut">Wzorce odczytane z wyników, czasu, podpowiedzi, samooceny i pominięć. Każdy sygnał ma interpretację i propozycję interwencji.</div>${sg.length?sg.map(x=>`<details class="kb"><summary><b>${x.ico} ${x.n}</b> <span class="mut">(${x.it.length})</span></summary><div class="mut" style="margin:6px 0">${x.it.join(' · ')}</div><div><b>Co to może znaczyć:</b> ${x.i}</div><div style="margin-top:4px"><b>Co zrobić:</b> ${x.v}</div></details>`).join(''):'<div class="mut">Za mało danych – sygnały pojawią się po kilku zadaniach.</div>'}</div>`;
  h+=metReport();
  h+=`<div class="card"><h2>Agenda (wg priorytetu)</h2>${reqs.length?'':'<div class="mut">Brak zgłoszeń. Uczeń nie oznaczył żadnego zadania do omówienia.</div>'}`;
@@ -1619,7 +1665,7 @@ function vStats(){S=null;nav();M.innerHTML='<div class="card">Liczę statystyki�
 // ---------- podręcznik metodologiczny (prowadzący) i zakładka „Jak to działa” (uczeń) ----------
 // jedno źródło: data/podrecznik.md; bloki „:::uczen <id>” … „:::” trafiają też do zakładki ucznia
 let BOOK='';const UCZ=/^:::uczen[ \t]*([\w-]*)[ \t]*\n([\s\S]*?)^:::[ \t]*$/gm;
-function bookLoad(cb){if(BOOK)return cb();M.innerHTML='<div class="card">Wczytuję podręcznik…</div>';fetch('data/podrecznik.md?v=2026-12-09r').then(r=>r.text()).then(t=>{BOOK=t;cb()}).catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać podręcznika.</div>'})}
+function bookLoad(cb){if(BOOK)return cb();M.innerHTML='<div class="card">Wczytuję podręcznik…</div>';fetch('data/podrecznik.md?v=2026-12-10p').then(r=>r.text()).then(t=>{BOOK=t;cb()}).catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać podręcznika.</div>'})}
 const slug=x=>x.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function vGuide(){S=null;nav();if(!BOOK)return bookLoad(vGuide);const P=[];
  const src=BOOK.replace(UCZ,(_,id,b)=>{P.push(b);return '\n\n@@UCZ'+(P.length-1)+'@@\n\n'});

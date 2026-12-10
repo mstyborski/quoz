@@ -469,6 +469,10 @@ with sync_playwright() as p:
     ok(pp.locator('polyline.rk').count() == 0 and pp.locator('path.par').count() == 2 and 'równoległe' in pp.inner_text('#info'), 'funkcja liniowa: proste równoległe oznaczone strzałkami')
     pp.locator('#a2').evaluate("e=>{e.value=0.5;e.oninput()}"); ok('nie są prostopadłe' in pp.inner_text('#info'), 'funkcja liniowa: iloczyn współczynników przy prostych nieprostopadłych')
     pp.close()
+    ok(api({'type': 'sync', 'code': 'ABC234', 'items': [{'k': 'attempt', 'uid': 'rv1', 'id': 'PP-2026-05-3', 'p': 1, 'pkt': 1, 'rv': 'PP-2026-05-2'},
+        {'k': 'attempt', 'uid': 'rv2', 'id': 'PP-2026-05-4', 'p': 1, 'pkt': 1, 'rv': '<b>x</b>'}]})['saved'] == 2, 'próby powtórek w zastępstwie zapisane')
+    st2 = api({'type': 'login', 'code': 'ABC234'})['state']
+    ok(st2['attempts']['PP-2026-05-3'][-1].get('rv') == 'PP-2026-05-2' and 'rv' not in st2['attempts']['PP-2026-05-4'][-1], 'powtórka w zastępstwie: serwer pamięta rodzinę (rv), błędny identyfikator pomija')
     # --- pomiar: Rasch, kalibracja, powtórki, zakładka Metoda (dane syntetyczne w pamięci strony, bez zapisu) ---
     pg.goto(BASE + '/matura/'); pg.wait_for_selector('[data-q="1"]')
     m = pg.evaluate('''()=>{const keep=S.attempts;const ref=REF().slice(0,30);const d=ymd(new Date(Date.now()-3*864e5));
@@ -479,6 +483,24 @@ with sync_playwright() as p:
     ok(m['se'] < m['few'] and m['f']['lo'] <= m['f']['pct'] <= m['f']['hi'] and 0 <= m['f']['pass'] <= 1, 'błąd standardowy maleje z liczbą zadań; zakres prognozy obejmuje prognozę')
     ok(m['K']['n'] == 30 and abs(m['K']['L']['3'][1] / 30 - .8) < .05 and m['K']['over'] > 0, 'kalibracja: trafność przy „na pewno” i dodatni indeks pewności')
     ok(m['rv'] >= 5, 'powtórki: zadania z błędem sprzed 3 dni czekają na powtórkę')
+    # --- powtórki w odstępach do matury: bliźniak w zastępstwie, cykl 2/5/12, podtrzymujące 15% dni do egzaminu (3–21), najwyżej 3 dziennie ---
+    r = pg.evaluate('''()=>{const keep=S.attempts,o={},D=n=>dAdd(today(),-n);
+      o.g=[mGap('2026-12-10',null),mGap('2027-01-09',null),mGap('2027-02-15',null),mGap('2027-04-01',null),mGap('2027-04-25',null),mGap('2027-04-25',{poziom:'PR'})];
+      const T=MYT().filter(t=>CKE(t)&&MYT().some(c=>c.blizniak_od===t.id)),t=T[0],tw=MYT().find(c=>c.blizniak_od===t.id);
+      S.attempts={[t.id]:[{p:0,d:D(3),ts:1}]};let R=reviews();o.c1=R.length===1&&R[0].F===t.id&&!R[0].m;o.sub=revTask(R[0],new Set()).blizniak_od===t.id;
+      S.attempts[tw.id]=[{p:tw.pkt,d:today(),ts:2,rv:t.id}];o.c2=reviews().length===0&&revAhead(6)[dAdd(today(),5)]===1;
+      S.attempts={[t.id]:[{p:0,d:D(40),ts:1},{p:t.pkt,d:D(38),ts:2},{p:t.pkt,d:D(33),ts:3}],[tw.id]:[{p:tw.pkt,d:D(30),ts:4}]};
+      const st=famDue(famLog()[t.id],t);o.m=!!(st&&st.m&&st.due===dAdd(D(30),mGap(D(30),t)));o.keep=revKeep().includes('1 opanowana umiejętność');
+      S.attempts[tw.id].push({p:0,d:D(1),ts:5});o.back=!famDue(famLog()[t.id],t).m;
+      S.attempts={};T.slice(0,6).forEach(x=>S.attempts[x.id]=[{p:0,d:D(90),ts:1},{p:x.pkt,d:D(88),ts:2},{p:x.pkt,d:D(83),ts:3},{p:x.pkt,d:D(71),ts:4}]);
+      R=reviews();o.cap=R.filter(x=>x.m).length;o.now=nowPlan();o.now=[o.now.main,...o.now.more].filter(x=>x.k==='rev').map(x=>x.w).join('');
+      S.attempts=keep;return o}''')
+    ok(r['g'] == [21, 17, 12, 5, 3, 3], 'odstęp podtrzymujący: 15%% dni do matury, od 3 do 21 dni (%s)' % r['g'])
+    ok(r['c1'] and r['sub'], 'powtórka po błędzie wraca nierozwiązanym bliźniakiem')
+    ok(r['c2'], 'poprawna powtórka bliźniakiem zdejmuje rodzinę z listy; następna za 5 dni na osi czasu')
+    ok(r['m'] and r['keep'], 'po trzech poprawnych powtórkach rodzina przechodzi do powtórek podtrzymujących')
+    ok(r['back'], 'błąd w powtórce podtrzymującej przywraca cykl 2, 5 i 12 dni')
+    ok(r['cap'] == 3 and 'opanowane' in r['now'], 'najwyżej trzy powtórki podtrzymujące dziennie, opis na karcie „Teraz”')
     pg.evaluate("go('metoda')"); pg.wait_for_selector('#m-prognoza')
     ok('modelu Rascha' in pg.inner_text('main') and pg.locator('.guide[id^="m-"]').count() >= 7, 'zakładka „Metoda”: opis metod dla ucznia')
     pg.evaluate("go('mapa')"); ok('Twoja kalibracja' in pg.inner_text('main'), 'mapa: karta kalibracji ucznia')

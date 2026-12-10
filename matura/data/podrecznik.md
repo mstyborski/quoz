@@ -57,7 +57,7 @@ Dzięki temu prowadzący przychodzi na spotkanie z konkretnym przypuszczeniem, c
 Zbiór zadań pokazuje, ile punktów zdobyłeś. Q Matura zapisuje przy każdym zadaniu także czas rozwiązywania, użyte podpowiedzi, rodzaj błędu i to, jak pewnie oceniałeś swoją odpowiedź. Na tej podstawie aplikacja:
 
 - dobiera kolejne zadania do Twojego poziomu;
-- przypomina zadania, w których się pomyliłeś, po 2, 5 i 12 dniach;
+- przywraca umiejętności, przy których pojawił się błąd, po 2, 5 i 12 dniach, a opanowane umiejętności co jakiś czas aż do matury;
 - pokazuje prognozę wyniku razem z zakresem, w którym prawdopodobnie się mieści;
 - przygotowuje prowadzącemu listę tematów na najbliższą lekcję.
 
@@ -292,14 +292,33 @@ Zadania z różnych działów są celowo przemieszane. Na maturze nikt nie podpo
 
 Krzywa zapominania Ebbinghausa [czyt. ebinghausa] (1885) i liczne późniejsze badania (metaanaliza Cepedy [czyt. sepedy] i współpracowników, 2006) pokazują, że rozłożenie powtórek w czasie daje trwalsze zapamiętanie niż ta sama liczba powtórek zgrupowana. Drugą podstawą jest efekt testowania (Roediger [czyt. rodiger] i Karpicke [czyt. karpiki], 2006): samodzielne odtworzenie wiedzy utrwala ją silniej niż ponowne czytanie.
 
-Reguła w Q Maturze: zadanie, w którym uczeń stracił punkty, wraca po **2 dniach**. Po poprawnej powtórce wraca po **5 dniach**, a po kolejnej – po **12 dniach**. Trzy poprawne powtórki w różne dni kończą cykl, a ponowny błąd zaczyna go od początku. Odstępy liczone są od ostatniej próby. Zaległe powtórki pojawiają się na ekranie startowym (najwyżej 5 na sesję, od najbardziej zaległych), a prowadzący widzi ich liczbę w raporcie.
+Powtórki dotyczą **rodziny zadania**, czyli zadania CKE razem z jego bliźniakami. Reguła w Q Maturze ma dwa etapy.
 
-Ograniczenie: w zadaniach zamkniętych uczeń może pamiętać poprawną literę. Dlatego przy powtórce warto prosić o uzasadnienie wyboru, a przy pierwszej okazji podać zadanie bliźniacze.
+1. **Cykl po błędzie.** Gdy uczeń straci punkty w zadaniu z rodziny, rodzina wraca po **2 dniach**. Po poprawnej powtórce wraca po **5 dniach**, a po kolejnej po **12 dniach**. Trzy poprawne powtórki w różne dni zamykają cykl, a ponowny błąd zaczyna go od początku. Odstępy liczone są od ostatniej próby.
+2. **Powtórki podtrzymujące.** Po zamknięciu cyklu rodzina wraca aż do matury. Odstęp wynosi 15% liczby dni, które w dniu ostatniej próby zostały do egzaminu, nie mniej niż 3 i nie więcej niż 21 dni. Dla poziomu podstawowego liczymy do 5 maja 2027 r., dla zadań z poziomu rozszerzonego do 11 maja 2027 r. Regułę wybraliśmy na podstawie badania Cepedy i współpracowników (2008): najlepszy odstęp między powtórkami stanowił w nim malejący ułamek czasu, przez jaki wiedza ma przetrwać. Błąd w powtórce podtrzymującej przywraca cykl 2, 5 i 12 dni.
+
+| Dzień ostatniej próby | Dni do 5 maja 2027 r. | Następna powtórka za |
+|---|---|---|
+| 10 grudnia 2026 r. | 146 | 21 dni |
+| 9 stycznia 2027 r. | 116 | 17 dni |
+| 15 lutego 2027 r. | 79 | 12 dni |
+| 1 kwietnia 2027 r. | 34 | 5 dni |
+| 25 kwietnia 2027 r. | 10 | 3 dni |
+
+Powtórka sprawdza umiejętność, dlatego wraca w miarę możliwości inne zadanie: najpierw nierozwiązany bliźniak, potem zadanie z tymi samymi wymaganiami z innego arkusza, potem najdawniej rozwiązywany bliźniak, a oryginał tylko wtedy, gdy innego zadania nie ma. Pomijamy zadania z arkuszy, które czekają na ścieżce ucznia, żeby powtórka nie odbierała mu świeżego arkusza. Próba takiego zadania zapisuje się w dzienniku z polem `rv` (rodzina, której dotyczy) i liczy się tylko dla tej rodziny.
+
+W ostatnich 14 dniach przed egzaminem każde opanowane wymaganie (co najmniej 70% punktów w ostatnich próbach), którego uczeń w tym czasie nie ćwiczył, wraca co najmniej raz w powtórce podtrzymującej.
+
+Na ekranie startowym powtórki po błędzie mają pierwszeństwo, od najbardziej zaległych. Powtórek podtrzymujących przychodzi najwyżej trzy dziennie, w kolejności od najbardziej zaległych i od wymagań najczęściej sprawdzanych w arkuszach CKE. W jednej sesji jest najwyżej 5 powtórek, a w dniu, w którym czeka część ścieżki arkuszy, najwyżej 3. Oś czasu na Starcie pokazuje, kiedy wrócą kolejne. Prowadzący widzi w raporcie liczbę powtórek na dziś w obu etapach.
+
+Ograniczenie: gdy wraca to samo zadanie zamknięte, uczeń może pamiętać poprawną literę. Dlatego przy takiej powtórce warto prosić o uzasadnienie wyboru.
 
 :::uczen powtorki
 ### Dlaczego zadania wracają
 
-Zadanie, w którym się pomyliłeś, wróci po 2 dniach, potem po 5 i po 12. Gdy rozwiążesz je poprawnie trzy razy, w różne dni, zniknie z powtórek.
+Gdy w zadaniu pojawi się błąd, ta umiejętność wróci po 2 dniach, potem po 5 i po 12. Zwykle wraca zadanie bliźniacze: ten sam pomysł, inne liczby. Dzięki temu powtórka sprawdza zrozumienie metody.
+
+Po trzech poprawnych powtórkach w różne dni umiejętność przechodzi do powtórek podtrzymujących. Wraca wtedy rzadko, mniej więcej co trzy tygodnie, a im bliżej matury, tym częściej: w kwietniu co kilka dni. Dziennie przychodzą najwyżej trzy takie zadania. W ostatnich dwóch tygodniach przed maturą wróci każda opanowana umiejętność.
 
 Ten rytm ma uzasadnienie w badaniach. Hermann Ebbinghaus [czyt. ebinghaus] już w XIX wieku zauważył, że najwięcej zapominamy w pierwszych dniach po nauce, a powtórka po przerwie spowalnia zapominanie. Późniejsze badania potwierdziły, że nauka rozłożona na kilka krótszych sesji daje trwalsze efekty niż ta sama ilość nauki w jednym bloku.
 
