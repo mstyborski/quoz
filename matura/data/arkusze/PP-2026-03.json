@@ -40,7 +40,8 @@
     "$x=20y+26$ – podziel obie strony przez $y$."
    ],
    "rozwiazanie": "$x=20y+26$, więc $\\dfrac{x}{y}=20+\\dfrac{26}{y}$.",
-   "latwosc_est": 0.76
+   "latwosc_est": 0.76,
+   "opowiesc": "Mamy zapisać iloraz $\\frac{x}{y}$, wiedząc, że przy dzieleniu $x$ przez $y$ otrzymujemy iloraz $20$ i resztę $26$. Zapiszemy dzielenie z resztą jako równość, a potem podzielimy jej obie strony przez $y$.\n\n---\n\nDzielenie z resztą oznacza, że $x=20y+26$: dzielna to dzielnik pomnożony przez iloraz, powiększony o resztę. Po podzieleniu obu stron przez $y$ otrzymujemy\n$$\\frac{x}{y}=20+\\frac{26}{y}.$$\n\n---\n\nPoprawna jest odpowiedź D. Resztę dzielimy przez dzielnik $y$, bo to $y$ mieści się w $x$ dwadzieścia razy, a $26$ to część, która „nie zmieściła się” w pełnym dzieleniu."
   },
   {
    "id": "PP-2026-03-2",
@@ -75,7 +76,8 @@
     "$\\dfrac{50\\cdot(-15)}{2\\cdot3}=-125$."
    ],
    "rozwiazanie": "$\\sqrt[3]{\\dfrac{50\\cdot(-15)}{6}}=\\sqrt[3]{-125}=-5$.",
-   "latwosc_est": 0.73
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy obliczyć iloraz iloczynów pierwiastków trzeciego stopnia. Wszystkie pierwiastki mają ten sam stopień, więc połączymy je w jeden pierwiastek z ułamka i obliczymy wartość pod nim.\n\n---\n\nIloczyn i iloraz pierwiastków tego samego stopnia to pierwiastek z iloczynu i ilorazu liczb podpierwiastkowych:\n$$\\sqrt[3]{\\frac{50\\cdot(-15)}{2\\cdot3}}=\\sqrt[3]{\\frac{-750}{6}}=\\sqrt[3]{-125}.$$\n\n---\n\nPonieważ $(-5)^3=-125$, wynik jest równy $-5$. Poprawna jest odpowiedź B. Pierwiastek nieparzystego stopnia z liczby ujemnej istnieje i jest liczbą ujemną; dlatego odpowiedź A, z dodatnią piątką, nie pasuje."
   },
   {
    "id": "PP-2026-03-3",
@@ -110,7 +112,8 @@
     "$\\dfrac{3^{10}\\cdot3^{40}}{3^{45}}$."
    ],
    "rozwiazanie": "$\\dfrac{3^{10}\\cdot3^{40}}{3^{45}}=3^{50-45}=3^5$.",
-   "latwosc_est": 0.65
+   "latwosc_est": 0.65,
+   "opowiesc": "Mamy zapisać liczbę $\\frac{3^{10}\\cdot9^{20}}{27^{15}}$ jako potęgę trójki. Zamienimy podstawy $9$ i $27$ na potęgi trójki, a potem wykonamy mnożenie i dzielenie potęg o tej samej podstawie.\n\n---\n\nMamy $9^{20}=\\left(3^2\\right)^{20}=3^{40}$ oraz $27^{15}=\\left(3^3\\right)^{15}=3^{45}$. Licznik jest równy $3^{10}\\cdot3^{40}=3^{50}$.\n\n---\n\nZatem\n$$\\frac{3^{50}}{3^{45}}=3^{5}.$$\nPoprawna jest odpowiedź B."
   },
   {
    "id": "PP-2026-03-4",
@@ -146,7 +149,8 @@
     "Szukasz $x$: $2^{3x}=2^{1/5}$."
    ],
    "rozwiazanie": "$8^x=2^{1/5}\\Rightarrow 3x=\\tfrac15\\Rightarrow x=\\tfrac1{15}$.",
-   "latwosc_est": 0.77
+   "latwosc_est": 0.77,
+   "opowiesc": "Mamy obliczyć logarytm $\\log_8\\sqrt[5]{2}$. Logarytm to wykładnik, do którego trzeba podnieść podstawę, aby otrzymać liczbę logarytmowaną. Zapiszemy obie liczby jako potęgi dwójki i porównamy wykładniki.\n\n---\n\nSzukamy liczby $x$, dla której $8^x=\\sqrt[5]{2}$. Ponieważ $8=2^3$ i $\\sqrt[5]{2}=2^{\\frac15}$, równanie przyjmuje postać\n$$2^{3x}=2^{\\frac15},$$\nwięc $3x=\\frac15$ i $x=\\frac{1}{15}$.\n\n---\n\nPoprawna jest odpowiedź A. Wynik jest dodatni i mały, co zgadza się z intuicją: $\\sqrt[5]{2}$ jest liczbą niewiele większą od $1$, a do jej otrzymania liczbę $8$ trzeba podnieść do niewielkiej potęgi."
   },
   {
    "id": "PP-2026-03-5",
@@ -180,7 +184,8 @@
     "Jeszcze raz ten sam wzór: $2501^2-2499^2=(2501-2499)(2501+2499)$."
    ],
    "rozwiazanie": "$2501^4-2499^4=(2501^2-2499^2)(2501^2+2499^2)=(2501-2499)(2501+2499)(2501^2+2499^2)=2\\cdot5000\\cdot(2501^2+2499^2)=10\\,000\\cdot(2501^2+2499^2)$, a nawias jest liczbą całkowitą.",
-   "latwosc_est": 0.51
+   "latwosc_est": 0.51,
+   "opowiesc": "Mamy wykazać, że liczba $2501^4-2499^4$ dzieli się przez $10\\,000$. Obie liczby różnią się od $2500$ o $1$, a różnica czwartych potęg to różnica kwadratów kwadratów. Dwukrotnie skorzystamy ze wzoru $a^2-b^2=(a-b)(a+b)$ i zobaczymy, że czynnik $10\\,000$ pojawi się sam.\n\n---\n\nNajpierw traktujemy czwarte potęgi jako kwadraty kwadratów:\n$$2501^4-2499^4=\\left(2501^2-2499^2\\right)\\left(2501^2+2499^2\\right).$$\nPierwszy nawias rozkładamy jeszcze raz:\n$$2501^2-2499^2=(2501-2499)(2501+2499)=2\\cdot5000=10\\,000.$$\n\n---\n\nZatem $2501^4-2499^4=10\\,000\\cdot\\left(2501^2+2499^2\\right)$. Wyrażenie w nawiasie jest liczbą naturalną, więc badana liczba jest podzielna przez $10\\,000$, co należało wykazać."
   },
   {
    "id": "PP-2026-03-6",
@@ -215,7 +220,8 @@
     "$\\dfrac{(x+10)^2}{x^3}\\cdot\\dfrac{x^2}{x+10}$ – skróć czynniki."
    ],
    "rozwiazanie": "$\\dfrac{(x+10)^2\\cdot x^2}{x^3(x+10)}=\\dfrac{x+10}{x}$.",
-   "latwosc_est": 0.68
+   "latwosc_est": 0.68,
+   "opowiesc": "Mamy uprościć iloczyn dwóch ułamków algebraicznych. W liczniku pierwszego ułamka rozpoznamy kwadrat sumy, a potem skrócimy czynniki, które występują w liczniku i mianowniku.\n\n---\n\nZe wzoru skróconego mnożenia $x^2+20x+100=(x+10)^2$. Iloczyn ułamków zapisujemy jako jeden ułamek:\n$$\\frac{(x+10)^2\\cdot x^2}{x^3\\cdot(x+10)}.$$\nZałożenia $x\\ne-10$ i $x\\ne0$ pozwalają skrócić czynnik $x+10$ oraz $x^2$.\n\n---\n\nZostaje $\\frac{x+10}{x}$, czyli poprawna jest odpowiedź C. Skracać wolno tylko czynniki iloczynu; składników sumy, takich jak $x^2$ w wyrażeniu $x^2+20x+100$, skracać nie można."
   },
   {
    "id": "PP-2026-03-7",
@@ -250,7 +256,8 @@
     "Policz wyróżnik trójmianu $x^2+2x+3$."
    ],
    "rozwiazanie": "$2x=0\\Rightarrow x=0$; $x^2=3\\Rightarrow x=\\pm\\sqrt3$; $x^2+2x+3$ ma $\\Delta=-8<0$. Razem trzy rozwiązania.",
-   "latwosc_est": 0.68
+   "latwosc_est": 0.68,
+   "opowiesc": "Mamy ustalić, ile rozwiązań ma równanie $2x(x^2-3)(x^2+2x+3)=0$. Iloczyn jest zerem, gdy zerem jest któryś z czynników. Sprawdzimy kolejno, jakie liczby zerują każdy czynnik.\n\n---\n\nCzynnik $2x$ jest zerem dla $x=0$. Czynnik $x^2-3$ jest zerem, gdy $x^2=3$, czyli dla $x=\\sqrt3$ i dla $x=-\\sqrt3$.\n\nTrójmian $x^2+2x+3$ ma wyróżnik $\\Delta=4-12=-8<0$, więc nie ma pierwiastków rzeczywistych.\n\n---\n\nRównanie ma trzy rozwiązania: $-\\sqrt3$, $0$ i $\\sqrt3$. Poprawna jest odpowiedź C."
   },
   {
    "id": "PP-2026-03-8",
@@ -283,7 +290,8 @@
     "$x^2+2x-24>0$; pierwiastki to $-6$ i $4$."
    ],
    "rozwiazanie": "$x^2+2x-15>9\\Rightarrow x^2+2x-24>0$, $\\Delta=100$, $x_1=-6$, $x_2=4$. Ramiona w górę, więc $x\\in(-\\infty,-6)\\cup(4,+\\infty)$.",
-   "latwosc_est": 0.67
+   "latwosc_est": 0.67,
+   "opowiesc": "Mamy rozwiązać nierówność $(x-3)(x+5)>9$. Iloczyn nie jest porównywany z zerem, więc nie możemy od razu odczytać pierwiastków z nawiasów. Wymnożymy nawiasy, przeniesiemy $9$ na lewą stronę i rozwiążemy nierówność kwadratową.\n\n---\n\nPo wymnożeniu mamy $x^2+2x-15>9$, czyli\n$$x^2+2x-24>0.$$\nWyróżnik jest równy $\\Delta=4+96=100$, więc pierwiastki to $x_1=\\frac{-2-10}{2}=-6$ i $x_2=\\frac{-2+10}{2}=4$.\n\n---\n\nParabola ma ramiona skierowane w górę, więc wartości dodatnie przyjmuje na zewnątrz przedziału między pierwiastkami. Rozwiązaniem jest zbiór $(-\\infty,-6)\\cup(4,+\\infty)$."
   },
   {
    "id": "PP-2026-03-9",
@@ -316,7 +324,8 @@
     "Dodaj i odejmij równania, żeby wyznaczyć znaki $x_0$ i $y_0$."
    ],
    "rozwiazanie": "$x_0+y_0=\\tfrac1{20}>0$ (P). $x_0=\\tfrac12\\left(\\tfrac1{20}+\\tfrac1{26}\\right)>0$, $y_0=\\tfrac12\\left(\\tfrac1{20}-\\tfrac1{26}\\right)>0$, więc iloczyn jest dodatni (P).",
-   "latwosc_est": 0.64
+   "latwosc_est": 0.64,
+   "opowiesc": "Mamy ocenić znaki sumy i iloczynu liczb $x_0$, $y_0$, które spełniają układ równań. Oba równania mają wygodną budowę: po podzieleniu pierwszego przez $20$, a drugiego przez $26$ dostaniemy od razu sumę i różnicę niewiadomych.\n\n---\n\nZ pierwszego równania $x_0+y_0=\\frac{1}{20}$, a z drugiego $x_0-y_0=\\frac{1}{26}$. Suma jest dodatnia, więc pierwsze stwierdzenie jest prawdziwe.\n\n---\n\nDodając i odejmując te równości stronami, otrzymujemy\n$$x_0=\\frac12\\left(\\frac1{20}+\\frac1{26}\\right),\\qquad y_0=\\frac12\\left(\\frac1{20}-\\frac1{26}\\right).$$\nLiczba $x_0$ jest oczywiście dodatnia. Liczba $y_0$ też, bo $\\frac1{20}>\\frac1{26}$. Iloczyn dwóch liczb dodatnich jest dodatni, więc drugie stwierdzenie jest prawdziwe."
   },
   {
    "id": "PP-2026-03-10",
@@ -349,7 +358,8 @@
     "Punkt $(0,1)$: sprawdź $f(0)=k-3$."
    ],
    "rozwiazanie": "$f$ maleje dla $k<-2$, a nie dla każdego $k<2$ (F). Dla $k=4$: $f(0)=1$ (P).",
-   "latwosc_est": 0.73
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy ocenić dwa stwierdzenia o funkcji liniowej $f(x)=(k+2)x+(k-3)$. O monotoniczności decyduje znak współczynnika kierunkowego $k+2$, a punkt przecięcia z osią $Oy$ wyznacza wyraz wolny $k-3$.\n\n---\n\nFunkcja jest malejąca, gdy $k+2<0$, czyli dla $k<-2$. Przedział $(-\\infty,2)$ zawiera też liczby z przedziału $[-2,2)$, dla których funkcja jest stała albo rosnąca, na przykład dla $k=0$ mamy $f(x)=2x-3$. Pierwsze stwierdzenie jest fałszywe.\n\n---\n\nDla $k=4$ mamy $f(x)=6x+1$, więc $f(0)=1$ i wykres przechodzi przez punkt $(0,1)$. Drugie stwierdzenie jest prawdziwe."
   },
   {
    "id": "PP-2026-03-11.1",
@@ -383,7 +393,8 @@
     "Porównaj $f(-2)$ z wartościami tuż przed $-2$, a $f(1)$ z wartościami tuż za $1$."
    ],
    "rozwiazanie": "W $[-4,-2]$: $f(-3)=2>f(-2)=1$, więc nie jest rosnąca (F). W $[1,3]$: $f(1)=4$, a dalej wartości maleją od $3$ do $-1$ – funkcja jest malejąca (P).",
-   "latwosc_est": 0.73
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy ocenić monotoniczność funkcji $f$ na dwóch przedziałach. Przy każdym przedziale sprawdzimy, które wzory obowiązują, i zwrócimy uwagę na punkty, w których wzór się zmienia.\n\n---\n\nNa przedziale $[-4,-2)$ funkcja $x+5$ rośnie od $1$ do wartości bliskich $3$. W punkcie $x=-2$ obowiązuje jednak drugi wzór, więc $f(-2)=-2+3=1$. Mamy na przykład $f(-3)=2>f(-2)=1$, choć $-3<-2$. Funkcja nie jest rosnąca w przedziale $[-4,-2]$, więc pierwsze stwierdzenie jest fałszywe.\n\n---\n\nW punkcie $x=1$ obowiązuje drugi wzór: $f(1)=4$. Na przedziale $(1,3]$ funkcja $-2x+5$ maleje od wartości bliskich $3$ do $f(3)=-1$. Wszystkie te wartości są mniejsze od $4$, więc w całym przedziale $[1,3]$ większemu argumentowi odpowiada mniejsza wartość. Drugie stwierdzenie jest prawdziwe."
   },
   {
    "id": "PP-2026-03-11.2",
@@ -444,7 +455,8 @@
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
    ],
-   "latwosc_est": 0.6
+   "latwosc_est": 0.6,
+   "opowiesc": "Mamy podać największą wartość funkcji $f$ i liczbę rozwiązań równania $f(x)=\\sqrt5$. Przejdziemy przez trzy kawałki wykresu i przy każdym zanotujemy zakres wartości.\n\n---\n\nNa pierwszym kawałku wartości wypełniają przedział $[1,3)$, na drugim $[1,4]$, na trzecim $[-1,3)$. Największa wartość to $f(1)=4$.\n\n---\n\nLiczba $\\sqrt5\\approx2{,}24$ należy do każdego z tych trzech zakresów, więc pozioma prosta $y=\\sqrt5$ przecina każdy kawałek wykresu raz. Rozwiązania to $x=\\sqrt5-5$, $x=\\sqrt5-3$ oraz $x=\\frac{5-\\sqrt5}{2}$; każde leży w swoim przedziale. Równanie ma $3$ rozwiązania."
   },
   {
    "id": "PP-2026-03-11.3",
@@ -507,7 +519,8 @@
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
    ],
-   "latwosc_est": 0.61
+   "latwosc_est": 0.61,
+   "opowiesc": "Mamy podać dziedzinę funkcji $f$ i rozwiązać nierówność $f(x)<1$. Dziedzinę tworzą trzy przedziały ze wzoru. Przy nierówności porównamy z liczbą $1$ zakresy wartości każdego kawałka.\n\n---\n\nPrzedziały $[-4,-2)$, $[-2,1]$ i $(1,3]$ łączą się w dziedzinę $[-4,3]$.\n\n---\n\nNa pierwszym kawałku wartości są nie mniejsze od $1$, na drugim też. Wartości mniejsze od $1$ pojawiają się tylko na trzecim kawałku: z nierówności $-2x+5<1$ mamy $x>2$. Zbiorem rozwiązań jest przedział $(2,3]$."
   },
   {
    "id": "PP-2026-03-12",
@@ -545,7 +558,8 @@
     "$\\Delta=40^2+4\\cdot16\\cdot11=2304=48^2$; $p=\\tfrac{40}{32}$."
    ],
    "rozwiazanie": "$\\Delta=2304$, $x_1=\\dfrac{-40+48}{-32}=-\\tfrac14$, $x_2=\\dfrac{-40-48}{-32}=\\tfrac{11}{4}$, $|AB|=3$. $p=\\tfrac54$, $q=f\\left(\\tfrac54\\right)=-25+50+11=36$. $P=\\tfrac12\\cdot3\\cdot36=54$.",
-   "latwosc_est": 0.56
+   "latwosc_est": 0.56,
+   "opowiesc": "Mamy obliczyć pole trójkąta, którego wierzchołkami są dwa punkty przecięcia paraboli z osią $Ox$ i wierzchołek paraboli. Podstawą trójkąta jest odcinek $AB$ na osi $Ox$, a wysokością odległość wierzchołka $C$ od tej osi. Obliczymy miejsca zerowe i drugą współrzędną wierzchołka.\n\n---\n\nMiejsca zerowe wyznaczamy z równania $-16x^2+40x+11=0$. Wyróżnik jest równy $\\Delta=1600+704=2304=48^2$, więc\n$$x_1=\\frac{-40+48}{-32}=-\\frac14,\\qquad x_2=\\frac{-40-48}{-32}=\\frac{11}{4}.$$\nDługość podstawy to $|AB|=\\frac{11}{4}-\\left(-\\frac14\\right)=3$.\n\n---\n\nPierwsza współrzędna wierzchołka to średnia miejsc zerowych: $p=\\frac54$. Druga to wartość funkcji w tym punkcie:\n$$q=-16\\cdot\\frac{25}{16}+40\\cdot\\frac54+11=-25+50+11=36.$$\nWierzchołek leży więc $36$ jednostek nad osią $Ox$.\n\n---\n\nPole trójkąta jest równe\n$$P=\\frac12\\cdot3\\cdot36=54.$$"
   },
   {
    "id": "PP-2026-03-13",
@@ -580,7 +594,8 @@
     "$18\\cdot9=24\\cdot a$."
    ],
    "rozwiazanie": "$18\\cdot9=162=24a\\Rightarrow a=\\tfrac{162}{24}=6{,}75$.",
-   "latwosc_est": 0.73
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy znaleźć brakującą wartość w tabeli wielkości odwrotnie proporcjonalnych. Przy odwrotnej proporcjonalności stały jest iloczyn $x\\cdot y$. Obliczymy go z pierwszej kolumny i zastosujemy do drugiej.\n\n---\n\nZ pierwszej kolumny $x\\cdot y=18\\cdot9=162$. W drugiej kolumnie musi być tak samo: $24\\cdot a=162$, więc\n$$a=\\frac{162}{24}=6{,}75.$$\n\n---\n\nPoprawna jest odpowiedź B. Wynik ma sens: $x$ wzrosło, więc $y$ musiało zmaleć. Odpowiedź $12$ dotyczyłaby proporcjonalności prostej, w której stały jest iloraz."
   },
   {
    "id": "PP-2026-03-14",
@@ -618,7 +633,8 @@
     "W ciągu arytmetycznym wyraz środkowy jest średnią arytmetyczną skrajnych."
    ],
    "rozwiazanie": "$a_5=\\tfrac{24}{6}=4$. $2\\cdot2x^2=4+3x^2+5\\Rightarrow x^2=9\\Rightarrow x=-3$ lub $x=3$.",
-   "latwosc_est": 0.58
+   "latwosc_est": 0.58,
+   "opowiesc": "Mamy znaleźć wszystkie $x$, dla których ciąg $(a_5,\\ 2x^2,\\ 3x^2+5)$ jest arytmetyczny. Najpierw obliczymy $a_5$ ze wzoru ciągu. Potem zapiszemy warunek, że środkowy wyraz jest średnią arytmetyczną sąsiednich, i rozwiążemy otrzymane równanie.\n\n---\n\nMamy $a_5=\\frac{3\\cdot5+9}{5+1}=\\frac{24}{6}=4$.\n\n---\n\nWarunek ciągu arytmetycznego daje\n$$2\\cdot2x^2=4+3x^2+5,$$\nczyli $4x^2=3x^2+9$ i $x^2=9$. Stąd $x=-3$ albo $x=3$.\n\n---\n\nDla obu wartości ciąg ma postać $4,\\,18,\\,32$, z różnicą $14$. Szukane wartości to $x=-3$ i $x=3$."
   },
   {
    "id": "PP-2026-03-15",
@@ -655,7 +671,8 @@
     "$a_{100}=5+99\\cdot2$; $S_{100}=\\tfrac{a_1+a_{100}}{2}\\cdot100$."
    ],
    "rozwiazanie": "$a_{100}=5+99\\cdot2=203$, $S_{100}=\\tfrac{5+203}{2}\\cdot100=10\\,400$.",
-   "latwosc_est": 0.73
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy obliczyć sumę stu początkowych wyrazów ciągu, w którym $a_1=5$, a każdy następny wyraz jest o $2$ większy od poprzedniego. To ciąg arytmetyczny o różnicy $2$. Obliczymy setny wyraz i skorzystamy ze wzoru na sumę.\n\n---\n\nSetny wyraz to $a_{100}=a_1+99r=5+99\\cdot2=203$. Suma jest równa\n$$S_{100}=\\frac{a_1+a_{100}}{2}\\cdot100=\\frac{5+203}{2}\\cdot100=10\\,400.$$\n\n---\n\nPoprawna jest odpowiedź C. Między pierwszym a setnym wyrazem jest $99$ kroków, nie $100$; dlatego $a_{100}=203$, a nie $205$."
   },
   {
    "id": "PP-2026-03-16",
@@ -690,7 +707,8 @@
     "$q^2=\\tfrac1{25}$ – który znak daje ciąg malejący?"
    ],
    "rozwiazanie": "$a_6=25a_6q^2\\Rightarrow q^2=\\tfrac1{25}$, $q=\\pm\\tfrac15$. Ciąg z $q=-\\tfrac15$ nie jest monotoniczny, więc $q=\\tfrac15$ (przy dodatnich wyrazach ciąg maleje).",
-   "latwosc_est": 0.66
+   "latwosc_est": 0.66,
+   "opowiesc": "Mamy wyznaczyć iloraz malejącego ciągu geometrycznego, w którym $a_6=25\\cdot a_8$. Od wyrazu szóstego do ósmego przechodzimy, mnożąc dwa razy przez iloraz. Z tej zależności obliczymy $q^2$, a o znaku $q$ rozstrzygniemy dzięki temu, że ciąg jest malejący.\n\n---\n\nMamy $a_8=a_6q^2$, więc warunek przyjmuje postać $a_6=25a_6q^2$. Po podzieleniu przez $a_6\\ne0$ otrzymujemy $q^2=\\frac{1}{25}$, czyli $q=\\frac15$ albo $q=-\\frac15$.\n\n---\n\nPrzy ilorazie ujemnym kolejne wyrazy mają na przemian różne znaki, więc ciąg nie jest monotoniczny. Zostaje $q=\\frac15$; ciąg o dodatnich wyrazach i takim ilorazie rzeczywiście maleje. Poprawna jest odpowiedź A."
   },
   {
    "id": "PP-2026-03-17",
@@ -723,7 +741,8 @@
     "Kąt rozwarty ma ujemny cosinus: $\\cos^2\\alpha=1-\\tfrac13$."
    ],
    "rozwiazanie": "$\\dfrac{3\\sin\\alpha}{\\operatorname{tg}\\alpha}=3\\cos\\alpha$. $\\cos^2\\alpha=\\tfrac23$, kąt rozwarty, więc $\\cos\\alpha=-\\tfrac{\\sqrt6}{3}$, a wyrażenie wynosi $-\\sqrt6$.",
-   "latwosc_est": 0.47
+   "latwosc_est": 0.47,
+   "opowiesc": "Mamy obliczyć wartość wyrażenia $\\frac{3\\sin\\alpha}{\\operatorname{tg}\\alpha}$ dla kąta rozwartego o sinusie $\\frac1{\\sqrt3}$. Zapiszemy tangens jako iloraz sinusa przez cosinus, dzięki czemu wyrażenie się uprości. Cosinus obliczymy z jedynki trygonometrycznej, pamiętając o jego znaku.\n\n---\n\nPonieważ $\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$, mamy\n$$\\frac{3\\sin\\alpha}{\\operatorname{tg}\\alpha}=3\\sin\\alpha\\cdot\\frac{\\cos\\alpha}{\\sin\\alpha}=3\\cos\\alpha.$$\n\n---\n\nZ jedynki trygonometrycznej $\\cos^2\\alpha=1-\\frac13=\\frac23$. Kąt jest rozwarty, więc cosinus jest ujemny:\n$$\\cos\\alpha=-\\sqrt{\\frac23}=-\\frac{\\sqrt6}{3}.$$\n\n---\n\nWartość wyrażenia jest równa $3\\cdot\\left(-\\frac{\\sqrt6}{3}\\right)=-\\sqrt6$."
   },
   {
    "id": "PP-2026-03-18",
@@ -758,7 +777,8 @@
     "$\\tfrac{|AB|}{6}=\\tfrac32$."
    ],
    "rozwiazanie": "$\\operatorname{tg}\\sphericalangle BCA=\\tfrac{|AB|}{|AC|}=\\tfrac32$, więc $|AB|=9$.",
-   "latwosc_est": 0.64
+   "latwosc_est": 0.64,
+   "opowiesc": "Mamy obliczyć długość przyprostokątnej $AB$. Bok $BC$ jest przeciwprostokątną, więc kąt prosty leży przy wierzchołku $A$. Tangens kąta przy wierzchołku $C$ to stosunek przyprostokątnej leżącej naprzeciw tego kąta do przyprostokątnej leżącej przy nim.\n\n---\n\nNaprzeciw kąta $BCA$ leży bok $AB$, a przy nim bok $AC$. Zatem\n$$\\frac{|AB|}{6}=\\frac32,$$\nskąd $|AB|=9$.\n\n---\n\nPoprawna jest odpowiedź C. Liczba $\\sqrt{117}$ z odpowiedzi D to długość przeciwprostokątnej: $\\sqrt{81+36}=\\sqrt{117}$."
   },
   {
    "id": "PP-2026-03-19",
@@ -793,7 +813,8 @@
     "Zbiór punktów jednakowo odległych od ramion kąta to dwusieczna."
    ],
    "rozwiazanie": "Środek okręgu wpisanego jest równoodległy od boków, więc leży na dwusiecznych wszystkich kątów – w ich punkcie przecięcia.",
-   "latwosc_est": 0.52
+   "latwosc_est": 0.52,
+   "opowiesc": "Mamy wskazać, gdzie leży środek okręgu wpisanego w trójkąt. Okrąg wpisany jest styczny do wszystkich trzech boków, więc jego środek jest jednakowo odległy od każdego z nich. Zastanowimy się, jakie punkty mają tę własność.\n\n---\n\nPunkty równoodległe od dwóch ramion kąta leżą na jego dwusiecznej. Środek okręgu wpisanego jest równoodległy od każdej pary boków, więc leży na dwusiecznych wszystkich trzech kątów, czyli w ich punkcie przecięcia.\n\n---\n\nPoprawna jest odpowiedź A. Pozostałe punkty też mają swoje nazwy: symetralne boków przecinają się w środku okręgu opisanego, środkowe w środku ciężkości, a wysokości w punkcie nazywanym ortocentrum."
   },
   {
    "id": "PP-2026-03-20",
@@ -829,7 +850,8 @@
     "Trójkąt $AOC$ jest równoramienny ($|OA|=|OC|$); kąt $BDA$ to połowa kąta środkowego $AOB$."
    ],
    "rozwiazanie": "W trójkącie $KOC$: $|\\sphericalangle OKC|=78^\\circ$, $|\\sphericalangle KOC|=90^\\circ$, więc $|\\sphericalangle OCA|=12^\\circ=|\\sphericalangle OAC|$ i $|\\sphericalangle AOC|=156^\\circ$. Stąd $|\\sphericalangle AOD|=156^\\circ-90^\\circ=66^\\circ$, $|\\sphericalangle AOB|=114^\\circ$, a kąt wpisany $BDA$ ma $57^\\circ$.",
-   "latwosc_est": 0.77
+   "latwosc_est": 0.77,
+   "opowiesc": "Mamy obliczyć miarę kąta wpisanego $BDA$. Jest on oparty na łuku $AB$, więc wystarczy znaleźć kąt środkowy $AOB$. Dojdziemy do niego przez dwa trójkąty: prostokątny $KOC$ i równoramienny $AOC$.\n\n---\n\nKąt $COB$ jest prosty, więc promień $OC$ jest prostopadły do średnicy $BD$. W trójkącie $KOC$ kąt przy wierzchołku $O$ ma zatem $90^\\circ$, a kąt przy $K$ ma $78^\\circ$, bo jest wierzchołkowy z kątem $AKD$. Trzeci kąt ma miarę\n$$|\\sphericalangle OCK|=180^\\circ-90^\\circ-78^\\circ=12^\\circ.$$\n\n---\n\nTrójkąt $AOC$ jest równoramienny, bo $|OA|=|OC|$. Kąty przy podstawie $AC$ są więc równe po $12^\\circ$, a kąt przy wierzchołku $O$ ma miarę $180^\\circ-24^\\circ=156^\\circ$. Kąt $AOC$ składa się z kąta prostego $COD$ i kąta $DOA$, więc $|\\sphericalangle AOD|=156^\\circ-90^\\circ=66^\\circ$. Kąty $AOD$ i $AOB$ dopełniają się do kąta półpełnego, zatem $|\\sphericalangle AOB|=114^\\circ$.\n\n---\n\nKąt wpisany $BDA$ jest oparty na tym samym łuku co kąt środkowy $AOB$, więc ma miarę $\\frac{114^\\circ}{2}=57^\\circ$. Poprawna jest odpowiedź C."
   },
   {
    "id": "PP-2026-03-21",
@@ -866,7 +888,8 @@
     "Stąd $|AD|=|CD|=a$; rzut ramienia na podstawę $AB$ ma długość $\\tfrac{2a-a}{2}$."
    ],
    "rozwiazanie": "$|\\sphericalangle DAC|=|\\sphericalangle CAB|$ (dwusieczna) i $|\\sphericalangle CAB|=|\\sphericalangle DCA|$ (naprzemianległe), więc trójkąt $ACD$ jest równoramienny: $|AD|=|CD|=a$, $|AB|=2a$. Rzut ramienia $AD$ na $AB$ ma długość $\\tfrac{2a-a}{2}=\\tfrac a2$, więc $\\cos\\sphericalangle DAB=\\tfrac{a/2}{a}=\\tfrac12$ i $|\\sphericalangle DAB|=60^\\circ$.",
-   "latwosc_est": 0.39
+   "latwosc_est": 0.39,
+   "opowiesc": "Mamy wykazać, że w trapezie równoramiennym o dłuższej podstawie dwa razy dłuższej od krótszej, w którym przekątna $AC$ jest dwusieczną kąta $DAB$, ten kąt ma $60^\\circ$. Najpierw pokażemy, że ramię $AD$ ma tę samą długość co krótsza podstawa. Potem obliczymy cosinus kąta $DAB$ z trójkąta prostokątnego, który powstaje po opuszczeniu wysokości z wierzchołka $D$.\n\n---\n\nPrzekątna $AC$ jest dwusieczną, więc $|\\sphericalangle DAC|=|\\sphericalangle CAB|$. Podstawy trapezu są równoległe, więc kąty $CAB$ i $DCA$ są naprzemianległe i równe. Zatem w trójkącie $ACD$ kąty przy wierzchołkach $A$ i $C$ są równe, czyli trójkąt jest równoramienny: $|AD|=|CD|$.\n\n---\n\nOznaczmy $|CD|=a$. Wtedy $|AD|=a$ i $|AB|=2a$. Wysokości opuszczone z wierzchołków $D$ i $C$ odcinają na dłuższej podstawie dwa równe odcinki, bo trapez jest równoramienny. Każdy z nich ma długość\n$$\\frac{2a-a}{2}=\\frac a2.$$\n\n---\n\nW trójkącie prostokątnym utworzonym przez ramię $AD$, wysokość i odcinek długości $\\frac a2$ mamy\n$$\\cos\\sphericalangle DAB=\\frac{\\frac a2}{a}=\\frac12.$$\nKąt $DAB$ jest ostry, więc $|\\sphericalangle DAB|=60^\\circ$, co należało wykazać."
   },
   {
    "id": "PP-2026-03-22",
@@ -902,7 +925,8 @@
     "Sześciokąt foremny o boku $1$ to sześć trójkątów równobocznych o polu $\\tfrac{\\sqrt3}{4}$."
    ],
    "rozwiazanie": "$P=\\pi\\cdot1^2-6\\cdot\\tfrac{\\sqrt3}{4}=\\pi-\\tfrac{3\\sqrt3}{2}$.",
-   "latwosc_est": 0.49
+   "latwosc_est": 0.49,
+   "opowiesc": "Mamy obliczyć pole figury zacieniowanej na rysunku: części koła o promieniu $1$, która leży poza wpisanym w nie sześciokątem foremnym. Jej pole to różnica pola koła i pola sześciokąta.\n\n---\n\nPole koła jest równe $\\pi\\cdot1^2=\\pi$. Sześciokąt foremny wpisany w okrąg ma bok równy promieniowi i składa się z sześciu trójkątów równobocznych o boku $1$. Pole każdego z nich to $\\frac{\\sqrt3}{4}$, więc pole sześciokąta jest równe\n$$6\\cdot\\frac{\\sqrt3}{4}=\\frac{3\\sqrt3}{2}.$$\n\n---\n\nPole figury zacieniowanej to $\\pi-\\frac{3\\sqrt3}{2}$, czyli poprawna jest odpowiedź B."
   },
   {
    "id": "PP-2026-03-23",
@@ -937,7 +961,8 @@
     "$k:\\ y=-\\tfrac{m-1}{3}x-\\tfrac53$, $l:\\ y=-6x-7$."
    ],
    "rozwiazanie": "$-\\tfrac{m-1}{3}=-6\\Rightarrow m-1=18\\Rightarrow m=19$.",
-   "latwosc_est": 0.73
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy znaleźć $m$, dla którego proste $k$ i $l$ są równoległe. Proste podano w postaci ogólnej, więc sprowadzimy je do postaci kierunkowej i porównamy współczynniki kierunkowe.\n\n---\n\nZ równania prostej $l$ mamy $y=-6x-7$, więc jej współczynnik kierunkowy to $-6$. Z równania prostej $k$ otrzymujemy $3y=-(m-1)x-5$, czyli\n$$y=-\\frac{m-1}{3}x-\\frac53.$$\n\n---\n\nProste są równoległe, gdy $-\\frac{m-1}{3}=-6$, czyli $m-1=18$ i $m=19$. Poprawna jest odpowiedź D. Współczynników przy $x$ w postaci ogólnej nie można porównywać bezpośrednio, bo przy $y$ stoją różne liczby."
   },
   {
    "id": "PP-2026-03-24",
@@ -980,7 +1005,8 @@
     "Środek okręgu opisanego na kwadracie to środek przekątnej, a promień to połowa jej długości."
    ],
    "rozwiazanie": "$A'=(3,0)$, $C'=(-5,6)$. Środek: $S'=(-1,3)$. $|A'C'|=\\sqrt{64+36}=10$, więc $r=5$. Równanie: $(x+1)^2+(y-3)^2=25$.",
-   "latwosc_est": 0.49
+   "latwosc_est": 0.49,
+   "opowiesc": "Mamy wyznaczyć równanie okręgu opisanego na kwadracie $A'B'C'D'$, który jest obrazem kwadratu $ABCD$ w symetrii względem osi $Oy$. Środek okręgu opisanego na kwadracie leży w środku przekątnej, a promień to połowa przekątnej. Wystarczy więc znaleźć obrazy punktów $A$ i $C$.\n\n---\n\nW symetrii względem osi $Oy$ punkt $(x,y)$ przechodzi na punkt $(-x,y)$. Zatem $A'=(3,0)$ i $C'=(-5,6)$.\n\n---\n\nŚrodek przekątnej $A'C'$ to\n$$S'=\\left(\\frac{3+(-5)}{2},\\ \\frac{0+6}{2}\\right)=(-1,3).$$\nDługość przekątnej jest równa $|A'C'|=\\sqrt{(-5-3)^2+6^2}=\\sqrt{100}=10$, więc promień $r=5$.\n\n---\n\nOkrąg opisany na kwadracie $A'B'C'D'$ ma równanie\n$$(x+1)^2+(y-3)^2=25.$$\nTen sam promień ma okrąg opisany na kwadracie $ABCD$, bo symetria nie zmienia odległości."
   },
   {
    "id": "PP-2026-03-25",
@@ -1017,7 +1043,8 @@
     "$\\tfrac{\\sqrt3}{4}\\cdot2a^2=4\\sqrt3$."
    ],
    "rozwiazanie": "$\\tfrac{(a\\sqrt2)^2\\sqrt3}{4}=\\tfrac{\\sqrt3}{2}a^2=4\\sqrt3\\Rightarrow a^2=8\\Rightarrow a=2\\sqrt2$.",
-   "latwosc_est": 0.54
+   "latwosc_est": 0.54,
+   "opowiesc": "Mamy obliczyć długość krawędzi sześcianu, znając pole trójkąta $ACH$. Każdy bok tego trójkąta jest przekątną jednej ze ścian sześcianu, więc trójkąt jest równoboczny o boku $a\\sqrt2$, gdzie $a$ to krawędź. Zapiszemy jego pole i wyznaczymy $a$.\n\n---\n\nPole trójkąta równobocznego o boku $b$ to $\\frac{b^2\\sqrt3}{4}$. Dla $b=a\\sqrt2$ mamy $b^2=2a^2$, więc\n$$\\frac{2a^2\\sqrt3}{4}=\\frac{\\sqrt3}{2}a^2=4\\sqrt3.$$\n\n---\n\nStąd $a^2=8$ i $a=2\\sqrt2$. Poprawna jest odpowiedź B, a liczba $4$ z odpowiedzi C to długość boku trójkąta $ACH$."
   },
   {
    "id": "PP-2026-03-26",
@@ -1051,7 +1078,8 @@
     "$H=6\\operatorname{tg}30^\\circ$."
    ],
    "rozwiazanie": "$H=6\\operatorname{tg}30^\\circ=6\\cdot\\tfrac{\\sqrt3}{3}=2\\sqrt3$. $V=\\tfrac13\\cdot144\\cdot2\\sqrt3=96\\sqrt3$.",
-   "latwosc_est": 0.42
+   "latwosc_est": 0.42,
+   "opowiesc": "Mamy obliczyć objętość ostrosłupa prawidłowego czworokątnego o krawędzi podstawy $12$, w którym ściana boczna jest nachylona do podstawy pod kątem $30^\\circ$. Do objętości potrzebujemy wysokości. Obliczymy ją z trójkąta prostokątnego, którego przyprostokątnymi są wysokość ostrosłupa i odcinek łączący środek podstawy ze środkiem krawędzi.\n\n---\n\nOdcinek łączący środek kwadratu ze środkiem boku ma długość $6$. W trójkącie prostokątnym wysokość $H$ leży naprzeciw kąta $30^\\circ$, a odcinek długości $6$ przy nim, więc\n$$H=6\\operatorname{tg}30^\\circ=6\\cdot\\frac{\\sqrt3}{3}=2\\sqrt3.$$\n\n---\n\nObjętość ostrosłupa jest równa\n$$V=\\frac13\\cdot12^2\\cdot2\\sqrt3=\\frac13\\cdot144\\cdot2\\sqrt3=96\\sqrt3.$$"
   },
   {
    "id": "PP-2026-03-27",
@@ -1085,7 +1113,8 @@
     "Objętości mnożą się przez $k^3$."
    ],
    "rozwiazanie": "$P_2=k^2P_1=4\\cdot12\\pi=48\\pi$ (P). $V_2=k^3V_1=8\\cdot4\\pi=32\\pi$ (P).",
-   "latwosc_est": 0.62
+   "latwosc_est": 0.62,
+   "opowiesc": "Mamy ocenić pole powierzchni i objętość walca podobnego do danego w skali $2$. Przy podobieństwie w skali $k$ długości mnożą się przez $k$, pola przez $k^2$, a objętości przez $k^3$.\n\n---\n\nPole powierzchni walca $\\mathcal C_2$ jest równe $2^2\\cdot12\\pi=48\\pi$, więc pierwsze stwierdzenie jest prawdziwe.\n\n---\n\nObjętość walca $\\mathcal C_2$ jest równa $2^3\\cdot4\\pi=32\\pi$, więc drugie stwierdzenie też jest prawdziwe. Warto zapamiętać tę regułę: pole to iloczyn dwóch długości, a objętość trzech, stąd druga i trzecia potęga skali."
   },
   {
    "id": "PP-2026-03-28",
@@ -1121,7 +1150,8 @@
     "Każdy kolejny obszar graniczy z dokładnie jednym już pokolorowanym – ma $6$ możliwości."
    ],
    "rozwiazanie": "Kapelusz: $7$ kolorów; głowa (graniczy z kapeluszem): $6$; tułów (z głową): $6$; nogi (z tułowiem): $6$; ręka (z tułowiem): $6$; siekiera (z ręką): $6$. Razem $7\\cdot6^5$.",
-   "latwosc_est": 0.75
+   "latwosc_est": 0.75,
+   "opowiesc": "Mamy policzyć sposoby pokolorowania sześciu obszarów rysunku siedmioma kolorami tak, aby sąsiednie obszary miały różne kolory. Będziemy kolorować obszary po kolei, każdy następny obok już pokolorowanego, i liczyć, ile kolorów zostaje do wyboru. Potem skorzystamy z reguły mnożenia.\n\n---\n\nKapelusz możemy pokolorować dowolnym z $7$ kolorów. Głowa graniczy z kapeluszem, więc zostaje dla niej $6$ kolorów. Tułów graniczy z głową, nogi z tułowiem, ręka z tułowiem, a siekiera z ręką. Każdy z tych obszarów graniczy z dokładnie jednym obszarem pokolorowanym wcześniej, więc za każdym razem mamy $6$ możliwości.\n\n---\n\nWszystkich sposobów jest $7\\cdot6\\cdot6\\cdot6\\cdot6\\cdot6=7\\cdot6^5$, czyli poprawna jest odpowiedź A. Odpowiedź D zakłada, że każdy obszar ma inny kolor, a tego treść nie wymaga: kapelusz i tułów nie graniczą ze sobą, więc mogą mieć ten sam kolor."
   },
   {
    "id": "PP-2026-03-29",
@@ -1156,7 +1186,8 @@
     "Wypisz dwucyfrowe wielokrotności $34$."
    ],
    "rozwiazanie": "$|\\Omega|=90$, $A=\\{34,68\\}$, więc $P(A)=\\tfrac2{90}$.",
-   "latwosc_est": 0.76
+   "latwosc_est": 0.76,
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo wylosowania wielokrotności liczby $34$ spośród liczb dwucyfrowych. Policzymy wszystkie liczby dwucyfrowe i wypiszemy te, które są wielokrotnościami $34$.\n\n---\n\nLiczb dwucyfrowych jest $99-10+1=90$. Wielokrotności $34$ to $34$, $68$, $102$ i tak dalej; dwucyfrowe są tylko dwie pierwsze.\n\n---\n\nZatem $P(A)=\\frac{2}{90}$, czyli poprawna jest odpowiedź D. Najczęstszy błąd to policzenie liczb dwucyfrowych jako $99-10=89$ i pominięcie jednej z nich."
   },
   {
    "id": "PP-2026-03-30",
@@ -1191,7 +1222,8 @@
     "Licznik: $2(4+4+3)+3(2+5)+4(5+4)$, mianownik: $3\\cdot2+2\\cdot3+2\\cdot4$."
    ],
    "rozwiazanie": "$\\dfrac{2\\cdot11+3\\cdot7+4\\cdot9}{6+6+8}=\\dfrac{79}{20}=3{,}95$.",
-   "latwosc_est": 0.79
+   "latwosc_est": 0.79,
+   "opowiesc": "Mamy obliczyć średnią ważoną ocen Karoliny. Każdą ocenę mnożymy przez jej wagę, iloczyny dodajemy, a sumę dzielimy przez sumę wag wszystkich ocen.\n\n---\n\nKartkówki dają razem $4+4+3=11$ i każda ma wagę $2$, więc wnoszą $22$. Projekty dają $2+5=7$ z wagą $3$, czyli $21$. Aktywność daje $5+4=9$ z wagą $4$, czyli $36$. Suma iloczynów to $22+21+36=79$.\n\nSumę wag liczymy dla wszystkich siedmiu ocen: $3\\cdot2+2\\cdot3+2\\cdot4=20$.\n\n---\n\nŚrednia ważona jest równa $\\frac{79}{20}=3{,}95$, czyli poprawna jest odpowiedź C."
   },
   {
    "id": "PP-2026-03-31",
@@ -1227,7 +1259,8 @@
     "Mediana przy $50$ wynikach to średnia $25.$ i $26.$ po uporządkowaniu."
    ],
    "rozwiazanie": "Meczów: $0$ goli – $4$, $1$ gol – $21$, $2$ gole – $16$, $3$ – $6$, $4$ – $3$. Narastająco: $4$, $25$, … – $25.$ mecz ma $1$ gola, $26.$ – $2$ gole. Mediana: $1{,}5$.",
-   "latwosc_est": 0.79
+   "latwosc_est": 0.79,
+   "opowiesc": "Mamy wyznaczyć medianę liczby goli w $50$ meczach. Z procentów na diagramie obliczymy, ile meczów zakończyło się daną liczbą goli. Medianę odczytamy z meczów uporządkowanych według liczby goli.\n\n---\n\nProcenty z diagramu odpowiadają liczbom meczów: $8\\%$ z $50$ to $4$ mecze bez goli, $42\\%$ to $21$ meczów z jednym golem, $32\\%$ to $16$ meczów z dwoma golami, $12\\%$ to $6$ meczów z trzema, a $6\\%$ to $3$ mecze z czterema golami.\n\n---\n\nMeczów jest $50$, więc mediana to średnia liczb goli w meczu $25.$ i $26.$ Do jednego gola włącznie mamy $4+21=25$ meczów, więc mecz $25.$ ma jednego gola, a $26.$ już dwa. Mediana jest równa $\\frac{1+2}{2}=1{,}5$. Poprawna jest odpowiedź B."
   },
   {
    "id": "PP-2026-03-32.1",
@@ -1263,7 +1296,8 @@
     "Współczynnik $-5<0$: wierzchołek jest najwyższym punktem."
    ],
    "rozwiazanie": "Wierzchołek $W=(\\pi,\\sqrt2)$, ramiona w dół, $\\pi\\in[0,6]$ – największa wartość jest dla $x=\\pi$.",
-   "latwosc_est": 0.73
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy ustalić, dla jakiego argumentu z przedziału $[0,6]$ funkcja $f(x)=-5(x-\\pi)^2+\\sqrt2$ przyjmuje największą wartość. Wzór jest w postaci kanonicznej, więc od razu widać wierzchołek paraboli i kierunek jej ramion.\n\n---\n\nWierzchołek ma współrzędne $(\\pi,\\sqrt2)$, a współczynnik $-5$ oznacza ramiona skierowane w dół. Taka funkcja przyjmuje największą wartość w wierzchołku, o ile wierzchołek należy do rozważanego przedziału. Liczba $\\pi\\approx3{,}14$ należy do przedziału $[0,6]$.\n\n---\n\nNajwiększą wartość funkcja przyjmuje dla $x=\\pi$, więc poprawna jest odpowiedź C."
   },
   {
    "id": "PP-2026-03-32.2",
@@ -1299,7 +1333,8 @@
     "Który koniec, $0$ czy $6$, leży dalej od $\\pi\\approx3{,}14$?"
    ],
    "rozwiazanie": "Najmniejsza wartość jest w końcu przedziału dalszym od $\\pi$: $|0-\\pi|\\approx3{,}14>|6-\\pi|\\approx2{,}86$, więc dla $x=0$.",
-   "latwosc_est": 0.73
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy ustalić, dla jakiego argumentu z przedziału $[0,6]$ ta sama funkcja przyjmuje najmniejszą wartość. Parabola ma ramiona skierowane w dół, więc im dalej od wierzchołka, tym mniejsze wartości. Najmniejsza wartość leży zatem na tym końcu przedziału, który jest dalej od $\\pi$.\n\n---\n\nOdległość liczby $0$ od $\\pi$ to $\\pi\\approx3{,}14$, a odległość liczby $6$ od $\\pi$ to $6-\\pi\\approx2{,}86$. Dalej od wierzchołka leży $0$.\n\n---\n\nNajmniejszą wartość funkcja przyjmuje dla $x=0$, więc poprawna jest odpowiedź A. Dla pewności: $f(0)=-5\\pi^2+\\sqrt2$, a $f(6)=-5(6-\\pi)^2+\\sqrt2$, i pierwsza liczba jest mniejsza, bo $\\pi^2>(6-\\pi)^2$."
   }
  ]
 }
