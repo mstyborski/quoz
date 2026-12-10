@@ -100,6 +100,7 @@ mark.qhl.c4{background:none;text-decoration:underline;text-decoration-color:#e04
 .hlb.c1{background:#ffd400}.hlb.c2{background:#46c86e}.hlb.c3{background:#ff64aa}.hlb.c4{text-decoration:underline;text-decoration-color:#e0483e;text-decoration-thickness:3px;text-underline-offset:3px}
 .fb.g{background:var(--okb)} .fb.r{background:var(--nob)} #delgo:disabled{opacity:.4;cursor:not-allowed}
 .smt{margin:2px 0}.smf{display:grid;gap:6px;margin-top:6px}
+#smc .lnk{display:block;text-align:left;margin-top:8px;padding:4px 0}#smc .row .lnk{margin-top:0}
 .mst{font-size:.86em;margin-top:3px;color:var(--mut)}.mst.ok{color:var(--ok)}.mst.need{color:var(--ink);background:var(--acc2);border-radius:8px;padding:6px 8px}.mst .chip{margin:3px 2px 0 0}.mt.need{background:linear-gradient(90deg,var(--acc2),transparent 60%)}.mdate.ask{background:var(--warn)!important}
 .mt{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .mt:first-of-type{border-top:0}
@@ -1660,10 +1661,10 @@ let SMF=null; // otwarty formularz: {id} dla „nie pasuje”, {ask:1} dla proś
 function smeetHTML(){const L=(S.meet||[]),slot=m=>m.date+(m.time?' '+m.time:''),when=x=>`<b>${esc(slotTxt(x))}</b>`,inp='padding:8px;border-radius:9px;border:1.5px solid var(--line);font:inherit';
  const form=(lbl,id)=>`<div class="smf"><div class="mut">${lbl}</div>${[0,1,2].map(i=>`<input type="datetime-local" step="900" data-so="${i}" style="${inp}">`).join('')}<textarea id="smn" maxlength="300" rows="2" placeholder="Kilka słów (nieobowiązkowo)" style="${inp};width:100%;box-sizing:border-box"></textarea><div class="row" style="gap:8px"><button class="btn" data-ss="${id}">Wyślij</button><button class="lnk" data-sx>Anuluj</button></div><div class="mut" id="sme"></div></div>`;
  let h='<h2>Spotkania</h2>';
- h+=L.length?L.map(m=>{const kind=m.kind==='konsultacje'?'Konsultacje':'Spotkanie',head=`<div class="smt">${m.st==='prośba'?'Twoja prośba o spotkanie':m.st==='do wyboru'?kind+' – do ustalenia':kind+': '+when(slot(m))}${m.st!=='prośba'?` <span class="mut">· ${hm(m.dur)}</span>`:''}</div>`;
+ h+=L.length?L.map(m=>{const kind=m.kind==='konsultacje'?'Konsultacje':'Spotkanie',head=`<div class="smt">${m.st==='prośba'?'Twoja prośba o spotkanie':m.st==='do wyboru'?kind+' – do ustalenia':kind+': '+when(slot(m))}${m.st!=='prośba'?` <span class="mut" style="white-space:nowrap">· ${hm(m.dur)}</span>`:''}</div>`;
   if(SMF&&SMF.id===m.id)return head+form('Napisz, kiedy możesz. Prowadzący wybierze jeden z terminów albo zaproponuje inny.',m.id);
   if(m.st==='do wyboru')return head+`<div class="mut">Wybierz termin, który Ci pasuje:</div><div class="chips">${[slot(m)].concat(m.opts).map(x=>`<button class="chip" data-sp="${esc(m.id)}" data-slot="${esc(x)}">${esc(slotTxt(x))}</button>`).join('')}</div><button class="lnk" data-sn="${esc(m.id)}">Żaden mi nie pasuje</button>`;
-  if(m.st==='pasuje')return head+`<div class="mst ok">✓ Potwierdzone. Do zobaczenia!</div><button class="lnk" data-sn="${esc(m.id)}">Jednak nie mogę</button>`;
+  if(m.st==='pasuje')return head+`<div class="mst ok">✓ Potwierdzone. Do zobaczenia!</div><button class="lnk" data-sn="${esc(m.id)}">Nie mogę – zapytaj o inny termin</button>`;
   if(m.st==='nie pasuje'||m.st==='prośba')return head+`<div class="mst">${m.opts.length?'Twoje propozycje: '+m.opts.map(x=>esc(slotTxt(x))).join(' · ')+'. ':''}Prowadzący odpowie, gdy tylko zobaczy wiadomość.</div>${m.st==='prośba'?`<button class="lnk" data-sc="${esc(m.id)}">Wycofaj prośbę</button>`:`<button class="lnk" data-sn="${esc(m.id)}">Zmień propozycje</button>`}`;
   return head+`<div class="row" style="gap:8px;margin-top:6px"><button class="btn sec" data-sk="${esc(m.id)}">Pasuje mi</button><button class="lnk" data-sn="${esc(m.id)}">Ten termin mi nie pasuje</button></div>`}).join('<hr>')
   :'<p class="mut" style="margin:4px 0">Nie masz zaplanowanego spotkania.</p>';
