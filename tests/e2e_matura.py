@@ -109,6 +109,28 @@ ok(off['ok'] and 'wyłączone' in api(dict(T, op='load'))['error'], 'wyłączone
 np_ = api({'type': 'admin', 'pin': '1213', 'op': 'setTeacher', 'tlogin': 'akowalska', 'on': True, 'newPin': 1})
 ok(api(dict(T, pin=np_['pin'], op='load'))['ok'] == 1, 'nowy PIN nauczyciela działa')
 TPIN = np_['pin']
+# --- limit uczniów nauczyciela (ustawia tylko właściciel, serwer pilnuje) ---
+TL = dict(T, pin=TPIN)
+ok(api(dict(TL, op='load'))['limit'] == 0 and api(dict(TL, op='add', name='Bez limitu'))['ok'] == 1, 'limit: domyślnie bez ograniczeń')
+lm = api({'type': 'admin', 'pin': '1213', 'op': 'setTeacher', 'tlogin': 'akowalska', 'limit': '3'})
+ok(lm['ok'] and lm['teachers'][0]['limit'] == 3 and api(dict(TL, op='load'))['limit'] == 3, 'limit: właściciel ustawia limit, nauczyciel go widzi')
+ok(api({'type': 'admin', 'pin': '1213', 'op': 'setTeacher', 'tlogin': 'akowalska', 'limit': '2,5'})['ok'] == 0 and api({'type': 'admin', 'pin': '1213', 'op': 'setTeacher', 'tlogin': 'akowalska', 'limit': '-1'})['ok'] == 0, 'limit: niepoprawna wartość odrzucona')
+api(dict(TL, op='setTeacher', tlogin='akowalska', limit='99')); api(dict(TL, op='defaults', limit=99, poolN=5))
+ok(api(dict(TL, op='load'))['limit'] == 3, 'limit: nauczyciel nie zmienia własnego limitu')
+a3 = api(dict(TL, op='add', name='Trzeci uczeń'))
+full = api(dict(TL, op='add', name='Czwarty uczeń'))
+ok(a3['ok'] == 1 and full['ok'] == 0 and full.get('full') == 1 and 'Limit uczniów na Twoim koncie (3)' in full['error'] and len(api(dict(TL, op='load'))['students']) == 3, 'limit: po wykorzystaniu limitu nauczyciel nie doda ucznia i dostaje komunikat')
+fo = api({'type': 'admin', 'pin': '1213', 'op': 'add', 'name': 'Od właściciela', 'teacher': 'akowalska'})
+ok(fo['ok'] == 0 and 'Na koncie nauczyciela Anna Kowalska' in fo['error'], 'limit: właściciel też nie dopisze ucznia ponad limit')
+mv = api({'type': 'admin', 'pin': '1213', 'op': 'set', 'code': 'ABC-234', 'teacher': 'akowalska'})
+ok(mv['ok'] == 0 and api({'type': 'admin', 'pin': '1213', 'op': 'student', 'code': 'ABC-234'})['state'] and [s for s in api({'type': 'admin', 'pin': '1213', 'op': 'load'})['students'] if s['code'] == 'ABC-234'][0]['teacher'] == '', 'limit: przeniesienie ucznia do nauczyciela z wykorzystanym limitem odrzucone')
+ok(api(dict(TL, op='set', code=a3['code'], level='PR'))['ok'] == 1, 'limit: zmiany istniejących uczniów działają przy wykorzystanym limicie')
+api({'type': 'admin', 'pin': '1213', 'op': 'setTeacher', 'tlogin': 'akowalska', 'limit': '2'})
+ok(len(api(dict(TL, op='load'))['students']) == 3 and api(dict(TL, op='add', name='Czwarty uczeń'))['ok'] == 0, 'limit: obniżenie limitu nikogo nie usuwa, blokuje dodawanie')
+TLIM = [s['code'] for s in api(dict(TL, op='load'))['students'] if s['name'] in ('Bez limitu', 'Trzeci uczeń')]
+for kd in TLIM: api(dict(TL, op='delStudent', code=kd, confirm=kd))
+cl = api({'type': 'admin', 'pin': '1213', 'op': 'setTeacher', 'tlogin': 'akowalska', 'limit': ''})
+ok(cl['teachers'][0]['limit'] == 0 and len(api(dict(TL, op='load'))['students']) == 1, 'limit: puste pole usuwa limit')
 # --- spotkania i płatności ---
 OW = {'type': 'admin', 'pin': '1213'}
 ma = api(dict(OW, op='meetAdd', code='ABC-234', date='2026-12-10', time='17:30', dur=45, kind='konsultacje'))

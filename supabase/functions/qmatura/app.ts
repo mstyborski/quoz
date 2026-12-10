@@ -302,9 +302,23 @@ async function roster(sql: Sql, c: Cfg, me: Me) {
   }
   return out;
 }
+// Limit uczniów nauczyciela (ustawia tylko właściciel): ustawienia.qmatura.limit, 0 lub brak = bez ograniczeń.
+// Nauczyciel nie zmienia go sam (op `defaults` dopisuje tylko lekcję i pulę). Liczą się wszyscy uczniowie przypisani do nauczyciela,
+// także wyłączeni; obniżenie limitu poniżej obecnej liczby nikogo nie usuwa, blokuje tylko dodawanie.
+const tlimit = (t: O | undefined) => { const n = Math.floor(num(t?.ustawienia?.[M]?.limit)); return n > 0 ? n : 0; };
+// Sprawdza limit w transakcji z blokadą wiersza nauczyciela, żeby dwa równoczesne dodania nie przekroczyły limitu.
+async function underLimit(tx: Sql, login: string, me: Me): Promise<string> {
+  const [t] = await tx`select imie, ustawienia from wspolne.prowadzacy where login = ${login} and rola = 'teacher' for update`;
+  const lim = tlimit(t); if (!t || !lim) return '';
+  const [n] = await tx`select count(*)::int as n from qmatura.uczniowie where nauczyciel = ${login}`;
+  if (n.n < lim) return '';
+  return me.role === 'owner'
+    ? `Na koncie nauczyciela ${t.imie} limit uczniów (${lim}) jest już wykorzystany. Zwiększ limit w zakładce „Nauczyciele” albo przypisz ucznia innemu nauczycielowi.`
+    : `Limit uczniów na Twoim koncie (${lim}) jest już wykorzystany. Aby dodać kolejnego ucznia, usuń konto ucznia, który już nie korzysta z Q Matury, albo poproś o zwiększenie limitu.`;
+}
 async function tlist(sql: Sql) {
-  return (await sql`select login, imie, aktywny, email, utworzono, ostatnio from wspolne.prowadzacy where rola = 'teacher' order by utworzono, login`)
-    .map((t: O) => ({ login: t.login, name: t.imie, on: t.aktywny, email: t.email, created: stamp(t.utworzono), last: stamp(t.ostatnio) }));
+  return (await sql`select login, imie, aktywny, email, utworzono, ostatnio, ustawienia from wspolne.prowadzacy where rola = 'teacher' order by utworzono, login`)
+    .map((t: O) => ({ login: t.login, name: t.imie, on: t.aktywny, email: t.email, created: stamp(t.utworzono), last: stamp(t.ostatnio), limit: tlimit(t) }));
 }
 
 // Statystyki dla właściciela: surowe sumy (zadanie × nauczyciel, tydzień × nauczyciel, powody zgłoszeń, animacje).
@@ -392,6 +406,7 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
   const me0 = await who(sql, d); if ('error' in me0) return { ok: 0, error: me0.error };
   const me = me0, op = String(d.op || ''), owner = me.role === 'owner';
   if (op === 'load') { const cc = await tcfg(sql, me.login || null, c); return { ok: 1, title: c.title, lesson: cc.lesson, poolN: cc.poolN, students: await roster(sql, c, me), me, teachers: owner ? await tlist(sql) : [], meetings: await meets(sql, me),
+    limit: owner ? 0 : tlimit((await sql`select ustawienia from wspolne.prowadzacy where login = ${me.login} and rola = 'teacher'`)[0]),
     auth: { p: c.providers, ready: !!(authBase(env) && authKey(env)) } }; }
   // Logowanie przez konta zewnętrzne: które sposoby widzą uczniowie (włącza właściciel po skonfigurowaniu dostawców w Supabase).
   if (op === 'logowanie') {
@@ -434,15 +449,20 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
   if (op === 'add') {
     const name = clean(d.name, 60); if (name.length < 2) return { ok: 0, error: 'Podaj imię ucznia.' };
     const t = owner ? clean(d.teacher, 40).toLowerCase() || null : me.login;
-    for (let i = 0; i < 20; i++) {
-      const code = newCode();
-      const ins = await sql`insert into qmatura.uczniowie (kod, klucz, imie, poziom, tryb, nauczyciel)
-        select ${code}, ${ckey(code)}, ${name}, ${d.level === 'PR' ? 'PR' : 'PP'}, ${d.mode === 'konsultacje' ? 'konsultacje' : 'kurs'},
-          (select login from wspolne.prowadzacy where login = ${t} and rola = 'teacher')
-        on conflict do nothing returning kod`;
-      if (ins.length) { await log(sql, M, me.login, 'dodanie ucznia', code); return { ok: 1, code, students: await roster(sql, c, me) }; }
-    }
-    return { ok: 0, error: 'Nie udało się nadać kodu. Spróbuj ponownie.' };
+    const r = await sql.begin(async (tx: any) => {
+      const full = t ? await underLimit(tx, t, me) : ''; if (full) return { error: full, full: 1 };
+      for (let i = 0; i < 20; i++) {
+        const code = newCode();
+        const ins = await tx`insert into qmatura.uczniowie (kod, klucz, imie, poziom, tryb, nauczyciel)
+          select ${code}, ${ckey(code)}, ${name}, ${d.level === 'PR' ? 'PR' : 'PP'}, ${d.mode === 'konsultacje' ? 'konsultacje' : 'kurs'},
+            (select login from wspolne.prowadzacy where login = ${t} and rola = 'teacher')
+          on conflict do nothing returning kod`;
+        if (ins.length) return { code };
+      }
+      return { error: 'Nie udało się nadać kodu. Spróbuj ponownie.' };
+    });
+    if (r.error) return { ok: 0, error: r.error, ...(r.full ? { full: 1 } : {}) };
+    await log(sql, M, me.login, 'dodanie ucznia', r.code); return { ok: 1, code: r.code, students: await roster(sql, c, me) };
   }
   if (op === 'set') {
     const u = await myUser(sql, me, d.code); if (!u) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
@@ -465,7 +485,15 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
       const [x] = t ? await sql`select login from wspolne.prowadzacy where login = ${t} and rola = 'teacher'` : [];
       s.nauczyciel = x ? x.login : null;
     }
-    if (Object.keys(s).length) { await sql`update qmatura.uczniowie set ${sql(s)} where kod = ${u.kod}`; await log(sql, M, me.login, 'zmiana ucznia', u.kod + ': ' + Object.keys(s).join(',')); }
+    if (Object.keys(s).length) {
+      // przeniesienie ucznia do innego nauczyciela też podlega limitowi
+      const err = await sql.begin(async (tx: any) => {
+        if (s.nauczyciel && s.nauczyciel !== u.nauczyciel) { const full = await underLimit(tx, s.nauczyciel, me); if (full) return full; }
+        await tx`update qmatura.uczniowie set ${tx(s)} where kod = ${u.kod}`; return '';
+      });
+      if (err) return { ok: 0, error: err, full: 1 };
+      await log(sql, M, me.login, 'zmiana ucznia', u.kod + ': ' + Object.keys(s).join(','));
+    }
     return { ok: 1, students: await roster(sql, c, me) };
   }
   if (op === 'defaults') {
@@ -494,6 +522,12 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
     const [tt] = await sql`select login from wspolne.prowadzacy where login = ${tl} and rola = 'teacher'`; if (!tt) return { ok: 0, error: 'Nie ma takiego nauczyciela.' };
     const res: O = { ok: 1 };
     if (d.on !== undefined) await sql`update wspolne.prowadzacy set aktywny = ${!!d.on} where login = ${tl}`;
+    if (d.limit !== undefined) {   // limit uczniów: liczba całkowita 1–10000, pusto lub 0 = bez ograniczeń
+      const raw = String(d.limit ?? '').trim(), n = raw === '' ? 0 : Number(raw);
+      if (!Number.isInteger(n) || n < 0 || n > 10000) return { ok: 0, error: 'Limit uczniów musi być liczbą całkowitą od 1 do 10000. Puste pole oznacza brak limitu.' };
+      await sql`update wspolne.prowadzacy set ustawienia = jsonb_set(ustawienia, '{qmatura}', coalesce(ustawienia->'qmatura', '{}'::jsonb) || ${sql.json({ limit: n || null })}) where login = ${tl}`;
+      await log(sql, M, me.login, 'limit uczniów nauczyciela', tl + ': ' + (n || 'bez limitu'));
+    }
     if (d.newPin) { res.pin = newPin(); await sql`update wspolne.prowadzacy set pin_hash = ${await hashPin(res.pin)} where login = ${tl}`; }
     await log(sql, M, me.login, 'zmiana konta nauczyciela', tl);
     res.teachers = await tlist(sql); return res;
