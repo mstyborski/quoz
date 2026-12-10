@@ -10,9 +10,9 @@
 (function () {
   window.QUOZ_API = window.QUOZ_API || {
     v2: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qquiz', // Quiz, Głosowanie i opinie, motyw świąteczny
-    impo: '',      // Q Impo
-    pytania: '',   // Q Pytania
-    fiszki: '',    // Q Fiszki
+    impo: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qimpo',      // Q Impo
+    pytania: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qpytania',   // Q Pytania
+    fiszki: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qfiszki',    // Q Fiszki
     test: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qtest/ariz',      // Q Test (test domyślny ARiZ na Supabase od 2026-12-09; pozostałe testy: test/testy.js)
     matura: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qmatura'     // Q Matura (Supabase od 2026-12-09)
   };
