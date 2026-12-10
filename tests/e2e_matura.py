@@ -473,6 +473,10 @@ with sync_playwright() as p:
         {'k': 'attempt', 'uid': 'rv2', 'id': 'PP-2026-05-4', 'p': 1, 'pkt': 1, 'rv': '<b>x</b>'}]})['saved'] == 2, 'próby powtórek w zastępstwie zapisane')
     st2 = api({'type': 'login', 'code': 'ABC234'})['state']
     ok(st2['attempts']['PP-2026-05-3'][-1].get('rv') == 'PP-2026-05-2' and 'rv' not in st2['attempts']['PP-2026-05-4'][-1], 'powtórka w zastępstwie: serwer pamięta rodzinę (rv), błędny identyfikator pomija')
+    ok(api({'type': 'sync', 'code': 'ABC234', 'items': [{'k': 'attempt', 'uid': 'wg1', 'id': 'PP-2025-06-8-B', 'p': 3, 'pkt': 3, 'tr': 'g', 'wg': 2, 'wo': 'sd', 'rv': 'PP-2025-06-8'},
+        {'k': 'attempt', 'uid': 'wg2', 'id': 'PP-2025-06-13-B', 'p': 0, 'pkt': 3, 'tr': 'g', 'wg': 9, 'wo': '<x>'}]})['saved'] == 2, 'próby przykładów z luką zapisane')
+    st3 = api({'type': 'login', 'code': 'ABC234'})['state']; a1, a2 = st3['attempts']['PP-2025-06-8-B'][-1], st3['attempts']['PP-2025-06-13-B'][-1]
+    ok(a1.get('tr') == 'g' and a1.get('wg') == 2 and a1.get('wo') == 'sd' and a2.get('wg') == 5 and a2.get('wo') == '', 'przykład z luką: serwer pamięta tryb, liczbę kroków i oceny, odrzuca błędne wartości (%s, %s)' % (a1, a2))
     # --- pomiar: Rasch, kalibracja, powtórki, zakładka Metoda (dane syntetyczne w pamięci strony, bez zapisu) ---
     pg.goto(BASE + '/matura/'); pg.wait_for_selector('[data-q="1"]')
     m = pg.evaluate('''()=>{const keep=S.attempts;const ref=REF().slice(0,30);const d=ymd(new Date(Date.now()-3*864e5));
@@ -501,6 +505,30 @@ with sync_playwright() as p:
     ok(r['m'] and r['keep'], 'po trzech poprawnych powtórkach rodzina przechodzi do powtórek podtrzymujących')
     ok(r['back'], 'błąd w powtórce podtrzymującej przywraca cykl 2, 5 i 12 dni')
     ok(r['cap'] == 3 and 'opanowane' in r['now'], 'najwyżej trzy powtórki podtrzymujące dziennie, opis na karcie „Teraz”')
+    # --- przykłady z wygaszaniem kroków: w powtórce po wyraźnym błędzie zasłonięte ostatnie kroki opowieści bliźniaka ---
+    r = pg.evaluate('''async()=>{const keep=S.attempts,o={},D=n=>dAdd(today(),-n),t=byId['PP-2025-06-8'],tw=byId['PP-2025-06-8-B'];await need([t.id,tw.id]);
+      const U=fadeSteps(tw);o.st=U&&U.steps.length;o.closed=fadeSteps(MYT().find(c=>c.typ==='wybor'&&c.opowiesc))===null;
+      const PR=TASKS.find(c=>c.id==='PR-2025-05-6');o.merge=!PR||!PR._full||fadeSteps(PR).steps.length===2;
+      S.attempts={[t.id]:[{p:0,d:D(3),ts:1}]};let R=reviews();o.n0=fadeN(R[0],tw);
+      S.attempts[t.id][0].p=t.pkt-1;R=reviews();o.slip=t.pkt>2?fadeN(R[0],tw)===0:true;
+      S.attempts={[t.id]:[{p:0,d:D(8),ts:1}],[tw.id]:[{p:tw.pkt,d:D(6),ts:2,rv:t.id,tr:'g',wg:1,wo:'s'}]};R=reviews();o.k1=R.length===1&&R[0].k===1&&fadeN(R[0],tw)===0;
+      o.m=fadeN({k:0,m:true,pf:0},tw)===0;o.next=fadeNext(t);S.attempts=keep;return o}''')
+    ok(r['st'] == 2 and r['closed'] and r['merge'], 'wygaszanie: kroki z kresek opowieści, krótki fragment z odpowiedzią dołączony do poprzedniego, zadania zamknięte bez wygaszania')
+    ok(r['n0'] == 1 and r['slip'], 'wygaszanie: pierwsza powtórka po wyraźnym błędzie ma zasłonięty ostatni krok, drobna pomyłka go nie uruchamia')
+    ok(r['k1'] and r['m'] and r['next'], 'wygaszanie: gdy kroków za mało, druga powtórka to całe zadanie; powtórki podtrzymujące bez wygaszania')
+    pg.evaluate("session([byId['PP-2025-06-8-B']],'Powtórki',{rv:{'PP-2025-06-8-B':'PP-2025-06-8'},rvi:{'PP-2025-06-8-B':{t:byId['PP-2025-06-8'],F:'PP-2025-06-8',k:0,m:false,od:0,ago:2,pf:0}},fade:{'PP-2025-06-8-B':1}})")
+    pg.wait_for_selector('.fdk')
+    ok('Przykład z luką' in pg.inner_text('#tc') and pg.locator('.fdk').count() == 1 and pg.locator('.fdk .fda[hidden]').count() == 1 and pg.locator('#hb').count() == 0 and pg.locator('#tc .sh').count() == 0, 'przykład z luką: gotowy początek, jeden zasłonięty krok, bez samooceny i podpowiedzi')
+    pg.screenshot(path='/tmp/fade1.png', full_page=True)
+    pg.click('.fdo'); ok(pg.locator('.fdk .fda[hidden]').count() == 0 and pg.locator('#fdself').count() == 0, 'przykład z luką: krok odsłonięty, wybór „samodzielnie” znika')
+    pg.click('.fdk [data-o="d"]'); pg.wait_for_selector('#after details')
+    a = pg.evaluate("S.attempts['PP-2025-06-8-B'].slice(-1)[0]")
+    ok(a['tr'] == 'g' and a['wg'] == 1 and a['wo'] == 'd' and a.get('rv') == 'PP-2025-06-8', 'przykład z luką: próba z trybem g, liczbą kroków i oceną kroku (%s)' % a)
+    ok('napisać samodzielnie' in pg.inner_text('#fb') and 'Inna droga' in pg.inner_text('#fb'), 'przykład z luką: komunikat po porównaniu kroku')
+    pg.screenshot(path='/tmp/fade2.png', full_page=True)
+    pg.evaluate("session([byId['PP-2025-06-8-B']],'Powtórki',{fade:{'PP-2025-06-8-B':1}})"); pg.wait_for_selector('#fdself'); pg.click('#fdself')
+    ok(pg.locator('.fdk').count() == 0 and pg.locator('#tc .sh').count() == 1, 'przykład z luką: uczeń może rozwiązać całe zadanie samodzielnie')
+    pg.evaluate("go('start')")
     pg.evaluate("go('metoda')"); pg.wait_for_selector('#m-prognoza')
     ok('modelu Rascha' in pg.inner_text('main') and pg.locator('.guide[id^="m-"]').count() >= 7, 'zakładka „Metoda”: opis metod dla ucznia')
     pg.evaluate("go('mapa')"); ok('Twoja kalibracja' in pg.inner_text('main'), 'mapa: karta kalibracji ucznia')

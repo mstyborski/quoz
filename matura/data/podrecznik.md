@@ -313,6 +313,16 @@ Na ekranie startowym powtórki po błędzie mają pierwszeństwo, od najbardziej
 
 Ograniczenie: gdy wraca to samo zadanie zamknięte, uczeń może pamiętać poprawną literę. Dlatego przy takiej powtórce warto prosić o uzasadnienie wyboru.
 
+### 7.1. Przykłady z luką (wygaszanie kroków)
+
+Uczeń, który dopiero poznaje typ zadania, uczy się więcej z przeczytania pełnego rozwiązania niż z samodzielnych prób (efekt przykładu rozwiązanego, Sweller [czyt. słeler] i Cooper 1985). Gdy w kolejnych przykładach znika coraz więcej gotowych kroków, uczeń stopniowo przechodzi od czytania do samodzielnego rozwiązywania (Renkl i Atkinson 2003). W badaniach Renkla i współpracowników (2002) dobrze sprawdziło się zasłanianie od końca: najpierw ostatni krok, potem dwa ostatnie. U ucznia, który już sprawnie rozwiązuje dany typ zadań, gotowy przykład przeszkadza (efekt odwrócenia biegłości, Kalyuga [czyt. kaljuga] i in. 2003), dlatego Q Matura sięga po tę metodę tylko po wyraźnym błędzie.
+
+Materiałem są opowieści. Kreski `---` dzielą je na fragmenty: pierwszy, czyli wstęp z planem rozwiązania, jest zawsze widoczny, a kolejne są krokami. Krótki fragment końcowy bez wzoru wyświetlanego (odpowiedź, uwaga na koniec) należy do poprzedniego kroku. Wygaszanie dotyczy zadań otwartych, których opowieść ma co najmniej dwa kroki, bo jeden krok pozostaje zawsze widoczny.
+
+Reguła jest wpisana w cykl powtórek po błędzie. Gdy uczeń zdobędzie w zadaniu najwyżej połowę punktów, po samoocenie widzi od razu całą opowieść z zachętą do spokojnej lektury. Przy pierwszej powtórce (po 2 dniach) dostaje bliźniaka, w którym ostatni krok opowieści jest zasłonięty: pisze go na kartce, odsłania i porównuje, wybierając „Mam to samo”, „Inną drogą, ten sam wynik” albo „Ten krok mi nie wyszedł”. Przy drugiej powtórce (po 5 dniach) zasłonięte są dwa ostatnie kroki, a przy trzeciej (po 12 dniach) uczeń rozwiązuje całe zadanie. Gdy opowieść ma za mało kroków, wcześniej przychodzi zadanie do samodzielnego rozwiązania. Uczeń zawsze może wybrać „Wolę rozwiązać całe zadanie samodzielnie”. Drobna pomyłka (więcej niż połowa punktów), powtórki podtrzymujące i błędy z quizu nie uruchamiają wygaszania.
+
+Przykład z luką jest zaliczony, gdy każdy zasłonięty krok uczeń oceni jako zgodny (także inną drogą); wtedy liczy się jak poprawna powtórka. Wynik trafia do prognozy z wagą 0,25, tak jak zadanie rozwiązane po lekturze opowieści. Próba ma w dzienniku tryb `g` („przykład z luką” w kolumnie „Tryb” raportu), liczbę zasłoniętych kroków `wg` i oceny kroków `wo` (s – to samo, d – inną drogą, n – nie wyszło). Odpowiedzi „inną drogą” warto przeglądać: wskazują rozwiązania alternatywne, które opowieść mogłaby wspomnieć, albo miejsca, w których jej droga nie przekonuje.
+
 :::uczen powtorki
 ### Dlaczego zadania wracają
 
@@ -323,6 +333,8 @@ Po trzech poprawnych powtórkach w różne dni umiejętność przechodzi do powt
 Ten rytm ma uzasadnienie w badaniach. Hermann Ebbinghaus [czyt. ebinghaus] już w XIX wieku zauważył, że najwięcej zapominamy w pierwszych dniach po nauce, a powtórka po przerwie spowalnia zapominanie. Późniejsze badania potwierdziły, że nauka rozłożona na kilka krótszych sesji daje trwalsze efekty niż ta sama ilość nauki w jednym bloku.
 
 Przy powtórce nie zaglądaj od razu do rozwiązania. Najwięcej daje samodzielna próba przypomnienia sobie, nawet nieudana.
+
+Gdy zadanie otwarte sprawi Ci większą trudność, powtórki prowadzą do celu małymi krokami. Najpierw czytasz całą opowieść. Przy pierwszej powtórce początek rozwiązania jest gotowy, a ostatni krok piszesz samodzielnie na kartce, potem odsłaniasz go i porównujesz. Przy drugiej powtórce zasłonięte są dwa kroki, a przy trzeciej rozwiązujesz już całe zadanie. Taki przykład z luką liczy się w prognozie słabiej, a jeśli czujesz się pewnie, możesz od razu rozwiązać całe zadanie.
 :::
 
 ## 8. Przygotowanie do spotkania
@@ -468,12 +480,16 @@ Przy małej grupie odpowiedź otwartą da się czasem rozpoznać po treści, dla
 - Embretson, S. E., Reise, S. P. (2000). *Item Response Theory for Psychologists*. Lawrence Erlbaum.
 - Flavell, J. H. (1979). Metacognition and cognitive monitoring. *American Psychologist*, 34(10), 906–911.
 - Hattie, J., Timperley, H. (2007). The power of feedback. *Review of Educational Research*, 77(1), 81–112.
+- Kalyuga, S., Ayres, P., Chandler, P., Sweller, J. (2003). The expertise reversal effect. *Educational Psychologist*, 38(1), 23–31.
 - Kruger, J., Dunning, D. (1999). Unskilled and unaware of it. *Journal of Personality and Social Psychology*, 77(6), 1121–1134.
 - Lichtenstein, S., Fischhoff, B., Phillips, L. D. (1982). Calibration of probabilities: The state of the art to 1980. W: D. Kahneman, P. Slovic, A. Tversky (red.), *Judgment under Uncertainty: Heuristics and Biases*. Cambridge University Press.
 - Mueller, C. M., Dweck, C. S. (1998). Praise for intelligence can undermine children's motivation and performance. *Journal of Personality and Social Psychology*, 75(1), 33–52.
 - Pólya, G. (1945). *How to Solve It*. Princeton University Press (wyd. pol. *Jak to rozwiązać?*, PWN).
 - Rasch, G. (1960). *Probabilistic Models for Some Intelligence and Attainment Tests*. Copenhagen: Danish Institute for Educational Research.
+- Renkl, A., Atkinson, R. K. (2003). Structuring the transition from example study to problem solving in cognitive skill acquisition: A cognitive load perspective. *Educational Psychologist*, 38(1), 15–22.
+- Renkl, A., Atkinson, R. K., Maier, U. H., Staley, R. (2002). From example study to problem solving: Smooth transitions help learning. *Journal of Experimental Education*, 70(4), 293–315.
 - Roediger, H. L., Karpicke, J. D. (2006). Test-enhanced learning. *Psychological Science*, 17(3), 249–255.
 - Rohrer, D., Taylor, K. (2007). The shuffling of mathematics problems improves learning. *Instructional Science*, 35, 481–498.
 - Sauro, J., Lewis, J. R. (2016). *Quantifying the User Experience: Practical Statistics for User Research* (wyd. 2). Morgan Kaufmann.
+- Sweller, J., Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. *Cognition and Instruction*, 2(1), 59–89.
 - Wygotski, L. S. (1978). *Mind in Society: The Development of Higher Psychological Processes*. Harvard University Press.

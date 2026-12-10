@@ -20,7 +20,7 @@ export const HEAD: Record<string, string[]> = {
   Ankieta: ['Miesiąc', 'Wersja ankiety', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'W1', 'W2', 'W3', 'Co pomaga', 'Co zmienić', 'Id (nie zmieniaj)'],
   'Opowieści': ['Zadanie', 'Skrót opowieści (nie zmieniaj)', 'Sprawdzono'],
 };
-const TRYB: Record<string, string> = { a: 'arkusz po kolei', w: 'wybór ucznia', r: 'po opowieści' };
+const TRYB: Record<string, string> = { a: 'arkusz po kolei', w: 'wybór ucznia', r: 'po opowieści', g: 'przykład z luką' };
 const FEELS: Record<string, string> = { ok: 'Rozumiem', doubt: 'Mam wątpliwość', talk: 'Chcę omówić', slip: 'Rozumiem, pomyłka' };
 const PSRC: Record<string, 1> = { zadanie: 1, menu: 1, ciekawostka: 1 };
 const MST: Record<string, 1> = { 'pasuje': 1, 'nie pasuje': 1, 'do wyboru': 1, 'prośba': 1 };
@@ -111,7 +111,7 @@ async function state(sql: Sql, u: O, c0: Cfg): Promise<O> {
     const x = e.dane || {};
     if (e.rodzaj === 'attempt') {
       days[e.dzien] = 1;
-      (attempts[e.zadanie] = attempts[e.zadanie] || []).push({ p: num(x.p), d: e.dzien, ts: num(e.ts), dt: num(x.dt) || null, h: num(x.h), diag: x.diag || null, c: num(x.c), tr: TRYB[x.tr] ? x.tr : null, ...(x.rv ? { rv: x.rv } : {}) });
+      (attempts[e.zadanie] = attempts[e.zadanie] || []).push({ p: num(x.p), d: e.dzien, ts: num(e.ts), dt: num(x.dt) || null, h: num(x.h), diag: x.diag || null, c: num(x.c), tr: TRYB[x.tr] ? x.tr : null, ...(x.rv ? { rv: x.rv } : {}), ...(x.wg ? { wg: x.wg, wo: x.wo || '' } : {}) });
     } else if (e.rodzaj === 'metoda') met.push({ id: e.zadanie, p: x.p || '', ok: x.ok ? 1 : 0, w: num(x.w), d: e.dzien });
     else if (e.rodzaj === 'skip') skips.push({ id: e.zadanie || '', d: e.dzien, typ: String(x.typ || '') });
     else early++;
@@ -240,7 +240,9 @@ async function sync(sql: Sql, d: O) {
     if (it.k === 'attempt' && id) {
       row('attempt', id, { p: Math.max(0, num(it.p)), pkt: Math.max(1, num(it.pkt) || 1), dt: num(it.dt) || null, h: clamp(num(it.h), 0, 3), diag: clean(it.diag, 300) || null,
         c: clamp(Math.round(num(it.c)), 0, 3) || null, tr: TRYB[String(it.tr)] ? String(it.tr) : null,
-        ...(tid(it.rv) ? { rv: tid(it.rv) } : {}) }, num(it.ts) || now);   // rv – rodzina zadania, której dotyczy powtórka (zadanie podane w zastępstwie)
+        ...(tid(it.rv) ? { rv: tid(it.rv) } : {}),   // rv – rodzina zadania, której dotyczy powtórka (zadanie podane w zastępstwie)
+        // wg – liczba kroków zasłoniętych w przykładzie z luką, wo – ocena każdego z nich przez ucznia (s: to samo, d: inną drogą, n: nie wyszło)
+        ...(it.tr === 'g' && clamp(Math.round(num(it.wg)), 0, 5) ? { wg: clamp(Math.round(num(it.wg)), 1, 5), wo: /^[sdn]{1,5}$/.test(String(it.wo)) ? String(it.wo) : '' } : {}) }, num(it.ts) || now);
     } else if (it.k === 'feel' && id && FEELS[it.f]) {
       row('feel', id, { f: it.f, r: (Array.isArray(it.r) ? it.r : []).map((x: unknown) => clean(x, 20)).filter(String), note: clean(it.note, 300), p: num(it.p), pkt: Math.max(1, num(it.pkt) || 1), diag: clean(it.diag, 300) || null });
     } else if (it.k === 'skip' && id) row('skip', id, { typ: clean(it.typ, 20) });

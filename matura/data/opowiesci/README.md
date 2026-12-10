@@ -8,6 +8,8 @@ Myśl przewodnia właściciela: rozwiązanie z matematyki powinno się czytać j
 
 Jeden plik na arkusz: `matura/data/opowiesci/<ID arkusza>.md`. Każde zadanie zaczyna się nagłówkiem `## <id zadania>` (np. `## PR-2025-05-6`, bliźniak `## PR-2025-05-6-B`). Tekst to Markdown ze wzorami KaTeX (`$…$` w tekście, `$$…$$` w osobnym wierszu). Skrypt `buduj.py` dołącza opowieści do plików `data/arkusze/<ID>.json`, sprawdza identyfikatory i wzory. Zadanie bez opowieści pokazuje jak dotąd sam zapis skrócony. Linia z samymi trzema łącznikami `---` (z pustym wierszem przed i po) oddziela kolejne fragmenty opowieści. Aplikacja pokazuje ją jako krótką, bladą kreskę i nieco większy odstęp: czytelnik czuje przejście do następnego etapu, choć nic nie przyciąga uwagi. Bez numerów kroków i bez słów „Krok 1”.
 
+Kreski wyznaczają też kroki w przykładach z luką (wygaszanie kroków, podręcznik 7.1). W powtórce po wyraźnym błędzie aplikacja pokazuje wstęp i początkowe fragmenty opowieści bliźniaka, a ostatni fragment (później dwa ostatnie) zasłania; uczeń pisze go na kartce i dopiero wtedy odsłania. Dlatego kreska powinna stać tam, gdzie kończy się jeden etap rozumowania, a fragment po niej powinien dać się napisać samodzielnie, gdy zna się wszystko, co było przed nim. Krótki fragment końcowy bez wzoru wyświetlanego (odpowiedź, uwaga na koniec) aplikacja dołącza do poprzedniego kroku.
+
 ## Budowa opowieści
 
 1. **Wprowadzenie** – kilka zdań: co mamy znaleźć lub wykazać, z czego skorzystamy i jaką drogą do tego dojdziemy (etapy).
