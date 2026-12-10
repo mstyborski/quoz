@@ -66,6 +66,7 @@ button,input,select{font:inherit}
 .acard h2{font-size:20px;margin-bottom:10px}
 .sel{padding:10px 12px;border-radius:10px;border:2px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;min-width:220px}
 table{border-collapse:collapse;width:100%;font-size:15px}
+@media(max-width:640px){.utab tr:first-child{display:none}.utab,.utab tbody{display:block}.utab tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}.utab td{display:block;border:0;padding:0}.utab td:nth-child(2){color:var(--muted);text-align:right}}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
 th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -421,10 +422,10 @@ function adminPage(){
     '<div class="row" style="margin-top:10px">'+d.decks.map(function(k){return'<label class="chk"><input type="checkbox" data-gdeck="'+gi+'" value="'+esc(k)+'"'+(g.decks.indexOf(k)>=0?' checked':'')+'> '+esc(k)+'</label>'}).join("")+'</div></div></div></div>';
   });
   h+='<form class="row" id="ga" style="margin-top:14px"><input class="sel" id="gn" maxlength="40" placeholder="Nazwa nowej grupy, np. Rodzina"><button class="btn sm">Dodaj grupę</button></form></div>';
-  h+='<div class="acard"><h2>Uczestnicy</h2>'+(d.users.length?'<table><tr><th>Pseudonim</th><th>'+esc(CFG.idLabel||"Dane")+'</th><th>Grupa</th><th>Dostęp</th><th>Ostatnio</th></tr>'+d.users.map(function(u,ui){
+  h+='<div class="acard"><h2>Uczestnicy</h2>'+(d.users.length?'<table class="utab"><tr><th>Pseudonim</th><th>'+esc(CFG.idLabel||"Dane")+'</th><th>Grupa</th><th>Dostęp</th><th>Ostatnio</th><th></th></tr>'+d.users.map(function(u,ui){
    return'<tr'+(u.on?'':' class="offr"')+'><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.uid)+'</td><td><select class="sel sm" data-ugrp="'+ui+'" aria-label="Grupa"><option value="">wszystkie talie (bez grupy)</option>'+d.groups.map(function(g){return'<option'+(g.name===u.group?' selected':'')+'>'+esc(g.name)+'</option>'}).join("")+'</select></td>'+
-    '<td><label class="row small"><input type="checkbox" data-uon="'+ui+'"'+(u.on?' checked':'')+'> dostęp</label></td><td class="n">'+esc(u.last)+'</td></tr>'}).join("")+'</table>':'<p class="sub">Nikt jeszcze nie założył konta.</p>')+
-   '<p class="small" style="margin-top:10px">Odznaczenie „dostęp” blokuje konto od razu, także w trwającej sesji. Konto bez grupy widzi wszystkie talie; zostaw tak tylko własne konto.</p></div>';
+    '<td><label class="row small"><input type="checkbox" data-uon="'+ui+'"'+(u.on?' checked':'')+'> dostęp</label></td><td class="n">'+esc(u.last)+'</td><td><button class="btn ghost sm" data-udel="'+ui+'">Usuń</button></td></tr>'}).join("")+'</table>':'<p class="sub">Nikt jeszcze nie założył konta.</p>')+
+   '<p class="small" style="margin-top:10px">Odznaczenie „dostęp” blokuje konto od razu, także w trwającej sesji. Konto bez grupy widzi wszystkie talie; zostaw tak tylko własne konto. „Usuń” kasuje konto razem z postępami; ta osoba może potem założyć konto od nowa z kodem grupy.</p></div>';
   el.innerHTML=h;
   function q(sel,f){Array.prototype.forEach.call(el.querySelectorAll(sel),f)}
   function send(o){api(o).then(drawAcc).catch(function(){toast("Brak połączenia z serwerem.",1)})}
@@ -434,6 +435,7 @@ function adminPage(){
   q("[data-gcopy]",function(b){b.onclick=function(){QOkno.udostepnij(link(d.groups[+b.getAttribute("data-gcopy")].code),"Zaproszenie do Q Fiszek")}});
   q("[data-gdeck]",function(b){b.onchange=function(){var gi=b.getAttribute("data-gdeck"),v=[];q('[data-gdeck="'+gi+'"]',function(x){if(x.checked)v.push(x.value)});send({op:"gset",name:d.groups[+gi].name,decks:v})}});
   q("[data-ugrp]",function(b){b.onchange=function(){send({op:"uset",key:d.users[+b.getAttribute("data-ugrp")].key,group:b.value})}});
+  q("[data-udel]",function(b){b.onclick=function(){var u=d.users[+b.getAttribute("data-udel")];QOkno.pytaj({tytul:"Usunąć konto „"+u.name+"”?",tekst:"Znikną konto i wszystkie postępy tej osoby. Tej operacji nie można cofnąć.",ok:"Usuń konto",grozne:true}).then(function(y){if(y)send({op:"udel",key:u.key})})}});
   q("[data-uon]",function(b){b.onchange=function(){send({op:"uset",key:d.users[+b.getAttribute("data-uon")].key,on:b.checked})}});
   $("ga").onsubmit=function(e){e.preventDefault();var n=$("gn").value.trim();if(n)send({op:"gadd",name:n,decks:[]})};
   function bigQr(g){var ov=document.createElement("div");ov.className="qrov";ov.innerHTML='<div class="qrbig"><div id="qrb"></div><div class="code" style="margin-top:14px;text-align:center">'+esc(g.code)+'</div><p class="small" style="text-align:center">'+esc(g.name)+' · dotknij, aby zamknąć</p></div>';document.body.appendChild(ov);new QRCode($("qrb"),{text:link(g.code),width:300,height:300,correctLevel:QRCode.CorrectLevel.M});ov.onclick=function(){ov.remove()}}
