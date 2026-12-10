@@ -6,7 +6,7 @@ Podgląd: https://mstyborski.github.io/quoz/strona-qmatura/
 
 ## Pliki
 
-- `index.html` – krótka strona główna (decyzja właściciela 2026-12-09, po pokazaniu strony maturzystce: na pierwszy rzut oka minimum informacji): nagłówek z mottem i przyciskiem, cztery wyróżniki prowadzące do szczegółów, cena, pięć pytań. `jak-to-dziala.html` – wszystko dla chętnych: metoda, nagrania, zasady, skórki, jak zacząć, nauczyciele i szkoły, rodzice. `regulamin.html` i `prywatnosc.html` – miejsca na dokumenty prawne.
+- `index.html` – krótka strona główna (decyzja właściciela 2026-12-09, po pokazaniu strony maturzystce: na pierwszy rzut oka minimum informacji): nagłówek z mottem i przyciskiem, cztery wyróżniki prowadzące do szczegółów, cena, pięć pytań. `jak-to-dziala.html` – wszystko dla chętnych: metoda, nagrania, zasady, skórki, jak zacząć, nauczyciele i szkoły, rodzice. Przy każdej funkcji widać tylko nagłówek, jedno zdanie (`.lead2`) i obraz lub nagranie; dalszy opis i ramka „dlaczego” są w rozwijanym `details.dalej` (decyzja z 2026-12-10: młodzi ludzie nie lubią długich tekstów). Na stronie głównej pod czterema wyróżnikami są krótkie kafelki „A także” z pozostałymi funkcjami. `proba-lektora.html` – niepodlinkowana próbka lektora na syntezatorze przeglądarki (do decyzji właściciela). `regulamin.html` i `prywatnosc.html` – miejsca na dokumenty prawne.
 - `konfiguracja.js` – jedyne miejsce do zmian przed publikacją: cena, cena promocyjna i jej termin, adres płatności, adres aplikacji, kontakt, przełącznik wersji roboczej.
 - `strona.js` – wstawia wartości z konfiguracji, odlicza dni do matury, prowadzi napis w Minucie oddechu.
 - `styl.css` – paleta skórki Misa tybetańska, tryb nocny według ustawień systemu.

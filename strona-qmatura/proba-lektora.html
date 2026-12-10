@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pl" class="tryb-roboczy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Próba lektora – Q Matura (wersja robocza)</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="obrazy/logo-misa.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styl.css">
+<script src="konfiguracja.js"></script>
+<script>(function(){var k=(location.search.match(/[?&]skora=([a-z]+)/)||[])[1]||(window.QM_STRONA||{}).skora||"misa";document.documentElement.setAttribute("data-skora",k)})()</script>
+<style>
+.proba{max-width:40em;margin:0 auto;padding:32px 20px 60px}
+.proba h1{font-size:clamp(1.8rem,5vw,2.4rem);margin:0 0 .3em}
+.tekst{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;margin:16px 0}
+.tekst p{margin:0 0 10px}
+.tekst p:last-child{margin:0}
+.tekst .teraz{background:var(--acc2);border-radius:6px}
+.ster{display:grid;gap:12px;margin:16px 0}
+.ster label{display:grid;gap:4px;font-weight:600;font-size:.95rem}
+.ster select,.ster input{font:inherit;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+.przyciski{display:flex;flex-wrap:wrap;gap:10px}
+.info{color:var(--mut);font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="robocza" role="note"><b>Wersja robocza.</b> Strona do odsłuchania próbki lektora, niepodlinkowana z serwisu.</div>
+<main class="proba">
+  <h1>Próba lektora</h1>
+  <p class="info">Tekst czyta syntezator mowy wbudowany w przeglądarkę i system tego urządzenia. Na iPhonie, Androidzie, Macu i Windowsie brzmi inaczej, bo każdy system ma własne polskie głosy. Tak usłyszałby lektora uczeń, gdyby strona korzystała z tej możliwości.</p>
+
+  <div class="ster">
+    <label>Głos <select id="glos"><option>Wczytywanie głosów…</option></select></label>
+    <label>Tempo: <span id="tempoW">1,0</span> <input id="tempo" type="range" min="0.7" max="1.3" step="0.05" value="1"></label>
+    <label>Fragment <select id="frag">
+      <option value="0">Krótko o Q Maturze (ok. 40 s)</option>
+      <option value="1">Zdanie ze wzorem (test wymowy matematyki)</option>
+    </select></label>
+  </div>
+  <div class="przyciski">
+    <button class="btn" id="graj" type="button">Posłuchaj</button>
+    <button class="btn drugi" id="stop" type="button">Zatrzymaj</button>
+  </div>
+  <p class="info" id="stan" aria-live="polite"></p>
+
+  <div class="tekst" id="t0">
+    <p>Q Matura. Nie zadania, a wyzwania!</p>
+    <p>To kurs do matury z matematyki na telefonie i komputerze. Rozwiązujesz zadania z prawdziwych arkuszy CKE. Gdy utkniesz, dostajesz podpowiedź, a po zadaniu – rozwiązanie opowiedziane zdaniami, krok po kroku.</p>
+    <p>Jeśli zadanie nie wyjdzie, za dwa dni wróci podobne, z innymi liczbami. Potem jeszcze raz, po pięciu i po dwunastu dniach, aż metoda zostanie w pamięci.</p>
+    <p>A prognoza po każdym zadaniu pokazuje, jaki wynik jest dziś w twoim zasięgu i gdzie najłatwiej o kolejne punkty.</p>
+  </div>
+  <div class="tekst" id="t1" hidden>
+    <p>Wyznacz najmniejszą wartość funkcji f od x równe x kwadrat minus sześć x plus jedenaście w przedziale domkniętym od zera do pięciu.</p>
+    <p>Pierwsza współrzędna wierzchołka paraboli to p równe minus b przez dwa a, czyli trzy.</p>
+  </div>
+  <p class="info">Wzory trzeba zapisać dla lektora słowami, jak w drugim fragmencie. Syntezator nie przeczyta poprawnie zapisu w LaTeX-u ani symboli.</p>
+</main>
+<script>
+(function () {
+  var ss = window.speechSynthesis, sel = document.getElementById('glos'), stan = document.getElementById('stan');
+  var tempo = document.getElementById('tempo'), frag = document.getElementById('frag'), glosy = [];
+  if (!ss) { stan.textContent = 'Ta przeglądarka nie ma syntezatora mowy.'; return; }
+  function wczytaj() {
+    glosy = ss.getVoices().filter(function (v) { return /^pl/i.test(v.lang); });
+    sel.innerHTML = '';
+    if (!glosy.length) { sel.innerHTML = '<option>Brak polskiego głosu w systemie</option>'; return; }
+    glosy.forEach(function (v, i) {
+      var o = document.createElement('option'); o.value = i;
+      o.textContent = v.name + (v.localService ? '' : ' (z sieci)'); sel.appendChild(o);
+    });
+    stan.textContent = 'Polskie głosy na tym urządzeniu: ' + glosy.length + '.';
+  }
+  wczytaj(); ss.onvoiceschanged = wczytaj;
+  tempo.oninput = function () { document.getElementById('tempoW').textContent = String(tempo.value).replace('.', ','); };
+  frag.onchange = function () { ss.cancel(); document.getElementById('t0').hidden = frag.value !== '0'; document.getElementById('t1').hidden = frag.value !== '1'; };
+  document.getElementById('stop').onclick = function () { ss.cancel(); znacz(null); };
+  function znacz(p) { document.querySelectorAll('.tekst p').forEach(function (x) { x.classList.toggle('teraz', x === p); }); }
+  document.getElementById('graj').onclick = function () {
+    ss.cancel();
+    var ps = document.querySelectorAll('#t' + frag.value + ' p');
+    ps.forEach(function (p, i) {
+      var u = new SpeechSynthesisUtterance(p.textContent);
+      u.lang = 'pl-PL'; u.rate = +tempo.value;
+      if (glosy[sel.value]) u.voice = glosy[sel.value];
+      u.onstart = function () { znacz(p); };
+      if (i === ps.length - 1) u.onend = function () { znacz(null); };
+      ss.speak(u);
+    });
+  };
+})();
+</script>
+</body>
+</html>

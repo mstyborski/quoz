@@ -380,3 +380,56 @@ html[data-skora=stokrotki] .cytat{font-family:"Caveat Brush",cursive;font-size:1
 .hero-mala .wrap{grid-template-columns:1fr;padding-top:56px;padding-bottom:72px}
 .hero .spis{margin-top:18px;color:var(--hero-mut)}
 .hero .spis a{color:var(--hero-h)}
+
+/* jak to działa: pierwsze zdanie widoczne, reszta po rozwinięciu */
+.szybko{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 8px;max-width:56em}
+.szybko a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.95rem}
+.szybko a:hover{border-color:var(--acc);color:var(--acc)}
+.cecha .opis .lead2{font-size:1.15rem;line-height:1.55}
+details.dalej{background:none;box-shadow:none;border-radius:0;padding:0;margin:6px 0 0;border-top:1px solid var(--line)}
+details.dalej summary{padding:12px 28px 12px 0;color:var(--acc);font-weight:600;min-height:44px;box-sizing:border-box}
+details.dalej summary::after{top:7px}
+details.dalej[open] summary{color:var(--mut)}
+details.dalej p{color:var(--ink);margin:0 0 14px}
+details.dalej .przyp{color:var(--mut)}
+details.dalej .dlaczego{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--r);padding:16px 18px;margin:0 0 14px}
+details.dalej .dlaczego h4{font-family:var(--naglowek);font-size:1.1rem;margin:0 0 6px}
+details.dalej .dlaczego p{margin:0;line-height:1.6}
+/* przykład z luką */
+.zad.luka ol{margin:4px 0 12px;padding-left:1.4em}
+.zad.luka li{margin-bottom:8px}
+.zad.luka li.zaslona span{display:block;border-radius:10px;padding:14px 12px;background:repeating-linear-gradient(135deg,var(--acc2) 0 10px,var(--card) 10px 20px);border:1.5px dashed var(--acc);color:var(--acc);font-weight:600;font-size:.95rem}
+.oceny{display:flex;flex-wrap:wrap;gap:8px}
+.oceny span{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);font-size:.92rem;background:var(--bg)}
+.oceny span.glowny{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+/* rozpoznaj metodę */
+.zad.metoda .pyt{font-weight:600;margin:4px 0 8px}
+.wybory{display:grid;gap:8px}
+.wybory>span{display:block;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.98rem}
+.wybory .ok{border-color:var(--fig)}
+.wybory .zle{border-color:var(--acc);background:var(--acc2)}
+.zad.kw{margin-top:14px}
+.zad.kw p{margin:0 0 12px}
+/* oś powtórek */
+.os-powtorek{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px 14px 12px}
+.os-powtorek svg{display:block;width:100%;height:auto}
+.os-powtorek .os{stroke:var(--line);stroke-width:3;stroke-linecap:round}
+.os-powtorek .blad{fill:var(--acc)}
+.os-powtorek .p{fill:var(--fig)}
+.os-powtorek .pp{fill:var(--brass)}
+.os-powtorek .meta{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.os-powtorek .t{fill:var(--mut);font:13px var(--sans);text-anchor:middle}
+.os-powtorek .t.mocny{fill:var(--ink);font-weight:700}
+.os-powtorek figcaption{text-align:center;color:var(--mut);font-size:.92rem;margin-top:4px}
+/* strona główna: krótkie kafelki pozostałych funkcji */
+.mini-tyt{text-align:center;font-size:1.25rem;margin:40px 0 14px}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:860px){.mini{grid-template-columns:repeat(2,1fr)}}
+.mini a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:44px}
+.mini a:hover{border-color:var(--acc)}
+.mini b{display:block;color:var(--acc);font-size:1rem;margin-bottom:2px}
+.mini span{display:block;font-size:.9rem;color:var(--mut);line-height:1.35}
+.wybory>span{position:relative;padding-left:36px}
+.wybory>span::before{position:absolute;left:12px;top:9px;font-weight:700}
+.wybory .ok::before{content:"✓";color:var(--fig)}
+.wybory .zle::before{content:"✗";color:var(--acc)}
