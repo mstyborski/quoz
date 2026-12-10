@@ -337,6 +337,37 @@ Przy powtórce nie zaglądaj od razu do rozwiązania. Najwięcej daje samodzieln
 Gdy zadanie otwarte sprawi Ci większą trudność, powtórki prowadzą do celu małymi krokami. Najpierw czytasz całą opowieść. Przy pierwszej powtórce początek rozwiązania jest gotowy, a ostatni krok piszesz samodzielnie na kartce, potem odsłaniasz go i porównujesz. Przy drugiej powtórce zasłonięte są dwa kroki, a przy trzeciej rozwiązujesz już całe zadanie. Taki przykład z luką liczy się w prognozie słabiej, a jeśli czujesz się pewnie, możesz od razu rozwiązać całe zadanie.
 :::
 
+### 7.1. Opanowanie wymagań i graf zależności
+
+Jednostką nauki jest wymaganie podstawy programowej. Wymagania łączy graf zależności (`matura/data/zaleznosci.csv`, podgląd z edycją w `matura/zaleznosci.html`). Krawędź „wymaganie korzysta z fundamentu” oznacza, że bez fundamentu trudno rozwiązać zadanie z danym wymaganiem. Na przykład nierówności kwadratowe (III.4) korzystają z równoważnych przekształceń (III.1), z przedziałów liczbowych (I.6) i z wykresu funkcji kwadratowej (V.7). Graf ma 167 krawędzi, każde wymaganie ma najwyżej trzy bezpośrednie fundamenty, a pętli nie ma. Niektóre krawędzie skracają dłuższą drogę w grafie (np. III.4 ← I.6), bo fundament jest w zadaniach używany wprost.
+
+Stan wymagania wynika z dziennika prób ucznia:
+
+1. **Jeszcze nie ćwiczone** – brak prób.
+2. **W nauce** – są próby, ale warunki opanowania nie są spełnione.
+3. **Opanowane** – co najmniej 70% punktów w ostatnich próbach zadań z tym wymaganiem (ten sam próg co w powtórkach) oraz samodzielne poprawne rozwiązania w co najmniej trzech różnych dniach, z co najmniej dwóch różnych zadań. Rozwiązanie po lekturze opowieści nie liczy się jako samodzielne.
+4. **Utrwalone** – opanowane i potwierdzone poprawnym rozwiązaniem co najmniej 7 dni po opanowaniu, zwykle w powtórce podtrzymującej. Błąd w ostatniej próbie zdejmuje utrwalenie, a spadek poniżej 70% przywraca stan „w nauce”.
+
+**Krok wstecz.** Gdy w dwóch kolejnych zadaniach z tym samym wymaganiem zabraknie punktów, aplikacja sprawdza jego fundamenty. Schodzi w dół grafu (najwyżej trzy poziomy) za najsłabszym fundamentem z wynikiem poniżej 70% i zatrzymuje się na pierwszym, którego własne fundamenty są w porządku. Fundament jeszcze nie ćwiczony bierze pod uwagę tylko bezpośrednio pod wymaganiem. Uczeń dostaje propozycję dwóch krótkich zadań z tego fundamentu: pod zadaniem w zwykłej sesji, na koniec sesji (także po próbie generalnej i części ścieżki arkuszy, których nie przerywamy) oraz na karcie „Teraz”. Propozycja znika, gdy uczeń poćwiczy fundament, a po wyborze „Nie teraz” wraca najwcześniej po 7 dniach. Aplikacja niczego nie blokuje.
+
+**Dobór zadań.** Gdy uczeń ma już co najmniej 10 prób, zadania z nowym wymaganiem, którego fundament jest jeszcze nie ćwiczony albo poniżej progu, dostają w losowaniu mniejszą wagę (×0,6). Nowe wymagania pojawiają się więc zwykle po swoich fundamentach.
+
+**Prognoza** liczy się tak jak dotąd (rozdz. 5). Graf porządkuje naukę, ale nie zmienia pomiaru.
+
+**W raporcie** prowadzący widzi liczbę wymagań w każdym stanie i aktualne propozycje kroku wstecz, a w agendzie przy każdym wymaganiu jego fundamenty z grafu razem ze stanem ucznia. Na Mapie (zakładka „Postępy”) dotknięcie pola wymagania pokazuje, na czym ono się opiera i które wymagania z niego korzystają.
+
+Ograniczenie: przy wymaganiach z bardzo małą liczbą zadań w bazie (np. V.7, X.6) opanowania nie da się rzetelnie stwierdzić. Warto dopisać do nich bliźniaki.
+
+:::uczen opanowanie
+### Kiedy umiejętność jest opanowana
+
+Każde wymaganie z podstawy programowej ma na Mapie swój stan: jeszcze nie ćwiczone, w nauce, opanowane albo utrwalone. Umiejętność jest opanowana, gdy masz w niej co najmniej 70% punktów, a dobre samodzielne rozwiązania pochodzą z trzech różnych dni i z co najmniej dwóch zadań. Jest utrwalona, gdy dobrze rozwiążesz kolejne zadanie z nią co najmniej tydzień później.
+
+Umiejętności opierają się na sobie. Nierówność kwadratową trudno rozwiązać bez sprawnego zapisywania przedziałów, a równanie prostej bez wyznaczania wzoru funkcji liniowej. Gdy w dwóch kolejnych zadaniach z tej samej umiejętności zabraknie punktów, aplikacja może zaproponować krok wstecz: dwa krótkie zadania z umiejętności, na której ta się opiera. Decyzja należy do Ciebie.
+
+Na Mapie dotknij pola wymagania, a zobaczysz, na czym się opiera i które umiejętności z niego korzystają.
+:::
+
 ## 8. Przygotowanie do spotkania
 
 Na przygotowanie wystarcza 10–15 minut przed lekcją, jeśli raport czyta się w stałej kolejności:
@@ -345,7 +376,7 @@ Na przygotowanie wystarcza 10–15 minut przed lekcją, jeśli raport czyta się
 2. **Pomiar i kalibracja.** Zmiana $\hat\theta$ względem poprzedniego tygodnia (czy zmiana przekracza ok. $2\,SE$?), indeks pewności, zaległe powtórki.
 3. **Luki nieuświadomione i „pewny, a błędnie”.** Wybierz jedno zadanie do głośnego rozwiązania na początku spotkania.
 4. **Agenda zgłoszeń.** Kolejność priorytetu: „nie rozumiem pojęcia” z utratą punktów, potem „nie wiem, jak zacząć”, potem wątpliwości przy poprawnych rozwiązaniach.
-5. **Karta przygotowania merytorycznego.** Dla każdego wymagania z agendy: sedno, pytanie diagnostyczne, fundamenty do sprawdzenia, typowe pułapki z bazy.
+5. **Karta przygotowania merytorycznego.** Dla każdego wymagania z agendy: sedno, pytanie diagnostyczne, fundamenty z grafu zależności ze stanem ucznia (rozdz. 7.1), typowe pułapki z bazy.
 6. **Sygnały wzorcowe.** Tempo, drabinka, powtarzający się błąd, retencja, transfer, unikanie decydują o tym, *jak* prowadzić rozmowę, a agenda o tym, *o czym*.
 
 Realny limit spotkania to 2–3 wymagania. Reszta trafia do zadań na kolejny tydzień jako zadania bliźniacze.

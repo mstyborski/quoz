@@ -529,6 +529,43 @@ with sync_playwright() as p:
     pg.evaluate("session([byId['PP-2025-06-8-B']],'Powtórki',{fade:{'PP-2025-06-8-B':1}})"); pg.wait_for_selector('#fdself'); pg.click('#fdself')
     ok(pg.locator('.fdk').count() == 0 and pg.locator('#tc .sh').count() == 1, 'przykład z luką: uczeń może rozwiązać całe zadanie samodzielnie')
     pg.evaluate("go('start')")
+    # --- opanowanie wymagań z grafem zależności: stany, krok wstecz, karta „Teraz”, Mapa, raport ---
+    r = pg.evaluate('''()=>{const keep=S.attempts,kn=S.settings.kwNo,o={},D=n=>dAdd(today(),-n);
+      o.zal=Object.keys(ZAL).length>90&&ZAL['V.14'].includes('I.8')&&wymK('III.4')==='równania i nierówności kwadratowe';
+      const only=c=>MYT().filter(t=>t.wym_szczegolowe.length===1&&t.wym_szczegolowe[0]===c&&t.typ!=='otwarte');
+      const A=(t,p,d,ts,x)=>Object.assign({p:p?t.pkt:0,d:D(d),ts},x||{});
+      const L=only('I.9');o.nL=L.length;S.attempts={};o.s0=reqSt('I.9').s;
+      S.attempts={[L[0].id]:[A(L[0],1,20,1)],[L[1].id]:[A(L[1],1,19,2)]};o.s1=reqSt('I.9').s;
+      S.attempts[L[0].id].push(A(L[0],1,18,3,{tr:'r'}));o.sr=reqSt('I.9').s;
+      S.attempts[L[0].id].push(A(L[0],1,17,4));o.s2=reqSt('I.9').s;
+      S.attempts[L[1].id].push(A(L[1],1,5,5));o.s3=reqSt('I.9').s;
+      S.attempts[L[1].id].push(A(L[1],0,1,6));o.s4=reqSt('I.9').s;
+      const C=only('IX.2'),F=only('V.6'),P=MYT().filter(t=>t.wym_szczegolowe.includes('IX.1')&&!t.wym_szczegolowe.some(c=>c==='IX.2'||c==='V.6'));S.settings.kwNo={};
+      S.attempts={[F[0].id]:[A(F[0],0,10,1)],[P[0].id]:[A(P[0],1,9,2)],[C[0].id]:[A(C[0],0,2,3)],[C[1].id]:[A(C[1],0,1,4)]};
+      o.root=weakRoot('IX.2');o.kw=kwList().map(x=>x.c+'>'+x.f).join(',');
+      const np=nowPlan(),k=[np.main,...np.more].find(x=>x.k==='kw');o.now=k?k.t+' | '+k.w:'';
+      const T=kwTasks('V.6');o.kt=T.length===2&&T.every(t=>t.wym_szczegolowe.includes('V.6'))&&FAM(T[0])!==FAM(T[1]);
+      S.settings.kwNo={'IX.2':today()};o.off=kwList().length;S.settings.kwNo={};
+      S.attempts[F[1].id]=[A(F[1],0,0,9)];o.after=kwList().filter(x=>x.c==='IX.2').length;
+      o.pg=(()=>{S.attempts={};MYT().filter(t=>bOf(t)!==null&&!t.wym_szczegolowe.some(c=>['IX.2','V.6','IX.1'].includes(c))).slice(0,12).forEach((t,i)=>S.attempts[t.id]=[A(t,1,30-i,i)]);pick.R=rasch();pick.G=reqStates();const c=C[0],w1=weight(c);pick.G=null;const w0=weight(c);return w1<w0})();
+      S.attempts=keep;S.settings.kwNo=kn;RST=null;return o}''')
+    ok(r['zal'], 'graf zależności i krótkie nazwy wymagań wczytane z content.json')
+    ok(r['nL'] >= 2 and r['s0'] == 'nowe' and r['s1'] == 'nauka' and r['sr'] == 'nauka' and r['s2'] == 'opan', 'stan wymagania: opanowane po trzech dniach i dwóch zadaniach; próba po lekturze opowieści się nie liczy (%s %s %s %s)' % (r['s0'], r['s1'], r['sr'], r['s2']))
+    ok(r['s3'] == 'utrw' and r['s4'] != 'utrw', 'utrwalone po potwierdzeniu tydzień później; błąd zdejmuje utrwalenie (%s %s)' % (r['s3'], r['s4']))
+    ok(r['root'] == 'V.6' and r['kw'] == 'IX.2>V.6', 'krok wstecz: dwa błędy w IX.2 prowadzą do słabego fundamentu V.6 (%s, %s)' % (r['root'], r['kw']))
+    ok('Krok wstecz' in r['now'] and 'zabrakło punktów' in r['now'], 'krok wstecz na karcie „Teraz”')
+    ok(r['kt'] and r['off'] == 0 and r['after'] == 0, 'krok wstecz: dwa zadania z różnych rodzin; „Nie teraz” i ćwiczenie fundamentu zdejmują propozycję (%s %s %s)' % (r['kt'], r['off'], r['after']))
+    ok(r['pg'], 'dobór zadań: nowe wymaganie ze słabym lub nowym fundamentem schodzi na dalszy plan')
+    pg.evaluate('''(()=>{window.__keep=S.attempts;const D=n=>dAdd(today(),-n),only=c=>MYT().filter(t=>t.wym_szczegolowe.length===1&&t.wym_szczegolowe[0]===c&&t.typ==='wybor');
+      const F=only('V.6'),C=only('IX.2');S.settings.kwNo={};S.attempts={[F[0].id]:[{p:0,d:D(10),ts:1}],[C[0].id]:[{p:0,d:D(1),ts:2}]};RST=null;window.__c=C[1].id;session([byId[C[1].id]],'Test')})()''')
+    pg.wait_for_selector('#tc button.o')
+    tk = pg.evaluate('byId[window.__c]'); pg.click('#tc button.o[data-k="%s"]' % ('A' if tk['poprawna'] != 'A' else 'B'))
+    if pg.locator('.cf[data-c="2"]').count(): pg.click('.cf[data-c="2"]')
+    pg.wait_for_selector('#kwc'); ok('V.6' not in pg.inner_text('#kwc') and 'wyznaczanie wzoru funkcji liniowej' in pg.inner_text('#kwc'), 'krok wstecz po drugim błędzie: propozycja pod zadaniem z nazwą fundamentu')
+    pg.click('#kwy'); pg.wait_for_selector('.rvn'); ok('Krok wstecz' in pg.inner_text('.rvn') and pg.evaluate('SES.list.length') == 3, 'krok wstecz: dwa zadania z fundamentu wstawione do sesji')
+    pg.evaluate("S.attempts=window.__keep;RST=null;go('mapa')"); pg.click('.map button.cell[data-wy="IX.2"]'); pg.wait_for_selector('.wymd[data-c="IX.2"]')
+    ok('Opiera się na' in pg.inner_text('.wymd[data-c="IX.2"]') and 'V.6' in pg.inner_text('.wymd[data-c="IX.2"]'), 'Mapa: szczegóły wymagania z fundamentami z grafu')
+    pg.click('.wymd[data-c="IX.2"] .chip[data-wy="V.6"]'); pg.wait_for_selector('.wymd[data-c="V.6"]'); ok('Korzystają z niej' in pg.inner_text('.wymd[data-c="V.6"]'), 'Mapa: przejście do fundamentu i wymagań, które z niego korzystają')
     pg.evaluate("go('metoda')"); pg.wait_for_selector('#m-prognoza')
     ok('modelu Rascha' in pg.inner_text('main') and pg.locator('.guide[id^="m-"]').count() >= 7, 'zakładka „Metoda”: opis metod dla ucznia')
     pg.evaluate("go('mapa')"); ok('Twoja kalibracja' in pg.inner_text('main'), 'mapa: karta kalibracji ucznia')
