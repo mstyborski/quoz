@@ -9,11 +9,15 @@ import { bump, checkPin, clean, dayOf, gate, hashPin, json, log, peek, safeEq, T
 const M = 'qquiz';
 // deno-lint-ignore no-explicit-any
 type O = Record<string, any>;
-const QCOLS = 15, PCOLS = 10, PMAXLEN = 280, PMAXOP = 20;
+const QCOLS = 16, PCOLS = 10, PMAXLEN = 280, PMAXOP = 20;
 export const QHEAD_ALL = ['Kategoria', 'Pytanie', 'A', 'B', 'C', 'D', 'Poprawna', 'Aktywne', 'Typ (Tekst / Zdjęcie / Muzyka)', 'Źródło', 'Podpis',
-  'Rodzaj odpowiedzi (A–D / Prawda/Fałsz / Liczba)', 'Wyjaśnienie po odpowiedzi', 'Wartość poprawna (Liczba)', 'Tolerancja (Liczba)'];
+  'Rodzaj odpowiedzi (A–D / Prawda/Fałsz / Liczba)', 'Wyjaśnienie po odpowiedzi', 'Wartość poprawna (Liczba)', 'Tolerancja (Liczba)', 'Podkategoria (np. wykład)'];
 export const PHEAD = ['Zestaw', 'Rodzaj (Głosowanie / Głosowanie jawne / Opinia)', 'Temat', 'Opcja 1', 'Opcja 2', 'Opcja 3', 'Opcja 4', 'Opcja 5', 'Opcja 6', 'Aktywne'];
 const PIN_LABEL = 'PIN prowadzącego';
+// Podkategoria pytania (kolumna P, np. numer wykładu) i wybór podkategorii do gry. Ustawienia nie ma w karcie Sterowanie
+// arkusza, więc serwer dokłada je zaraz po „Kategoria do gry”; pusta wartość oznacza wszystkie podkategorie.
+export const SUB_LABEL = 'Podkategorie do gry';
+export const subList = (v: unknown) => String(v ?? '').split(/[,;\n]/).map((x) => nkey(x)).filter((x) => x);
 const KIND_NAME: O = { opin: 'Opinia', open: 'Głosowanie jawne', vote: 'Głosowanie' };
 
 // ---------- drobiazgi ----------
@@ -59,10 +63,15 @@ async function loadK(sql: Sql): Promise<K> {
     union all select 'swieta', wartosc from wspolne.ustawienia where modul = 'quoz' and klucz = 'swieta'`;
   const m: O = {}; rows.forEach((r) => { m[r.klucz] = r.v; });
   return {
-    ustawienia: Array.isArray(m.ustawienia) ? m.ustawienia : [], pin: m.pin || {}, kategorie: Array.isArray(m.kategorie) ? m.kategorie : [],
+    ustawienia: withSub(Array.isArray(m.ustawienia) ? m.ustawienia : []), pin: m.pin || {}, kategorie: Array.isArray(m.kategorie) ? m.kategorie : [],
     stan: m.stan || { game: 'g0', phase: 'lobby', i: -1, ids: [], startedAt: 0 }, pstan: m.pstan || { sid: 'p0', phase: 'lobby', i: -1, ids: [] },
     folder: m.folder || {}, terminarz: Array.isArray(m.terminarz) ? m.terminarz : [], tresc: String(m.tresc || ''), swieta: m.swieta === true || m.swieta === '1',
   };
+}
+function withSub(list: O[]): O[] {
+  if (list.some((o) => o.label === SUB_LABEL)) return list;
+  const i = list.findIndex((o) => o.label === 'Kategoria do gry'), it = { label: SUB_LABEL, value: '', kind: 'subs' };
+  return i < 0 ? list.concat([it]) : list.slice(0, i + 1).concat([it], list.slice(i + 1));
 }
 async function putKv(sql: Sql, k: string, v: unknown) {
   await sql`insert into qquiz.kv (klucz, v, zmiana) values (${k}, ${sql.json(v as never)}, now())
@@ -79,6 +88,7 @@ function cfgOf(k: K) {
     mode: c['Tryb gry'] === 'Na żywo' ? 'live' : (String(c['Tryb gry'] || '').indexOf('Głosowanie') === 0 ? 'poll' : 'free'),
     pset: String(c['Zestaw głosowań i opinii'] || 'Wszystkie').trim() || 'Wszystkie',
     category: String(c['Kategoria do gry'] || 'Wszystkie'),
+    subs: subList(c[SUB_LABEL]),
     time: Number(c['Czas na pytanie (s)']) || 20,
     phone: String(c['Telefon w trybie na żywo pokazuje'] || '').indexOf('Tylko') === 0 ? 'buttons' : 'full',
     open: (c['Gra z przerwami'] === 'Nie' || open === '' || open === undefined || String(open).toLowerCase() === 'wszystkie') ? 999 : Number(open) || 0,
@@ -129,14 +139,15 @@ class X {
 }
 
 // ---------- pytania ----------
-async function questions(x: X, category: string): Promise<O[]> {
+async function questions(x: X, category: string, subs: string[] = []): Promise<O[]> {
   const out: O[] = [];
   (await x.qrows()).forEach((it) => {
     const r = it.v as string[];
     if (!r[1] || String(r[7]).toUpperCase() !== 'TAK') return;
     if (category && category !== 'Wszystkie' && String(r[0]) !== category) return;
+    if (subs.length && subs.indexOf(nkey(r[15])) < 0) return;
     const kind = kindOf(r[11]);
-    const q: O = { id: it.id, row: it.row, cat: str(r[0]), q: str(r[1]).trim(), kind, typ: str(r[8] || 'Tekst').trim(), src: str(r[9]).trim(), cap: str(r[10]).trim(), expl: str(r[12]).trim() };
+    const q: O = { id: it.id, row: it.row, cat: str(r[0]), sub: str(r[15]).trim(), q: str(r[1]).trim(), kind, typ: str(r[8] || 'Tekst').trim(), src: str(r[9]).trim(), cap: str(r[10]).trim(), expl: str(r[12]).trim() };
     if (kind === 'num') {
       q.val = num(r[13]); q.tol = Math.abs(num(r[14])) || 0; q.o = []; q.c = -1;
       if (!isFinite(q.val)) return;
@@ -151,9 +162,9 @@ async function questions(x: X, category: string): Promise<O[]> {
 }
 async function questionById(x: X, id: number) { return (await questions(x, 'Wszystkie')).find((q) => q.id === Number(id)) || null; }
 async function pick(x: X, seedStr: string | number) {
-  const c = x.c, list = await questions(x, c.category);
+  const c = x.c, list = await questions(x, c.category, c.subs);
   if (c.random) {
-    let s = 0, i; const st = String(seedStr) + '|' + c.category;
+    let s = 0, i; const st = String(seedStr) + '|' + c.category + (c.subs.length ? '|' + c.subs.join(',') : '');
     for (i = 0; i < st.length; i++) s = (s * 31 + st.charCodeAt(i)) % 4294967296;
     const rnd = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
     for (i = list.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)), t = list[i]; list[i] = list[j]; list[j] = t; }
@@ -172,7 +183,7 @@ function score(q: O, ans: unknown, ms: number, time: number) {
   return { ok, pts: ok ? Math.round(f * (500 + 500 * speed)) : 0 };
 }
 async function pubQ(x: X, q: O, reveal: boolean) {
-  const md = await mediaFor(x, q), o: O = { id: q.id, q: q.q, o: q.o, kind: q.kind, cat: q.cat, typ: q.typ, img: md.img, audio: md.audio };
+  const md = await mediaFor(x, q), o: O = { id: q.id, q: q.q, o: q.o, kind: q.kind, cat: q.cat, sub: q.sub, typ: q.typ, img: md.img, audio: md.audio };
   if (reveal) { o.c = q.c; o.cap = q.cap || md.auto || ''; o.expl = q.expl; if (q.kind === 'num') { o.val = q.val; o.tol = q.tol; } }
   return o;
 }

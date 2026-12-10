@@ -150,9 +150,11 @@ async function login(sql: Sql, d: O, c: C) {
 }
 async function load(sql: Sql, d: O, c: C) {
   const u = await auth(sql, d, c, false); if (u.error) return { ok: 0, error: u.error, relogin: 1 };
-  if (!canSee(u.al, d.deck)) return { ok: 0, error: 'Ta talia nie jest dostępna dla Twojej grupy.' };
+  // Jedna talia (deck) albo kilka naraz (decks: talie jednego przedmiotu, np. „Analiza matematyczna 3 / W8”, „… / W9”).
+  const want = (Array.isArray(d.decks) && d.decks.length ? d.decks : [d.deck]).slice(0, 60).map((x: unknown) => String(x ?? ''));
+  if (want.some((x: string) => !canSee(u.al, x))) return { ok: 0, error: 'Ta talia nie jest dostępna dla Twojej grupy.' };
   const pm = pmap(await prog(sql, u.key)), td = today();
-  const cs = (await cards(sql)).filter((x) => x.on && x.deck === d.deck).map((x) => {
+  const cs = (await cards(sql)).filter((x) => x.on && want.indexOf(x.deck) >= 0).map((x) => {
     const p = pm[x.id]; return { id: x.id, f: x.f, b: x.b, h: x.h, box: p ? p.box : 0, next: p ? p.next : '', bad: p ? p.bad : 0 };
   });
   if (!cs.length) return { ok: 0, error: 'Ta talia jest pusta albo została wyłączona.' };

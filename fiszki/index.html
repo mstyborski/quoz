@@ -35,6 +35,7 @@ button,input,select{font:inherit}
 /* Talie */
 .deck{background:var(--card);border-radius:18px;padding:18px 20px;margin-top:14px}
 .deck h2{font-size:22px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}.part{font:inherit;font-size:16px;min-height:44px;min-width:52px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--btn);background:transparent;color:var(--text);cursor:pointer}.part.on{background:var(--btn);color:var(--btntext)}.part small{font-size:12px;opacity:.8;margin-left:2px}
 .deck .meta{color:var(--muted);font-size:15px;margin:6px 0 12px;line-height:1.5}
 .deck .meta b{color:var(--text)}
 .boxes{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--bg);margin-bottom:14px}
@@ -200,7 +201,12 @@ function home(d){
  if(ls("welcome"))h+='<div class="msg welcome"><b>Konto założone.</b> Zapamiętaj pseudonim i PIN: pozwolą wrócić do postępów na każdym urządzeniu.<div><button class="btn sm" id="wok" style="margin-top:12px">Rozumiem</button></div></div>';
  h+='<h1 class="big">Twoje talie</h1>';
  if(!d.decks.length)h+='<div class="msg">Prowadzący nie dodał jeszcze żadnej talii.</div>';
- d.decks.forEach(function(k,i){
+ // Talie „Przedmiot / część” (np. „Analiza matematyczna 3 / W8”) tworzą jeden blok przedmiotu z wyborem części.
+ var subj={},solo=[];
+ d.decks.forEach(function(k,i){var m=String(k.name).match(/^(.+?)\s+\/\s+(.+)$/);if(m){(subj[m[1]]=subj[m[1]]||{name:m[1],parts:[]}).parts.push({i:i,part:m[2],k:k})}else solo.push(i)});
+ Object.keys(subj).forEach(function(n){if(subj[n].parts.length<2){solo.push(subj[n].parts[0].i);delete subj[n]}});
+ Object.keys(subj).forEach(function(n,si){h+=subjHtml(subj[n],si,nmax)});
+ d.decks.forEach(function(k,i){if(solo.indexOf(i)<0)return;
   var seen=k.n-k.fresh,todo=k.due+Math.min(k.fresh,nmax);
   h+='<div class="deck"><h2>'+esc(k.name)+'</h2><div class="meta">'+k.n+' '+plK(k.n)+' · do powtórki <b>'+k.due+'</b> · nowe <b>'+k.fresh+'</b> · opanowane <b>'+k.known+'</b></div>'+boxesHtml(k.boxes,k.n)+
   (todo?'':'<p class="okline">✓ Na dziś zrobione.'+(k.next?' Następna powtórka '+fmtDay(k.next)+'.':'')+'</p>')+
@@ -212,10 +218,28 @@ function home(d){
  $("lo").onclick=function(){flush();logout()};
  if($("wok"))$("wok").onclick=function(){ls("welcome",null);home(d)};
  Array.prototype.forEach.call(app.querySelectorAll("[data-i]"),function(b){b.onclick=function(){ls("welcome",null);study(d.decks[+b.getAttribute("data-i")].name,b.getAttribute("data-m"))}});
+ Object.keys(subj).forEach(function(n,si){var S=subj[n];
+  Array.prototype.forEach.call(app.querySelectorAll('[data-sp="'+si+'"]'),function(b){b.onclick=function(){var off=subjOff(S.name),p=b.getAttribute("data-p"),j=off.indexOf(p);
+   if(j>=0)off.splice(j,1);else if(off.length<S.parts.length-1)off.push(p);else{toast("Zostaw zaznaczoną co najmniej jedną część.");return}
+   ls("off|"+S.name,JSON.stringify(off));home(d)}});
+  Array.prototype.forEach.call(app.querySelectorAll('[data-sm][data-s="'+si+'"]'),function(b){b.onclick=function(){ls("welcome",null);var off=subjOff(S.name),on=S.parts.filter(function(x){return off.indexOf(x.part)<0});
+   study(S.name+(on.length<S.parts.length?" · "+on.map(function(x){return x.part}).join(", "):""),b.getAttribute("data-sm"),on.map(function(x){return x.k.name}))}})});
 }
-function study(deck,mode){
+function subjOff(n){try{var a=JSON.parse(ls("off|"+n)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+// Blok przedmiotu: przełączniki części (np. wykładów) i wspólne podsumowanie zaznaczonych talii.
+function subjHtml(S,si,nmax){var off=subjOff(S.name),on=S.parts.filter(function(x){return off.indexOf(x.part)<0});if(!on.length){off=[];on=S.parts}
+ var t={n:0,due:0,fresh:0,known:0,boxes:[0,0,0,0,0],next:""};
+ on.forEach(function(x){var k=x.k;t.n+=k.n;t.due+=k.due;t.fresh+=k.fresh;t.known+=k.known;for(var b=0;b<5;b++)t.boxes[b]+=k.boxes[b]||0;if(k.next&&(!t.next||k.next<t.next))t.next=k.next});
+ var seen=t.n-t.fresh,todo=t.due+Math.min(t.fresh,nmax);
+ return'<div class="deck subj"><h2>'+esc(S.name)+'</h2><div class="parts" role="group" aria-label="Części do nauki">'+S.parts.map(function(x){var sel=off.indexOf(x.part)<0;
+   return'<button type="button" class="part'+(sel?" on":"")+'" data-sp="'+si+'" data-p="'+esc(x.part)+'" aria-pressed="'+sel+'">'+esc(x.part)+(x.k.due?' <small>'+x.k.due+'</small>':'')+'</button>'}).join("")+'</div>'+
+  '<div class="meta">'+(on.length<S.parts.length?'Zaznaczone: '+on.length+' z '+S.parts.length+' · ':'')+t.n+' '+plK(t.n)+' · do powtórki <b>'+t.due+'</b> · nowe <b>'+t.fresh+'</b> · opanowane <b>'+t.known+'</b></div>'+boxesHtml(t.boxes,t.n)+
+  (todo?'':'<p class="okline">✓ Na dziś zrobione.'+(t.next?' Następna powtórka '+fmtDay(t.next)+'.':'')+'</p>')+
+  '<div class="row">'+(todo?'<button class="btn" data-s="'+si+'" data-sm="due">'+(seen?'Powtórka na dziś':'Zacznij naukę')+' · '+todo+' '+plK(todo)+'</button>':'')+'<button class="btn ghost" data-s="'+si+'" data-sm="free">Wszystkie karty</button></div></div>'}
+function study(deck,mode,list){
  show(brand(deck)+'<p class="sub">Wczytywanie kart…</p>');
- postJ({type:"load",name:ls("name"),pin:ls("pin"),deck:deck}).then(function(d){
+ var o={type:"load",name:ls("name"),pin:ls("pin"),deck:list?list[0]:deck};if(list)o.decks=list;
+ postJ(o).then(function(d){
   if(!d.ok){if(d.relogin)logout(d.error);else{toast(d.error||"Błąd",1);home()}return}
   // Kolejność losowa: zaległe powtórki i losowo wybrane nowe karty (do limitu sesji), wymieszane razem
   var due=d.cards.filter(function(c){return c.box>0&&(!c.next||c.next<=d.today)});

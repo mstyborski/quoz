@@ -46,6 +46,7 @@ if [[ "${1:-}" == qquiz ]]; then   # Q Quiz (v2): serwer na porcie 8796 i testy 
   python3 tests/e2e_security.py http://localhost:8796 http://localhost:$PORT || FAIL=1
   node tests/supabase/obciazenie_qquiz.js http://localhost:8796 || FAIL=1
   node tests/supabase/qquiz_arkusz_test.js http://localhost:8796 || FAIL=1
+  node tests/supabase/qquiz_podkategorie_test.js http://localhost:8796 || FAIL=1
   exit $FAIL
 fi
 if [[ "${1:-}" == moduly ]]; then   # Q Impo, Q Pytania, Q Fiszki: serwery na portach 8797–8799, testy e2e i arkusz ↔ baza

@@ -19,7 +19,7 @@ Talie w panelu (od 2026-12-10, serwer Supabase): dodawanie, edycja, włączanie,
 
 ## Arkusz
 
-**Karty**: Talia | Przód | Tył | Podpowiedź | Aktywne (TAK/NIE) | Id. Id nadaje skrypt; poprawianie treści karty nie kasuje postępów, usunięcie Id tak.
+**Karty**: Talia | Przód | Tył | Podpowiedź | Aktywne (TAK/NIE) | Id. Id nadaje skrypt; poprawianie treści karty nie kasuje postępów, usunięcie Id tak. Talie nazwane „Przedmiot / część” (np. „Analiza matematyczna 3 / W8”) uczestnik widzi jako jeden blok przedmiotu z przełącznikami części; wybór części zapamiętuje urządzenie.
 Wzory: `$…$` w tekście, `$$…$$` jako wzór wyświetlany (KaTeX). Nowa linia w komórce (Ctrl+Enter) jest zachowana.
 
 **Grupy**: Grupa | Kod zaproszenia | Talie (puste = wszystkie; oddziel średnikiem) | Aktywna.

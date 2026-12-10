@@ -176,7 +176,8 @@ select.ain{cursor:pointer}
 .asave.on{transform:none}.asave span{margin-right:auto;font-size:16px}
 .asave .btn{font-size:16px;padding:11px 18px}
 .btn:disabled{opacity:.45;cursor:default}
-.abar{display:grid;grid-template-columns:minmax(180px,260px) minmax(150px,200px) 1fr auto;gap:10px;align-items:center}
+.abar{display:grid;grid-template-columns:minmax(180px,260px) minmax(150px,200px) 1fr auto;gap:10px;align-items:center}.abar:has(#fsub){grid-template-columns:minmax(180px,260px) minmax(130px,180px) minmax(150px,200px) 1fr auto}
+.asubs{display:flex;flex-wrap:wrap;gap:6px}.asubs .chip{border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:15px;padding:6px 12px;cursor:pointer;min-height:36px}.asubs .chip.on{background:var(--btn);color:var(--btntext);border-color:var(--btn)}.asubs .chip small{opacity:.7;margin-left:2px}.asubh{display:block;font-size:13px;color:var(--muted);margin-top:4px}
 .ainfo{font-size:15px;margin:12px 0 0}
 #qlist{margin-top:14px;display:grid;gap:8px}
 .qrow{display:grid;grid-template-columns:auto 54px 1fr auto;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 12px 12px 14px}
@@ -264,7 +265,7 @@ details.acard>summary small{color:var(--muted);font-size:13px}details.acard>summ
 .ahead h1.big{font-size:22px}.ahead .asub{display:block;font-size:16px}
 .host.withqr .wrap{padding-right:14px}.host .corner{display:none}
 .hostbar .hint{display:none}.hostbar .sec{display:none}.hostbar .menu .msec{display:block}.hostbar .menu{right:0;left:auto}}
-@media(max-width:720px){.abar{grid-template-columns:1fr 1fr}.abar #fq{grid-column:1/-1}.qrow{grid-template-columns:auto 1fr;}.qpos{display:none}.qact2{grid-column:1/-1;justify-content:flex-end}.aform{grid-template-columns:1fr}.agrid{grid-template-columns:1fr}}
+@media(max-width:720px){.abar,.abar:has(#fsub){grid-template-columns:1fr 1fr}.abar:has(#fsub) #fcat{grid-column:1/-1}.abar #fq{grid-column:1/-1}.qrow{grid-template-columns:auto 1fr;}.qpos{display:none}.qact2{grid-column:1/-1;justify-content:flex-end}.aform{grid-template-columns:1fr}.agrid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
 <script src="../quoz-swieta.js"></script><script src="../quoz-japonia.js"></script>
@@ -623,18 +624,18 @@ function gpPage(){
 /* ---------- Panel prowadzącego (#admin): ustawienia i pytania ---------- */
 function adminPage(){
  document.body.className="admin";
- var D=null,pin=ls("pin"),tab=hash==="admin/glosowanie"?"p":hash==="admin/podrecznik"?"m":hash==="admin/ruch"?"r":hash==="admin/prowadzenie"?"run":(ls("admtab")||"run"),dirty={},own={},F={cat:"",q:"",st:"all"},busy=false;
+ var D=null,pin=ls("pin"),tab=hash==="admin/glosowanie"?"p":hash==="admin/podrecznik"?"m":hash==="admin/ruch"?"r":hash==="admin/prowadzenie"?"run":(ls("admtab")||"run"),dirty={},own={},F={cat:"",sub:"",q:"",st:"all"},busy=false;
  function api(o){o.type="admin";o.pin=pin;return postJ(o)}
  function toast(t,bad){var e=document.getElementById("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.className="toast"+(bad?" bad":"");e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0},bad?6000:2500)}
  function login(msg){show('<div class="alogin">'+QMARK.replace('amark','amark big')+'<div><p class="eyebrow">'+QT+'</p><h1 class="big">Panel prowadzącego</h1></div></div><div class="acard" style="max-width:420px;margin-top:24px"><label class="alab" for="apin">PIN prowadzącego</label><input class="ain" id="apin" type="password" inputmode="numeric" autocomplete="current-password" value=""><button class="btn" id="ago" style="margin-top:14px;width:100%">Zaloguj</button>'+(msg?'<p class="bad" style="margin:12px 0 0">'+esc(msg)+'</p>':'')+'</div>');
   var i=document.getElementById("apin");i.focus();function go(){pin=i.value.trim();if(!pin)return;load(true)}document.getElementById("ago").onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
  function load(fromLogin){if(!D)show('<p class="sub">Ładowanie panelu…</p>');api({op:"load"}).then(function(d){if(!d.ok){if(d.error==="pin"){ls("pin","");login(fromLogin?"Nieprawidłowy PIN.":"")}else login(d.error);return}ls("pin",pin);take(d);draw()}).catch(function(){if(D)toast("Brak połączenia z serwerem.",1);else login("Brak połączenia z serwerem. Spróbuj ponownie.")})}
  function take(d){D=d;dirty={};if(window.QSwieta&&"swieta" in d)QSwieta.set(!!d.swieta);if(String(setting("Tryb gry")).indexOf("Głosowanie")===0)d.title=PT;own={};applyPal(setting("Paleta kolorów"));if(d.title){QT=d.title;QS=d.sub||""}}
- // Eksport pytań lub tematów w układzie kolumn kart Pytania (A–O) i Ankiety (A–J): plik XLSX lub CSV (do ponownego wczytania
+ // Eksport pytań lub tematów w układzie kolumn kart Pytania (A–P) i Ankiety (A–J): plik XLSX lub CSV (do ponownego wczytania
  // przyciskiem „Wczytaj z pliku”) albo kopia do schowka wklejana do nowego arkusza Google (sheets.new). Bez udziału serwera.
- var QH=["Kategoria","Pytanie","A","B","C","D","Poprawna","Aktywne","Typ (Tekst / Zdjęcie / Muzyka)","Źródło","Podpis","Rodzaj odpowiedzi (A–D / Prawda/Fałsz / Liczba)","Wyjaśnienie po odpowiedzi","Wartość poprawna (Liczba)","Tolerancja (Liczba)"],
+ var QH=["Kategoria","Pytanie","A","B","C","D","Poprawna","Aktywne","Typ (Tekst / Zdjęcie / Muzyka)","Źródło","Podpis","Rodzaj odpowiedzi (A–D / Prawda/Fałsz / Liczba)","Wyjaśnienie po odpowiedzi","Wartość poprawna (Liczba)","Tolerancja (Liczba)","Podkategoria (np. wykład)"],
   PHD=["Zestaw","Rodzaj (Głosowanie / Głosowanie jawne / Opinia)","Temat","Opcja 1","Opcja 2","Opcja 3","Opcja 4","Opcja 5","Opcja 6","Aktywne"];
- function expRows(k,only){var isQ=k==="q",n=isQ?15:10,list=isQ?(only?visible():D.questions):(only?pvisible():D.topics);
+ function expRows(k,only){var isQ=k==="q",n=isQ?16:10,list=isQ?(only?visible():D.questions):(only?pvisible():D.topics);
   return[isQ?QH:PHD].concat(list.map(function(x){var v=x.v.slice(0,n);while(v.length<n)v.push("");return v.map(function(c){return c===null||c===undefined?"":String(c)})}))}
  function expName(k,only){var d=new Date(),z=function(x){return(x<10?"0":"")+x},t=d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate());
   var f=k==="q"?(only&&F.cat?F.cat:"pytania"):(only&&PF.set?PF.set:"tematy");return("Q Quiz – "+f+" "+t).replace(/[\\\/:*?"<>|]/g,"-")}
@@ -648,19 +649,19 @@ function adminPage(){
   var o=document.createElement("div");o.className="aover";
   o.innerHTML='<div class="amodal" role="dialog" aria-label="Eksport"><div class="ahead" style="margin:0 0 10px"><h2>Eksport '+(isQ?"pytań":"tematów")+'</h2><button class="ib" id="xx" title="Zamknij">✕</button></div>'+
    (vis<all?'<div class="akinds" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><label class="akind"><input type="radio" name="xs" value="all" checked><span><b>Cała lista</b><small>'+all+' '+what+'</small></span></label><label class="akind"><input type="radio" name="xs" value="vis"><span><b>Tylko wyświetlone</b><small>'+vis+' '+what+' (bieżący filtr)</small></span></label></div>':'<p class="sub" style="font-size:15px;margin:0 0 12px">Cała lista: '+all+' '+what+'.</p>')+
-   '<p class="sub" style="font-size:15px;margin:0 0 14px">Kolumny są takie jak w karcie '+(isQ?"Pytania (A–O)":"Ankiety (A–J)")+' arkusza quizu, więc plik można poprawić i wczytać z powrotem przyciskiem „Wczytaj z pliku”.</p>'+
+   '<p class="sub" style="font-size:15px;margin:0 0 14px">Kolumny są takie jak w karcie '+(isQ?"Pytania (A–P)":"Ankiety (A–J)")+' arkusza quizu, więc plik można poprawić i wczytać z powrotem przyciskiem „Wczytaj z pliku”.</p>'+
    '<div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn" id="xg">Kopiuj do nowego arkusza Google</button><button class="btn ghost" id="xx1">Pobierz XLSX</button><button class="btn ghost" id="xc">Pobierz CSV</button></div><div id="xmsg"></div></div>';
   document.body.appendChild(o);
   function only(){var r=o.querySelector('input[name=xs]:checked');return!!r&&r.value==="vis"}
   function close(){o.remove()}o.onclick=function(e){if(e.target===o)close()};document.getElementById("xx").onclick=close;
   document.getElementById("xx1").onclick=function(){var rows=expRows(k,only()),nm=expName(k,only());xlsxLib().then(function(X){var wb=X.utils.book_new(),ws=X.utils.aoa_to_sheet(rows);
-   ws["!cols"]=(isQ?[22,50,18,18,18,18,9,8,12,22,22,16,40,12,10]:[22,18,50,16,16,16,16,16,16,8]).map(function(w){return{wch:w}});X.utils.book_append_sheet(wb,ws,isQ?"Pytania":"Ankiety");X.writeFile(wb,nm+".xlsx");toast("Plik XLSX pobrany.");close()})
+   ws["!cols"]=(isQ?[22,50,18,18,18,18,9,8,12,22,22,16,40,12,10,14]:[22,18,50,16,16,16,16,16,16,8]).map(function(w){return{wch:w}});X.utils.book_append_sheet(wb,ws,isQ?"Pytania":"Ankiety");X.writeFile(wb,nm+".xlsx");toast("Plik XLSX pobrany.");close()})
    .catch(function(){toast("Nie udało się wczytać biblioteki do plików Excel. Pobierz plik CSV.",1)})};
   document.getElementById("xc").onclick=function(){var rows=expRows(k,only());dl(new Blob(["﻿"+rows.map(function(r){return r.map(csvCell).join(";")}).join("\r\n")],{type:"text/csv;charset=utf-8"}),expName(k,only())+".csv");toast("Plik CSV pobrany.");close()};
   document.getElementById("xg").onclick=function(){var rows=expRows(k,only()),tsv=rows.map(function(r){return r.map(tsvCell).join("\t")}).join("\n");
    function done(ok){var w=ok?window.open("https://sheets.new","_blank"):null;document.getElementById("xmsg").innerHTML=ok?'<div class="msg" style="font-size:16px"><b>Skopiowano: '+(rows.length-1)+'.</b> W nowej karcie otwiera się pusty arkusz Google. Kliknij komórkę A1 i wklej (Ctrl+V, na Macu Cmd+V). '+(w?'':'Jeśli karta się nie otworzyła, wejdź na <a href="https://sheets.new" target="_blank" style="color:var(--accent)">sheets.new</a>.')+'</div>':'<div class="msg" style="font-size:16px"><span class="bad">Przeglądarka nie pozwoliła skopiować danych.</span> Pobierz plik XLSX i otwórz go w Arkuszach Google (Plik → Importuj).</div>'}
    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tsv).then(function(){done(1)},function(){done(0)});else done(0)}}
- // Wczytanie pytań lub tematów z pliku XLSX/CSV (kolumny jak w kartach Pytania A–O i Ankiety A–J; wiersz nagłówków jest pomijany).
+ // Wczytanie pytań lub tematów z pliku XLSX/CSV (kolumny jak w kartach Pytania A–P i Ankiety A–J; wiersz nagłówków jest pomijany).
  function xlsxLib(){return window.XLSX?Promise.resolve(window.XLSX):new Promise(function(ok,no){var sc=document.createElement("script");sc.src="../vendor/xlsx.full.min.js";sc.onload=function(){window.XLSX?ok(window.XLSX):no()};sc.onerror=no;document.head.appendChild(sc)})}
  function fileImport(k){var isQ=k==="q",inp=document.createElement("input");inp.type="file";inp.accept=".xlsx,.xls,.ods,.csv";inp.style.display="none";document.body.appendChild(inp);
   inp.onchange=function(){var f=inp.files&&inp.files[0];inp.remove();if(!f)return;
@@ -668,7 +669,7 @@ function adminPage(){
     var rows=X.utils.sheet_to_json(ws,{header:1,raw:false,defval:""}).filter(function(r){return r.some(function(x){return String(x).trim()!==""})});
     var head=rows.length&&/^(pytanie|temat)$/i.test(String(rows[0][isQ?1:2]).trim()),n=rows.length-(head?1:0);
     if(n<1){toast("W pliku nie ma "+(isQ?"pytań.":"tematów."),1);return}
-    var o=document.createElement("div");o.className="aover";o.innerHTML='<div class="amodal"><h2>Wczytaj z pliku</h2><p class="sub" style="font-size:16px">„'+esc(f.name)+'”: '+n+' '+(isQ?(n===1?"pytanie":"pytań (wierszy)"):(n===1?"temat":"tematów (wierszy)"))+'. Kolumny jak w karcie '+(isQ?"Pytania (A–O)":"Ankiety (A–J)")+'.</p><p class="row" style="gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="imA">Dopisz na końcu listy</button><button class="btn ghost" id="imR">Zastąp całą listę</button><button class="btn ghost" id="imC">Anuluj</button></p></div>';
+    var o=document.createElement("div");o.className="aover";o.innerHTML='<div class="amodal"><h2>Wczytaj z pliku</h2><p class="sub" style="font-size:16px">„'+esc(f.name)+'”: '+n+' '+(isQ?plPyt(n):(n===1?"temat":(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?"tematy":"tematów"))+'. Kolumny jak w karcie '+(isQ?"Pytania (A–P)":"Ankiety (A–J)")+'.</p><p class="row" style="gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="imA">Dopisz na końcu listy</button><button class="btn ghost" id="imR">Zastąp całą listę</button><button class="btn ghost" id="imC">Anuluj</button></p></div>';
     document.body.appendChild(o);function go(mode){if(mode==="replace"&&!confirm("Zastąpić wszystkie "+(isQ?"pytania":"tematy")+" na liście treścią pliku? Obecnej listy nie da się przywrócić z panelu."))return;o.remove();
      run({op:isQ?"qimport":"pimport",rows:rows,mode:mode},"Wczytano: "+n+".")}
     document.getElementById("imA").onclick=function(){go("append")};document.getElementById("imR").onclick=function(){go("replace")};document.getElementById("imC").onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()}})})
@@ -681,7 +682,7 @@ function adminPage(){
  function setting(l){var r=null;D.settings.forEach(function(o){if(o.label===l)r=o});return r?r.value:""}
  function head(){var g=D.game,live=setting("Tryb gry")==="Na żywo";
   return '<div class="ahead"><div class="abrand">'+QMARK+'<div><p class="eyebrow">Panel prowadzącego</p><h1 class="big">'+esc(QT)+(QS?' <span class="asub">· '+esc(QS)+'</span>':'')+'</h1></div></div><div class="alinks"><a class="btn ghost" href="'+(String(setting("Tryb gry")).indexOf("Głosowanie")===0?esc(pollUrl())+'#tv':'#tv')+'" target="_blank">Ekran dla sali ↗</a><a class="btn ghost" href="'+esc(pageUrl())+'" target="_blank">Strona uczestnika ↗</a><button class="btn ghost" id="arf" title="Pobierz aktualny stan z arkusza">Odśwież</button><button class="btn ghost" id="aout">Wyloguj</button></div></div>'+
-  '<div class="astat"><span class="chip">Tryb: <b>'+esc(setting("Tryb gry"))+'</b></span>'+(setting("Tryb gry").indexOf("Głosowanie")===0?'<span class="chip">Sesja: <b>'+({lobby:"strona startowa",topic:"temat "+((D.pgame||{}).i+1)+" z "+(D.pgame||{}).n,end:"zakończona"}[(D.pgame||{}).phase]||"")+'</b></span><span class="chip">Zestaw: <b>'+esc(setting("Zestaw głosowań i opinii")||"Wszystkie")+'</b></span>':'<span class="chip">Kategoria: <b>'+esc(setting("Kategoria do gry"))+'</b></span><span class="chip">Do gry trafi: <b>'+D.use.length+'</b> '+plPyt(D.use.length)+'</span>')+'</div>'+
+  '<div class="astat"><span class="chip">Tryb: <b>'+esc(setting("Tryb gry"))+'</b></span>'+(setting("Tryb gry").indexOf("Głosowanie")===0?'<span class="chip">Sesja: <b>'+({lobby:"strona startowa",topic:"temat "+((D.pgame||{}).i+1)+" z "+(D.pgame||{}).n,end:"zakończona"}[(D.pgame||{}).phase]||"")+'</b></span><span class="chip">Zestaw: <b>'+esc(setting("Zestaw głosowań i opinii")||"Wszystkie")+'</b></span>':'<span class="chip">Kategoria: <b>'+esc(setting("Kategoria do gry"))+(subPick(setting(SUBL)).length?' · '+esc(subPick(setting(SUBL)).join(", ")):'')+'</b></span><span class="chip">Do gry trafi: <b>'+D.use.length+'</b> '+plPyt(D.use.length)+'</span>')+'</div>'+
   '<div class="atabs"><button class="atab run'+(tab==="run"?" on":"")+'" data-t="run">▶ Prowadzenie</button><button class="atab'+(tab==="set"?" on":"")+'" data-t="set">Ustawienia</button><button class="atab'+(tab==="q"?" on":"")+'" data-t="q">Pytania ('+D.questions.length+')</button><button class="atab'+(tab==="p"?" on":"")+'" data-t="p">Głosowania i opinie ('+(D.topics||[]).length+')</button><button class="atab'+(tab==="m"?" on":"")+'" data-t="m">Podręcznik</button><button class="atab'+(tab==="r"?" on":"")+'" data-t="r">Ruch</button><a class="atab lk" href="#historia" target="_blank">Historia głosowań ↗</a></div>'}
  function draw(){document.body.classList.toggle("manual",tab==="m");var h=head()+(tab==="run"?runHtml():tab==="set"?settingsHtml():tab==="p"?topicsHtml():tab==="m"?manualHtml():tab==="r"?trafficHtml():questionsHtml());show(h);wire();if(tab==="q")tex(document.getElementById("qlist"))}
  /* --- Prowadzenie: sterowanie grą lub głosowaniem z panelu (także z telefonu jako pilot) --- */
@@ -743,8 +744,14 @@ function adminPage(){
  /* tryb dowolny nazywa się teraz „Wyzwanie”; etykiety w arkuszu zostają, zmienia się tylko wyświetlana nazwa */
  function dispLabel(l){return String(l).replace(/^Tryb dowolny: /,"Wyzwanie: ").replace(" (tryb dowolny)"," (wyzwanie)")}
  function dtIn(v){return v?v.replace(" ","T"):""}
+ var SUBL="Podkategorie do gry";
+ /* wybór podkategorii: pole ukryte z listą po przecinku i przełączniki podkategorii z bieżącej kategorii */
+ function subsCtl(o,id,v){var so=subsOf(cur("Kategoria do gry")),sel=subPick(v),all=so.list.slice();sel.forEach(function(x){if(all.indexOf(x)<0)all.push(x)});
+  if(!all.length)return'<input type="hidden" id="'+id+'" value="'+esc(v)+'"><span class="aval" style="font-size:15px">Pytania tej kategorii nie mają podkategorii (kolumna P).</span>';
+  return'<input type="hidden" id="'+id+'" value="'+esc(v)+'"><div class="asubs" data-for="'+id+'">'+all.map(function(x){return'<button type="button" class="chip'+(sel.indexOf(x)>=0?" on":"")+'" data-sub="'+esc(x)+'" aria-pressed="'+(sel.indexOf(x)>=0)+'">'+esc(x)+(so.n[x]?' <small>'+so.n[x]+'</small>':'')+'</button>'}).join("")+'</div><small class="asubh">'+(sel.length?'Do gry trafią tylko zaznaczone.':'Nic nie zaznaczono: do gry trafią wszystkie podkategorie.')+'</small>'}
  function ctl(o,id){var v=dirty.hasOwnProperty(o.label)?dirty[o.label]:o.value;
   if(/^(Nazwa quizu|Podtytuł)/.test(o.label)&&o.opts&&!o.strict)return'<input class="ain" id="'+id+'" list="'+id+'l" value="'+esc(v)+'"><datalist id="'+id+'l">'+o.opts.map(function(x){return'<option value="'+esc(x)+'">'}).join("")+'</datalist>';if(o.label==="Zestaw głosowań i opinii"&&!o.readonly)o={label:o.label,value:o.value,row:o.row,strict:true,opts:["Wszystkie"].concat(psets())};
+  if(o.label===SUBL)return subsCtl(o,id,v);
   if(o.readonly)return /^https?:/.test(v)?'<a class="aval" href="'+esc(v)+'" target="_blank">'+esc(v)+'</a>':'<span class="aval">'+esc(v)+'</span>';
   if(o.kind==="datetime")return '<input class="ain" type="datetime-local" id="'+id+'" value="'+esc(dtIn(v))+'">';
   if(o.opts&&o.strict){var op=o.opts.slice();if(op.indexOf(v)<0)op.unshift(v);return '<select class="ain" id="'+id+'">'+op.map(function(x){return'<option'+(x===v?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select>'}
@@ -791,7 +798,7 @@ function adminPage(){
   return '<div class="acard aseason"><h3 class="asec">🎄 Motyw świąteczny całego QUOZ</h3><p class="sub" style="margin:0 0 12px;font-size:15px">Zimowa wioska z Mikołajem, choinka, girlanda i delikatny śnieg we wszystkich modułach. Uczestnicy bez własnej skórki dostają paletę czerwieni i zieleni; każdy może wyłączyć ozdoby w „Mój wygląd”. Zmiana dociera do telefonów w ciągu ok. 30 minut (od razu po ponownym otwarciu strony na tym urządzeniu). Działa od listopada do stycznia.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="chip">Teraz: <b>'+(on?"włączony":"wyłączony")+'</b></span><button class="btn'+(on?" ghost":"")+'" id="xmas">'+(on?"Wyłącz motyw":"Włącz motyw")+'</button><a class="btn ghost" href="../?swieta=1" target="_blank">Podgląd ↗</a></div>'+(pv?'<p class="sub" style="font-size:14px">Ta karta jest otwarta z podglądem (?swieta=…) i pokazuje go niezależnie od ustawienia.</p>':'')+'</div>'}
  /* Ustawienia według trybu gry: najważniejsze pola na górze, sekcje innego trybu zwinięte (rozwijane jednym kliknięciem) */
  var KEYS=[],SO={};
- function keysNow(){return cur("Tryb gry").indexOf("Głosowanie")===0?["Tryb gry","Zestaw głosowań i opinii","Nazwa quizu","Podtytuł (np. nazwa wydarzenia)"]:["Tryb gry","Kategoria do gry","Liczba pytań w quizie","Czas na pytanie (s)","Nazwa quizu","Podtytuł (np. nazwa wydarzenia)"]}
+ function keysNow(){return cur("Tryb gry").indexOf("Głosowanie")===0?["Tryb gry","Zestaw głosowań i opinii","Nazwa quizu","Podtytuł (np. nazwa wydarzenia)"]:["Tryb gry","Kategoria do gry",SUBL,"Liczba pytań w quizie","Czas na pytanie (s)","Nazwa quizu","Podtytuł (np. nazwa wydarzenia)"]}
  function cur(l){return dirty.hasOwnProperty(l)?dirty[l]:setting(l)}
  function secOff(name){var m=cur("Tryb gry"),live=m==="Na żywo",free=m==="Wyzwanie",poll=m.indexOf("Głosowanie")===0,n=String(name).toUpperCase();
   if(n.indexOf("DRUŻYNY")>=0)return live?"":"dotyczy gry na żywo";
@@ -815,7 +822,8 @@ function adminPage(){
   h+='<div class="asave'+(n?" on":"")+'"><span>'+(n?'Niezapisane zmiany: <b>'+n+'</b>':'Wszystkie zmiany zapisane')+'</span><button class="btn ghost" id="sdrop"'+(n?"":" disabled")+'>Odrzuć</button><button class="btn" id="ssave"'+(n?"":" disabled")+'>Zapisz zmiany</button></div>';
   return h}
  function onField(o,el){var v=el.value;if(o.kind==="datetime")v=v?v.replace("T"," ").slice(0,16):"";if(o.label==="Paleta kolorów")applyPal(v);if(v===o.value)delete dirty[o.label];else dirty[o.label]=v;
-  if(o.label==="Tryb gry"||o.label==="Grand Prix"){var y=window.scrollY;draw();window.scrollTo(0,y);return}
+  if(o.label==="Kategoria do gry"&&subPick(cur(SUBL)).length){if(setting(SUBL)==="")delete dirty[SUBL];else dirty[SUBL]=""}
+  if(o.label==="Tryb gry"||o.label==="Grand Prix"||o.label==="Kategoria do gry"||o.label===SUBL){var y=window.scrollY;draw();window.scrollTo(0,y);return}
   var f=el.closest(".afield");if(f)f.classList.toggle("chg",dirty.hasOwnProperty(o.label));var n=Object.keys(dirty).length,b=document.querySelector(".asave");
   if(b){b.classList.toggle("on",!!n);b.querySelector("span").innerHTML=n?'Niezapisane zmiany: <b>'+n+'</b>':'Wszystkie zmiany zapisane';document.getElementById("ssave").disabled=!n;document.getElementById("sdrop").disabled=!n}}
  function saveSettings(){var ch=Object.keys(dirty).map(function(l){return{label:l,value:dirty[l]}});if(!ch.length)return;
@@ -823,30 +831,35 @@ function adminPage(){
   run({op:"set",changes:ch},"Ustawienia zapisane.").then(function(ok){if(ok&&np!==undefined){pin=np;ls("pin",np)}})}
  /* --- pytania --- */
  function cats(){var c=D.categories.slice();D.questions.forEach(function(q){if(q.v[0]&&c.indexOf(q.v[0])<0)c.push(q.v[0])});return c}
- function visible(){var s=F.q.toLowerCase();return D.questions.filter(function(q){if(F.cat&&q.v[0]!==F.cat)return false;if(F.st==="on"&&q.v[7]!=="TAK")return false;if(F.st==="off"&&q.v[7]==="TAK")return false;if(F.st==="game"&&D.use.indexOf(q.row)<0)return false;if(s&&q.v.slice(1,6).concat(q.v[9],q.v[12]).join(" ").toLowerCase().indexOf(s)<0)return false;return true})}
+ /* podkategorie (kolumna P, np. W8, W9) w kategorii cat (pusta lub „Wszystkie” = we wszystkich), w kolejności naturalnej */
+ function subsOf(cat){var a=[],n={};D.questions.forEach(function(q){var s=String(q.v[15]||"").trim();if(!s||(cat&&cat!=="Wszystkie"&&q.v[0]!==cat))return;if(a.indexOf(s)<0)a.push(s);n[s]=(n[s]||0)+1});
+  a.sort(function(x,y){return x.localeCompare(y,"pl",{numeric:true})});return{list:a,n:n}}
+ function subPick(v){return String(v||"").split(/[,;\n]/).map(function(x){return x.trim()}).filter(function(x){return x})}
+ function visible(){var s=F.q.toLowerCase();return D.questions.filter(function(q){if(F.cat&&q.v[0]!==F.cat)return false;if(F.sub&&String(q.v[15]||"")!==F.sub)return false;if(F.st==="on"&&q.v[7]!=="TAK")return false;if(F.st==="off"&&q.v[7]==="TAK")return false;if(F.st==="game"&&D.use.indexOf(q.row)<0)return false;if(s&&q.v.slice(1,6).concat(q.v[9],q.v[12]).join(" ").toLowerCase().indexOf(s)<0)return false;return true})}
  var TI={"Zdjęcie":"🖼","Muzyka":"🎵"};
  function kindOf(x){x=String(x||"").toLowerCase();return x.indexOf("prawda")>=0?"tf":x.indexOf("liczb")>=0?"num":"choice"}
  function qAns(v){var k=kindOf(v[11]),c="ABCD".indexOf(v[6]);if(k==="num")return'<span class="good">= '+esc(isFinite(parseN(v[13]))?fmtN(parseN(v[13])):v[13])+(v[14]!==""&&+v[14]?' ± '+esc(fmtN(parseN(v[14]))):'')+'</span>';
   if(k==="tf")return'<span class="good">'+(c===1?"✗ Fałsz":"✓ Prawda")+'</span>';return[2,3,4,5].map(function(j){return'<span class="'+(j-2===c?"good":"")+'"><b>'+LET[j-2]+'.</b> '+esc(v[j])+'</span>'}).join("")}
  function questionsHtml(){var cs=cats(),cnt={},vis=visible();D.questions.forEach(function(q){cnt[q.v[0]]=(cnt[q.v[0]]||0)+1});
-  var h='<div class="abar"><select class="ain" id="fcat"><option value="">Wszystkie kategorie ('+D.questions.length+')</option>'+cs.map(function(c){return'<option value="'+esc(c)+'"'+(F.cat===c?" selected":"")+'>'+esc(c)+' ('+(cnt[c]||0)+')</option>'}).join("")+'</select>'+
+  var h='<div class="abar"><select class="ain" id="fcat"><option value="">Wszystkie kategorie ('+D.questions.length+')</option>'+cs.map(function(c){return'<option value="'+esc(c)+'"'+(F.cat===c?" selected":"")+'>'+esc(c)+' ('+(cnt[c]||0)+')</option>'}).join("")+'</select>'+(function(){var so=subsOf(F.cat);if(!so.list.length)return"";return'<select class="ain" id="fsub"><option value="">Wszystkie podkategorie</option>'+so.list.map(function(x){return'<option value="'+esc(x)+'"'+(F.sub===x?" selected":"")+'>'+esc(x)+' ('+so.n[x]+')</option>'}).join("")+'</select>'})()+
    '<select class="ain" id="fst"><option value="all">Wszystkie</option><option value="on"'+(F.st==="on"?" selected":"")+'>Tylko aktywne</option><option value="off"'+(F.st==="off"?" selected":"")+'>Tylko nieaktywne</option><option value="game"'+(F.st==="game"?" selected":"")+'>Tylko w bieżącej grze</option></select>'+
-   '<input class="ain" id="fq" type="search" placeholder="Szukaj w treści i odpowiedziach" value="'+esc(F.q)+'"><span class="row" style="gap:8px"><button class="btn ghost" id="qexp" title="Pobierz pytania jako XLSX lub CSV albo skopiuj je do nowego arkusza Google">Eksport</button>'+(D.imp?'<button class="btn ghost" id="qimp" title="Plik XLSX lub CSV w układzie kolumn karty Pytania (A–O)">Wczytaj z pliku</button>':'')+'<button class="btn" id="qnew">+ Nowe pytanie</button></span></div>';
-  h+='<p class="sub ainfo">Do gry trafia <b>'+D.use.length+'</b> aktywnych pytań z kategorii „'+esc(setting("Kategoria do gry"))+'”'+(D.random?' (w losowej kolejności, numery „w grze” są poglądowe)':', w kolejności z listy')+'. Numer w zielonym kółku to pozycja pytania w quizie.'+(D.game.active?' <span class="bad">Trwa gra na żywo: usuwanie i zmiana kolejności są zablokowane, a zmiana treści bieżącego pytania będzie od razu widoczna.</span>':'')+'</p>';
+   '<input class="ain" id="fq" type="search" placeholder="Szukaj w treści i odpowiedziach" value="'+esc(F.q)+'"><span class="row" style="gap:8px"><button class="btn ghost" id="qexp" title="Pobierz pytania jako XLSX lub CSV albo skopiuj je do nowego arkusza Google">Eksport</button>'+(D.imp?'<button class="btn ghost" id="qimp" title="Plik XLSX lub CSV w układzie kolumn karty Pytania (A–P)">Wczytaj z pliku</button>':'')+'<button class="btn" id="qnew">+ Nowe pytanie</button></span></div>';
+  h+='<p class="sub ainfo">Do gry trafia <b>'+D.use.length+'</b> aktywnych pytań z kategorii „'+esc(setting("Kategoria do gry"))+'”'+(subPick(setting(SUBL)).length?', podkategorie: '+esc(subPick(setting(SUBL)).join(", ")):'')+(D.random?' (w losowej kolejności, numery „w grze” są poglądowe)':', w kolejności z listy')+'. Numer w zielonym kółku to pozycja pytania w quizie.'+(D.game.active?' <span class="bad">Trwa gra na żywo: usuwanie i zmiana kolejności są zablokowane, a zmiana treści bieżącego pytania będzie od razu widoczna.</span>':'')+'</p>';
   if(vis.length&&vis.length<D.questions.length)h+='<p class="sub ainfo">Wyświetlono '+vis.length+' z '+D.questions.length+'. Strzałki przesuwają pytanie względem sąsiednich pytań na tej liście.</p>';
   h+='<div id="qlist">'+(vis.length?vis.map(function(q,k){var v=q.v,on=v[7]==="TAK",gi=D.use.indexOf(q.row),c="ABCD".indexOf(v[6]);
    return '<div class="qrow'+(on?"":" off")+'" data-r="'+q.row+'"><label class="sw" title="'+(on?"Aktywne: kliknij, aby wyłączyć":"Nieaktywne: kliknij, aby włączyć")+'"><input type="checkbox" class="qact"'+(on?" checked":"")+'><span></span></label>'+
     '<div class="qpos">'+(gi>=0?'<span class="ing" title="Pozycja w quizie">'+(gi+1)+'</span>':'')+'<small>w. '+q.row+'</small></div>'+
-    '<div class="qbody" title="Kliknij, aby edytować"><div class="qmeta"><span class="qcat">'+esc(v[0])+'</span>'+(kindOf(v[11])!=="choice"?'<span class="qkind">'+esc(kindOf(v[11])==="tf"?"Prawda/Fałsz":"Liczba")+'</span>':'')+(TI[v[8]]?'<span>'+TI[v[8]]+' '+esc(v[8])+(v[9]?': '+esc(v[9]):'')+'</span>':'')+'</div><div class="qtext">'+esc(v[1])+'</div><div class="qans">'+qAns(v)+'</div>'+(v[12]?'<div class="qexp">Wyjaśnienie: '+esc(v[12])+'</div>':'')+'</div>'+
+    '<div class="qbody" title="Kliknij, aby edytować"><div class="qmeta"><span class="qcat">'+esc(v[0])+(v[15]?' · '+esc(v[15]):'')+'</span>'+(kindOf(v[11])!=="choice"?'<span class="qkind">'+esc(kindOf(v[11])==="tf"?"Prawda/Fałsz":"Liczba")+'</span>':'')+(TI[v[8]]?'<span>'+TI[v[8]]+' '+esc(v[8])+(v[9]?': '+esc(v[9]):'')+'</span>':'')+'</div><div class="qtext">'+esc(v[1])+'</div><div class="qans">'+qAns(v)+'</div>'+(v[12]?'<div class="qexp">Wyjaśnienie: '+esc(v[12])+'</div>':'')+'</div>'+
     '<div class="qact2"><button class="ib" data-a="up" title="W górę"'+(k===0?" disabled":"")+'>↑</button><button class="ib" data-a="down" title="W dół"'+(k===vis.length-1?" disabled":"")+'>↓</button><button class="ib" data-a="ins" title="Nowe pytanie pod tym">＋</button><button class="ib" data-a="del" title="Usuń pytanie">✕</button></div></div>'}).join(""):'<div class="msg">Brak pytań spełniających kryteria.</div>')+'</div>';
   return h}
  function byRow(r){var x=null;D.questions.forEach(function(q){if(q.row===r)x=q});return x}
  // Pytanie z gry: w Apps Script id = numer wiersza, na serwerze z bazą pytanie ma stałe id (pole id w op load).
  function byQid(id){var x=null;D.questions.forEach(function(q){if(q.id!==undefined?q.id===id:q.row===id)x=q});return x}
- function editor(q,after){var v=q?q.v.slice():[F.cat||setting("Kategoria do gry")!=="Wszystkie"&&setting("Kategoria do gry")||"","","","","","","A","TAK","Tekst","","","A–D","","",""];while(v.length<15)v.push("");var kd=kindOf(v[11]);
+ function editor(q,after){var v=q?q.v.slice():[F.cat||setting("Kategoria do gry")!=="Wszystkie"&&setting("Kategoria do gry")||"","","","","","","A","TAK","Tekst","","","A–D","","","",F.sub||""];while(v.length<16)v.push("");var kd=kindOf(v[11]);
   var ov=document.createElement("div");ov.className="aover";
   ov.innerHTML='<div class="amodal" role="dialog" aria-label="Edycja pytania"><div class="ahead" style="margin:0 0 10px"><h2>'+(q?'Pytanie z wiersza '+q.row:'Nowe pytanie'+(after?' (pod wierszem '+after+')':' (na końcu listy)'))+'</h2><button class="ib" id="ex" title="Zamknij">✕</button></div>'+
    '<div class="aform"><div class="afield"><label class="alab" for="e0">Kategoria</label><input class="ain" id="e0" list="e0l" value="'+esc(v[0])+'"><datalist id="e0l">'+cats().map(function(c){return'<option value="'+esc(c)+'">'}).join("")+'</datalist></div>'+
+   '<div class="afield"><label class="alab" for="e15">Podkategoria <small>(opcjonalnie, np. W8)</small></label><input class="ain" id="e15" list="e15l" value="'+esc(v[15])+'"><datalist id="e15l">'+subsOf("").list.map(function(c){return'<option value="'+esc(c)+'">'}).join("")+'</datalist></div>'+
    '<div class="afield"><label class="alab" for="e7">Aktywne</label><select class="ain" id="e7"><option'+(v[7]==="TAK"?" selected":"")+'>TAK</option><option'+(v[7]!=="TAK"?" selected":"")+'>NIE</option></select></div>'+
    '<div class="afield wide"><label class="alab" for="e11">Rodzaj odpowiedzi</label><div class="akinds">'+[["choice","A–D","Cztery odpowiedzi"],["tf","Prawda/Fałsz","Dwie odpowiedzi"],["num","Liczba","Uczestnik wpisuje liczbę"]].map(function(x){return'<label class="akind"><input type="radio" name="ek" value="'+x[1]+'"'+(kd===x[0]?" checked":"")+'><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></label>'}).join("")+'</div></div>'+
    '<div class="afield wide"><label class="alab" for="e1">Treść pytania <small>(wzory: $…$ lub $$…$$)</small></label><textarea class="ain" id="e1" rows="3">'+esc(v[1])+'</textarea></div>'+
@@ -861,7 +874,7 @@ function adminPage(){
    '<div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn ghost" id="ecan">Anuluj</button><button class="btn" id="esave">'+(q?'Zapisz':'Dodaj pytanie')+'</button></div></div>';
   document.body.appendChild(ov);
   function kin(){var r=ov.querySelector('input[name=ek]:checked');return r?r.value:"A–D"}
-  function val(){var o=[];for(var j=0;j<=14;j++){var e=document.getElementById("e"+j);o[j]=e?e.value:""}o[11]=kin();var k=kindOf(o[11]),r=ov.querySelector(k==="tf"?'input[name=etf]:checked':'input[name=ec]:checked');o[6]=r?r.value:"";
+  function val(){var o=[];for(var j=0;j<=15;j++){var e=document.getElementById("e"+j);o[j]=e?e.value:""}o[11]=kin();var k=kindOf(o[11]),r=ov.querySelector(k==="tf"?'input[name=etf]:checked':'input[name=ec]:checked');o[6]=r?r.value:"";
    if(k==="tf"){o[2]="Prawda";o[3]="Fałsz";o[4]=o[5]=""}if(k==="num"){o[2]=o[3]=o[4]=o[5]=o[6]="";o[13]=o[13].replace(",",".");o[14]=o[14].replace(",",".")}else o[13]=o[14]="";return o}
   function srcVis(){document.getElementById("e9").closest(".afield").style.display=document.getElementById("e8").value==="Tekst"?"none":"";var k=kindOf(kin());["choice","tf","num"].forEach(function(x){document.getElementById("eK_"+x).style.display=x===k?"":"none"})}
   var pt=null;function prev(){clearTimeout(pt);pt=setTimeout(function(){var o=val(),c="ABCD".indexOf(o[6]),el=document.getElementById("eprev");if(!el)return;
@@ -922,7 +935,9 @@ function adminPage(){
   Array.prototype.forEach.call(document.querySelectorAll(".atab"),function(b){b.onclick=function(){if(tab==="set"&&Object.keys(dirty).length&&b.getAttribute("data-t")!=="set"&&!confirm("Masz niezapisane zmiany w ustawieniach. Przejść mimo to? Zmiany zostaną zachowane do czasu odświeżenia."))return;tab=b.getAttribute("data-t");ls("admtab",tab);draw()}});
   document.getElementById("arf").onclick=function(){if(Object.keys(dirty).length&&!confirm("Odrzucić niezapisane zmiany i pobrać stan z arkusza?"))return;load()};
   document.getElementById("aout").onclick=function(){ls("pin","");pin="";D=null;login("")};
-  if(tab==="set"){D.settings.forEach(function(o,k){var el=document.getElementById("f"+k);if(el){el.oninput=el.onchange=function(){if(el.value==="__own__"){own[o.label]=1;draw();var n=document.getElementById("f"+k);if(n){n.focus();n.select()}return}onField(o,el)}}});
+  if(tab==="set"){Array.prototype.forEach.call(document.querySelectorAll(".asubs [data-sub]"),function(b){b.onclick=function(){var box=b.parentNode,h=document.getElementById(box.getAttribute("data-for"));b.classList.toggle("on");
+    h.value=Array.prototype.filter.call(box.querySelectorAll("[data-sub]"),function(x){return x.classList.contains("on")}).map(function(x){return x.getAttribute("data-sub")}).join(", ");h.onchange()}});
+   D.settings.forEach(function(o,k){var el=document.getElementById("f"+k);if(el){el.oninput=el.onchange=function(){if(el.value==="__own__"){own[o.label]=1;draw();var n=document.getElementById("f"+k);if(n){n.focus();n.select()}return}onField(o,el)}}});
    document.getElementById("xmas").onclick=function(){var v=!D.swieta;run({op:"season",on:v},v?"Motyw świąteczny włączony.":"Motyw świąteczny wyłączony.").then(function(ok){if(ok&&window.QSwieta)QSwieta.set(!!D.swieta)})};
    Array.prototype.forEach.call(document.querySelectorAll("details[data-sec]"),function(d){d.ontoggle=function(){SO[d.getAttribute("data-sec")]=d.open}});
    var tp=document.getElementById("topin");if(tp)tp.onclick=function(e){e.preventDefault();var f=null;D.settings.forEach(function(o,k){if(o.label==="PIN prowadzącego")f=document.getElementById("f"+k)});if(f){var dd=f.closest("details");if(dd)dd.open=true;f.scrollIntoView({block:"center"});f.focus()}};
@@ -931,7 +946,7 @@ function adminPage(){
   if(tab==="p"){wireP();return}
   if(tab==="m"){wireM();return}
   if(tab==="r"){wireR();return}
-  document.getElementById("fcat").onchange=function(){F.cat=this.value;draw()};document.getElementById("fst").onchange=function(){F.st=this.value;draw()};
+  document.getElementById("fcat").onchange=function(){F.cat=this.value;if(F.sub&&subsOf(F.cat).list.indexOf(F.sub)<0)F.sub="";draw()};var fsb=document.getElementById("fsub");if(fsb)fsb.onchange=function(){F.sub=this.value;draw()};document.getElementById("fst").onchange=function(){F.st=this.value;draw()};
   var fq=document.getElementById("fq"),ft=null;fq.oninput=function(){var v=this.value;clearTimeout(ft);ft=setTimeout(function(){F.q=v;draw();var e=document.getElementById("fq");e.focus();e.setSelectionRange(v.length,v.length)},300)};
   document.getElementById("qnew").onclick=function(){editor(null,0)};if(D.imp)document.getElementById("qimp").onclick=function(){fileImport("q")};document.getElementById("qexp").onclick=function(){fileExport("q")};
   var vis=visible();
