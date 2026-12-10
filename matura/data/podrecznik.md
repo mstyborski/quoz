@@ -339,7 +339,7 @@ Gdy zadanie otwarte sprawi Ci większą trudność, powtórki prowadzą do celu 
 
 ### 7.2. Opanowanie wymagań i graf zależności
 
-Jednostką nauki jest wymaganie podstawy programowej. Wymagania łączy graf zależności (`matura/data/zaleznosci.csv`, podgląd z edycją w `matura/zaleznosci.html`). Krawędź „wymaganie korzysta z fundamentu” oznacza, że bez fundamentu trudno rozwiązać zadanie z danym wymaganiem. Na przykład nierówności kwadratowe (III.4) korzystają z równoważnych przekształceń (III.1), z przedziałów liczbowych (I.6) i z wykresu funkcji kwadratowej (V.7). Graf ma 167 krawędzi, każde wymaganie ma najwyżej trzy bezpośrednie fundamenty, a pętli nie ma. Niektóre krawędzie skracają dłuższą drogę w grafie (np. III.4 ← I.6), bo fundament jest w zadaniach używany wprost.
+Jednostką nauki jest wymaganie podstawy programowej. Wymagania łączy graf zależności (`matura/data/zaleznosci.csv`, podgląd z edycją w `matura/zaleznosci.html`). Krawędź „wymaganie korzysta z fundamentu” oznacza, że bez fundamentu trudno rozwiązać zadanie z danym wymaganiem. Na przykład nierówności kwadratowe (III.4) korzystają z równoważnych przekształceń (III.1), z przedziałów liczbowych (I.6) i z wykresu funkcji kwadratowej (V.7). Graf ma 165 krawędzi, każde wymaganie ma najwyżej trzy bezpośrednie fundamenty, a pętli nie ma. Niektóre krawędzie skracają dłuższą drogę w grafie (np. III.4 ← I.6), bo fundament jest w zadaniach używany wprost.
 
 Stan wymagania wynika z dziennika prób ucznia:
 
