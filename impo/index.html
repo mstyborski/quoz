@@ -141,10 +141,41 @@ textarea.ain{resize:vertical;min-height:160px}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ok);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:30;transition:opacity .3s;opacity:0;pointer-events:none;max-width:90vw}
 .toast.bad{background:var(--bad)}
 body.busy{cursor:progress}
+/* Pasek prowadzącego: miejsce na przycisk menu QUOZ (komputer) i nad paskiem nawigacji (telefon) */
+.hbar{padding-left:76px}
+html[data-qskin]:not([data-qskin=mod]) .hbar{background:var(--card);box-shadow:0 -1px 0 var(--border)}
+@media(max-width:759px){html.qn-has .hbar{bottom:calc(64px + env(safe-area-inset-bottom));padding-left:16px}html.qn-has .host .wrap{padding-bottom:190px}}
+.hhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hhead .alinks .btn{font-size:15px;padding:10px 14px}
+.rules{background:var(--card);border-radius:16px;padding:4px 18px;margin-top:18px;font-size:17px;line-height:1.5}
+.rules summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none}
+.rules summary::-webkit-details-marker{display:none}
+.rules summary:after{content:" ▾";color:var(--muted)}
+.rules[open] summary:after{content:" ▴"}
+.rules p{margin:0 0 12px}
+.panel .rules{background:var(--bg)}
+.sala .rules{font-size:clamp(18px,2.4vh,24px);max-width:900px}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:15px;cursor:pointer;padding:8px 0}
+.sumline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sumline .sv{font-size:17px}
+.vdesc{font-size:14px;color:var(--muted);margin-top:8px;max-width:640px}
+details.more{margin-top:14px}
+details.more summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:15px}
+.step button:disabled{opacity:.35;cursor:default}
+.score{margin-top:16px}
+.score h3{font-size:18px;margin:0 0 8px}
+.score .sr{display:flex;justify-content:space-between;gap:12px;padding:6px 12px;border-radius:10px;font-size:17px}
+.score .sr:nth-child(even){background:var(--bg)}
+.score .sr b{font-variant-numeric:tabular-nums}
+.sala .score .sr{font-size:clamp(18px,2.6vh,26px)}
+.sala .wrap{max-width:1400px}
+.sgrid{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:32px;align-items:start;margin-top:8px}
+@media(max-width:860px){.sgrid{grid-template-columns:1fr}}
 @media(max-width:860px){.hgrid{grid-template-columns:1fr}.abar{grid-template-columns:1fr 1fr}.abar #fq{grid-column:1/-1}.host .wrap,.admin .wrap{padding:20px 16px 120px}.minqr{display:none}}
 </style>
 <script src="../quoz-swieta.js"></script><script src="../quoz-japonia.js"></script>
 <script src="../quoz-profil.js"></script><script src="../quoz-logo.js"></script>
+<script src="../quoz-okno.js"></script>
 <script src="../quoz-nav.js" defer></script>
 </head>
 <body>
@@ -183,14 +214,22 @@ function theme(d){if(!d)return;if(d.title){QT=d.title}applyPal(d.palette||"")}
 function plOs(n){var d=n%10,s=n%100;return n===1?"osoba":(d>=2&&d<=4&&(s<12||s>14))?"osoby":"osób"}
 function mmss(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 function voteHtml(v){if(!v)return"";var mx=Math.max(1,v.rows.length?v.rows[0].n:1);
- var t=v.verdict==="caught"?'<div class="verdict good">Złapany! Najwięcej głosów: '+esc(v.top[0])+'</div>':v.verdict==="missed"?'<div class="verdict badv">Pudło! Najwięcej głosów dostał(a) '+esc(v.top[0])+', a to nie impostor.</div>':v.verdict==="tie"?'<div class="verdict">Remis: '+esc(v.top.join(", "))+'</div>':'<div class="verdict">Nikt nie zagłosował</div>';
+ var t=v.verdict==="caught"?'<div class="verdict good">Złapany! Najwięcej głosów: '+esc(v.top[0])+'</div>':v.verdict==="missed"?'<div class="verdict badv">Najwięcej głosów: '+esc(v.top[0])+'. Impostor pozostał nieodkryty.</div>':v.verdict==="tie"?'<div class="verdict">Remis: '+esc(v.top.join(", "))+'</div>':'<div class="verdict">Nikt nie zagłosował</div>';
  return t+'<p class="sub" style="margin-top:4px;font-size:15px">Oddane głosy: '+v.votes+' z '+v.of+'</p>'+v.rows.filter(function(r){return r.n>0||r.imp}).map(function(r){return'<div class="vrow'+(r.imp?' imp':'')+'"><span class="vn">'+esc(r.name)+(r.imp?' 🎭':'')+(r.by.length?'<small>'+esc(r.by.join(", "))+'</small>':'')+'</span><span class="vt"><i style="width:'+Math.round(100*r.n/mx)+'%"></i></span><span class="vc">'+r.n+'</span></div>'}).join("")}
 /* Lista wypowiedzi: kolejność, bieżąca osoba i (online) wpisane słowa */
 function cluesHtml(d,me){if(!d.order)return"";var n=d.order.length,h='<div class="cl">';
  for(var t=0;t<d.total;t++){if(d.laps>1&&t%n===0)h+='<div class="lap">Kolejka '+(t/n+1)+'</div>';var nm=d.order[t%n],w=d.clues&&d.clues[t],cur=t===d.turn&&d.phase==="play",todo=t>d.turn||(t===d.turn&&d.phase!=="play"&&!w);
   h+='<div class="ci'+(cur?' cur':'')+(todo&&!cur?' todo':'')+'"><span>'+esc(nm)+(me&&nm===me?' (ty)':'')+'</span><span class="w">'+(d.turns==="online"?(w?esc(w):(cur?'pisze…':'')):(t<d.turn?'✓':(cur?'mówi teraz':'')))+'</span></div>'}
  return h+'</div>'}
-function guessHtml(g){if(!g)return"";return g.ok?'<div class="verdict badv">🎭 '+esc(g.by)+' odgadł(a) hasło: „'+esc(g.word)+'”. Impostor wygrywa!</div>':'<div class="verdict good">🎭 '+esc(g.by)+' nie odgadł(a) hasła (wpisał(a) „'+esc(g.word)+'”). Impostor przegrywa!</div>'}
+function guessHtml(g){if(!g)return"";return g.ok?'<div class="verdict badv">🎭 '+esc(g.by)+': „'+esc(g.word)+'”. To jest hasło. Impostor wygrywa!</div>':'<div class="verdict good">🎭 '+esc(g.by)+': „'+esc(g.word)+'”. To nie jest hasło. Impostor przegrywa!</div>'}
+/* Zasady gry dopasowane do ustawień rundy (poczekalnia gracza i ekran dla sali) */
+function rulesText(o){o=o||{};var t=['Wszyscy poza impostorem dostają na telefonie to samo tajne hasło.',
+ o.clue==="under"?'Impostor dostaje podobne hasło i nie wie, że jest impostorem.':o.clue==="hint"?'Impostor dostaje zamiast hasła podobne słowo jako podpowiedź.':(o.showCat===false?'Impostor nie zna ani hasła, ani kategorii.':'Impostor zna tylko kategorię.'),
+ (o.turns==="online"?'Gdy przyjdzie kolej, każdy wpisuje w aplikacji jedno słowo kojarzące się z hasłem':o.turns==="show"?'Aplikacja pokazuje, czyja jest kolej; ta osoba mówi na głos jedno słowo kojarzące się z hasłem':'Po kolei każdy mówi na głos jedno słowo kojarzące się z hasłem')+': tak, żeby swoi poznali, że znacie hasło, a impostor się nie domyślił.',
+ 'Na koniec głosujecie na telefonach, kto jest impostorem.'];return t}
+function rulesHtml(o,open){return'<details class="rules"'+(open?' open':'')+'><summary>Jak grać</summary>'+rulesText(o).map(function(x){return'<p>'+esc(x)+'</p>'}).join("")+'</details>'}
+function scoreHtml(sc,me){if(!sc||!sc.length)return"";return'<div class="score"><h3>Punkty w tej grze</h3>'+sc.map(function(r){return'<div class="sr"><span>'+esc(r.name)+(me&&r.name===me?' (ty)':'')+'</span><b>'+r.pts+'</b></div>'}).join("")+'<p class="ainfo" style="margin-top:6px">Złapany impostor: punkt dla każdego z pozostałych graczy. Nieodkryty albo z odgadniętym hasłem: 2 punkty dla impostora.</p></div>'}
+function buzz(k){if(window.qHaptic)qHaptic(k||"ok")}
 var OFF=0;
 function left(d){return d.time?d.time*60-(Date.now()+OFF-d.at)/1000:null}
 var tickers=[];function every(ms,f){tickers.push(setInterval(f,ms))}
@@ -199,38 +238,40 @@ function code4(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").sl
 /* ---------- Gracz ---------- */
 function player(code){
  setTitle("Gra");
- var st=null,sig="",shown={},busy=false,errN=0,pend=null,draft="",sending=false;
+ var st=null,sig="",shown={},busy=false,errN=0,pend=null,draft="",sending=false,buzzed="";
  if(!code){codeScreen("");return}
  function codeScreen(msg){
-  show(brand()+'<p class="eyebrow">Dołącz do gry</p><h1 class="big">Wpisz kod gry</h1><p class="sub">Kod widać na ekranie prowadzącego. Możesz też zeskanować kod QR.</p><input class="name code" id="gc" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABCD" value="'+esc(code||"")+'">'+(msg?'<p class="bad">'+esc(msg)+'</p>':'')+'<button class="btn wide" id="go">Dalej</button>');
+  show(brand()+'<p class="eyebrow">Dołącz do gry</p><h1 class="big">Wpisz kod gry</h1><p class="sub">Kod widać na ekranie sali albo u prowadzącego. Można też zeskanować kod QR.</p><input class="name code" id="gc" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABCD" value="'+esc(code||"")+'">'+(msg?'<p class="bad">'+esc(msg)+'</p>':'')+'<button class="btn wide" id="go">Dalej</button>');
   var i=$("gc");i.focus();function go(){var c=code4(i.value);if(c.length<4){i.focus();return}location.href=joinUrl(c)}$("go").onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
  function nameScreen(err){
   var nm=ls("name");
-  show(brand()+'<p class="eyebrow">Gra '+esc(code)+'</p><h1 class="big">Podaj pseudonim</h1><p class="sub">Bez logowania. Każdy zobaczy na telefonie tajne hasło, z wyjątkiem impostora.</p><input class="name" id="nm" maxlength="20" autocomplete="nickname" placeholder="Twój pseudonim" value="'+esc(nm)+'">'+(err?'<p class="bad">'+esc(err)+'</p>':'')+'<button class="btn wide" id="go">Dołącz</button>');
+  show(brand()+'<p class="eyebrow">Gra '+esc(code)+'</p><h1 class="big">Podaj pseudonim</h1><p class="sub">Bez logowania. Pseudonim zobaczą pozostali gracze.</p><input class="name" id="nm" maxlength="20" autocomplete="nickname" placeholder="Twój pseudonim" value="'+esc(nm)+'">'+(err?'<p class="bad">'+esc(err)+'</p>':'')+'<button class="btn wide" id="go">Dołącz</button>');
   var i=$("nm");if(!nm)i.focus();
   function go(){var v=i.value.replace(/\s+/g," ").trim().slice(0,20);if(!v){i.focus();return}var b=$("go");b.disabled=true;
    postJ({type:"join",g:code,tok:tok(),name:v}).then(function(d){if(!d.ok){if(d.error==="nogame"){gone();return}nameScreen(d.error||"Nie udało się dołączyć.");$("nm").value=v;return}ls("name",v);take(d)}).catch(function(){b.disabled=false;toast("Brak połączenia. Spróbuj ponownie.",1)})}
   $("go").onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
- function gone(){st=null;sig="gone";show(brand()+'<p class="eyebrow">Gra '+esc(code)+'</p><h1 class="big">Nie ma takiej gry</h1><div class="msg">Gra o tym kodzie nie istnieje albo prowadzący już ją zakończył.</div><p style="margin-top:20px"><a class="btn" href="'+esc(base())+'">Wpisz inny kod</a></p>')}
+ function gone(){st=null;sig="gone";show(brand()+'<p class="eyebrow">Gra '+esc(code)+'</p><h1 class="big">Nie ma takiej gry</h1><div class="msg">Gra o tym kodzie nie istnieje albo została już zakończona.</div><p style="margin-top:20px"><a class="btn" href="'+esc(base())+'">Wpisz inny kod</a></p>')}
  function take(d){theme(d);OFF=d.now-Date.now();st=d;draw()}
  function draw(){
   var d=st,m=d.me||{};
   if(!m.joined){if(sig!=="name"){sig="name";nameScreen()}return}
-  var s=JSON.stringify([d.phase,d.round,d.names,m,d.rev,d.start,d.time,!!shown[d.round],pend,d.inNames,d.turn,d.clues,sending,d.guesser]);if(s===sig)return;sig=s;
+  var s=JSON.stringify([d.phase,d.round,d.names,m,d.rev,d.start,d.time,!!shown[d.round],pend,d.inNames,d.turn,d.clues,sending,d.guesser,d.voted,d.score,d.opt]);if(s===sig)return;sig=s;
+  // wibracja: początek głosowania i własna kolej w kolejce wypowiedzi
+  var bz=d.phase==="vote"&&m.inRound?"v"+d.round:(d.phase==="play"&&d.order&&d.turn<d.total&&d.order[d.turn%d.order.length]===m.name?"t"+d.round+"_"+d.turn:"");if(bz&&bz!==buzzed){buzzed=bz;buzz()}
   var head='<p class="eyebrow">'+esc(QT)+' · gra '+esc(d.code)+(d.round?' · runda '+d.round:'')+'</p>';
   if(d.phase==="lobby"){
-   show(brand()+head+'<h1 class="big">Jesteś w grze, '+esc(m.name)+'!</h1><div class="msg">Czekamy, aż prowadzący rozda hasła. Nie zamykaj tej strony.</div><p class="sub">W grze: '+d.names.length+' '+plOs(d.names.length)+'</p><div class="chips">'+d.names.map(function(n){return'<span class="chip'+(n===m.name?' me':'')+'">'+esc(n)+'</span>'}).join("")+'</div><p style="margin-top:28px"><button class="btn ghost" id="lv">Opuść grę</button></p>');
+   show(brand()+head+'<h1 class="big">'+esc(m.name)+', jesteś w grze</h1><div class="msg">Czekamy, aż prowadzący rozda hasła. Nie zamykaj tej strony.</div>'+rulesHtml(d.opt,!d.round)+'<p class="sub">W grze: '+d.names.length+' '+plOs(d.names.length)+'</p><div class="chips">'+d.names.map(function(n){return'<span class="chip'+(n===m.name?' me':'')+'">'+esc(n)+'</span>'}).join("")+'</div>'+scoreHtml(d.score,m.name)+'<p style="margin-top:28px"><button class="linkbtn" id="lv">Opuść grę</button></p>');
    $("lv").onclick=leave;return}
   if(d.phase==="guess"){
-   if(m.guessing){show(head+'<h1 class="big">Odgadujesz hasło</h1><p class="sub">Wszyscy widzą, że odgadujesz. Błędna odpowiedź oznacza przegraną.</p><div class="tbox mine"><div class="row" style="margin-top:0"><input class="name" id="gw" maxlength="60" autocomplete="off" placeholder="Hasło" value="'+esc(draft)+'"'+(sending?' disabled':'')+'><button class="btn" id="gws"'+(sending?' disabled':'')+'>Sprawdź</button></div></div>'+(m.cat?'<p class="sub">Kategoria: <b>'+esc(m.cat)+'</b></p>':'')+cluesHtml(d,m.name));
+   if(m.guessing){show(head+'<h1 class="big">Odgadywanie hasła</h1><p class="sub">Wszyscy widzą, że odgadujesz. Błędna odpowiedź oznacza przegraną.</p><div class="tbox mine"><div class="row" style="margin-top:0"><input class="name" id="gw" maxlength="60" autocomplete="off" placeholder="Hasło" value="'+esc(draft)+'"'+(sending?' disabled':'')+'><button class="btn" id="gws"'+(sending?' disabled':'')+'>Sprawdź</button></div></div>'+(m.cat?'<p class="sub">Kategoria: <b>'+esc(m.cat)+'</b></p>':'')+cluesHtml(d,m.name));
     var gw=$("gw");gw.oninput=function(){draft=gw.value};var gs=function(){var v=gw.value.replace(/\s+/g," ").trim();if(!v){gw.focus();return}guess("word",v)};$("gws").onclick=gs;gw.onkeydown=function(e){if(e.key==="Enter")gs()};if(!sending)gw.focus();return}
    show(brand()+head+'<p class="eyebrow" style="color:var(--muted)">Impostor się ujawnił</p><div class="reveal" style="font-size:clamp(30px,9vw,52px)">🎭 '+esc(d.guesser)+'</div><div class="msg">odgaduje hasło… Za chwilę wynik.</div>'+cluesHtml(d,m.name));return}
-  if(d.phase==="vote"&&!m.inRound){show(brand()+head+'<h1 class="big">Trwa głosowanie</h1><div class="msg">Gracze tej rundy wskazują impostora. Hasło dostaniesz w następnej rundzie.</div>');return}
+  if(d.phase==="vote"&&!m.inRound){show(brand()+head+'<h1 class="big">Trwa głosowanie</h1><div class="msg">Gracze tej rundy wskazują impostora. Hasło pojawi się tu w następnej rundzie.</div>');return}
   if(d.phase==="vote"){var sel=pend||m.vote||"",opts=(d.inNames||[]).filter(function(n){return n!==m.name}),rem=!!shown[d.round];
-   show(head+'<h1 class="big">Kto jest impostorem?</h1><p class="sub">Wskaż jedną osobę. Głos możesz zmienić, dopóki prowadzący nie odkryje wyniku.</p><div class="vgrid">'+opts.map(function(n){return'<button class="vbtn'+(n===sel?' on':'')+(pend&&n===pend?' wait':'')+'" data-n="'+esc(n)+'">'+esc(n)+'</button>'}).join("")+'</div>'+(d.turns==="online"?cluesHtml(d,m.name):'')+'<div class="msg" id="vst">'+(pend?'Wysyłam głos…':m.vote?'Twój głos: <b>'+esc(m.vote)+'</b> ✓':'Jeszcze nie zagłosowałeś.')+'</div><p style="margin-top:16px"><button class="btn ghost" id="rem">'+(rem?'Ukryj':'Przypomnij')+' moją kartę</button></p>'+(rem?'<div class="msg">'+(m.role==="imp"?'<b>Jesteś impostorem.</b>'+(m.cat?' Kategoria: '+esc(m.cat)+'.':'')+(m.hint?' Podpowiedź: '+esc(m.hint)+'.':'')+(m.canGuess?'<p style="margin:12px 0 0"><button class="btn ghost wide" id="gst">🎭 Odgaduję hasło</button></p>':''):'Twoje hasło: <b>'+esc(m.word)+'</b>'+(m.cat?' ('+esc(m.cat)+')':''))+'</div>':''));
+   show(head+'<h1 class="big">Kto jest impostorem?</h1><p class="sub">Wskaż jedną osobę. Głos można zmienić, dopóki prowadzący nie odkryje wyniku.</p><div class="vgrid">'+opts.map(function(n){return'<button class="vbtn'+(n===sel?' on':'')+(pend&&n===pend?' wait':'')+'" data-n="'+esc(n)+'">'+esc(n)+'</button>'}).join("")+'</div>'+(d.turns==="online"?cluesHtml(d,m.name):'')+'<div class="msg" id="vst">'+(pend?'Wysyłanie głosu…':m.vote?'Twój głos: <b>'+esc(m.vote)+'</b> ✓':'Głos jeszcze nieoddany.')+(d.voted?'<br><span style="color:var(--muted);font-size:16px">Zagłosowało: '+d.voted.length+' z '+d.nin+'</span>':'')+'</div><p style="margin-top:16px"><button class="btn ghost" id="rem">'+(rem?'Ukryj':'Pokaż')+' moją kartę</button></p>'+(rem?'<div class="msg">'+(m.role==="imp"?'<b>Twoja rola: impostor.</b>'+(m.cat?' Kategoria: '+esc(m.cat)+'.':'')+(m.hint?' Podpowiedź: '+esc(m.hint)+'.':'')+(m.canGuess?'<p style="margin:12px 0 0"><button class="btn ghost wide" id="gst">🎭 Odgaduję hasło</button></p>':''):'Twoje hasło: <b>'+esc(m.word)+'</b>'+(m.cat?' ('+esc(m.cat)+')':''))+'</div>':''));
    Array.prototype.forEach.call(document.querySelectorAll(".vbtn"),function(b){b.onclick=function(){vote(b.getAttribute("data-n"))}});
    $("rem").onclick=function(){shown[d.round]=!shown[d.round];draw()};var gb2=$("gst");if(gb2)gb2.onclick=guessStart;return}
-  if(d.phase==="play"&&!m.inRound){show(brand()+head+'<h1 class="big">Runda trwa</h1><div class="msg">Dołączyłeś w trakcie rundy. Hasło dostaniesz w następnej.</div>');return}
+  if(d.phase==="play"&&!m.inRound){show(brand()+head+'<h1 class="big">Runda trwa</h1><div class="msg">Ta runda zaczęła się przed dołączeniem do gry. Hasło pojawi się tu w następnej rundzie.</div>');return}
   if(d.phase==="play"){
    var open=!!shown[d.round],imp=m.role==="imp",inner;
    if(!open)inner='<span class="lbl">Twoje hasło</span><span class="tap">Dotknij, aby zobaczyć</span><span class="tip">Upewnij się, że nikt nie patrzy na ekran.</span>';
@@ -241,24 +282,24 @@ function player(code){
     if(!cur)tb='<div class="tbox">Wszyscy się wypowiedzieli. Czekamy na głosowanie.</div>';
     else if(mine)tb='<div class="tbox mine"><b>Twoja kolej!</b>'+lap+(d.turns==="online"?'<div class="row"><input class="name" id="cw" maxlength="30" autocomplete="off" placeholder="Twoje słowo" value="'+esc(draft)+'"'+(sending?' disabled':'')+'><button class="btn" id="cws"'+(sending?' disabled':'')+'>Wyślij</button></div>':'<p class="sub" style="margin:6px 0 0;font-size:16px">Powiedz swoje słowo na głos.</p><div class="row"><button class="btn wide" id="cwn"'+(sending?' disabled':'')+'>Gotowe, następna osoba</button></div>')+'</div>';
     else tb='<div class="tbox">Teraz: <b>'+esc(cur)+'</b>'+lap+(nxt?'<br><span style="color:var(--muted);font-size:16px">Następnie: '+esc(nxt)+(nxt===m.name?' (ty)':'')+'</span>':'')+'</div>'}
-   show(head+'<div class="row" style="justify-content:space-between"><div><p class="sub" style="margin:0">'+(ord?'Kolejność od: ':'Zaczyna: ')+'<b>'+esc(d.start)+'</b></p></div>'+(d.time?'<div class="timer" id="tm"></div>':'')+'</div><button class="card'+(ord?' short':'')+(open?(imp?' imp':''):' cover')+'" id="card"><span class="in">'+inner+'</span></button>'+tb+(m.canGuess&&open?'<p style="margin-top:12px"><button class="btn ghost wide" id="gst">🎭 Odgaduję hasło</button></p>':'')+(ord?cluesHtml(d,m.name):'<p class="sub" style="font-size:15px">Opisujcie hasło po kolei jednym słowem, tak żeby impostor się nie domyślił. Potem zagłosujecie na telefonach, kto nim jest.</p>'));
+   show(head+'<div class="row" style="justify-content:space-between"><div><p class="sub" style="margin:0">'+(ord?'Kolejność od: ':'Zaczyna: ')+'<b>'+esc(d.start)+'</b></p></div>'+(d.time?'<div class="timer" id="tm"></div>':'')+'</div>'+(tb.indexOf("tbox mine")>=0?tb:'')+'<button class="card'+(ord?' short':'')+(open?(imp?' imp':''):' cover')+'" id="card"><span class="in">'+inner+'</span></button>'+(tb.indexOf("tbox mine")<0?tb:'')+(m.canGuess&&open?'<p style="margin-top:12px"><button class="btn ghost wide" id="gst">🎭 Odgaduję hasło</button></p>':'')+(ord?cluesHtml(d,m.name):'<p class="sub" style="font-size:15px">Opisujcie hasło po kolei jednym słowem, tak żeby impostor się nie domyślił. Potem zagłosujecie na telefonach, kto nim jest.</p>'));
    $("card").onclick=function(){shown[d.round]=!shown[d.round];draw()};
    var cw=$("cw");if(cw){cw.oninput=function(){draft=cw.value};var sw=function(){var v=cw.value.replace(/\s+/g," ").trim();if(!v){cw.focus();return}say("clue",v)};$("cws").onclick=sw;cw.onkeydown=function(e){if(e.key==="Enter")sw()};if(!sending)cw.focus()}
    var cn=$("cwn");if(cn)cn.onclick=function(){say("next")};
    var gb=$("gst");if(gb)gb.onclick=guessStart;
    tm();return}
   if(d.phase==="reveal"){var r=d.rev||{},one=r.imps&&r.imps.length===1;
-   show(brand()+head+'<p class="eyebrow" style="color:var(--muted)">'+(one?'Impostorem był(a)':'Impostorami byli')+'</p><div class="reveal" style="font-size:clamp(32px,10vw,56px)">'+esc((r.imps||[]).join(", "))+'</div><div class="msg">Hasło: <b>'+esc(r.word)+'</b> <span style="color:var(--muted)">('+esc(r.cat)+')</span>'+(r.hint&&r.clue!=="none"?'<br>Impostor '+(r.clue==="under"?'dostał hasło':'dostał podpowiedź')+': <b>'+esc(r.hint)+'</b>':'')+'</div>'+(m.inRound?'<p class="sub">'+(m.wasImp?'<span class="bad">Byłeś impostorem.</span>':'Byłeś w drużynie znającej hasło.')+'</p>':'')+(d.turns==="online"&&d.clues&&d.clues.length?cluesHtml(d,m.name):'')+(r.guess?'<div class="msg">'+guessHtml(r.guess)+'</div>':r.vote?'<div class="msg">'+voteHtml(r.vote)+(m.vote?'<p class="sub" style="font-size:15px">Twój głos: '+esc(m.vote)+'</p>':'')+'</div>':'')+'<p class="sub">Za chwilę prowadzący rozda kolejną rundę.</p>');return}
+   show(brand()+head+'<p class="eyebrow" style="color:var(--muted)">'+(one?'Impostor w tej rundzie':'Impostorzy w tej rundzie')+'</p><div class="reveal" style="font-size:clamp(32px,10vw,56px)">'+esc((r.imps||[]).join(", "))+'</div><div class="msg">Hasło: <b>'+esc(r.word)+'</b> <span style="color:var(--muted)">('+esc(r.cat)+')</span>'+(r.hint&&r.clue!=="none"?'<br>Impostor '+(r.clue==="under"?'dostał hasło':'dostał podpowiedź')+': <b>'+esc(r.hint)+'</b>':'')+'</div>'+(m.inRound?'<p class="sub">'+(m.wasImp?'<span class="bad">Twoja rola: impostor.</span>':'Twoja rola: drużyna znająca hasło.')+'</p>':'')+(d.turns==="online"&&d.clues&&d.clues.length?cluesHtml(d,m.name):'')+(r.guess?'<div class="msg">'+guessHtml(r.guess)+'</div>':r.vote?'<div class="msg">'+voteHtml(r.vote)+(m.vote?'<p class="sub" style="font-size:15px">Twój głos: '+esc(m.vote)+'</p>':'')+'</div>':'')+scoreHtml(d.score,m.name)+'<p class="sub">Za chwilę prowadzący rozda kolejną rundę.</p>');return}
  }
  function tm(){var e=$("tm");if(!e||!st||st.phase!=="play")return;var l=left(st);if(l===null)return;e.textContent=mmss(l);e.className="timer"+(l<=0?" out":"")}
  function say(type,word){if(sending)return;sending=true;draw();var t=st.turn,k=0;
   (function go(){postJ({type:type,g:code,tok:tok(),word:word||"",t:t}).then(function(d){sending=false;if(!d.ok){if(d.error==="nogame"){gone();return}if(!d.late)toast(d.error||"Nie udało się wysłać.",1);sig="";poll();return}draft="";take(d)}).catch(function(){if(++k<4)setTimeout(go,700*k);else{sending=false;sig="";draw();toast("Brak połączenia. Spróbuj ponownie.",1)}})})()}
- function guessStart(){if(!confirm("Odgadujesz hasło?\n\nWszyscy zobaczą, że jesteś impostorem. Jeśli się pomylisz, przegrywasz."))return;draft="";guess("start")}
+ function guessStart(){QOkno.pytaj({tytul:"Odgadnąć hasło?",tekst:"Wszyscy zobaczą, że jesteś impostorem. Błędna odpowiedź oznacza przegraną.",ok:"Odgaduję"}).then(function(y){if(!y)return;draft="";guess("start")})}
  function guess(step,word){if(sending)return;sending=true;draw();var k=0;
   (function go(){postJ({type:"guess",step:step,g:code,tok:tok(),word:word||""}).then(function(d){sending=false;if(!d.ok){if(d.error==="nogame"){gone();return}toast(d.error||"Nie udało się.",1);sig="";poll();return}draft="";take(d)}).catch(function(){if(++k<4)setTimeout(go,700*k);else{sending=false;sig="";draw();toast("Brak połączenia. Spróbuj ponownie.",1)}})})()}
  function vote(n){if(pend)return;pend=n;draw();var k=0;
   (function go(){postJ({type:"vote",g:code,tok:tok(),target:n}).then(function(d){pend=null;if(!d.ok){if(d.error==="nogame"){gone();return}toast(d.error||"Nie udało się oddać głosu.",1);sig="";poll();return}take(d)}).catch(function(){if(++k<4)setTimeout(go,700*k);else{pend=null;sig="";draw();toast("Brak połączenia. Głos nie został zapisany.",1)}})})()}
- function leave(){if(!confirm("Opuścić grę?"))return;postJ({type:"leave",g:code,tok:tok()}).catch(function(){});location.href=base()}
+ function leave(){QOkno.pytaj({tytul:"Opuścić grę?",tekst:"Pseudonim zniknie z listy graczy. Wrócić można tym samym kodem.",ok:"Opuść grę",grozne:true}).then(function(y){if(!y)return;postJ({type:"leave",g:code,tok:tok()}).catch(function(){});location.href=base()})}
  function poll(){if(busy)return;busy=true;get("action=state&g="+encodeURIComponent(code)+"&tok="+tok()).then(function(d){busy=false;errN=0;if(!d.ok){theme(d);if(d.error==="nogame")gone();return}take(d)}).catch(function(){busy=false;if(++errN===4)toast("Problem z połączeniem. Próbuję dalej…",1)})}
  show(brand()+'<p class="sub">Łączenie z grą '+esc(code)+'…</p>');
  poll();every(2500,function(){if(sig!=="gone"&&!(st&&!st.me.joined))poll()});every(250,tm);
@@ -270,71 +311,104 @@ function pinLogin(title,cb,msg){
  var i=$("apin");i.focus();function go(){var p=i.value.trim();if(!p)return;$("ago").disabled=true;postJ({type:"host",cmd:"check",pin:p}).then(function(d){if(!d.ok){pinLogin(title,cb,d.error==="pin"?"Nieprawidłowy PIN.":d.error);return}ls("pin",p);cb(p)}).catch(function(){pinLogin(title,cb,"Brak połączenia z serwerem.")})}
  $("ago").onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
 
-/* ---------- Ekran prowadzącego ---------- */
+/* ---------- Prowadzenie gry (pulpit prowadzącego) ---------- */
+var VARS=[["none","Klasyczny"],["hint","Z podpowiedzią"],["under","Tajniak"]];
+function varDesc(o){return o.clue==="under"?'Impostor dostaje podobne hasło i nie wie, że jest impostorem.':o.clue==="hint"?'Impostor dostaje podobne słowo jako podpowiedź'+(o.showCat?' i widzi kategorię.':'.'):(o.showCat?'Impostor zna tylko kategorię.':'Impostor nie zna ani hasła, ani kategorii.')}
+var TURNS=[["off","Przy stole"],["show","Aplikacja wskazuje kolejność"],["online","Słowa wpisywane w aplikacji"]];
+function optSummary(o,cats){var v=VARS.filter(function(x){return x[0]===o.clue})[0],t=TURNS.filter(function(x){return x[0]===o.turns})[0];
+ return(o.cats.length?o.cats.join(", "):"wszystkie kategorie")+' · '+o.imp+' '+(o.imp===1?'impostor':'impostorów')+' · '+(o.time?o.time+' min':'bez limitu czasu')+' · '+(v?v[1]:'')+' · '+(t?t[1].toLowerCase():'')+(o.turns!=="off"&&o.laps>1?' ('+o.laps+' kolejki)':'')}
+function maxImp(n){return Math.max(1,Math.floor((n-1)/2))}
 function hostPage(code){
- document.body.className="host";setTitle("Ekran prowadzącego");
- var pin=ls("pin"),st=null,sig="",O=null,cats=null,saveT=null,busy=false;
- function api(o){o.type="host";o.pin=pin;return postJ(o).then(function(d){if(!d.ok&&d.error==="pin"){ls("pin","");pinLogin("Ekran prowadzącego",function(p){pin=p;start()},"Sesja wygasła. Zaloguj się ponownie.")}return d})}
+ document.body.className="host";setTitle("Prowadzenie gry");
+ var pin=ls("pin"),st=null,sig="",O=null,cats=null,saveT=null,busy=false,openOpts=null;
+ function api(o){o.type="host";o.pin=pin;return postJ(o).then(function(d){if(!d.ok&&d.error==="pin"){ls("pin","");pinLogin("Prowadzenie gry",function(p){pin=p;start()},"Sesja wygasła. Zaloguj się ponownie.")}return d})}
  function start(){if(!code)home();else{loadCats();poll()}}
  function home(){
   var last=ls("hostg");
-  show(brand("Ekran prowadzącego")+'<h1 class="big">Nowa gra Impostor</h1><p class="sub">Utworzysz grę z kodem i kodem QR. Gracze dołączają z telefonów, a ty rozdajesz hasła z tego ekranu.</p><p style="margin-top:22px" class="row"><button class="btn" id="new">Utwórz grę</button>'+(last?'<a class="btn ghost" href="#host/'+esc(last)+'">Wróć do gry '+esc(last)+'</a>':'')+'<a class="btn ghost" href="#admin">Baza haseł</a></p>');
+  show(brand("Prowadzenie gry")+'<h1 class="big">Nowa gra Impostor</h1><p class="sub">Powstanie gra z kodem i kodem QR. Gracze dołączają z telefonów, a hasła rozdaje się stąd. Na rzutnik albo telewizor otwórz „Ekran dla sali”.</p><p style="margin-top:22px" class="row"><button class="btn" id="new">Utwórz grę</button>'+(last?'<a class="btn ghost" href="#host/'+esc(last)+'">Wróć do gry '+esc(last)+'</a>':'')+'<a class="btn ghost" href="#admin">Baza haseł</a></p>');
   $("new").onclick=function(){this.disabled=true;api({cmd:"create"}).then(function(d){if(!d.ok){toast(d.error||"Błąd",1);home();return}ls("hostg",d.code);location.hash="host/"+d.code}).catch(function(){toast("Brak połączenia z serwerem.",1);home()})}}
  function loadCats(){get("action=cats").then(function(d){cats=d.cats||[];sig="";draw()}).catch(function(){})}
- function poll(){if(busy)return;busy=true;get("action=hstate&g="+encodeURIComponent(code)).then(function(d){busy=false;if(!d.ok){theme(d);if(d.error==="nogame")ended();return}theme(d);OFF=d.now-Date.now();st=d;if(!O){O=JSON.parse(JSON.stringify(d.opt));O.turns=O.turns||"off";O.laps=O.laps||1}draw()}).catch(function(){busy=false})}
- function ended(){st=null;sig="end";if(ls("hostg")===code)ls("hostg","");show(brand("Ekran prowadzącego")+'<h1 class="big">Gra '+esc(code)+' jest zakończona</h1><p style="margin-top:20px"><a class="btn" href="#host">Nowa gra</a></p>')}
- function maxImp(n){return Math.max(1,Math.floor((n-1)/2))}
+ function poll(){if(busy)return;busy=true;get("action=hstate&g="+encodeURIComponent(code)).then(function(d){busy=false;if(!d.ok){theme(d);if(d.error==="nogame")ended();return}theme(d);OFF=d.now-Date.now();st=d;if(!O){O=JSON.parse(JSON.stringify(d.opt));O.turns=O.turns||"off";O.laps=O.laps||1;if(O.pts===undefined)O.pts=true}if(openOpts===null)openOpts=!d.round;draw()}).catch(function(){busy=false})}
+ function ended(){st=null;sig="end";if(ls("hostg")===code)ls("hostg","");show(brand("Prowadzenie gry")+'<h1 class="big">Gra '+esc(code)+' jest zakończona</h1><p style="margin-top:20px"><a class="btn" href="#host">Nowa gra</a></p>')}
+ function seg(id,list,cur,attr){return'<div class="seg" id="'+id+'">'+list.map(function(c){return'<button data-'+attr+'="'+esc(c[0])+'" class="'+(String(cur)===String(c[0])?"on":"")+'">'+c[1]+'</button>'}).join("")+'</div>'}
  function optsHtml(){var n=st.names.length,mx=maxImp(n);
-  var h='<div class="panel" style="margin-top:20px"><h2>Ustawienia rundy</h2>';
+  if(!openOpts)return'<div class="panel" style="margin-top:20px"><div class="sumline"><div><h2>Ustawienia rundy</h2><div class="sv">'+esc(optSummary(O))+'</div></div><button class="btn ghost" id="oopen" style="font-size:15px;padding:10px 14px">Zmień</button></div></div>';
+  var h='<div class="panel" style="margin-top:20px"><div class="sumline"><h2>Ustawienia rundy</h2>'+(st.round?'<button class="btn ghost" id="oclose" style="font-size:15px;padding:8px 12px">Zwiń</button>':'')+'</div>';
+  h+='<div class="opt"><span class="alab">Wariant gry</span>'+seg("oclue",VARS,O.clue,"v")+'<div class="vdesc">'+esc(varDesc(O))+'</div></div>';
   h+='<div class="opt"><span class="alab">Kategorie</span><div class="seg" id="ocat"><button data-c="" class="'+(O.cats.length?"":"on")+'">Wszystkie</button>'+(cats||[]).filter(function(c){return c.n>0}).map(function(c){return'<button data-c="'+esc(c.name)+'" class="'+(O.cats.indexOf(c.name)>=0?"on":"")+'">'+esc(c.name)+'<small>'+c.n+'</small></button>'}).join("")+'</div>'+(cats===null?'<p class="ainfo">Wczytywanie kategorii…</p>':'')+'</div>';
-  h+='<div class="row" style="gap:28px;align-items:flex-start"><div class="opt"><span class="alab">Liczba impostorów</span><div class="step"><button id="im-">−</button><span>'+O.imp+'</span><button id="im+">+</button></div>'+(n>=3&&O.imp>mx?'<div class="warn">Przy '+n+' graczach najwyżej '+mx+'.</div>':'')+'</div>';
-  h+='<div class="opt"><span class="alab">Czas rundy</span><div class="seg" id="otime">'+[0,1,2,3,5,7,10].map(function(t){return'<button data-t="'+t+'" class="'+(O.time===t?"on":"")+'">'+(t?t+" min":"bez limitu")+'</button>'}).join("")+'</div></div></div>';
-  h+='<div class="row" style="gap:28px;align-items:flex-start"><div class="opt"><span class="alab">Impostor dostaje</span><div class="seg" id="oclue">'+[["none","nic"],["hint","podpowiedź (podobne hasło)"],["under","podobne hasło, ale nie wie, że jest impostorem"]].map(function(c){return'<button data-v="'+c[0]+'" class="'+(O.clue===c[0]?"on":"")+'">'+c[1]+'</button>'}).join("")+'</div></div>';
-  h+='<div class="opt"><span class="alab">Kategoria dla impostora</span><label class="swl"><span class="sw"><input type="checkbox" id="oshow"'+(O.showCat?" checked":"")+(O.clue==="under"?" disabled":"")+'><span></span></span>'+(O.clue==="under"?'widzi (w trybie Tajniak zawsze)':'impostor widzi kategorię')+'</label></div></div>';
-  h+='<div class="row" style="gap:28px;align-items:flex-start"><div class="opt"><span class="alab">Kolejka wypowiedzi</span><div class="seg" id="oturn">'+[["off","naturalna (przy stole)"],["show","aplikacja wskazuje, kto mówi"],["online","online: słowa wpisywane w aplikacji"]].map(function(c){return'<button data-v="'+c[0]+'" class="'+(O.turns===c[0]?"on":"")+'">'+c[1]+'</button>'}).join("")+'</div></div>'+(O.turns!=="off"?'<div class="opt"><span class="alab">Liczba kolejek</span><div class="seg" id="olaps">'+[1,2,3].map(function(n){return'<button data-n="'+n+'" class="'+(O.laps===n?"on":"")+'">'+n+'</button>'}).join("")+'</div></div>':'')+'</div>';
+  h+='<div class="row" style="gap:28px;align-items:flex-start"><div class="opt"><span class="alab">Liczba impostorów</span><div class="step"><button id="im-"'+(O.imp<=1?' disabled':'')+' aria-label="Mniej">−</button><span>'+O.imp+'</span><button id="im+"'+(O.imp>=mx?' disabled':'')+' aria-label="Więcej">+</button></div>'+(n>=3?'<div class="ainfo" style="margin-top:6px;font-size:13px">Przy '+n+' graczach najwyżej '+mx+'.</div>':'')+'</div>';
+  h+='<div class="opt"><span class="alab">Czas rundy</span>'+seg("otime",[0,1,2,3,5,7,10].map(function(t){return[t,t?t+" min":"bez limitu"]}),O.time,"t")+'</div></div>';
+  h+='<div class="row" style="gap:28px;align-items:flex-start"><div class="opt"><span class="alab">Sposób mówienia</span>'+seg("oturn",TURNS,O.turns,"v")+'</div>'+(O.turns!=="off"?'<div class="opt"><span class="alab">Liczba kolejek</span>'+seg("olaps",[[1,"1"],[2,"2"],[3,"3"]],O.laps,"n")+'</div>':'')+'</div>';
+  h+='<details class="more"><summary>Więcej ustawień</summary><div class="opt"><label class="swl"><span class="sw"><input type="checkbox" id="oshow"'+(O.showCat||O.clue==="under"?" checked":"")+(O.clue==="under"?" disabled":"")+'><span></span></span>'+(O.clue==="under"?'Impostor widzi kategorię (w wariancie Tajniak zawsze)':'Impostor widzi kategorię')+'</label></div><div class="opt"><label class="swl"><span class="sw"><input type="checkbox" id="opts"'+(O.pts!==false?" checked":"")+'><span></span></span>Liczenie punktów przez całą grę</label></div></details>';
   return h+'</div>'}
  function wireOpts(){
+  var oo=$("oopen");if(oo)oo.onclick=function(){openOpts=true;sig="";draw()};var oc=$("oclose");if(oc)oc.onclick=function(){openOpts=false;sig="";draw()};
+  if(!openOpts)return;
   Array.prototype.forEach.call(document.querySelectorAll("#oturn button"),function(b){b.onclick=function(){O.turns=b.getAttribute("data-v");changed()}});
   Array.prototype.forEach.call(document.querySelectorAll("#olaps button"),function(b){b.onclick=function(){O.laps=+b.getAttribute("data-n");changed()}});
   Array.prototype.forEach.call(document.querySelectorAll("#ocat button"),function(b){b.onclick=function(){var c=b.getAttribute("data-c");if(!c)O.cats=[];else{var k=O.cats.indexOf(c);if(k>=0)O.cats.splice(k,1);else O.cats.push(c)}changed()}});
   Array.prototype.forEach.call(document.querySelectorAll("#otime button"),function(b){b.onclick=function(){O.time=+b.getAttribute("data-t");changed()}});
   Array.prototype.forEach.call(document.querySelectorAll("#oclue button"),function(b){b.onclick=function(){O.clue=b.getAttribute("data-v");changed()}});
-  $("im-").onclick=function(){if(O.imp>1){O.imp--;changed()}};$("im+").onclick=function(){if(O.imp<9){O.imp++;changed()}};
-  var sh=$("oshow");if(sh)sh.onchange=function(){O.showCat=sh.checked;changed()}}
- function changed(){sig="";draw();clearTimeout(saveT);saveT=setTimeout(function(){api({cmd:"opts",g:code,opt:O}).catch(function(){})},700)}
- function playersHtml(){var n=st.names.length;return'<div class="panel"><h2>Gracze: '+n+'</h2>'+(n?'<div class="chips">'+st.names.map(function(x){return'<span class="chip">'+esc(x)+'<button class="x" data-n="'+esc(x)+'" title="Usuń gracza">×</button></span>'}).join("")+'</div>':'<p class="sub">Czekamy na pierwszych graczy. Prowadzący też może grać: wystarczy zeskanować kod telefonem.</p>')+(n<3?'<p class="ainfo">Do gry potrzeba co najmniej 3 osób.</p>':'')+'</div>'}
- function joinHtml(){return'<div class="panel" style="text-align:center"><p class="eyebrow">Zeskanuj i dołącz</p><div class="qr" id="qr"></div><div class="gcode">'+esc(code)+'</div><div class="glink">'+esc(joinUrl(code))+'</div><p style="margin-top:12px"><button class="btn ghost" id="cp" style="font-size:15px;padding:10px 14px">Kopiuj link do wysłania</button></p></div>'}
- function bar(){var p=st.phase;return'<div class="hbar"><span class="sp">Gra '+esc(code)+(st.round?' · runda '+st.round:'')+'</span>'+(p==="play"?(st.order&&st.turn<st.total?'<button class="btn ghost" id="bskip">Pomiń: '+esc(st.order[st.turn%st.order.length])+'</button>':'')+'<button class="btn ghost" id="blob">Przerwij rundę</button><button class="btn ghost" id="brev">Odkryj bez głosowania</button><button class="btn" id="bvote">Głosowanie</button>':p==="vote"||p==="guess"?'<button class="btn" id="brev">Odkryj wynik</button>':'<button class="btn" id="bdeal">'+(p==="reveal"?'Kolejna runda':'Rozdaj hasła')+'</button>')+'<a class="btn ghost" href="#admin" target="_blank">Baza haseł ↗</a><button class="btn ghost" id="bend">Zakończ grę</button></div>'}
+  $("im-").onclick=function(){if(O.imp>1){O.imp--;changed()}};$("im+").onclick=function(){if(O.imp<maxImp(st.names.length)){O.imp++;changed()}};
+  var sh=$("oshow");if(sh)sh.onchange=function(){O.showCat=sh.checked;changed()};
+  var sp=$("opts");if(sp)sp.onchange=function(){O.pts=sp.checked;changed()}}
+ function save(){clearTimeout(saveT);saveT=setTimeout(function(){api({cmd:"opts",g:code,opt:O}).catch(function(){})},700)}
+ function changed(){sig="";draw();save()}
+ function playersHtml(){var n=st.names.length;return'<div class="panel"><h2>Gracze: '+n+'</h2>'+(n?'<div class="chips">'+st.names.map(function(x){return'<span class="chip">'+esc(x)+'<button class="x" data-n="'+esc(x)+'" title="Usuń gracza" aria-label="Usuń gracza '+esc(x)+'">×</button></span>'}).join("")+'</div>':'<p class="sub">Czekamy na pierwszych graczy. Prowadzący też może grać: wystarczy zeskanować kod telefonem.</p>')+(n<3?'<p class="ainfo">Do gry potrzeba co najmniej 3 osób.</p>':'')+'</div>'}
+ function joinHtml(){return'<div class="panel" style="text-align:center"><p class="eyebrow">Zeskanuj i dołącz</p><div class="qr" id="qr"></div><div class="gcode">'+esc(code)+'</div><div class="glink">'+esc(joinUrl(code))+'</div><p class="row" style="margin-top:12px;justify-content:center"><button class="btn ghost" id="cp" style="font-size:15px;padding:10px 14px">Udostępnij link</button><a class="btn ghost" href="#sala/'+esc(code)+'" target="_blank" style="font-size:15px;padding:10px 14px">Ekran dla sali ↗</a></p></div>'}
+ function bar(){var p=st.phase,few=st.names.length<3;return'<div class="hbar"><span class="sp">Gra '+esc(code)+(st.round?' · runda '+st.round:'')+(few&&(p==="lobby"||p==="reveal")?' · potrzeba co najmniej 3 graczy':'')+'</span>'+(p==="play"?(st.order&&st.turn<st.total?'<button class="btn ghost" id="bskip">Pomiń: '+esc(st.order[st.turn%st.order.length])+'</button>':'')+'<button class="btn ghost" id="blob">Przerwij rundę</button><button class="btn ghost" id="brev">Odkryj bez głosowania</button><button class="btn" id="bvote">Głosowanie</button>':p==="vote"||p==="guess"?'<button class="btn" id="brev">Odkryj wynik</button>':'<button class="btn" id="bdeal"'+(few?' disabled':'')+'>'+(p==="reveal"?'Kolejna runda':'Rozdaj hasła')+'</button>')+'<button class="btn ghost" id="bend">Zakończ grę</button></div>'}
  function draw(){if(!st)return;var d=st;
-  var s=JSON.stringify([d.phase,d.round,d.names,d.rev,d.start,d.time,O,cats&&cats.length,d.voted,d.turn,d.clues,d.guesser]);if(s===sig)return;sig=s;
-  var h=brand("Ekran prowadzącego · gra "+code);
-  if(d.phase==="play"){
-   h+='<div class="minqr" id="qr"></div><div class="stage"><p class="eyebrow">Runda '+d.round+' · w grze '+d.nin+' '+plOs(d.nin)+'</p>'+(d.time?'<div class="timer" id="tm"></div>':'<div class="big" style="margin:3vh 0">Bez limitu czasu</div>')+''+(d.order?'<h1 class="big" style="margin-top:3vh">'+(d.turn<d.total?'Teraz: '+esc(d.order[d.turn%d.order.length])+(d.laps>1?' <span class="sub" style="font-size:.6em">(kolejka '+(Math.floor(d.turn/d.order.length)+1)+' z '+d.laps+')</span>':''):'Wszyscy się wypowiedzieli')+'</h1>'+cluesHtml(d,"")+'<p class="sub" id="tmsg">'+(d.turns==="online"?'Gracze wpisują słowa na telefonach; po ostatnim słowie głosowanie rusza samo.':'Wskazana osoba mówi słowo i na telefonie przekazuje kolejkę dalej. Potem uruchom głosowanie.')+'</p>':'<h1 class="big" style="margin-top:3vh">Zaczyna: '+esc(d.start)+'</h1><p class="sub" id="tmsg">Każdy po kolei mówi jedno słowo związane z hasłem. Potem uruchom głosowanie na telefonach.</p>')+'<p class="sub">Kategorie: '+esc(d.dopt.cats.length?d.dopt.cats.join(", "):"wszystkie")+' · impostorów: '+d.dopt.imp+'</p></div>';
-  }else if(d.phase==="guess"){
-   h+='<div class="minqr" id="qr"></div><div class="stage"><p class="eyebrow">Runda '+d.round+' · impostor się ujawnił</p><div class="reveal">🎭 '+esc(d.guesser)+'</div><h1 class="big">odgaduje hasło…</h1>'+cluesHtml(d,"")+'</div>';
-  }else if(d.phase==="vote"){var vt=d.voted||[],all=vt.length>=d.nin;
-   h+='<div class="minqr" id="qr"></div><div class="stage"><p class="eyebrow">Runda '+d.round+' · głosowanie</p><h1 class="big">Kto jest impostorem?</h1><div class="reveal vcount" style="color:var(--text)">'+vt.length+' / '+d.nin+'</div><p class="sub">'+(all?'<b class="ok">Wszyscy zagłosowali.</b> Możesz odkryć wynik.':'Gracze głosują na telefonach. Głos można zmienić do chwili odkrycia wyniku.')+'</p>'+(d.turns==="online"?cluesHtml(d,""):'')+'<div class="chips vchips" style="justify-content:center;margin-top:22px">'+(d.inNames||[]).map(function(n){var ok=vt.indexOf(n)>=0;return'<span class="chip'+(ok?' done':'')+'">'+(ok?'✓ ':'')+esc(n)+'</span>'}).join("")+'</div></div>';
-  }else{
-   if(d.phase==="reveal"){var r=d.rev||{},one=r.imps&&r.imps.length===1;h+='<div class="panel" style="text-align:center;margin-bottom:20px"><p class="eyebrow">Runda '+d.round+' · '+(one?'impostorem był(a)':'impostorami byli')+'</p><div class="reveal">'+esc((r.imps||[]).join(", "))+'</div><p class="sub" style="font-size:24px">Hasło: <b style="color:var(--text)">'+esc(r.word)+'</b> ('+esc(r.cat)+')'+(r.hint&&r.clue!=="none"?' · impostor '+(r.clue==="under"?'miał hasło':'miał podpowiedź')+': <b style="color:var(--text)">'+esc(r.hint)+'</b>':'')+'</p>'+(d.turns==="online"&&d.clues&&d.clues.length?cluesHtml(d,""):'')+(r.guess?'<div style="margin-top:18px">'+guessHtml(r.guess)+'</div>':r.vote?'<div style="max-width:760px;margin:18px auto 0;text-align:left">'+voteHtml(r.vote)+'</div>':'')+'</div>'}
-   h+='<div class="hgrid"><div>'+joinHtml()+'</div><div>'+playersHtml()+optsHtml()+'</div></div>';
-  }
+  var mx=maxImp(d.names.length);if(O&&O.imp>mx){O.imp=mx;save()}
+  var s=JSON.stringify([d.phase,d.round,d.names,d.rev,d.start,d.time,O,openOpts,cats&&cats.length,d.voted,d.turn,d.clues,d.guesser,d.score]);if(s===sig)return;sig=s;
+  var h='<div class="hhead">'+brand("Prowadzenie · gra "+code)+'<div class="alinks"><a class="btn ghost" href="#sala/'+esc(code)+'" target="_blank">Ekran dla sali ↗</a><a class="btn ghost" href="#admin" target="_blank">Baza haseł ↗</a></div></div>';
+  h+=stageHtml(d,code,true);
+  if(d.phase==="lobby"||d.phase==="reveal")h+='<div class="hgrid"><div>'+joinHtml()+'</div><div>'+playersHtml()+optsHtml()+(d.phase==="lobby"?scoreHtml(d.score):'')+'</div></div>';
   show(h+bar());
   var small=d.phase==="play"||d.phase==="vote"||d.phase==="guess",q=$("qr");if(q)qr(q,joinUrl(code),small?110:240);if(q&&small)q.insertAdjacentHTML("beforeend",'<div>'+esc(code)+'</div>');
-  if(d.phase==="lobby"||d.phase==="reveal"){wireOpts();var cp=$("cp");if(cp)cp.onclick=function(){var t=joinUrl(code);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("Link skopiowany.")}).catch(function(){prompt("Skopiuj link:",t)})};
-   Array.prototype.forEach.call(document.querySelectorAll(".chip .x"),function(b){b.onclick=function(){var n=b.getAttribute("data-n");if(confirm("Usunąć gracza „"+n+"” z gry?"))cmd({cmd:"kick",name:n})}})}
-  var bd=$("bdeal");if(bd)bd.onclick=function(){clearTimeout(saveT);cmd({cmd:"deal",opt:O})};
-  var br=$("brev");if(br)br.onclick=function(){if(d.phase==="vote"&&(d.voted||[]).length<d.nin&&!confirm("Nie wszyscy zagłosowali ("+(d.voted||[]).length+" z "+d.nin+"). Odkryć wynik?"))return;cmd({cmd:"reveal"})};
+  if(d.phase==="lobby"||d.phase==="reveal"){wireOpts();var cp=$("cp");if(cp)cp.onclick=function(){QOkno.udostepnij(joinUrl(code),"Q Impo · gra "+code)};
+   Array.prototype.forEach.call(document.querySelectorAll(".chip .x"),function(b){b.onclick=function(){var n=b.getAttribute("data-n");QOkno.pytaj({tytul:"Usunąć gracza „"+n+"”?",tekst:"Telefon tej osoby wróci do ekranu pseudonimu.",ok:"Usuń",grozne:true}).then(function(y){if(y)cmd({cmd:"kick",name:n})})}})}
+  var bd=$("bdeal");if(bd)bd.onclick=function(){clearTimeout(saveT);openOpts=false;cmd({cmd:"deal",opt:O})};
+  var br=$("brev");if(br)br.onclick=function(){if(d.phase==="vote"&&(d.voted||[]).length<d.nin){QOkno.pytaj({tytul:"Odkryć wynik?",tekst:"Zagłosowało "+(d.voted||[]).length+" z "+d.nin+" graczy.",ok:"Odkryj wynik"}).then(function(y){if(y)cmd({cmd:"reveal"})});return}cmd({cmd:"reveal"})};
   var bv=$("bvote");if(bv)bv.onclick=function(){cmd({cmd:"vote"})};
   var bs=$("bskip");if(bs)bs.onclick=function(){cmd({cmd:"skip"})};
-  var bl=$("blob");if(bl)bl.onclick=function(){if(confirm("Przerwać rundę i wrócić do ustawień? Hasło nie zostanie ujawnione."))cmd({cmd:"lobby"})};
-  $("bend").onclick=function(){if(confirm("Zakończyć grę "+code+"? Gracze zobaczą komunikat o końcu gry."))api({cmd:"end",g:code}).then(function(){ended()})};
+  var bl=$("blob");if(bl)bl.onclick=function(){QOkno.pytaj({tytul:"Przerwać rundę?",tekst:"Wrócisz do ustawień, a hasło nie zostanie ujawnione.",ok:"Przerwij rundę",grozne:true}).then(function(y){if(y){openOpts=true;cmd({cmd:"lobby"})}})};
+  $("bend").onclick=function(){QOkno.pytaj({tytul:"Zakończyć grę "+code+"?",tekst:"Gracze zobaczą komunikat o końcu gry.",ok:"Zakończ grę",grozne:true}).then(function(y){if(y)api({cmd:"end",g:code}).then(function(){ended()})})};
   tm()}
  function cmd(o){o.g=code;document.body.classList.add("busy");Array.prototype.forEach.call(document.querySelectorAll(".hbar .btn"),function(b){b.disabled=true});
   return api(o).then(function(d){document.body.classList.remove("busy");if(!d.ok){if(d.error!=="pin")toast(d.error==="nogame"?"Gra już nie istnieje.":(d.error||"Błąd"),1);sig="";draw();return}var t=$("toast");if(t)t.style.opacity=0;OFF=d.now-Date.now();st=d;sig="";draw()}).catch(function(){document.body.classList.remove("busy");toast("Brak połączenia z serwerem.",1);sig="";draw()})}
- function tm(){var e=$("tm");if(!e||!st||st.phase!=="play")return;var l=left(st);if(l===null)return;e.textContent=mmss(l);e.className="timer"+(l<=0?" out":"");var m=$("tmsg");if(l<=0&&m&&!m._o){m._o=1;m.innerHTML='<b style="color:var(--bad)">Czas minął!</b> Uruchom głosowanie: kto jest impostorem?'}}
+ function tm(){stageTick(st)}
  if(code)ls("hostg",code);
  every(2000,function(){if(code&&sig!=="end"&&pin)poll()});every(250,tm);
- if(pin)start();else pinLogin("Ekran prowadzącego",function(p){pin=p;start()});
+ if(pin)start();else pinLogin("Prowadzenie gry",function(p){pin=p;start()});
+}
+/* Wspólna część pulpitu i ekranu dla sali: zegar, kolejka, głosowanie, wynik rundy (bez elementów sterowania). */
+function stageHtml(d,code,ctl){var h="";
+ if(d.phase==="play"){
+  h+='<div class="minqr" id="qr"></div><div class="stage"><p class="eyebrow">Runda '+d.round+' · w grze '+d.nin+' '+plOs(d.nin)+'</p>'+(d.time?'<div class="timer" id="tm"></div>':'<div class="big" style="margin:3vh 0">Bez limitu czasu</div>')+(d.order?'<h1 class="big" style="margin-top:3vh">'+(d.turn<d.total?'Teraz: '+esc(d.order[d.turn%d.order.length])+(d.laps>1?' <span class="sub" style="font-size:.6em">(kolejka '+(Math.floor(d.turn/d.order.length)+1)+' z '+d.laps+')</span>':''):'Wszyscy się wypowiedzieli')+'</h1>'+cluesHtml(d,"")+'<p class="sub" id="tmsg">'+(d.turns==="online"?'Gracze wpisują słowa na telefonach; po ostatnim słowie głosowanie rusza samo.':'Wskazana osoba mówi słowo i na telefonie przekazuje kolejkę dalej.'+(ctl?' Potem uruchom głosowanie.':''))+'</p>':'<h1 class="big" style="margin-top:3vh">Zaczyna: '+esc(d.start)+'</h1><p class="sub" id="tmsg">Każdy po kolei mówi jedno słowo kojarzące się z hasłem.'+(ctl?' Potem uruchom głosowanie na telefonach.':' Potem głosowanie na telefonach.')+'</p>')+'<p class="sub">Kategorie: '+esc(d.dopt.cats.length?d.dopt.cats.join(", "):"wszystkie")+' · impostorów: '+d.dopt.imp+'</p></div>';
+ }else if(d.phase==="guess"){
+  h+='<div class="minqr" id="qr"></div><div class="stage"><p class="eyebrow">Runda '+d.round+' · impostor się ujawnił</p><div class="reveal">🎭 '+esc(d.guesser)+'</div><h1 class="big">odgaduje hasło…</h1>'+cluesHtml(d,"")+'</div>';
+ }else if(d.phase==="vote"){var vt=d.voted||[],all=vt.length>=d.nin;
+  h+='<div class="minqr" id="qr"></div><div class="stage"><p class="eyebrow">Runda '+d.round+' · głosowanie</p><h1 class="big">Kto jest impostorem?</h1><div class="reveal vcount" style="color:var(--text)">'+vt.length+' / '+d.nin+'</div><p class="sub">'+(all?'<b class="ok">Wszyscy zagłosowali.</b>'+(ctl?' Możesz odkryć wynik.':''):'Gracze głosują na telefonach. Głos można zmienić do chwili odkrycia wyniku.')+'</p>'+(d.turns==="online"?cluesHtml(d,""):'')+'<div class="chips vchips" style="justify-content:center;margin-top:22px">'+(d.inNames||[]).map(function(n){var ok=vt.indexOf(n)>=0;return'<span class="chip'+(ok?' done':'')+'">'+(ok?'✓ ':'')+esc(n)+'</span>'}).join("")+'</div></div>';
+ }else if(d.phase==="reveal"){var r=d.rev||{},one=r.imps&&r.imps.length===1;
+  h+='<div class="panel" style="text-align:center;margin-bottom:20px"><p class="eyebrow">Runda '+d.round+' · '+(one?'impostor':'impostorzy')+'</p><div class="reveal">'+esc((r.imps||[]).join(", "))+'</div><p class="sub" style="font-size:24px">Hasło: <b style="color:var(--text)">'+esc(r.word)+'</b> ('+esc(r.cat)+')'+(r.hint&&r.clue!=="none"?' · impostor '+(r.clue==="under"?'miał hasło':'miał podpowiedź')+': <b style="color:var(--text)">'+esc(r.hint)+'</b>':'')+'</p>'+(d.turns==="online"&&d.clues&&d.clues.length?cluesHtml(d,""):'')+(r.guess?'<div style="margin-top:18px">'+guessHtml(r.guess)+'</div>':r.vote?'<div style="max-width:760px;margin:18px auto 0;text-align:left">'+voteHtml(r.vote)+'</div>':'')+(d.score&&d.score.length?'<div style="max-width:560px;margin:0 auto;text-align:left">'+scoreHtml(d.score)+'</div>':'')+'</div>';
+ }
+ return h}
+function stageTick(st){var e=$("tm");if(!e||!st||st.phase!=="play")return;var l=left(st);if(l===null)return;e.textContent=mmss(l);e.className="timer"+(l<=0?" out":"");var m=$("tmsg");if(l<=0&&m&&!m._o){m._o=1;m.innerHTML='<b style="color:var(--bad)">Czas minął!</b> Teraz głosowanie: kto jest impostorem?'}}
+
+/* ---------- Ekran dla sali (rzutnik, telewizor): tylko do oglądania, bez PIN-u i bez sterowania ---------- */
+function salaPage(code){
+ document.body.className="host sala";setTitle("Ekran dla sali");
+ var st=null,sig="",busy=false;
+ if(!code){show(brand("Ekran dla sali")+'<h1 class="big">Brak kodu gry</h1><p class="sub">Ekran dla sali otwiera się z ekranu prowadzenia gry.</p>');return}
+ function poll(){if(busy)return;busy=true;get("action=hstate&g="+encodeURIComponent(code)).then(function(d){busy=false;theme(d);if(!d.ok){if(d.error==="nogame"&&sig!=="end"){sig="end";st=null;show(brand("Ekran dla sali")+'<h1 class="big">Gra '+esc(code)+' jest zakończona</h1><p class="sub">Dziękujemy za grę.</p>')}return}OFF=d.now-Date.now();st=d;draw()}).catch(function(){busy=false})}
+ function draw(){var d=st,s=JSON.stringify([d.phase,d.round,d.names,d.rev,d.start,d.time,d.voted,d.turn,d.clues,d.guesser,d.score,d.opt]);if(s===sig)return;sig=s;
+  var h=brand("Ekran dla sali · gra "+code);
+  if(d.phase==="lobby")h+='<div class="sgrid"><div class="panel" style="text-align:center"><p class="eyebrow">Zeskanuj i dołącz</p><div class="qr" id="qr"></div><div class="gcode">'+esc(code)+'</div><div class="glink">'+esc(joinUrl(code))+'</div></div><div><div class="panel"><h2>Gracze: '+d.names.length+'</h2>'+(d.names.length?'<div class="chips">'+d.names.map(function(x){return'<span class="chip">'+esc(x)+'</span>'}).join("")+'</div>':'<p class="sub">Czekamy na pierwszych graczy.</p>')+'</div>'+rulesHtml(d.opt,true)+(d.score&&d.score.length?'<div class="panel" style="margin-top:18px">'+scoreHtml(d.score)+'</div>':'')+'</div></div>';
+  else{h+=stageHtml(d,code,false);if(d.phase==="reveal")h+='<div class="minqr" id="qr"></div>'}
+  show(h);var q=$("qr");if(q){var big=d.phase==="lobby";qr(q,joinUrl(code),big?280:110);if(!big)q.insertAdjacentHTML("beforeend",'<div>'+esc(code)+'</div>')}
+  stageTick(st)}
+ show(brand("Ekran dla sali")+'<p class="sub">Łączenie z grą '+esc(code)+'…</p>');
+ poll();every(2000,poll);every(250,function(){stageTick(st)});
 }
 
 /* ---------- Baza haseł (#admin) ---------- */
@@ -345,12 +419,12 @@ function adminPage(){
  function load(){if(!D)show('<p class="sub">Ładowanie…</p>');api({op:"load"}).then(function(d){if(!d.ok){if(d.error==="pin"){ls("pin","");pinLogin("Baza haseł",function(p){pin=p;load()},"Nieprawidłowy PIN.")}else pinLogin("Baza haseł",function(p){pin=p;load()},d.error);return}take(d);draw()}).catch(function(){if(D)toast("Brak połączenia z serwerem.",1);else pinLogin("Baza haseł",function(p){pin=p;load()},"Brak połączenia z serwerem.")})}
  function take(d){D=d;theme(d);dirty={}}
  function run(o){if(busy)return Promise.resolve(false);busy=true;document.body.classList.add("busy");return api(o).then(function(d){busy=false;document.body.classList.remove("busy");if(!d.ok){toast(d.error==="pin"?"Nieprawidłowy PIN.":(d.error||"Błąd"),1);return false}take(d);closeModal();draw();if(d.msg)toast(d.msg);return true}).catch(function(){busy=false;document.body.classList.remove("busy");toast("Brak połączenia z serwerem.",1);return false})}
- function head(){var on=D.words.filter(function(w){return w.on}).length;return'<div class="ahead"><div class="abrand">'+IMARK+'<div><p class="eyebrow">Panel prowadzącego</p><h1 class="big" style="font-size:clamp(22px,3.2vw,34px)">'+esc(QT)+' · baza haseł</h1></div></div><div class="alinks"><a class="btn ghost" href="#host">Ekran prowadzącego</a><button class="btn ghost" id="arf">Odśwież</button><button class="btn ghost" id="aout">Wyloguj</button></div></div><p class="ainfo">Haseł: '+D.words.length+' (aktywnych '+on+') w '+D.cats.length+' kategoriach. Hasła możesz też edytować bezpośrednio w arkuszu, w karcie „Hasła”.</p><div class="atabs"><button class="atab'+(tab==="w"?" on":"")+'" data-t="w">Hasła</button><button class="atab'+(tab==="s"?" on":"")+'" data-t="s">Ustawienia</button></div>'}
+ function head(){var on=D.words.filter(function(w){return w.on}).length;return'<div class="ahead"><div class="abrand">'+IMARK+'<div><p class="eyebrow">Panel prowadzącego</p><h1 class="big" style="font-size:clamp(22px,3.2vw,34px)">'+esc(QT)+' · baza haseł</h1></div></div><div class="alinks"><a class="btn ghost" href="#host">Nowa gra</a><button class="btn ghost" id="arf">Odśwież</button><button class="btn ghost" id="aout">Wyloguj</button></div></div><p class="ainfo">Haseł: '+D.words.length+' (aktywnych '+on+') w '+D.cats.length+' kategoriach. Kopię haseł arkusz pobiera co kilka minut (karta „Hasła”).</p><div class="atabs"><button class="atab'+(tab==="w"?" on":"")+'" data-t="w">Hasła</button><button class="atab'+(tab==="s"?" on":"")+'" data-t="s">Ustawienia</button></div>'}
  function visible(){var q=F.q.toLowerCase();return D.words.filter(function(w){if(F.cat&&w.cat!==F.cat)return false;if(F.st==="on"&&!w.on)return false;if(F.st==="off"&&w.on)return false;if(q&&(w.word+" "+w.alt.join(" ")).toLowerCase().indexOf(q)<0)return false;return true})}
  function wordsHtml(){var v=visible();
   var h='<div class="abar"><select class="ain" id="fcat"><option value="">Wszystkie kategorie</option>'+D.cats.map(function(c){return'<option'+(F.cat===c.name?" selected":"")+' value="'+esc(c.name)+'">'+esc(c.name)+' ('+c.all+')</option>'}).join("")+'</select><select class="ain" id="fst"><option value="">Wszystkie</option><option value="on"'+(F.st==="on"?" selected":"")+'>Włączone</option><option value="off"'+(F.st==="off"?" selected":"")+'>Wyłączone</option></select><input class="ain" id="fq" placeholder="Szukaj hasła…" value="'+esc(F.q)+'"><button class="btn" id="wnew">+ Hasło</button><button class="btn ghost" id="wbulk">+ Wiele haseł</button></div>';
   if(F.cat){var all=D.words.filter(function(w){return w.cat===F.cat}),allOn=all.every(function(w){return w.on});h+='<p class="ainfo row"><span>Kategoria „'+esc(F.cat)+'”: '+all.length+' haseł.</span><button class="btn ghost" id="cren" style="font-size:14px;padding:7px 12px">Zmień nazwę</button><button class="btn ghost" id="call" style="font-size:14px;padding:7px 12px">'+(allOn?'Wyłącz całą kategorię':'Włącz całą kategorię')+'</button></p>'}
-  h+='<div id="wlist">'+(v.length?v.map(function(w){return'<div class="wrow'+(w.on?'':' off')+'" data-r="'+w.row+'"><label class="sw" title="Aktywne w losowaniu"><input type="checkbox" class="wact"'+(w.on?" checked":"")+'><span></span></label><div class="wbody"><div class="wcat">'+esc(w.cat)+'</div><div class="wword">'+esc(w.word)+'</div>'+(w.alt.length?'<div class="walt">Dla impostora: '+esc(w.alt.join(" · "))+'</div>':'<div class="walt" style="opacity:.7">Bez podobnego hasła: impostor dostanie inne hasło z tej kategorii</div>')+'</div><div class="row" style="gap:6px"><button class="ib" data-a="ed" title="Edytuj">✎</button><button class="ib del" data-a="del" title="Usuń">🗑</button></div></div>'}).join(""):'<div class="msg">Brak haseł spełniających kryteria.</div>')+'</div>';
+  h+='<div id="wlist">'+(v.length?v.map(function(w){return'<div class="wrow'+(w.on?'':' off')+'" data-r="'+w.row+'"><label class="sw" title="Aktywne w losowaniu"><input type="checkbox" class="wact"'+(w.on?" checked":"")+'><span></span></label><div class="wbody"><div class="wcat">'+esc(w.cat)+'</div><div class="wword">'+esc(w.word)+'</div>'+(w.alt.length?'<div class="walt">Dla impostora: '+esc(w.alt.join(" · "))+'</div>':'<div class="walt" style="opacity:.8">Bez podobnego hasła: impostor dostanie inne hasło z tej kategorii. <button class="linkbtn" data-a="alt" style="padding:0;font-size:14px">Dodaj podobne</button></div>')+'</div><div class="row" style="gap:6px"><button class="ib" data-a="ed" title="Edytuj">✎</button><button class="ib del" data-a="del" title="Usuń">🗑</button></div></div>'}).join(""):'<div class="msg">Brak haseł spełniających kryteria.</div>')+'</div>';
   return h}
  function setHtml(){return'<div class="agrid"><div class="acard">'+D.settings.map(function(o,k){var v=dirty.hasOwnProperty(o.label)?dirty[o.label]:o.value;return'<div class="afield"><label class="alab" for="s'+k+'">'+esc(o.label)+'</label>'+(o.opts?'<select class="ain" id="s'+k+'">'+o.opts.map(function(x){return'<option'+(x===v?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select>':'<input class="ain" id="s'+k+'" value="'+esc(v)+'">')+'</div>'}).join("")+'<button class="btn" id="ssave"'+(Object.keys(dirty).length?'':' disabled')+'>Zapisz ustawienia</button></div><div class="acard"><p class="sub" style="margin:0;font-size:16px">Wartości domyślne obowiązują w nowo tworzonych grach; w trakcie gry prowadzący zmienia je na swoim ekranie. PIN prowadzącego zmienia się w arkuszu (karta „Sterowanie”) albo z menu arkusza „Q Impo”.</p></div></div>'}
  function draw(){show(head()+(tab==="w"?wordsHtml():setHtml()));wire()}
@@ -358,27 +432,28 @@ function adminPage(){
  function catList(){return'<datalist id="catl">'+D.cats.map(function(c){return'<option value="'+esc(c.name)+'">'}).join("")+'</datalist>'}
  function modal(h){closeModal();document.body.insertAdjacentHTML("beforeend",'<div class="aover" id="ov"><div class="amodal">'+h+'</div></div>');$("ov").onclick=function(e){if(e.target.id==="ov")closeModal()};var f=document.querySelector("#ov input,#ov textarea");if(f)f.focus()}
  function closeModal(){var o=$("ov");if(o)o.remove()}
- function editor(w){modal('<h2>'+(w?'Edytuj hasło':'Nowe hasło')+'</h2><div class="afield"><label class="alab" for="ecat">Kategoria</label><input class="ain" id="ecat" list="catl" maxlength="40" value="'+esc(w?w.cat:(F.cat||ls("lastcat")))+'">'+catList()+'</div><div class="afield"><label class="alab" for="eword">Hasło</label><input class="ain" id="eword" maxlength="60" value="'+esc(w?w.word:"")+'"></div><div class="afield"><label class="alab" for="ealt">Podobne hasła dla impostora (opcjonalnie, oddziel średnikiem)</label><input class="ain" id="ealt" placeholder="np. Tygrys; Pies" value="'+esc(w?w.alt.join("; "):"")+'"></div><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="ecan">Anuluj</button><button class="btn" id="esav">Zapisz</button></div>');
-  if(w)$("eword").focus();$("ecan").onclick=closeModal;
+ function editor(w,focusAlt){modal('<h2>'+(w?'Edytuj hasło':'Nowe hasło')+'</h2><div class="afield"><label class="alab" for="ecat">Kategoria</label><input class="ain" id="ecat" list="catl" maxlength="40" value="'+esc(w?w.cat:(F.cat||ls("lastcat")))+'">'+catList()+'</div><div class="afield"><label class="alab" for="eword">Hasło</label><input class="ain" id="eword" maxlength="60" value="'+esc(w?w.word:"")+'"></div><div class="afield"><label class="alab" for="ealt">Podobne hasła dla impostora (opcjonalnie, oddziel średnikiem)</label><input class="ain" id="ealt" placeholder="np. Tygrys; Pies" value="'+esc(w?w.alt.join("; "):"")+'"></div><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="ecan">Anuluj</button><button class="btn" id="esav">Zapisz</button></div>');
+  if(w)$(focusAlt?"ealt":"eword").focus();$("ecan").onclick=closeModal;
   function sv(){var c=$("ecat").value.trim(),t=$("eword").value.trim();if(!c){$("ecat").focus();return}if(!t){$("eword").focus();return}ls("lastcat",c);run({op:"wsave",row:w?w.row:0,orig:w?w.word:"",cat:c,word:t,alt:$("ealt").value})}
   $("esav").onclick=sv;Array.prototype.forEach.call(document.querySelectorAll("#ov input"),function(i){i.onkeydown=function(e){if(e.key==="Enter")sv()}})}
  function bulk(){modal('<h2>Dodaj wiele haseł</h2><div class="afield"><label class="alab" for="bcat">Kategoria (istniejąca lub nowa)</label><input class="ain" id="bcat" list="catl" maxlength="40" value="'+esc(F.cat||ls("lastcat"))+'">'+catList()+'</div><div class="afield"><label class="alab" for="btxt">Jedno hasło w linii; po średniku możesz dopisać podobne hasła</label><textarea class="ain" id="btxt" placeholder="Gdańsk; Gdynia; Sopot&#10;Westerplatte&#10;Żuraw; Brama Wyżynna"></textarea></div><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="bcan">Anuluj</button><button class="btn" id="bsav">Dodaj</button></div>');
   $("bcan").onclick=closeModal;$("bsav").onclick=function(){var c=$("bcat").value.trim();if(!c){$("bcat").focus();return}ls("lastcat",c);run({op:"wbulk",cat:c,text:$("btxt").value})}}
  function wire(){
-  Array.prototype.forEach.call(document.querySelectorAll(".atab"),function(b){b.onclick=function(){if(Object.keys(dirty).length&&!confirm("Porzucić niezapisane ustawienia?"))return;dirty={};tab=b.getAttribute("data-t");ls("admtab",tab);draw()}});
+  Array.prototype.forEach.call(document.querySelectorAll(".atab"),function(b){b.onclick=function(){var go=function(){dirty={};tab=b.getAttribute("data-t");ls("admtab",tab);draw()};if(!Object.keys(dirty).length){go();return}QOkno.pytaj({tytul:"Porzucić niezapisane ustawienia?",ok:"Porzuć",grozne:true}).then(function(y){if(y)go()})}});
   $("arf").onclick=load;$("aout").onclick=function(){ls("pin","");pin="";D=null;pinLogin("Baza haseł",function(p){pin=p;load()})};
   if(tab==="s"){D.settings.forEach(function(o,k){var e=$("s"+k);e.oninput=e.onchange=function(){if(e.value===o.value)delete dirty[o.label];else dirty[o.label]=e.value;$("ssave").disabled=!Object.keys(dirty).length;if(o.label==="Paleta kolorów")applyPal(e.value)}});
    $("ssave").onclick=function(){run({op:"set",changes:Object.keys(dirty).map(function(l){return{label:l,value:dirty[l]}})})};return}
   $("fcat").onchange=function(){F.cat=this.value;draw()};$("fst").onchange=function(){F.st=this.value;draw()};
   var fq=$("fq"),ft=null;fq.oninput=function(){var v=this.value;clearTimeout(ft);ft=setTimeout(function(){F.q=v;draw();var e=$("fq");e.focus();e.setSelectionRange(v.length,v.length)},300)};
   $("wnew").onclick=function(){editor(null)};$("wbulk").onclick=bulk;
-  var cr=$("cren");if(cr)cr.onclick=function(){var n=prompt("Nowa nazwa kategorii „"+F.cat+"”:",F.cat);if(!n||!n.trim()||n.trim()===F.cat)return;var from=F.cat;F.cat=n.trim();run({op:"catrename",from:from,to:n.trim()})};
+  var cr=$("cren");if(cr)cr.onclick=function(){QOkno.wpisz({tytul:"Nowa nazwa kategorii",tekst:"Kategoria „"+F.cat+"”",wartosc:F.cat,max:40,ok:"Zmień nazwę"}).then(function(n){if(!n||n===F.cat)return;var from=F.cat;F.cat=n;run({op:"catrename",from:from,to:n})})};
   var ca=$("call");if(ca)ca.onclick=function(){var all=D.words.filter(function(w){return w.cat===F.cat}),on=!all.every(function(w){return w.on});run({op:"wactive",on:on,items:all.map(function(w){return{row:w.row,orig:w.word}})})};
   Array.prototype.forEach.call(document.querySelectorAll(".wrow"),function(rw){var w=byRow(+rw.getAttribute("data-r"));
    rw.querySelector(".wact").onchange=function(){var on=this.checked;run({op:"wactive",on:on,row:w.row,orig:w.word}).then(function(ok){if(!ok)draw()})};
    rw.querySelector(".wbody").onclick=function(){editor(w)};
    rw.querySelector('[data-a="ed"]').onclick=function(){editor(w)};
-   rw.querySelector('[data-a="del"]').onclick=function(){if(confirm("Usunąć hasło „"+w.word+"” ("+w.cat+")?"))run({op:"wdelete",row:w.row,orig:w.word})}})}
+   var al=rw.querySelector('[data-a="alt"]');if(al)al.onclick=function(e){e.stopPropagation();editor(w,true)};
+   rw.querySelector('[data-a="del"]').onclick=function(){QOkno.pytaj({tytul:"Usunąć hasło „"+w.word+"”?",tekst:"Kategoria: "+w.cat+".",ok:"Usuń",grozne:true}).then(function(y){if(y)run({op:"wdelete",row:w.row,orig:w.word})})}})}
  if(pin)load();else pinLogin("Baza haseł",function(p){pin=p;load()});
 }
 
@@ -389,6 +464,7 @@ function route(){
  if(!SCRIPT_URL){show(brand()+'<h1 class="big">Gra nie jest jeszcze podłączona</h1><div class="msg">Brak adresu serwera (SCRIPT_URL w pliku impo/index.html).</div>');return}
  if(h==="admin"){adminPage();return}
  if(h==="host"||h.indexOf("host/")===0){hostPage(code4(h.split("/")[1]||""));return}
+ if(h.indexOf("sala")===0){salaPage(code4(h.split("/")[1]||""));return}
  var m=location.search.match(/[?&]g=([^&]+)/);
  player(m?code4(decodeURIComponent(m[1])):"");
 }

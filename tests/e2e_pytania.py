@@ -85,10 +85,11 @@ with sync_playwright() as p:
     host.click('[data-a=hl][data-id="%s"]' % id_center); host.wait_for_selector(".hlbig")
     P[1].wait_for_selector("#hl .hl", timeout=8000)
     check("wyróżnione pytanie widoczne u uczestnika", "Kiedy punkt" in P[1].inner_text("#hl"))
-    host.click("#bpres"); host.wait_for_selector(".minqr")
-    check("tryb prezentacji: wyróżnione + lista bez przycisków", host.locator(".hlbig").count() == 1 and host.locator(".qa").count() == 0)
-    shot(host, "prezentacja")
-    host.click("#bpres"); host.wait_for_selector(".stats")
+    sctx = br.new_context(viewport={"width": 1366, "height": 860}); block_cdn(sctx)
+    sala = sctx.new_page(); sala.on("pageerror", lambda e: errs.append(str(e))); sala.goto(B + "/pytania/#sala/" + code); sala.wait_for_selector(".minqr")
+    sala.wait_for_selector(".hlbig", timeout=8000)
+    check("ekran dla sali: wyróżnione + lista bez przycisków i bez PIN-u", sala.locator(".hlbig").count() == 1 and sala.locator(".qa").count() == 0 and sala.locator(".hbar").count() == 0)
+    shot(sala, "prezentacja")
     host.click('[data-a=ans][data-id="%s"]' % id_center); time.sleep(0.6)
     check("odpowiedziane: zdejmuje wyróżnienie, status w arkuszu", host.locator(".hlbig").count() == 0 and {x[2]: x for x in rows()}[id_center][5] == "Odpowiedziane")
     P[0].wait_for_function("document.querySelector('[data-t=ans] small').textContent==='1'", timeout=8000)
@@ -100,27 +101,51 @@ with sync_playwright() as p:
 
     # moderacja
     host.click("label.swl:has(#smod)"); time.sleep(0.6)
-    P[2].wait_for_function("document.getElementById('qc').textContent.includes('zatwierdza')", timeout=8000)
+    P[2].wait_for_function("document.getElementById('qc').textContent.includes('zatwierdzeniu')", timeout=8000)
     time.sleep(2)
     ask(P[2], "Czy można prosić o dodatkowy przykład z macierzą Jordana?")
-    check("moderacja: pytanie czeka, widoczne tylko autorowi", "Czeka na akceptację" in P[2].inner_text("#pend") and "Jordana" not in P[0].inner_text("body"))
+    check("moderacja: pytanie czeka, widoczne tylko autorowi", "Czeka na zatwierdzenie" in P[2].inner_text("#pend") and "Jordana" not in P[0].inner_text("body"))
     host.wait_for_selector(".pendp", timeout=8000)
+    time.sleep(3.5)
+    check("pytanie do zatwierdzenia nie trafia na ekran dla sali", "Jordana" not in sala.inner_text("body"))
     id_j = [x[2] for x in rows() if "Jordana" in x[3]][0]
     host.click('.pendp [data-a=approve][data-id="%s"]' % id_j)
     P[0].wait_for_function("document.body.innerText.includes('Jordana')", timeout=8000)
     check("moderacja: po zatwierdzeniu pytanie u wszystkich", True)
 
     # wstrzymanie, wycofanie
-    host.click("#bopen"); P[0].wait_for_function("!document.getElementById('qt')", timeout=8000)
-    check("wstrzymanie: brak pola pytania, komunikat", "wstrzymał" in P[0].inner_text("#ask"))
+    host.click("label.swl:has(#sopen)"); P[0].wait_for_function("!document.getElementById('qt')", timeout=8000)
+    check("wstrzymanie: brak pola pytania, komunikat", "wstrzymane" in P[0].inner_text("#ask"))
     r = api("/exec?action=state&s=" + code + "&tok=x")
     check("wstrzymanie: głosowanie nadal możliwe (serwer)", r["open"] == 0)
-    host.click("#bopen"); P[0].wait_for_selector("#qt", timeout=8000)
-    P[2].click('[data-a=wd][data-id="%s"]' % id_j); time.sleep(0.8)
+    host.click("label.swl:has(#sopen)"); P[0].wait_for_selector("#qt", timeout=8000)
+    # podobne pytania podczas pisania
+    P[2].fill("#qt", "Po co w metodzie zmiennej stałej to założenie?"); P[2].dispatch_event("#qt", "input")
+    P[2].wait_for_selector("#sim .si", timeout=4000)
+    check("podobne pytanie podpowiadane podczas pisania", "metodzie zmiennej" in P[2].inner_text("#sim"))
+    P[1].fill("#qt", ""); P[1].dispatch_event("#qt", "input")
+    # wzory KaTeX
+    ask(P[0], "Czy wzór $e^{i\\pi}+1=0$ będzie na kolokwium?")
+    host.wait_for_selector(".pendp .tex", timeout=8000)
+    id_w = [x[2] for x in rows() if "kolokwium?" in x[3] and "wzór" in x[3]][0]
+    host.click('.pendp [data-a=approve][data-id="%s"]' % id_w)
+    P[1].wait_for_selector(".tex.done .katex", timeout=8000)
+    check("wzór w pytaniu narysowany przez KaTeX", True)
+    P[2].click('[data-a=wd][data-id="%s"]' % id_j); P[2].click("#qo-ok"); time.sleep(0.8)
     check("wycofanie własnego pytania", {x[2]: x for x in rows()}[id_j][5] == "Wycofane")
 
     # koniec sesji
-    host.click("#bend"); P[1].wait_for_selector("text=Sesja zakończona", timeout=8000)
+    host.click("#bend"); host.click("#qo-ok"); P[1].wait_for_selector("text=Sesja zakończona", timeout=8000)
+    host.wait_for_selector(".sump", timeout=8000)
+    check("podsumowanie po sesji: pytania bez odpowiedzi", "bez odpowiedzi" in host.inner_text(".sump").lower() and host.locator("#bcarry").count() == 1)
+    if os.environ.get("QQ_DENO"):
+        host.click("#bcarry"); host.fill("#qo-in", "Ciąg dalszy"); host.click("#qo-ok")
+        host.wait_for_function("location.hash.indexOf('host/')===1 && location.hash.split('/')[1]!=='%s'" % code)
+        host.wait_for_selector(".qi", timeout=8000)
+        check("przeniesienie pytań bez odpowiedzi do nowej sesji", "Dlaczego w metodzie" in host.inner_text(".list") and "Kiedy punkt" not in host.inner_text(".list"))
+        code3 = host.evaluate("location.hash.split('/')[1]")
+        host.click("#bend"); host.click("#qo-ok"); time.sleep(0.8)
+        host.goto(B + "/pytania/#host/" + code); host.wait_for_selector(".sump")
     check("koniec sesji: komunikat u uczestnika", True)
     host.click("a[href='#host']"); host.wait_for_selector(".srow")
     check("lista sesji: zakończona, liczba pytań", "zakończona" in host.inner_text(".slist") and "pyta" in host.inner_text(".slist"))
@@ -131,23 +156,23 @@ with sync_playwright() as p:
     else:
         host.click("#gall"); host.wait_for_selector("#gov")
         cr = api("/__created"); sh = cr[-1]["sheets"] if cr else {}
-        check("eksport do arkusza Google: Pytania (bez wycofanych) i Sesje", "Pytania" in sh and len(sh["Pytania"]) == 4 and sh["Pytania"][1][4] == 2 and len(sh["Sesje"]) == 2)
+        check("eksport do arkusza Google: Pytania (bez wycofanych) i Sesje", "Pytania" in sh and len(sh["Pytania"]) == 5 and sh["Pytania"][1][4] == 2 and len(sh["Sesje"]) == 2)
         host.click("#gcl")
     if XLSXJS:
         with host.expect_download() as dl: host.click('[data-xl="%s"]' % code)
         f = dl.value; f.save_as("/tmp/pyt.xlsx")
         try:
             import openpyxl; wb = openpyxl.load_workbook("/tmp/pyt.xlsx")
-            check("XLSX sesji: arkusze Pytania i Sesje, 3 pytania", wb.sheetnames == ["Pytania", "Sesje"] and wb["Pytania"].max_row == 4 and wb["Pytania"]["E2"].value == 2)
+            check("XLSX sesji: arkusze Pytania i Sesje, 4 pytania", wb.sheetnames == ["Pytania", "Sesje"] and wb["Pytania"].max_row == 5 and wb["Pytania"]["E2"].value == 2)
         except ImportError: check("XLSX pobrany", f.suggested_filename.endswith(".xlsx"))
     # druga sesja (otwarta) i usunięcie zakończonej
     host.fill("#nn", "Druga sesja"); host.click("#new"); host.wait_for_function("location.hash.indexOf('host/')===1 && location.hash.split('/')[1]!=='%s'" % code)
     code2 = host.evaluate("location.hash.split('/')[1]"); host.wait_for_selector(".gcode")
     host.click("a[href='#host']"); host.wait_for_selector(".srow")
-    check("usuwanie tylko dla zakończonych sesji", host.locator("[data-del]").count() == 1 and host.locator('[data-del="%s"]' % code).count() == 1)
-    host.click('[data-del="%s"]' % code); host.wait_for_function("!document.querySelector('[data-del]')")
+    check("usuwanie tylko dla zakończonych sesji", host.locator('[data-del="%s"]' % code).count() == 1 and host.locator('[data-del="%s"]' % code2).count() == 0)
+    host.click('[data-del="%s"]' % code); host.click("#qo-ok"); host.wait_for_function("!document.querySelector('[data-del=\"%s\"]')" % code)
     ses = [r for r in api("/__sheet?n=Sesje")[1:] if r and r[0]]
-    check("usunięta sesja i jej pytania znikają z arkusza", [r[0] for r in ses] == [code2] and not rows())
+    check("usunięta sesja i jej pytania znikają z arkusza", code not in [r[0] for r in ses] and code2 in [r[0] for r in ses] and not [r for r in rows() if r[1] == code])
     r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "host", "cmd": "state", "s": code2, "pin": "1213"}).encode())).read())
     check("pozostała sesja nadal działa po przesunięciu wierszy", r.get("ok") == 1 and r.get("name") == "Druga sesja")
     r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "host", "cmd": "delete", "s": code2, "pin": "1213"}).encode())).read())

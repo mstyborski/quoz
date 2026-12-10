@@ -19,7 +19,7 @@ h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0}
 .sub{color:var(--muted);font-size:17px;line-height:1.45;margin:10px 0 0}
 button,input,select{font:inherit}
 .btn{background:var(--btn);color:var(--btntext);border:0;border-radius:12px;padding:14px 22px;font-weight:700;font-size:18px;cursor:pointer;text-decoration:none;display:inline-block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.btn.ghost{background:var(--card);color:var(--text)}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--border)}
 .btn.wide{width:100%}.btn:disabled{opacity:.45;cursor:default}
 .lnk{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:15px;padding:6px 0}
 .in{width:100%;padding:15px;border-radius:12px;border:2px solid var(--border);background:var(--card);color:var(--text);font-size:19px;margin:8px 0 12px}
@@ -81,15 +81,39 @@ td .mini i{display:block;height:100%}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ok);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:30;transition:opacity .3s;opacity:0;pointer-events:none;max-width:90vw}
 .toast.bad{background:var(--bad)}
 @media(max-width:860px){.admin .wrap{padding:20px 14px 90px}}
+.ltabs{display:flex;gap:6px;background:var(--card);border-radius:14px;padding:5px;margin-top:16px}
+.ltabs button{flex:1;border:0;border-radius:10px;padding:12px 8px;font-weight:700;font-size:17px;background:transparent;color:var(--muted);cursor:pointer;touch-action:manipulation}
+.ltabs button.on{background:var(--btn);color:var(--btntext)}
+.welcome{border-left:5px solid var(--ok)}
+.okline{color:var(--ok);font-weight:700;margin:0 0 12px}
+.undo{display:block;margin:6px 0 -6px}
+.kh{text-align:center;margin:12px 0 0}
+.plan{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px}
+.hardl{list-style:none;padding:0;margin:10px 0 14px}.hardl li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--border);white-space:pre-line}
+.hb{flex:none;width:10px;height:10px;border-radius:50%;display:inline-block}
+.ginv{display:flex;gap:14px;align-items:flex-start;margin-top:10px;flex-wrap:wrap}
+.qrbox{background:#fff;padding:6px;border-radius:10px;cursor:zoom-in;flex:none;line-height:0}
+.qrov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:80;display:flex;align-items:center;justify-content:center}
+.qrbig{background:#fff;color:#1B2A3A;border-radius:18px;padding:22px}.qrbig .code{background:#F1F1F1;color:#1B2A3A}.qrbig .small{color:#4A5B6C}
+textarea.in{font-size:17px;resize:vertical;font-family:inherit;line-height:1.4}
+.ed{border:2px solid var(--accent)}
+.bulk{background:var(--bg);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.ctab td.cf{max-width:420px}
+#cq{min-width:240px;flex:1;max-width:360px}
+.btn.sm{font-size:14px;padding:9px 12px}
+@media(max-width:600px){.atabs{overflow-x:auto;scrollbar-width:none}.atab{white-space:nowrap;padding:10px 12px;font-size:16px}.admin .top{flex-wrap:wrap}.ctab td.small,.ctab th:nth-child(3){display:none}.ginv .qrbox{order:2}}
+
 </style>
 <script src="../quoz-swieta.js"></script><script src="../quoz-japonia.js"></script>
 <script src="../quoz-profil.js"></script><script src="../quoz-logo.js"></script>
+<script src="../quoz-okno.js"></script>
 <script src="../quoz-nav.js" defer></script>
 </head>
 <body>
 <div id="app"></div>
 <script src="../vendor/katex/katex.min.js"></script>
 <script src="../vendor/katex/contrib/auto-render.min.js"></script>
+<script src="../vendor/qrcode.min.js"></script>
 <script>
 /* Adres wdrożenia Apps Script z pliku fiszki/apps_script.gs (osobny projekt, nie quizowy). */
 var SCRIPT_URL="https://script.google.com/macros/s/AKfycbxk2E22Ui2_cxr1HfeFpPv5f3ZEHaPNm3kwctG1JWP2NGn_qd9StLoWfROU5Py1zyvEwg/exec";if(window.QUOZ_API&&QUOZ_API.fiszki)SCRIPT_URL=QUOZ_API.fiszki;
@@ -120,15 +144,16 @@ function fmtDay(s){if(!s)return"";var p=s.split("-");return p[2]+"."+p[1]}
 function boxesHtml(b,n,cls){var h='<div class="'+(cls||"boxes")+'">';for(var i=0;i<5;i++)if(b[i])h+='<i class="b'+(i+1)+'" style="width:'+(100*b[i]/Math.max(1,n))+'%"></i>';return h+'</div>'}
 
 /* ---------- Kolejka zapisu (przetrwa zamknięcie karty i brak zasięgu) ---------- */
-var pend=[],sending=false;
+var pend=[],sending=false,hold=0;   // hold: ostatnia ocena czeka, dopóki można ją cofnąć
 try{pend=JSON.parse(ls("pend")||"[]")}catch(e){pend=[]}
 function savePend(){ls("pend",JSON.stringify(pend))}
 function flush(){
- if(sending||!pend.length||!ls("name"))return Promise.resolve();
- sending=true;var batch=pend.slice(0,100);
+ var n=Math.min(100,pend.length-hold);
+ if(sending||n<=0||!ls("name"))return Promise.resolve();
+ sending=true;var batch=pend.slice(0,n);
  return postJ({type:"sync",name:ls("name"),pin:ls("pin"),items:batch}).then(function(d){
   sending=false;
-  if(d.ok){pend=pend.slice(batch.length);savePend();if(pend.length)return flush()}
+  if(d.ok){pend=pend.slice(batch.length);savePend();if(pend.length-hold>0)return flush()}
   else if(d.relogin){logout("Zaloguj się ponownie, żeby zapisać postępy.")}
  }).catch(function(){sending=false});
 }
@@ -138,40 +163,55 @@ window.addEventListener("online",flush);
 
 /* ---------- Uczestnik ---------- */
 function logout(info){ls("name",null);ls("pin",null);loginPage(info||"")}
-// Kod z linku zaproszenia (?k=KOD) wypełnia pole w formularzu
+// Kod z linku zaproszenia (?k=KOD) wypełnia pole w formularzu i otwiera kartę „Pierwsze wejście”
 function inviteCode(){var m=location.search.match(/[?&]k=([^&#]+)/);if(m)ls("code",decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9]/g,""));return ls("code")}
-function loginPage(info){
+function loginPage(info,mode){
  document.title=BRAND;
- show(brand()+'<h1 class="big">Nauka z fiszek</h1><p class="sub">Wpisz pseudonim i PIN (4–8 cyfr). Nowe konto zakładasz z kodem zaproszenia od prowadzącego; zapamiętaj PIN, żeby wrócić do swoich postępów na dowolnym urządzeniu.</p>'+
- '<form id="lf" style="margin-top:18px"><label class="lab" for="nm">Pseudonim</label><input class="in" id="nm" maxlength="24" autocomplete="nickname" value="'+esc(ls("last"))+'">'+
- '<label class="lab" for="pn">PIN</label><input class="in" id="pn" inputmode="numeric" pattern="[0-9]*" maxlength="8" type="password" autocomplete="current-password">'+
- (CFG.idLabel?'<label class="lab" for="ud">'+esc(CFG.idLabel)+' (opcjonalnie, widzi tylko prowadzący)</label><input class="in" id="ud" maxlength="80">':'')+
- '<label class="lab" for="kc">Kod zaproszenia (tylko przy pierwszym wejściu)</label><input class="in" id="kc" maxlength="12" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em" value="'+esc(inviteCode())+'">'+
- '<button class="btn wide" id="lb">Wejdź</button><div class="err" id="le">'+esc(info||"")+'</div></form>');
+ var code=inviteCode();mode=mode||(/[?&]k=/.test(location.search)?"new":(ls("last")||!code?"in":"new"));
+ var isNew=mode==="new";
+ show(brand()+'<h1 class="big">Nauka z fiszek</h1>'+
+ '<div class="ltabs" role="tablist"><button type="button" role="tab" data-lm="in" aria-selected="'+!isNew+'" class="'+(isNew?'':'on')+'">Mam konto</button><button type="button" role="tab" data-lm="new" aria-selected="'+isNew+'" class="'+(isNew?'on':'')+'">Pierwsze wejście</button></div>'+
+ '<p class="sub">'+(isNew?'Wybierz pseudonim i PIN (od 4 do 8 cyfr). Kod zaproszenia przekazuje prowadzący. Pseudonim i PIN pozwolą wrócić do postępów na każdym urządzeniu.':'Wpisz pseudonim i PIN ustawione przy pierwszym wejściu.')+'</p>'+
+ '<form id="lf" style="margin-top:12px"><label class="lab" for="nm">Pseudonim</label><input class="in" id="nm" maxlength="24" autocomplete="nickname" value="'+esc(isNew?"":ls("last"))+'">'+
+ '<label class="lab" for="pn">PIN</label><input class="in" id="pn" inputmode="numeric" pattern="[0-9]*" maxlength="8" type="password" autocomplete="'+(isNew?'new-password':'current-password')+'">'+
+ (isNew?'<label class="lab" for="pn2">Powtórz PIN</label><input class="in" id="pn2" inputmode="numeric" pattern="[0-9]*" maxlength="8" type="password" autocomplete="new-password">'+
+  (CFG.idLabel?'<label class="lab" for="ud">'+esc(CFG.idLabel)+' (nieobowiązkowo, widzi tylko prowadzący)</label><input class="in" id="ud" maxlength="80">':'')+
+  '<label class="lab" for="kc">Kod zaproszenia</label><input class="in" id="kc" maxlength="12" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em" value="'+esc(code)+'">':'')+
+ '<button class="btn wide" id="lb">'+(isNew?'Załóż konto':'Wejdź')+'</button><div class="err" id="le" role="alert">'+esc(info||"")+'</div></form>');
+ Array.prototype.forEach.call(app.querySelectorAll("[data-lm]"),function(b){b.onclick=function(){loginPage("",b.getAttribute("data-lm"))}});
  $("lf").onsubmit=function(e){e.preventDefault();
-  var n=$("nm").value.trim(),p=$("pn").value.trim();$("le").textContent="";$("lb").disabled=true;
-  postJ({type:"login",create:1,name:n,pin:p,code:$("kc").value.trim(),uid:$("ud")?$("ud").value.trim():""}).then(function(d){
+  var n=$("nm").value.trim(),p=$("pn").value.trim();$("le").textContent="";
+  if(isNew&&p!==$("pn2").value.trim()){$("le").textContent="PIN-y się różnią. Wpisz ten sam PIN dwa razy.";$("pn2").focus();return}
+  $("lb").disabled=true;
+  var o={type:"login",name:n,pin:p};if(isNew){o.create=1;o.code=$("kc").value.trim();o.uid=$("ud")?$("ud").value.trim():""}
+  postJ(o).then(function(d){
    $("lb").disabled=false;
-   if(!d.ok){$("le").textContent=d.error||"Nie udało się zalogować.";if(d.needCode)$("kc").focus();return}
-   ls("name",n);ls("pin",p);ls("last",n);if(d.created)toast("Konto założone. Zapamiętaj PIN!");home(d);
+   if(!d.ok){$("le").textContent=d.error||"Nie udało się zalogować.";if(d.needCode&&$("kc"))$("kc").focus();return}
+   ls("name",n);ls("pin",p);ls("last",n);if(d.created)ls("welcome","1");home(d);
   }).catch(function(){$("lb").disabled=false;$("le").textContent="Brak połączenia z serwerem. Spróbuj ponownie."});
  };
 }
+function days(n){return n<=1?"jutro":"za "+n+" dni"}
 function home(d){
  if(!d){show(brand()+'<p class="sub">Wczytywanie talii…</p>');flush().then(function(){return postJ({type:"login",name:ls("name"),pin:ls("pin")})}).then(function(x){x.ok?home(x):logout(x.error)}).catch(function(){show(brand()+'<div class="msg">Brak połączenia z serwerem.</div><button class="btn" style="margin-top:14px" onclick="home()">Spróbuj ponownie</button>')});return}
  document.title=BRAND;
- var h='<div class="top">'+brand("Cześć, "+d.name)+'<button class="lnk" id="lo">Wyloguj</button></div><h1 class="big">Twoje talie</h1>';
+ var nmax=CFG.newMax||20;
+ var h='<div class="top">'+brand("Cześć, "+d.name)+'<button class="lnk" id="lo">Wyloguj</button></div>';
+ if(ls("welcome"))h+='<div class="msg welcome"><b>Konto założone.</b> Zapamiętaj pseudonim i PIN: pozwolą wrócić do postępów na każdym urządzeniu.<div><button class="btn sm" id="wok" style="margin-top:12px">Rozumiem</button></div></div>';
+ h+='<h1 class="big">Twoje talie</h1>';
  if(!d.decks.length)h+='<div class="msg">Prowadzący nie dodał jeszcze żadnej talii.</div>';
  d.decks.forEach(function(k,i){
-  var seen=k.n-k.fresh,todo=k.due+Math.min(k.fresh,999);
-  h+='<div class="deck"><h2>'+esc(k.name)+'</h2><div class="meta">'+k.n+' '+plK(k.n)+' · do powtórki <b>'+k.due+'</b> · nowe <b>'+k.fresh+'</b> · opanowane <b>'+k.known+'</b>'+(!k.due&&k.next?' · następna powtórka '+fmtDay(k.next):'')+'</div>'+boxesHtml(k.boxes,k.n)+
-  '<div class="row">'+(todo?'<button class="btn" data-i="'+i+'" data-m="due">'+(seen?'Ucz się':'Zacznij')+'</button>':'')+'<button class="btn ghost" data-i="'+i+'" data-m="free">Ucz się teraz</button></div>'+
-  (todo?'':'<p class="small" style="margin:10px 0 0">Zaplanowane powtórki zrobione. „Ucz się teraz” przechodzi przez całą talię w losowej kolejności.</p>')+'</div>';
+  var seen=k.n-k.fresh,todo=k.due+Math.min(k.fresh,nmax);
+  h+='<div class="deck"><h2>'+esc(k.name)+'</h2><div class="meta">'+k.n+' '+plK(k.n)+' · do powtórki <b>'+k.due+'</b> · nowe <b>'+k.fresh+'</b> · opanowane <b>'+k.known+'</b></div>'+boxesHtml(k.boxes,k.n)+
+  (todo?'':'<p class="okline">✓ Na dziś zrobione.'+(k.next?' Następna powtórka '+fmtDay(k.next)+'.':'')+'</p>')+
+  '<div class="row">'+(todo?'<button class="btn" data-i="'+i+'" data-m="due">'+(seen?'Powtórka na dziś':'Zacznij naukę')+' · '+todo+' '+plK(todo)+'</button>':'')+'<button class="btn ghost" data-i="'+i+'" data-m="free">Cała talia</button></div></div>';
  });
- if(pend.length)h+='<p class="small" style="margin-top:14px">Odpowiedzi czekające na zapis: '+pend.length+'</p>';
+ if(d.decks.length)h+='<p class="small" style="margin-top:14px;line-height:1.5">„Cała talia” pokazuje wszystkie karty w losowej kolejności. Plan powtórek zmienia wtedy tylko odpowiedź „Nie wiem”.</p>';
+ if(pend.length)h+='<p class="small" style="margin-top:8px">Odpowiedzi czekające na zapis: '+pend.length+'</p>';
  show(h);
  $("lo").onclick=function(){flush();logout()};
- Array.prototype.forEach.call(app.querySelectorAll("[data-i]"),function(b){b.onclick=function(){study(d.decks[+b.getAttribute("data-i")].name,b.getAttribute("data-m"))}});
+ if($("wok"))$("wok").onclick=function(){ls("welcome",null);home(d)};
+ Array.prototype.forEach.call(app.querySelectorAll("[data-i]"),function(b){b.onclick=function(){ls("welcome",null);study(d.decks[+b.getAttribute("data-i")].name,b.getAttribute("data-m"))}});
 }
 function study(deck,mode){
  show(brand(deck)+'<p class="sub">Wczytywanie kart…</p>');
@@ -181,86 +221,166 @@ function study(deck,mode){
   var due=d.cards.filter(function(c){return c.box>0&&(!c.next||c.next<=d.today)});
   var fresh=shuffle(d.cards.filter(function(c){return c.box===0})).slice(0,d.newMax);
   var q=shuffle(due.concat(fresh)),free=mode==="free"||!q.length;
-  if(free)q=shuffle(d.cards);   // nauka dowolna: cała talia w losowej kolejności
-  run(deck,q,free);
+  if(free)q=shuffle(d.cards);   // cała talia w losowej kolejności
+  run(deck,q,free,d.ivals||[1,2,4,7,14]);
  }).catch(function(){toast("Brak połączenia z serwerem.",1);home()});
 }
-function run(deck,q,free){
- var sid=Date.now().toString(36)+Math.random().toString(36).slice(2,6),i=0,first={},rep={},cnt={ok:0,almost:0,bad:0},total=q.length,flipped=false,hintOn=false;
+function run(deck,q,free,iv){
+ var sid=Date.now().toString(36)+Math.random().toString(36).slice(2,6),i=0,first={},rep={},cnt={ok:0,almost:0,bad:0},total=q.length,flipped=false,hintOn=false,undo=null,cardOf={};
+ q.forEach(function(c){cardOf[c.id]=c});
+ var fine=window.matchMedia&&matchMedia("(pointer:fine)").matches;
  document.title=BRAND+" · "+deck;
+ // Kiedy karta wróci po danej ocenie (ta sama reguła Leitnera co na serwerze)
+ function when(c,r){
+  if(first[c.id])return r==="bad"?"jeszcze raz":"dalej";
+  if(r==="bad")return"wróci za chwilę";
+  if(free)return c.box?"bez zmiany planu":"wróci "+days(iv[0]);
+  if(r==="almost")return"wróci jutro";
+  return"wróci "+days(iv[Math.min(5,Math.max(1,c.box)+1)-1]);
+ }
  function draw(){
   if(i>=q.length){finish();return}
   var c=q[i],done=Object.keys(first).length;
   var tag=c.box?'Pudełko '+c.box+' z 5':'Nowa karta';
-  var h='<div class="top">'+brand(deck+(free?' · nauka dowolna':''))+'<button class="lnk" id="ex">Zakończ</button></div>'+
-   '<div class="prog"><span>'+Math.min(done+1,total)+' / '+total+'</span><span>'+tag+(rep[c.id]?' · jeszcze raz':'')+'</span></div><div class="pbar"><i style="width:'+(100*done/total)+'%"></i></div>'+
+  var h='<div class="top">'+brand(deck+(free?' · cała talia':''))+'<button class="lnk" id="ex">Zakończ</button></div>'+
+   '<div class="prog"><span>Karta '+Math.min(done+1,total)+' z '+total+'</span><span>'+tag+(rep[c.id]?' · jeszcze raz':'')+'</span></div><div class="pbar"><i style="width:'+(100*done/total)+'%"></i></div>'+
+   (undo?'<button class="lnk undo" id="un">↶ Cofnij ostatnią ocenę</button>':'')+
    '<button class="fc" id="fc"><div class="tag">Pytanie</div><div class="face">'+esc(c.f)+'</div>'+
-   (flipped?'<div class="back"><div class="tag">Odpowiedź</div><div class="face">'+esc(c.b||"(brak odpowiedzi w arkuszu)")+'</div></div>':'<span class="tap">Pokaż odpowiedź</span>')+'</button>';
+   (flipped?'<div class="back"><div class="tag">Odpowiedź</div><div class="face">'+esc(c.b||"(brak odpowiedzi)")+'</div></div>':'<span class="tap">Pokaż odpowiedź</span>')+'</button>';
   if(!flipped&&c.h)h+=hintOn?'<div class="hint">💡 '+esc(c.h)+'</div>':'<button class="lnk" id="hb">Podpowiedź</button>';
-  if(flipped)h+='<div class="grade"><button class="g-bad" data-r="bad">Nie wiem<small>od nowa</small></button><button class="g-mid" data-r="almost">Prawie<small>'+(free?'bez zmian':'jutro')+'</small></button><button class="g-ok" data-r="ok">Wiem<small>'+(free?'bez zmian':'pudełko wyżej')+'</small></button></div>';
+  if(flipped)h+='<div class="grade"><button class="g-bad" data-r="bad">Nie wiem<small>'+when(c,"bad")+'</small></button><button class="g-mid" data-r="almost">Prawie<small>'+when(c,"almost")+'</small></button><button class="g-ok" data-r="ok">Wiem<small>'+when(c,"ok")+'</small></button></div>';
+  if(fine)h+='<p class="small kh">'+(flipped?'Klawisze 1, 2 i 3 oceniają odpowiedź.':'Spacja albo Enter odsłania odpowiedź.')+'</p>';
   show(h);
   $("fc").onclick=function(){if(!flipped){flipped=true;draw()}};
   if($("hb"))$("hb").onclick=function(){hintOn=true;draw()};
-  $("ex").onclick=function(){flush();finish()};
+  if($("un"))$("un").onclick=back;
+  $("ex").onclick=function(){finish()};
   Array.prototype.forEach.call(app.querySelectorAll("[data-r]"),function(b){b.onclick=function(){grade(b.getAttribute("data-r"))}});
  }
  function grade(r){
-  var c=q[i];
-  if(!first[c.id]){first[c.id]=r;cnt[r]++;
-   var it={id:c.id,r:r,sid:sid};if(free)it.free=1;pend.push(it);savePend();if(pend.length>=5)flush()}
+  var c=q[i],had=!!first[c.id],it=null;
+  undo={i:i,q:q.slice(),id:c.id,had:had,r:r,rep:rep[c.id]};
+  if(!had){first[c.id]=r;cnt[r]++;
+   it={id:c.id,r:r,sid:sid};if(free)it.free=1;pend.push(it);savePend()}
+  undo.it=it;hold=it?1:0;
+  if(pend.length-hold>=5)flush();
   // Nieznana karta wraca jeszcze w tej sesji (do 3 razy, po 3–6 innych kartach), ale do serwera trafia tylko pierwsza ocena
   if(r==="bad"&&(rep[c.id]||0)<3){rep[c.id]=(rep[c.id]||0)+1;q.splice(Math.min(i+3+Math.floor(Math.random()*4),q.length),0,c)}
-  i++;flipped=false;hintOn=false;draw();
+  i++;flipped=false;hintOn=false;
+  if(window.qHaptic)qHaptic("tap");
+  draw();
+ }
+ // Cofnięcie: ostatnia ocena czeka w kolejce (hold), więc można ją wyjąć, zanim trafi na serwer
+ function back(){
+  if(!undo)return;var u=undo;undo=null;hold=0;
+  if(u.it){var k=pend.indexOf(u.it);if(k<0)for(var j=pend.length-1;j>=0;j--)if(pend[j].id===u.it.id&&pend[j].sid===u.it.sid){k=j;break}if(k>=0){pend.splice(k,1);savePend()}}
+  if(!u.had){delete first[u.id];cnt[u.r]--}
+  if(u.rep===undefined)delete rep[u.id];else rep[u.id]=u.rep;
+  q=u.q;i=u.i;flipped=true;hintOn=false;draw();
  }
  function finish(){
-  document.onkeydown=null;flush();
-  var n=Object.keys(first).length;
-  show(brand(deck)+'<h1 class="big">'+(n?'Koniec sesji':'Sesja przerwana')+'</h1><p class="sub">'+'Przejrzane karty: '+n+'. '+(free?'W nauce dowolnej tylko „nie wiem” zmienia plan powtórek.':'Postępy zapisują się automatycznie.')+'</p>'+
-   '<div class="sum"><div><b>'+cnt.ok+'</b>wiem</div><div><b>'+cnt.almost+'</b>prawie</div><div><b>'+cnt.bad+'</b>nie wiem</div></div>'+
+  document.onkeydown=null;undo=null;hold=0;flush();
+  var ids=Object.keys(first),n=ids.length,hard=ids.filter(function(id){return first[id]!=="ok"}).map(function(id){return cardOf[id]});
+  var plan="";
+  if(n&&!free){var by={};ids.forEach(function(id){var c=cardOf[id],r=first[id],dd=r==="ok"?iv[Math.min(5,Math.max(1,c.box)+1)-1]:1;by[dd]=(by[dd]||0)+1});
+   plan='<div class="msg"><b>Kiedy wrócą te karty</b><div class="plan">'+Object.keys(by).map(Number).sort(function(a,b){return a-b}).map(function(dd){return'<span>'+days(dd).replace(/^./,function(x){return x.toUpperCase()})+': <b>'+by[dd]+'</b> '+plK(by[dd])+'</span>'}).join("")+'</div></div>'}
+  else if(n)plan='<p class="sub">W trybie „Cała talia” plan powtórek zmieniła tylko odpowiedź „Nie wiem”.</p>';
+  var hl=hard.length?'<div class="msg"><b>Do powtórzenia ('+hard.length+')</b><ul class="hardl">'+hard.slice(0,8).map(function(c){return'<li><span class="hb '+(first[c.id]==="bad"?'b1':'b3')+'"></span>'+esc(c.f)+'</li>'}).join("")+(hard.length>8?'<li class="small">i '+(hard.length-8)+' więcej</li>':'')+'</ul><button class="btn ghost wide" id="again">Powtórz te karty teraz</button><p class="small" style="margin:8px 0 0">Powtórka teraz nie przesuwa terminów; zmienia je tylko odpowiedź „Nie wiem”.</p></div>':'';
+  show(brand(deck)+'<h1 class="big">'+(n?'Koniec sesji':'Sesja przerwana')+'</h1><p class="sub">Przejrzane karty: '+n+'. Postępy zapisują się automatycznie.</p>'+
+   '<div class="sum"><div><b>'+cnt.ok+'</b>wiem</div><div><b>'+cnt.almost+'</b>prawie</div><div><b>'+cnt.bad+'</b>nie wiem</div></div>'+plan+hl+
    '<button class="btn wide" style="margin-top:20px" id="bk">Wróć do talii</button>');
   $("bk").onclick=function(){home()};
+  if($("again"))$("again").onclick=function(){run(deck,shuffle(hard),true,iv)};
  }
- document.onkeydown=function(e){if(e.target.tagName==="INPUT")return;
+ document.onkeydown=function(e){if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")return;
   if(!flipped&&(e.key===" "||e.key==="Enter")){e.preventDefault();flipped=true;draw()}
-  else if(flipped&&{"1":1,"2":1,"3":1}[e.key])grade({"1":"bad","2":"almost","3":"ok"}[e.key]);};
+  else if(flipped&&{"1":1,"2":1,"3":1}[e.key])grade({"1":"bad","2":"almost","3":"ok"}[e.key]);
+  else if((e.ctrlKey||e.metaKey)&&e.key==="z"&&undo){e.preventDefault();back()}};
  draw();
 }
 
 /* ---------- Prowadzący (#admin) ---------- */
 function adminPage(){
  document.body.className="admin";document.title=BRAND+" · prowadzący";
- var pin=ls("apin"),info=null,tab="stats",deck="";
+ var pin=ls("apin"),info=null,tab="stats",deck="",cd=null,cdeck="",cq="",ed=null,sel={};
  function api(o){o.type="admin";o.pin=pin;return postJ(o).then(function(d){if(!d.ok&&d.error==="pin"){ls("apin",null);login("Błędny PIN.")}return d})}
  function login(msg){
-  show(brand("panel prowadzącego")+'<h1 class="big">Postępy uczestników</h1><form id="pf" style="max-width:360px;margin-top:16px"><label class="lab" for="ap">PIN prowadzącego</label><input class="in" id="ap" type="password" autocomplete="current-password"><button class="btn wide">Wejdź</button><div class="err">'+esc(msg||"")+'</div></form>');
+  show(brand("panel prowadzącego")+'<h1 class="big">Panel prowadzącego</h1><form id="pf" style="max-width:360px;margin-top:16px"><label class="lab" for="ap">PIN prowadzącego</label><input class="in" id="ap" type="password" autocomplete="current-password"><button class="btn wide">Wejdź</button><div class="err">'+esc(msg||"")+'</div></form><p><a class="lnk" href="./">Wróć do nauki</a></p>');
   $("pf").onsubmit=function(e){e.preventDefault();pin=$("ap").value.trim();start()};
  }
  function start(){
   show(brand("panel prowadzącego")+'<p class="sub">Wczytywanie…</p>');
   api({op:"load"}).then(function(d){if(!d.ok){if(d.error!=="pin")login(d.error);return}ls("apin",pin);info=d;if(!deck&&d.decks.length)deck=d.decks[0].name;draw()}).catch(function(){login("Brak połączenia z serwerem.")});
  }
+ function reload(){return api({op:"load"}).then(function(x){if(x.ok){info=x;if(deck&&!x.decks.some(function(k){return k.name===deck}))deck=x.decks.length?x.decks[0].name:""}})}
  function frame(body){
-  show('<div class="top">'+brand("panel prowadzącego")+'<span class="small">Uczestników: '+info.users+'</span></div>'+
-   '<div class="atabs"><button class="atab'+(tab==="stats"?' on':'')+'" data-t="stats">Postępy</button><button class="atab'+(tab==="imp"?' on':'')+'" data-t="imp">Import z quizu</button><button class="atab'+(tab==="acc"?' on':'')+'" data-t="acc">Dostęp</button></div>'+body);
+  var T=[["stats","Postępy"]];if(info.edit)T.push(["cards","Talie"]);T.push(["imp","Import z quizu"],["acc","Dostęp"]);
+  show('<div class="top">'+brand("panel prowadzącego")+'<span class="small">Uczestników: '+info.users+' · <a class="lnk" href="./">Wróć do nauki</a></span></div>'+
+   '<div class="atabs">'+T.map(function(t){return'<button class="atab'+(tab===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div>'+body);
   Array.prototype.forEach.call(app.querySelectorAll("[data-t]"),function(b){b.onclick=function(){tab=b.getAttribute("data-t");draw()}});
  }
  function draw(){
   if(tab==="imp"){impTab();return}
   if(tab==="acc"){accTab();return}
-  if(!info.decks.length){frame('<div class="msg">Brak aktywnych talii. Dodaj karty w arkuszu (karta Karty) albo zaimportuj pytania z quizu.</div>');return}
-  frame('<div class="row"><select class="sel" id="dk">'+info.decks.map(function(k){return'<option'+(k.name===deck?' selected':'')+'>'+esc(k.name)+'</option>'}).join("")+'</select><button class="btn ghost" id="rf" style="font-size:15px;padding:10px 14px">Odśwież</button></div><div id="st"><p class="sub">Wczytywanie…</p></div>');
+  if(tab==="cards"){cardsTab();return}
+  if(!info.decks.length){frame('<div class="msg">Brak aktywnych talii. Dodaj karty w zakładce „Talie” albo w arkuszu (karta Karty) lub zaimportuj pytania z quizu.</div>');return}
+  frame('<div class="row"><select class="sel" id="dk" aria-label="Talia">'+info.decks.map(function(k){return'<option'+(k.name===deck?' selected':'')+'>'+esc(k.name)+'</option>'}).join("")+'</select><button class="btn ghost" id="rf" style="font-size:15px;padding:10px 14px">Odśwież</button></div><div id="st"><p class="sub">Wczytywanie…</p></div>');
   $("dk").onchange=function(){deck=this.value;draw()};$("rf").onclick=draw;
   api({op:"stats",deck:deck}).then(function(d){if(!d.ok){toast(d.error||"Błąd",1);return}var s=d.stats,el=$("st");if(!el)return;
    var ppl=s.people.filter(function(p){return p.seen>0}),idle=s.people.length-ppl.length;
    var h='<div class="acard" style="margin-top:16px"><h2>Uczestnicy ('+ppl.length+(idle?', bez nauki w tej talii: '+idle:'')+')</h2>';
-   h+=ppl.length?'<table><tr><th>Pseudonim</th><th>Grupa</th><th>Dane</th><th>Widziane</th><th>Opanowane</th><th>Do powtórki</th><th>Skuteczność</th><th>Ostatnio</th></tr>'+ppl.map(function(p){
+   h+=ppl.length?'<table><tr><th>Pseudonim</th><th>Grupa</th><th>'+esc(CFG.idLabel||"Dane")+'</th><th>Widziane</th><th>Opanowane</th><th>Do powtórki</th><th>Trafne odpowiedzi</th><th>Ostatnio</th></tr>'+ppl.map(function(p){
     return'<tr><td><b>'+esc(p.name)+'</b>'+boxesHtml(p.boxes,s.cards,"mini")+'</td><td>'+esc(p.group||"wszystkie talie")+(p.on?'':' <span class="bl">zablokowany</span>')+'</td><td>'+esc(p.uid)+'</td><td class="n">'+p.seen+' / '+s.cards+'</td><td class="n">'+p.known+'</td><td class="n">'+p.due+'</td><td class="n">'+(p.acc===null?'–':p.acc+'%')+'</td><td class="n">'+esc(p.last)+'</td></tr>'}).join("")+'</table>':'<p class="sub">Nikt jeszcze nie uczył się z tej talii.</p>';
-   h+='<p class="small" style="margin-top:10px">Pasek: rozkład kart w pudełkach 1–5 (czerwony: od nowa, zielony: opanowane). Skuteczność: odsetek odpowiedzi innych niż „nie wiem”.</p></div>';
+   h+='<p class="small" style="margin-top:10px">Pasek: rozkład kart w pudełkach 1–5 (czerwony: od nowa, zielony: opanowane). Trafne odpowiedzi: odsetek ocen „Wiem” i „Prawie”.</p></div>';
    var hard=s.hard.filter(function(k){return k.answers>0}).slice(0,15);
    h+='<div class="acard"><h2>Najtrudniejsze karty</h2>'+(hard.length?'<table><tr><th>Karta</th><th>Odpowiedź</th><th>Błędy</th><th>W pudełku 1</th><th>Śr. pudełko</th></tr>'+hard.map(function(k){
     return'<tr><td class="cf">'+esc(k.f)+'</td><td class="cf small">'+esc(k.b)+'</td><td class="n">'+k.err+'%</td><td class="n">'+k.box1+' / '+k.users+'</td><td class="n">'+k.avgBox+'</td></tr>'}).join("")+'</table>':'<p class="sub">Brak odpowiedzi.</p>')+'</div>';
    el.innerHTML=h;math(el);
   });
+ }
+ /* --- Talie: redakcja kart w panelu --- */
+ function cardsTab(){
+  if(!cd){frame('<div id="cw"><p class="sub">Wczytywanie kart…</p></div>');api({op:"cards"}).then(function(d){if(!d.ok){toast(d.error||"Błąd",1);return}cd=d;if(!cdeck||!d.decks.some(function(k){return k.name===cdeck}))cdeck=d.decks.length?d.decks[0].name:"";cardsTab()});return}
+  frame('<div id="cw"></div>');drawCards();
+ }
+ function cop(o,keep){return api(o).then(function(d){if(!d.ok){toast(d.error||"Błąd",1);return false}cd=d;if(d.msg)toast(d.msg);sel={};if(!keep)ed=null;if(!d.decks.some(function(k){return k.name===cdeck}))cdeck=d.decks.length?d.decks[0].name:"";reload();drawCards();return true}).catch(function(){toast("Brak połączenia z serwerem.",1);return false})}
+ function drawCards(){
+  var el=$("cw");if(!el)return;
+  var low=cq.toLowerCase(),list=cd.cards.filter(function(c){return(cq?(c.f+" "+c.b).toLowerCase().indexOf(low)>=0:c.deck===cdeck)}),ns=Object.keys(sel).length;
+  var h='<div class="acard"><div class="row" style="justify-content:space-between"><div class="row">'+
+   (cd.decks.length?'<select class="sel" id="cdk" aria-label="Talia"'+(cq?' disabled':'')+'>'+cd.decks.map(function(k){return'<option value="'+esc(k.name)+'"'+(k.name===cdeck?' selected':'')+'>'+esc(k.name)+' ('+k.n+')</option>'}).join("")+'</select><button class="btn ghost sm" id="cren">Zmień nazwę</button>':'')+
+   '<button class="btn sm" id="cnew">+ Nowa karta</button></div><input class="sel" id="cq" type="search" placeholder="Szukaj we wszystkich taliach" value="'+esc(cq)+'"></div>'+
+   '<p class="small" style="margin:10px 0 0">Zmiany działają w aplikacji od razu, a do karty Karty w arkuszu trafiają z najbliższym raportem (do 5 minut). Nową talię tworzy pierwsza karta z nową nazwą talii. Wzory zapisuje się między znakami dolara, np. $x^2$.</p></div>';
+  if(ed){var dl=cd.decks.map(function(k){return'<option value="'+esc(k.name)+'">'}).join("");
+   h+='<div class="acard ed"><h2>'+(ed.id?'Edycja karty':'Nowa karta')+'</h2><label class="lab" for="edk">Talia</label><input class="in" id="edk" list="edl" maxlength="60" value="'+esc(ed.deck)+'"><datalist id="edl">'+dl+'</datalist>'+
+    '<label class="lab" for="edf">Pytanie (przód karty)</label><textarea class="in" id="edf" rows="3" maxlength="1500">'+esc(ed.f)+'</textarea>'+
+    '<label class="lab" for="edb">Odpowiedź (tył karty)</label><textarea class="in" id="edb" rows="4" maxlength="2500">'+esc(ed.b)+'</textarea>'+
+    '<label class="lab" for="edh">Podpowiedź (nieobowiązkowo)</label><input class="in" id="edh" maxlength="500" value="'+esc(ed.h)+'">'+
+    '<label class="row small" style="margin-bottom:12px"><input type="checkbox" id="edon"'+(ed.on!==false?' checked':'')+'> karta aktywna (widoczna dla uczestników)</label>'+
+    '<div class="row"><button class="btn" id="esave">Zapisz</button>'+(ed.id?'':'<button class="btn ghost" id="esave2">Zapisz i dodaj kolejną</button>')+'<button class="lnk" id="ecan">Anuluj</button></div></div>'}
+  h+='<div class="acard">'+(ns?'<div class="row bulk"><b>Zaznaczone: '+ns+'</b><button class="btn ghost sm" id="cbon">Włącz</button><button class="btn ghost sm" id="cboff">Wyłącz</button><button class="btn ghost sm" id="cbdel">Usuń</button><button class="lnk" id="cbx">Odznacz</button></div>':'')+
+   (list.length?'<table class="ctab"><tr><th><input type="checkbox" id="call" aria-label="Zaznacz wszystkie"'+(ns&&ns===list.length?' checked':'')+'></th><th>Pytanie</th><th>Odpowiedź</th>'+(cq?'<th>Talia</th>':'')+'<th></th></tr>'+list.map(function(c){
+    return'<tr'+(c.on?'':' class="offr"')+'><td><input type="checkbox" data-cs="'+esc(c.id)+'"'+(sel[c.id]?' checked':'')+' aria-label="Zaznacz kartę"></td><td class="cf">'+esc(c.f)+(c.on?'':' <span class="bl">wyłączona</span>')+'</td><td class="cf small">'+esc(c.b)+'</td>'+(cq?'<td class="small">'+esc(c.deck)+'</td>':'')+'<td><button class="btn ghost sm" data-ce="'+esc(c.id)+'">Edytuj</button></td></tr>'}).join("")+'</table>':'<p class="sub">'+(cq?'Brak kart z tym tekstem.':'Brak kart. Dodaj pierwszą przyciskiem „Nowa karta”.')+'</p>')+'</div>';
+  el.innerHTML=h;math(el);
+  function q(s,f){Array.prototype.forEach.call(el.querySelectorAll(s),f)}
+  if($("cdk"))$("cdk").onchange=function(){cdeck=this.value;sel={};drawCards()};
+  var qi=$("cq");qi.oninput=function(){cq=qi.value.trim();sel={};clearTimeout(qi._t);qi._t=setTimeout(function(){drawCards();var x=$("cq");if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length)}},250)};
+  $("cnew").onclick=function(){ed={deck:cdeck,f:"",b:"",h:"",on:true};drawCards();$("edf").focus()};
+  if($("cren"))$("cren").onclick=function(){QOkno.wpisz({tytul:"Nowa nazwa talii",tekst:"Nazwa zmieni się też w grupach i w postępach uczestników.",wartosc:cdeck,max:60,ok:"Zmień"}).then(function(v){if(v&&v.trim()&&v.trim()!==cdeck){var to=v.trim();cop({op:"cren",deck:cdeck,to:to}).then(function(ok){if(ok){cdeck=to;drawCards()}})}})};
+  q("[data-ce]",function(b){b.onclick=function(){var id=b.getAttribute("data-ce");cd.cards.forEach(function(c){if(c.id===id)ed={id:c.id,deck:c.deck,f:c.f,b:c.b,h:c.h,on:c.on}});drawCards();window.scrollTo(0,0);$("edf").focus()}});
+  q("[data-cs]",function(b){b.onchange=function(){var id=b.getAttribute("data-cs");if(b.checked)sel[id]=1;else delete sel[id];drawCards()}});
+  if($("call"))$("call").onchange=function(){sel={};if(this.checked)list.forEach(function(c){sel[c.id]=1});drawCards()};
+  function ids(){return Object.keys(sel)}
+  if($("cbon"))$("cbon").onclick=function(){cop({op:"con",ids:ids(),on:true})};
+  if($("cboff"))$("cboff").onclick=function(){cop({op:"con",ids:ids(),on:false})};
+  if($("cbx"))$("cbx").onclick=function(){sel={};drawCards()};
+  if($("cbdel"))$("cbdel").onclick=function(){var n=ids().length;QOkno.pytaj({tytul:"Usunąć "+n+" "+plK(n)+"?",tekst:"Razem z kartami znikną postępy uczestników w tych kartach. Kartę można też tylko wyłączyć.",ok:"Usuń",grozne:true}).then(function(y){if(y)cop({op:"cdel",ids:ids()})})};
+  function save(more){var o={op:"csave",id:ed.id||"",deck:$("edk").value.trim(),f:$("edf").value,b:$("edb").value,h:$("edh").value,on:$("edon").checked};
+   if(!o.deck||!o.f.trim()){toast("Karta musi mieć talię i pytanie.",1);return}
+   cdeck=o.deck;cop(o,more).then(function(ok){if(ok&&more){ed={deck:o.deck,f:"",b:"",h:"",on:true};drawCards();$("edf").focus()}})}
+  if($("esave"))$("esave").onclick=function(){save(false)};
+  if($("esave2"))$("esave2").onclick=function(){save(true)};
+  if($("ecan"))$("ecan").onclick=function(){ed=null;drawCards()};
  }
  function accTab(){
   frame('<div id="ac"><p class="sub">Wczytywanie…</p></div>');
@@ -268,45 +388,44 @@ function adminPage(){
  }
  function drawAcc(d){var el=$("ac");if(!el)return;if(!d.ok){toast(d.error||"Błąd",1);return}if(d.msg)toast(d.msg);
   var link=function(c){return location.href.split("#")[0].split("?")[0]+"?k="+c};
-  var h='<div class="acard"><h2>Grupy i kody zaproszenia</h2><p class="sub" style="margin-top:0">Nowe konto można założyć tylko z kodem aktywnej grupy. Wyślij członkom grupy link zaproszenia; kod wpisze się sam. Grupa widzi zaznaczone talie (nic nie zaznaczone = wszystkie). Nowy kod unieważnia stary, ale nie wylogowuje już zarejestrowanych.</p>';
+  var h='<div class="acard"><h2>Grupy i kody zaproszenia</h2><p class="sub" style="margin-top:0">Nowe konto można założyć tylko z kodem aktywnej grupy. Wyślij członkom grupy link zaproszenia albo pokaż kod QR; kod wpisze się sam. Grupa widzi zaznaczone talie (gdy nic nie jest zaznaczone, widzi wszystkie). Nowy kod unieważnia stary, ale nie wylogowuje osób już zarejestrowanych.</p>';
   d.groups.forEach(function(g,gi){
    h+='<div class="grp'+(g.on?'':' off')+'"><div class="row" style="justify-content:space-between"><div><b style="font-size:19px">'+esc(g.name)+'</b> <span class="small">· uczestników: '+g.users+'</span></div>'+
-    '<label class="row small"><input type="checkbox" data-gon="'+gi+'"'+(g.on?' checked':'')+'> aktywna</label></div>'+
-    '<div class="row" style="margin-top:10px"><span class="code">'+esc(g.code)+'</span><button class="btn ghost sm" data-gcopy="'+gi+'">Kopiuj link zaproszenia</button><button class="btn ghost sm" data-gnew="'+gi+'">Nowy kod</button></div>'+
+    '<label class="row small"><input type="checkbox" data-gon="'+gi+'"'+(g.on?' checked':'')+'> grupa aktywna</label></div>'+
+    '<div class="ginv"><div class="qrbox" data-qr="'+gi+'" title="Kod QR z linkiem zaproszenia"></div><div style="flex:1;min-width:0"><div class="row"><span class="code">'+esc(g.code)+'</span><button class="btn ghost sm" data-gcopy="'+gi+'">Udostępnij link</button><button class="btn ghost sm" data-gnew="'+gi+'">Nowy kod</button></div>'+
     '<div class="small" style="margin-top:6px;word-break:break-all">'+esc(link(g.code))+'</div>'+
-    '<div class="row" style="margin-top:10px">'+d.decks.map(function(k){return'<label class="chk"><input type="checkbox" data-gdeck="'+gi+'" value="'+esc(k)+'"'+(g.decks.indexOf(k)>=0?' checked':'')+'> '+esc(k)+'</label>'}).join("")+'</div></div>';
+    '<div class="row" style="margin-top:10px">'+d.decks.map(function(k){return'<label class="chk"><input type="checkbox" data-gdeck="'+gi+'" value="'+esc(k)+'"'+(g.decks.indexOf(k)>=0?' checked':'')+'> '+esc(k)+'</label>'}).join("")+'</div></div></div></div>';
   });
   h+='<form class="row" id="ga" style="margin-top:14px"><input class="sel" id="gn" maxlength="40" placeholder="Nazwa nowej grupy, np. Rodzina"><button class="btn sm">Dodaj grupę</button></form></div>';
-  h+='<div class="acard"><h2>Uczestnicy</h2>'+(d.users.length?'<table><tr><th>Pseudonim</th><th>Dane</th><th>Grupa</th><th>Dostęp</th><th>Ostatnio</th></tr>'+d.users.map(function(u,ui){
-   return'<tr'+(u.on?'':' class="offr"')+'><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.uid)+'</td><td><select class="sel sm" data-ugrp="'+ui+'"><option value="">wszystkie talie (bez grupy)</option>'+d.groups.map(function(g){return'<option'+(g.name===u.group?' selected':'')+'>'+esc(g.name)+'</option>'}).join("")+'</select></td>'+
-    '<td><label class="row small"><input type="checkbox" data-uon="'+ui+'"'+(u.on?' checked':'')+'> aktywny</label></td><td class="n">'+esc(u.last)+'</td></tr>'}).join("")+'</table>':'<p class="sub">Nikt jeszcze nie założył konta.</p>')+
-   '<p class="small" style="margin-top:10px">Odznaczenie „aktywny” blokuje konto od razu, także w trwającej sesji. Konto bez grupy widzi wszystkie talie; zostaw tak tylko swoje.</p></div>';
+  h+='<div class="acard"><h2>Uczestnicy</h2>'+(d.users.length?'<table><tr><th>Pseudonim</th><th>'+esc(CFG.idLabel||"Dane")+'</th><th>Grupa</th><th>Dostęp</th><th>Ostatnio</th></tr>'+d.users.map(function(u,ui){
+   return'<tr'+(u.on?'':' class="offr"')+'><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.uid)+'</td><td><select class="sel sm" data-ugrp="'+ui+'" aria-label="Grupa"><option value="">wszystkie talie (bez grupy)</option>'+d.groups.map(function(g){return'<option'+(g.name===u.group?' selected':'')+'>'+esc(g.name)+'</option>'}).join("")+'</select></td>'+
+    '<td><label class="row small"><input type="checkbox" data-uon="'+ui+'"'+(u.on?' checked':'')+'> dostęp</label></td><td class="n">'+esc(u.last)+'</td></tr>'}).join("")+'</table>':'<p class="sub">Nikt jeszcze nie założył konta.</p>')+
+   '<p class="small" style="margin-top:10px">Odznaczenie „dostęp” blokuje konto od razu, także w trwającej sesji. Konto bez grupy widzi wszystkie talie; zostaw tak tylko własne konto.</p></div>';
   el.innerHTML=h;
   function q(sel,f){Array.prototype.forEach.call(el.querySelectorAll(sel),f)}
-  function send(o){o.op=o.op;api(o).then(drawAcc).catch(function(){toast("Brak połączenia z serwerem.",1)})}
+  function send(o){api(o).then(drawAcc).catch(function(){toast("Brak połączenia z serwerem.",1)})}
+  q("[data-qr]",function(b){var g=d.groups[+b.getAttribute("data-qr")];if(window.QRCode&&g.code){new QRCode(b,{text:link(g.code),width:112,height:112,correctLevel:QRCode.CorrectLevel.M});b.onclick=function(){bigQr(g)}}else b.style.display="none"});
   q("[data-gon]",function(b){b.onchange=function(){send({op:"gset",name:d.groups[+b.getAttribute("data-gon")].name,on:b.checked})}});
-  q("[data-gnew]",function(b){b.onclick=function(){var g=d.groups[+b.getAttribute("data-gnew")];if(confirmBox(b,"Na pewno? Stary kod przestanie działać."))send({op:"gset",name:g.name,newCode:1})}});
-  q("[data-gcopy]",function(b){b.onclick=function(){var t=link(d.groups[+b.getAttribute("data-gcopy")].code);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("Skopiowano link zaproszenia")}).catch(function(){prompt("Skopiuj link:",t)})}});
+  q("[data-gnew]",function(b){b.onclick=function(){var g=d.groups[+b.getAttribute("data-gnew")];QOkno.pytaj({tytul:"Nowy kod dla grupy „"+g.name+"”?",tekst:"Stary kod i stary link przestaną działać. Osoby już zarejestrowane nadal się zalogują.",ok:"Nowy kod",grozne:true}).then(function(y){if(y)send({op:"gset",name:g.name,newCode:1})})}});
+  q("[data-gcopy]",function(b){b.onclick=function(){QOkno.udostepnij(link(d.groups[+b.getAttribute("data-gcopy")].code),"Zaproszenie do Q Fiszek")}});
   q("[data-gdeck]",function(b){b.onchange=function(){var gi=b.getAttribute("data-gdeck"),v=[];q('[data-gdeck="'+gi+'"]',function(x){if(x.checked)v.push(x.value)});send({op:"gset",name:d.groups[+gi].name,decks:v})}});
   q("[data-ugrp]",function(b){b.onchange=function(){send({op:"uset",key:d.users[+b.getAttribute("data-ugrp")].key,group:b.value})}});
   q("[data-uon]",function(b){b.onchange=function(){send({op:"uset",key:d.users[+b.getAttribute("data-uon")].key,on:b.checked})}});
   $("ga").onsubmit=function(e){e.preventDefault();var n=$("gn").value.trim();if(n)send({op:"gadd",name:n,decks:[]})};
+  function bigQr(g){var ov=document.createElement("div");ov.className="qrov";ov.innerHTML='<div class="qrbig"><div id="qrb"></div><div class="code" style="margin-top:14px;text-align:center">'+esc(g.code)+'</div><p class="small" style="text-align:center">'+esc(g.name)+' · dotknij, aby zamknąć</p></div>';document.body.appendChild(ov);new QRCode($("qrb"),{text:link(g.code),width:300,height:300,correctLevel:QRCode.CorrectLevel.M});ov.onclick=function(){ov.remove()}}
  }
- // Potwierdzenie bez okna przeglądarki: pierwsze kliknięcie zmienia napis, drugie wykonuje
- function confirmBox(b,txt){if(b.dataset.armed){return true}b.dataset.armed=1;var o=b.textContent;b.textContent=txt;setTimeout(function(){delete b.dataset.armed;b.textContent=o},4000);return false}
  function impTab(){
-  frame('<div class="acard"><h2>Import pytań z quizu</h2><p class="sub" style="margin-top:0">Pytanie trafia na przód karty, poprawna odpowiedź i wyjaśnienie na tył. Karty z tą samą treścią w talii są pomijane. Adres arkusza quizu ustawia się w karcie Sterowanie.</p>'+
-   (info.quiz?'<div id="ic"><p class="sub">Wczytywanie kategorii…</p></div>':'<div class="msg">Najpierw wpisz link do arkusza quizu w karcie Sterowanie (pole „Arkusz quizu do importu”).</div>')+'</div>');
+  frame('<div class="acard"><h2>Import pytań z quizu</h2><p class="sub" style="margin-top:0">Pytanie trafia na przód karty, poprawna odpowiedź i wyjaśnienie na tył. Karty z tą samą treścią w talii są pomijane.</p>'+
+   (info.quiz?'<div id="ic"><p class="sub">Wczytywanie kategorii…</p></div>':'<div class="msg">W bazie quizu nie ma jeszcze pytań do importu.</div>')+'</div>');
   if(!info.quiz)return;
   api({op:"quizcats"}).then(function(d){var el=$("ic");if(!el)return;if(!d.ok){el.innerHTML='<div class="err">'+esc(d.error)+'</div>';return}
-   el.innerHTML='<label class="lab">Kategoria w quizie</label><select class="sel" id="qc"><option>Wszystkie</option>'+d.cats.map(function(k){return'<option value="'+esc(k.name)+'">'+esc(k.name)+' ('+k.n+')</option>'}).join("")+'</select>'+
-    '<label class="lab" style="margin-top:12px">Nazwa talii (puste = nazwa kategorii)</label><input class="in" id="qd" maxlength="60" style="max-width:420px">'+
+   el.innerHTML='<label class="lab" for="qc">Kategoria w quizie</label><select class="sel" id="qc"><option>Wszystkie</option>'+d.cats.map(function(k){return'<option value="'+esc(k.name)+'">'+esc(k.name)+' ('+k.n+')</option>'}).join("")+'</select>'+
+    '<label class="lab" for="qd" style="margin-top:12px">Nazwa talii (puste pole: nazwa kategorii)</label><input class="in" id="qd" maxlength="60" style="max-width:420px">'+
     '<label class="row small" style="margin-bottom:12px"><input type="checkbox" id="qa" checked> tylko pytania aktywne w quizie</label><button class="btn" id="qi">Importuj</button>';
    $("qi").onclick=function(){var b=this;b.disabled=true;
     api({op:"import",cat:$("qc").value,deck:$("qd").value.trim(),onlyActive:$("qa").checked}).then(function(r){b.disabled=false;
      if(!r.ok){toast(r.error||"Błąd importu",1);return}
-     toast("Dodano kart: "+r.added+(r.skipped?", pominięto powtórzone: "+r.skipped:""));
-     api({op:"load"}).then(function(x){if(x.ok)info=x});
+     toast("Dodano kart: "+r.added+(r.skipped?", pominięto powtórzone: "+r.skipped:""));cd=null;reload();
     }).catch(function(){b.disabled=false;toast("Brak połączenia z serwerem.",1)})};
   });
  }

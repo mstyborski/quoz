@@ -38,6 +38,7 @@ na mocku przenosi dane z edytora, publikuje Sterowanie i Karty, pobiera raport) 
 
 ```
 bash tests/supabase/uruchom.sh moduly          # e2e_impo, e2e_pytania, e2e_fiszki, arkusz ↔ baza, obciążenie
+# Funkcje tylko serwera Supabase (punkty w Impo, przeniesienie pytań, talie w panelu Fiszek) testy sprawdzają przy QQ_DENO=1.
 bash tests/supabase/uruchom.sh moduly serwer   # tylko baza i serwery: http://localhost:8797/impo/ :8798/pytania/ :8799/fiszki/
 ```
 

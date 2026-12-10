@@ -145,10 +145,12 @@ async function withdraw(sql: Sql, d: O, c: C) {
 // ---------- prowadzący ----------
 async function list(sql: Sql, c: C) {
   const rows = await sql`select s.kod, s.nazwa, s.utworzona, s.otwarta, s.zakonczona,
-      (select count(*) from qpytania.pytania p where p.sesja = s.kod and p.status <> 'del')::int as n
+      (select count(*) from qpytania.pytania p where p.sesja = s.kod and p.status <> 'del')::int as n,
+      (select count(*) from qpytania.pytania p where p.sesja = s.kod and p.status = 'ans')::int as a,
+      (select coalesce(sum(coalesce(array_length(p.glosy, 1), 0)), 0) from qpytania.pytania p where p.sesja = s.kod and p.status in ('pub', 'ans'))::int as v
     from qpytania.sesje s order by s.utworzona desc limit 60`;
   return { ok: 1, title: c.title, palette: c.palette, mod: c.mod ? 1 : 0, sig: c.sig ? 1 : 0, gexp: 0,
-    sessions: rows.map((r) => ({ code: r.kod, name: r.nazwa, created: new Date(r.utworzona).getTime(), open: r.otwarta ? 1 : 0, ended: r.zakonczona ? 1 : 0, n: r.n })) };
+    sessions: rows.map((r) => ({ code: r.kod, name: r.nazwa, created: new Date(r.utworzona).getTime(), open: r.otwarta ? 1 : 0, ended: r.zakonczona ? 1 : 0, n: r.n, a: r.a, v: r.v })) };
 }
 async function exportData(sql: Sql, code: unknown) {
   const all = code === '*', want = code6(code);
@@ -177,8 +179,20 @@ async function host(sql: Sql, d: O, c: C) {
   if (cmd === 'create') {
     const code = await newCode(sql), name = one(d.name, 80) || ('Sesja ' + FMT.format(new Date()).replace(',', ''));
     const S0: Ses = { code, name, created: Date.now(), open: true, mod: d.mod === undefined ? c.mod : !!d.mod, sig: d.sig === undefined ? c.sig : !!d.sig, hl: '', ended: false, n: 0, ver: Date.now(), qs: [] };
-    await sql`insert into qpytania.sesje (kod, nazwa, utworzona, otwarta, moderacja, podpisy, ver) values (${code}, ${name}, ${new Date(S0.created)}, true, ${S0.mod}, ${S0.sig}, ${S0.ver})`;
-    return hostView(S0, c);
+    // „from”: przeniesienie pytań bez odpowiedzi (opublikowanych) z zakończonej sesji, razem z głosami
+    const src = d.from ? await load(sql, d.from) : null;
+    const carry = src ? src.qs.filter((q) => q.st === 'pub').slice(0, MAXQ) : [];
+    await sql.begin(async (tx) => {
+      await tx`insert into qpytania.sesje (kod, nazwa, utworzona, otwarta, moderacja, podpisy, ver) values (${code}, ${name}, ${new Date(S0.created)}, true, ${S0.mod}, ${S0.sig}, ${S0.ver})`;
+      if (!carry.length) return;
+      const now = Date.now(), rows = carry.map((q, i) => ({ id: code + '-' + (i + 1), sesja: code, czas: new Date(now + i), tresc: q.txt, podpis: q.sig, status: 'pub', autor: q.a, glosy: q.vs }));
+      await tx`insert into qpytania.pytania ${tx(rows, 'id', 'sesja', 'czas', 'tresc', 'podpis', 'status', 'autor', 'glosy')}`;
+      await tx`update qpytania.sesje set n = ${rows.length} where kod = ${code}`;
+      S0.n = rows.length;
+      S0.qs = rows.map((r) => ({ id: r.id, t: r.czas.getTime(), txt: r.tresc, sig: r.podpis, st: 'pub', a: r.autor, vs: r.glosy }));
+    });
+    if (carry.length) await log(sql, M, 'prowadzący', 'przeniesienie pytań', src!.code + ' → ' + code + ' (' + carry.length + ')');
+    return { ...hostView(S0, c), carried: carry.length };
   }
   if (cmd === 'delete') {
     const code = code6(d.s), [s] = await sql`select zakonczona from qpytania.sesje where kod = ${code}`;

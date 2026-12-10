@@ -2,7 +2,11 @@
 
 Nauka z fiszek z platformy QUOZ. Osobny adres (`/fiszki/`), osobny projekt Apps Script i osobny arkusz, więc wdrożenia nie dotykają quizu.
 
-Adresy: `fiszki/` (uczestnik: pseudonim + PIN), `fiszki/#admin` (prowadzący: postępy i import z quizu).
+Adresy: `fiszki/` (uczestnik: karty „Mam konto” i „Pierwsze wejście”; link `?k=KOD` otwiera drugą z wpisanym kodem), `fiszki/#admin` (prowadzący: postępy, talie, import z quizu, dostęp z kodami QR zaproszeń).
+
+Nauka: „Powtórka na dziś” (zaległe i nowe karty do limitu) albo „Cała talia” (plan zmienia tylko „Nie wiem”). Przyciski ocen mówią, kiedy karta wróci; ostatnią ocenę można cofnąć (czeka w kolejce, dopóki widać „Cofnij”). Podsumowanie pokazuje terminy powtórek i pozwala od razu powtórzyć trudne karty.
+
+Talie w panelu (od 2026-12-10, serwer Supabase): dodawanie, edycja, włączanie, usuwanie kart i zmiana nazwy talii. Zmienione karty wracają do karty Karty w arkuszu z raportem (Apps Script v2.1 zastępuje kartę Karty, v2.0 tylko dopisuje nowe); publikacja z arkusza zachowuje karty zmienione w panelu, których arkusz jeszcze nie dostał (kolumna `panel`, znacznik `ksince`).
 
 ## Uruchomienie (jednorazowo)
 

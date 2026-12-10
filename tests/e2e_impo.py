@@ -23,6 +23,10 @@ def shot(pg, name):
     if SHOTS: os.makedirs(SHOTS, exist_ok=True); pg.screenshot(path=os.path.join(SHOTS, name + ".png"), full_page=True)
 
 api("/__reset")
+QQ = os.environ.get("QQ_DENO") == "1"   # serwer Supabase: punkty całej gry
+def opts():
+    # ustawienia rundy po rozdaniu są zwinięte do jednej linii; „Zmień” je rozwija
+    if host.query_selector("#oopen"): host.click("#oopen"); time.sleep(0.2)
 with sync_playwright() as p:
     br = p.chromium.launch()
     hctx = br.new_context(viewport={"width": 1366, "height": 860}); block_cdn(hctx)
@@ -40,8 +44,15 @@ with sync_playwright() as p:
         ctx = br.new_context(viewport={"width": 390, "height": 800}, has_touch=True); block_cdn(ctx)
         pg = ctx.new_page(); pg.goto(B + "/impo/?g=" + code)
         pg.fill("#nm", nm); pg.click("#go"); pl[nm] = pg
-    for pg in pl.values(): pg.wait_for_selector("text=Jesteś w grze")
+    for pg in pl.values(): pg.wait_for_selector("text=jesteś w grze")
+    check("gracz w poczekalni widzi zasady gry", "Jak grać" in pl["Ala"].inner_text("details.rules") and pl["Ala"].query_selector("details.rules[open]") is not None)
     shot(pl["Ala"], "1_gracz_lobby")
+    # ekran dla sali: bez PIN-u, bez elementów sterowania
+    sctx = br.new_context(viewport={"width": 1366, "height": 860}); block_cdn(sctx)
+    sala = sctx.new_page(); sala.goto(B + "/impo/#sala/" + code); sala.wait_for_selector(".gcode")
+    sala.wait_for_function("document.querySelectorAll('.chip').length>=5", timeout=8000)
+    check("ekran dla sali: kod, gracze i zasady bez sterowania", sala.query_selector(".hbar") is None and sala.query_selector(".chip .x") is None and "Jak grać" in sala.inner_text("body"))
+    shot(sala, "0_sala_lobby")
     # zajęty pseudonim
     ctx = br.new_context(viewport={"width": 390, "height": 800}); block_cdn(ctx); dup = ctx.new_page(); dup.goto(B + "/impo/?g=" + code)
     dup.fill("#nm", "ala"); dup.click("#go"); dup.wait_for_selector("text=zajęty")
@@ -49,8 +60,7 @@ with sync_playwright() as p:
     host.wait_for_function("document.querySelectorAll('.chip .x').length===5", timeout=8000)
     check("prowadzący widzi 5 graczy", True)
     # usunięcie gracza Ewa
-    host.once("dialog", lambda d: d.accept())
-    host.click('.chip .x[data-n="Ewa"]')
+    host.click('.chip .x[data-n="Ewa"]'); host.click("#qo-ok")
     host.wait_for_function("document.querySelectorAll('.chip .x').length===4", timeout=8000)
     check("usunięcie gracza", True)
     pl["Ewa"].wait_for_selector("#nm", timeout=8000)
@@ -59,13 +69,11 @@ with sync_playwright() as p:
 
     # ustawienia: kategoria Zwierzęta, 2 impostorów (za dużo przy 4), podpowiedź, 3 min
     host.click('#ocat button[data-c="Zwierzęta"]')
-    host.click("#im\\+")
-    host.wait_for_selector(".warn")
-    check("ostrzeżenie o zbyt wielu impostorach", "najwyżej 1" in host.inner_text(".warn"))
+    check("przy 4 graczach „+” nieaktywny, najwyżej 1 impostor", host.is_disabled("#im\\+") and host.inner_text(".step span") == "1")
     shot(host, "2_prowadzacy_lobby")
-    host.click("#bdeal"); host.wait_for_selector(".toast.bad")
-    check("serwer odrzuca 2 impostorów przy 4 graczach", "najwyżej 1" in host.inner_text(".toast"))
-    host.click("#im-"); time.sleep(0.3)
+    r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "host", "pin": "1213", "cmd": "deal", "g": code, "opt": {"imp": 2}}).encode(), method="POST")).read())
+    check("serwer odrzuca 2 impostorów przy 4 graczach", r.get("ok") == 0 and "najwyżej 1" in r.get("error", ""))
+    host.click('#ocat button[data-c="Zwierzęta"]'); host.click('#ocat button[data-c="Zwierzęta"]'); time.sleep(1.2)
     host.click("#bdeal"); host.wait_for_selector("#brev")
     check("rozdanie: ekran rundy z czasem", host.query_selector("#tm") is not None)
     shot(host, "3_prowadzacy_runda")
@@ -115,12 +123,19 @@ with sync_playwright() as p:
     r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "vote", "g": code, "tok": "x", "target": imps[0]}).encode(), method="POST")).read())
     check("po odkryciu głosowanie zamknięte", r.get("ok") == 0)
     shot(host, "6_prowadzacy_odkrycie")
+    if QQ:
+        host.wait_for_selector(".score", timeout=8000)
+        sc = api("/exec?action=hstate&g=" + code).get("score") or []
+        check("punkty: złapany impostor daje punkt pozostałym", {r["name"]: r["pts"] for r in sc} == {n: (0 if n in imps else 1) for n in pl})
+    sala.wait_for_selector(".reveal:not(.vcount)", timeout=8000)
+    check("ekran dla sali pokazuje wynik rundy", imps[0] in sala.inner_text(".reveal:not(.vcount)") and sala.query_selector(".hbar") is None)
+    shot(sala, "6_sala_odkrycie")
     for nm, pg in pl.items(): pg.wait_for_selector(".reveal", timeout=8000)
     check("gracze widzą odkrycie", all(imps[0] in pg.inner_text(".reveal") for pg in pl.values()))
     shot(pl[imps[0]], "7_gracz_odkrycie")
 
     # tryb Tajniak: wszyscy widzą „Twoje hasło”, jedno hasło inne
-    host.click('#oclue button[data-v="under"]'); time.sleep(0.2)
+    opts(); host.click('#oclue button[data-v="under"]'); host.wait_for_selector('#oclue button.on[data-v="under"]'); time.sleep(0.2)
     host.click("#bdeal"); host.wait_for_selector("#brev")
     ws = {}
     for nm, pg in pl.items():
@@ -150,13 +165,13 @@ with sync_playwright() as p:
     adm.click("#call"); adm.wait_for_function("document.querySelectorAll('.wrow.off').length===3", timeout=8000)
     check("wyłączenie całej kategorii", True)
     host.click("#brev"); host.wait_for_selector(".reveal")
-    host.click('#ocat button[data-c=""]'); time.sleep(0.2)
+    opts(); host.click('#ocat button[data-c=""]'); time.sleep(0.2)
     # kategoria Pomorze nie jest widoczna (0 aktywnych) do czasu odświeżenia listy; sprawdzamy przez API
     r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "host", "pin": "1213", "cmd": "deal", "g": code, "opt": {"cats": ["Pomorze"]}}).encode(), method="POST")).read())
     check("brak aktywnych haseł w kategorii → komunikat", r.get("ok") == 0 and "Brak aktywnych" in r.get("error", ""))
 
     # tryb online: słowa wpisywane w aplikacji, po ostatnim słowie głosowanie rusza samo
-    host.click('#oturn button[data-v="online"]'); time.sleep(0.2)
+    opts(); host.click('#oturn button[data-v="online"]'); time.sleep(0.2)
     host.click('#olaps button[data-n="2"]'); time.sleep(0.2)
     host.click('#ocat button[data-c="Zwierzęta"]'); time.sleep(0.2)
     host.click("#bdeal"); host.wait_for_selector("#bskip")
@@ -184,10 +199,10 @@ with sync_playwright() as p:
     r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "clue", "g": code, "tok": "x", "word": "a", "t": 8}).encode(), method="POST")).read())
     check("online: po zakończeniu kolejki słowa nie są przyjmowane", r.get("ok") == 0)
     host.wait_for_selector(".vcount", timeout=8000)
-    host.once("dialog", lambda d: d.accept()); host.click("#brev"); host.wait_for_selector(".reveal:not(.vcount)")
+    host.click("#brev"); host.click("#qo-ok"); host.wait_for_selector(".reveal:not(.vcount)")
     # odgadywanie hasła przez impostora (online): najpierw błędnie, potem poprawnie
     def tokof(pg): return pg.evaluate("localStorage.getItem('impo_tok')")
-    host.click('#oclue button[data-v="hint"]'); time.sleep(0.3)
+    opts(); host.click('#oclue button[data-v="hint"]'); host.wait_for_selector('#oclue button.on[data-v="hint"]'); time.sleep(0.3)
     for attempt in ("zle", "dobrze"):
         host.click("#bdeal"); host.wait_for_selector("#bskip")
         imp = None
@@ -197,7 +212,7 @@ with sync_playwright() as p:
             else: word = pg.inner_text("#card .word")
         crew = [n for n in pl if n != imp]
         check("odgadywanie (%s): przycisk tylko u impostora" % attempt, pl[imp].query_selector("#gst") is not None and all(pl[n].query_selector("#gst") is None for n in crew))
-        pl[imp].once("dialog", lambda d: d.accept()); pl[imp].click("#gst")
+        pl[imp].click("#gst"); pl[imp].click("#qo-ok")
         pl[imp].wait_for_selector("#gw", timeout=8000)
         pl[crew[0]].wait_for_selector("text=odgaduje hasło", timeout=8000)
         host.wait_for_selector("text=odgaduje hasło", timeout=8000)
@@ -215,7 +230,7 @@ with sync_playwright() as p:
     check("po odkryciu nie można ponownie odgadywać", r.get("ok") == 0)
 
     # tryb „aplikacja wskazuje”: przycisk „Gotowe” przekazuje kolejkę
-    host.click('#oturn button[data-v="show"]'); time.sleep(0.2); host.click('#olaps button[data-n="1"]'); time.sleep(0.2)
+    opts(); host.click('#oturn button[data-v="show"]'); time.sleep(0.2); host.click('#olaps button[data-n="1"]'); time.sleep(0.2)
     host.click("#bdeal"); host.wait_for_selector("#bskip")
     st = api("/exec?action=hstate&g=" + code); cur = st["order"][0]
     pl[cur].wait_for_selector("#cwn", timeout=8000); pl[cur].click("#cwn")
@@ -225,8 +240,9 @@ with sync_playwright() as p:
     host.click("#brev"); host.wait_for_selector(".reveal:not(.vcount)")
 
     # zakończenie gry
-    host.once("dialog", lambda d: d.accept())
-    host.click("#bend"); host.wait_for_selector("text=jest zakończona")
+    host.click("#bend"); host.click("#qo-ok"); host.wait_for_selector("text=jest zakończona")
+    sala.wait_for_selector("text=jest zakończona", timeout=8000)
+    check("ekran dla sali po zakończeniu gry", True)
     pl["Ala"].wait_for_selector("text=Nie ma takiej gry", timeout=8000)
     check("po zakończeniu gracze widzą komunikat", True)
     br.close()

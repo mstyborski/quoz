@@ -500,9 +500,10 @@ function backupStop_() { var n = 0; ScriptApp.getProjectTriggers().forEach(funct
 
 // ===== QUOZ: Q Fiszki w bazie Supabase (od v2.0) =====
 // Po przeniesieniu (menu „QUOZ: przenieś dane do bazy”) Q Fiszki działa na serwerze QUOZ (supabase/functions/qfiszki).
-// Karty i ustawienia redaguje się nadal w arkuszu (karty Karty i Sterowanie publikują się same w ciągu minuty);
-// grupy i dostęp uczestników zmienia się w panelu, a karty Grupy, Uczestnicy i Postępy wracają z bazy co 5 minut.
-// Karty dodane w panelu importem z quizu dopisują się na końcu karty Karty przy najbliższym raporcie.
+// Ustawienia redaguje się w arkuszu (Sterowanie publikuje się samo w ciągu minuty). Karty można redagować w arkuszu
+// albo w panelu (zakładka „Talie”, od v2.1): po zmianie w panelu raport zastępuje kartę Karty wersją z bazy, o ile
+// w arkuszu nie czekają niewysłane zmiany; wtedy najpierw idzie publikacja, a serwer zachowuje karty zmienione w panelu.
+// Grupy i dostęp uczestników zmienia się w panelu, a karty Grupy, Uczestnicy i Postępy wracają z bazy co 5 minut.
 // Token QFISZKI_TOKEN leży we właściwościach skryptu i w sekretach Supabase; nie trafia do repozytorium.
 // Gdy okna arkusza nie działają (np. kilka kont Google w przeglądarce), w edytorze uruchom quozPolaczZEdytora,
 // a potem quozPrzeniesZEdytora; wynik i token pokazuje „Dziennik wykonywania”.
@@ -545,7 +546,7 @@ function quozImportCore_() {
   P.setProperty('QZ_STER', JSON.stringify(o.cfg)); P.deleteProperty('QZ_AT'); P.deleteProperty('QUOZ_BRUD');
   quozTriggers_(); quozReport_();
   return QZ.name + ' przeniesione do bazy (kopia arkusza jest w folderze „Kopie”).\n\n' + qzSummary_(d) + (d.pin ? '' : '\nUwaga: brak PIN-u prowadzącego, panel jest zamknięty.') +
-    '\n\nKarty i ustawienia nadal redagujesz w arkuszu (zmiany trafiają do aplikacji w ciągu minuty). Grupy i dostęp uczestników zmieniasz w panelu; karty Grupy, Uczestnicy i Postępy wracają tu co 5 minut.';
+    '\n\nUstawienia redagujesz w arkuszu (zmiany trafiają do aplikacji w ciągu minuty). Karty redagujesz w arkuszu albo w panelu (zakładka „Talie”). Grupy i dostęp uczestników zmieniasz w panelu; karty Grupy, Uczestnicy i Postępy wracają tu co 5 minut.';
 }
 function quozPrzeniesZEdytora() { Logger.log(quozImportCore_()); }
 function quozImport() {
@@ -617,16 +618,18 @@ function qzMenu_(m) {
 }
 function qzPayload_() { cards_(); return { karty: qzRows_(CARDS), grupy: qzRows_(GROUPS), uczestnicy: qzRows_(USERS), postepy: qzRows_(PROG) }; }
 function qzSummary_(d) { return 'Karty: ' + d.count.k + ', grupy: ' + d.count.g + ', uczestnicy: ' + d.count.u + ', wiersze postępów: ' + d.count.p + '.'; }
-function qzPubExtra_(o) { cards_(); o.karty = qzRows_(CARDS); }
+function qzPubExtra_(o) { cards_(); o.karty = qzRows_(CARDS); o.ksince = qzP_().getProperty('QZ_KAT') || ''; }
 function qzReportArgs_(o) { o.ksince = qzP_().getProperty('QZ_KAT') || ''; return o; }
-// Karty z importu z quizu (dodane w panelu) dopisują się na końcu karty Karty; istniejących wierszy nie zmieniamy.
+// Karty zmienione w panelu: przy pełnej wersji (kfull) raport zastępuje kartę Karty, chyba że w arkuszu czekają
+// niewysłane zmiany. Wtedy tylko dopisuje nowe karty, a pełna wersja przyjdzie z następnym raportem.
 function qzReportExtra_(d) {
   if (!d.karty) return;
+  if (d.kfull && !qzP_().getProperty('QUOZ_BRUD')) { qzWrite_(CARDS, d.karty); qzP_().setProperty('QZ_KAT', d.kat); return; }
   var s = sh_(CARDS), have = {}, add = [];
   if (s.getLastRow() >= 2) s.getRange(2, 6, s.getLastRow() - 1, 1).getValues().forEach(function (r) { have[String(r[0]).trim()] = 1; });
   d.karty.slice(1).forEach(function (r) { if (!have[r[5]]) add.push(r); });
   if (add.length) s.getRange(s.getLastRow() + 1, 1, add.length, CHEAD.length).setValues(qsecRows_(add));
-  qzP_().setProperty('QZ_KAT', d.kat);
+  if (!d.kfull) qzP_().setProperty('QZ_KAT', d.kat);
 }
 
 // ===== QSEC: wspólna warstwa bezpieczeństwa QUOZ =====

@@ -2,7 +2,9 @@
 
 Pytania z sali z głosowaniem (w stylu Slido) z platformy QUOZ. Osobny adres (`/pytania/`), osobny projekt Apps Script i osobny arkusz, więc wdrożenia nie dotykają quizu.
 
-Adresy: `pytania/` (uczestnik, link z kodem `?s=ABCD`), `pytania/#host` (prowadzący: lista sesji, nowa sesja), `pytania/#host/ABCD` (prowadzenie sesji i tryb prezentacji na rzutnik).
+Adresy: `pytania/` (uczestnik, link z kodem `?s=ABCD`), `pytania/#host` (prowadzący: lista sesji, nowa sesja), `pytania/#host/ABCD` (prowadzenie sesji), `pytania/#sala/ABCD` (ekran dla sali na rzutnik: wyróżnione pytanie i najpopularniejsze; bez PIN-u, nigdy nie pokazuje pytań czekających na zatwierdzenie ani ukrytych).
+
+Uczestnik widzi podczas pisania podobne pytania z listy (przycisk „Też pytam”); wzory między znakami dolara rysuje KaTeX. Po zakończeniu sesji podsumowanie pozwala przenieść pytania bez odpowiedzi, razem z głosami, do nowej sesji (`create` z polem `from`, serwer Supabase).
 
 ## Uruchomienie (jednorazowo)
 

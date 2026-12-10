@@ -12,7 +12,7 @@
   var MODS = [
     { k: 'v2', n: 'Quiz', u: 'v2/', ic: 'quiz', h: [['Panel', 'v2/#admin'], ['Ekran dla sali', 'v2/#tv'], ['Grand Prix', 'v2/#gp']] },
     { k: 'glos', n: 'Głosowanie i opinie', u: 'v2/?glosowanie', ic: 'glos', h: [['Panel', 'v2/#admin/glosowanie'], ['Ekran dla sali', 'v2/?glosowanie#tv'], ['Historia wyników', 'v2/#historia']] },
-    { k: 'impo', n: 'Impostor', u: 'impo/', ic: 'impo', h: [['Ekran gry', 'impo/#host'], ['Baza haseł', 'impo/#admin']] },
+    { k: 'impo', n: 'Impostor', u: 'impo/', ic: 'impo', h: [['Prowadzenie gry', 'impo/#host'], ['Baza haseł', 'impo/#admin']] },
     { k: 'test', n: 'Sprawdzian', u: 'test/', ic: 'test', h: [['Panel', 'test/#host']] },
     { k: 'fiszki', n: 'Fiszki', u: 'fiszki/', ic: 'fisz', h: [['Postępy uczestników', 'fiszki/#admin']] },
     { k: 'pytania', n: 'Pytania z sali', u: 'pytania/', ic: 'pyt', h: [['Panel', 'pytania/#host']] },
@@ -43,7 +43,7 @@
     for (var i = 0; i < MODS.length; i++) if (r.indexOf(MODS[i].u.split('?')[0]) === 0) return MODS[i].k;
     return '';
   }
-  function hostView() { return /^#(host|admin|tv|gp|historia)/.test(location.hash); }
+  function hostView() { return /^#(host|admin|tv|sala|gp|historia)/.test(location.hash); }
   // Gdzie pokazać przycisk menu: strona główna i profil – zawsze; widoki prowadzącego – zawsze (bez PIN-u i tak proszą o PIN);
   // widoki uczestnika – tylko na urządzeniu prowadzącego (powrót do panelu). Q Matura ma własne menu, więc tam nic nie dokładamy.
   function wanted() { var c = current(); if (c === 'home' || c === 'profil') return true; if (c === 'matura' || !c) return false; return hostView() || isHost(); }
@@ -121,7 +121,7 @@
     var f = d.querySelector('.qn-it.on') || d.querySelector('.qn-x'); if (f) f.focus();
   }
   var fab = null, bar = null, idleT = 0;
-  function idle() { if (!fab) return; fab.classList.remove('idle'); clearTimeout(idleT); if (/^#(tv|host)/.test(location.hash) || !hostView() && current() !== 'home' && current() !== 'profil') idleT = setTimeout(function () { fab && fab.classList.add('idle'); }, 3000); }
+  function idle() { if (!fab) return; fab.classList.remove('idle'); clearTimeout(idleT); if (/^#(tv|sala|host)/.test(location.hash) || !hostView() && current() !== 'home' && current() !== 'profil') idleT = setTimeout(function () { fab && fab.classList.add('idle'); }, 3000); }
   // Strona główna: klasa qn-prow pokazuje odnośniki do paneli przy kafelkach; „Wejście dla prowadzących” włącza tryb.
   function homeMarks() {
     var host = isHost(); document.documentElement.classList.toggle('qn-prow', host);

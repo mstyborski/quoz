@@ -77,7 +77,22 @@ function normOpt(o: O | undefined, base: O) {
     clue: ['none', 'hint', 'under'].indexOf(o.clue) >= 0 ? o.clue : (base.clue || 'hint'),
     turns: ['off', 'show', 'online'].indexOf(o.turns) >= 0 ? o.turns : (base.turns || 'off'),
     laps: Math.max(1, Math.min(3, o.laps !== undefined ? Math.floor(Number(o.laps)) || 1 : base.laps || 1)),
+    pts: o.pts !== undefined ? !!o.pts : base.pts !== false,
   };
+}
+// Punkty całej gry (raz na rundę, przy odkryciu): złapany impostor – punkt dla każdego z pozostałych graczy rundy;
+// impostor nieodkryty albo z odgadniętym hasłem – 2 punkty dla każdego impostora. Odkrycie bez głosowania nie daje punktów.
+function score(g: O) {
+  const d = g.deal; if (!d || g.scored === g.round) return;
+  let win: string[] = [], p = 0;
+  if (d.gs && d.gs.w !== undefined) { if (d.gs.ok) { win = d.imps; p = 2; } else { win = d.in.filter((t: string) => d.imps.indexOf(t) < 0); p = 1; } }
+  else if (d.v && d.v.some((t: number) => t >= 0)) { const v = tally(g); if (v.verdict === 'caught') { win = d.in.filter((t: string) => d.imps.indexOf(t) < 0); p = 1; } else { win = d.imps; p = 2; } }
+  else return;
+  g.score = g.score || {}; win.forEach((t) => { g.score[t] = (g.score[t] || 0) + p; }); g.scored = g.round;
+}
+function scoreList(g: O) {
+  if (!g.score || g.opt.pts === false) return undefined;
+  return g.players.map((x: O) => ({ name: x.n, pts: g.score[x.t] || 0 })).sort((a: O, b: O) => b.pts - a.pts || String(a.name).localeCompare(String(b.name), 'pl'));
 }
 function names(g: O, toks: string[]) { const m: O = {}; g.players.forEach((p: O) => { m[p.t] = p.n; }); return toks.map((t) => m[t] || '(gracz usunięty)'); }
 const turnsTotal = (g: O) => g.deal && g.deal.ord ? g.deal.ord.length * g.deal.opt.laps : 0;
@@ -102,6 +117,7 @@ function tally(g: O) {
 function pub(g: O, c: C) {
   const o: O = { ok: 1, code: g.code, title: c.title, palette: c.palette, phase: g.phase, round: g.round || 0, now: Date.now(), ver: g.ver,
     names: g.players.map((p: O) => p.n), opt: g.opt };
+  const sc = scoreList(g); if (sc) o.score = sc;
   if (g.deal && g.phase !== 'lobby') {
     o.at = g.deal.at; o.time = g.deal.opt.time; o.start = g.deal.start; o.nin = g.deal.in.length; o.dopt = g.deal.opt;
     o.inNames = names(g, g.deal.in);
@@ -248,7 +264,7 @@ async function guess(sql: Sql, d: O, c: C) {
       if (g.phase !== 'guess' || !g.deal.gs || g.deal.gs.t !== tok) return { ok: 0, late: 1, error: 'Odgadywanie zostało zakończone.', __save: false };
       const w = clean(d.word, 60); if (!w) return { ok: 0, error: 'Wpisz hasło.', __save: false };
       g.deal.gs.w = w; g.deal.gs.ok = norm(w) === norm(g.deal.w) ? 1 : 0;
-      g.phase = 'reveal';
+      g.phase = 'reveal'; score(g);
     }
     bumpV(g);
     return { ...pub(g, c), me: me(g, tok) };
@@ -279,7 +295,7 @@ async function host(sql: Sql, d: O, c: C) {
     if (cmd === 'opts') g.opt = normOpt(d.opt, g.opt);
     else if (cmd === 'deal') { if (d.opt) g.opt = normOpt(d.opt, g.opt); const r = await deal(tx, g); if (!r.ok) return { ...r, __save: false }; }
     else if (cmd === 'vote') { if (g.phase !== 'play') return { ok: 0, error: 'Głosowanie można rozpocząć tylko w trakcie rundy.', __save: false }; g.deal.v = g.deal.in.map(() => -1); g.phase = 'vote'; }
-    else if (cmd === 'reveal') { if (['play', 'vote', 'guess'].indexOf(g.phase) < 0) return { ok: 0, error: 'Najpierw rozdaj hasła.', __save: false }; g.phase = 'reveal'; }
+    else if (cmd === 'reveal') { if (['play', 'vote', 'guess'].indexOf(g.phase) < 0) return { ok: 0, error: 'Najpierw rozdaj hasła.', __save: false }; g.phase = 'reveal'; score(g); }
     else if (cmd === 'lobby') g.phase = 'lobby';
     else if (cmd === 'skip') {
       if (g.phase !== 'play' || !g.deal || !g.deal.ord || g.deal.t >= turnsTotal(g)) return { ok: 0, error: 'Nie ma kogo pominąć.', __save: false };

@@ -44,12 +44,12 @@ function cfgOf(m: O) {
 type C = ReturnType<typeof cfgOf>;
 
 // ---------- dane ----------
-type Card = { id: string; deck: string; f: string; b: string; h: string; on: boolean };
+type Card = { id: string; deck: string; f: string; b: string; h: string; on: boolean; panel: string };
 type G = { id: number; name: string; code: string; decks: string[]; on: boolean };
 type U = { key: string; name: string; ph: string; created: Date; last: Date | null; uid: string; group: string; on: boolean };
 type P = { id: string; deck: string; box: number; next: string; n: number; bad: number; last: Date; sid: string };
 async function cards(sql: Sql): Promise<Card[]> {
-  return (await sql`select * from qfiszki.karty order by poz`).map((r) => ({ id: r.id, deck: r.talia, f: r.przod, b: r.tyl, h: r.podp, on: r.aktywne }));
+  return (await sql`select * from qfiszki.karty order by poz`).map((r) => ({ id: r.id, deck: r.talia, f: r.przod, b: r.tyl, h: r.podp, on: r.aktywne, panel: r.panel ? new Date(r.panel).toISOString() : '' }));
 }
 async function groups(sql: Sql): Promise<G[]> {
   return (await sql`select * from qfiszki.grupy order by id`).map((r) => ({ id: Number(r.id), name: r.nazwa, code: r.kod, decks: r.talie || [], on: r.aktywna }));
@@ -109,7 +109,7 @@ async function auth(sql: Sql, d: O, c: C, create: boolean): Promise<O> {
     if (u.ph.indexOf('$') < 0) await sql`update qfiszki.uczestnicy set pin = ${await hashPin(pin)} where klucz = ${key}`;
     return await access(sql, u, { key, name: u.name });
   }
-  if (!create) return { error: 'Nie ma takiego uczestnika. Zaloguj się ponownie.' };
+  if (!create) return { error: 'Nie ma takiego uczestnika. Zaloguj się ponownie.', nouser: 1 };
   if (!c.reg) return { error: 'Rejestracja nowych uczestników jest zamknięta. Zapytaj prowadzącego.' };
   const code = ckey(d.code);
   if (!code) return { error: 'Nowe konto wymaga kodu zaproszenia od prowadzącego.', needCode: 1 };
@@ -143,7 +143,8 @@ function summary(deck: { name: string }, cs: Card[], pm: Record<string, P>, td: 
 const pmap = (rows: P[]) => { const m: Record<string, P> = {}; rows.forEach((p) => { m[p.id] = p; }); return m; };
 
 async function login(sql: Sql, d: O, c: C) {
-  const u = await auth(sql, d, c, !!d.create); if (u.error) return { ok: 0, error: u.error, needCode: u.needCode || 0 };
+  const u = await auth(sql, d, c, !!d.create);
+  if (u.error) return { ok: 0, error: u.nouser ? 'Nie ma konta o tym pseudonimie. Przy pierwszym wejściu wybierz „Pierwsze wejście” i wpisz kod zaproszenia.' : u.error, needCode: u.needCode || 0, nouser: u.nouser || 0 };
   const cs = await cards(sql), pm = pmap(await prog(sql, u.key)), td = today();
   return { ok: 1, name: u.name, created: u.created || 0, today: td, decks: decks(cs).filter((dk) => canSee(u.al, dk.name)).map((dk) => summary(dk, cs, pm, td)) };
 }
@@ -240,10 +241,15 @@ function quizBack(r: string[]) {
   return text(a, 800) + (ex ? '\n\n' + ex : '');
 }
 
+async function cardList(sql: Sql) {
+  const cs = await cards(sql), order: string[] = [], n: O = {};
+  cs.forEach((x) => { if (!(x.deck in n)) { n[x.deck] = 0; order.push(x.deck); } n[x.deck]++; });
+  return { ok: 1, decks: order.map((k) => ({ name: k, n: n[k] })), cards: cs.map((x) => ({ id: x.id, deck: x.deck, f: x.f, b: x.b, h: x.h, on: x.on })) };
+}
 async function admin(sql: Sql, d: O, c: C) {
   const bad = await pinErr(sql, 'qf', c.pin, d.pin); if (bad) return bad;
   const op = d.op;
-  if (op === 'load') { const n = await sql`select count(*)::int as n from qfiszki.uczestnicy`; const q = await sql`select count(*)::int as n from qquiz.pytania`; return { ok: 1, title: c.title, palette: c.palette, decks: decks(await cards(sql)), users: n[0].n, quiz: q[0].n > 0 }; }
+  if (op === 'load') { const n = await sql`select count(*)::int as n from qfiszki.uczestnicy`; const q = await sql`select count(*)::int as n from qquiz.pytania`; return { ok: 1, title: c.title, palette: c.palette, decks: decks(await cards(sql)), users: n[0].n, quiz: q[0].n > 0, edit: 1 }; }
   if (op === 'stats') return { ok: 1, stats: await stats(sql, String(d.deck || '')) };
   if (op === 'quizcats') {
     const m: O = {}, order: string[] = [];
@@ -266,12 +272,61 @@ async function admin(sql: Sql, d: O, c: C) {
         if (!b) return;
         if (have[nkey(dk) + '|' + nkey(f)]) { skip++; return; }
         have[nkey(dk) + '|' + nkey(f)] = 1;
-        add.push({ id: newId() + add.length, poz: mp.m + 1 + add.length, talia: dk, przod: f, tyl: b, podp: '', aktywne: true });
+        add.push({ id: newId() + add.length, poz: mp.m + 1 + add.length, talia: dk, przod: f, tyl: b, podp: '', aktywne: true, panel: new Date() });
       });
       if (add.length) await tx`insert into qfiszki.karty ${tx(add)}`;
       if (add.length) await new Kv(tx, S).put('karty', new Date().toISOString());
       return { ok: 1, added: add.length, skipped: skip };
     });
+  }
+  if (op === 'cards') return await cardList(sql);
+  if (op === 'csave' || op === 'cdel' || op === 'con' || op === 'cren') {
+    const r: O = await sql.begin(async (t) => {
+      const tx = t as unknown as Sql, kv = new Kv(tx, S);
+      await tx`select pg_advisory_xact_lock(hashtext('qf_admin'))`;
+      const ids = (Array.isArray(d.ids) ? d.ids : []).map((x: unknown) => String(x)).slice(0, 5000);
+      let msg = '';
+      if (op === 'csave') {
+        const deck = clean(d.deck, 60), f = text(d.f, 1500);
+        if (!deck || !f) return { ok: 0, error: 'Karta musi mieć talię i treść pytania.' };
+        const row = { talia: deck, przod: f, tyl: text(d.b, 2500), podp: text(d.h, 500), aktywne: d.on !== false };
+        if (d.id) {
+          const up = await tx`update qfiszki.karty set talia = ${row.talia}, przod = ${row.przod}, tyl = ${row.tyl}, podp = ${row.podp}, aktywne = ${row.aktywne}, panel = now() where id = ${String(d.id)} returning id`;
+          if (!up.length) return { ok: 0, error: 'Tej karty już nie ma (mogła zostać usunięta w arkuszu).' };
+          await tx`update qfiszki.postepy set talia = ${deck} where karta = ${String(d.id)}`;
+          msg = 'Zapisano kartę.';
+        } else {
+          const [mp] = await tx`select coalesce(max(poz), 0)::int as m from qfiszki.karty`;
+          await tx`insert into qfiszki.karty (id, poz, talia, przod, tyl, podp, aktywne, panel) values (${newId()}, ${mp.m + 1}, ${row.talia}, ${row.przod}, ${row.tyl}, ${row.podp}, ${row.aktywne}, now())`;
+          msg = 'Dodano kartę.';
+        }
+      } else if (op === 'con') {
+        const n = (await tx`update qfiszki.karty set aktywne = ${!!d.on}, panel = now() where id in ${tx(ids.length ? ids : [''])} returning id`).length;
+        msg = (d.on ? 'Włączono' : 'Wyłączono') + ' karty: ' + n + '.';
+      } else if (op === 'cdel') {
+        const gone = (await tx`delete from qfiszki.karty where id in ${tx(ids.length ? ids : [''])} returning id`).map((x) => x.id as string);
+        // Usunięte w panelu nie wracają przy publikacji arkusza, dopóki arkusz nie dostanie nowej karty Karty.
+        const m = await kv.all(), dead: O = m.kusun || {}, now = new Date().toISOString(), old = new Date(Date.now() - 60 * 86400000).toISOString();
+        Object.keys(dead).forEach((k) => { if (String(dead[k]) < old) delete dead[k]; });
+        gone.forEach((k) => { dead[k] = now; });
+        await kv.put('kusun', dead);
+        msg = 'Usunięto karty: ' + gone.length + '.';
+      } else {
+        const from = clean(d.deck, 60), to = clean(d.to, 60);
+        if (!from || !to) return { ok: 0, error: 'Podaj nową nazwę talii.' };
+        if (nkey(from) !== nkey(to) && (await cards(tx)).some((x) => nkey(x.deck) === nkey(to))) return { ok: 0, error: 'Talia o tej nazwie już istnieje.' };
+        const n = (await tx`update qfiszki.karty set talia = ${to}, panel = now() where talia = ${from} returning id`).length;
+        await tx`update qfiszki.postepy set talia = ${to} where talia = ${from}`;
+        for (const g of await groups(tx)) {
+          if (g.decks.some((x) => x === from)) await tx`update qfiszki.grupy set talie = ${g.decks.map((x) => x === from ? to : x)}, zmiana = now() where id = ${g.id}`;
+        }
+        msg = 'Zmieniono nazwę talii (' + n + ' ' + (n === 1 ? 'karta' : 'kart') + ').';
+      }
+      await kv.put('karty', new Date().toISOString());
+      return { ok: 1, msg };
+    });
+    if (!r.ok) return r;
+    return { ...(await cardList(sql)), msg: r.msg };
   }
   if (op === 'access') return await accessView(sql);
   if (op === 'uset' || op === 'gadd' || op === 'gset') {
@@ -324,11 +379,25 @@ function cardRows(rows: unknown[][]): O[] {
   });
   return out;
 }
-async function putCards(tx: Sql, rows: unknown[][]) {
-  const cs = cardRows(rows);
+// ks: znacznik ostatniej karty Karty, którą arkusz dostał z raportu. Karty zmienione w panelu później (albo w ogóle, gdy
+// arkusz znacznika nie przysyła) zostają w wersji z panelu; karty usunięte w panelu nie wracają; nowe z panelu idą na koniec.
+async function putCards(tx: Sql, rows: unknown[][], ks?: string, dead?: O) {
+  const sheet = cardRows(rows), ksv = String(ks || '');
+  const keep = new Map<string, Card>();
+  (await cards(tx)).forEach((x) => { if (x.panel && (!ksv || x.panel > ksv)) keep.set(x.id, x); });
+  const out: O[] = [], used = new Set<string>();
+  sheet.forEach((r) => {
+    const id = String(r.id), k = keep.get(id);
+    if (used.has(id)) return;
+    if (k) { used.add(id); out.push({ id, poz: 0, talia: k.deck, przod: k.f, tyl: k.b, podp: k.h, aktywne: k.on, panel: k.panel }); return; }
+    if (dead && dead[id] && (!ksv || String(dead[id]) > ksv)) return;
+    used.add(id); out.push({ ...r, panel: null });
+  });
+  keep.forEach((k, id) => { if (!used.has(id)) out.push({ id, poz: 0, talia: k.deck, przod: k.f, tyl: k.b, podp: k.h, aktywne: k.on, panel: k.panel }); });
+  out.forEach((r, i) => { r.poz = i + 1; });
   await tx`delete from qfiszki.karty`;
-  for (let i = 0; i < cs.length; i += 500) await tx`insert into qfiszki.karty ${tx(cs.slice(i, i + 500))}`;
-  return cs.length;
+  for (let i = 0; i < out.length; i += 500) await tx`insert into qfiszki.karty ${tx(out.slice(i, i + 500), 'id', 'poz', 'talia', 'przod', 'tyl', 'podp', 'aktywne', 'panel')}`;
+  return out.length;
 }
 export async function importAll(sql: Sql, d: O, force = false) {
   return await sql.begin(async (t) => {
@@ -341,6 +410,7 @@ export async function importAll(sql: Sql, d: O, force = false) {
     Object.entries((d.cfg || {}) as O).forEach(([k, v]) => { if (k === PIN_LABEL) pin = cell(v).trim(); else cfg[k] = cell(v); });
     await kv.put('ustawienia', cfg);
     await kv.put('pin', await pinValue(pin.slice(0, 40)));
+    await tx`delete from qfiszki.karty`;
     const nk = await putCards(tx, d.karty || []);
     const gs = ((d.grupy || []) as unknown[][]).slice(1).map((r) => ({ nazwa: clean(cell(r[0]), 40), kod: ckey(r[1]),
       talie: cell(r[2]).split(/[;\n]/).map((x) => clean(x, 60)).filter((x) => x), aktywna: cell(r[3]).toUpperCase() !== 'NIE' })).filter((g) => g.nazwa);
@@ -366,7 +436,7 @@ export async function importAll(sql: Sql, d: O, force = false) {
 export async function publish(sql: Sql, d: O) {
   const r = await publishCfg(new Kv(sql, S), M, d.cfg);
   let k: number | undefined;
-  if (Array.isArray(d.karty)) k = await sql.begin(async (t) => { const tx = t as unknown as Sql; await tx`select pg_advisory_xact_lock(hashtext('qf_admin'))`; return await putCards(tx, d.karty); });
+  if (Array.isArray(d.karty)) k = await sql.begin(async (t) => { const tx = t as unknown as Sql; await tx`select pg_advisory_xact_lock(hashtext('qf_admin'))`; return await putCards(tx, d.karty, d.ksince, (await new Kv(tx, S).all()).kusun); });
   return { ok: 1, ...r, karty: k };
 }
 export async function report(sql: Sql, d: O) {
@@ -379,10 +449,11 @@ export async function report(sql: Sql, d: O) {
     'Uczestnicy': [UHEAD, ...us.map((u) => [u.key, u.name, '(w bazie)', time(u.created)?.toISOString() || '', u.last ? new Date(u.last).toISOString() : '', u.uid, u.group, tn(u.on)])],
     'Postępy': [PHEAD, ...ps.map((p) => [p.klucz, p.karta, p.talia, p.pudelko, p.nastepna, p.odp, p.pomylki, new Date(p.ostatnio).toISOString(), p.sesja])],
   } };
-  // Karty wracają do arkusza tylko po imporcie z quizu w panelu (zmiana w bazie, której arkusz jeszcze nie ma).
+  // Karty wracają do arkusza po zmianie w panelu (import z quizu, redakcja talii), której arkusz jeszcze nie ma.
+  // kfull: pełna karta Karty; Apps Script od v2.1 zastępuje nią arkusz (v2.0 tylko dopisuje brakujące karty).
   if (m.karty && (!d.ksince || String(m.karty) > String(d.ksince))) {
     const cs = await cards(sql);
-    out.karty = [CHEAD, ...cs.map((c) => [c.deck, c.f, c.b, c.h, c.on ? 'TAK' : 'NIE', c.id])]; out.kat = m.karty;
+    out.karty = [CHEAD, ...cs.map((c) => [c.deck, c.f, c.b, c.h, c.on ? 'TAK' : 'NIE', c.id])]; out.kat = m.karty; out.kfull = 1;
   }
   return out;
 }
@@ -394,7 +465,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     const kv = new Kv(sql, S);
     if (req.method === 'GET') {
       const p: O = Object.fromEntries(new URL(req.url).searchParams), c = cfgOf(await kv.all());
-      if (p.action === 'config') return json({ ok: 1, title: c.title, palette: c.palette, idLabel: c.idLabel, reg: c.reg });
+      if (p.action === 'config') return json({ ok: 1, title: c.title, palette: c.palette, idLabel: c.idLabel, reg: c.reg, newMax: c.newMax, ivals: c.ivals });
       return json({ ok: 0, error: 'unknown action' });
     }
     const body = await req.text();

@@ -130,6 +130,28 @@ async function prepare(t, mod) {
     t.env.PropertiesService.getScriptProperties().setProperty('QUOZ_BRUD', '1'); t.env.quozTick();
     const n2 = execFileSync('psql', ['-h', '/tmp', '-p', '54329', '-U', 'postgres', '-d', 'quoz_test', '-At', '-c', "select count(*) from qfiszki.karty where talia = 'Z quizu'"]).toString().trim();
     ok(n === n2 && Number(n) === im.added, 'fiszki: publikacja z arkusza zachowuje karty z importu');
+    // redakcja talii w panelu (v2.1): scalanie z publikacją arkusza i pełna karta Karty w raporcie
+    const id0 = L0.cards[0].id, K = () => t.env.__ss.getSheetByName('Karty').d, row = (id) => K().find((r) => r[5] === id);
+    const idN = row(L2.cards.find((c) => c.f === 'Nowa karta z arkusza').id)[5];
+    const cs = await t.post({ type: 'admin', op: 'csave', pin: PIN, id: id0, deck, f: 'Zmienione w panelu', b: 'Tył z panelu', h: '', on: true });
+    ok(cs.ok && cs.cards.find((c) => c.id === id0).f === 'Zmienione w panelu', 'fiszki: panel – zapis karty');
+    const idDel = cs.cards.find((c) => c.deck === 'Z quizu').id;
+    ok((await t.post({ type: 'admin', op: 'cdel', pin: PIN, ids: [idDel] })).cards.every((c) => c.id !== idDel), 'fiszki: panel – usunięcie karty');
+    row(idN)[1] = 'Nowa karta z arkusza (poprawiona)';
+    t.env.quozEdited({ range: { getSheet: () => ({ getName: () => 'Karty' }) } }); t.env.quozTick();
+    const L4 = await t.post({ type: 'load', name: 'Ola', pin: '4321', deck });
+    ok(L4.cards.find((c) => c.id === id0).f === 'Zmienione w panelu' && L4.cards.some((c) => c.f === 'Nowa karta z arkusza (poprawiona)'), 'fiszki: publikacja arkusza zachowuje kartę zmienioną w panelu i przyjmuje inne zmiany');
+    ok(L4.cards.find((c) => c.id === id0).box === 2, 'fiszki: zmiana treści w panelu nie kasuje postępu');
+    const C1 = await t.post({ type: 'admin', op: 'cards', pin: PIN });
+    ok(C1.cards.every((c) => c.id !== idDel), 'fiszki: karta usunięta w panelu nie wraca z arkusza');
+    t.env.quozReportUi();
+    ok(row(id0)[1] === 'Zmienione w panelu' && !row(idDel) && row(idN)[1] === 'Nowa karta z arkusza (poprawiona)', 'fiszki: raport zastępuje kartę Karty wersją z bazy');
+    row(id0)[1] = 'Poprawione w arkuszu';
+    t.env.quozEdited({ range: { getSheet: () => ({ getName: () => 'Karty' }) } }); t.env.quozTick();
+    const L5 = await t.post({ type: 'load', name: 'Ola', pin: '4321', deck });
+    ok(L5.cards.find((c) => c.id === id0).f === 'Poprawione w arkuszu', 'fiszki: po raporcie arkusz znów redaguje tę kartę');
+    const rn = await t.post({ type: 'admin', op: 'cren', pin: PIN, deck: 'Z quizu', to: 'Żeglarstwo' });
+    ok(rn.ok && rn.decks.some((d) => d.name === 'Żeglarstwo') && !rn.decks.some((d) => d.name === 'Z quizu'), 'fiszki: panel – zmiana nazwy talii');
   }
   console.log('Q Impo, Q Pytania, Q Fiszki: arkusz ↔ baza – wszystkie testy zaliczone');
 })().catch((e) => { console.error(e); process.exit(1); });
