@@ -217,6 +217,11 @@ footer a{color:var(--mut)}
 .dok h1{font-size:clamp(1.8rem,5vw,2.4rem)}
 .dok h2{font-size:1.3rem;margin-top:1.6em}
 .dok .uzup{display:block;padding:14px 16px;margin:12px 0}
+.dok .uzup.pole{display:inline;padding:1px 7px;margin:0}
+.dok ul{padding-left:1.3em}
+.dok li{margin:.3em 0}
+.dok .prawnik{margin-top:2.4em;padding:16px 18px;border:1.5px dashed var(--brass);border-radius:12px}
+.dok .prawnik h2{margin-top:0}
 
 /* ===== skórki strony: html[data-skora=…]; dekoracje .dek-<skórka> widoczne tylko we własnej skórce ===== */
 .dek{display:none}
