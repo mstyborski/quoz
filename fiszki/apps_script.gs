@@ -563,19 +563,22 @@ function quozTriggers_() {
 function quozEdited(e) {
   try { var n = e && e.range ? e.range.getSheet().getName() : ''; if (QZ.edit.indexOf(n) >= 0) qzP_().setProperty('QUOZ_BRUD', '1'); } catch (x) {}
 }
-// Co minutę: zmiany z arkusza (gdy były), co 5 minut raport z bazy.
+// Co minutę: zmiany z arkusza (gdy były), co 5 minut raport z bazy. Zmiany wykrywa zdarzenie edycji albo (od v2.2)
+// porównanie skrótu kart Sterowanie i Karty z ostatnią publikacją, bo wklejanie przez skrypt lub API nie wywołuje onEdit.
+function qzHash_() { cards_(); return hash_(JSON.stringify(qzRows_(CARDS).map(function (r) { return r.map(qzCell_); })) + '|' + JSON.stringify(qzSter_())); }
+function qzDirty_() { return !!qzP_().getProperty('QUOZ_BRUD') || qzP_().getProperty('QZ_HASH') !== qzHash_(); }
 function quozTick() {
   var P = qzP_(); if (!qzMoved_()) return;
+  if (qzDirty_()) { P.deleteProperty('QUOZ_BRUD'); try { quozPublish_(); } catch (e) { P.setProperty('QUOZ_BRUD', '1'); console.error(e); } }
   if (new Date().getMinutes() % 5 === 0) { try { quozReport_(); } catch (e) { console.error(e); } }
-  if (P.getProperty('QUOZ_BRUD')) { P.deleteProperty('QUOZ_BRUD'); try { quozPublish_(); } catch (e) { P.setProperty('QUOZ_BRUD', '1'); console.error(e); } }
 }
 // Publikacja: zmienione wiersze karty Sterowanie (względem ostatniej publikacji) oraz cała karta Karty.
 function quozPublish_() {
   var P = qzP_(), cur = qzSter_(), snap = JSON.parse(P.getProperty('QZ_STER') || '{}'), diff = {};
   Object.keys(cur).forEach(function (k) { if (String(cur[k]) !== String(snap[k])) diff[k] = cur[k]; });
-  var o = { cfg: diff }; qzPubExtra_(o);
+  var h = qzHash_(), o = { cfg: diff }; qzPubExtra_(o);
   var d = qzCall_('publish', o);
-  P.setProperty('QZ_STER', JSON.stringify(cur));
+  P.setProperty('QZ_STER', JSON.stringify(cur)); P.setProperty('QZ_HASH', h);
   return d;
 }
 function qzWrite_(name, rows) {
@@ -587,11 +590,11 @@ function qzWrite_(name, rows) {
 }
 // Raport: karty z bazy; ustawienia zmienione w aplikacji wracają do Sterowania, o ile tu nie czekają na publikację.
 function quozReport_() {
-  var P = qzP_(), d = qzCall_('report', qzReportArgs_({ since: P.getProperty('QZ_AT') || '' }));
+  var P = qzP_(), clean = !qzDirty_(), d = qzCall_('report', qzReportArgs_({ since: P.getProperty('QZ_AT') || '' }));
   if (d.same) return -1;
   var n = 0;
   QZ.report.forEach(function (name) { if (d.sheets[name]) { qzWrite_(name, d.sheets[name]); n += d.sheets[name].length - 1; } });
-  qzReportExtra_(d);
+  qzReportExtra_(d, clean);
   var snap = JSON.parse(P.getProperty('QZ_STER') || '{}'), cur = qzSter_(), s = sh_(SET), str = function (v) { return v === undefined || v === null ? '' : String(v); };
   Object.keys(d.panel || {}).forEach(function (k) {
     if (str(cur[k]) !== str(snap[k]) || str(cur[k]) === str(d.panel[k])) return;
@@ -601,6 +604,7 @@ function quozReport_() {
     snap[k] = d.panel[k];
   });
   P.setProperty('QZ_STER', JSON.stringify(snap)); P.setProperty('QZ_AT', d.at);
+  if (clean) P.setProperty('QZ_HASH', qzHash_());
   return n;
 }
 function quozPublishUi() {
@@ -622,9 +626,9 @@ function qzPubExtra_(o) { cards_(); o.karty = qzRows_(CARDS); o.ksince = qzP_().
 function qzReportArgs_(o) { o.ksince = qzP_().getProperty('QZ_KAT') || ''; return o; }
 // Karty zmienione w panelu: przy pełnej wersji (kfull) raport zastępuje kartę Karty, chyba że w arkuszu czekają
 // niewysłane zmiany. Wtedy tylko dopisuje nowe karty, a pełna wersja przyjdzie z następnym raportem.
-function qzReportExtra_(d) {
+function qzReportExtra_(d, clean) {
   if (!d.karty) return;
-  if (d.kfull && !qzP_().getProperty('QUOZ_BRUD')) { qzWrite_(CARDS, d.karty); qzP_().setProperty('QZ_KAT', d.kat); return; }
+  if (d.kfull && clean) { qzWrite_(CARDS, d.karty); qzP_().setProperty('QZ_KAT', d.kat); return; }
   var s = sh_(CARDS), have = {}, add = [];
   if (s.getLastRow() >= 2) s.getRange(2, 6, s.getLastRow() - 1, 1).getValues().forEach(function (r) { have[String(r[0]).trim()] = 1; });
   d.karty.slice(1).forEach(function (r) { if (!have[r[5]]) add.push(r); });

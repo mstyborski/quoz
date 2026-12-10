@@ -117,6 +117,9 @@ async function prepare(t, mod) {
     t.env.quozEdited({ range: { getSheet: () => ({ getName: () => 'Karty' }) } }); t.env.quozTick();
     const L2 = await t.post({ type: 'load', name: 'Ola', pin: '4321', deck });
     ok(L2.cards.some((c) => c.f === 'Nowa karta z arkusza') && L2.cards.find((c) => c.id === L0.cards[0].id).box === 2, 'fiszki: karta dopisana w arkuszu trafia do aplikacji, postęp zostaje');
+    // v2.2: wiersze wpisane bez zdarzenia edycji (skrypt, API Arkuszy) też trafiają do aplikacji
+    k.push([deck, 'Karta wklejona przez API', 'Odpowiedź', '', 'TAK', 'api-01']); t.env.quozTick();
+    ok((await t.post({ type: 'load', name: 'Ola', pin: '4321', deck })).cards.some((c) => c.f === 'Karta wklejona przez API'), 'fiszki: karta dopisana bez zdarzenia edycji trafia do aplikacji (skrót kart)');
     const im = await t.post({ type: 'admin', op: 'import', pin: PIN, cat: 'Wszystkie', deck: 'Z quizu' });
     ok(im.ok && im.added > 0, 'fiszki: import z quizu w panelu (pytania Q Quizu z bazy): ' + im.added);
     t.env.quozReportUi();
