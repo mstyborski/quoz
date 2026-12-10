@@ -49,6 +49,23 @@
     inp.addEventListener('input', draw); draw();
   };
 
+  // PP-2024-12-1: |x + 4| = 7 – na osi liczby odległe od −4 o 7 (rysunek bez suwaka)
+  F['os-odl-4-7'] = el => {
+    const x0 = -12.6, x1 = 4.8, L = 8, R = 292, X = u => L + (u - x0) / (x1 - x0) * (R - L), A = 86;
+    let t = '';
+    for (let u = -12; u <= 4; u++) t += `<line x1="${X(u)}" y1="${A - 4}" x2="${X(u)}" y2="${A + 4}" class="r-ax"/>`;
+    const lab = (u, s, c) => `<text x="${X(u)}" y="${A + 22}" text-anchor="middle"${c ? ` class="${c}"` : ''}>${s}</text>`;
+    const luk = (a, b) => `<path d="M${X(a)} ${A - 9}Q${(X(a) + X(b)) / 2} ${A - 62} ${X(b)} ${A - 9}" class="r-lk"/>`;
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 116" role="img" aria-label="Oś liczbowa: liczby −11 i 3 leżą w odległości 7 od liczby −4">
+      <line x1="${L}" y1="${A}" x2="${R}" y2="${A}" class="r-axs"/><path d="M${R} ${A}l-8 -4v8z" class="r-ah"/>${t}
+      ${luk(-11, -4)}${luk(-4, 3)}
+      <text x="${(X(-11) + X(-4)) / 2}" y="${A - 40}" text-anchor="middle" class="r-od">7</text>
+      <text x="${(X(-4) + X(3)) / 2}" y="${A - 40}" text-anchor="middle" class="r-od">7</text>
+      ${lab(-11, '−11', 'r-wy')}${lab(-4, '−4')}${lab(0, '0', 'r-0')}${lab(3, '3', 'r-wy')}
+      <text x="${R - 4}" y="${A - 9}" class="i">x</text>
+      <circle cx="${X(-4)}" cy="${A}" r="5.5" class="r-sr"/><circle cx="${X(-11)}" cy="${A}" r="6" class="r-pt"/><circle cx="${X(3)}" cy="${A}" r="6" class="r-pt"/></svg>`;
+  };
+
   // wspólny układ współrzędnych: okno [x0,x1]×[y0,y1], siatka co 1, osie, podpisy co krok k
   function uklad(el, o) {
     const W = 300, H = o.H || Math.round(W * (o.y1 - o.y0) / (o.x1 - o.x0)), gy = o.gy || 1, ky = o.ky || o.k, X = x => (x - o.x0) / (o.x1 - o.x0) * W, Y = y => (o.y1 - y) / (o.y1 - o.y0) * H;
