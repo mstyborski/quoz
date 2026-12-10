@@ -180,7 +180,7 @@ with sync_playwright() as p:
     pg.goto(BASE + '/matura/?k=ABC234'); pg.wait_for_selector('#code')
     ok(pg.input_value('#code') == 'ABC234', 'link z kodem wypełnia pole')
     pg.click('#go'); pg.wait_for_selector('[data-q="1"]')
-    ok('Ola Testowa' in pg.inner_text('main'), 'uczeń zalogowany, ekran startowy')
+    mt = pg.inner_text('main'); ok('Cześć, Ola!' in mt and 'Ola Testowa' not in mt, 'uczeń zalogowany, ekran startowy z samym imieniem w powitaniu')
     ok(pg.evaluate("[guessG('Ola Testowa'),guessG('Kuba Nowak'),guessG('Jan Kowal'),guessG('Noemi Lis')].join()") == 'f,m,m,f', 'forma gramatyczna zgadywana z imienia')
     ok(pg.evaluate("gx('Rozumiem, ale pomyliłem się')+'|'+gx('nie pominąłeś',false)+'|'+gx('nie zdałem',false)") == 'Rozumiem, ale pomyliłam się|nie pominęłaś|nie zdałem', 'formy żeńskie (cytaty w 1. osobie bez zmian)')
     # treść wymagań: wzory w LaTeX; wersja tekstowa (podpowiedź, wyszukiwanie, schowek) bez znaczników
@@ -240,7 +240,7 @@ with sync_playwright() as p:
     pg.unroute('**/exec'); pg.evaluate('flush()'); pg.wait_for_timeout(800)
     ok(any(r[1] == 'pominięcie' for r in sheet('Zdarzenia')[1:]), 'po powrocie połączenia kolejka wysłana')
     pg.goto(BASE + '/matura/'); pg.wait_for_selector('[data-q="1"]')
-    ok('Ola Testowa' in pg.inner_text('main'), 'kod zapamiętany na urządzeniu')
+    ok('Cześć, Ola!' in pg.inner_text('main'), 'kod zapamiętany na urządzeniu')
     # --- panel prowadzącego ---
     pg.goto(BASE + '/matura/#admin'); pg.wait_for_selector('#pin'); pg.fill('#pin', '1213'); pg.click('#go')
     pg.wait_for_selector('[data-c="ABC-234"]')
@@ -662,7 +662,7 @@ with sync_playwright() as p:
     tt = api({'type': 'admin', 'pin': '1213', 'op': 'addTeacher', 'name': 'Anna Kowalska'}); api({'type': 'admin', 'login': tt['login'], 'pin': tt['pin'], 'op': 'add', 'name': 'Uczeń Anny'})
     pg.fill('#lg', tt['login']); pg.fill('#pin', tt['pin']); pg.click('#go'); pg.wait_for_selector('[data-c]')
     nv = pg.inner_text('nav')
-    ok('Statystyki' not in nv and 'Podręcznik' in nv and 'Anna Kowalska' in pg.inner_text('main'), 'nauczyciel widzi swoją listę i podręcznik, bez statystyk')
+    ok('Statystyki' not in nv and 'Podręcznik' in nv and ', Anna' in pg.inner_text('main') and 'Anna Kowalska' not in pg.inner_text('main'), 'nauczyciel widzi swoją listę i podręcznik, bez statystyk')
     pg.click('#mb'); pg.click('.drawer details.look summary'); pg.wait_for_selector('.drawer [data-at="stokrotki"]'); pg.click('.drawer [data-at="stokrotki"]')
     ok(pg.evaluate("document.documentElement.dataset.theme") == 'stokrotki', 'prowadzący zmienia skórkę panelu w menu')
     pg.click('.drawer [data-v="guide"]'); pg.wait_for_selector('.guide h2')

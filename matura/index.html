@@ -430,6 +430,8 @@ const dzOf=c=>{const m=/^(SP-)?([IVX]+)/.exec(c||'');return !m?[]:m[1]?(SPDZ[m[2
 const LEVELS=[{p:30,n:"Próg zdania",k:"lv1"},{p:50,n:"Solidna podstawa",k:"lv2"},{p:70,n:"Mocny wynik",k:"lv3"},{p:90,n:"Mistrzostwo",k:"lv4"}];
 // Forma gramatyczna ucznia: „pomyliłem”/„pomyliłam”. Ustawienie ucznia (S.settings.g: 'm'|'f'), a bez niego zgadywana z imienia.
 const G_M=['kuba','barnaba','bonawentura','kosma','jarema','dyzma','zawisza','sasza','misza','grisza','nikita','luca','juda','saba'],G_F=['beatrycze','noemi','miriam','rut','ruth','abigail','nicole','karmen','carmen','ingrid','dagmar','mercedes','lili','inez','agnes','ester','klementyn'];
+// Imię do powitania: pierwszy wyraz nazwy; adres e-mail, kod i pusta nazwa dają powitanie bez imienia.
+function imie(n){n=String(n||'').trim();if(!n||n.includes('@'))return '';const f=n.split(/\s+/)[0].replace(/[,;.]+$/,'');return /\p{L}/u.test(f)&&!/\d/.test(f)?f:''}
 function guessG(n){const f=String(n||'').trim().split(/\s+/)[0].toLowerCase();if(!f)return 'm';if(G_F.includes(f))return 'f';if(G_M.includes(f))return 'm';return /a$/.test(f)?'f':'m'}
 function fem(){return !ADMIN&&!!S&&((S.settings&&S.settings.g)?S.settings.g==='f':guessG(S.name)==='f')}
 const GEND='(?![a-ząćęłńóśźż])';
@@ -736,7 +738,7 @@ function nowPlan(){const t0=today(),now=Date.now(),Z=pathState(),RV=reviews(),f=
  C.filter(x=>x!==main).forEach(x=>{if(more.length<2)more.push(x)});
  return {main,more}}
 function nowHTML(){const {main:x,more}=nowPlan(),b=(y,sec)=>y.b?`<button class="btn${sec?' sec':''}" data-tl="${y.act}"${y.i!=null?` data-i="${y.i}"`:''}${y.n?` data-n="${y.n}"`:''}${y.dz?` data-dz="${y.dz}"`:''}${y.f?` data-f="${y.f}" data-c="${y.c}"`:''}>${y.b}</button>`:'';
- let h=`<div class="card nowc" id="nowc"><div class="nowhi">Cześć, ${esc(S.name)}!</div><div class="nowlb">Teraz</div><h2>${esc(x.t)}</h2>${x.m?`<div class="mut">${esc(x.m)}</div>`:''}<p class="nowwhy">${x.w}</p>`;
+ let h=`<div class="card nowc" id="nowc"><div class="nowhi">${imie(S.name)?`Cześć, ${esc(imie(S.name))}!`:'Cześć!'}</div><div class="nowlb">Teraz</div><h2>${esc(x.t)}</h2>${x.m?`<div class="mut">${esc(x.m)}</div>`:''}<p class="nowwhy">${x.w}</p>`;
  if(x.k==='done')h+=`<div class="row"><button class="btn sec" data-tl="one">Jedno zadanie</button><button class="btn sec" data-tl="quiz">Quiz ABCD</button>${ODD.includes(S.settings.theme)&&window.QMisa?'<button class="btn sec" data-tl="breathe">◎ Minuta oddechu</button>':''}</div>`;
  else if(x.b)h+=`<div class="row">${b(x)}${x.alt?`<button class="lnk" data-tl="${x.alt[0]}"${x.c?` data-c="${x.c}"`:''}>${x.alt[1]}</button>`:''}</div>`;
  if(more.length)h+=`<div class="nowmore"><div class="mut">${x.k==='done'?'Jeśli chcesz popracować dłużej':'Jeśli masz więcej czasu'}:</div>${more.map(y=>`<div class="nmi"><div><b>${esc(y.t)}</b>${y.m?` <span class="mut">· ${esc(y.m)}</span>`:''}</div>${b(y,1)}</div>`).join('')}</div>`;
@@ -1519,7 +1521,7 @@ function vPulpit(){S=null;document.documentElement.dataset.theme=adminTheme();na
  const mc=new Set(mine.map(u=>u.code)),t14=(()=>{const d=new Date();d.setDate(d.getDate()+14);return d.toISOString().slice(0,10)})();
  const now=Date.now(),cand=(R.meetings||[]).filter(m=>mc.has(m.code)&&m.date>=t0&&m.date<=t14).sort(mSort);
  const past=cand.filter(m=>mEnd(m)<=now),up=cand.filter(m=>mEnd(m)>now).slice(0,6),wk=up.filter(m=>daysAgo(m.date+' ')>=-7).length;
- const hr=new Date().getHours(),hi=hr<18?'Dzień dobry':'Dobry wieczór',nm=ME&&ME.role==='teacher'?', '+esc(ME.name):'';
+ const hr=new Date().getHours(),hi=hr<18?'Dzień dobry':'Dobry wieczór',nm=ME&&ME.role==='teacher'&&imie(ME.name)?', '+esc(imie(ME.name)):'';
  const ST={'pasuje':['g','potwierdzone'],'nie pasuje':['r','termin nie pasuje'],'do wyboru':['w','uczeń wybiera termin'],'prośba':['w','prośba ucznia']};
  let h=`<div class="card hero"><h2>${hi}${nm}</h2><div class="mut">${esc(mDay(t0))} · ${mine.length} ${pl(mine.length,'uczeń','uczniów','uczniów')} · ${wk} ${pl(wk,'spotkanie','spotkania','spotkań')} w najbliższym tygodniu</div>${ODD.includes(adminTheme())&&window.QMisa?'<button class="qm-start" onclick="QMisa.breathe()">◎ Minuta oddechu</button>':''}</div>`;
  const who=m=>{const u=byC[m.code]||{};return `<b>${esc(m.name||u.name||m.code)}</b>${u.level?' · '+esc(u.level):''}`},kd=m=>m.kind==='konsultacje'?' · konsultacje':'';
