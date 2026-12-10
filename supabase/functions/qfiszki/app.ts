@@ -331,6 +331,20 @@ async function admin(sql: Sql, d: O, c: C) {
     return { ...(await cardList(sql)), msg: r.msg };
   }
   if (op === 'access') return await accessView(sql);
+  if (op === 'udel') {
+    // Usunięcie konta razem z postępami (prawo do usunięcia danych). Osoba może później założyć konto od nowa z kodem grupy.
+    const r: O = await sql.begin(async (t) => {
+      const tx = t as unknown as Sql, key = String(d.key ?? '');
+      await tx`select pg_advisory_xact_lock(hashtext('qf_admin'))`;
+      const [u] = await tx`delete from qfiszki.uczestnicy where klucz = ${key} returning pseudonim`;
+      if (!u) return { ok: 0, error: 'Nie ma takiego uczestnika.' };
+      await tx`delete from qfiszki.postepy where klucz = ${key}`;
+      return { ok: 1, msg: 'Usunięto konto ' + u.pseudonim + ' i jego postępy.' };
+    });
+    if (!r.ok) return r;
+    for (const k of [...memo.keys()]) if (k.startsWith(String(d.key) + '|')) memo.delete(k);
+    return { ...(await accessView(sql)), msg: r.msg };
+  }
   if (op === 'uset' || op === 'gadd' || op === 'gset') {
     const r: O = await sql.begin(async (t) => {
       const tx = t as unknown as Sql;
