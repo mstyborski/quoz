@@ -26,7 +26,7 @@ Kreski wyznaczają też kroki w przykładach z luką (wygaszanie kroków, podrę
 - Bez sloganów i sztucznych przeciwstawień; komunikat opisuje matematykę, nie ocenia ucznia.
 - Odrobina humoru jest mile widziana (decyzja właściciela, 2026-12-09): krótka, życzliwa uwaga, najwyżej jedna lub dwie w opowieści, nigdy kosztem ucznia ani precyzji. Żart dotyczy matematyki lub sytuacji z zadania, np. bakterii, które „znają procent składany”.
 - Polska typografia: cudzysłów „…”, półpauza –, przecinek dziesiętny `{,}` we wzorach, wymowa trudnych nazwisk w nawiasie: Viète [czyt. wiet].
-- Wzór wyświetlany musi zmieścić się na ekranie telefonu (około 300 px): jedna równość w wierszu, dłuższe przekształcenia w `aligned` z łamaniem `\\`.
+- Wzór wyświetlany musi zmieścić się na ekranie telefonu (około 300 px): jedna równość w wierszu, dłuższe przekształcenia w `aligned` z łamaniem `\\`. Sprawdza to skrypt `python3 narzedzia/szerokosc_wzorow.py data/opowiesci/<arkusz>.md` (z katalogu `matura/`); uruchom go przed commitem nowych opowieści.
 - Długość: zadanie zamknięte zwykle 80–200 słów, otwarte do około 400.
 
 Ogólne zasady języka Q Matury: `matura/data/podrecznik.md`, rozdział 10.1.

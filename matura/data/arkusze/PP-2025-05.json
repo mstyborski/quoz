@@ -39,7 +39,8 @@
     "Uprość najpierw $\\sqrt{32}$.",
     "$\\sqrt{32}=4\\sqrt2$, więc w nawiasie jest $3\\sqrt2$."
    ],
-   "rozwiazanie": "$(4\\sqrt2-\\sqrt2)^2=(3\\sqrt2)^2=18$."
+   "rozwiazanie": "$(4\\sqrt2-\\sqrt2)^2=(3\\sqrt2)^2=18$.",
+   "opowiesc": "Mamy obliczyć $\\left(\\sqrt{32}-\\sqrt2\\right)^2$. Zanim podniesiemy różnicę do kwadratu, uprościmy $\\sqrt{32}$, wyłączając czynnik przed pierwiastek. Okaże się, że w nawiasie odejmujemy podobne wyrazy.\n\n---\n\nMamy $\\sqrt{32}=\\sqrt{16\\cdot2}=4\\sqrt2$, więc w nawiasie jest $4\\sqrt2-\\sqrt2=3\\sqrt2$. Zatem\n$$\\left(\\sqrt{32}-\\sqrt2\\right)^2=\\left(3\\sqrt2\\right)^2=9\\cdot2=18.$$\n\n---\n\nPoprawna jest odpowiedź B. Ten sam wynik daje wzór na kwadrat różnicy: $32-2\\cdot\\sqrt{64}+2=34-16=18$. Odpowiedź D powstaje, gdy pominie się podwojony iloczyn."
   },
   {
    "id": "PP-2025-05-2",
@@ -72,7 +73,8 @@
     "Podziel każdy składnik licznika przez $5^{12}$.",
     "$\\frac{5^{12}}{5^{12}}+\\frac{5^{13}}{5^{12}}+\\frac{5^{14}}{5^{12}}$."
    ],
-   "rozwiazanie": "$1+5+25=31$."
+   "rozwiazanie": "$1+5+25=31$.",
+   "opowiesc": "Mamy obliczyć wartość ułamka $\\frac{5^{12}+5^{13}+5^{14}}{5^{12}}$. Podzielimy każdy składnik licznika przez mianownik osobno albo, co na jedno wychodzi, wyłączymy $5^{12}$ przed nawias.\n\n---\n\nMamy\n$$\\frac{5^{12}\\left(1+5+5^2\\right)}{5^{12}}=1+5+25=31.$$\n\n---\n\nPoprawna jest odpowiedź B. Odpowiedź D powstaje z dodawania wykładników przy dodawaniu potęg, a to prawo dotyczy mnożenia."
   },
   {
    "id": "PP-2025-05-3",
@@ -106,7 +108,8 @@
     "$2\\log_3 2=\\log_3 4$.",
     "Różnica logarytmów to logarytm ilorazu: $\\log_3\\frac{108}{4}$."
    ],
-   "rozwiazanie": "$\\log_3 27=3$."
+   "rozwiazanie": "$\\log_3 27=3$.",
+   "opowiesc": "Mamy obliczyć $\\log_3108-2\\log_32$. Współczynnik $2$ przeniesiemy do wykładnika liczby logarytmowanej, a różnicę logarytmów zamienimy na logarytm ilorazu.\n\n---\n\nMamy $2\\log_32=\\log_34$, więc\n$$\\begin{aligned}\\log_3108-\\log_34&=\\log_3\\frac{108}4\\\\&=\\log_327\\\\&=3.\\end{aligned}$$\n\n---\n\nPoprawna jest odpowiedź A, bo $3^3=27$."
   },
   {
    "id": "PP-2025-05-4",
@@ -140,7 +143,8 @@
     "Rozwiń oba kwadraty wzorami skróconego mnożenia.",
     "$(3x+2)^2=9x^2+12x+4$, $(2x-3)^2=4x^2-12x+9$."
    ],
-   "rozwiazanie": "$9x^2+12x+4-4x^2+12x-9=5x^2+24x-5$."
+   "rozwiazanie": "$9x^2+12x+4-4x^2+12x-9=5x^2+24x-5$.",
+   "opowiesc": "Mamy uprościć różnicę kwadratów $(3x+2)^2-(2x-3)^2$. Rozwiniemy oba kwadraty i odejmiemy, pamiętając o zmianie znaków wszystkich wyrazów drugiego nawiasu.\n\n---\n\nMamy $(3x+2)^2=9x^2+12x+4$ oraz $(2x-3)^2=4x^2-12x+9$. Różnica jest równa\n$$\\begin{aligned}&9x^2+12x+4-4x^2+12x-9\\\\&=5x^2+24x-5.\\end{aligned}$$\n\n---\n\nPoprawna jest odpowiedź C. Można też skorzystać ze wzoru $a^2-b^2=(a-b)(a+b)$: $(x+5)(5x-1)=5x^2+24x-5$."
   },
   {
    "id": "PP-2025-05-5",
@@ -175,7 +179,8 @@
     "Liczbę nieparzystą zapisz jako $2l+1$.",
     "Podstaw $n=2l+1$ i uporządkuj: $12l^2+16l+12$."
    ],
-   "rozwiazanie": "$3(2l+1)^2+2(2l+1)+7=12l^2+12l+3+4l+2+7=12l^2+16l+12=4(3l^2+4l+3)$."
+   "rozwiazanie": "$3(2l+1)^2+2(2l+1)+7=12l^2+12l+3+4l+2+7=12l^2+16l+12=4(3l^2+4l+3)$.",
+   "opowiesc": "Mamy wykazać, że dla nieparzystego $n$ liczba $3n^2+2n+7$ dzieli się przez $4$. Liczbę nieparzystą zapiszemy w postaci $n=2l+1$, gdzie $l$ jest liczbą całkowitą nieujemną, podstawimy ją i spróbujemy wyłączyć czwórkę przed nawias.\n\n---\n\nPodstawiamy $n=2l+1$:\n$$\\begin{aligned}&3(2l+1)^2+2(2l+1)+7\\\\&=3\\left(4l^2+4l+1\\right)+4l+2+7.\\end{aligned}$$\nPo wymnożeniu i uporządkowaniu otrzymujemy\n$$12l^2+16l+12=4\\left(3l^2+4l+3\\right).$$\n\n---\n\nLiczba $3l^2+4l+3$ jest całkowita, więc $3n^2+2n+7$ jest wielokrotnością czwórki, co należało wykazać."
   },
   {
    "id": "PP-2025-05-6",
@@ -211,7 +216,8 @@
     "Opuść nawias: $-2(1-2x)=-2+4x$.",
     "$1+4x\\ge2x-17$."
    ],
-   "rozwiazanie": "$1+4x\\ge2x-17\\Rightarrow 2x\\ge-18\\Rightarrow x\\ge-9$."
+   "rozwiazanie": "$1+4x\\ge2x-17\\Rightarrow 2x\\ge-18\\Rightarrow x\\ge-9$.",
+   "opowiesc": "Mamy rozwiązać nierówność liniową i wskazać rysunek, na którym poprawnie zaznaczono zbiór rozwiązań. Rozwiążemy nierówność, a potem sprawdzimy kierunek i rodzaj końca przedziału.\n\n---\n\nPo opuszczeniu nawiasu mamy $3-2+4x\\ge2x-17$, czyli $1+4x\\ge2x-17$. Stąd $2x\\ge-18$ i\n$$x\\ge-9.$$\n\n---\n\nZbiorem rozwiązań jest przedział $\\langle-9,+\\infty)$: zaczyna się w punkcie $-9$, który do niego należy, i biegnie w prawo. Taki przedział, z zamalowanym kółkiem w $-9$, pokazuje rysunek D."
   },
   {
    "id": "PP-2025-05-7",
@@ -244,7 +250,8 @@
     "Iloczyn jest zerem, gdy któryś czynnik jest zerem.",
     "Czy $x^2+25$ może być równe $0$?"
    ],
-   "rozwiazanie": "$x=0$ lub $x=-3$; $x^2+25\\gt 0$ zawsze."
+   "rozwiazanie": "$x=0$ lub $x=-3$; $x^2+25\\gt 0$ zawsze.",
+   "opowiesc": "Mamy policzyć rozwiązania równania $2x(x+3)\\left(x^2+25\\right)=0$. Iloczyn jest zerem, gdy zeruje się któryś czynnik. Sprawdzimy kolejno wszystkie czynniki.\n\n---\n\nCzynnik $2x$ zeruje się dla $x=0$, a czynnik $x+3$ dla $x=-3$. Czynnik $x^2+25$ jest zawsze dodatni, bo kwadrat nie jest ujemny, a dodajemy do niego $25$. Ten czynnik nie daje więc żadnego rozwiązania.\n\n---\n\nRównanie ma dokładnie dwa rozwiązania: $-3$ oraz $0$. Poprawna jest odpowiedź A. Odpowiedzi C i D powstają z pomylenia $x^2+25$ z $x^2-25$."
   },
   {
    "id": "PP-2025-05-8",
@@ -276,7 +283,8 @@
     "Rozłóż liczniki i mianowniki na czynniki.",
     "$x^2+x=x(x+1)$, $x^2+4x+4=(x+2)^2$."
    ],
-   "rozwiazanie": "$\\frac{x(x+1)}{(x+2)^2}\\cdot\\frac{x+2}{x}=\\frac{x+1}{x+2}$."
+   "rozwiazanie": "$\\frac{x(x+1)}{(x+2)^2}\\cdot\\frac{x+2}{x}=\\frac{x+1}{x+2}$.",
+   "opowiesc": "Mamy uprościć iloczyn dwóch ułamków algebraicznych. Rozłożymy liczniki i mianowniki na czynniki, a potem skrócimy wspólne czynniki, korzystając z założeń $x\\ne0$ i $x\\ne-2$.\n\n---\n\nMamy $x^2+x=x(x+1)$ oraz $x^2+4x+4=(x+2)^2$. Iloczyn przyjmuje postać\n$$\\frac{x(x+1)}{(x+2)^2}\\cdot\\frac{x+2}{x}.$$\n\n---\n\nSkracamy $x$ oraz jeden czynnik $x+2$ i otrzymujemy $\\frac{x+1}{x+2}$. Poprawna jest odpowiedź C."
   },
   {
    "id": "PP-2025-05-9",
@@ -309,7 +317,8 @@
     "Oznacz kwotę zespołu A przez $x$; zespół B dostał $1\\,200\\,000-x$.",
     "$0{,}13x+0{,}11(1\\,200\\,000-x)=146\\,700$."
    ],
-   "rozwiazanie": "$0{,}02x+132\\,000=146\\,700\\Rightarrow x=735\\,000$ zł."
+   "rozwiazanie": "$0{,}02x+132\\,000=146\\,700\\Rightarrow x=735\\,000$ zł.",
+   "opowiesc": "Mamy obliczyć kwotę przyznaną zespołowi A. Oznaczymy ją przez $x$; zespół B dostał wtedy $1\\,200\\,000-x$ zł. Wydatki obu zespołów w pierwszym półroczu dadzą równanie z jedną niewiadomą.\n\n---\n\nZespół A wydał $0{,}13x$, a zespół B $0{,}11(1\\,200\\,000-x)$. Razem\n$$\\begin{aligned}&0{,}13x+0{,}11(1\\,200\\,000-x)\\\\&=146\\,700.\\end{aligned}$$\n\n---\n\nPo wymnożeniu mamy $0{,}13x+132\\,000-0{,}11x=146\\,700$, czyli $0{,}02x=14\\,700$, skąd $x=735\\,000$.\n\n---\n\nZespół A otrzymał $735\\,000$ zł. Sprawdźmy: zespół B dostał $465\\,000$ zł, a $95\\,550+51\\,150=146\\,700$ zł."
   },
   {
    "id": "PP-2025-05-10",
@@ -342,7 +351,8 @@
     "Przenieś wszystko na jedną stronę.",
     "$6x^2-11x+3\\lt 0$, $\\Delta=121-72=49$."
    ],
-   "rozwiazanie": "$x_{1,2}=\\frac{11\\mp7}{12}$, czyli $\\frac13$ i $\\frac32$; parabola ramionami w górę, więc $x\\in\\left(\\frac13,\\frac32\\right)$."
+   "rozwiazanie": "$x_{1,2}=\\frac{11\\mp7}{12}$, czyli $\\frac13$ i $\\frac32$; parabola ramionami w górę, więc $x\\in\\left(\\frac13,\\frac32\\right)$.",
+   "opowiesc": "Mamy rozwiązać nierówność kwadratową $3(2x^2+1)\\lt11x$. Przeniesiemy wszystko na lewą stronę, obliczymy pierwiastki trójmianu i odczytamy rozwiązanie z położenia paraboli.\n\n---\n\nOtrzymujemy $6x^2-11x+3\\lt0$. Wyróżnik jest równy $\\Delta=121-72=49$, więc\n$$\\begin{aligned}x_1&=\\frac{11-7}{12}=\\frac13\\\\x_2&=\\frac{11+7}{12}=\\frac32.\\end{aligned}$$\n\n---\n\nParabola ma ramiona skierowane w górę, więc wartości ujemne przyjmuje między pierwiastkami. Nierówność jest ostra, więc końce odrzucamy. Rozwiązaniem jest przedział $\\left(\\frac13,\\frac32\\right)$."
   },
   {
    "id": "PP-2025-05-11",
@@ -426,7 +436,8 @@
     "Dziedzina i argumenty – oś $Ox$; wartości – oś $Oy$. Uważaj na puste kółka.",
     "Sprawdź $f(-2)$ z pierwszego wzoru."
    ],
-   "rozwiazanie": "Dziedzina $[-4,4)$; wartości: $[1,3]\\cup\\{3\\}\\cup(-3,3)=(-3,3]$; $f(x)\\gt 0$ dla $x\\in[-4,3)$; $f(x)=3$ dla $x\\in[-2,2]$."
+   "rozwiazanie": "Dziedzina $[-4,4)$; wartości: $[1,3]\\cup\\{3\\}\\cup(-3,3)=(-3,3]$; $f(x)\\gt 0$ dla $x\\in[-4,3)$; $f(x)=3$ dla $x\\in[-2,2]$.",
+   "opowiesc": "Mamy uzupełnić cztery zdania o funkcji określonej trzema wzorami. Przejdziemy przez kolejne kawałki i przy każdym zanotujemy przedział argumentów, wartości i znak.\n\n---\n\nPrzedziały $[-4,-2]$, $(-2,2]$ i $(2,4)$ przylegają do siebie, więc dziedziną jest przedział $[-4,4)$.\n\n---\n\nPierwszy kawałek, $x+5$, rośnie od $1$ do $3$. Drugi jest stały i równy $3$. Trzeci, $-3x+9$, maleje od wartości bliskich $3$ do wartości bliskich $-3$, bo oba końce przedziału $(2,4)$ są wyłączone. Najwyższą wartością jest $3$, a do $-3$ funkcja tylko się zbliża. Zbiorem wartości jest przedział $(-3,3]$.\n\n---\n\nNa pierwszych dwóch kawałkach wartości są dodatnie. Na trzecim $-3x+9\\gt0$ dla $x\\lt3$. Funkcja jest więc dodatnia dla $x\\in[-4,3)$.\n\n---\n\nWartość $3$ funkcja przyjmuje dla $x=-2$ na pierwszym kawałku i na całym drugim kawałku, a na trzecim już nie. Zbiorem rozwiązań równania $f(x)=3$ jest przedział $[-2,2]$."
   },
   {
    "id": "PP-2025-05-12.1",
@@ -461,7 +472,8 @@
     "Znasz wierzchołek – zapisz postać kanoniczną.",
     "$f(x)=a(x-3)^2+6$ i $f(0)=3$."
    ],
-   "rozwiazanie": "$9a+6=3\\Rightarrow a=-\\frac13$."
+   "rozwiazanie": "$9a+6=3\\Rightarrow a=-\\frac13$.",
+   "opowiesc": "Mamy zapisać wzór funkcji kwadratowej w postaci kanonicznej. Znamy wierzchołek, więc we wzorze brakuje tylko współczynnika $a$. Obliczymy go z punktu przecięcia z osią $Oy$.\n\n---\n\nWierzchołek $(3,6)$ daje $f(x)=a(x-3)^2+6$. Punkt $(0,3)$ leży na wykresie, więc\n$$a(0-3)^2+6=3,$$\nczyli $9a=-3$ i $a=-\\frac13$.\n\n---\n\nFunkcja ma wzór $f(x)=-\\frac13(x-3)^2+6$. Współczynnik $a$ jest ujemny, co zgadza się z rysunkiem: parabola ma ramiona skierowane w dół."
   },
   {
    "id": "PP-2025-05-12.2",
@@ -496,7 +508,8 @@
     "Oś symetrii paraboli przechodzi przez wierzchołek.",
     "Jest pionowa: $x=p$."
    ],
-   "rozwiazanie": "$x=3$."
+   "rozwiazanie": "$x=3$.",
+   "opowiesc": "Mamy wskazać oś symetrii paraboli o wierzchołku $(3,6)$. Oś symetrii paraboli to prosta pionowa przechodząca przez wierzchołek.\n\n---\n\nProsta pionowa przez punkt o pierwszej współrzędnej $3$ ma równanie $x=3$.\n\n---\n\nPoprawna jest odpowiedź A. Prosta $y=6$ z odpowiedzi C też przechodzi przez wierzchołek, ale jest pozioma i jest styczna do paraboli, a nie jest jej osią symetrii."
   },
   {
    "id": "PP-2025-05-12.3",
@@ -530,7 +543,8 @@
     "Miejsca zerowe $g$ to argumenty, dla których $f(x)=3$.",
     "Są symetryczne względem osi $x=3$."
    ],
-   "rozwiazanie": "$x_1=0$, $x_2=6$, suma $6$ (albo: $\\frac{x_1+x_2}{2}=3$)."
+   "rozwiazanie": "$x_1=0$, $x_2=6$, suma $6$ (albo: $\\frac{x_1+x_2}{2}=3$).",
+   "opowiesc": "Mamy obliczyć sumę miejsc zerowych funkcji $g(x)=f(x)-3$. Miejsca zerowe funkcji $g$ to argumenty, dla których $f(x)=3$. Jeden z nich znamy z rysunku, a drugi wynika z symetrii paraboli.\n\n---\n\nParabola przecina oś $Oy$ w punkcie $(0,3)$, więc $f(0)=3$ i $x_1=0$. Punkty paraboli o tej samej wartości leżą symetrycznie względem osi $x=3$, więc drugi taki punkt ma pierwszą współrzędną $x_2=6$.\n\n---\n\nSuma miejsc zerowych jest równa $6$. Inaczej: średnia liczb $x_1$ i $x_2$ to pierwsza współrzędna wierzchołka, więc $x_1+x_2=2\\cdot3=6$, niezależnie od tego, jakie są same liczby."
   },
   {
    "id": "PP-2025-05-13",
@@ -563,7 +577,8 @@
     "Funkcja liniowa nie ma miejsca zerowego, gdy jest stała i różna od zera.",
     "$3-m=0$."
    ],
-   "rozwiazanie": "$m=3$: $f(x)=-4$ – brak miejsc zerowych."
+   "rozwiazanie": "$m=3$: $f(x)=-4$ – brak miejsc zerowych.",
+   "opowiesc": "Mamy znaleźć $m$, dla którego funkcja liniowa $f(x)=(3-m)x-4$ nie ma miejsca zerowego. Funkcja liniowa o niezerowym współczynniku kierunkowym zawsze przecina oś $Ox$. Miejsca zerowego może nie mieć tylko funkcja stała różna od zera.\n\n---\n\nWspółczynnik kierunkowy $3-m$ jest równy zeru dla $m=3$. Wtedy $f(x)=-4$ dla każdego $x$, a ta funkcja nigdy nie przyjmuje wartości $0$.\n\n---\n\nPoprawna jest odpowiedź C."
   },
   {
    "id": "PP-2025-05-14.1",
@@ -596,7 +611,8 @@
     "Licz wyraz po wyrazie.",
     "$a_2=2\\cdot2+1$."
    ],
-   "rozwiazanie": "$a_2=5$, $a_3=11$."
+   "rozwiazanie": "$a_2=5$, $a_3=11$.",
+   "opowiesc": "Mamy obliczyć trzeci wyraz ciągu określonego rekurencyjnie. Każdy wyraz powstaje z poprzedniego przez podwojenie i dodanie jedynki, więc obliczymy kolejno drugi i trzeci wyraz.\n\n---\n\nMamy $a_2=2\\cdot2+1=5$ oraz $a_3=2\\cdot5+1=11$.\n\n---\n\nPoprawna jest odpowiedź D."
   },
   {
    "id": "PP-2025-05-14.2",
@@ -624,7 +640,8 @@
     "Wypisz kilka wyrazów: $2,5,11,\\dots$",
     "Porównaj różnice i ilorazy kolejnych wyrazów."
    ],
-   "rozwiazanie": "Różnice $3,6$ – nie arytmetyczny; ilorazy $\\frac52,\\frac{11}{5}$ – nie geometryczny."
+   "rozwiazanie": "Różnice $3,6$ – nie arytmetyczny; ilorazy $\\frac52,\\frac{11}{5}$ – nie geometryczny.",
+   "opowiesc": "Mamy ocenić, czy ciąg określony wzorem $a_{n+1}=2a_n+1$ jest arytmetyczny lub geometryczny. Obliczymy kilka pierwszych wyrazów i sprawdzimy różnice oraz ilorazy.\n\n---\n\nPierwsze wyrazy to $2$, $5$, $11$. Różnice kolejnych wyrazów to $3$ i $6$, a więc nie są równe. Ciąg nie jest arytmetyczny i pierwsze stwierdzenie jest fałszywe.\n\n---\n\nIlorazy kolejnych wyrazów to $\\frac52$ i $\\frac{11}5$, a więc też nie są równe. Ciąg nie jest geometryczny i drugie stwierdzenie również jest fałszywe. Do obalenia ogólnego stwierdzenia wystarczą trzy wyrazy, które go nie spełniają."
   },
   {
    "id": "PP-2025-05-15",
@@ -661,7 +678,8 @@
     "W ciągu arytmetycznym środkowy wyraz jest średnią skrajnych.",
     "$2(m^2+3)=(2m+11)+(5-m)$; potem sprawdź, czy ciąg maleje."
    ],
-   "rozwiazanie": "$2m^2-m-10=0\\Rightarrow m=-2$ lub $m=\\frac52$. Dla $m=-2$: $(7,7,7)$ – stały; dla $m=\\frac52$: $(16;\\ 9{,}25;\\ 2{,}5)$ – malejący."
+   "rozwiazanie": "$2m^2-m-10=0\\Rightarrow m=-2$ lub $m=\\frac52$. Dla $m=-2$: $(7,7,7)$ – stały; dla $m=\\frac52$: $(16;\\ 9{,}25;\\ 2{,}5)$ – malejący.",
+   "opowiesc": "Mamy znaleźć $m$, dla którego ciąg $(2m+11,\\ m^2+3,\\ 5-m)$ jest arytmetyczny i malejący. W ciągu arytmetycznym środkowy wyraz jest średnią arytmetyczną skrajnych. Ten warunek da równanie kwadratowe, a z jego rozwiązań wybierzemy to, przy którym ciąg maleje.\n\n---\n\nWarunek $2\\left(m^2+3\\right)=(2m+11)+(5-m)$ daje $2m^2+6=m+16$, czyli\n$$2m^2-m-10=0.$$\nWyróżnik jest równy $\\Delta=1+80=81$, więc $m=\\frac{1-9}4=-2$ albo $m=\\frac{1+9}4=\\frac52$.\n\n---\n\nDla $m=-2$ ciąg ma postać $(7,7,7)$. Jest arytmetyczny, ale stały, a nie malejący. Dla $m=\\frac52$ otrzymujemy $\\left(16;\\ 9{,}25;\\ 2{,}5\\right)$, ciąg o różnicy $-6{,}75$, a więc malejący.\n\n---\n\nSzukana wartość to $m=\\frac52$. Odrzucenie przypadku $m=-2$ jest istotną częścią rozwiązania: sam warunek arytmetyczności nie wystarcza."
   },
   {
    "id": "PP-2025-05-16",
@@ -694,7 +712,8 @@
     "Iloraz $q=\\frac{a_2}{a_1}$.",
     "$a_4=a_1q^3$."
    ],
-   "rozwiazanie": "$q=\\frac13$, $a_4=27\\cdot\\frac1{27}=1$."
+   "rozwiazanie": "$q=\\frac13$, $a_4=27\\cdot\\frac1{27}=1$.",
+   "opowiesc": "Mamy obliczyć czwarty wyraz ciągu geometrycznego o wyrazach $a_1=27$ i $a_2=9$. Obliczymy iloraz i dwukrotnie pomnożymy przez niego drugi wyraz.\n\n---\n\nIloraz jest równy $q=\\frac9{27}=\\frac13$. Zatem $a_3=3$ i $a_4=1$.\n\n---\n\nPoprawna jest odpowiedź B."
   },
   {
    "id": "PP-2025-05-17",
@@ -726,7 +745,8 @@
     "Zapisz $\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$.",
     "Podziel obie strony przez $\\sin\\alpha\\ne0$."
    ],
-   "rozwiazanie": "$\\frac{\\sqrt3}{\\cos\\alpha}=2\\Rightarrow\\cos\\alpha=\\frac{\\sqrt3}{2}$."
+   "rozwiazanie": "$\\frac{\\sqrt3}{\\cos\\alpha}=2\\Rightarrow\\cos\\alpha=\\frac{\\sqrt3}{2}$.",
+   "opowiesc": "Mamy obliczyć cosinus kąta ostrego spełniającego równanie $\\sqrt3\\operatorname{tg}\\alpha=2\\sin\\alpha$. Zapiszemy tangens jako iloraz sinusa przez cosinus; wtedy sinus pojawi się po obu stronach i będzie można przez niego podzielić.\n\n---\n\nRównanie przyjmuje postać\n$$\\frac{\\sqrt3\\sin\\alpha}{\\cos\\alpha}=2\\sin\\alpha.$$\nKąt jest ostry, więc $\\sin\\alpha\\ne0$ i możemy podzielić obie strony przez $\\sin\\alpha$: $\\frac{\\sqrt3}{\\cos\\alpha}=2$.\n\n---\n\nStąd $\\cos\\alpha=\\frac{\\sqrt3}2$, czyli poprawna jest odpowiedź C. Jest to kąt $30^\\circ$."
   },
   {
    "id": "PP-2025-05-18.1",
@@ -761,7 +781,8 @@
     "$D$ to środek $AB$, więc $|AD|=3$.",
     "Z trójkąta $ADC$: $|AC|^2=25-9$."
    ],
-   "rozwiazanie": "$|AC|=4$, $\\operatorname{tg}\\alpha=\\frac{|AC|}{|AD|}=\\frac43$."
+   "rozwiazanie": "$|AC|=4$, $\\operatorname{tg}\\alpha=\\frac{|AC|}{|AD|}=\\frac43$.",
+   "opowiesc": "Mamy obliczyć tangens kąta $ADC$. Punkt $D$ jest środkiem przyprostokątnej $AB$, więc trójkąt $ADC$ jest prostokątny z kątem prostym przy $A$. Znamy w nim przeciwprostokątną $CD$ i przyprostokątną $AD$, a drugą przyprostokątną obliczymy z twierdzenia Pitagorasa.\n\n---\n\nMamy $|AD|=\\frac62=3$ oraz\n$$|AC|=\\sqrt{5^2-3^2}=4.$$\n\n---\n\nW trójkącie $ADC$ naprzeciw kąta $\\alpha$ leży bok $AC$, a przy nim bok $AD$. Zatem $\\operatorname{tg}\\alpha=\\frac43$, czyli poprawna jest odpowiedź D."
   },
   {
    "id": "PP-2025-05-18.2",
@@ -796,7 +817,8 @@
     "Potrzebujesz przeciwprostokątnej $BC$.",
     "$|BC|^2=6^2+4^2$."
    ],
-   "rozwiazanie": "$|BC|=2\\sqrt{13}$, $\\sin\\beta=\\frac{4}{2\\sqrt{13}}=\\frac{2}{\\sqrt{13}}$."
+   "rozwiazanie": "$|BC|=2\\sqrt{13}$, $\\sin\\beta=\\frac{4}{2\\sqrt{13}}=\\frac{2}{\\sqrt{13}}$.",
+   "opowiesc": "Mamy obliczyć sinus kąta $ABC$. W trójkącie $ABC$ naprzeciw tego kąta leży przyprostokątna $AC$, a przeciwprostokątną jest $BC$. Długość $|AC|=4$ znamy z trójkąta $ADC$, a $|BC|$ obliczymy z twierdzenia Pitagorasa.\n\n---\n\nMamy\n$$|BC|=\\sqrt{6^2+4^2}=\\sqrt{52}=2\\sqrt{13}.$$\n\n---\n\nZatem $\\sin\\beta=\\frac{4}{2\\sqrt{13}}=\\frac2{\\sqrt{13}}$, czyli poprawna jest odpowiedź A."
   },
   {
    "id": "PP-2025-05-19",
@@ -830,7 +852,8 @@
     "Kąt $AOB$ jest środkowy, oparty na tym samym łuku co $BCA$.",
     "Trójkąt $AOB$ jest równoramienny."
    ],
-   "rozwiazanie": "$|\\angle AOB|=100^\\circ$, więc $|\\angle ABO|=\\frac{180^\\circ-100^\\circ}{2}=40^\\circ$."
+   "rozwiazanie": "$|\\angle AOB|=100^\\circ$, więc $|\\angle ABO|=\\frac{180^\\circ-100^\\circ}{2}=40^\\circ$.",
+   "opowiesc": "Mamy obliczyć kąt $ABO$. Kąt środkowy $AOB$ jest dwa razy większy od kąta wpisanego $ACB$ opartego na tym samym łuku. Trójkąt $AOB$ jest równoramienny, bo jego ramiona są promieniami, więc kąty przy podstawie $AB$ są równe.\n\n---\n\nMamy $|\\sphericalangle AOB|=2\\cdot50^\\circ=100^\\circ$.\n\n---\n\nNa dwa równe kąty przy podstawie trójkąta $AOB$ zostaje $180^\\circ-100^\\circ=80^\\circ$, więc\n$$|\\sphericalangle ABO|=40^\\circ.$$\nPoprawna jest odpowiedź C."
   },
   {
    "id": "PP-2025-05-20",
@@ -864,7 +887,8 @@
     "Ustal, które boki sobie odpowiadają: $A\\to B$, $B\\to D$, $C\\to A$.",
     "$\\frac{|BD|}{|AB|}=\\frac{|AB|}{|AC|}$."
    ],
-   "rozwiazanie": "$|BD|=\\frac{|AB|^2}{|AC|}=\\frac94=2{,}25$."
+   "rozwiazanie": "$|BD|=\\frac{|AB|^2}{|AC|}=\\frac94=2{,}25$.",
+   "opowiesc": "Mamy obliczyć długość odcinka $BD$, wiedząc, że trójkąty $ABC$ i $BDA$ są podobne. Kolejność liter w zapisie wskazuje odpowiadające sobie wierzchołki: $A$ odpowiada $B$, $B$ odpowiada $D$, a $C$ odpowiada $A$. Z tego przyporządkowania ułożymy proporcję.\n\n---\n\nOdpowiadające sobie boki to $AB$ i $BD$ oraz $CA$ i $AB$. Zatem\n$$\\begin{aligned}\\frac{|BD|}{|AB|}&=\\frac{|AB|}{|CA|}\\\\|BD|&=\\frac{3\\cdot3}4=\\frac94.\\end{aligned}$$\n\n---\n\nOdcinek $BD$ ma długość $2{,}25$, czyli poprawna jest odpowiedź B. Trójkąt $BDA$ jest pomniejszoną kopią trójkąta $ABC$ w skali $\\frac34$."
   },
   {
    "id": "PP-2025-05-21",
@@ -895,7 +919,8 @@
     "Trzeci bok – twierdzenie cosinusów.",
     "Pole: $\\frac12\\cdot11\\cdot12\\cdot\\sin60^\\circ$."
    ],
-   "rozwiazanie": "$|AC|^2=121+144-132=133$; $P=33\\sqrt3$."
+   "rozwiazanie": "$|AC|^2=121+144-132=133$; $P=33\\sqrt3$.",
+   "opowiesc": "Mamy ocenić, czy trójkąt jest równoramienny, i sprawdzić jego pole. Znamy dwa boki i kąt między nimi. Trzeci bok obliczymy z twierdzenia cosinusów, a pole ze wzoru z sinusem.\n\n---\n\nZ twierdzenia cosinusów\n$$\\begin{aligned}|AC|^2&=11^2+12^2\\\\&\\quad-2\\cdot11\\cdot12\\cdot\\cos60^\\circ\\\\&=265-132=133.\\end{aligned}$$\nBok $AC$ ma długość $\\sqrt{133}$, różną od $11$ i od $12$. Trójkąt nie jest równoramienny, więc pierwsze stwierdzenie jest fałszywe.\n\n---\n\nPole trójkąta jest równe\n$$\\begin{aligned}P&=\\frac12\\cdot11\\cdot12\\cdot\\sin60^\\circ\\\\&=66\\cdot\\frac{\\sqrt3}2\\\\&=33\\sqrt3.\\end{aligned}$$\nDrugie stwierdzenie jest prawdziwe."
   },
   {
    "id": "PP-2025-05-22",
@@ -927,7 +952,8 @@
     "$S$ to środek przekątnej.",
     "Policz $|AS|$ i pomnóż przez $2$."
    ],
-   "rozwiazanie": "$|AS|=\\sqrt{9+16}=5$, przekątna $10$."
+   "rozwiazanie": "$|AS|=\\sqrt{9+16}=5$, przekątna $10$.",
+   "opowiesc": "Mamy obliczyć długość przekątnej kwadratu, znając wierzchołek $A$ i punkt $S$ przecięcia przekątnych. Przekątne kwadratu dzielą się na połowy, więc odcinek $AS$ to połowa przekątnej.\n\n---\n\nMamy\n$$\\begin{aligned}|AS|&=\\sqrt{(1-4)^2+(3+1)^2}\\\\&=\\sqrt{9+16}\\\\&=5.\\end{aligned}$$\n\n---\n\nPrzekątna ma długość $2\\cdot5=10$, czyli poprawna jest odpowiedź C."
   },
   {
    "id": "PP-2025-05-23",
@@ -959,7 +985,8 @@
     "Równoległe ⇔ równe współczynniki kierunkowe.",
     "$m-2=-4$."
    ],
-   "rozwiazanie": "$m=-2$ (wtedy $k:\\ y=-4x+5$, $l:\\ y=-4x+1$ – różne proste)."
+   "rozwiazanie": "$m=-2$ (wtedy $k:\\ y=-4x+5$, $l:\\ y=-4x+1$ – różne proste).",
+   "opowiesc": "Mamy znaleźć $m$, dla którego proste $k$ i $l$ są równoległe. Proste są równoległe, gdy mają równe współczynniki kierunkowe.\n\n---\n\nWarunek $m-2=-4$ daje $m=-2$.\n\n---\n\nDla $m=-2$ proste mają równania $y=-4x+5$ i $y=-4x+1$. Mają ten sam współczynnik kierunkowy i różne wyrazy wolne, więc są równoległe i różne. Poprawna jest odpowiedź B."
   },
   {
    "id": "PP-2025-05-24",
@@ -992,7 +1019,8 @@
     "Promień to $|SP|$.",
     "Po prawej stronie równania stoi $r^2$."
    ],
-   "rozwiazanie": "$r^2=4+16=20$."
+   "rozwiazanie": "$r^2=4+16=20$.",
+   "opowiesc": "Mamy wskazać równanie okręgu o środku $S=(2,4)$, przechodzącego przez początek układu współrzędnych. Promień to odległość środka od dowolnego punktu okręgu, a w równaniu występuje jego kwadrat.\n\n---\n\nKwadrat promienia jest równy $r^2=|SP|^2=2^2+4^2=20$.\n\n---\n\nOkrąg ma równanie $(x-2)^2+(y-4)^2=20$, czyli poprawna jest odpowiedź B. Liczba $2\\sqrt5$ to sam promień, a po prawej stronie równania stoi jego kwadrat."
   },
   {
    "id": "PP-2025-05-25",
@@ -1030,7 +1058,8 @@
     "Połowa kąta rozwarcia to $60^\\circ$ – zobacz trójkąt: wysokość, promień, tworząca.",
     "$r=8\\sin60^\\circ$, $H=8\\cos60^\\circ$."
    ],
-   "rozwiazanie": "$r=4\\sqrt3$, $H=4$, $V=\\frac13\\pi\\cdot48\\cdot4=64\\pi$."
+   "rozwiazanie": "$r=4\\sqrt3$, $H=4$, $V=\\frac13\\pi\\cdot48\\cdot4=64\\pi$.",
+   "opowiesc": "Mamy obliczyć objętość stożka o tworzącej $8$ i kącie rozwarcia $120^\\circ$. Wysokość stożka dzieli przekrój osiowy na dwa trójkąty prostokątne, a w każdym z nich kąt przy wierzchołku stożka ma $60^\\circ$. Z tego trójkąta obliczymy promień i wysokość.\n\n---\n\nTworząca jest przeciwprostokątną, promień leży naprzeciw kąta $60^\\circ$, a wysokość przy nim:\n$$\\begin{aligned}r&=8\\sin60^\\circ=4\\sqrt3\\\\H&=8\\cos60^\\circ=4.\\end{aligned}$$\n\n---\n\nObjętość jest równa\n$$V=\\frac13\\pi r^2H=\\frac13\\pi\\cdot48\\cdot4=64\\pi.$$"
   },
   {
    "id": "PP-2025-05-26",
@@ -1063,7 +1092,8 @@
     "Krawędź: $\\sqrt[3]{729}$.",
     "Przekątna sześcianu: $a\\sqrt3$."
    ],
-   "rozwiazanie": "$a=9$, $d=9\\sqrt3$."
+   "rozwiazanie": "$a=9$, $d=9\\sqrt3$.",
+   "opowiesc": "Mamy obliczyć długość przekątnej sześcianu o objętości $729$. Z objętości obliczymy krawędź, a przekątna sześcianu o krawędzi $a$ ma długość $a\\sqrt3$.\n\n---\n\nZ równości $a^3=729$ mamy $a=9$, bo $9^3=729$.\n\n---\n\nPrzekątna ma długość $9\\sqrt3$, czyli poprawna jest odpowiedź A. Liczba $9\\sqrt2$ z odpowiedzi B to przekątna ściany."
   },
   {
    "id": "PP-2025-05-27",
@@ -1095,7 +1125,8 @@
     "Gdzie może stać zero w liczbie trzycyfrowej nieparzystej?",
     "Tylko w środku: pierwsza cyfra $1$–$9$, ostatnia nieparzysta."
    ],
-   "rozwiazanie": "$9\\cdot1\\cdot5=45$."
+   "rozwiazanie": "$9\\cdot1\\cdot5=45$.",
+   "opowiesc": "Mamy policzyć liczby trzycyfrowe nieparzyste, w których cyfra $0$ występuje dokładnie raz. Najpierw ustalimy, gdzie może stać zero, a potem dobierzemy pozostałe cyfry.\n\n---\n\nZero nie może stać na pierwszym miejscu, bo liczba byłaby dwucyfrowa, ani na ostatnim, bo liczba byłaby parzysta. Zostaje miejsce środkowe. Cyfra setek jest wtedy dowolną cyfrą od $1$ do $9$, a cyfra jedności nieparzystą: $1$, $3$, $5$, $7$ lub $9$.\n\n---\n\nTakich liczb jest $9\\cdot5=45$, czyli poprawna jest odpowiedź A."
   },
   {
    "id": "PP-2025-05-28",
@@ -1127,7 +1158,8 @@
     "Ile jest wszystkich wyników?",
     "Wypisz pary o sumie $11$."
    ],
-   "rozwiazanie": "$(5,6),(6,5)$: $P=\\frac2{36}$."
+   "rozwiazanie": "$(5,6),(6,5)$: $P=\\frac2{36}$.",
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że suma oczek w dwóch rzutach kostką będzie równa $11$. Wszystkich wyników jest $36$. Wypiszemy wyniki dające sumę $11$.\n\n---\n\nSumę $11$ dają tylko wyniki $(5,6)$ i $(6,5)$. Są to dwa różne wyniki, bo liczy się kolejność rzutów.\n\n---\n\nPrawdopodobieństwo jest równe $\\frac2{36}$, czyli poprawna jest odpowiedź D."
   },
   {
    "id": "PP-2025-05-29",
@@ -1156,7 +1188,8 @@
     "Suma siedmiu liczb to $7\\cdot3$.",
     "$15+x+y=21$."
    ],
-   "rozwiazanie": "$x+y=21-15=6$."
+   "rozwiazanie": "$x+y=21-15=6$.",
+   "opowiesc": "Mamy obliczyć sumę $x+y$, wiedząc, że średnia siedmiu liczb jest równa $3$. Ze średniej obliczymy sumę wszystkich liczb i odejmiemy od niej sumę liczb znanych.\n\n---\n\nSuma siedmiu liczb jest równa $7\\cdot3=21$, a suma liczb $1$, $2$, $3$, $4$, $5$ wynosi $15$.\n\n---\n\nZatem $x+y=21-15=6$, czyli poprawna jest odpowiedź C."
   },
   {
    "id": "PP-2025-05-30",
@@ -1214,7 +1247,8 @@
     "Uporządkuj $24$ oceny; mediana to średnia $12.$ i $13.$",
     "Dominanta to najczęstsza ocena."
    ],
-   "rozwiazanie": "Skumulowane liczebności: $1,4,8,12,17,24$; $12.$ ocena $=4$, $13.$ $=5$, mediana $4{,}5$; dominanta $6$."
+   "rozwiazanie": "Skumulowane liczebności: $1,4,8,12,17,24$; $12.$ ocena $=4$, $13.$ $=5$, mediana $4{,}5$; dominanta $6$.",
+   "opowiesc": "Mamy odczytać z diagramu medianę i dominantę ocen $24$ uczniów. Dominanta to najczęstsza ocena. Medianę znajdziemy, licząc uczniów narastająco.\n\n---\n\nLiczba uczniów jest parzysta, więc mediana to średnia ocen na miejscach $12.$ i $13.$ Liczba uczniów narastająco wynosi $1$, $4$, $8$, $12$, $17$, $24$. Na miejscu $12.$ jest ostatnia ocena $4$, a na miejscu $13.$ pierwsza ocena $5$. Mediana jest równa $4{,}5$.\n\n---\n\nNajwięcej uczniów, siedmiu, dostało ocenę $6$, więc dominanta jest równa $6$."
   },
   {
    "id": "PP-2025-05-31",
@@ -1256,7 +1290,8 @@
     "Trzecia krawędź z wierzchołka $B$: $|BF|=11-x$.",
     "$P=2(4x+4(11-x)+x(11-x))$."
    ],
-   "rozwiazanie": "$P(x)=2(44+11x-x^2)=-2x^2+22x+88$, $x\\in(0,11)$; maksimum w wierzchołku $x=\\frac{22}{4}=\\frac{11}{2}$."
+   "rozwiazanie": "$P(x)=2(44+11x-x^2)=-2x^2+22x+88$, $x\\in(0,11)$; maksimum w wierzchołku $x=\\frac{22}{4}=\\frac{11}{2}$.",
+   "opowiesc": "Mamy wyrazić pole powierzchni całkowitej prostopadłościanu jako funkcję długości $x$ krawędzi $AB$, podać dziedzinę i znaleźć $x$, dla którego pole jest największe. Trzecią krawędź wyrazimy przez $x$ z warunku na sumę krawędzi wychodzących z $B$. Otrzymamy funkcję kwadratową, której największa wartość leży w wierzchołku paraboli.\n\n---\n\nZ wierzchołka $B$ wychodzą krawędzie $AB$, $BC$ i $BF$. Z warunku $x+4+|BF|=15$ mamy $|BF|=11-x$. Obie krawędzie muszą mieć dodatnią długość, więc $x\\gt0$ i $11-x\\gt0$. Dziedziną jest przedział $(0,11)$.\n\n---\n\nProstopadłościan ma trzy pary przystających ścian, o polach $4x$, $x(11-x)$ i $4(11-x)$. Zatem\n$$P(x)=2\\left[4x+x(11-x)+4(11-x)\\right],$$\na po uporządkowaniu\n$$P(x)=-2x^2+22x+88.$$\n\n---\n\nWspółczynnik przy $x^2$ jest ujemny, więc parabola ma ramiona skierowane w dół i największą wartość przyjmuje w wierzchołku:\n$$x_w=\\frac{-22}{2\\cdot(-2)}=\\frac{11}2.$$\nTa liczba należy do dziedziny.\n\n---\n\nPole powierzchni całkowitej jest największe dla $x=\\frac{11}2$, czyli wtedy, gdy krawędzie $AB$ i $BF$ są równe. Wynosi wtedy $P\\left(\\frac{11}2\\right)=148{,}5$. Na krańcach dziedziny, przy $x$ bliskim $0$ lub $11$, prostopadłościan spłaszcza się do prostokąta $4\\times11$, a pole zbliża się do $2\\cdot44=88$; końce przedziału nie należą do dziedziny, więc nie są kandydatami."
   },
   {
    "id": "PP-2025-05-1-B",
@@ -1291,7 +1326,8 @@
     "Uprość $\\sqrt{50}$.",
     "$\\sqrt{50}=5\\sqrt2$, więc w nawiasie jest $4\\sqrt2$."
    ],
-   "rozwiazanie": "$(4\\sqrt2)^2=32$."
+   "rozwiazanie": "$(4\\sqrt2)^2=32$.",
+   "opowiesc": "Mamy obliczyć $\\left(\\sqrt{50}-\\sqrt2\\right)^2$. Uprościmy $\\sqrt{50}$, wyłączając czynnik przed pierwiastek, a potem odejmiemy podobne wyrazy.\n\n---\n\nMamy $\\sqrt{50}=\\sqrt{25\\cdot2}=5\\sqrt2$, więc w nawiasie jest $4\\sqrt2$, a jego kwadrat to\n$$\\left(4\\sqrt2\\right)^2=16\\cdot2=32.$$\n\n---\n\nPoprawna jest odpowiedź B."
   },
   {
    "id": "PP-2025-05-2-B",
@@ -1325,7 +1361,8 @@
     "Podziel każdy składnik licznika przez $3^{10}$.",
     "$1+3^1+3^2$."
    ],
-   "rozwiazanie": "$1+3+9=13$."
+   "rozwiazanie": "$1+3+9=13$.",
+   "opowiesc": "Mamy obliczyć $\\frac{3^{10}+3^{11}+3^{12}}{3^{10}}$. Wyłączymy $3^{10}$ przed nawias w liczniku i skrócimy.\n\n---\n\nMamy\n$$\\frac{3^{10}\\left(1+3+9\\right)}{3^{10}}=13.$$\n\n---\n\nPoprawna jest odpowiedź B."
   },
   {
    "id": "PP-2025-05-3-B",
@@ -1359,7 +1396,8 @@
     "$2\\log_2 3=\\log_2 9$.",
     "$\\log_2\\frac{72}{9}$."
    ],
-   "rozwiazanie": "$\\log_2 8=3$."
+   "rozwiazanie": "$\\log_2 8=3$.",
+   "opowiesc": "Mamy obliczyć $\\log_272-2\\log_23$. Współczynnik $2$ przeniesiemy do wykładnika, a różnicę logarytmów zamienimy na logarytm ilorazu.\n\n---\n\nMamy $2\\log_23=\\log_29$, więc\n$$\\log_272-\\log_29=\\log_28=3.$$\n\n---\n\nPoprawna jest odpowiedź A."
   },
   {
    "id": "PP-2025-05-4-B",
@@ -1394,7 +1432,8 @@
     "Rozwiń oba kwadraty.",
     "$(2x+3)^2=4x^2+12x+9$, $(3x-2)^2=9x^2-12x+4$."
    ],
-   "rozwiazanie": "$4x^2+12x+9-9x^2+12x-4=-5x^2+24x+5$."
+   "rozwiazanie": "$4x^2+12x+9-9x^2+12x-4=-5x^2+24x+5$.",
+   "opowiesc": "Mamy uprościć $(2x+3)^2-(3x-2)^2$. Rozwiniemy oba kwadraty i odejmiemy, zmieniając znaki wyrazów drugiego nawiasu.\n\n---\n\nMamy $(2x+3)^2=4x^2+12x+9$ oraz $(3x-2)^2=9x^2-12x+4$. Różnica jest równa\n$$\\begin{aligned}&4x^2+12x+9-9x^2+12x-4\\\\&=-5x^2+24x+5.\\end{aligned}$$\n\n---\n\nPoprawna jest odpowiedź C."
   },
   {
    "id": "PP-2025-05-5-B",
@@ -1430,7 +1469,8 @@
     "Liczbę nieparzystą zapisz jako $2l+1$.",
     "Po podstawieniu otrzymasz $20l^2+24l+8$."
    ],
-   "rozwiazanie": "$5(4l^2+4l+1)+4l+2+1=20l^2+24l+8=4(5l^2+6l+2)$."
+   "rozwiazanie": "$5(4l^2+4l+1)+4l+2+1=20l^2+24l+8=4(5l^2+6l+2)$.",
+   "opowiesc": "Mamy wykazać, że dla nieparzystego $n$ liczba $5n^2+2n+1$ dzieli się przez $4$. Podstawimy $n=2l+1$, gdzie $l$ jest liczbą całkowitą nieujemną, i wyłączymy czwórkę przed nawias.\n\n---\n\nMamy\n$$\\begin{aligned}&5(2l+1)^2+2(2l+1)+1\\\\&=20l^2+20l+5+4l+2+1,\\end{aligned}$$\nczyli\n$$20l^2+24l+8=4\\left(5l^2+6l+2\\right).$$\n\n---\n\nLiczba $5l^2+6l+2$ jest całkowita, więc $5n^2+2n+1$ dzieli się przez $4$, co należało wykazać."
   },
   {
    "id": "PP-2025-05-6-B",
@@ -1466,7 +1506,8 @@
     "Opuść nawias: $-3(1-x)=-3+3x$.",
     "$2+3x\\ge x-10$."
    ],
-   "rozwiazanie": "$2x\\ge-12\\Rightarrow x\\ge-6$."
+   "rozwiazanie": "$2x\\ge-12\\Rightarrow x\\ge-6$.",
+   "opowiesc": "Mamy rozwiązać nierówność liniową i wskazać rysunek ze zbiorem jej rozwiązań.\n\n---\n\nPo opuszczeniu nawiasu mamy $5-3+3x\\ge x-10$, czyli $2+3x\\ge x-10$. Stąd $2x\\ge-12$ i $x\\ge-6$.\n\n---\n\nZbiorem rozwiązań jest przedział $\\langle-6,+\\infty)$: od zamalowanego punktu $-6$ w prawo. Taki przedział pokazuje rysunek B."
   },
   {
    "id": "PP-2025-05-7-B",
@@ -1500,7 +1541,8 @@
     "Iloczyn jest zerem, gdy któryś czynnik jest zerem.",
     "Czy $x^2+16$ może być zerem?"
    ],
-   "rozwiazanie": "$x=0$ lub $x=2$."
+   "rozwiazanie": "$x=0$ lub $x=2$.",
+   "opowiesc": "Mamy policzyć rozwiązania równania $3x(x-2)\\left(x^2+16\\right)=0$. Sprawdzimy, kiedy zeruje się każdy z czynników.\n\n---\n\nCzynnik $3x$ zeruje się dla $x=0$, a czynnik $x-2$ dla $x=2$. Czynnik $x^2+16$ jest zawsze dodatni, więc nie daje rozwiązań.\n\n---\n\nRównanie ma dokładnie dwa rozwiązania: $0$ oraz $2$. Poprawna jest odpowiedź A."
   },
   {
    "id": "PP-2025-05-8-B",
@@ -1534,7 +1576,8 @@
     "Rozłóż na czynniki.",
     "$x^2-x=x(x-1)$, $x^2-6x+9=(x-3)^2$."
    ],
-   "rozwiazanie": "$\\frac{x(x-1)}{(x-3)^2}\\cdot\\frac{x-3}{x}=\\frac{x-1}{x-3}$."
+   "rozwiazanie": "$\\frac{x(x-1)}{(x-3)^2}\\cdot\\frac{x-3}{x}=\\frac{x-1}{x-3}$.",
+   "opowiesc": "Mamy uprościć iloczyn ułamków algebraicznych. Rozłożymy liczniki i mianowniki na czynniki i skrócimy wspólne czynniki, korzystając z założeń $x\\ne0$ i $x\\ne3$.\n\n---\n\nMamy $x^2-x=x(x-1)$ oraz $x^2-6x+9=(x-3)^2$, więc iloczyn ma postać\n$$\\frac{x(x-1)}{(x-3)^2}\\cdot\\frac{x-3}{x}.$$\n\n---\n\nPo skróceniu $x$ i jednego czynnika $x-3$ zostaje $\\frac{x-1}{x-3}$. Poprawna jest odpowiedź C."
   },
   {
    "id": "PP-2025-05-9-B",
@@ -1568,7 +1611,8 @@
     "Kwota szkoły B to $900\\,000-x$.",
     "$0{,}12x+0{,}09(900\\,000-x)=95\\,400$."
    ],
-   "rozwiazanie": "$0{,}03x+81\\,000=95\\,400\\Rightarrow x=480\\,000$ zł."
+   "rozwiazanie": "$0{,}03x+81\\,000=95\\,400\\Rightarrow x=480\\,000$ zł.",
+   "opowiesc": "Mamy obliczyć kwotę przyznaną szkole A. Oznaczymy ją przez $x$; szkoła B dostała $900\\,000-x$ zł. Wydatki obu szkół dadzą równanie.\n\n---\n\nMamy\n$$0{,}12x+0{,}09(900\\,000-x)=95\\,400,$$\nczyli $0{,}03x+81\\,000=95\\,400$, skąd $0{,}03x=14\\,400$ i $x=480\\,000$.\n\n---\n\nSzkoła A otrzymała $480\\,000$ zł. Sprawdźmy: szkoła B dostała $420\\,000$ zł, a $57\\,600+37\\,800=95\\,400$ zł."
   },
   {
    "id": "PP-2025-05-10-B",
@@ -1602,7 +1646,8 @@
     "Przenieś wszystko na jedną stronę.",
     "$6x^2-11x+4\\lt 0$, $\\Delta=25$."
    ],
-   "rozwiazanie": "$x_{1,2}=\\frac{11\\mp5}{12}$; $x\\in\\left(\\frac12,\\frac43\\right)$."
+   "rozwiazanie": "$x_{1,2}=\\frac{11\\mp5}{12}$; $x\\in\\left(\\frac12,\\frac43\\right)$.",
+   "opowiesc": "Mamy rozwiązać nierówność $2\\left(3x^2+2\\right)\\lt11x$. Przeniesiemy wszystko na lewą stronę i odczytamy rozwiązanie z wykresu trójmianu.\n\n---\n\nOtrzymujemy $6x^2-11x+4\\lt0$. Wyróżnik jest równy $\\Delta=121-96=25$, więc\n$$\\begin{aligned}x_1&=\\frac{11-5}{12}=\\frac12\\\\x_2&=\\frac{11+5}{12}=\\frac43.\\end{aligned}$$\n\n---\n\nParabola ma ramiona skierowane w górę, więc jest ujemna między pierwiastkami. Rozwiązaniem jest przedział $\\left(\\frac12,\\frac43\\right)$."
   },
   {
    "id": "PP-2025-05-11-B",
@@ -1690,7 +1735,8 @@
     "Dziedzina – oś $Ox$, wartości – oś $Oy$; puste kółko wyklucza punkt.",
     "Gdzie wykres przecina oś $Ox$?"
    ],
-   "rozwiazanie": "Dziedzina $[-5,3)$; wartości $(-2,2]$; $f(x)\\gt 0$ dla $x\\in(-4,2)$; $f(x)=2$ dla $x\\in[-2,1]$."
+   "rozwiazanie": "Dziedzina $[-5,3)$; wartości $(-2,2]$; $f(x)\\gt 0$ dla $x\\in(-4,2)$; $f(x)=2$ dla $x\\in[-2,1]$.",
+   "opowiesc": "Mamy uzupełnić cztery zdania o funkcji określonej trzema wzorami. Przejdziemy przez kolejne kawałki, notując argumenty, wartości i znak.\n\n---\n\nPrzedziały $[-5,-2]$, $(-2,1]$ i $(1,3)$ przylegają do siebie, więc dziedziną jest $[-5,3)$.\n\n---\n\nPierwszy kawałek, $x+4$, rośnie od $-1$ do $2$. Drugi jest stały i równy $2$. Trzeci, $-2x+4$, maleje od wartości bliskich $2$ do wartości bliskich $-2$, a końce są wyłączone. Najwyższą wartością jest $2$, a do $-2$ funkcja się tylko zbliża. Zbiorem wartości jest $(-2,2]$.\n\n---\n\nNa pierwszym kawałku $x+4\\gt0$ dla $x\\gt-4$, na drugim funkcja jest dodatnia, a na trzecim $-2x+4\\gt0$ dla $x\\lt2$. Funkcja jest dodatnia dla $x\\in(-4,2)$.\n\n---\n\nWartość $2$ funkcja przyjmuje dla $x=-2$ i na całym drugim kawałku. Zbiorem rozwiązań równania $f(x)=2$ jest przedział $[-2,1]$."
   },
   {
    "id": "PP-2025-05-12.1-B",
@@ -1726,7 +1772,8 @@
     "Znasz wierzchołek – zapisz postać kanoniczną.",
     "$f(x)=a(x-2)^2+5$ i $f(0)=3$."
    ],
-   "rozwiazanie": "$4a+5=3\\Rightarrow a=-\\frac12$."
+   "rozwiazanie": "$4a+5=3\\Rightarrow a=-\\frac12$.",
+   "opowiesc": "Mamy zapisać wzór funkcji kwadratowej w postaci kanonicznej. Z wierzchołka mamy $f(x)=a(x-2)^2+5$, a współczynnik $a$ obliczymy z punktu $(0,3)$.\n\n---\n\nPodstawiamy $x=0$: $a\\cdot4+5=3$, więc $a=-\\frac12$.\n\n---\n\nFunkcja ma wzór $f(x)=-\\frac12(x-2)^2+5$. Ujemny współczynnik $a$ zgadza się z rysunkiem: ramiona paraboli są skierowane w dół."
   },
   {
    "id": "PP-2025-05-12.2-B",
@@ -1761,7 +1808,8 @@
     "Oś symetrii przechodzi przez wierzchołek.",
     "Jest pionowa: $x=p$."
    ],
-   "rozwiazanie": "$x=2$."
+   "rozwiazanie": "$x=2$.",
+   "opowiesc": "Mamy wskazać oś symetrii paraboli o wierzchołku $(2,5)$. Jest nią prosta pionowa przechodząca przez wierzchołek.\n\n---\n\nTa prosta ma równanie $x=2$.\n\n---\n\nPoprawna jest odpowiedź A."
   },
   {
    "id": "PP-2025-05-12.3-B",
@@ -1796,7 +1844,8 @@
     "Miejsca zerowe $g$: $f(x)=3$.",
     "Są symetryczne względem $x=2$."
    ],
-   "rozwiazanie": "$x_1=0$, $x_2=4$, suma $4$."
+   "rozwiazanie": "$x_1=0$, $x_2=4$, suma $4$.",
+   "opowiesc": "Mamy obliczyć sumę miejsc zerowych funkcji $g(x)=f(x)-3$, czyli sumę argumentów, dla których $f(x)=3$.\n\n---\n\nMamy $f(0)=3$, więc $x_1=0$. Drugi punkt o tej samej wartości leży symetrycznie względem osi $x=2$, czyli $x_2=4$.\n\n---\n\nSuma miejsc zerowych jest równa $4$, czyli dwukrotności pierwszej współrzędnej wierzchołka."
   },
   {
    "id": "PP-2025-05-13-B",
@@ -1831,7 +1880,8 @@
     "Brak miejsca zerowego: funkcja stała różna od zera.",
     "$m+2=0$."
    ],
-   "rozwiazanie": "$m=-2$: $f(x)=5$."
+   "rozwiazanie": "$m=-2$: $f(x)=5$.",
+   "opowiesc": "Mamy znaleźć $m$, dla którego funkcja $f(x)=(m+2)x+5$ nie ma miejsca zerowego. Funkcja liniowa nie ma miejsca zerowego tylko wtedy, gdy jest stała i różna od zera.\n\n---\n\nWspółczynnik kierunkowy zeruje się dla $m=-2$. Wtedy $f(x)=5$ dla każdego $x$.\n\n---\n\nPoprawna jest odpowiedź B."
   },
   {
    "id": "PP-2025-05-14.1-B",
@@ -1866,7 +1916,8 @@
     "Licz wyraz po wyrazie.",
     "$a_2=3\\cdot2$."
    ],
-   "rozwiazanie": "$a_2=6$, $a_3=18$."
+   "rozwiazanie": "$a_2=6$, $a_3=18$.",
+   "opowiesc": "Mamy obliczyć trzeci wyraz ciągu, w którym każdy wyraz jest trzy razy większy od poprzedniego.\n\n---\n\nMamy $a_2=3\\cdot2=6$ oraz $a_3=3\\cdot6=18$.\n\n---\n\nPoprawna jest odpowiedź C."
   },
   {
    "id": "PP-2025-05-14.2-B",
@@ -1895,7 +1946,8 @@
     "Wypisz $2,6,18,\\dots$",
     "Porównaj różnice i ilorazy."
    ],
-   "rozwiazanie": "Różnice $4,12$ – nie arytmetyczny; iloraz stale $3$ – geometryczny."
+   "rozwiazanie": "Różnice $4,12$ – nie arytmetyczny; iloraz stale $3$ – geometryczny.",
+   "opowiesc": "Mamy ocenić, czy ciąg określony wzorem $a_{n+1}=3a_n$ jest arytmetyczny lub geometryczny.\n\n---\n\nPierwsze wyrazy to $2$, $6$, $18$. Różnice $4$ i $12$ nie są równe, więc ciąg nie jest arytmetyczny. Pierwsze stwierdzenie jest fałszywe.\n\n---\n\nZe wzoru wynika, że $\\frac{a_{n+1}}{a_n}=3$ dla każdego $n$, bo żaden wyraz nie jest zerem. Ciąg jest geometryczny o ilorazie $3$, więc drugie stwierdzenie jest prawdziwe."
   },
   {
    "id": "PP-2025-05-15-B",
@@ -1933,7 +1985,8 @@
     "Środkowy wyraz to średnia skrajnych.",
     "$m^2-2m-3=0$; sprawdź oba rozwiązania."
    ],
-   "rozwiazanie": "$m=3$: $(7,9,11)$ – rosnący; $m=-1$: $(11,1,-9)$ – malejący."
+   "rozwiazanie": "$m=3$: $(7,9,11)$ – rosnący; $m=-1$: $(11,1,-9)$ – malejący.",
+   "opowiesc": "Mamy znaleźć $m$, dla którego ciąg $(10-m,\\ m^2,\\ 5m-4)$ jest arytmetyczny i malejący. Z warunku arytmetyczności otrzymamy równanie kwadratowe, a potem sprawdzimy monotoniczność dla każdego rozwiązania.\n\n---\n\nŚrodkowy wyraz jest średnią skrajnych: $2m^2=(10-m)+(5m-4)=4m+6$. Stąd $m^2-2m-3=0$, czyli $(m-3)(m+1)=0$, więc $m=3$ albo $m=-1$.\n\n---\n\nDla $m=3$ ciąg ma postać $(7,9,11)$, a więc jest rosnący. Dla $m=-1$ otrzymujemy $(11,1,-9)$, ciąg malejący o różnicy $-10$.\n\n---\n\nSzukana wartość to $m=-1$."
   },
   {
    "id": "PP-2025-05-16-B",
@@ -1968,7 +2021,8 @@
     "$q=\\frac{a_2}{a_1}$.",
     "$a_4=a_1q^3$."
    ],
-   "rozwiazanie": "$q=\\frac12$, $a_4=4$."
+   "rozwiazanie": "$q=\\frac12$, $a_4=4$.",
+   "opowiesc": "Mamy obliczyć czwarty wyraz ciągu geometrycznego o wyrazach $a_1=32$ i $a_2=16$.\n\n---\n\nIloraz jest równy $\\frac{16}{32}=\\frac12$, więc $a_3=8$ i $a_4=4$.\n\n---\n\nPoprawna jest odpowiedź C."
   },
   {
    "id": "PP-2025-05-17-B",
@@ -2001,7 +2055,8 @@
     "$\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$.",
     "Podziel przez $\\sin\\alpha$."
    ],
-   "rozwiazanie": "$\\cos\\alpha=\\frac{\\sqrt2}{2}$."
+   "rozwiazanie": "$\\cos\\alpha=\\frac{\\sqrt2}{2}$.",
+   "opowiesc": "Mamy obliczyć cosinus kąta ostrego spełniającego równanie $\\sqrt2\\operatorname{tg}\\alpha=2\\sin\\alpha$. Zapiszemy tangens jako iloraz sinusa przez cosinus i podzielimy przez sinus, który dla kąta ostrego nie jest zerem.\n\n---\n\nOtrzymujemy $\\frac{\\sqrt2}{\\cos\\alpha}=2$, czyli $\\cos\\alpha=\\frac{\\sqrt2}2$.\n\n---\n\nPoprawna jest odpowiedź B. Jest to kąt $45^\\circ$."
   },
   {
    "id": "PP-2025-05-18.1-B",
@@ -2037,7 +2092,8 @@
     "$|AD|=4$.",
     "$|AC|^2=25-16$."
    ],
-   "rozwiazanie": "$|AC|=3$, $\\operatorname{tg}\\alpha=\\frac34$."
+   "rozwiazanie": "$|AC|=3$, $\\operatorname{tg}\\alpha=\\frac34$.",
+   "opowiesc": "Mamy obliczyć tangens kąta $ADC$ w trójkącie prostokątnym $ADC$ z kątem prostym przy $A$. Punkt $D$ jest środkiem boku $AB$, więc $|AD|=4$, a przeciwprostokątna $CD$ ma długość $5$.\n\n---\n\nZ twierdzenia Pitagorasa $|AC|=\\sqrt{25-16}=3$.\n\n---\n\nZatem $\\operatorname{tg}\\alpha=\\frac{|AC|}{|AD|}=\\frac34$, czyli poprawna jest odpowiedź C."
   },
   {
    "id": "PP-2025-05-18.2-B",
@@ -2073,7 +2129,8 @@
     "Oblicz $|BC|$.",
     "$|BC|^2=8^2+3^2$."
    ],
-   "rozwiazanie": "$|BC|=\\sqrt{73}$, $\\sin\\beta=\\frac{3}{\\sqrt{73}}$."
+   "rozwiazanie": "$|BC|=\\sqrt{73}$, $\\sin\\beta=\\frac{3}{\\sqrt{73}}$.",
+   "opowiesc": "Mamy obliczyć sinus kąta $ABC$. Naprzeciw tego kąta leży przyprostokątna $AC$ o długości $3$, a przeciwprostokątną jest $BC$.\n\n---\n\nMamy $|BC|=\\sqrt{8^2+3^2}=\\sqrt{73}$.\n\n---\n\nZatem $\\sin\\beta=\\frac3{\\sqrt{73}}$, czyli poprawna jest odpowiedź A."
   },
   {
    "id": "PP-2025-05-19-B",
@@ -2107,7 +2164,8 @@
     "Kąt środkowy $AOB$ jest dwa razy większy od wpisanego.",
     "Trójkąt $AOB$ jest równoramienny."
    ],
-   "rozwiazanie": "$|\\angle AOB|=130^\\circ$, $|\\angle ABO|=25^\\circ$."
+   "rozwiazanie": "$|\\angle AOB|=130^\\circ$, $|\\angle ABO|=25^\\circ$.",
+   "opowiesc": "Mamy obliczyć kąt $ABO$. Kąt środkowy $AOB$ jest dwa razy większy od kąta wpisanego $ACB$, a trójkąt $AOB$ jest równoramienny.\n\n---\n\nMamy $|\\sphericalangle AOB|=130^\\circ$, więc na dwa równe kąty przy podstawie zostaje $50^\\circ$.\n\n---\n\nKąt $ABO$ ma $25^\\circ$, czyli poprawna jest odpowiedź B."
   },
   {
    "id": "PP-2025-05-20-B",
@@ -2141,7 +2199,8 @@
     "Odpowiedniość: $A\\to B$, $B\\to D$, $C\\to A$.",
     "$\\frac{|BD|}{|AB|}=\\frac{|AB|}{|AC|}$."
    ],
-   "rozwiazanie": "$|BD|=\\frac{16}{5}=3{,}2$."
+   "rozwiazanie": "$|BD|=\\frac{16}{5}=3{,}2$.",
+   "opowiesc": "Mamy obliczyć długość $BD$, wiedząc, że trójkąty $ABC$ i $BDA$ są podobne w tej kolejności wierzchołków. Odpowiadają sobie boki $AB$ i $BD$ oraz $CA$ i $AB$.\n\n---\n\nZatem\n$$|BD|=\\frac{|AB|^2}{|CA|}=\\frac{16}5=3{,}2.$$\n\n---\n\nPoprawna jest odpowiedź B."
   },
   {
    "id": "PP-2025-05-21-B",
@@ -2173,7 +2232,8 @@
     "Trzeci bok – twierdzenie cosinusów.",
     "Pole: $\\frac12\\cdot8\\cdot10\\cdot\\sin60^\\circ$."
    ],
-   "rozwiazanie": "$|AC|^2=64+100-80=84$; najdłuższy bok $10$: $100\\lt 148$ – ostrokątny; $P=20\\sqrt3$."
+   "rozwiazanie": "$|AC|^2=64+100-80=84$; najdłuższy bok $10$: $100\\lt 148$ – ostrokątny; $P=20\\sqrt3$.",
+   "opowiesc": "Mamy ocenić, czy trójkąt jest rozwartokątny, i sprawdzić jego pole. Trzeci bok obliczymy z twierdzenia cosinusów, a rodzaj trójkąta rozpoznamy, porównując kwadrat najdłuższego boku z sumą kwadratów pozostałych.\n\n---\n\nMamy\n$$\\begin{aligned}|AC|^2&=64+100-2\\cdot8\\cdot10\\cdot\\frac12\\\\&=84.\\end{aligned}$$\nNajdłuższy jest bok $BC$, a $10^2=100$ jest mniejsze od $64+84=148$. Kąt naprzeciw najdłuższego boku jest więc ostry i trójkąt jest ostrokątny. Pierwsze stwierdzenie jest fałszywe.\n\n---\n\nPole jest równe $\\frac12\\cdot8\\cdot10\\cdot\\sin60^\\circ=20\\sqrt3$, więc drugie stwierdzenie jest prawdziwe."
   },
   {
    "id": "PP-2025-05-22-B",
@@ -2207,7 +2267,8 @@
     "$S$ jest środkiem przekątnej.",
     "$|AS|=\\sqrt{36+64}$."
    ],
-   "rozwiazanie": "$|AS|=10$, przekątna $20$."
+   "rozwiazanie": "$|AS|=10$, przekątna $20$.",
+   "opowiesc": "Mamy obliczyć przekątną kwadratu, znając wierzchołek $A$ i środek $S$. Odcinek $AS$ to połowa przekątnej.\n\n---\n\nMamy $|AS|=\\sqrt{6^2+(-8)^2}=10$.\n\n---\n\nPrzekątna ma długość $20$, czyli poprawna jest odpowiedź C."
   },
   {
    "id": "PP-2025-05-23-B",
@@ -2240,7 +2301,8 @@
     "Równe współczynniki kierunkowe.",
     "$m+3=2$."
    ],
-   "rozwiazanie": "$m=-1$."
+   "rozwiazanie": "$m=-1$.",
+   "opowiesc": "Mamy znaleźć $m$, dla którego proste $k$ i $l$ są równoległe. Współczynniki kierunkowe muszą być równe.\n\n---\n\nWarunek $m+3=2$ daje $m=-1$.\n\n---\n\nDla $m=-1$ proste mają równania $y=2x-1$ i $y=2x-5$, więc są równoległe i różne. Poprawna jest odpowiedź B."
   },
   {
    "id": "PP-2025-05-24-B",
@@ -2274,7 +2336,8 @@
     "$r=|SP|$.",
     "Po prawej stronie $r^2$."
    ],
-   "rozwiazanie": "$r^2=9+1=10$."
+   "rozwiazanie": "$r^2=9+1=10$.",
+   "opowiesc": "Mamy wskazać równanie okręgu o środku $S=(-3,1)$, przechodzącego przez początek układu współrzędnych.\n\n---\n\nKwadrat promienia to $r^2=(-3)^2+1^2=10$.\n\n---\n\nOkrąg ma równanie $(x+3)^2+(y-1)^2=10$, czyli poprawna jest odpowiedź B."
   },
   {
    "id": "PP-2025-05-25-B",
@@ -2313,7 +2376,8 @@
     "Połowa kąta rozwarcia to $30^\\circ$.",
     "$r=6\\sin30^\\circ$, $H=6\\cos30^\\circ$."
    ],
-   "rozwiazanie": "$r=3$, $H=3\\sqrt3$, $V=\\frac13\\pi\\cdot9\\cdot3\\sqrt3=9\\sqrt3\\pi$."
+   "rozwiazanie": "$r=3$, $H=3\\sqrt3$, $V=\\frac13\\pi\\cdot9\\cdot3\\sqrt3=9\\sqrt3\\pi$.",
+   "opowiesc": "Mamy obliczyć objętość stożka o tworzącej $6$ i kącie rozwarcia $60^\\circ$. Przekrój osiowy jest trójkątem równoramiennym o kącie $60^\\circ$ przy wierzchołku, a więc trójkątem równobocznym o boku $6$.\n\n---\n\nŚrednica podstawy jest równa $6$, więc $r=3$. Wysokość stożka to wysokość trójkąta równobocznego o boku $6$: $H=\\frac{6\\sqrt3}2=3\\sqrt3$.\n\n---\n\nObjętość jest równa\n$$V=\\frac13\\pi\\cdot9\\cdot3\\sqrt3=9\\sqrt3\\,\\pi.$$"
   },
   {
    "id": "PP-2025-05-26-B",
@@ -2346,7 +2410,8 @@
     "$a=\\sqrt[3]{512}$.",
     "$d=a\\sqrt3$."
    ],
-   "rozwiazanie": "$a=8$, $d=8\\sqrt3$."
+   "rozwiazanie": "$a=8$, $d=8\\sqrt3$.",
+   "opowiesc": "Mamy obliczyć przekątną sześcianu o objętości $512$.\n\n---\n\nZ równości $a^3=512$ mamy $a=8$.\n\n---\n\nPrzekątna ma długość $8\\sqrt3$, czyli poprawna jest odpowiedź A."
   },
   {
    "id": "PP-2025-05-27-B",
@@ -2379,7 +2444,8 @@
     "Ostatnia cyfra to $0$ albo $5$.",
     "Rozpatrz oba przypadki: zero na końcu albo zero w środku."
    ],
-   "rozwiazanie": "Końcówka $0$: $9\\cdot9=81$; końcówka $5$ i zero w środku: $9$; razem $90$."
+   "rozwiazanie": "Końcówka $0$: $9\\cdot9=81$; końcówka $5$ i zero w środku: $9$; razem $90$.",
+   "opowiesc": "Mamy policzyć liczby trzycyfrowe podzielne przez $5$, w których zero występuje dokładnie raz. Liczba podzielna przez $5$ kończy się cyfrą $0$ albo $5$. Rozpatrzymy oba przypadki osobno.\n\n---\n\nJeżeli liczba kończy się zerem, to jest to jej jedyne zero, więc cyfra dziesiątek musi być różna od zera. Cyfrę setek i cyfrę dziesiątek wybieramy spośród $1$–$9$, co daje $9\\cdot9=81$ liczb.\n\n---\n\nJeżeli liczba kończy się piątką, to zero musi stać w środku, bo na początku stać nie może. Cyfrę setek wybieramy na $9$ sposobów, co daje $9$ liczb.\n\n---\n\nRazem jest $81+9=90$ liczb, czyli poprawna jest odpowiedź B."
   },
   {
    "id": "PP-2025-05-28-B",
@@ -2412,7 +2478,8 @@
     "Wszystkich wyników jest $36$.",
     "Wypisz pary o sumie $10$."
    ],
-   "rozwiazanie": "$(4,6),(5,5),(6,4)$: $P=\\frac3{36}$."
+   "rozwiazanie": "$(4,6),(5,5),(6,4)$: $P=\\frac3{36}$.",
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że suma oczek w dwóch rzutach kostką będzie równa $10$. Wszystkich wyników jest $36$.\n\n---\n\nSumę $10$ dają wyniki $(4,6)$, $(5,5)$ i $(6,4)$.\n\n---\n\nPrawdopodobieństwo jest równe $\\frac3{36}$, czyli poprawna jest odpowiedź B."
   },
   {
    "id": "PP-2025-05-29-B",
@@ -2442,7 +2509,8 @@
     "Suma sześciu liczb to $6\\cdot5$.",
     "$20+x+y=30$."
    ],
-   "rozwiazanie": "$x+y=10$."
+   "rozwiazanie": "$x+y=10$.",
+   "opowiesc": "Mamy obliczyć sumę $x+y$, wiedząc, że średnia sześciu liczb jest równa $5$.\n\n---\n\nSuma sześciu liczb jest równa $30$, a suma liczb $2$, $4$, $6$, $8$ wynosi $20$.\n\n---\n\nZatem $x+y=10$, czyli poprawna jest odpowiedź C."
   },
   {
    "id": "PP-2025-05-30-B",
@@ -2501,7 +2569,8 @@
     "Mediana to średnia $10.$ i $11.$ oceny po uporządkowaniu.",
     "Dominanta – najczęstsza ocena."
    ],
-   "rozwiazanie": "Skumulowane: $2,5,10,14,18,20$; $10.$ ocena $=3$, $11.$ $=4$; mediana $3{,}5$; dominanta $3$."
+   "rozwiazanie": "Skumulowane: $2,5,10,14,18,20$; $10.$ ocena $=3$, $11.$ $=4$; mediana $3{,}5$; dominanta $3$.",
+   "opowiesc": "Mamy odczytać z diagramu medianę i dominantę ocen $20$ uczniów.\n\n---\n\nMediana to średnia ocen na miejscach $10.$ i $11.$ Liczba uczniów narastająco wynosi $2$, $5$, $10$, $14$, $18$, $20$, więc na miejscu $10.$ jest ocena $3$, a na miejscu $11.$ ocena $4$. Mediana jest równa $3{,}5$.\n\n---\n\nNajwięcej uczniów, pięciu, dostało ocenę $3$, więc dominanta jest równa $3$."
   },
   {
    "id": "PP-2025-05-31-B",
@@ -2544,7 +2613,8 @@
     "$|BF|=10-x$.",
     "$P=2(3x+3(10-x)+x(10-x))$."
    ],
-   "rozwiazanie": "$P(x)=-2x^2+20x+60$, $x\\in(0,10)$; maksimum dla $x=5$."
+   "rozwiazanie": "$P(x)=-2x^2+20x+60$, $x\\in(0,10)$; maksimum dla $x=5$.",
+   "opowiesc": "Mamy wyrazić pole powierzchni całkowitej prostopadłościanu przez długość $x$ krawędzi $AB$, podać dziedzinę i znaleźć największe pole. Trzecią krawędź wyrazimy przez $x$ z warunku na sumę krawędzi wychodzących z $B$, a największą wartość funkcji kwadratowej znajdziemy w wierzchołku.\n\n---\n\nZ warunku $x+3+|BF|=13$ mamy $|BF|=10-x$. Obie krawędzie muszą być dodatnie, więc dziedziną jest przedział $(0,10)$.\n\n---\n\nPole jest sumą trzech par ścian:\n$$\\begin{aligned}P(x)&=2\\left[3x+x(10-x)+3(10-x)\\right]\\\\&=-2x^2+20x+60.\\end{aligned}$$\n\n---\n\nParabola ma ramiona skierowane w dół, więc największą wartość przyjmuje w wierzchołku $x_w=\\frac{-20}{-4}=5$, który należy do dziedziny.\n\n---\n\nPole jest największe dla $x=5$ i wynosi wtedy $110$. Przy $x$ bliskim końców dziedziny bryła spłaszcza się, a pole zbliża się do $60$."
   }
  ]
 }
