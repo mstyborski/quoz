@@ -97,6 +97,10 @@ section{scroll-margin-top:70px}
 .cecha .opis p{font-size:1.05rem}
 .cecha h3{font-size:clamp(1.4rem,3vw,1.75rem)}
 .cecha .opis .przyp{font-size:.95rem;color:var(--mut);border-left:3px solid var(--gold);padding-left:12px}
+.cecha .dlaczego{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--r);padding:22px 26px;box-shadow:var(--sh)}
+.cecha .dlaczego h4{font-family:var(--naglowek);font-size:1.2rem;margin:0 0 8px;color:var(--ink)}
+.cecha .dlaczego p{margin:0;font-size:1.05rem;line-height:1.65}
+@media (max-width:560px){.cecha .dlaczego{padding:18px 18px}}
 .para{display:flex;gap:16px;justify-content:center;align-items:flex-start}
 .para .tel{width:min(240px,42vw);padding:8px;border-radius:32px}
 .para .tel :is(img,video){border-radius:25px}
