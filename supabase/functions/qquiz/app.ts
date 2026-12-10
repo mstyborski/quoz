@@ -518,7 +518,7 @@ async function pinErr(x: X, given: unknown): Promise<O | null> {
 async function host(x: X, d: O) {
   const pe = await pinErr(x, d.pin); if (pe) return pe;
   const c = x.c, cmd = d.cmd, now = Date.now();
-  const ids0 = cmd === 'start' ? (await pick(x, 'g' + now)).map((q) => q.id) : [];
+  const picked = cmd === 'start' ? await pick(x, 'g' + now) : [], ids0 = picked.map((q) => q.id);
   let prevGame = '', prevN: number | '' = '';
   const r: O = await x.sql.begin(async (tx) => {
     await tx`insert into qquiz.kv (klucz, v) values ('stan', ${tx.json(x.k.stan)}) on conflict do nothing`;
@@ -530,6 +530,10 @@ async function host(x: X, d: O) {
     } else if (cmd === 'start') {
       if (!ids0.length) return { ok: 0, error: 'brak pytań' };
       st.ids = ids0; st.i = 0; st.phase = 'question'; st.startedAt = now; st.round = 1;
+      // migawka pytań do zakładki „Wyniki” (analiza pytań działa także po późniejszej zmianie treści)
+      const pyt = picked.map((q) => ({ id: q.id, q: q.q, o: q.o, kind: q.kind, c: q.c, val: q.val, tol: q.tol, cat: q.cat }));
+      await tx`insert into qquiz.gry (gra, quiz, pyt) values (${st.game}, ${c.title + (c.sub ? ' · ' + c.sub : '')}, ${tx.json(pyt)})
+        on conflict (gra) do update set pyt = excluded.pyt, quiz = excluded.quiz, czas = now()`;
     } else if (cmd === 'reveal') { if (st.phase === 'question' || st.phase === 'discuss') st.phase = 'reveal'; }
     else if (cmd === 'discuss') { if (st.phase === 'question' && (st.round || 1) === 1) st.phase = 'discuss'; }
     else if (cmd === 'revote') { if (st.phase === 'discuss') { st.phase = 'question'; st.round = 2; st.startedAt = now; } }
@@ -727,7 +731,7 @@ async function admLoad(x: X) {
     puse: (await ptopics(x, c.pset)).map((t) => t.row),
     game: { phase: st.phase, i: st.i, n: st.ids.length, active: gameActive(x.k) },
     use: (await pick(x, 'g' + Date.now())).map((q) => rowOf(rows, q.id)), random: c.random, title: c.title, sub: c.sub, swieta: x.k.swieta,
-    weakPin: c.pinLen < 8, imp: 1, gexp: 0,
+    weakPin: c.pinLen < 8, imp: 1, gexp: 0, wyn: 1,
   };
 }
 async function admSet(x: X, changes: O[]) {
@@ -881,6 +885,15 @@ async function admin(x: X, d: O): Promise<O> {
   if (op === 'traffic') return await traffic(x.sql, Number(d.days) || 90);
   if (op === 'phist') return { ok: 1, sessions: await pHistAll(x), title: x.c.title, gexp: 0 };
   if (op === 'pexport') return { ok: 0, error: 'Quiz działa na nowym serwerze: historię pobierzesz jako plik XLSX (przycisk „Pobierz XLSX”), który otworzysz także w Arkuszach Google.' };
+  if (op === 'wyniki') return await wyniki(x);
+  if (op === 'wynik') return await wynik(x, d);
+  if (op === 'wukryj') {
+    const rodzaj = d.rodzaj === 'wolne' ? 'wolne' : 'live', klucz = String(d.klucz || '').slice(0, 200);
+    if (!klucz) return { ok: 0, error: 'Brak gry do usunięcia.' };
+    if (rodzaj === 'live' && klucz === x.k.stan.game && gameActive(x.k)) return { ok: 0, error: 'Ta gra właśnie trwa. Usuniesz ją z panelu po wyniku końcowym.' };
+    await x.sql`insert into qquiz.ukryte (rodzaj, klucz) values (${rodzaj}, ${klucz}) on conflict (rodzaj, klucz) do update set czas = now()`;
+    return await wyniki(x);
+  }
   if (op === 'phname') {
     const name = String(d.name || '').replace(/\s+/g, ' ').trim().slice(0, 80);
     const r = await x.sql`update qquiz.historia_glos set nazwa = ${esc1(name)} where sesja = ${String(d.sid || '')}`;
@@ -932,6 +945,81 @@ async function admin(x: X, d: O): Promise<O> {
   const out: O = await admLoad(fresh);
   if (r.n !== undefined) out.n = r.n;
   return out;
+}
+
+// ---------- zakładka „Wyniki” w panelu ----------
+// Gry na żywo, sesje Wyzwania (dzień i nazwa quizu) i klasyfikacja Grand Prix. Dane uczestnika tylko za PIN-em panelu.
+// „Usuń z panelu” zapisuje grę w qquiz.ukryte: dane zostają w bazie i w raporcie do arkusza Google.
+async function wyniki(x: X) {
+  const sql = x.sql, hid: O = {};
+  (await sql`select rodzaj, klucz, czas from qquiz.ukryte`).forEach((r) => { hid[r.rodzaj + '|' + r.klucz] = new Date(r.czas).getTime(); });
+  const gry: O = {};
+  (await sql`select gra, quiz, jsonb_array_length(pyt) n from qquiz.gry`).forEach((r) => { gry[r.gra] = r; });
+  const hq: O = {};
+  (await sql`select gra, min(quiz) quiz, min(lpytan) lp from qquiz.historia group by gra`).forEach((r) => { hq[r.gra] = r; });
+  const live = (await sql`select gra, min(czas) od, max(czas) koniec, count(distinct gracz) graczy, count(*) filter (where i >= 0) odp, max(i) maxi
+      from qquiz.live group by gra order by min(czas) desc`)
+    .filter((r) => !hid['live|' + r.gra] && Number(r.odp) > 0)
+    .map((r) => ({ klucz: r.gra, czas: r.od, koniec: r.koniec, quiz: (gry[r.gra] || {}).quiz || (hq[r.gra] || {}).quiz || '', graczy: Number(r.graczy),
+      pytan: gry[r.gra] ? Number(gry[r.gra].n) : (Number((hq[r.gra] || {}).lp) || Number(r.maxi) + 1), biezaca: r.gra === x.k.stan.game, trwa: r.gra === x.k.stan.game && gameActive(x.k) }));
+  const by: O = {};
+  (await sql`select czas, pseudonim, quiz from qquiz.wolne order by id`).forEach((r) => {
+    // sesja Wyzwania ukryta do chwili usunięcia; późniejsze wyniki z tego dnia wracają na listę
+    const k = (r.quiz || '') + '|' + dayOf(new Date(r.czas)), h = hid['wolne|' + k]; if (h && new Date(r.czas).getTime() <= h) return;
+    const g = by[k] || (by[k] = { klucz: k, quiz: r.quiz || '', dzien: dayOf(new Date(r.czas)), czas: r.czas, ludzie: {}, prob: 0 });
+    g.ludzie[nkey(r.pseudonim)] = 1; g.prob++;
+  });
+  const wolne = Object.keys(by).map((k) => { const g = by[k]; return { klucz: g.klucz, quiz: g.quiz, dzien: g.dzien, czas: g.czas, graczy: Object.keys(g.ludzie).length, prob: g.prob }; })
+    .sort((a, b) => String(b.dzien).localeCompare(String(a.dzien)));
+  let gp: O | null = null;
+  const gr = await gpRanking(x);
+  if (gr.length || x.c.gp) gp = { nazwa: x.c.gpName, rund: gr.maxRound, best: x.c.gpBest, rank: gr.map((p, i) => ({ miejsce: i + 1, name: p.name, total: p.total, rounds: p.rounds, per: p.per })) };
+  return { ok: 1, live, wolne, gp };
+}
+async function wynik(x: X, d: O) {
+  const sql = x.sql;
+  if (d.rodzaj === 'wolne') {
+    const k = String(d.klucz || ''), cut = k.lastIndexOf('|'), quiz = k.slice(0, cut), dzien = k.slice(cut + 1);
+    const rows0 = (await sql`select id, czas, pseudonim, pkt, dobre, uid, proba from qquiz.wolne where quiz = ${quiz} order by id`);
+    const [uk] = await sql`select czas from qquiz.ukryte where rodzaj = 'wolne' and klucz = ${k}`, cut0 = uk ? new Date(uk.czas).getTime() : 0;
+    const rows = rows0.filter((r) => dayOf(new Date(r.czas)) === dzien && new Date(r.czas).getTime() > cut0);
+    const by: O = {};
+    rows.forEach((r) => {
+      const key = nkey(r.pseudonim), att = String(r.proba || ('w' + r.id));
+      const p = by[key] || (by[key] = { name: String(r.pseudonim), dane: '', att: {}, order: [] });
+      if (r.uid) p.dane = String(r.uid);
+      if (!p.att[att]) { p.att[att] = { pts: Number(r.pkt) || 0, good: Number(r.dobre) || 0, czas: r.czas }; p.order.push(att); }
+      else if ((Number(r.pkt) || 0) >= p.att[att].pts) p.att[att] = { pts: Number(r.pkt) || 0, good: Number(r.dobre) || 0, czas: r.czas };
+    });
+    const rank = Object.keys(by).map((kk) => {
+      const p = by[kk], first = p.att[p.order[0]]; let best = first;
+      p.order.forEach((a: string) => { if (p.att[a].pts > best.pts) best = p.att[a]; });
+      return { name: p.name, dane: p.dane, pts: best.pts, good: best.good, first: first.pts, tries: p.order.length };
+    }).sort((a, b) => b.pts - a.pts).map((r, i) => ({ miejsce: i + 1, ...r }));
+    return { ok: 1, rodzaj: 'wolne', klucz: k, quiz, dzien, rank };
+  }
+  const game = String(d.klucz || '');
+  const raw = await liveRaw(sql, game);
+  if (!raw.length) return { ok: 0, error: 'Tej gry nie ma w bazie.' };
+  const [g] = await sql`select quiz, pyt from qquiz.gry where gra = ${game}`;
+  const uids = await uidMap(sql, game);
+  const rank = liveScores(raw, x.c.streak).map((p, i) => ({ miejsce: i + 1, name: p.name, dane: uids[nkey(p.name)] || '', team: p.team, pts: p.pts, good: p.good }));
+  const pyt: O[] = g ? g.pyt : [];
+  const per: O = {};
+  liveRows(raw).forEach((r) => {
+    const i = Number(r[3]); if (i < 0) return;
+    const s = per[i] || (per[i] = { i, n: 0, ok: 0, ms: 0, dist: {} as O, vals: [] as number[] });
+    s.n++; s.ok += Number(r[5]) ? 1 : 0; s.ms += Number(r[7]) || 0;
+    const w = r[4] === null || r[4] === '' ? NaN : Number(r[4]); if (isFinite(w)) { s.dist[String(w)] = (s.dist[String(w)] || 0) + 1; s.vals.push(w); }
+  });
+  const nq = Math.max(pyt.length, ...Object.keys(per).map((k) => Number(k) + 1), 0);
+  const pytania = [] as O[];
+  for (let i = 0; i < nq; i++) {
+    const s = per[i] || { n: 0, ok: 0, ms: 0, dist: {}, vals: [] }, q = pyt[i] || null;
+    pytania.push({ i, q: q ? q.q : '', o: q ? q.o : [], kind: q ? q.kind : '', c: q ? q.c : null, val: q ? q.val : null, tol: q ? q.tol : null,
+      n: s.n, ok: s.ok, ms: s.n ? Math.round(s.ms / s.n) : 0, dist: q && q.kind === 'num' ? null : s.dist, vals: q && q.kind === 'num' ? s.vals : null });
+  }
+  return { ok: 1, rodzaj: 'live', klucz: game, quiz: g ? g.quiz : '', czas: raw[0][0], graczy: rank.length, rank, pytania, trwa: game === x.k.stan.game && gameActive(x.k) };
 }
 
 // ---------- licznik wejść QUOZ ----------
