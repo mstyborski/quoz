@@ -126,10 +126,13 @@ with sync_playwright() as p:
     check("lista sesji: zakończona, liczba pytań", "zakończona" in host.inner_text(".slist") and "pyta" in host.inner_text(".slist"))
     shot(host, "sesje")
     # eksport: arkusz Google (mock) i plik XLSX
-    host.click("#gall"); host.wait_for_selector("#gov")
-    cr = api("/__created"); sh = cr[-1]["sheets"] if cr else {}
-    check("eksport do arkusza Google: Pytania (bez wycofanych) i Sesje", "Pytania" in sh and len(sh["Pytania"]) == 4 and sh["Pytania"][1][4] == 2 and len(sh["Sesje"]) == 2)
-    host.click("#gcl")
+    if os.environ.get("QQ_DENO"):   # serwer w bazie: bez eksportu do arkusza Google (tylko XLSX)
+        check("serwer w bazie: brak przycisku eksportu do arkusza Google", host.locator("#gall").count() == 0 and host.locator("#xall").count() == 1)
+    else:
+        host.click("#gall"); host.wait_for_selector("#gov")
+        cr = api("/__created"); sh = cr[-1]["sheets"] if cr else {}
+        check("eksport do arkusza Google: Pytania (bez wycofanych) i Sesje", "Pytania" in sh and len(sh["Pytania"]) == 4 and sh["Pytania"][1][4] == 2 and len(sh["Sesje"]) == 2)
+        host.click("#gcl")
     if XLSXJS:
         with host.expect_download() as dl: host.click('[data-xl="%s"]' % code)
         f = dl.value; f.save_as("/tmp/pyt.xlsx")

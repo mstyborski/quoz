@@ -46,6 +46,7 @@ class Sheet {
   insertRowsAfter(r, n) { this.d.splice(r, 0, ...Array.from({ length: n }, () => [])); return this; }
   insertRowAfter(r) { this.d.splice(r, 0, []); return this; }
   setFrozenRows() { return this; }
+  clear() { this.d = []; return this; }
   setName(n) { this.name = n; return this; }
   copyTo(ss) { let n = this.name + ' (kopia)'; while (ss.sheets[n]) n += '+'; return (ss.sheets[n] = new Sheet(ss, n, JSON.parse(JSON.stringify(this.d)))); }
   setColumnWidth() { return this; }

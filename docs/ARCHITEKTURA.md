@@ -145,6 +145,20 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   przez `gparch` i `release`. Operacje arkusza wymagają sekretu `QQUIZ_TOKEN`. Eksport historii głosowań do nowego
   arkusza Google zastępuje plik XLSX (`gexp: 0` w odpowiedzi).
 
+- **Q Impo, Q Pytania, Q Fiszki** (`supabase/functions/qimpo/`, `qpytania/`, `qfiszki/`, schematy o tych samych nazwach,
+  migracja `20261210150000`, wspólne części w `supabase/functions/_shared/modul.ts`). Adresy `…/functions/v1/<funkcja>`
+  w `QUOZ_API.impo`, `.pytania`, `.fiszki` po przeniesieniu danych przez właściciela. Ustawienia z karty Sterowanie leżą
+  w `<schemat>.kv` (`ustawienia`: etykieta → wartość, `pin`: skrót PBKDF2); menu „QUOZ” w `<moduł>/apps_script.gs` (od v2.0)
+  jednorazowo przenosi dane (`import`, także z edytora: `quozPolaczZEdytora`, `quozPrzeniesZEdytora`), co minutę publikuje
+  zmienione wiersze Sterowania (`publish`; w Fiszkach także całą kartę Karty) i co 5 minut pobiera raport (`report`).
+  Sekrety: `QIMPO_TOKEN`, `QPYTANIA_TOKEN`, `QFISZKI_TOKEN`. Q Impo: pokój gry to jeden wiersz `qimpo.gry` z całym stanem
+  w JSON pod blokadą wiersza; hasła redaguje się w panelu (`#admin`), arkusz dostaje karty Hasła i Historia rund.
+  Q Pytania: każda zmiana blokuje wiersz sesji i podnosi jej wersję, odpytywanie z `v` kosztuje jedno małe zapytanie;
+  autor i głosujący to skróty urządzeń jak w arkuszu; eksport do nowego arkusza Google zastępuje plik XLSX (lista sesji
+  zwraca `gexp: 0`). Q Fiszki: karty redaguje się w arkuszu, grupy i dostęp w panelu; dawne skróty PIN-ów uczestników
+  działają do pierwszego logowania, potem zastępuje je PBKDF2; import z quizu czyta `qquiz.pytania`, a karty dodane
+  importem dopisują się w arkuszu przy raporcie (publikacja z arkusza ich nie usuwa, bo arkusz ma je już u siebie).
+
 ## 5. Model bezpieczeństwa
 
 Strony są publiczne, a wszystkie decyzje zapadają na serwerze. Zasady obowiązujące przy każdej zmianie:

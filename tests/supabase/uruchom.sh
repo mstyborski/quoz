@@ -3,6 +3,7 @@
 # serwer tests/supabase/serwer.ts (Deno) i ten sam test e2e co dla Apps Script.
 # Użycie: bash tests/supabase/uruchom.sh            (zakłada bazę, uruchamia serwer i tests/e2e_matura.py)
 #         bash tests/supabase/uruchom.sh qtest      (Q Test: e2e_test.py i 65 osób naraz; „qtest serwer” – sam serwer)
+#         bash tests/supabase/uruchom.sh moduly     (Q Impo, Q Pytania, Q Fiszki: e2e, arkusz ↔ baza, obciążenie; „moduly serwer” – same serwery)
 #         bash tests/supabase/uruchom.sh qquiz      (Q Quiz: testy e2e Quizu i Głosowań, 65 graczy, arkusz; „qquiz serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh serwer     (tylko baza i serwer na porcie 8794, do ręcznego oglądania)
 # Wymagania: Postgres 16 (initdb, pg_ctl), Deno (np. npm i -g deno), Python 3 z Playwright.
@@ -45,6 +46,26 @@ if [[ "${1:-}" == qquiz ]]; then   # Q Quiz (v2): serwer na porcie 8796 i testy 
   python3 tests/e2e_security.py http://localhost:8796 http://localhost:$PORT || FAIL=1
   node tests/supabase/obciazenie_qquiz.js http://localhost:8796 || FAIL=1
   node tests/supabase/qquiz_arkusz_test.js http://localhost:8796 || FAIL=1
+  exit $FAIL
+fi
+if [[ "${1:-}" == moduly ]]; then   # Q Impo, Q Pytania, Q Fiszki: serwery na portach 8797–8799, testy e2e i arkusz ↔ baza
+  PIDS=()
+  for m in impo:8797 pytania:8798 fiszki:8799; do
+    "$DENO" run --allow-net --allow-read --allow-env tests/supabase/serwer_moduly.ts ${m%:*} ${m#*:} > /tmp/quoz_${m%:*}.log 2>&1 &
+    PIDS+=($!)
+  done
+  trap 'kill ${PIDS[*]} 2>/dev/null' EXIT
+  for p in 8797 8798 8799; do
+    for i in $(seq 1 60); do curl -sf "http://localhost:$p/exec?action=config" >/dev/null && break; sleep 1; done
+    curl -sf "http://localhost:$p/exec?action=config" >/dev/null || { cat /tmp/quoz_*.log; exit 1; }
+  done
+  if [[ "${2:-}" == serwer ]]; then echo "Serwery: http://localhost:8797/impo/ :8798/pytania/ :8799/fiszki/  (Ctrl+C kończy)"; wait; exit; fi
+  export QQ_DENO=1; FAIL=0
+  echo "== e2e_impo"; python3 tests/e2e_impo.py http://localhost:8797 || FAIL=1
+  echo "== e2e_pytania"; XLSXJS=vendor/xlsx.full.min.js python3 tests/e2e_pytania.py http://localhost:8798 || FAIL=1
+  echo "== e2e_fiszki"; KATEX=vendor/katex python3 tests/e2e_fiszki.py http://localhost:8799 || FAIL=1
+  node tests/supabase/moduly_arkusz_test.js || FAIL=1
+  node tests/supabase/obciazenie_moduly.js || FAIL=1
   exit $FAIL
 fi
 if [[ "${1:-}" == qtest ]]; then   # Q Test: serwer na porcie 8795, e2e_test.py i symulacja 65 osób naraz

@@ -30,6 +30,17 @@ QQ_TESTY="e2e_live e2e_admin" bash tests/supabase/uruchom.sh qquiz   # tylko wyb
 bash tests/supabase/uruchom.sh qquiz serwer   # tylko baza i serwer: http://localhost:8796/v2/
 ```
 
+Q Impo, Q Pytania i Q Fiszki na serwerach Supabase (`supabase/functions/qimpo`, `qpytania`, `qfiszki`): te same testy
+e2e co na mocku (serwer `tests/supabase/serwer_moduly.ts`, porty 8797–8799, `/__sheet` zwraca karty z raportu,
+`/__wipe` pozwala przenieść dane jeszcze raz), współpraca z arkuszem (`moduly_arkusz_test.js`: prawdziwy Apps Script
+na mocku przenosi dane z edytora, publikuje Sterowanie i Karty, pobiera raport) i obciążenie (`obciazenie_moduly.js`:
+40 graczy Impo, 65 osób w sesji pytań, 65 uczestników fiszek naraz).
+
+```
+bash tests/supabase/uruchom.sh moduly          # e2e_impo, e2e_pytania, e2e_fiszki, arkusz ↔ baza, obciążenie
+bash tests/supabase/uruchom.sh moduly serwer   # tylko baza i serwery: http://localhost:8797/impo/ :8798/pytania/ :8799/fiszki/
+```
+
 ## Q Impo
 
 ```
