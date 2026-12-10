@@ -27,7 +27,9 @@ Adresy: `test/` (uczestnik: numer albumu, imię i nazwisko, ewentualnie kod dost
 
 ## Arkusz
 
-**Sterowanie**: nazwa i podtytuł testu, PIN, paleta, okno startu (od–do; puste = test zamknięty), kod dostępu, lista uczestników (Dowolna / Wymagana), wynik po zakończeniu (Pokaż punkty / Nie pokazuj), losowa kolejność odpowiedzi, tolerancja domyślna odpowiedzi liczbowych, sesja (nadaje panel).
+**Sterowanie**: nazwa i podtytuł testu, PIN, paleta, okno startu (od–do; puste = test zamknięty), kod dostępu, lista uczestników (Dowolna / Wymagana), wynik po zakończeniu (Pokaż punkty / Nie pokazuj), losowa kolejność odpowiedzi, tolerancja domyślna odpowiedzi liczbowych, sesja (nadaje panel), kartka z obliczeniami (Tak / Nie: prośba o podpisaną kartkę w zasadach i na końcu), komunikat na koniec (puste: „Poprawne odpowiedzi omówimy po zakończeniu testu przez wszystkich.”). Menu „Uzupełnij Sterowanie i listy wyboru” (od v1.7) dopisuje brakujące pola, ustawia listy rozwijane w Sterowaniu i w kolumnach Rodzaj, Poprawna i Aktywne karty Pytania oraz objaśnienia w nagłówkach. „Sprawdź pytania” podaje numery wierszy pomijanych mimo treści.
+
+Po przeniesieniu do bazy menu „Q Test” zaczyna się od poleceń codziennych (sprawdzanie pytań, publikacja, wyniki, kopie). „Połączenie z bazą” z nowym skrótem w kopii skoroszytu zakłada nowy test i od razu proponuje przeniesienie.
 
 **Pytania**: Nr | Wersja | Rodzaj (A–D / Liczba) | Treść | A | B | C | D | Poprawna (A–D) | Pola liczbowe | Wartości | Tolerancja | Punkty | Czas (s) | Aktywne | Źródło.
 - Wzory: `$…$` w tekście, `$$…$$` jako wzór wyświetlany (KaTeX), także w odpowiedziach i etykietach pól.
@@ -52,7 +54,9 @@ Zmiany wysłane później niż 8 s po terminie nie są przyjmowane. Próbę porz
 
 ## Wiele testów i przedmiotów
 
-Kolejne kolokwium z tego samego przedmiotu: ten sam skoroszyt (zabezpieczyć kartę Wyniki, stare pytania Aktywne = NIE, „Nowy termin”). Nowy przedmiot: kopia skoroszytu z własnym wdrożeniem i wpis w `test/testy.js` (skrót, nazwa, adres /exec); link dla uczestników `test/?t=SKRÓT`, panel `test/?t=SKRÓT#host`. Link bez `?t=` prowadzi do testu domyślnego. Pełna instrukcja krok po kroku jest w panelu prowadzącego pod przyciskiem „Testy i nowy przedmiot”. Dane w przeglądarce (próba, PIN) są zapisywane osobno dla każdego testu.
+Kolejne kolokwium z tego samego przedmiotu: ten sam skoroszyt (zabezpieczyć kartę Wyniki, stare pytania Aktywne = NIE, „Nowy termin”). Nowy przedmiot: kopia skoroszytu, w niej „Połączenie z bazą” z adresem `…/functions/v1/qtest/<nowy skrót>` (arkusz zapyta, czy to nowy test, i przeniesie go do bazy) oraz wpis w `test/testy.js` (skrót, nazwa, adres); link dla uczestników `test/?t=SKRÓT`, panel `test/?t=SKRÓT#host`. Link bez `?t=` prowadzi do testu domyślnego. Pełna instrukcja krok po kroku jest w panelu prowadzącego w menu „Więcej → Testy i nowy przedmiot”. Dane w przeglądarce (próba, PIN) są zapisywane osobno dla każdego testu.
+
+„Podgląd testu” w panelu losuje zestaw pytań tak jak dla uczestnika (polecenie `preview`, bez kluczy) i pokazuje go w widoku telefonu; nic nie jest zapisywane, a próba nie powstaje. Panel pokazuje też, czy test zakończył uczestnik, czy upływ czasu (pole `why`).
 
 ## Duża grupa (wydajność)
 

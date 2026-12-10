@@ -13,7 +13,7 @@ const LAB = {
   title: 'Nazwa testu', sub: 'Podtytuł (np. przedmiot, termin)', pin: 'PIN prowadzącego', palette: 'Paleta kolorów',
   from: 'Test otwarty od', to: 'Test otwarty do', code: 'Kod dostępu (puste = bez kodu)', roster: 'Lista uczestników',
   score: 'Wynik po zakończeniu', shuffle: 'Losowa kolejność odpowiedzi A–D', tol: 'Tolerancja domyślna (odpowiedzi liczbowe)',
-  sess: 'Sesja (nadaje panel prowadzącego)',
+  sess: 'Sesja (nadaje panel prowadzącego)', paper: 'Kartka z obliczeniami', end: 'Komunikat na koniec',
 };
 export const PANEL = [LAB.from, LAB.to, LAB.code, LAB.sess];   // pola, które zmienia też panel prowadzącego
 const GRACE_MS = 8000;
@@ -66,6 +66,7 @@ function cfgOf(t: O) {
     from: t.od ? new Date(t.od) : null, to: t.do ? new Date(t.do) : null, code: String(t.kod || ''),
     roster: String(c[LAB.roster] || '').indexOf('Wymag') === 0, showScore: String(c[LAB.score] || '').indexOf('Nie') !== 0,
     shuffle: String(c[LAB.shuffle] || 'Tak') !== 'Nie', tol: isFinite(tol) && tol >= 0 ? tol : 0.0006, sess: String(t.sesja || 's1'),
+    paper: String(c[LAB.paper] || 'Tak') !== 'Nie', endMsg: clean(c[LAB.end], 400),
   };
 }
 type C = ReturnType<typeof cfgOf>;
@@ -263,7 +264,7 @@ async function hostState(sql: Sql, key: string) {
   if (list.some(expired)) list = await attempts(sql, key, c.sess);
   return { ok: 1, title: c.title, sub: c.sub, win: win(c), code: c.code, sess: c.sess, roster: c.roster, sum: summary(qs),
     list: list.map((a) => ({ alb: a.alb, name: a.name, i: a.pos.filter(answered).length, n: a.pos.length, pts: a.pts, max: a.max, lv: a.lv || 0,
-      lms: Math.round((a.lms || 0) / 1000), state: a.state, left: a.state === 'run' ? leftS(a) : 0, start: stamp(new Date(a.start)),
+      lms: Math.round((a.lms || 0) / 1000), state: a.state, why: a.why || '', left: a.state === 'run' ? leftS(a) : 0, start: stamp(new Date(a.start)),
       got: a.pos.map((p) => p.got === undefined ? null : p.got) })),
     from: c.from ? stamp(c.from) : '', to: c.to ? stamp(c.to) : '' };
 }
@@ -286,6 +287,15 @@ async function host(sql: Sql, t: O, d: O, c: C) {
   } else if (cmd === 'reset') {             // zezwól na ponowny start (bieżąca próba zostaje w raporcie jako anulowana)
     await sql`update qtest.proby set stan = 'void', koniec = coalesce(koniec, now()), zmiana = now()
       where test = ${key} and sesja = ${c.sess} and alb = ${akey(d.alb)} and stan <> 'void'`;
+  } else if (cmd === 'preview') {           // podgląd: losowanie jak przy starcie, bez zapisu próby (telefon i tak nie dostaje kluczy)
+    const qs: O[] = t.pytania || [], ps = positions(qs), id = newId(), rnd = rng(id); let total = 0;
+    if (!ps.length) return { ok: 0, error: 'noq' };
+    const pos = ps.map((vs) => {
+      const q = vs[Math.floor(rnd() * vs.length)]; total += q.time;
+      return { row: q.row, perm: q.kind === 'choice' ? (c.shuffle ? shuffled(q.o.length, rnd) : q.o.map((_: unknown, k: number) => k)) : [] };
+    });
+    const a = { id, sess: '', alb: '', name: '', tok: '', start: now, end: 0, total, pos, pts: 0, max: 0, lv: 0, lms: 0, state: 'run', why: '' } as A;
+    return { ok: 1, preview: runOut(a, byRow(qs)) };
   } else if (cmd !== 'state' && cmd !== 'results') return { ok: 0, error: 'cmd' };   // 'results': raport pobiera arkusz
   const st: O = await hostState(sql, key);
   if (cmd === 'results') st.msg = 'Arkusz pobiera wyniki z bazy co 5 minut. Od razu: w arkuszu menu Q Test → „QUOZ: pobierz wyniki teraz”.';
@@ -390,7 +400,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
       if (p.get('action') !== 'config') return json({ ok: 0, error: 'action' });
       const t = await loadTest(sql, key); if (!t) return json({ ok: 0, error: 'Nie ma takiego testu.' });
       const c = cfgOf(t), sm = summary(t.pytania || []);
-      return json({ ok: 1, title: c.title, sub: c.sub, palette: c.palette, win: win(c), needCode: !!c.code, roster: c.roster, n: sm.n, time: sm.time, max: sm.max });
+      return json({ ok: 1, title: c.title, sub: c.sub, palette: c.palette, win: win(c), needCode: !!c.code, roster: c.roster, n: sm.n, time: sm.time, max: sm.max, paper: c.paper, endMsg: c.endMsg });
     }
     const body = await req.text();
     const big = body.startsWith('{"type":"publish"') && body.length <= 20e6;   // przeniesienie całego arkusza może być duże

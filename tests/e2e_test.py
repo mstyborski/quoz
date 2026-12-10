@@ -154,6 +154,7 @@ try:
     ok(r['fin'] and r['late'] == 1 and r['fin']['answered'] == 1, 'po terminie (z zapasem 8 s): zmiany odrzucone, test zakończony z zapisanymi odpowiedziami')
     h = api({'type': 'host', 'pin': PIN, 'cmd': 'state'}, B2)
     ok({x['alb']: x for x in h['list']}['445']['state'] == 'done', 'panel kończy próby porzucone po terminie')
+    ok({x['alb']: x for x in h['list']}['445']['why'] == 'czas', 'panel: zakończenie z powodu czasu widoczne w stanie próby')
     A4 = [x for x in sheet('Próby', B2)[1:] if x[1] == a4][0]
     ok(A4[12] == 'koniec czasu', 'karta Próby: zakończenie z powodu czasu')
 finally:
@@ -235,6 +236,15 @@ with sync_playwright() as p:
     ok(code in hp.inner_text('#room') and 'Iga' not in hp.inner_text('#room'), 'ekran dla sali: kod bez nazwisk, z kodem QR')
     if SHOTS: hp.screenshot(path=os.path.join(SHOTS, 'test_6_rzutnik.png'))
     hp.keyboard.press('Escape'); ok(hp.locator('#room').count() == 0, 'ekran dla sali zamyka Esc')
+    pv = host('preview')
+    ok(pv['ok'] and len(pv['preview']['qs']) == 15 and all('c' not in q and 'vals' not in q for q in pv['preview']['qs']), 'podgląd: 15 pytań bez kluczy')
+    n0 = len(host('state')['list'])
+    hp.click('summary'); hp.click('#hpv'); hp.wait_for_selector('.opt')
+    ok('nie są zapisywane' in hp.inner_text('#sv'), 'podgląd w widoku uczestnika z informacją, że nic nie jest zapisywane')
+    hp.locator('.opt').nth(0).click(); hp.click('#fin'); hp.wait_for_selector('#hand'); hp.click('#hand'); hp.wait_for_selector('#pvb')
+    hp.click('#pvb'); hp.wait_for_selector('.stage')
+    ok(len(host('state')['list']) == n0, 'podgląd nie zakłada próby, powrót do panelu')
+    ok(cfg().get('paper') is True and 'endMsg' in cfg(), 'konfiguracja: kartka z obliczeniami i komunikat końcowy')
     p2 = b.new_page(viewport={'width': 390, 'height': 844}); p2.route('https://fonts.googleapis.com/**', lambda rt: rt.abort())
     p2.goto(BASE + '/test/?k=' + code.lower()); p2.wait_for_selector('#cd')
     ok(p2.input_value('#cd') == code and '?k=' not in p2.url, 'kod dostępu z linku wpisany w formularz i usunięty z adresu')

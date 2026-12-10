@@ -75,6 +75,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .lnk{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px 0}
 @media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.host .wrap{padding:20px 12px 80px}.code{font-size:48px}table{font-size:13px}}
 .skl{color:var(--accent);font-weight:600}
+body.demo .qn-bar,body.demo .qn-fab{display:none!important}
 .btn:disabled{opacity:1;background:var(--card);color:var(--muted);box-shadow:inset 0 0 0 1px var(--border)}
 .sub.tsub{margin-top:6px}
 /* Pytanie: zegar przy krawędzi ekranu, nawigator ze stanami, oznaczanie do powrotu */
@@ -166,7 +167,7 @@ function $(id){return document.getElementById(id)}
 function esc(s){return String(s===undefined||s===null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function math(el){if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}
 function show(h){app.innerHTML='<div class="wrap">'+h+'</div>';math(app);window.scrollTo(0,0)}
-function ls(k,v){k="qt_"+(TK?TK+"_":"")+k;try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return ""}}
+function ls(k,v){if(DEMO&&/^(run|pend|ci|flag)$/.test(k))return "";k="qt_"+(TK?TK+"_":"")+k;try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return ""}}
 function get(q){return fetch(SCRIPT_URL+"?"+q+"&t="+Date.now()).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
 function postJ(o){return fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
 function brand(sub,t){return'<div class="brand">'+TMARK+'<div><div class="bt">'+esc(t||QT)+'</div><small>'+esc(sub||"z platformy QUOZ")+'</small></div></div>'}
@@ -199,7 +200,7 @@ function startScreen(err){
   '<label class="lab" for="alb">Numer albumu</label><input class="in" id="alb" inputmode="numeric" autocomplete="off" maxlength="20" value="'+esc(ls("alb"))+'">'+
   (c.roster?'':'<label class="lab" for="nm">Imię i nazwisko</label><input class="in" id="nm" autocomplete="name" maxlength="60" value="'+esc(ls("nm"))+'">')+
   (c.needCode?'<label class="lab" for="cd">Kod dostępu (widać go na ekranie w sali)</label><input class="in" id="cd" autocomplete="off" maxlength="8" style="text-transform:uppercase;letter-spacing:.2em" value="'+esc(ls("kq"))+'">':'')+
-  '<div class="msg" style="margin-top:6px"><b>Zasady</b><ul><li>Odpowiedzi zapisują się na bieżąco. Do końca czasu można wracać do pytań i zmieniać odpowiedzi.</li><li>Zegar biegnie od startu, także przy zamkniętej stronie. Po upływie czasu test kończy się sam z zapisanymi odpowiedziami.</li><li>Wyjście ze strony (inna karta, inny program, wygaszony ekran) widzi prowadzący.</li><li>Obliczenia rób na kartce; podpisz ją i oddaj po teście.</li></ul></div>'+
+  '<div class="msg" style="margin-top:6px"><b>Zasady</b><ul><li>Odpowiedzi zapisują się na bieżąco. Do końca czasu można wracać do pytań i zmieniać odpowiedzi.</li><li>Zegar biegnie od startu, także przy zamkniętej stronie. Po upływie czasu test kończy się sam z zapisanymi odpowiedziami.</li><li>Wyjście ze strony (inna karta, inny program, wygaszony ekran) widzi prowadzący.</li>'+(c.paper===false?'':'<li>Obliczenia rób na kartce; podpisz ją i oddaj po teście.</li>')+'</ul></div>'+
   '<label class="chk"><input type="checkbox" id="ag"><span>Znam zasady. Test można rozpocząć tylko raz.</span></label>'+
   '<button class="btn wide" id="go" disabled>Rozpocznij test</button><div class="err" id="er">'+(err||"")+'</div>'+skinLink();
  show(h);
@@ -281,9 +282,9 @@ function review(){
 function go(k){if(k<0||k>=R.qs.length)return;CI=k;if(Object.keys(PEND).length){clearTimeout(flushT);flushT=setTimeout(flush,600)}draw()}
 function setAns(v){R.ans[CI]=isAns(v)?v:null;PEND[CI]=1;savePend();clearTimeout(flushT);flushT=setTimeout(flush,2000);svInfo()}
 function savePend(){var o={};for(var k in PEND)o[k]=R.ans[+k];ls("pend",JSON.stringify(o))}
-function svInfo(){var e=$("sv");if(!e)return;var n=Object.keys(PEND).length;e.textContent=tries?"Brak połączenia, ponawiam zapis ("+tries+")…":n?"Zapisywanie…":"Wszystkie odpowiedzi zapisane."}
+function svInfo(){var e=$("sv");if(!e)return;if(DEMO){e.innerHTML='Podgląd: odpowiedzi nie są zapisywane. <button class="lnk" id="pvx">Wróć do panelu</button>';$("pvx").onclick=previewEnd;return}var n=Object.keys(PEND).length;e.textContent=tries?"Brak połączenia, ponawiam zapis ("+tries+")…":n?"Zapisywanie…":"Wszystkie odpowiedzi zapisane."}
 function flush(fin){
- clearTimeout(flushT);if(flushing){if(fin)finishing=true;return}
+ clearTimeout(flushT);if(DEMO){PEND={};svInfo();return}if(flushing){if(fin)finishing=true;return}
  var keys=Object.keys(PEND);if(!keys.length&&!fin)return;
  flushing=true;var items=keys.map(function(k){return{i:+k,ans:R.ans[+k]}});
  postJ({type:"save",att:ATT,tok:TOK,items:items,finish:fin?1:0,lv:LV,lms:LMS}).then(function(r){if(!r.ok&&r.busy)throw new Error("busy");flushing=false;tries=0;
@@ -294,12 +295,12 @@ function flush(fin){
   svInfo();if(finishing)flush(true);else if(Object.keys(PEND).length)flushT=setTimeout(flush,1200)})
  .catch(function(){flushing=false;tries++;svInfo();flushT=setTimeout(function(){flush(fin||finishing)},Math.min(1500*Math.pow(1.6,tries-1),12000)*(0.7+Math.random()*0.6))});
 }
-function doFinish(auto){finishing=true;Array.prototype.forEach.call(document.querySelectorAll("button,input"),function(x){x.disabled=true});var e=$("sv");if(e)e.textContent=auto?"Koniec czasu, zapisuję test…":"Kończę test…";flush(true)}
+function doFinish(auto){if(DEMO){clearInterval(tmr);show(brand("Podgląd testu")+'<h1 class="big">Koniec podglądu</h1><div class="msg">'+(auto?'Czas podglądu minął. ':'')+'W prawdziwym teście tu uczestnik zobaczyłby potwierdzenie zakończenia. Podgląd niczego nie zapisał.</div><p><button class="btn" id="pvb">Wróć do panelu</button></p>');$("pvb").onclick=previewEnd;return}finishing=true;Array.prototype.forEach.call(document.querySelectorAll("button,input"),function(x){x.disabled=true});var e=$("sv");if(e)e.textContent=auto?"Koniec czasu, zapisuję test…":"Kończę test…";flush(true)}
 function forget(){ATT="";ls("att",null);ls("pend",null);ls("ci",null);ls("run",null);ls("flag",null);PEND={};FLAG={};REV=false}
 function finish(f){
  leaveWatch(false);clearInterval(tmr);forget();
  show(brand(CFG&&CFG.sub)+'<h1 class="big">Test zakończony</h1>'+(f.pts!==undefined?'<div class="facts" style="grid-template-columns:1fr"><div><b>'+String(f.pts).replace(".",",")+' / '+String(f.max).replace(".",",")+'</b>punktów</div></div>':'')+
-  '<div class="msg">Zapisano odpowiedzi na '+f.answered+' z '+f.n+' pytań. Oddaj podpisaną kartkę z obliczeniami. Poprawne odpowiedzi omówimy po zakończeniu testu przez wszystkich.</div>');
+  '<div class="msg">Zapisano odpowiedzi na '+f.answered+' z '+f.n+' pytań.'+(CFG&&CFG.paper===false?'':' Oddaj podpisaną kartkę z obliczeniami.')+' '+esc((CFG&&CFG.endMsg)||"Poprawne odpowiedzi omówimy po zakończeniu testu przez wszystkich.")+'</div>');
 }
 
 /* ===================== PROWADZĄCY (#host) ===================== */
@@ -308,26 +309,26 @@ var PIN=ls("pin"),HS=null,HJS="",showP=false,showT=false,htm=null,hbusy=false;
 function testsHelp(){
  var rows=[["",{n:"Test domyślny (link bez ?t=)"}]].concat(Object.keys(TREG).map(function(k){return[k,TREG[k]]}));
  var li=rows.map(function(r){var k=r[0];return'<tr><td><b>'+esc(r[1].n||k)+'</b>'+(k===TK?' <span class="pp">(ten panel)</span>':'')+'</td><td class="pp">'+esc(tlink(k))+'</td><td><a class="lnk" href="'+esc(tlink(k,1))+'">panel</a></td></tr>'}).join("");
+ var base=/\/functions\/v1\/qtest\/[a-z0-9]+$/.test(SCRIPT_URL)?SCRIPT_URL.replace(/[a-z0-9]+$/,""):"https://…supabase.co/functions/v1/qtest/";
  return '<div class="msg" style="margin-top:14px"><b>Testy</b><table style="margin-top:6px"><thead><tr><th>Test</th><th>Link dla uczestników</th><th></th></tr></thead><tbody>'+li+'</tbody></table>'+
  '<p style="margin:16px 0 6px"><b>Kolejne kolokwium z tego samego przedmiotu</b> (ten sam skoroszyt)</p><ol>'+
  '<li>Zabezpiecz wyniki: „Pobierz CSV” albo w arkuszu skopiuj kartę Wyniki (np. „Wyniki – kolokwium 1”); po nowym terminie zostanie nadpisana.</li>'+
- '<li>W karcie Pytania przy starych pytaniach wpisz NIE w kolumnie Aktywne, nowe dopisz poniżej.</li>'+
- '<li>Kliknij „Nowy termin”, zmień w Sterowaniu nazwę i podtytuł testu, potem „Sprawdź pytania” z menu Q Test.</li></ol>'+
+ '<li>W karcie Pytania przy starych pytaniach wpisz NIE w kolumnie Aktywne, nowe dopisz poniżej. Zmiany trafiają do testu same w ciągu minuty.</li>'+
+ '<li>W panelu wybierz „Więcej → Nowy termin”, w Sterowaniu zmień nazwę i podtytuł testu, potem w menu arkusza „Sprawdź pytania” i tutaj „Podgląd testu”.</li></ol>'+
  '<p style="margin:16px 0 6px"><b>Nowy przedmiot</b> (osobny skoroszyt, osobny link)</p><ol>'+
  '<li>Otwórz skoroszyt tego testu w Google i wybierz Plik → Utwórz kopię (np. „Q Test – Równania różniczkowe 2”). Kopia ma w sobie skrypt.</li>'+
  '<li>W kopii usuń wiersze pod nagłówkami w kartach Próby, Odpowiedzi i Wyniki (oraz Uczestnicy, jeśli grupa jest inna). W karcie Pytania wpisz nowe pytania.</li>'+
- '<li>W Sterowaniu ustaw nazwę, podtytuł, PIN (może być inny niż tu), paletę; „Test otwarty od/do” i kod dostępu zostaw puste, Sesja: s1.</li>'+
- '<li>Rozszerzenia → Apps Script → Wdróż → Nowe wdrożenie → Aplikacja internetowa; wykonuj jako: ja, dostęp: każdy. Zatwierdź uprawnienia i skopiuj adres kończący się na /exec.</li>'+
- '<li>Sprawdź strefę czasową: Plik → Ustawienia (Warszawa) oraz Apps Script → Ustawienia projektu.</li>'+
- '<li>W menu Q Test nowego arkusza: „Sprawdź pytania” i „Kopia zapasowa: włącz co tydzień” (harmonogram kopii nie przenosi się z kopią arkusza).</li>'+
- '<li>Dopisz test do rejestru: w repozytorium plik test/testy.js, wiersz w rodzaju <code>rr2: { n: \'Równania różniczkowe 2\', url: \'https://script.google.com/macros/s/…/exec\' },</code> (skrót: małe litery i cyfry). Możesz też przekazać skrót, nazwę i adres Claude\'owi.</li>'+
+ '<li>W Sterowaniu ustaw nazwę, podtytuł, PIN (co najmniej 8 cyfr, może być inny niż tu) i paletę; pola „Test otwarty od/do” i kod dostępu zostaw puste.</li>'+
+ '<li>Wymyśl skrót testu z małych liter i cyfr, np. <code>rr2</code>. W menu Q Test kopii wybierz „Połączenie z bazą” (albo „QUOZ: połącz z bazą”) i wpisz adres <code>'+esc(base)+'rr2</code>. Arkusz zapyta, czy to nowy test, a potem przeniesie go do bazy.</li>'+
+ '<li>W menu Q Test: „Uzupełnij Sterowanie i listy wyboru” oraz „Kopia zapasowa: włącz co tydzień” (harmonogram kopii nie przenosi się z kopią arkusza).</li>'+
+ '<li>Dopisz test do rejestru: w repozytorium plik test/testy.js, wiersz <code>rr2: { n: \'Równania różniczkowe 2\', url: \''+esc(base)+'rr2\' },</code>. Możesz też przekazać skrót i nazwę Claude\'owi.</li>'+
  '<li>Po minucie działa link dla uczestników …/quoz/test/?t=rr2, a panel …/quoz/test/?t=rr2#host. Profil wyglądu studentów działa we wszystkich testach jednakowo.</li></ol>'+
- '<p class="pp">Każdy skoroszyt ma swój PIN i swoje wyniki, więc dwa testy mogą trwać jednocześnie. Oba serwery działają jednak na tym samym koncie Google i dzielą limit 30 jednoczesnych wykonań, dlatego dwa duże kolokwia naraz mogą zwolnić.</p></div>'}
+ '<p class="pp">Każdy test ma swój PIN, swoje próby i swoje wyniki, więc kilka testów może trwać jednocześnie. Arkusz pobiera wyniki z bazy co 5 minut; od razu: menu Q Test → „Pobierz wyniki teraz”.</p></div>'}
 // odświeżanie panelu co 8 s (także po zalogowaniu PIN-em, bez przeładowania strony)
 function hostPoll(){clearInterval(htm);htm=setInterval(function(){if(!document.hidden)hcmd("state")},8000)}
 function hostLogin(err){document.body.className="host";show(brand("Panel prowadzącego")+'<h1 class="big">Panel prowadzącego</h1><label class="lab" for="pn">PIN</label><input class="in" id="pn" type="password" inputmode="numeric" style="max-width:240px"><br><button class="btn" id="pg">Wejdź</button><div class="err">'+(err||"")+'</div>');
  function go(){PIN=$("pn").value.trim();ls("pin",PIN);hcmd("state");hostPoll()}$("pg").onclick=go;$("pn").onkeydown=function(e){if(e.key==="Enter")go()};$("pn").focus()}
-function hcmd(cmd,extra){if(hbusy&&cmd==="state")return;hbusy=true;var o={type:"host",pin:PIN,cmd:cmd};for(var k in extra||{})o[k]=extra[k];
+function hcmd(cmd,extra){if(DEMO)return Promise.resolve();if(hbusy&&cmd==="state")return;hbusy=true;var o={type:"host",pin:PIN,cmd:cmd};for(var k in extra||{})o[k]=extra[k];
  return postJ(o).then(function(r){hbusy=false;if(!r.ok){clearInterval(htm);if(r.error==="pin"){ls("pin",null);hostLogin("Nieprawidłowy PIN (po 10 błędach panel blokuje się na 10 minut).")}return}
   // odświeżanie w tle: bez zmian danych nic nie przerysowujemy; przy zmianie zostaje miejsce na stronie, a pole w trakcie pisania nie traci fokusu
   var js=JSON.stringify(r);if(cmd==="state"&&HS&&js===HJS)return;var ae=document.activeElement;if(cmd==="state"&&HS&&ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=="checkbox"){HS=r;if(ae.id==="hq"){HJS=js;drawTable()}if(ROOM)roomDraw();return}HJS=js;HS=r;hostDraw(true)}).catch(function(){hbusy=false;var e=$("hnet");if(e)e.textContent="Brak połączenia z serwerem, ponawiam…"})}
@@ -347,7 +348,7 @@ function stageHtml(s){
   ctl='<button class="btn sm" id="hop">Otwórz teraz na</button>'+minIn+'<button class="btn sm ghost" id="hcl">Odwołaj</button><button class="btn sm ghost" id="hroom">Pokaż na rzutniku</button>';
  }else{
   st='<span class="bad">Start zamknięty</span><small>'+(L.some(function(a){return a.state==="run"})?'Trwające próby kończą się w swoim limicie czasu.':L.length?'Wszystkie próby są zakończone.':'Otwórz start, gdy sala jest gotowa. Kod i link pokażesz przyciskiem „Pokaż na rzutniku”.')+'</small>';
-  ctl='<button class="btn sm" id="hop">Otwórz start na</button>'+minIn+'<button class="btn sm ghost" id="hroom">Pokaż na rzutniku</button>';
+  ctl='<button class="btn sm" id="hop">Otwórz start na</button>'+minIn+'<button class="btn sm ghost" id="hroom">Pokaż na rzutniku</button><button class="btn sm ghost" id="hpv2">Podgląd testu</button>';
  }
  var cb='<div class="cbox"><span class="pp">KOD DOSTĘPU</span><div class="code" style="font-size:44px">'+(s.code?esc(s.code):'—')+'</div><div style="margin-top:4px">'+
   (s.code?'<button class="lnk" id="hcd">nowy kod</button> · <button class="lnk" id="hcx">bez kodu</button>':'<button class="lnk" id="hcd">włącz kod</button>')+'</div></div>';
@@ -357,7 +358,7 @@ function hostDraw(keep){
  var y=keep?window.scrollY:0;
  var s=HS,L=s.list,run=L.filter(function(a){return a.state==="run"}).length,done=L.filter(function(a){return a.state==="done"}).length,lv=L.filter(function(a){return a.lv>0}).length;
  var h=brand("Panel prowadzącego")+'<div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start"><div><h1 class="big">'+esc(s.title)+'</h1><p class="sub">'+esc(s.sub)+(s.sub?' · ':'')+s.sum.n+' pytań, '+minTxt(s.sum.time)+', '+s.sum.max+' pkt</p></div>'+
-  '<details class="more" id="hmore"><summary class="btn sm ghost">Więcej ▾</summary><div class="mbox"><button id="htst">'+(showT?'Ukryj instrukcję testów':'Testy i nowy przedmiot')+'</button><button id="hres">Wyniki w arkuszu Google</button><button class="dz" id="hnew">Nowy termin…</button></div></details></div>'+
+  '<details class="more" id="hmore"><summary class="btn sm ghost">Więcej ▾</summary><div class="mbox"><button id="htst">'+(showT?'Ukryj instrukcję testów':'Testy i nowy przedmiot')+'</button><button id="hpv">Podgląd testu na telefonie</button><button class="dz" id="hnew">Nowy termin…</button></div></details></div>'+
   (showT?testsHelp():'')+stageHtml(s)+
   '<div class="cards"><div>Rozpoczęło<b>'+L.length+'</b></div><div>W trakcie<b>'+run+'</b></div><div>Zakończyło<b>'+done+'</b></div><div>Wyszło ze strony<b>'+lv+'</b></div></div>'+
   '<div class="toolbar"><h2 style="font-size:20px;margin-right:8px">Uczestnicy</h2>'+
@@ -372,7 +373,7 @@ function hostDraw(keep){
  if($("hext"))$("hext").onclick=function(){hcmd("open",{min:Math.min(600,Math.max(1,minsLeft(HS.win))+5)})};
  if($("hroom"))$("hroom").onclick=function(){roomOpen()};
  $("hcd").onclick=function(){hcmd("code")};if($("hcx"))$("hcx").onclick=function(){hcmd("code",{off:1})};
- $("hres").onclick=function(){$("hmore").open=false;hcmd("results").then(function(){var e=$("hnet");if(e)e.textContent=(HS&&HS.msg)||"Karta Wyniki w arkuszu jest aktualna."})};
+ $("hpv").onclick=function(){$("hmore").open=false;preview()};if($("hpv2"))$("hpv2").onclick=preview;
  $("hcsv").onclick=csv;
  $("hnew").onclick=function(){$("hmore").open=false;if(confirm("Nowy termin: panel zaczyna od pustej listy prób, a start testu zostaje zamknięty. Dotychczasowe próby i odpowiedzi zostają w arkuszu (karty Próby i Odpowiedzi). Kontynuować?"))hcmd("session")};
  $("hsp").onchange=function(){showP=this.checked;hostDraw(true)};
@@ -380,7 +381,7 @@ function hostDraw(keep){
  Array.prototype.forEach.call(document.querySelectorAll("[data-f]"),function(b){b.onclick=function(){FILT=b.getAttribute("data-f");hostDraw(true)}});
  $("hq").oninput=function(){HQ=this.value;drawTable()};
 }
-function stTxt(a){return{run:'w trakcie',done:'<span class="ok">zakończony</span>','void':'anulowany'}[a.state]||esc(a.state)}
+function stTxt(a){return a.state==="done"?'<span class="ok">zakończony</span>'+(a.why==="czas"?'<div class="why">czas minął</div>':''):({run:'w trakcie','void':'anulowany'}[a.state]||esc(a.state))}
 function drawTable(){
  var L=HS.list,q=HQ.trim().toLowerCase(),cols=showP?7:6;
  var rows=L.filter(function(a){return(FILT==="all"||(FILT==="lv"?a.lv>0:a.state===FILT))&&(!q||String(a.name).toLowerCase().indexOf(q)>=0||String(a.alb).toLowerCase().indexOf(q)>=0)});
@@ -406,6 +407,12 @@ function anaHtml(s){
   h+='<div class="'+(p<40?'low':'')+'"><b>Pozycja '+(k+1)+'</b><div class="bar"><i style="width:'+p+'%"></i></div>z punktami: '+p+'%<br>średnio '+pnum(m)+' pkt</div>'}
  return'<h2 style="font-size:20px;margin-top:26px">Analiza pytań</h2><p class="pp" style="margin-top:4px">Zakończone próby: '+D.length+'. Numery pozycji odpowiadają kolumnie Nr w karcie Pytania; czerwony pasek oznacza pozycję, za którą punkty dostało mniej niż 40% osób.</p><div class="ana">'+h+'</div>';
 }
+// Podgląd testu: losowanie jak dla uczestnika, w tym samym widoku, bez zapisu próby i bez rejestrowania wyjść.
+var DEMO=false;
+function preview(){postJ({type:"host",pin:PIN,cmd:"preview"}).then(function(r){var e=$("hnet");if(!r.ok||!r.preview){if(e)e.textContent=r.error==="noq"?"Test nie ma jeszcze pytań.":"Nie udało się przygotować podglądu.";return}
+ DEMO=true;clearInterval(htm);document.body.className="demo";PEND={};tries=0;finishing=false;FLAG={};TW="";
+ var p=r.preview;p.end=Date.now()+p.total*1000;run(p);leaveWatch(false)}).catch(function(){var e=$("hnet");if(e)e.textContent="Brak połączenia z serwerem."})}
+function previewEnd(){DEMO=false;clearInterval(tmr);R=null;REV=false;FLAG={};PEND={};document.body.className="host";hcmd("state");hostPoll()}
 // Ekran dla sali: kod, krótki adres, kod QR z kodem w linku, stan startu i liczba osób. Bez nazwisk i numerów albumów.
 function roomLink(full){var c=HS&&HS.code,b=location.origin+location.pathname+(TK?"?t="+TK:"");return full&&c?b+(TK?"&":"?")+"k="+c:b}
 function roomOpen(){ROOM=true;if(!window.QRCode&&!$("qrjs")){var sc=document.createElement("script");sc.id="qrjs";sc.src="../vendor/qrcode.min.js";sc.onload=roomDraw;document.head.appendChild(sc)}

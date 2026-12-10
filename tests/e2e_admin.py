@@ -55,6 +55,14 @@ with sync_playwright() as p:
 
     # pytania
     pg.click(".atab[data-t=q]"); pg.wait_for_selector("#qlist")
+    # eksport pytań: CSV w układzie karty Pytania (A–O)
+    pg.click("#qexp"); pg.wait_for_selector("#xc")
+    with pg.expect_download() as dl: pg.click("#xc")
+    txt = open(dl.value.path(), encoding="utf-8-sig").read().splitlines()
+    check("eksport CSV: nagłówek i wszystkie pytania (%d wierszy)" % len(txt), txt[0].startswith("Kategoria;Pytanie;A;B;C;D;Poprawna") and len(txt) == 1 + len(qrows()) - 1)
+    pg.click("#qexp"); pg.wait_for_selector("#xx1")
+    with pg.expect_download() as dl: pg.click("#xx1")
+    check("eksport XLSX: plik pobrany", dl.value.suggested_filename.endswith(".xlsx"))
     pg.locator('.qrow[data-r="8"] .sw').click(); pg.wait_for_selector("text=Pytanie włączone")
     check("włączenie pytania (wiersz 8 = TAK)", qrows()[7][7] == "TAK")
     # edycja
