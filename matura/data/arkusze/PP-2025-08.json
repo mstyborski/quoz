@@ -39,7 +39,8 @@
     "$|\\sqrt5-3|=3-\\sqrt5$."
    ],
    "rozwiazanie": "$3-\\sqrt5+\\sqrt5-1=2$.",
-   "latwosc_est": 0.72
+   "latwosc_est": 0.72,
+   "opowiesc": "Mamy obliczyć sumę dwóch wartości bezwzględnych. Wartość bezwzględna liczby dodatniej jest tą samą liczbą, a liczby ujemnej liczbą przeciwną. Ustalimy więc znak każdego z wyrażeń $\\sqrt5-3$ i $\\sqrt5-1$, opuścimy wartości bezwzględne i dodamy wyniki.\n\n---\n\nPonieważ $4<5<9$, mamy $2<\\sqrt5<3$. Zatem $\\sqrt5-3$ jest liczbą ujemną i $|\\sqrt5-3|=3-\\sqrt5$. Natomiast $\\sqrt5-1$ jest dodatnie, więc $|\\sqrt5-1|=\\sqrt5-1$.\n\n---\n\nSuma jest równa\n$$3-\\sqrt5+\\sqrt5-1=2,$$\nczyli poprawna jest odpowiedź C. Gdy opuści się obie wartości bezwzględne bez sprawdzenia znaku, otrzymuje się $2\\sqrt5-4$, czyli odpowiedź A."
   },
   {
    "id": "PP-2025-08-2",
@@ -73,7 +74,8 @@
     "$\\frac{5^{-4}}{5^{-12}}$."
    ],
    "rozwiazanie": "$5^{-4-(-12)}=5^8$.",
-   "latwosc_est": 0.65
+   "latwosc_est": 0.65,
+   "opowiesc": "Mamy zapisać iloraz $\\frac{25^{-2}}{125^{-4}}$ jako potęgę piątki. Obie podstawy są potęgami piątki: $25=5^2$ i $125=5^3$. Zamienimy je, a potem podzielimy potęgi o tej samej podstawie.\n\n---\n\nPodnosząc potęgę do potęgi, mnożymy wykładniki: $25^{-2}=5^{-4}$ oraz $125^{-4}=5^{-12}$.\n\n---\n\nDzieląc potęgi o tej samej podstawie, odejmujemy wykładniki:\n$$\\frac{5^{-4}}{5^{-12}}=5^{-4-(-12)}=5^{8}.$$\nPoprawna jest odpowiedź D. Przy odejmowaniu liczby ujemnej łatwo o błąd znaku, dlatego warto zapisać nawias."
   },
   {
    "id": "PP-2025-08-3",
@@ -106,7 +108,8 @@
     "$24=8\\cdot3$, $192=64\\cdot3$."
    ],
    "rozwiazanie": "$2\\sqrt[3]3+4\\sqrt[3]3=6\\sqrt[3]3$.",
-   "latwosc_est": 0.73
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy dodać dwa pierwiastki trzeciego stopnia. Dodawać można tylko pierwiastki z tej samej liczby, więc z każdej liczby podpierwiastkowej wyłączymy największy sześcian liczby naturalnej, jaki ją dzieli. Okaże się, że pod pierwiastkiem zostanie w obu przypadkach liczba $3$.\n\n---\n\nMamy $24=8\\cdot3$, więc $\\sqrt[3]{24}=2\\sqrt[3]{3}$. Podobnie $192=64\\cdot3$, więc $\\sqrt[3]{192}=4\\sqrt[3]{3}$.\n\n---\n\nSuma jest równa $2\\sqrt[3]{3}+4\\sqrt[3]{3}=6\\sqrt[3]{3}$, czyli poprawna jest odpowiedź C. Rozkład $24=4\\cdot6$ nie pomaga, bo $4$ nie jest sześcianem liczby naturalnej."
   },
   {
    "id": "PP-2025-08-4",
@@ -140,7 +143,8 @@
     "$\\log_3\\frac{2}{18}=\\log_3\\frac19$."
    ],
    "rozwiazanie": "$\\log_3 3^{-2}=-2$.",
-   "latwosc_est": 0.78
+   "latwosc_est": 0.78,
+   "opowiesc": "Mamy obliczyć różnicę logarytmów o tej samej podstawie. Zamienimy ją na logarytm ilorazu, a potem zapiszemy otrzymaną liczbę jako potęgę trójki.\n\n---\n\nZ własności logarytmów\n$$\\log_32-\\log_318=\\log_3\\frac{2}{18}=\\log_3\\frac19.$$\nPonieważ $\\frac19=3^{-2}$, logarytm jest równy $-2$.\n\n---\n\nPoprawna jest odpowiedź A. Iloraz trzeba utworzyć w tej kolejności, w jakiej stoją logarytmy: odjemna w liczniku, odjemnik w mianowniku. Odwrócenie ułamka daje odpowiedź D."
   },
   {
    "id": "PP-2025-08-5",
@@ -174,7 +178,8 @@
     "Wyłącz $2^{145}$ przed nawias."
    ],
    "rozwiazanie": "$2^{150}-2^{145}=2^{145}(2^5-1)=31\\cdot2^{145}$.",
-   "latwosc_est": 0.45
+   "latwosc_est": 0.45,
+   "opowiesc": "Mamy wykazać, że liczba $8^{50}-2^{145}$ dzieli się przez $31$. Zapiszemy obie potęgi z podstawą $2$ i wyłączymy przed nawias mniejszą z nich. W nawiasie pojawi się liczba $31$.\n\n---\n\nPonieważ $8=2^3$, mamy $8^{50}=2^{150}$. Zatem\n$$8^{50}-2^{145}=2^{150}-2^{145}=2^{145}\\left(2^5-1\\right)=2^{145}\\cdot31.$$\n\n---\n\nOtrzymaliśmy iloczyn liczby $31$ i liczby naturalnej $2^{145}$, więc badana liczba jest podzielna przez $31$, co należało wykazać."
   },
   {
    "id": "PP-2025-08-6",
@@ -208,7 +213,8 @@
     "$(a-b)=2y$, $(a+b)=6x$."
    ],
    "rozwiazanie": "$2y\\cdot6x=12xy$.",
-   "latwosc_est": 0.75
+   "latwosc_est": 0.75,
+   "opowiesc": "Mamy uprościć różnicę kwadratów $(3x+y)^2-(3x-y)^2$. Można rozwinąć oba kwadraty, ale krócej jest skorzystać ze wzoru $a^2-b^2=(a-b)(a+b)$, w którym $a=3x+y$ i $b=3x-y$.\n\n---\n\nRóżnica nawiasów to $(3x+y)-(3x-y)=2y$, a ich suma to $(3x+y)+(3x-y)=6x$. Zatem\n$$(3x+y)^2-(3x-y)^2=2y\\cdot6x=12xy.$$\n\n---\n\nPoprawna jest odpowiedź A. Tę samą odpowiedź daje rozwinięcie kwadratów: $9x^2+6xy+y^2-\\left(9x^2-6xy+y^2\\right)=12xy$; wszystko poza podwojonymi iloczynami się redukuje."
   },
   {
    "id": "PP-2025-08-7",
@@ -242,7 +248,8 @@
     "$6-2x\\ge5x-1$."
    ],
    "rozwiazanie": "$7\\ge7x\\Rightarrow x\\le1$.",
-   "latwosc_est": 0.74
+   "latwosc_est": 0.74,
+   "opowiesc": "Mamy rozwiązać nierówność liniową z ułamkiem po prawej stronie. Pomnożymy obie strony przez $2$, uporządkujemy wyrazy i podzielimy przez współczynnik przy $x$.\n\n---\n\nPo pomnożeniu przez dodatnią liczbę $2$ mamy $6-2x\\ge5x-1$. Przenosimy wyrazy z $x$ na prawą stronę, a liczby na lewą: $7\\ge7x$, czyli $x\\le1$.\n\n---\n\nZbiorem rozwiązań jest przedział $(-\\infty,1]$, czyli poprawna jest odpowiedź A. Gdy przy mnożeniu przez $2$ pominie się składnik $-2x$, wychodzi odpowiedź B."
   },
   {
    "id": "PP-2025-08-8",
@@ -282,7 +289,8 @@
     "$15x^2-38x+24=0$."
    ],
    "rozwiazanie": "$\\Delta=1444-1440=4$, $x=\\frac{38\\pm2}{30}$: $\\frac43$ albo $\\frac65$; do przedziału należy tylko $\\frac43$.",
-   "latwosc_est": 0.65
+   "latwosc_est": 0.65,
+   "opowiesc": "Mamy znaleźć rozwiązania równania wymiernego, które należą do przedziału $\\left(\\frac54,+\\infty\\right)$. Założenia podano w treści. Pomnożymy równanie „na krzyż”, otrzymamy równanie kwadratowe, rozwiążemy je i na końcu wybierzemy rozwiązania z podanego przedziału.\n\n---\n\nPo pomnożeniu obu stron przez $(3x-7)(x-8)$ otrzymujemy\n$$3(x-8)=5x(3x-7),$$\nczyli $3x-24=15x^2-35x$, a po uporządkowaniu\n$$15x^2-38x+24=0.$$\n\n---\n\nWyróżnik jest równy $\\Delta=38^2-4\\cdot15\\cdot24=1444-1440=4$, więc $\\sqrt\\Delta=2$ i\n$$x_1=\\frac{38-2}{30}=\\frac65,\\qquad x_2=\\frac{38+2}{30}=\\frac43.$$\nObie liczby są różne od $\\frac73$ i od $8$, więc spełniają założenia.\n\n---\n\nPozostaje porównać je z liczbą $\\frac54=1{,}25$. Mamy $\\frac65=1{,}2<1{,}25$ oraz $\\frac43\\approx1{,}33>1{,}25$. Do przedziału należy tylko $x=\\frac43$."
   },
   {
    "id": "PP-2025-08-9",
@@ -316,7 +324,8 @@
     "$-3x^2-6x+9\\gt 0$, czyli $x^2+2x-3\\lt 0$."
    ],
    "rozwiazanie": "$(x+3)(x-1)\\lt 0\\Rightarrow x\\in(-3,1)$.",
-   "latwosc_est": 0.67
+   "latwosc_est": 0.67,
+   "opowiesc": "Mamy rozwiązać nierówność $-3x^2>6x-9$. Przeniesiemy wszystkie wyrazy na jedną stronę i podzielimy przez $3$, aby otrzymać prostszy trójmian. Pierwiastki odczytamy z rozkładu na czynniki, a rozwiązanie z położenia paraboli.\n\n---\n\nPrzenosimy wyrazy na prawą stronę: $0>3x^2+6x-9$. Po podzieleniu przez $3$ mamy\n$$x^2+2x-3<0.$$\nLiczby o sumie $-2$ i iloczynie $-3$ to $-3$ i $1$, więc $x^2+2x-3=(x+3)(x-1)$.\n\n---\n\nParabola o ramionach skierowanych w górę przyjmuje wartości ujemne między pierwiastkami. Rozwiązaniem nierówności jest przedział $(-3,1)$. Przenosząc wyrazy na prawą stronę, uniknęliśmy dzielenia przez liczbę ujemną i zmiany kierunku nierówności."
   },
   {
    "id": "PP-2025-08-10",
@@ -350,7 +359,8 @@
     "$x=4$, $x=-2$, $x=3$."
    ],
    "rozwiazanie": "$4-2+3=5$.",
-   "latwosc_est": 0.68
+   "latwosc_est": 0.68,
+   "opowiesc": "Mamy obliczyć sumę rozwiązań równania $(3x-12)(10+5x)(x-3)=0$. Iloczyn jest zerem, gdy zerem jest co najmniej jeden czynnik. Wyznaczymy liczbę zerującą każdy czynnik i dodamy te liczby.\n\n---\n\nCzynnik $3x-12$ jest zerem dla $x=4$, czynnik $10+5x$ dla $x=-2$, a czynnik $x-3$ dla $x=3$.\n\n---\n\nSuma rozwiązań jest równa $4+(-2)+3=5$, czyli poprawna jest odpowiedź C. W czynniku $10+5x$ łatwo przeoczyć minus: liczba $2$ go nie zeruje, bo $10+5\\cdot2=20$."
   },
   {
    "id": "PP-2025-08-11",
@@ -384,7 +394,8 @@
     "$11x+7{,}98(75-x)=752{,}52$."
    ],
    "rozwiazanie": "$3{,}02x+598{,}5=752{,}52\\Rightarrow x=51$.",
-   "latwosc_est": 0.41
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy obliczyć, ile kilogramów pomidorów malinowych kupiono. Oznaczymy masy obu gatunków, zapiszemy dwa warunki z treści: łączną masę i łączną cenę. Rozwiążemy otrzymany układ równań.\n\n---\n\nNiech $x$ i $y$ oznaczają masy w kilogramach pomidorów malinowych i cherry. Mamy\n$$x+y=75,\\qquad 11x+7{,}98y=752{,}52.$$\n\n---\n\nZ pierwszego równania $y=75-x$. Po podstawieniu do drugiego\n$$11x+7{,}98(75-x)=752{,}52,$$\nczyli $11x+598{,}5-7{,}98x=752{,}52$, skąd $3{,}02x=154{,}02$ i $x=51$.\n\n---\n\nWłaściciel kupił $51$ kg pomidorów malinowych. Sprawdźmy: $24$ kg pomidorów cherry kosztuje $191{,}52$ zł, a $51$ kg malinowych $561$ zł; razem $752{,}52$ zł."
   },
   {
    "id": "PP-2025-08-12.1",
@@ -444,7 +455,8 @@
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
    ],
-   "latwosc_est": 0.6
+   "latwosc_est": 0.6,
+   "opowiesc": "Mamy podać miejsce zerowe funkcji $f$ i obliczyć wartość wyrażenia $f(-2)+3\\cdot f(2)$. Przy każdym argumencie najpierw ustalimy, do którego przedziału należy, i dopiero wtedy wybierzemy właściwy wzór.\n\n---\n\nNa pierwszym przedziale wzór $-2x-10$ jest zerem tylko dla $x=-5$, ale ta liczba nie należy do przedziału $(-5,-3]$. Na drugim przedziale $x-1=0$ dla $x=1$, a ta liczba należy do $(-3,4]$. Miejscem zerowym funkcji jest więc $1$.\n\n---\n\nObie liczby $-2$ i $2$ należą do przedziału $(-3,4]$, więc korzystamy ze wzoru $x-1$: $f(-2)=-3$ oraz $f(2)=1$. Zatem\n$$f(-2)+3\\cdot f(2)=-3+3=0.$$"
   },
   {
    "id": "PP-2025-08-12.2",
@@ -505,7 +517,8 @@
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
    ],
-   "latwosc_est": 0.58
+   "latwosc_est": 0.58,
+   "opowiesc": "Mamy podać zbiór wartości funkcji $f$ i rozwiązać nierówność $f(x)<-2$. Rozpatrzymy osobno oba kawałki wykresu, a na końcu połączymy wyniki.\n\n---\n\nNa przedziale $(-5,-3]$ funkcja $-2x-10$ maleje od wartości bliskich $0$ do $f(-3)=-4$, więc przyjmuje wartości z przedziału $[-4,0)$. Na przedziale $(-3,4]$ funkcja $x-1$ rośnie od wartości bliskich $-4$ do $f(4)=3$, więc przyjmuje wartości z przedziału $(-4,3]$. Razem otrzymujemy zbiór wartości $[-4,3]$.\n\n---\n\nNa pierwszym przedziale nierówność $-2x-10<-2$ daje $x>-4$, czyli $x\\in(-4,-3]$. Na drugim nierówność $x-1<-2$ daje $x<-1$, czyli $x\\in(-3,-1)$. Oba przedziały łączą się w zbiór rozwiązań $(-4,-1)$."
   },
   {
    "id": "PP-2025-08-13",
@@ -539,7 +552,8 @@
     "$g(-3)=0$: $-3a-\\frac32=0$."
    ],
    "rozwiazanie": "$a=-\\frac12$.",
-   "latwosc_est": 0.74
+   "latwosc_est": 0.74,
+   "opowiesc": "Mamy wskazać wzór funkcji liniowej, której miejscem zerowym jest $-3$, a wartością w zerze $-\\frac32$. Wartość w zerze to wyraz wolny, więc $g(x)=ax-\\frac32$. Współczynnik $a$ obliczymy z warunku $g(-3)=0$.\n\n---\n\nPodstawiamy: $a\\cdot(-3)-\\frac32=0$, czyli $-3a=\\frac32$ i $a=-\\frac12$. Zatem\n$$g(x)=-\\frac12x-\\frac32.$$\n\n---\n\nPoprawna jest odpowiedź A. Sprawdźmy: $g(-3)=\\frac32-\\frac32=0$. Funkcja jest malejąca, co zgadza się z obrazem prostej, która przecina oś $Oy$ poniżej zera, a oś $Ox$ na lewo od zera."
   },
   {
    "id": "PP-2025-08-14.1",
@@ -574,7 +588,8 @@
     "Drugie miejsce zerowe: $2-6=-4$."
    ],
    "rozwiazanie": "$f(x)=\\frac12(x+4)(x-6)$.",
-   "latwosc_est": 0.7
+   "latwosc_est": 0.7,
+   "opowiesc": "Mamy wskazać wzór funkcji kwadratowej, znając jedno miejsce zerowe, oś symetrii wykresu i współczynnik przy $x^2$. Miejsca zerowe leżą symetrycznie względem osi symetrii, więc znajdziemy drugie miejsce zerowe i zapiszemy postać iloczynową.\n\n---\n\nLiczba $6$ jest odległa od $1$ o $5$, więc drugie miejsce zerowe to $1-5=-4$. Współczynnik przy $x^2$ jest równy $\\frac12$, zatem\n$$f(x)=\\frac12(x+4)(x-6).$$\n\n---\n\nPoprawna jest odpowiedź C. W postaci iloczynowej przy miejscu zerowym $-4$ pojawia się czynnik $x+4$, z przeciwnym znakiem."
   },
   {
    "id": "PP-2025-08-14.2",
@@ -603,7 +618,8 @@
     "$\\frac12(x^2-2x-24)$."
    ],
    "rozwiazanie": "$f(x)=\\frac12x^2-x-12$: $b=-1$, $c=-12$.",
-   "latwosc_est": 0.73
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy ustalić znaki współczynników $b$ i $c$ w postaci ogólnej funkcji $f$. Z poprzedniego zadania znamy postać iloczynową $f(x)=\\frac12(x+4)(x-6)$. Wystarczy wymnożyć nawiasy.\n\n---\n\nMamy $(x+4)(x-6)=x^2-2x-24$, więc\n$$f(x)=\\frac12x^2-x-12.$$\nZatem $b=-1$ i $c=-12$.\n\n---\n\nOba współczynniki są ujemne, więc oba stwierdzenia są fałszywe. Znak $c$ można było przewidzieć: $c=f(0)$, a $0$ leży między miejscami zerowymi paraboli o ramionach skierowanych w górę, gdzie wartości są ujemne."
   },
   {
    "id": "PP-2025-08-14.3",
@@ -637,7 +653,8 @@
     "Oś symetrii też się przesuwa."
    ],
    "rozwiazanie": "$x=1+3=4$.",
-   "latwosc_est": 0.65
+   "latwosc_est": 0.65,
+   "opowiesc": "Mamy wskazać oś symetrii wykresu funkcji $g(x)=f(x-3)$. Zapis $f(x-3)$ oznacza przesunięcie wykresu funkcji $f$ o $3$ jednostki w prawo. Razem z wykresem przesuwa się jego oś symetrii.\n\n---\n\nOś symetrii wykresu $f$ to prosta $x=1$. Po przesunięciu o $3$ w prawo otrzymujemy prostą $x=4$.\n\n---\n\nPoprawna jest odpowiedź D. Minus w nawiasie oznacza przesunięcie w prawo; przesunięcie w lewo dałoby prostą $x=-2$ z odpowiedzi A."
   },
   {
    "id": "PP-2025-08-15",
@@ -671,7 +688,8 @@
     "$\\frac{32\\cdot1}{2^5}$."
    ],
    "rozwiazanie": "$\\frac{32}{32}=1$.",
-   "latwosc_est": 0.72
+   "latwosc_est": 0.72,
+   "opowiesc": "Mamy obliczyć szósty wyraz ciągu $a_n=\\frac{32\\cdot(-1)^n}{2^{n-1}}$. Podstawimy $n=6$ i osobno obliczymy znak oraz potęgę dwójki w mianowniku.\n\n---\n\nDla $n=6$ mamy $(-1)^6=1$, bo wykładnik jest parzysty, oraz $2^{6-1}=2^5=32$. Zatem\n$$a_6=\\frac{32\\cdot1}{32}=1.$$\n\n---\n\nPoprawna jest odpowiedź C. Dwie pułapki to ujemny znak (parzysta potęga liczby $-1$ jest równa $1$) oraz wykładnik $6$ zamiast $5$ w mianowniku."
   },
   {
    "id": "PP-2025-08-16",
@@ -704,7 +722,8 @@
     "$-24-4\\cdot(-4)$."
    ],
    "rozwiazanie": "$a_6=-8$.",
-   "latwosc_est": 0.81
+   "latwosc_est": 0.81,
+   "opowiesc": "Mamy obliczyć szósty wyraz ciągu arytmetycznego, znając dziesiąty i różnicę. Od wyrazu dziesiątego do szóstego cofamy się o cztery kroki, a każdy krok wstecz to odjęcie różnicy.\n\n---\n\nZ zależności $a_{10}=a_6+4r$ mamy\n$$a_6=a_{10}-4r=-24-4\\cdot(-4)=-24+16=-8.$$\n\n---\n\nPoprawna jest odpowiedź B. Różnica jest ujemna, więc wyrazy maleją; idąc wstecz, otrzymujemy liczby większe: $-24$, $-20$, $-16$, $-12$, $-8$."
   },
   {
    "id": "PP-2025-08-17",
@@ -737,7 +756,8 @@
     "$a_3=-8a_3q^3\\Rightarrow q^3=-\\frac18$."
    ],
    "rozwiazanie": "$q=-\\frac12$.",
-   "latwosc_est": 0.66
+   "latwosc_est": 0.66,
+   "opowiesc": "Mamy wyznaczyć iloraz ciągu geometrycznego, w którym $a_3=-8\\cdot a_6$. Wyraz szósty powstaje z trzeciego przez trzykrotne pomnożenie przez iloraz. Zapiszemy tę zależność i podstawimy do warunku.\n\n---\n\nMamy $a_6=a_3q^3$, więc warunek przyjmuje postać $a_3=-8a_3q^3$. Wyrazy są różne od zera, więc możemy podzielić obie strony przez $a_3$:\n$$1=-8q^3,\\qquad q^3=-\\frac18.$$\n\n---\n\nJedyną liczbą rzeczywistą, której sześcian jest równy $-\\frac18$, jest $-\\frac12$. Poprawna jest odpowiedź B. Odpowiedź A odpowiada odwróconej zależności $a_6=-8a_3$."
   },
   {
    "id": "PP-2025-08-18",
@@ -767,7 +787,8 @@
     "Geometryczny: $y=\\frac{1^2}{\\sqrt5}$."
    ],
    "rozwiazanie": "$x=2-\\sqrt5\\lt 0$, $y=\\frac{1}{\\sqrt5}\\gt 0$.",
-   "latwosc_est": 0.75
+   "latwosc_est": 0.75,
+   "opowiesc": "Mamy ustalić znaki liczb $x$ i $y$, gdy ciąg $(\\sqrt5,1,x)$ jest arytmetyczny, a ciąg $(\\sqrt5,1,y)$ geometryczny. W ciągu arytmetycznym środkowy wyraz jest średnią arytmetyczną sąsiadów, a w geometrycznym jego kwadrat jest iloczynem sąsiadów. Obliczymy $x$ i $y$ i ocenimy ich znaki.\n\n---\n\nZ warunku $2\\cdot1=\\sqrt5+x$ mamy $x=2-\\sqrt5$. Ponieważ $\\sqrt5>2$, liczba $x$ jest ujemna.\n\nZ warunku $1^2=\\sqrt5\\cdot y$ mamy $y=\\frac{1}{\\sqrt5}$, czyli liczbę dodatnią.\n\n---\n\nLiczby spełniają warunki $x<0$ i $y>0$, więc poprawna jest odpowiedź B. Można to też zobaczyć bez rachunku: ciąg arytmetyczny maleje od $\\sqrt5$ do $1$ o więcej niż $1$, więc schodzi poniżej zera, a ciąg geometryczny o dodatnich wyrazach $\\sqrt5$ i $1$ ma dodatni iloraz."
   },
   {
    "id": "PP-2025-08-19",
@@ -801,7 +822,8 @@
     "$\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$."
    ],
    "rozwiazanie": "$\\sin\\alpha=\\frac{12}{13}$, $\\operatorname{tg}\\alpha=\\frac{12}5$.",
-   "latwosc_est": 0.63
+   "latwosc_est": 0.63,
+   "opowiesc": "Mamy obliczyć tangens kąta ostrego, znając jego cosinus. Sinus obliczymy z jedynki trygonometrycznej, a tangens jako iloraz sinusa przez cosinus.\n\n---\n\nMamy $\\sin^2\\alpha=1-\\frac{25}{169}=\\frac{144}{169}$, a kąt jest ostry, więc $\\sin\\alpha=\\frac{12}{13}$. Zatem\n$$\\operatorname{tg}\\alpha=\\frac{\\frac{12}{13}}{\\frac5{13}}=\\frac{12}{5}.$$\n\n---\n\nPoprawna jest odpowiedź D. Liczby $5$, $12$, $13$ to boki znanego trójkąta prostokątnego: cosinus $\\frac5{13}$ oznacza, że przy kącie leży przyprostokątna $5$, a naprzeciw niego przyprostokątna $12$."
   },
   {
    "id": "PP-2025-08-20",
@@ -831,7 +853,8 @@
     "$\\frac12\\cdot\\frac12+\\frac{\\sqrt3}{2}\\cdot\\frac{\\sqrt3}{2}$."
    ],
    "rozwiazanie": "$\\frac14+\\frac34=1$.",
-   "latwosc_est": 0.71
+   "latwosc_est": 0.71,
+   "opowiesc": "Mamy obliczyć wartość wyrażenia z sinusami i cosinusami kątów $30^\\circ$ i $60^\\circ$. Wystarczy podstawić znane wartości funkcji trygonometrycznych tych kątów.\n\n---\n\nMamy $\\sin30^\\circ=\\cos60^\\circ=\\frac12$ oraz $\\sin60^\\circ=\\cos30^\\circ=\\frac{\\sqrt3}{2}$. Zatem\n$$\\frac12\\cdot\\frac12+\\frac{\\sqrt3}{2}\\cdot\\frac{\\sqrt3}{2}=\\frac14+\\frac34=1.$$\n\n---\n\nPoprawna jest odpowiedź D. Wynik nie jest przypadkowy: ponieważ $\\cos60^\\circ=\\sin30^\\circ$ i $\\sin60^\\circ=\\cos30^\\circ$, wyrażenie jest równe $\\sin^230^\\circ+\\cos^230^\\circ$, czyli jedynce trygonometrycznej."
   },
   {
    "id": "PP-2025-08-21.1",
@@ -867,7 +890,8 @@
     "Kąt środkowy = $2\\cdot$ kąt wpisany."
    ],
    "rozwiazanie": "Kąt $BDA$ jest wpisany, a kąt $BSA$ – środkowy; oba są oparte na tym samym łuku $AB$ (tym, który nie zawiera punktu $D$). Kąt środkowy jest dwa razy większy od kąta wpisanego opartego na tym samym łuku, więc $|\\angle BSA|=2\\cdot40^\\circ=80^\\circ$. Inaczej: trójkąt $ASD$ jest równoramienny ($|SA|=|SD|=36$), więc $|\\angle SAD|=|\\angle SDA|=40^\\circ$, a $BSA$ jest kątem zewnętrznym tego trójkąta: $40^\\circ+40^\\circ=80^\\circ$.",
-   "latwosc_est": 0.77
+   "latwosc_est": 0.77,
+   "opowiesc": "Mamy obliczyć miarę kąta środkowego $BSA$. Kąt wpisany $BDA$ i kąt środkowy $BSA$ są oparte na tym samym łuku $AB$, tym, który nie zawiera punktu $D$. Skorzystamy z zależności między takimi kątami.\n\n---\n\nKąt środkowy jest dwa razy większy od kąta wpisanego opartego na tym samym łuku, więc\n$$|\\sphericalangle BSA|=2\\cdot40^\\circ=80^\\circ.$$\n\n---\n\nDo tego samego wyniku prowadzi trójkąt $ASD$. Jest równoramienny, bo $|SA|=|SD|=36$, więc $|\\sphericalangle SAD|=|\\sphericalangle SDA|=40^\\circ$. Kąt $BSA$ jest kątem zewnętrznym tego trójkąta, więc jest równy sumie dwóch kątów wewnętrznych do niego nieprzyległych: $40^\\circ+40^\\circ=80^\\circ$. Poprawna jest odpowiedź D."
   },
   {
    "id": "PP-2025-08-21.2",
@@ -903,7 +927,8 @@
     "Łuk $BC$ odpowiada kątowi środkowemu $50^\\circ$."
    ],
    "rozwiazanie": "$\\frac{50}{360}\\cdot2\\pi\\cdot36=10\\pi$.",
-   "latwosc_est": 0.62
+   "latwosc_est": 0.62,
+   "opowiesc": "Mamy obliczyć długość łuku $BC$. Długość łuku zależy od kąta środkowego, a ten jest dwa razy większy od kąta wpisanego $CDB$. Kąt $CDB$ obliczymy z trójkąta $BCD$, w którym odcinek $BD$ jest średnicą.\n\n---\n\nPunkt $S$ leży na odcinku $BD$, więc $BD$ jest średnicą okręgu. Kąt wpisany oparty na średnicy jest prosty, zatem $|\\sphericalangle BCD|=90^\\circ$. W trójkącie $BCD$ znamy też kąt $DBC$ o mierze $65^\\circ$, więc\n$$|\\sphericalangle CDB|=180^\\circ-90^\\circ-65^\\circ=25^\\circ.$$\n\n---\n\nKąt środkowy oparty na łuku $BC$ ma miarę $50^\\circ$. Obwód okręgu o promieniu $36$ jest równy $72\\pi$, więc\n$$|\\overset{\\frown}{BC}|=\\frac{50}{360}\\cdot72\\pi=10\\pi.$$\nPoprawna jest odpowiedź B."
   },
   {
    "id": "PP-2025-08-22.1",
@@ -939,7 +964,8 @@
     "$\\sin60^\\circ=\\frac{\\sqrt3}2$."
    ],
    "rozwiazanie": "$\\frac12\\cdot6\\cdot4\\cdot\\frac{\\sqrt3}2=6\\sqrt3$.",
-   "latwosc_est": 0.6
+   "latwosc_est": 0.6,
+   "opowiesc": "Mamy obliczyć pole trójkąta, znając dwa boki i kąt między nimi. Skorzystamy ze wzoru $P=\\frac12ab\\sin\\gamma$, w którym $\\gamma$ jest kątem między bokami $a$ i $b$.\n\n---\n\nPodstawiamy $|AB|=6$, $|AC|=4$ i $\\sin60^\\circ=\\frac{\\sqrt3}{2}$:\n$$P=\\frac12\\cdot6\\cdot4\\cdot\\frac{\\sqrt3}{2}=6\\sqrt3.$$\n\n---\n\nPoprawna jest odpowiedź B. Bez czynnika $\\frac12$ wychodzi $12\\sqrt3$, a bez sinusa liczba $12$."
   },
   {
    "id": "PP-2025-08-22.2",
@@ -975,7 +1001,8 @@
     "$36+16-2\\cdot6\\cdot4\\cdot\\frac12$."
    ],
    "rozwiazanie": "$|BC|^2=28$.",
-   "latwosc_est": 0.6
+   "latwosc_est": 0.6,
+   "opowiesc": "Mamy obliczyć długość boku $BC$ leżącego naprzeciw kąta $60^\\circ$. Znamy dwa pozostałe boki i kąt między nimi, więc skorzystamy z twierdzenia cosinusów.\n\n---\n\nTwierdzenie cosinusów daje\n$$|BC|^2=6^2+4^2-2\\cdot6\\cdot4\\cdot\\cos60^\\circ=36+16-24=28.$$\n\n---\n\nZatem $|BC|=\\sqrt{28}$, czyli poprawna jest odpowiedź A. Trójkąt nie jest prostokątny, więc samo twierdzenie Pitagorasa dałoby błędny wynik $\\sqrt{52}$; wyraz z cosinusem jest tu niezbędny."
   },
   {
    "id": "PP-2025-08-23",
@@ -1009,7 +1036,8 @@
     "Pola figur podobnych mają się jak kwadrat skali."
    ],
    "rozwiazanie": "$P_{ABD}=P_{ABC}$, więc $P_{AED}=P_{BCE}$; $\\frac{P_{ABE}}{P_{CDE}}=2^2=4$.",
-   "latwosc_est": 0.58
+   "latwosc_est": 0.58,
+   "opowiesc": "Mamy ocenić dwa stwierdzenia o polach trójkątów, na które przekątne dzielą trapez. Przy pierwszym porównamy trójkąty o wspólnej podstawie i równych wysokościach. Przy drugim skorzystamy z podobieństwa trójkątów $ABE$ i $CDE$.\n\n---\n\nTrójkąty $ABD$ i $ABC$ mają wspólną podstawę $AB$, a ich wierzchołki $D$ i $C$ leżą na prostej równoległej do $AB$. Mają więc równe wysokości i równe pola. Oba zawierają trójkąt $ABE$; po odjęciu jego pola zostają trójkąty $AED$ i $BCE$, które mają zatem równe pola. Pierwsze stwierdzenie jest prawdziwe.\n\n---\n\nTrójkąty $ABE$ i $CDE$ są podobne, bo podstawy trapezu są równoległe, a kąty przy wierzchołku $E$ są wierzchołkowe. Skala podobieństwa to $\\frac{|AB|}{|CD|}=2$, a pola podobnych figur mają się do siebie jak kwadrat skali, czyli jak $4$. Pole trójkąta $ABE$ jest cztery razy większe od pola trójkąta $CDE$, więc drugie stwierdzenie jest fałszywe."
   },
   {
    "id": "PP-2025-08-24",
@@ -1041,7 +1069,8 @@
     "$3-m=m+3$."
    ],
    "rozwiazanie": "$m=0$.",
-   "latwosc_est": 0.73
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy znaleźć $m$, dla którego proste $k$ i $l$ są równoległe. Proste o równaniach kierunkowych są równoległe wtedy, gdy mają równe współczynniki kierunkowe.\n\n---\n\nPorównujemy współczynniki przy $x$: $3-m=m+3$, skąd $-2m=0$ i $m=0$.\n\n---\n\nDla $m=0$ proste mają równania $y=3x+5$ i $y=3x-4$. Mają ten sam współczynnik kierunkowy i różne wyrazy wolne, więc są równoległe i różne."
   },
   {
    "id": "PP-2025-08-25",
@@ -1069,7 +1098,8 @@
     "Porównaj odległości środka od osi z promieniem."
    ],
    "rozwiazanie": "Odległość od $Ox$: $3\\gt 2$; od $Oy$: $1\\lt 2$.",
-   "latwosc_est": 0.65
+   "latwosc_est": 0.65,
+   "opowiesc": "Mamy ocenić, ile punktów wspólnych ma okrąg $\\mathcal O$ z każdą z osi. Okrąg ma środek $(1,-3)$ i promień $2$. Porównamy promień z odległością środka od każdej osi.\n\n---\n\nŚrodek jest odległy od osi $Ox$ o $|-3|=3$. Ta odległość jest większa od promienia, więc okrąg nie ma punktów wspólnych z osią $Ox$. Pierwsze stwierdzenie jest prawdziwe.\n\n---\n\nOdległość środka od osi $Oy$ jest równa $1$, czyli jest mniejsza od promienia. Prosta, która leży bliżej środka niż długość promienia, przecina okrąg w dwóch punktach. Drugie stwierdzenie też jest prawdziwe."
   },
   {
    "id": "PP-2025-08-26",
@@ -1112,7 +1142,8 @@
     "W trójkącie $ABE$: $H=a\\operatorname{tg}60^\\circ$."
    ],
    "rozwiazanie": "$a=4$, $H=4\\sqrt3$; $P_p=4\\sqrt3$, $V=48$; $P_c=2\\cdot4\\sqrt3+3\\cdot4\\cdot4\\sqrt3=56\\sqrt3$.",
-   "latwosc_est": 0.4
+   "latwosc_est": 0.4,
+   "opowiesc": "Mamy obliczyć objętość i pole powierzchni całkowitej graniastosłupa prawidłowego trójkątnego. Potrzebujemy krawędzi podstawy $a$ i wysokości graniastosłupa $H$. Krawędź obliczymy z wysokości trójkąta równobocznego, a wysokość $H$ z trójkąta prostokątnego w ścianie bocznej, w którym leży kąt $60^\\circ$.\n\n---\n\nWysokość trójkąta równobocznego o boku $a$ jest równa $\\frac{a\\sqrt3}{2}$. Z równości $\\frac{a\\sqrt3}{2}=2\\sqrt3$ mamy $a=4$.\n\nŚciana boczna $ABED$ jest prostokątem o bokach $a$ i $H$. Przekątna $AE$ dzieli ją na dwa trójkąty prostokątne. W trójkącie $ABE$ kąt przy wierzchołku $A$ ma miarę $60^\\circ$, przyprostokątna $BE=H$ leży naprzeciw niego, a $AB=a$ przy nim. Zatem\n$$\\operatorname{tg}60^\\circ=\\frac{H}{4},\\qquad H=4\\sqrt3.$$\n\n---\n\nPole podstawy to pole trójkąta równobocznego o boku $4$: $P_p=\\frac{16\\sqrt3}{4}=4\\sqrt3$. Objętość jest równa\n$$V=P_p\\cdot H=4\\sqrt3\\cdot4\\sqrt3=48.$$\nPowierzchnia całkowita składa się z dwóch podstaw i trzech prostokątów o bokach $4$ i $4\\sqrt3$:\n$$P_c=2\\cdot4\\sqrt3+3\\cdot4\\cdot4\\sqrt3=8\\sqrt3+48\\sqrt3=56\\sqrt3.$$\n\n---\n\nObjętość graniastosłupa jest równa $48$, a pole powierzchni całkowitej $56\\sqrt3$."
   },
   {
    "id": "PP-2025-08-27",
@@ -1145,7 +1176,8 @@
     "$4\\pi H=16\\pi^2$."
    ],
    "rozwiazanie": "$H=4\\pi$.",
-   "latwosc_est": 0.58
+   "latwosc_est": 0.58,
+   "opowiesc": "Mamy obliczyć wysokość walca o promieniu $2$ i objętości $16\\pi^2$. Objętość walca to pole podstawy pomnożone przez wysokość. Zapiszemy to równanie i wyznaczymy $H$.\n\n---\n\nPole podstawy jest równe $\\pi\\cdot2^2=4\\pi$, więc $4\\pi\\cdot H=16\\pi^2$, skąd\n$$H=\\frac{16\\pi^2}{4\\pi}=4\\pi.$$\n\n---\n\nPoprawna jest odpowiedź D. W objętości występuje $\\pi^2$, a w polu podstawy tylko jedno $\\pi$, dlatego jedno $\\pi$ zostaje w wyniku. Wysokość $4\\pi$ to zwykła liczba, mniej więcej $12{,}6$."
   },
   {
    "id": "PP-2025-08-28",
@@ -1178,7 +1210,8 @@
     "Pozostałe cyfry: po $5$ możliwości."
    ],
    "rozwiazanie": "$3\\cdot5\\cdot5=75$.",
-   "latwosc_est": 0.75
+   "latwosc_est": 0.75,
+   "opowiesc": "Mamy policzyć trzycyfrowe liczby większe od $500$, w których występują wyłącznie cyfry nieparzyste. Skorzystamy z reguły mnożenia, ustalając, ile cyfr można postawić na każdej pozycji.\n\n---\n\nCyfra setek musi być nieparzysta i liczba ma być większa od $500$, więc może to być $5$, $7$ albo $9$. Każda liczba zaczynająca się od $5$ i zapisana samymi cyframi nieparzystymi jest większa od $500$, bo jej pozostałe cyfry nie są zerami. Na miejscu dziesiątek i jedności może stać każda z pięciu cyfr nieparzystych.\n\n---\n\nTakich liczb jest $3\\cdot5\\cdot5=75$, czyli poprawna jest odpowiedź C. Pominięcie cyfry $5$ na miejscu setek prowadzi do odpowiedzi B."
   },
   {
    "id": "PP-2025-08-29",
@@ -1212,7 +1245,8 @@
     "Podzielna przez $3$: suma cyfr podzielna przez $3$."
    ],
    "rozwiazanie": "$21,51,33,63,15,45$: $|A|=6$, $P(A)=\\frac6{36}$.",
-   "latwosc_est": 0.62
+   "latwosc_est": 0.62,
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że liczba dwucyfrowa utworzona z wyników dwóch rzutów kostką jest nieparzysta i podzielna przez $3$. Wszystkich wyników jest $6\\cdot6=36$. Liczba jest nieparzysta, gdy jej cyfra jedności jest nieparzysta, a podzielna przez $3$, gdy suma cyfr dzieli się przez $3$. Dla każdej nieparzystej cyfry jedności wypiszemy pasujące cyfry dziesiątek.\n\n---\n\nCyfra jedności $1$: suma cyfr dzieli się przez $3$ dla cyfry dziesiątek $2$ albo $5$, co daje liczby $21$ i $51$. Cyfra jedności $3$: pasują $3$ i $6$, czyli $33$ i $63$. Cyfra jedności $5$: pasują $1$ i $4$, czyli $15$ i $45$.\n\n---\n\nZdarzeniu $A$ sprzyja $6$ wyników, więc\n$$P(A)=\\frac{6}{36}=\\frac16.$$"
   },
   {
    "id": "PP-2025-08-30",
@@ -1286,7 +1320,8 @@
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
    ],
-   "latwosc_est": 0.59
+   "latwosc_est": 0.59,
+   "opowiesc": "Mamy odczytać z diagramu dominantę i średnią liczby usterek, a potem porównać dwie grupy samochodów w procentach. Na osi poziomej diagramu jest liczba usterek, a na pionowej liczba samochodów. Najpierw odczytamy liczby samochodów przy każdej liczbie usterek.\n\n---\n\nDominanta to liczba usterek, która wystąpiła najczęściej, czyli ta z najwyższym słupkiem. Najwięcej samochodów, $16$, miało jedną usterkę, więc dominanta jest równa $1$.\n\n---\n\nŚrednią obliczamy, dzieląc łączną liczbę usterek przez liczbę samochodów. Z diagramu wynika, że przebadano $36$ samochodów, a wykryto w nich łącznie $72$ usterki, więc średnia jest równa $\\frac{72}{36}=2$.\n\n---\n\nCo najmniej dwie usterki miało $20$ samochodów, a dokładnie jedną $16$. Pierwsza liczba stanowi\n$$\\frac{20}{16}\\cdot100\\%=125\\%$$\ndrugiej. Wynik większy od $100\\%$ jest poprawny: porównujemy z liczbą mniejszą."
   },
   {
    "id": "PP-2025-08-31",
@@ -1320,7 +1355,8 @@
     "Wierzchołek: $x=\\frac{80-24}{2}=28$."
    ],
    "rozwiazanie": "$x=28$, cena $120+5\\cdot28=260$ zł.",
-   "latwosc_est": 0.51
+   "latwosc_est": 0.51,
+   "opowiesc": "Mamy ustalić cenę pokoju, przy której dobowy przychód jest największy. Funkcja $P(x)=(80-x)(120+5x)$ jest kwadratowa i zapisana w postaci iloczynowej. Współczynnik przy $x^2$ jest równy $-5$, więc parabola ma ramiona skierowane w dół, a największa wartość leży w wierzchołku. Odcięta wierzchołka to średnia arytmetyczna miejsc zerowych.\n\n---\n\nPierwszy czynnik jest zerem dla $x=80$, a drugi dla $x=-24$. Odcięta wierzchołka jest równa\n$$x_w=\\frac{80+(-24)}{2}=28.$$\nLiczba $28$ jest całkowita i należy do przedziału $[0,80]$.\n\n---\n\nPrzychód jest największy przy $28$ podwyżkach o $5$ zł, czyli przy cenie $120+5\\cdot28=260$ zł za dobę. Wynajętych będzie wtedy $52$ pokoje, a przychód wyniesie $52\\cdot260=13\\,520$ zł."
   }
  ]
 }
