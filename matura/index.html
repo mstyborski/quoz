@@ -467,7 +467,7 @@ const CKE=t=>!t.blizniak_od;
 const LVL=()=>(S&&S.level)||'PP',MYT=()=>TASKS.filter(t=>t.poziom!=='PR'||LVL()==='PR');
 function lastScore(id){const a=S.attempts[id];return a&&a.length?a[a.length-1]:null}
 function reqMastery(code){let g=0,m=0;TASKS.forEach(t=>{if(t.wym_szczegolowe.includes(code)){const a=lastScore(t.id);if(a){g+=a.p;m+=t.pkt}}});return m?g/m:null}
-// ---------- opanowanie wymagań z grafem zależności (podręcznik, rozdz. 7.1) ----------
+// ---------- opanowanie wymagań z grafem zależności (podręcznik, rozdz. 7.2) ----------
 // ZAL: wymaganie → bezpośrednie fundamenty (źródło: data/zaleznosci.csv, do content.json wpisuje je buduj.py). Stan wymagania wynika z dziennika prób:
 // nowe – bez prób; nauka; opanowane – co najmniej 70% punktów (reqMastery) i samodzielne poprawne rozwiązania w co najmniej trzech różnych dniach,
 // z co najmniej dwóch różnych zadań (o ile baza ma dwa); utrwalone – opanowane i potwierdzone poprawnym rozwiązaniem co najmniej 7 dni po opanowaniu.
@@ -1766,7 +1766,7 @@ function vStats(){S=null;nav();M.innerHTML='<div class="card">Liczę statystyki�
 // ---------- podręcznik metodologiczny (prowadzący) i zakładka „Jak to działa” (uczeń) ----------
 // jedno źródło: data/podrecznik.md; bloki „:::uczen <id>” … „:::” trafiają też do zakładki ucznia
 let BOOK='';const UCZ=/^:::uczen[ \t]*([\w-]*)[ \t]*\n([\s\S]*?)^:::[ \t]*$/gm;
-function bookLoad(cb){if(BOOK)return cb();M.innerHTML='<div class="card">Wczytuję podręcznik…</div>';fetch('data/podrecznik.md?v=2026-12-10r').then(r=>r.text()).then(t=>{BOOK=t;cb()}).catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać podręcznika.</div>'})}
+function bookLoad(cb){if(BOOK)return cb();M.innerHTML='<div class="card">Wczytuję podręcznik…</div>';fetch('data/podrecznik.md?v=2026-12-10s').then(r=>r.text()).then(t=>{BOOK=t;cb()}).catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać podręcznika.</div>'})}
 const slug=x=>x.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function vGuide(){S=null;nav();if(!BOOK)return bookLoad(vGuide);const P=[];
  const src=BOOK.replace(UCZ,(_,id,b)=>{P.push(b);return '\n\n@@UCZ'+(P.length-1)+'@@\n\n'});

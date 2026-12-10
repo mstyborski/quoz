@@ -337,7 +337,7 @@ Przy powtórce nie zaglądaj od razu do rozwiązania. Najwięcej daje samodzieln
 Gdy zadanie otwarte sprawi Ci większą trudność, powtórki prowadzą do celu małymi krokami. Najpierw czytasz całą opowieść. Przy pierwszej powtórce początek rozwiązania jest gotowy, a ostatni krok piszesz samodzielnie na kartce, potem odsłaniasz go i porównujesz. Przy drugiej powtórce zasłonięte są dwa kroki, a przy trzeciej rozwiązujesz już całe zadanie. Taki przykład z luką liczy się w prognozie słabiej, a jeśli czujesz się pewnie, możesz od razu rozwiązać całe zadanie.
 :::
 
-### 7.1. Opanowanie wymagań i graf zależności
+### 7.2. Opanowanie wymagań i graf zależności
 
 Jednostką nauki jest wymaganie podstawy programowej. Wymagania łączy graf zależności (`matura/data/zaleznosci.csv`, podgląd z edycją w `matura/zaleznosci.html`). Krawędź „wymaganie korzysta z fundamentu” oznacza, że bez fundamentu trudno rozwiązać zadanie z danym wymaganiem. Na przykład nierówności kwadratowe (III.4) korzystają z równoważnych przekształceń (III.1), z przedziałów liczbowych (I.6) i z wykresu funkcji kwadratowej (V.7). Graf ma 167 krawędzi, każde wymaganie ma najwyżej trzy bezpośrednie fundamenty, a pętli nie ma. Niektóre krawędzie skracają dłuższą drogę w grafie (np. III.4 ← I.6), bo fundament jest w zadaniach używany wprost.
 
@@ -376,7 +376,7 @@ Na przygotowanie wystarcza 10–15 minut przed lekcją, jeśli raport czyta się
 2. **Pomiar i kalibracja.** Zmiana $\hat\theta$ względem poprzedniego tygodnia (czy zmiana przekracza ok. $2\,SE$?), indeks pewności, zaległe powtórki.
 3. **Luki nieuświadomione i „pewny, a błędnie”.** Wybierz jedno zadanie do głośnego rozwiązania na początku spotkania.
 4. **Agenda zgłoszeń.** Kolejność priorytetu: „nie rozumiem pojęcia” z utratą punktów, potem „nie wiem, jak zacząć”, potem wątpliwości przy poprawnych rozwiązaniach.
-5. **Karta przygotowania merytorycznego.** Dla każdego wymagania z agendy: sedno, pytanie diagnostyczne, fundamenty z grafu zależności ze stanem ucznia (rozdz. 7.1), typowe pułapki z bazy.
+5. **Karta przygotowania merytorycznego.** Dla każdego wymagania z agendy: sedno, pytanie diagnostyczne, fundamenty z grafu zależności ze stanem ucznia (rozdz. 7.2), typowe pułapki z bazy.
 6. **Sygnały wzorcowe.** Tempo, drabinka, powtarzający się błąd, retencja, transfer, unikanie decydują o tym, *jak* prowadzić rozmowę, a agenda o tym, *o czym*.
 
 Realny limit spotkania to 2–3 wymagania. Reszta trafia do zadań na kolejny tydzień jako zadania bliźniacze.
