@@ -296,6 +296,10 @@ nav .ttl{color:#fff;font-weight:700;align-self:center;margin:0 6px;white-space:n
 .drawer .it.on{background:var(--acc2);font-weight:700}
 .drawer details.look>summary{list-style:none}.drawer details.look>summary::-webkit-details-marker{display:none}.drawer .sw8{padding:0 10px 8px 44px}
 .drawer hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+.drawer .dgt{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);padding:6px 10px 2px}
+nav.adm button{padding:8px 9px}
+.nsep{flex:none;width:1px;align-self:stretch;margin:7px 5px;background:#fff;opacity:.35}
+:is([data-theme=stokrotki],[data-theme=maki],[data-theme=swieta]) .nsep{background:var(--ink);opacity:.25}
 @keyframes slide{from{transform:translateX(-100%)}to{transform:none}} @keyframes fade{from{opacity:0}}
 body.calm .drawer .pane,body.calm .drawer .scrim{animation:none}
 /* arkusz potwierdzenia (pomyłka) z przytrzymaniem */
@@ -670,10 +674,13 @@ IC.baza='<path d="M4 5h16v14H4z"/><path d="M4 10h16M4 15h16M10 5v14"/>';
 IC.moduly='<rect x="3" y="3" width="7" height="7" rx="3.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="3.5"/>';
 IC.pomoce='<path d="M3 20h18"/><path d="M5 17c3-9 5-12 7-12s4 3 7 12"/><circle cx="12" cy="5" r="1.6"/>';
 const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||''}</svg>`;
-function navGroups(){return ADMIN?[[['pulpit','Pulpit'],['lista','Uczniowie'],['spot','Spotkania'],['podglad','Widok ucznia']].concat(S?[['naucz',S.name]]:[]),[['baza','Baza zadań'],['pomoce','Animacje'],['guide','Podręcznik']]].concat(ME&&ME.role==='owner'?[[['ludzie','Konta'],['naucz_t','Nauczyciele'],['stat','Statystyki']],[['opow','Korekta opowieści'],['ciek','Ciekawostki']]]:[]):[[['start','Start'],['cwicz','Ćwicz'],['wzory','Wzory'],['mapa','Postępy']],[['pomoce','Animacje'],['quiz','Quiz ABCD']],[['metoda','Jak to działa'],['omat','O maturze']],[['ust','Ustawienia']]]}
-function navItems(){return [].concat(...navGroups())}
-function nav(){const items=navItems(),el=document.getElementById('nav');el.className=ADMIN?'adm':'st';
- el.innerHTML=`<button class="mbtn" id="mb" aria-label="Menu">${ic('menu')}</button><span class="ttl">${ADMIN?'Q Matura · panel':'Q Matura'}</span><span class="navi">${items.map(([k,v])=>`<button class="${view===k?'on':''}" data-v="${k}">${v}</button>`).join('')}</span><span id="sync" style="margin-left:auto;color:#fff;opacity:.75;font-size:12px;align-self:center;white-space:nowrap"></span>`;sync(true);
+// Menu panelu w grupach według jednego klucza: od codziennej pracy z uczniami, przez treści, do administracji (tylko właściciel); na końcu podgląd i pomoc.
+// Grupa to tablica pozycji z nazwą w polu t (nagłówek w szufladzie); na pasku górnym grupy dzieli cienka kreska.
+function navGroups(){const G=(t,a)=>Object.assign(a,{t}),own=ME&&ME.role==='owner';
+ return ADMIN?[G('Praca z uczniami',[['pulpit','Pulpit'],['lista','Uczniowie'],['spot','Spotkania']].concat(S?[['naucz',S.name]]:[])),G('Treści',[['baza','Baza zadań'],['pomoce','Animacje']].concat(own?[['ciek','Ciekawostki'],['opow','Korekta opowieści']]:[]))].concat(own?[G('Administracja',[['ludzie','Konta'],['naucz_t','Nauczyciele'],['stat','Statystyki']])]:[]).concat([G('Podgląd i pomoc',[['podglad','Widok ucznia'],['guide','Podręcznik']])])
+ :[[['start','Start'],['cwicz','Ćwicz'],['wzory','Wzory'],['mapa','Postępy']],[['pomoce','Animacje'],['quiz','Quiz ABCD']],[['metoda','Jak to działa'],['omat','O maturze']],[['ust','Ustawienia']]]}
+function nav(){const el=document.getElementById('nav');el.className=ADMIN?'adm':'st';
+ el.innerHTML=`<button class="mbtn" id="mb" aria-label="Menu">${ic('menu')}</button><span class="ttl">${ADMIN?'Q Matura · panel':'Q Matura'}</span><span class="navi">${navGroups().map(g=>g.map(([k,v])=>`<button class="${view===k?'on':''}" data-v="${k}">${v}</button>`).join('')).join(ADMIN?'<i class="nsep" aria-hidden="true"></i>':'')}</span><span id="sync" style="margin-left:auto;color:#fff;opacity:.75;font-size:12px;align-self:center;white-space:nowrap"></span>`;sync(true);
  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));document.getElementById('mb').onclick=drawer;
  let tb=document.getElementById('tabbar');if(!tb){tb=document.createElement('div');tb.id='tabbar';tb.className='tabbar';document.body.appendChild(tb)}
  if(ADMIN){tb.innerHTML='';document.body.classList.remove('hasTabs');return}
@@ -685,7 +692,7 @@ function drawer(){const d=document.createElement('div');d.className='drawer';let
  const who=ADMIN?(ME?(ME.role==='owner'?'MSt':ME.name):'Prowadzący'):(S?S.name+' · '+(S.level==='PR'?'poziom rozszerzony':'poziom podstawowy'):'');
  const th=[['morze','#1f7a8c'],['piasek','#9a5b2e'],['daltonizm','#0072b2'],['kontrast','#000'],['noc','#12191b'],['stokrotki','#f1c232'],['maki','#d9432c'],['japonia','#7a6584'],['misa','#c9973e'],['alhambra','#2e6b65'],['swieta','#b5473c'],['brazylia','#00843d']];
  d.innerHTML=`<div class="scrim"></div><div class="pane" role="dialog" aria-label="Menu"><div style="padding:6px 10px 10px"><b style="font-size:1.1em">Q Matura</b><div class="mut">${who}</div></div>
- ${grp.map(g=>g.map(([k,v])=>`<button class="it ${view===k?'on':''}" data-v="${k}">${ic(k)}<span>${v}${k==='naucz'?'<small>Raport przed spotkaniem</small>':''}</span></button>`).join('')).join('<hr>')}
+ ${grp.map(g=>(g.t?`<div class="dgt">${g.t}</div>`:'')+g.map(([k,v])=>`<button class="it ${view===k?'on':''}" data-v="${k}">${ic(k)}<span>${v}${k==='naucz'?'<small>Raport przed spotkaniem</small>':''}</span></button>`).join('')).join('<hr>')}
  ${ADMIN?`<hr><details class="look"><summary class="it">${ic('look')}<span>Wygląd panelu</span></summary><div class="sw8">${th.map(([k,c])=>`<span class="swatch ${adminTheme()===k?'on':''}" data-at="${k}" title="${k}" style="background:${c};width:26px;height:26px;display:inline-block;margin:6px 6px 0 0"></span>`).join('')}</div></details><a class="it" href="../" style="text-decoration:none">${ic('moduly')}<span>Wszystkie moduły QUOZ</span></a>`:ls('pin')||localStorage.getItem('quoz_prow')?`<button class="it" id="dadm">${ic('lista')}<span>Panel prowadzącego</span></button>`:''}<hr><button class="it" id="dout">${ic('out')}<span>${PREVIEW?'Wróć do panelu':ADMIN?'Wyloguj z panelu':'Wyloguj się'}</span></button></div>`;
  document.body.appendChild(d);const close=()=>d.remove();d.querySelector('.scrim').onclick=close;document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}});
  d.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{close();go(b.dataset.v)});
