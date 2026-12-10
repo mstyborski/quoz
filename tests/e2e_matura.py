@@ -306,7 +306,7 @@ with sync_playwright() as p:
     # --- menu ucznia, pomyłka z potwierdzeniem ---
     pg.goto(BASE + '/matura/'); pg.wait_for_selector('#tabbar button'); pg.click('#tbm'); pg.wait_for_selector('.drawer .it')
     ok(pg.locator('.drawer [data-v="omat"]').count() == 1 and pg.locator('#dout').count() == 1, 'dolny pasek i szuflada menu ucznia (z wylogowaniem)')
-    ok(pg.locator('.drawer [data-v="cwicz"]').count() == 0 and pg.locator('.drawer small').count() == 0 and pg.locator('.drawer .it').last.get_attribute('id') == 'dout' and 'Jak to działa' in pg.inner_text('.drawer'), 'szuflada na telefonie: bez pozycji z dolnego paska, same hasła, wylogowanie na końcu')
+    ok(pg.locator('.drawer [data-v="cwicz"]').count() == 0 and pg.locator('.drawer small').count() == 0 and pg.locator('.drawer .it').last.get_attribute('id') == 'dout' and 'Jak to działa' in pg.inner_text('.drawer') and pg.locator('.drawer #dpol').count() == 1, 'szuflada na telefonie: bez pozycji z dolnego paska, same hasła, „Poleć Q Maturę”, wylogowanie na końcu')
     pinZap = pg.evaluate("localStorage.getItem('qm_pin')")
     ok(bool(pinZap) and pg.locator('#dadm').count() == 1, 'prowadzący zalogowany na tym urządzeniu widzi w menu ucznia przejście do panelu')
     pg.evaluate("localStorage.removeItem('qm_pin')"); pg.reload(); pg.wait_for_selector('#tabbar button'); pg.click('#tbm'); pg.wait_for_selector('.drawer .it')

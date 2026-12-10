@@ -19,6 +19,14 @@
   // linki do dokumentów zachowują wybraną skórkę
   if (/[?&]skora=/.test(location.search)) all('a[href]', function (e) { var h = e.getAttribute('href'), m = h.match(/^([\w-]+\.html)(#.*)?$/); if (m) e.href = m[1] + '?skora=' + sk + (m[2] || ''); });
 
+  // polecenie z aplikacji: ?od=<losowy znacznik> zostaje tylko w tej przeglądarce (bez wysyłania gdziekolwiek),
+  // żeby po uruchomieniu zakupów dało się przypisać zakup do polecającego; pierwsze polecenie wygrywa, ważne 60 dni
+  var od = (location.search.match(/[?&]od=([a-z0-9]{4,12})(?:&|$)/) || [])[1];
+  try {
+    var bylo = JSON.parse(localStorage.getItem('qm_polecil') || 'null');
+    if (od && (!bylo || Date.now() - bylo.t > 60 * 864e5)) localStorage.setItem('qm_polecil', JSON.stringify({ od: od, t: Date.now() }));
+  } catch (e) {}
+
   // termin dostępu i adres aplikacji
   if (C.dostepDo) all('[data-dostep]', function (e) { e.textContent = C.dostepDo; });
   if (C.aplikacjaUrl) all('[data-aplikacja]', function (e) { e.href = C.aplikacjaUrl; });

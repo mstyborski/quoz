@@ -90,7 +90,8 @@
     <li>informację o zalogowaniu, aby nie trzeba było logować się przy każdym otwarciu,</li>
     <li>kopię danych nauki, aby aplikacja działała przy słabym zasięgu i wysłała wyniki, gdy połączenie wróci,</li>
     <li>ustawienia, takie jak skórka, dźwięk czy tryb nocny,</li>
-    <li>zakreślenia w rozwiązaniach, które zostają tylko na tym urządzeniu.</li>
+    <li>zakreślenia w rozwiązaniach, które zostają tylko na tym urządzeniu,</li>
+    <li>losowy znacznik z linku polecającego (parametr „od”), jeśli ktoś poleci Ci Q Maturę; znacznik nie zawiera danych osoby polecającej i zostaje w przeglądarce przez 60 dni.</li>
   </ul>
   <p>Te dane można usunąć, wylogowując się albo czyszcząc dane witryny w ustawieniach przeglądarki. Strona płatności Stripe może zapisywać własne pliki cookies, potrzebne do bezpiecznej płatności.</p>
 
@@ -105,6 +106,7 @@
       <li>Okresy przechowywania (trzy miesiące po końcu dostępu, dzienniki serwerów) oraz los danych uczniów, którzy przystępują do sesji poprawkowej w sierpniu.</li>
       <li>Umowy powierzenia z Supabase, dostawcą poczty i biurem rachunkowym; podstawa przekazania danych do USA (Supabase, GitHub, Stripe, Google, Apple).</li>
       <li>Google Fonts (przekazanie adresu IP bez zgody); zalecane przeniesienie fontów do własnych plików przed publikacją.</li>
+      <li>Znacznik polecającego (parametr „od” w linku, zapis w localStorage na 60 dni, losowy i bez danych osobowych): czy wymaga zgody, jeśli posłuży do przypisania zakupu polecającemu.</li>
       <li>Czy brak banera cookies jest dopuszczalny przy pamięci przeglądarki wyłącznie niezbędnej do działania.</li>
       <li>Czy prowadzić rejestr czynności przetwarzania i czy potrzebna jest ocena skutków dla ochrony danych (dane osób niepełnoletnich).</li>
     </ul>

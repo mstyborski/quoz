@@ -16,6 +16,10 @@
     test: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qtest/ariz',      // Q Test (test domyślny ARiZ na Supabase od 2026-12-09; pozostałe testy: test/testy.js)
     matura: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qmatura'     // Q Matura (Supabase od 2026-12-09)
   };
+  // Strony z opisem modułów (link „Poleć Q Maturę” w aplikacji). Po przejściu na własną domenę wystarczy zmienić adres tutaj.
+  window.QUOZ_STRONY = window.QUOZ_STRONY || {
+    matura: 'https://mstyborski.github.io/quoz/strona-qmatura/'
+  };
   // Prace serwisowe: tekst komunikatu wstrzymuje połączenia modułu z serwerem (wyniki czekają na urządzeniu). Puste = normalna praca.
   window.QUOZ_SERWIS = window.QUOZ_SERWIS || {
     matura: ''
