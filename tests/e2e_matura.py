@@ -591,6 +591,7 @@ with sync_playwright() as p:
     pg.evaluate("go('metoda')"); pg.wait_for_selector('#m-prognoza')
     ok('modelu Rascha' in pg.inner_text('main') and pg.locator('.guide[id^="m-"]').count() >= 7, 'zakładka „Metoda”: opis metod dla ucznia')
     pg.evaluate("go('mapa')"); ok('Twoja kalibracja' in pg.inner_text('main'), 'mapa: karta kalibracji ucznia')
+    ok(pg.locator('.mapleg .mlr').count() == 5 and 'jeszcze nie ćwiczone' in pg.inner_text('.mapleg'), 'mapa: objaśnienie kolorów pól pod mapą')
     pg.evaluate("go('start')"); ok('działa inaczej' in pg.inner_text('main'), 'start: zaproszenie do poznania metody')
     pg.click('#metNo'); pg.wait_for_timeout(300); ok('działa inaczej' not in pg.inner_text('main'), 'zaproszenie można odłożyć')
     # --- quiz ABCD: wyniki wyłącznie w pamięci urządzenia ---
