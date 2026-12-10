@@ -97,7 +97,8 @@ const DZ={I:'Liczby rzeczywiste',II:'Wyrażenia algebraiczne',III:'Równania i n
 const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII'];
 const LS='qm_zaleznosci_v1';
 let W={},BASE=[],E=[],SEL=null,codes=[];
-const dzOf=c=>c.replace(/^SP-/,'').split('.')[0];
+const SPDZ={I:'I',II:'I',III:'II',IV:'II',V:'I',VI:'III',VII:'V',VIII:'VIII',IX:'VIII',X:'IX',XI:'X',XII:'XI',XIII:'XII'};  // SP ma własną numerację działów
+const dzOf=c=>{const m=/^(SP-)?([IVX]+)/.exec(c);return m[1]?(SPDZ[m[2]]||m[2]):m[2]};
 const isR=c=>/\.R/.test(c)||c==='I.R';
 const keyOf=c=>{const m=/^(SP-)?([IVX]+)(?:\.(R)?(\d+)?)?/.exec(c);return [ROM.indexOf(m[2]),m[1]?1:0,m[3]?1:0,+(m[4]||0)]};
 const cmp=(a,b)=>{const x=keyOf(a),y=keyOf(b);for(let i=0;i<4;i++)if(x[i]!==y[i])return x[i]-y[i];return 0};

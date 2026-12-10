@@ -218,7 +218,7 @@ t('26', 'wybor', 1, 'III', 'X.2 VIII.12', 'Krawędź boczna ostrosłupa prawidł
   hint=['Krawędź boczna, wysokość i połowa przekątnej tworzą trójkąt prostokątny.', 'Wysokość leży naprzeciw kąta $60^\\circ$: $H=12\\sin60^\\circ$.'],
   rozwiazanie='$H=12\\sin60^\\circ=12\\cdot\\tfrac{\\sqrt3}{2}=6\\sqrt3$.')
 
-t('27', 'wybor', 1, 'III', 'XI.1 SP-XI.1', 'W pewnym ostrosłupie liczba wszystkich krawędzi jest o $9$ większa od liczby wszystkich wierzchołków.\n\n' + WYB + '\n\nPodstawą tego ostrosłupa jest',
+t('27', 'wybor', 1, 'III', 'SP-XI.1', 'W pewnym ostrosłupie liczba wszystkich krawędzi jest o $9$ większa od liczby wszystkich wierzchołków.\n\n' + WYB + '\n\nPodstawą tego ostrosłupa jest',
   opcje={'A': 'sześciokąt.', 'B': 'ośmiokąt.', 'C': 'dziewięciokąt.', 'D': 'dziesięciokąt.'}, poprawna='D',
   bledy={'C': 'Ostrosłup ma $n+1$ wierzchołków (wierzchołek ostrosłupa!) i $2n$ krawędzi.', 'A': 'Dla sześciokąta: $12$ krawędzi i $7$ wierzchołków – różnica $5$.', 'B': 'Dla ośmiokąta: $16$ krawędzi i $9$ wierzchołków – różnica $7$.'},
   hint=['Ostrosłup o podstawie $n$-kąta ma $2n$ krawędzi i $n+1$ wierzchołków.', '$2n-(n+1)=9$.'],
