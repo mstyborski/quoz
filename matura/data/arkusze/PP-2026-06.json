@@ -76,7 +76,8 @@
     "$\\dfrac{3^8}{3^{-20}}=3^{8+20}=3^{28}$; teraz zapisz to jako potęgę liczby $9$."
    ],
    "rozwiazanie": "$\\dfrac{9^4}{3^{-20}}=\\dfrac{3^8}{3^{-20}}=3^{28}=(3^2)^{14}=9^{14}$.",
-   "latwosc_est": 0.65
+   "latwosc_est": 0.65,
+   "opowiesc": "Mamy zapisać iloraz $\\dfrac{9^4}{3^{-20}}$ jako potęgę liczby $9$. Potęgi o różnych podstawach trudno dzielić, więc najpierw sprowadzimy obie do podstawy $3$, bo $9=3^2$. Po wykonaniu dzielenia wrócimy do podstawy $9$.\n\n---\n\nMamy $9^4=\\left(3^2\\right)^4=3^8$. Przy dzieleniu potęg o tej samej podstawie odejmujemy wykładniki:\n$$\\frac{3^8}{3^{-20}}=3^{8-(-20)}=3^{28}.$$\n\n---\n\nPonieważ $28=2\\cdot14$, mamy $3^{28}=\\left(3^2\\right)^{14}=9^{14}$. Poprawna jest odpowiedź C. Najczęstsza pułapka to odjęcie wykładników bez zmiany znaku: odejmując liczbę ujemną, dodajemy jej wartość bezwzględną."
   },
   {
    "id": "PP-2026-06-3",
@@ -112,7 +113,8 @@
     "$\\sqrt[3]{25}=5^{2/3}$, a $\\log_5 5^{a}=a$."
    ],
    "rozwiazanie": "$\\sqrt[3]{25}=\\left(5^2\\right)^{1/3}=5^{2/3}$, więc $\\log_5\\sqrt[3]{25}=\\tfrac23$.",
-   "latwosc_est": 0.77
+   "latwosc_est": 0.77,
+   "opowiesc": "Mamy obliczyć $\\log_5\\sqrt[3]{25}$, czyli wykładnik, do którego trzeba podnieść $5$, aby otrzymać $\\sqrt[3]{25}$. Zapiszemy liczbę logarytmowaną jako potęgę piątki i odczytamy wykładnik.\n\n---\n\nMamy $25=5^2$, a pierwiastek trzeciego stopnia to potęga o wykładniku $\\frac13$. Zatem\n$$\\sqrt[3]{25}=\\left(5^2\\right)^{\\frac13}=5^{\\frac23}.$$\n\n---\n\nStąd $\\log_5\\sqrt[3]{25}=\\frac23$, czyli poprawna jest odpowiedź B. Stopień pierwiastka trafia do mianownika wykładnika, a nie do licznika."
   },
   {
    "id": "PP-2026-06-4",
@@ -148,7 +150,8 @@
     "$x^3-2x^2+x=x(x^2-2x+1)$ – rozpoznaj wzór skróconego mnożenia."
    ],
    "rozwiazanie": "$x^3-2x^2+x=x(x^2-2x+1)=x(x-1)^2$.",
-   "latwosc_est": 0.73
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy wskazać wyrażenie równe $x^3-2x^2+x$. Każdy wyraz zawiera $x$, więc wyłączymy go przed nawias, a w nawiasie rozpoznamy wzór skróconego mnożenia.\n\n---\n\nPo wyłączeniu $x$ mamy $x^3-2x^2+x=x\\left(x^2-2x+1\\right)$. Wyrażenie w nawiasie to kwadrat różnicy: $x^2-2x+1=(x-1)^2$. Zatem\n$$x^3-2x^2+x=x(x-1)^2.$$\n\n---\n\nPoprawna jest odpowiedź A. Odpowiedź B powstaje z pomylenia $x^2-2x+1$ z różnicą kwadratów $x^2-1$."
   },
   {
    "id": "PP-2026-06-5",
@@ -217,7 +220,8 @@
     "$(x^3+1)(x-2)=x^4-2x^3+x-2$."
    ],
    "rozwiazanie": "$x^4-(x^4-2x^3+x-2)=2x^3-x+2$.",
-   "latwosc_est": 0.72
+   "latwosc_est": 0.72,
+   "opowiesc": "Mamy obliczyć $W(x)-V(x)\\cdot H(x)$. Najpierw wymnożymy wielomiany $V$ i $H$, a potem odejmiemy iloczyn od $W$, pamiętając, że minus przed nawiasem zmienia znaki wszystkich wyrazów.\n\n---\n\nIloczyn jest równy\n$$(x^3+1)(x-2)=x^4-2x^3+x-2.$$\n\n---\n\nOdejmujemy go od $W(x)=x^4$:\n$$\\begin{aligned}&x^4-\\left(x^4-2x^3+x-2\\right)\\\\&=x^4-x^4+2x^3-x+2\\\\&=2x^3-x+2.\\end{aligned}$$\nPoprawna jest odpowiedź A. Wyraz $x^4$ redukuje się, dlatego odpowiedzi C i D, w których pozostaje, można odrzucić od razu."
   },
   {
    "id": "PP-2026-06-7",
@@ -252,7 +256,8 @@
     "Współczynnik przy $x^2$ jest ujemny ($-2$), więc parabola ma ramiona w dół – wartości dodatnie są między miejscami zerowymi."
    ],
    "rozwiazanie": "Miejsca zerowe: $-3$ i $2$. Parabola ma ramiona skierowane w dół, więc wartości dodatnie są dla $x\\in(-3,2)$.",
-   "latwosc_est": 0.8
+   "latwosc_est": 0.8,
+   "opowiesc": "Mamy rozwiązać nierówność $-2(x+3)(x-2)>0$. Lewa strona jest trójmianem kwadratowym w postaci iloczynowej, więc miejsca zerowe widać od razu. Ustalimy, w którą stronę są skierowane ramiona paraboli, i odczytamy, gdzie trójmian jest dodatni.\n\n---\n\nIloczyn zeruje się dla $x=-3$ i dla $x=2$. Współczynnik przy $x^2$ jest równy $-2$, więc ramiona paraboli są skierowane w dół. Taka parabola leży nad osią $Ox$ między miejscami zerowymi.\n\n---\n\nNierówność jest ostra, więc miejsca zerowe nie należą do zbioru rozwiązań. Rozwiązaniem jest przedział $(-3,2)$, czyli poprawna jest odpowiedź B."
   },
   {
    "id": "PP-2026-06-8",
@@ -291,7 +296,8 @@
     "Dostaniesz $8x^2+10x+3=0$; po obliczeniu pierwiastków sprawdź, który jest mniejszy od $-\\tfrac23$."
    ],
    "rozwiazanie": "$9x^2+12x=x^2+2x-3$, czyli $8x^2+10x+3=0$, $\\Delta=4$, $x=\\dfrac{-10\\pm2}{16}$, więc $x=-\\tfrac12$ lub $x=-\\tfrac34$. Do przedziału $\\left(-\\infty,-\\tfrac23\\right)$ należy tylko $x=-\\tfrac34$ (bo $-\\tfrac34<-\\tfrac23<-\\tfrac12$).",
-   "latwosc_est": 0.65
+   "latwosc_est": 0.65,
+   "opowiesc": "Mamy znaleźć te rozwiązania równania wymiernego, które są mniejsze od $-\\frac23$. Pomnożymy obie strony przez oba mianowniki, otrzymamy równanie kwadratowe, rozwiążemy je, a na końcu sprawdzimy, które pierwiastki należą do wskazanego przedziału.\n\n---\n\nZałożenia $x\\ne0$ i $x\\ne1$ gwarantują, że mianowniki są różne od zera. Mnożąc obie strony przez $3x(x-1)$, otrzymujemy\n$$3x(3x+4)=(x+3)(x-1),$$\nczyli $9x^2+12x=x^2+2x-3$, a po uporządkowaniu\n$$8x^2+10x+3=0.$$\n\n---\n\nWyróżnik jest równy $\\Delta=100-96=4$, więc\n$$\\begin{aligned}x_1&=\\frac{-10-2}{16}=-\\frac34\\\\x_2&=\\frac{-10+2}{16}=-\\frac12.\\end{aligned}$$\nObie liczby są różne od $0$ i od $1$, więc są rozwiązaniami równania.\n\n---\n\nPozostaje porównać je z $-\\frac23$. Sprowadzając do wspólnego mianownika $12$, mamy $-\\frac34=-\\frac9{12}$, $-\\frac23=-\\frac8{12}$ i $-\\frac12=-\\frac6{12}$. Zatem $-\\frac34\\lt-\\frac23\\lt-\\frac12$. Do przedziału $\\left(-\\infty,-\\frac23\\right)$ należy tylko $x=-\\frac34$."
   },
   {
    "id": "PP-2026-06-9",
@@ -326,7 +332,8 @@
     "Liściastych (bez zmiany: $y$) byłoby trzy razy więcej niż $x+18$."
    ],
    "rozwiazanie": "Łącznie $x+y=198$; po dosadzeniu iglastych jest ich $x+18$, a liściastych $y=3(x+18)$.",
-   "latwosc_est": 0.58
+   "latwosc_est": 0.58,
+   "opowiesc": "Mamy wybrać układ równań opisujący liczby drzew w parku. Pierwsze równanie mówi o łącznej liczbie drzew, drugie o sytuacji, w której iglastych byłoby o $18$ więcej. Najwięcej uwagi wymaga przełożenie słów „trzy razy więcej” na wzór.\n\n---\n\nDrzew jest razem $198$, więc $x+y=198$. Po dosadzeniu $18$ drzew iglastych byłoby ich $x+18$. Liściastych miałoby być trzy razy więcej, więc liczba $y$ jest trzykrotnością liczby $x+18$:\n$$y=3(x+18).$$\n\n---\n\nPoprawna jest odpowiedź D. Nawias jest tu konieczny, bo potrajamy całą nową liczbę drzew iglastych, a nie tylko $x$. Dobrym sprawdzianem jest pytanie, która liczba ma być większa: w odpowiedzi A trzy razy większa wyszłaby liczba drzew iglastych."
   },
   {
    "id": "PP-2026-06-10",
@@ -358,7 +365,8 @@
     "Punkt przecięcia z osią $Oy$ to $(0,f(0))$."
    ],
    "rozwiazanie": "$a=3>0$, więc $f$ jest rosnąca (P). $f(0)=-4$, więc wykres przecina oś $Oy$ w punkcie $(0,-4)$ (F).",
-   "latwosc_est": 0.73
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy ocenić dwa stwierdzenia o funkcji liniowej $f(x)=3x-4$. We wzorze $f(x)=ax+b$ współczynnik $a$ decyduje o monotoniczności, a wyraz wolny $b$ wskazuje, gdzie wykres przecina oś $Oy$.\n\n---\n\nWspółczynnik kierunkowy jest równy $3$, a więc jest dodatni. Funkcja jest rosnąca i pierwsze stwierdzenie jest prawdziwe.\n\n---\n\nWykres przecina oś $Oy$ w punkcie $(0,f(0))$, a $f(0)=-4$. Punktem przecięcia jest $(0,-4)$, a nie $(0,4)$, więc drugie stwierdzenie jest fałszywe."
   },
   {
    "id": "PP-2026-06-11",
@@ -393,7 +401,8 @@
     "$2\\cdot4-2k+6=0$."
    ],
    "rozwiazanie": "$f(2)=8-2k+6=14-2k=0$, więc $k=7$.",
-   "latwosc_est": 0.73
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy obliczyć $k$, wiedząc, że liczba $2$ jest miejscem zerowym funkcji $f(x)=2x^2-kx+6$. Miejsce zerowe to argument, dla którego wartość funkcji jest równa zeru. Podstawimy więc $x=2$ i przyrównamy wynik do zera.\n\n---\n\nMamy $f(2)=2\\cdot2^2-2k+6=8-2k+6=14-2k$. Z warunku $14-2k=0$ otrzymujemy $k=7$.\n\n---\n\nPoprawna jest odpowiedź C. Przy podstawianiu warto pamiętać, że $2x^2$ oznacza $2\\cdot x^2$, a nie $(2x)^2$. Można też sprawdzić wynik: $f(x)=2x^2-7x+6=(x-2)(2x-3)$ rzeczywiście zeruje się dla $x=2$."
   },
   {
    "id": "PP-2026-06-12.1",
@@ -452,7 +461,8 @@
     "Najwyższy punkt wykresu to $(2,3)$; pytamy o jego pierwszą współrzędną."
    ],
    "rozwiazanie": "Miejsca zerowe: $-\\tfrac72$, $-2$ (zamalowany punkt $(-2,0)$) i $3$, czyli trzy. Największa wartość $3$ jest osiągana dla argumentu $2$.",
-   "latwosc_est": 0.58
+   "latwosc_est": 0.58,
+   "opowiesc": "Mamy policzyć miejsca zerowe funkcji określonej trzema wzorami i wskazać argument, dla którego przyjmuje ona największą wartość. Każdy wzór obowiązuje tylko na swoim przedziale, więc przy każdym kawałku sprawdzimy, czy znalezione miejsce zerowe do tego przedziału należy.\n\n---\n\nNa pierwszym kawałku równanie $\\frac43x+\\frac{14}3=0$ daje $x=-\\frac72$, a ta liczba należy do przedziału $[-5,-2)$. Na drugim równanie $\\frac34x+\\frac32=0$ daje $x=-2$, która należy do przedziału $[-2,2]$; na wykresie widać zamalowany punkt $(-2,0)$. Na trzecim równanie $-3x+9=0$ daje $x=3$, która należy do przedziału $(2,4)$. Funkcja ma więc dokładnie trzy miejsca zerowe.\n\n---\n\nPierwszy kawałek rośnie, ale tylko do wartości bliskich $2$, bo koniec $-2$ jest z niego wyłączony. Drugi rośnie od $0$ do $f(2)=\\frac34\\cdot2+\\frac32=3$. Trzeci maleje od wartości bliskich $3$, ale samej wartości $3$ nie osiąga, bo $2$ do jego przedziału nie należy. Największą wartością jest więc $3$, przyjmowana tylko dla argumentu $2$."
   },
   {
    "id": "PP-2026-06-12.2",
@@ -519,7 +529,8 @@
     "Miejsce zerowe pierwszego odcinka: $\\tfrac43x+\\tfrac{14}{3}=0$, czyli $x=-\\tfrac72$."
    ],
    "rozwiazanie": "Dziedzina: $[-5,4)$. Wartości nieujemne: od miejsca zerowego $-\\tfrac72$ do miejsca zerowego $3$, czyli $\\left[-\\tfrac72,3\\right]$ (wartość w $x=-2$ wynosi $0$, więc nie ma przerwy).",
-   "latwosc_est": 0.61
+   "latwosc_est": 0.61,
+   "opowiesc": "Mamy podać dziedzinę funkcji $f$ i zbiór argumentów, dla których jej wartości są nieujemne, czyli większe od zera lub równe zeru. Dziedzinę złożymy z trzech przedziałów ze wzoru, a znak funkcji odczytamy, przechodząc kolejno przez kawałki wykresu.\n\n---\n\nPrzedziały $[-5,-2)$, $[-2,2]$ i $(2,4)$ przylegają do siebie bez luk, więc razem tworzą przedział $[-5,4)$. To jest dziedzina funkcji $f$.\n\n---\n\nNa pierwszym kawałku funkcja rośnie i zeruje się dla $x=-\\frac72$, więc jest nieujemna od $-\\frac72$ do końca tego kawałka. W punkcie $-2$ wykres spada, ale tylko do wartości $f(-2)=0$, która wciąż jest nieujemna. Dalej funkcja rośnie do $3$, a na trzecim kawałku maleje i zeruje się dla $x=3$, po czym przyjmuje wartości ujemne. Funkcja jest nieujemna dla $x\\in\\left[-\\frac72,3\\right]$. Gdyby w punkcie $-2$ wartość była ujemna, zbiór rozpadłby się na dwa przedziały; tutaj wartość $0$ sprawia, że jest jeden."
   },
   {
    "id": "PP-2026-06-13.1",
@@ -555,7 +566,8 @@
     "Liczby $t$ i $-9$ leżą w tej samej odległości od $-3$."
    ],
    "rozwiazanie": "$-9$ jest o $6$ na lewo od $-3$, więc $t$ jest o $6$ na prawo: $t=-3+6=3$.",
-   "latwosc_est": 0.71
+   "latwosc_est": 0.71,
+   "opowiesc": "Mamy znaleźć liczbę $t\\ne-9$, dla której $f(t)=f(-9)$. Parabola jest symetryczna względem prostej pionowej przechodzącej przez wierzchołek, więc punkty o tej samej wartości leżą w jednakowej odległości od osi symetrii, po jej przeciwnych stronach.\n\n---\n\nOsią symetrii jest prosta $x=-3$. Liczba $-9$ leży o $6$ na lewo od $-3$, więc liczba $t$ leży o $6$ na prawo:\n$$t=-3+6=3.$$\n\n---\n\nPoprawna jest odpowiedź A. Można to też zapisać tak: $-3$ jest średnią arytmetyczną liczb $-9$ i $t$, czyli $\\frac{-9+t}{2}=-3$, skąd $t=3$."
   },
   {
    "id": "PP-2026-06-13.2",
@@ -591,7 +603,8 @@
     "Odejmowanie w argumencie przesuwa wykres w prawo."
    ],
    "rozwiazanie": "Wykres $g$ to wykres $f$ przesunięty o $5$ w prawo, więc $W_g=(-3+5,7)=(2,7)$.",
-   "latwosc_est": 0.65
+   "latwosc_est": 0.65,
+   "opowiesc": "Mamy znaleźć wierzchołek paraboli $g(x)=f(x-5)$, wiedząc, że wierzchołek paraboli $f$ to $W=(-3,7)$. Wzór $g(x)=f(x-5)$ opisuje przesunięcie wykresu wzdłuż osi $Ox$. Ustalimy, w którą stronę i o ile.\n\n---\n\nFunkcja $g$ przyjmuje w punkcie $x$ tę wartość, którą $f$ przyjmowała w punkcie o $5$ mniejszym. Wszystko, co na wykresie $f$ działo się w punkcie $a$, na wykresie $g$ dzieje się w punkcie $a+5$. Wykres $g$ jest więc wykresem $f$ przesuniętym o $5$ w prawo, a wartości się nie zmieniają.\n\n---\n\nWierzchołek przesuwa się razem z całą parabolą: $(-3+5,\\ 7)=(2,7)$. Poprawna jest odpowiedź D. Minus w nawiasie $x-5$ łatwo skojarzyć z przesunięciem w lewo; dobrym sprawdzianem jest pytanie, dla jakiego $x$ wyrażenie w nawiasie jest równe $-3$. Odpowiedź brzmi $x=2$."
   },
   {
    "id": "PP-2026-06-14.1",
@@ -627,7 +640,8 @@
     "$a_5=a_1+4r$, gdzie $r=-6$."
    ],
    "rozwiazanie": "$a_5=2+4\\cdot(-6)=-22$.",
-   "latwosc_est": 0.75
+   "latwosc_est": 0.75,
+   "opowiesc": "Mamy obliczyć piąty wyraz ciągu, w którym każdy następny wyraz jest o $6$ mniejszy od poprzedniego. Możemy liczyć wyraz po wyrazie albo zauważyć, że od pierwszego do piątego wyrazu odejmujemy liczbę $6$ cztery razy.\n\n---\n\nKolejne wyrazy to $a_1=2$, $a_2=-4$, $a_3=-10$, $a_4=-16$, $a_5=-22$. To samo daje krótszy rachunek:\n$$a_5=a_1+4\\cdot(-6)=2-24=-22.$$\n\n---\n\nPoprawna jest odpowiedź C. Między pierwszym a piątym wyrazem są cztery kroki, a nie pięć; pięć kroków daje szósty wyraz $-28$ z odpowiedzi D."
   },
   {
    "id": "PP-2026-06-14.2",
@@ -661,7 +675,8 @@
     "Stała różnica oznacza ciąg arytmetyczny; jej znak mówi o monotoniczności."
    ],
    "rozwiazanie": "$a_{n+1}-a_n=-6$ dla każdego $n$: ciąg jest arytmetyczny (P) o różnicy ujemnej, więc malejący (P).",
-   "latwosc_est": 0.68
+   "latwosc_est": 0.68,
+   "opowiesc": "Mamy ocenić, czy ciąg określony wzorem $a_{n+1}=a_n-6$ jest arytmetyczny i czy jest malejący. Oba stwierdzenia rozstrzygniemy, badając różnicę dwóch kolejnych wyrazów.\n\n---\n\nZe wzoru rekurencyjnego wynika, że $a_{n+1}-a_n=-6$ dla każdego $n$. Różnica kolejnych wyrazów jest stała, więc ciąg jest arytmetyczny. Pierwsze stwierdzenie jest prawdziwe.\n\n---\n\nTa stała różnica jest ujemna, więc każdy wyraz jest mniejszy od poprzedniego. Ciąg jest malejący i drugie stwierdzenie też jest prawdziwe."
   },
   {
    "id": "PP-2026-06-15",
@@ -694,7 +709,8 @@
     "$4\\cdot7+6r=54$."
    ],
    "rozwiazanie": "$7+(7+r)+(7+2r)+(7+3r)=28+6r=54$, więc $r=\\tfrac{13}{3}$ i $a_2=7+\\tfrac{13}{3}=\\tfrac{34}{3}$.",
-   "latwosc_est": 0.68
+   "latwosc_est": 0.68,
+   "opowiesc": "Mamy obliczyć drugi wyraz czterowyrazowego ciągu arytmetycznego o pierwszym wyrazie $7$ i sumie $54$. Wszystkie wyrazy zapiszemy za pomocą różnicy $r$, z warunku na sumę obliczymy $r$, a potem $a_2=7+r$.\n\n---\n\nWyrazy ciągu to $7$, $7+r$, $7+2r$ i $7+3r$. Ich suma jest równa $28+6r$, więc\n$$28+6r=54,$$\nskąd $6r=26$ i $r=\\frac{13}{3}$.\n\n---\n\nDrugi wyraz jest równy\n$$a_2=7+\\frac{13}3=\\frac{34}3.$$\nWynik nie jest liczbą całkowitą i nie ma w tym nic niepokojącego. Sprawdźmy sumę: wyrazy to $\\frac{21}3$, $\\frac{34}3$, $\\frac{47}3$, $\\frac{60}3$, a ich suma jest równa $\\frac{162}3=54$."
   },
   {
    "id": "PP-2026-06-16",
@@ -729,7 +745,8 @@
     "$a_3=2$, więc $a_1a_5=a_2a_4=4$."
    ],
    "rozwiazanie": "$a_1a_5=a_2a_4=a_3^2=4$, więc iloczyn wynosi $4\\cdot4\\cdot2=32=2^5$.",
-   "latwosc_est": 0.66
+   "latwosc_est": 0.66,
+   "opowiesc": "Mamy obliczyć iloczyn wszystkich pięciu wyrazów ciągu geometrycznego, znając tylko wyraz środkowy, równy $2$. Wykorzystamy własność ciągu geometrycznego: iloczyn dwóch wyrazów położonych symetrycznie względem środka jest równy kwadratowi wyrazu środkowego.\n\n---\n\nJeżeli iloraz ciągu oznaczymy przez $q$, to $a_2=\\frac2q$ i $a_4=2q$, a także $a_1=\\frac2{q^2}$ i $a_5=2q^2$. Stąd\n$$a_2\\cdot a_4=4\\qquad\\text{oraz}\\qquad a_1\\cdot a_5=4.$$\n\n---\n\nIloczyn wszystkich wyrazów jest równy\n$$a_1\\cdot a_2\\cdot2\\cdot a_4\\cdot a_5=4\\cdot4\\cdot2=32.$$\nPoprawna jest odpowiedź C. Iloraz $q$ skrócił się w rachunku, więc wynik nie zależy od tego, jaki to ciąg geometryczny."
   },
   {
    "id": "PP-2026-06-17",
@@ -764,7 +781,8 @@
     "Przyprostokątna naprzeciw $\\alpha$ ma długość $8\\cdot\\tfrac14$; porównaj ją z drugą."
    ],
    "rozwiazanie": "Przyprostokątna naprzeciw $\\alpha$: $8\\cdot\\tfrac14=2$; druga: $\\sqrt{64-4}=2\\sqrt{15}>2$. Krótsza ma długość $2$.",
-   "latwosc_est": 0.62
+   "latwosc_est": 0.62,
+   "opowiesc": "Mamy obliczyć długość krótszej przyprostokątnej trójkąta prostokątnego o przeciwprostokątnej $8$, w którym $\\sin\\alpha=\\frac14$. Sinus to stosunek przyprostokątnej leżącej naprzeciw kąta do przeciwprostokątnej, więc od razu otrzymamy jedną przyprostokątną. Potem sprawdzimy, czy jest ona krótsza.\n\n---\n\nPrzyprostokątna naprzeciw kąta $\\alpha$ ma długość $8\\cdot\\frac14=2$. Druga przyprostokątna, z twierdzenia Pitagorasa, ma długość\n$$\\sqrt{8^2-2^2}=\\sqrt{60}=2\\sqrt{15}.$$\n\n---\n\nPonieważ $2\\sqrt{15}=\\sqrt{60}>\\sqrt4=2$, krótsza przyprostokątna ma długość $2$. Poprawna jest odpowiedź B. Mały sinus oznacza mały kąt, a naprzeciw mniejszego kąta leży krótszy bok."
   },
   {
    "id": "PP-2026-06-18",
@@ -800,7 +818,8 @@
     "Kąty $BCA$ i $BDA$ są oparte na tym samym łuku $AB$."
    ],
    "rozwiazanie": "$|\\sphericalangle BAD|=90^\\circ$ (oparty na średnicy), więc $|\\sphericalangle ADB|=180^\\circ-90^\\circ-18^\\circ=72^\\circ$. Kąt $BCA$ jest oparty na tym samym łuku $AB$, więc też ma $72^\\circ$.",
-   "latwosc_est": 0.77
+   "latwosc_est": 0.77,
+   "opowiesc": "Mamy obliczyć miarę kąta $BCA$. Ten kąt jest wpisany i oparty na łuku $AB$. Na tym samym łuku jest oparty kąt $ADB$, który łatwo obliczyć, bo leży w trójkącie z kątem prostym opartym na średnicy $BD$.\n\n---\n\nKąt $BAD$ jest oparty na średnicy $BD$, więc jest prosty. W trójkącie $ABD$ znamy zatem dwa kąty, $90^\\circ$ i $18^\\circ$, a trzeci jest równy\n$$|\\sphericalangle ADB|=180^\\circ-90^\\circ-18^\\circ=72^\\circ.$$\n\n---\n\nKąty $ADB$ i $ACB$ są wpisane i oparte na tym samym łuku $AB$, więc są równe. Kąt $BCA$ ma miarę $72^\\circ$, czyli poprawna jest odpowiedź C."
   },
   {
    "id": "PP-2026-06-19",
@@ -836,7 +855,8 @@
     "$\\dfrac{DE}{BC}=\\dfrac{AD}{AB}=\\dfrac{8}{6}$."
    ],
    "rozwiazanie": "$|AD|=6+2=8$. Z podobieństwa trójkątów $ABC$ i $ADE$: $\\dfrac{|DE|}{4}=\\dfrac86$, więc $|DE|=\\tfrac{16}{3}$.",
-   "latwosc_est": 0.52
+   "latwosc_est": 0.52,
+   "opowiesc": "Mamy obliczyć długość odcinka $DE$. Proste $k$ i $l$ są równoległe, więc trójkąty $ABC$ i $ADE$ są podobne: mają wspólny kąt przy wierzchołku $A$, a kąty przy prostych równoległych są równe. Odcinki $BC$ i $DE$ mają się do siebie tak jak odcinki $AB$ i $AD$.\n\n---\n\nPunkt $B$ leży między $A$ i $D$, więc $|AD|=|AB|+|BD|=6+2=8$. Z podobieństwa trójkątów\n$$\\begin{aligned}\\frac{|DE|}{|BC|}&=\\frac{|AD|}{|AB|}\\\\\\frac{|DE|}{4}&=\\frac86.\\end{aligned}$$\n\n---\n\nStąd $|DE|=4\\cdot\\frac43=\\frac{16}3$, czyli poprawna jest odpowiedź B. W proporcji trzeba porównywać odcinki mierzone od wierzchołka $A$: $AB$ z $AD$, a nie $AB$ z $BD$."
   },
   {
    "id": "PP-2026-06-20",
@@ -870,7 +890,8 @@
     "Stąd $|AE|=|DE|=|DB|$: masz dwa trójkąty równoramienne $ADE$ i $DBE$."
    ],
    "rozwiazanie": "$E$ jest środkiem przeciwprostokątnej $AC$ trójkąta prostokątnego $ADC$, więc $|DE|=|AE|$. Trójkąt $ADE$ jest równoramienny: $|\\sphericalangle ADE|=|\\sphericalangle EAD|=\\alpha$. Trójkąt $DBE$ też ($|DB|=|DE|$): $|\\sphericalangle DEB|=|\\sphericalangle DBE|=\\beta$. Kąt $ADE$ jest kątem zewnętrznym trójkąta $DBE$, więc $\\alpha=2\\beta$, czyli $|\\sphericalangle CAB|=2|\\sphericalangle ABE|$.",
-   "latwosc_est": 0.4
+   "latwosc_est": 0.4,
+   "opowiesc": "Mamy wykazać, że kąt przy wierzchołku $A$ jest dwa razy większy od kąta $ABE$. Wykorzystamy dwa trójkąty równoramienne. Jeden daje warunek $|DB|=|DE|$, a drugi znajdziemy, zauważając, że punkt $E$ jest środkiem przeciwprostokątnej trójkąta prostokątnego $ADC$. Na koniec połączymy kąty twierdzeniem o kącie zewnętrznym trójkąta.\n\n---\n\nOdcinek $CD$ jest wysokością, więc trójkąt $ADC$ jest prostokątny z kątem prostym przy $D$. Odcinek $BE$ jest środkową, więc $E$ jest środkiem boku $AC$, czyli przeciwprostokątnej tego trójkąta. Środek przeciwprostokątnej jest środkiem okręgu opisanego na trójkącie prostokątnym, dlatego jest jednakowo odległy od wszystkich trzech wierzchołków: $|AE|=|DE|=|CE|$.\n\n---\n\nOznaczmy $\\alpha=|\\sphericalangle CAB|$ i $\\beta=|\\sphericalangle ABE|$. Trójkąt $ADE$ jest równoramienny, bo $|AE|=|DE|$, więc kąty przy podstawie $AD$ są równe: $|\\sphericalangle ADE|=\\alpha$. Trójkąt $DBE$ jest równoramienny, bo $|DB|=|DE|$, więc $|\\sphericalangle DEB|=|\\sphericalangle DBE|=\\beta$.\n\n---\n\nKąt $ADE$ jest kątem zewnętrznym trójkąta $DBE$ przy wierzchołku $D$, bo punkty $A$, $D$, $B$ leżą na jednej prostej. Kąt zewnętrzny jest równy sumie dwóch kątów wewnętrznych do niego nieprzyległych, więc\n$$\\alpha=\\beta+\\beta=2\\beta.$$\nZatem $|\\sphericalangle CAB|=2\\cdot|\\sphericalangle ABE|$, co należało wykazać."
   },
   {
    "id": "PP-2026-06-21",
@@ -905,7 +926,8 @@
     "Dla kąta rozwartego cosinus jest ujemny."
    ],
    "rozwiazanie": "$\\cos^2\\alpha=1-\\tfrac{9}{25}=\\tfrac{16}{25}$, a kąt jest rozwarty, więc $\\cos\\alpha=-\\tfrac45$.",
-   "latwosc_est": 0.63
+   "latwosc_est": 0.63,
+   "opowiesc": "Mamy obliczyć cosinus kąta rozwartego, którego sinus jest równy $\\frac35$. Wartość bezwzględną cosinusa otrzymamy z jedynki trygonometrycznej, a znak ustalimy z tego, że kąt jest rozwarty.\n\n---\n\nZ równości $\\sin^2\\alpha+\\cos^2\\alpha=1$ mamy\n$$\\cos^2\\alpha=1-\\frac9{25}=\\frac{16}{25},$$\nwięc $\\cos\\alpha=\\frac45$ albo $\\cos\\alpha=-\\frac45$.\n\n---\n\nCosinus kąta rozwartego jest ujemny, zatem $\\cos\\alpha=-\\frac45$. Poprawna jest odpowiedź A. Odpowiedź D byłaby dobra dla kąta ostrego o tym samym sinusie."
   },
   {
    "id": "PP-2026-06-22",
@@ -943,7 +965,8 @@
     "Mając $A$ i środek $K$ boku $AB$, wyznacz $B$; punkt $S$ jest środkiem przekątnej $BD$."
    ],
    "rozwiazanie": "$\\tfrac12x+9=4x-5\\Rightarrow x=4$, $A=(4,11)$. $K$ jest środkiem $AB$, więc $B=(2\\cdot10-4,\\ 2\\cdot14-11)=(16,17)$. Przekątne dzielą się na połowy: $S$ jest środkiem $BD$, $S=\\left(\\tfrac{16+6}{2},\\tfrac{17+19}{2}\\right)=(11,18)$.",
-   "latwosc_est": 0.5
+   "latwosc_est": 0.5,
+   "opowiesc": "Mamy obliczyć współrzędne punktu przecięcia przekątnych równoległoboku. Przekątne równoległoboku dzielą się na połowy, więc punkt $S$ jest środkiem przekątnej $BD$. Wierzchołek $D$ znamy, a wierzchołek $B$ obliczymy w dwóch krokach: najpierw $A$ jako punkt wspólny prostych $AB$ i $AD$, potem $B$ z tego, że $K$ jest środkiem odcinka $AB$.\n\n---\n\nPunkt $A$ leży na obu prostych, więc jego pierwsza współrzędna spełnia równanie\n$$\\frac12x+9=4x-5,$$\nskąd $\\frac72x=14$ i $x=4$. Wtedy $y=4\\cdot4-5=11$, czyli $A=(4,11)$.\n\n---\n\nWspółrzędne środka odcinka są średnimi współrzędnych końców. Skoro $K=(10,14)$ jest środkiem odcinka $AB$, to\n$$\\begin{aligned}B&=\\left(2\\cdot10-4,\\ 2\\cdot14-11\\right)\\\\&=(16,17).\\end{aligned}$$\n\n---\n\nPunkt $S$ jest środkiem przekątnej $BD$, więc\n$$S=\\left(\\frac{16+6}2,\\ \\frac{17+19}2\\right)=(11,18).$$\nPrzekątne równoległoboku przecinają się w punkcie $S=(11,18)$. Wierzchołka $C$ nie musieliśmy wcale wyznaczać."
   },
   {
    "id": "PP-2026-06-23",
@@ -978,7 +1001,8 @@
     "$|AB|=\\sqrt{(1+3)^2+(-3-1)^2}$."
    ],
    "rozwiazanie": "$|AB|=\\sqrt{16+16}=4\\sqrt2$, więc obwód wynosi $4\\cdot4\\sqrt2=16\\sqrt2$.",
-   "latwosc_est": 0.68
+   "latwosc_est": 0.68,
+   "opowiesc": "Mamy obliczyć obwód kwadratu, którego dwa kolejne wierzchołki to $A=(-3,1)$ i $B=(1,-3)$. Kolejne wierzchołki wyznaczają bok kwadratu, więc wystarczy obliczyć długość odcinka $AB$ i pomnożyć ją przez $4$.\n\n---\n\nZe wzoru na odległość punktów\n$$\\begin{aligned}|AB|&=\\sqrt{(1-(-3))^2+(-3-1)^2}\\\\&=\\sqrt{16+16}\\\\&=4\\sqrt2.\\end{aligned}$$\n\n---\n\nObwód kwadratu jest równy $4\\cdot4\\sqrt2=16\\sqrt2$, czyli poprawna jest odpowiedź B. Gdyby $A$ i $B$ były przeciwległymi wierzchołkami, odcinek $AB$ byłby przekątną i wynik byłby inny; dlatego słowo „kolejnymi” w treści jest ważne."
   },
   {
    "id": "PP-2026-06-24",
@@ -1013,7 +1037,8 @@
     "Promień to połowa $|AB|=\\sqrt8$, więc $r^2=\\tfrac84$."
    ],
    "rozwiazanie": "Środek: $\\left(\\tfrac{1+3}{2},\\tfrac{1-1}{2}\\right)=(2,0)$. $|AB|=\\sqrt{4+4}=2\\sqrt2$, więc $r=\\sqrt2$ i $(x-2)^2+y^2=2$.",
-   "latwosc_est": 0.65
+   "latwosc_est": 0.65,
+   "opowiesc": "Mamy wskazać równanie okręgu, którego średnicą jest odcinek $AB$. Środek okręgu to środek średnicy, a promień to połowa jej długości. Równanie zapiszemy w postaci $(x-a)^2+(y-b)^2=r^2$.\n\n---\n\nŚrodek odcinka $AB$ ma współrzędne\n$$\\left(\\frac{1+3}2,\\ \\frac{1+(-1)}2\\right)=(2,0).$$\nDługość średnicy jest równa $|AB|=\\sqrt{2^2+(-2)^2}=2\\sqrt2$, więc promień $r=\\sqrt2$ i $r^2=2$.\n\n---\n\nOkrąg ma równanie $(x-2)^2+y^2=2$, czyli poprawna jest odpowiedź C. Po prawej stronie równania stoi kwadrat promienia, a nie kwadrat średnicy, który daje liczbę $8$ z odpowiedzi D."
   },
   {
    "id": "PP-2026-06-25",
@@ -1048,7 +1073,8 @@
     "$h^2=12^2-(6\\sqrt2)^2$."
    ],
    "rozwiazanie": "Połowa przekątnej podstawy: $\\tfrac{12\\sqrt2}{2}=6\\sqrt2$. $h=\\sqrt{144-72}=\\sqrt{72}=6\\sqrt2$.",
-   "latwosc_est": 0.64
+   "latwosc_est": 0.64,
+   "opowiesc": "Mamy obliczyć wysokość ostrosłupa prawidłowego czworokątnego, w którym wszystkie krawędzie mają długość $12$. Spodek wysokości leży w środku kwadratu podstawy. Wysokość, krawędź boczna i połowa przekątnej podstawy tworzą trójkąt prostokątny, w którym krawędź boczna jest przeciwprostokątną.\n\n---\n\nPrzekątna kwadratu o boku $12$ ma długość $12\\sqrt2$, więc jej połowa jest równa $6\\sqrt2$. Z twierdzenia Pitagorasa\n$$\\begin{aligned}H&=\\sqrt{12^2-\\left(6\\sqrt2\\right)^2}\\\\&=\\sqrt{144-72}\\\\&=\\sqrt{72}\\\\&=6\\sqrt2.\\end{aligned}$$\n\n---\n\nPoprawna jest odpowiedź D. Wysokość okazała się równa połowie przekątnej podstawy, więc w tym trójkącie prostokątnym obie przyprostokątne są równe, a krawędź boczna jest nachylona do podstawy pod kątem $45^\\circ$."
   },
   {
    "id": "PP-2026-06-26",
@@ -1082,7 +1108,8 @@
     "Przekrój osiowy to trójkąt o bokach $6,6,6$."
    ],
    "rozwiazanie": "$P_b=\\pi\\cdot3\\cdot6=18\\pi=2\\cdot9\\pi$ (P). Przekrój osiowy ma boki $6$, $6$ i $2r=6$, jest równoboczny, więc kąt rozwarcia ma $60^\\circ$ (P).",
-   "latwosc_est": 0.62
+   "latwosc_est": 0.62,
+   "opowiesc": "Mamy ocenić dwa stwierdzenia o stożku o promieniu podstawy $3$ i tworzącej $6$. Pierwsze sprawdzimy, obliczając oba pola, a drugie, oglądając przekrój osiowy stożka.\n\n---\n\nPole podstawy jest równe $\\pi\\cdot3^2=9\\pi$, a pole powierzchni bocznej $\\pi rl=\\pi\\cdot3\\cdot6=18\\pi$. Pole powierzchni bocznej jest dwa razy większe od pola podstawy, więc pierwsze stwierdzenie jest prawdziwe.\n\n---\n\nPrzekrój osiowy stożka jest trójkątem równoramiennym o ramionach równych tworzącej, czyli $6$, i podstawie równej średnicy, czyli $2\\cdot3=6$. Wszystkie boki są równe, więc trójkąt jest równoboczny. Kąt rozwarcia stożka to kąt przy wierzchołku tego trójkąta, czyli $60^\\circ$. Drugie stwierdzenie też jest prawdziwe."
   },
   {
    "id": "PP-2026-06-27",
@@ -1161,7 +1188,8 @@
     "Cyfra tysięcy $\\in\\{2,4,6,8\\}$, dwie środkowe cyfry dowolne."
    ],
    "rozwiazanie": "Pierwsza (i zarazem ostatnia) cyfra: $4$ możliwości, cyfry setek i dziesiątek: po $10$. Razem $4\\cdot10\\cdot10=400$.",
-   "latwosc_est": 0.75
+   "latwosc_est": 0.75,
+   "opowiesc": "Mamy policzyć liczby czterocyfrowe parzyste, w których cyfra tysięcy jest równa cyfrze jedności. Liczbę zbudujemy cyfra po cyfrze i zastosujemy regułę mnożenia. Najpierw wybierzemy cyfrę, na którą działają oba warunki: ostatnią, która jest zarazem pierwszą.\n\n---\n\nCyfra jedności musi być parzysta, a jako cyfra tysięcy nie może być zerem. Zostają $2$, $4$, $6$ i $8$, czyli $4$ możliwości. Wybór tej cyfry ustala jednocześnie pierwszą i ostatnią cyfrę liczby. Cyfry setek i dziesiątek są dowolne, każda na $10$ sposobów.\n\n---\n\nTakich liczb jest $4\\cdot10\\cdot10=400$, czyli poprawna jest odpowiedź A. Przykładem jest liczba $2572$."
   },
   {
    "id": "PP-2026-06-29",
@@ -1196,7 +1224,8 @@
     "Przyjmij, że w drugiej szkole jest $n$ uczniów, a w pierwszej $3n$."
    ],
    "rozwiazanie": "$\\dfrac{3n\\cdot9+n\\cdot13}{4n}=\\dfrac{40}{4}=10$.",
-   "latwosc_est": 0.79
+   "latwosc_est": 0.79,
+   "opowiesc": "Mamy obliczyć średni wiek wszystkich uczniów dwóch szkół o różnej liczbie uczniów. W takiej sytuacji nie wolno po prostu uśrednić dwóch średnich, bo każda szkoła ma inny udział w całości. Obliczymy łączny wiek wszystkich uczniów i podzielimy go przez ich liczbę.\n\n---\n\nOznaczmy liczbę uczniów drugiej szkoły przez $n$; w pierwszej jest ich $3n$. Suma lat uczniów pierwszej szkoły wynosi $3n\\cdot9=27n$, a drugiej $n\\cdot13=13n$. Razem jest $40n$ lat i $4n$ uczniów.\n\n---\n\nŚredni wiek jest równy\n$$\\frac{40n}{4n}=10.$$\nPoprawna jest odpowiedź A. Wynik leży bliżej $9$ niż $13$, bo uczniów w wieku średnio $9$ lat jest trzy razy więcej. Zwykła średnia $\\frac{9+13}2=11$ traktowałaby obie szkoły jednakowo."
   },
   {
    "id": "PP-2026-06-30",
@@ -1232,7 +1261,8 @@
     "Przy $26$ wynikach mediana to średnia $13$. i $14$. wyniku po uporządkowaniu."
    ],
    "rozwiazanie": "Uczniów jest $26$. Po uporządkowaniu: oceny $1$ zajmują miejsca $1$–$2$, $2$ – miejsce $3$, $3$ – miejsca $4$–$9$, $4$ – miejsca $10$–$14$. Wyniki $13$. i $14$. to $4$, więc mediana wynosi $4$.",
-   "latwosc_est": 0.79
+   "latwosc_est": 0.79,
+   "opowiesc": "Mamy wyznaczyć medianę ocen przedstawionych na diagramie. Mediana to środkowy wynik po uporządkowaniu wszystkich ocen od najmniejszej. Policzymy uczniów, a potem będziemy dodawać liczebności kolejnych ocen, aż dojdziemy do środka.\n\n---\n\nZ diagramu odczytujemy, że w klasie jest $26$ uczniów. Liczba jest parzysta, więc mediana jest średnią arytmetyczną ocen na miejscach $13.$ i $14.$\n\n---\n\nOceny $1$ zajmują miejsca $1$–$2$, ocena $2$ miejsce $3$, oceny $3$ miejsca $4$–$9$, a oceny $4$ miejsca $10$–$14$. Na obu środkowych miejscach jest więc ocena $4$ i mediana jest równa $4$. Poprawna jest odpowiedź C. Ocena $5$ z odpowiedzi D jest najczęstsza, czyli jest dominantą, a nie medianą."
   },
   {
    "id": "PP-2026-06-31",
@@ -1265,7 +1295,8 @@
     "Pierwsza liczba to $2$, $4$ albo $6$; dla każdej wypisz, jakie drugie liczby dają iloczyn większy od $16$."
    ],
    "rozwiazanie": "$|\\Omega|=30$. Pierwsza $2$: brak (najwyżej $14$). Pierwsza $4$: druga $5,6,7$ – $3$ zdarzenia. Pierwsza $6$: druga $3,4,5,7$ – $4$ zdarzenia. $|A|=7$, więc $P(A)=\\tfrac{7}{30}$.",
-   "latwosc_est": 0.62
+   "latwosc_est": 0.62,
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że pierwsza wylosowana liczba będzie parzysta, a iloczyn obu liczb większy od $16$. Losujemy bez zwracania i zapisujemy kolejność, więc wynikami są pary różnych liczb ze zbioru $K$. Policzymy wszystkie pary, a potem przejdziemy przez trzy możliwe parzyste pierwsze liczby i dla każdej wypiszemy pasujące drugie.\n\n---\n\nPierwszą liczbę wybieramy na $6$ sposobów, drugą na $5$, bo pierwsza już nie wraca. Zatem $|\\Omega|=6\\cdot5=30$.\n\n---\n\nJeżeli pierwsza jest $2$, to iloczyn wynosi najwyżej $2\\cdot7=14$, więc nie ma par sprzyjających. Jeżeli pierwsza jest $4$, to iloczyn przekracza $16$ dla drugiej liczby $5$, $6$ lub $7$, co daje $3$ pary. Jeżeli pierwsza jest $6$, to pasuje każda z pozostałych liczb poza $2$: liczby $3$, $4$, $5$ i $7$, co daje $4$ pary. Para $(4,4)$ nie występuje, bo losujemy bez zwracania.\n\n---\n\nZdarzeniu $A$ sprzyja $3+4=7$ wyników, więc\n$$P(A)=\\frac7{30}.$$"
   },
   {
    "id": "PP-2026-06-32",
@@ -1339,7 +1370,8 @@
     "Pierwiastek stopnia nieparzystego z liczby ujemnej istnieje i jest ujemny.",
     "$\\sqrt[3]{-125}=-5$, $\\sqrt[3]8=2$, $\\sqrt[5]{-243}=-3$."
    ],
-   "rozwiazanie": "$\\dfrac{-5+2}{-3}=1$."
+   "rozwiazanie": "$\\dfrac{-5+2}{-3}=1$.",
+   "opowiesc": "Mamy obliczyć wartość ułamka z pierwiastkami nieparzystego stopnia, w tym z liczb ujemnych. Taki pierwiastek ma ten sam znak co liczba pod pierwiastkiem. Obliczymy osobno licznik i mianownik.\n\n---\n\nMamy $\\sqrt[3]{-125}=-5$, bo $(-5)^3=-125$, oraz $\\sqrt[3]8=2$. Licznik jest równy $-5+2=-3$. W mianowniku $\\sqrt[5]{-243}=-3$, bo $(-3)^5=-243$.\n\n---\n\nUłamek jest równy $\\frac{-3}{-3}=1$, czyli poprawna jest odpowiedź B."
   },
   {
    "id": "PP-2026-06-2-B",
@@ -1374,7 +1406,8 @@
     "Zapisz obie potęgi przy tej samej podstawie: $4=2^2$.",
     "$2^{-6}=(2^2)^{-3}=4^{-3}$; przy dzieleniu odejmuj wykładniki."
    ],
-   "rozwiazanie": "$\\dfrac{4^5}{4^{-3}}=4^{5-(-3)}=4^8$."
+   "rozwiazanie": "$\\dfrac{4^5}{4^{-3}}=4^{5-(-3)}=4^8$.",
+   "opowiesc": "Mamy zapisać iloraz $\\dfrac{4^5}{2^{-6}}$ jako potęgę liczby $4$. Sprowadzimy mianownik do podstawy $4$, korzystając z tego, że $4=2^2$, a potem odejmiemy wykładniki.\n\n---\n\nWykładnik $-6$ jest parzysty, więc $2^{-6}=\\left(2^2\\right)^{-3}=4^{-3}$. Stąd\n$$\\frac{4^5}{4^{-3}}=4^{5-(-3)}=4^8.$$\n\n---\n\nPoprawna jest odpowiedź C. Dzielenie przez potęgę o ujemnym wykładniku zwiększa wykładnik wyniku."
   },
   {
    "id": "PP-2026-06-3-B",
@@ -1410,7 +1443,8 @@
     "Zapisz $\\sqrt[4]{27}$ jako potęgę liczby $3$.",
     "$\\sqrt[4]{3^3}=3^{\\frac34}$, a $\\log_3 3^k=k$."
    ],
-   "rozwiazanie": "$\\log_3 3^{3/4}=\\tfrac34$."
+   "rozwiazanie": "$\\log_3 3^{3/4}=\\tfrac34$.",
+   "opowiesc": "Mamy obliczyć $\\log_3\\sqrt[4]{27}$. Zapiszemy liczbę logarytmowaną jako potęgę trójki i odczytamy wykładnik.\n\n---\n\nMamy $27=3^3$, a pierwiastek czwartego stopnia to potęga o wykładniku $\\frac14$:\n$$\\sqrt[4]{27}=\\left(3^3\\right)^{\\frac14}=3^{\\frac34}.$$\n\n---\n\nZatem $\\log_3\\sqrt[4]{27}=\\frac34$, czyli poprawna jest odpowiedź B."
   },
   {
    "id": "PP-2026-06-4-B",
@@ -1446,7 +1480,8 @@
     "Wyłącz $x$ przed nawias.",
     "Czy $x^2+4x+4$ to kwadrat dwumianu?"
    ],
-   "rozwiazanie": "$x(x^2+4x+4)=x(x+2)^2$."
+   "rozwiazanie": "$x(x^2+4x+4)=x(x+2)^2$.",
+   "opowiesc": "Mamy wskazać wyrażenie równe $x^3+4x^2+4x$. Każdy wyraz zawiera $x$, więc wyłączymy go przed nawias, a w nawiasie rozpoznamy wzór skróconego mnożenia.\n\n---\n\nPo wyłączeniu $x$ mamy $x^3+4x^2+4x=x\\left(x^2+4x+4\\right)$, a wyrażenie w nawiasie to kwadrat sumy: $x^2+4x+4=(x+2)^2$. Zatem\n$$x^3+4x^2+4x=x(x+2)^2.$$\n\n---\n\nPoprawna jest odpowiedź A. Dane wyrażenie nie ma wyrazu wolnego, więc musi zawierać czynnik $x$; to od razu wyklucza odpowiedzi C i D."
   },
   {
    "id": "PP-2026-06-5-B",
@@ -1480,7 +1515,8 @@
     "Wyłącz wspólny czynnik $5^n$ przed nawias.",
     "$5^{n+1}=5\\cdot5^n$, $5^{n+2}=25\\cdot5^n$."
    ],
-   "rozwiazanie": "$5^n+5\\cdot5^n+25\\cdot5^n=31\\cdot5^n$, a $5^n$ jest liczbą całkowitą, więc liczba jest podzielna przez $31$."
+   "rozwiazanie": "$5^n+5\\cdot5^n+25\\cdot5^n=31\\cdot5^n$, a $5^n$ jest liczbą całkowitą, więc liczba jest podzielna przez $31$.",
+   "opowiesc": "Mamy wykazać, że liczba $5^n+5^{n+1}+5^{n+2}$ dzieli się przez $31$. Wszystkie trzy składniki są potęgami piątki, więc wyłączymy przed nawias najmniejszą z nich i zobaczymy, co zostanie w nawiasie.\n\n---\n\nMamy $5^{n+1}=5\\cdot5^n$ oraz $5^{n+2}=25\\cdot5^n$. Zatem\n$$\\begin{aligned}5^n+5^{n+1}+5^{n+2}&=5^n(1+5+25)\\\\&=31\\cdot5^n.\\end{aligned}$$\n\n---\n\nDla $n\\ge0$ liczba $5^n$ jest całkowita, więc $31\\cdot5^n$ jest wielokrotnością liczby $31$. To kończy dowód."
   },
   {
    "id": "PP-2026-06-6-B",
@@ -1515,7 +1551,8 @@
     "Najpierw wymnóż $V(x)\\cdot H(x)=(x^3-2)(x+3)$.",
     "$V\\cdot H=x^4+3x^3-2x-6$; odejmij całość od $x^4$."
    ],
-   "rozwiazanie": "$x^4-(x^4+3x^3-2x-6)=-3x^3+2x+6$."
+   "rozwiazanie": "$x^4-(x^4+3x^3-2x-6)=-3x^3+2x+6$.",
+   "opowiesc": "Mamy obliczyć $W(x)-V(x)\\cdot H(x)$. Wymnożymy $V$ i $H$, a potem odejmiemy iloczyn od $W$, zmieniając znaki wszystkich jego wyrazów.\n\n---\n\nIloczyn jest równy\n$$(x^3-2)(x+3)=x^4+3x^3-2x-6.$$\n\n---\n\nOdejmujemy go od $W(x)=x^4$:\n$$\\begin{aligned}&x^4-\\left(x^4+3x^3-2x-6\\right)\\\\&=-3x^3+2x+6.\\end{aligned}$$\nPoprawna jest odpowiedź A."
   },
   {
    "id": "PP-2026-06-7-B",
@@ -1550,7 +1587,8 @@
     "Miejsca zerowe odczytasz z postaci iloczynowej.",
     "Współczynnik $-3<0$: ramiona paraboli w dół, wartości dodatnie między pierwiastkami."
    ],
-   "rozwiazanie": "Pierwiastki $-4$ i $1$, ramiona w dół, więc $x\\in(-4,1)$."
+   "rozwiazanie": "Pierwiastki $-4$ i $1$, ramiona w dół, więc $x\\in(-4,1)$.",
+   "opowiesc": "Mamy rozwiązać nierówność $-3(x+4)(x-1)>0$. Miejsca zerowe odczytamy z postaci iloczynowej, kierunek ramion paraboli ze współczynnika przy $x^2$, a rozwiązanie z wykresu.\n\n---\n\nIloczyn zeruje się dla $x=-4$ i dla $x=1$. Współczynnik przy $x^2$ jest równy $-3$, więc ramiona paraboli są skierowane w dół i trójmian jest dodatni między miejscami zerowymi.\n\n---\n\nNierówność jest ostra, więc końce nie należą do rozwiązania. Rozwiązaniem jest przedział $(-4,1)$, czyli poprawna jest odpowiedź B."
   },
   {
    "id": "PP-2026-06-8-B",
@@ -1590,7 +1628,8 @@
     "Pomnóż „na krzyż”: $2x(2x+3)=(x-2)(x+1)$.",
     "Otrzymasz $3x^2+7x+2=0$; sprawdź, który pierwiastek należy do $(-\\infty,-1)$."
    ],
-   "rozwiazanie": "$4x^2+6x=x^2-x-2\\iff3x^2+7x+2=0$, $\\Delta=25$, $x=-2$ lub $x=-\\frac13$. Do przedziału $(-\\infty,-1)$ należy tylko $x=-2$."
+   "rozwiazanie": "$4x^2+6x=x^2-x-2\\iff3x^2+7x+2=0$, $\\Delta=25$, $x=-2$ lub $x=-\\frac13$. Do przedziału $(-\\infty,-1)$ należy tylko $x=-2$.",
+   "opowiesc": "Mamy znaleźć rozwiązania równania wymiernego, które są mniejsze od $-1$. Pozbędziemy się mianowników, rozwiążemy otrzymane równanie kwadratowe, a potem wybierzemy pierwiastki z przedziału $(-\\infty,-1)$.\n\n---\n\nMnożąc obie strony przez $2x(x+1)$, co wolno zrobić dzięki założeniom $x\\ne0$ i $x\\ne-1$, otrzymujemy\n$$2x(2x+3)=(x-2)(x+1),$$\nczyli $4x^2+6x=x^2-x-2$, a po uporządkowaniu\n$$3x^2+7x+2=0.$$\n\n---\n\nWyróżnik jest równy $\\Delta=49-24=25$, więc\n$$\\begin{aligned}x_1&=\\frac{-7-5}{6}=-2\\\\x_2&=\\frac{-7+5}{6}=-\\frac13.\\end{aligned}$$\nObie liczby spełniają założenia.\n\n---\n\nDo przedziału $(-\\infty,-1)$ należy tylko $x=-2$, bo $-\\frac13>-1$. Jedynym szukanym rozwiązaniem jest $x=-2$."
   },
   {
    "id": "PP-2026-06-9-B",
@@ -1625,7 +1664,8 @@
     "Po zmianie książek polskich jest $x+12$.",
     "„Zagranicznych byłoby 2 razy więcej” znaczy $y=2\\cdot(\\text{liczba polskich})$."
    ],
-   "rozwiazanie": "$x+y=240$ i $y=2(x+12)$; stąd $x=72$, $y=168$."
+   "rozwiazanie": "$x+y=240$ i $y=2(x+12)$; stąd $x=72$, $y=168$.",
+   "opowiesc": "Mamy wybrać układ równań opisujący liczby książek w bibliotece. Pierwsze równanie mówi o łącznej liczbie książek, drugie o sytuacji, w której książek polskich autorów byłoby o $12$ więcej.\n\n---\n\nWszystkich książek jest $240$, więc $x+y=240$. Po dodaniu $12$ książek polskich autorów byłoby ich $x+12$, a książek autorów zagranicznych miałoby być dwa razy więcej:\n$$y=2(x+12).$$\n\n---\n\nPoprawna jest odpowiedź D. Nawias obejmuje całą nową liczbę książek polskich autorów. Rozwiązanie układu, $x=72$ i $y=168$, potwierdza sens zapisu: $2\\cdot(72+12)=168$."
   },
   {
    "id": "PP-2026-06-10-B",
@@ -1658,7 +1698,8 @@
     "Znak współczynnika kierunkowego decyduje o monotoniczności.",
     "Punkt przecięcia z osią $Oy$ to $(0,f(0))$."
    ],
-   "rozwiazanie": "$a=-2<0$ – funkcja malejąca (P). $f(0)=5$, więc punkt $(0,5)$ (F)."
+   "rozwiazanie": "$a=-2<0$ – funkcja malejąca (P). $f(0)=5$, więc punkt $(0,5)$ (F).",
+   "opowiesc": "Mamy ocenić dwa stwierdzenia o funkcji $f(x)=-2x+5$. Monotoniczność odczytamy ze współczynnika kierunkowego, a punkt przecięcia z osią $Oy$ z wyrazu wolnego.\n\n---\n\nWspółczynnik kierunkowy jest równy $-2$, więc jest ujemny i funkcja jest malejąca. Pierwsze stwierdzenie jest prawdziwe.\n\n---\n\nMamy $f(0)=5$, więc wykres przecina oś $Oy$ w punkcie $(0,5)$. Drugie stwierdzenie jest fałszywe."
   },
   {
    "id": "PP-2026-06-11-B",
@@ -1693,7 +1734,8 @@
     "Miejsce zerowe: $f(3)=0$.",
     "$3\\cdot3^2-3k+12=0$."
    ],
-   "rozwiazanie": "$27-3k+12=0\\Rightarrow k=13$."
+   "rozwiazanie": "$27-3k+12=0\\Rightarrow k=13$.",
+   "opowiesc": "Mamy obliczyć $k$, wiedząc, że liczba $3$ jest miejscem zerowym funkcji $f(x)=3x^2-kx+12$. Podstawimy $x=3$ i przyrównamy wartość do zera.\n\n---\n\nMamy $f(3)=3\\cdot9-3k+12=39-3k$. Z warunku $39-3k=0$ otrzymujemy $k=13$.\n\n---\n\nPoprawna jest odpowiedź D. Sprawdźmy: $f(x)=3x^2-13x+12=(x-3)(3x-4)$ rzeczywiście zeruje się dla $x=3$."
   },
   {
    "id": "PP-2026-06-12.1-B",
@@ -1754,7 +1796,8 @@
      "pkt": 1,
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
-   ]
+   ],
+   "opowiesc": "Mamy policzyć miejsca zerowe funkcji określonej trzema wzorami i wskazać argument, dla którego przyjmuje ona największą wartość. Przy każdym kawałku sprawdzimy, czy znalezione miejsce zerowe należy do jego przedziału.\n\n---\n\nNa pierwszym kawałku $-x-3=0$ daje $x=-3$, która należy do $[-5,-2)$. Na drugim $x+1=0$ daje $x=-1$, która należy do $[-2,2]$. Na trzecim $-2x+7=0$ daje $x=\\frac72$, która należy do $(2,5)$. Funkcja ma dokładnie trzy miejsca zerowe.\n\n---\n\nPierwszy kawałek przyjmuje wartości od $-1$ (bez samej tej liczby) do $f(-5)=2$. Drugi rośnie do $f(2)=3$. Trzeci zaczyna się od wartości bliskich $3$, ale samej wartości $3$ nie osiąga, bo $2$ nie należy do jego przedziału. Największą wartością jest $3$, przyjmowana tylko dla argumentu $2$."
   },
   {
    "id": "PP-2026-06-12.2-B",
@@ -1818,7 +1861,8 @@
      "pkt": 1,
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
-   ]
+   ],
+   "opowiesc": "Mamy podać dziedzinę i zbiór wartości funkcji $f$. Dziedzinę złożymy z przedziałów ze wzoru, a zbiór wartości z wartości przyjmowanych na kolejnych kawałkach, pilnując, które końce są osiągane.\n\n---\n\nPrzedziały $[-5,-2)$, $[-2,2]$ i $(2,5)$ przylegają do siebie, więc dziedziną jest przedział $[-5,5)$.\n\n---\n\nPierwszy kawałek, $-x-3$, maleje od $f(-5)=2$ do wartości bliskich $-1$, więc daje przedział $(-1,2]$. Drugi, $x+1$, rośnie od $-1$ do $3$, więc daje $[-1,3]$. Trzeci, $-2x+7$, maleje od wartości bliskich $3$ do wartości bliskich $-3$, a oba końce są wyłączone, więc daje $(-3,3)$. Najwyższą wartość $3$ funkcja osiąga dla $x=2$, a do $-3$ tylko się zbliża. Zbiorem wartości jest przedział $(-3,3]$."
   },
   {
    "id": "PP-2026-06-13.1-B",
@@ -1853,7 +1897,8 @@
     "Parabola jest symetryczna względem prostej $x=2$.",
     "Punkty $-4$ i $t$ są równo oddalone od $2$: $\\frac{-4+t}{2}=2$."
    ],
-   "rozwiazanie": "$\\frac{-4+t}2=2\\Rightarrow t=8$."
+   "rozwiazanie": "$\\frac{-4+t}2=2\\Rightarrow t=8$.",
+   "opowiesc": "Mamy znaleźć liczbę $t\\ne-4$, dla której $f(t)=f(-4)$, gdy wierzchołek paraboli to $W=(2,-5)$. Punkty o tej samej wartości leżą symetrycznie względem osi paraboli, czyli prostej $x=2$.\n\n---\n\nLiczba $-4$ leży o $6$ na lewo od $2$, więc $t$ leży o $6$ na prawo: $t=2+6=8$. Ten sam wynik daje warunek, że $2$ jest średnią arytmetyczną liczb $-4$ i $t$.\n\n---\n\nPoprawna jest odpowiedź C."
   },
   {
    "id": "PP-2026-06-13.2-B",
@@ -1889,7 +1934,8 @@
     "$g(x)=f(x+4)$ to przesunięcie wykresu wzdłuż osi $Ox$.",
     "Przesunięcie o wektor $[-4,0]$."
    ],
-   "rozwiazanie": "Wierzchołek $(2,-5)$ przesunięty o $4$ w lewo: $(-2,-5)$."
+   "rozwiazanie": "Wierzchołek $(2,-5)$ przesunięty o $4$ w lewo: $(-2,-5)$.",
+   "opowiesc": "Mamy znaleźć wierzchołek paraboli $g(x)=f(x+4)$, gdy wierzchołek paraboli $f$ to $(2,-5)$. Wzór opisuje przesunięcie wykresu wzdłuż osi $Ox$.\n\n---\n\nWyrażenie w nawiasie jest równe $2$, czyli pierwszej współrzędnej wierzchołka $f$, dla $x=-2$. Wykres $g$ jest więc wykresem $f$ przesuniętym o $4$ w lewo, a wartości się nie zmieniają.\n\n---\n\nWierzchołek paraboli $g$ ma współrzędne $(-2,-5)$, czyli poprawna jest odpowiedź D."
   },
   {
    "id": "PP-2026-06-14.1-B",
@@ -1925,7 +1971,8 @@
     "Wypisz kolejne wyrazy: $a_2=a_1+4$, …",
     "$a_5=a_1+4\\cdot4$."
    ],
-   "rozwiazanie": "$-3,\\ 1,\\ 5,\\ 9,\\ 13$; $a_5=13$."
+   "rozwiazanie": "$-3,\\ 1,\\ 5,\\ 9,\\ 13$; $a_5=13$.",
+   "opowiesc": "Mamy obliczyć piąty wyraz ciągu, w którym każdy następny wyraz jest o $4$ większy od poprzedniego. Od pierwszego do piątego wyrazu dodajemy liczbę $4$ cztery razy.\n\n---\n\nKolejne wyrazy to $-3$, $1$, $5$, $9$, $13$. Krócej:\n$$a_5=a_1+4\\cdot4=-3+16=13.$$\n\n---\n\nPoprawna jest odpowiedź B. Liczba $9$ z odpowiedzi A to czwarty wyraz, a $17$ z odpowiedzi C to szósty."
   },
   {
    "id": "PP-2026-06-14.2-B",
@@ -1959,7 +2006,8 @@
     "Policz różnicę $a_{n+1}-a_n$.",
     "Stała różnica dodatnia: ciąg arytmetyczny rosnący."
    ],
-   "rozwiazanie": "$a_{n+1}-a_n=4$ – ciąg arytmetyczny (P) i rosnący, więc nie malejący (F)."
+   "rozwiazanie": "$a_{n+1}-a_n=4$ – ciąg arytmetyczny (P) i rosnący, więc nie malejący (F).",
+   "opowiesc": "Mamy ocenić, czy ciąg określony wzorem $a_{n+1}=a_n+4$ jest arytmetyczny i czy jest malejący. Zbadamy różnicę dwóch kolejnych wyrazów.\n\n---\n\nZe wzoru wynika, że $a_{n+1}-a_n=4$ dla każdego $n$. Różnica jest stała, więc ciąg jest arytmetyczny i pierwsze stwierdzenie jest prawdziwe.\n\n---\n\nRóżnica jest dodatnia, więc każdy wyraz jest większy od poprzedniego. Ciąg jest rosnący, a nie malejący, więc drugie stwierdzenie jest fałszywe."
   },
   {
    "id": "PP-2026-06-15-B",
@@ -1993,7 +2041,8 @@
     "$S_4=\\frac{a_1+a_4}{2}\\cdot4$.",
     "Z $S_4=46$ wyznacz $a_4=19$, potem $r$."
    ],
-   "rozwiazanie": "$\\frac{4+a_4}2\\cdot4=46\\Rightarrow a_4=19$, $3r=15$, $r=5$, $a_2=9$."
+   "rozwiazanie": "$\\frac{4+a_4}2\\cdot4=46\\Rightarrow a_4=19$, $3r=15$, $r=5$, $a_2=9$.",
+   "opowiesc": "Mamy obliczyć drugi wyraz czterowyrazowego ciągu arytmetycznego o pierwszym wyrazie $4$ i sumie $46$. Zapiszemy sumę za pomocą różnicy $r$, obliczymy $r$, a potem $a_2=4+r$.\n\n---\n\nWyrazy ciągu to $4$, $4+r$, $4+2r$ i $4+3r$, a ich suma jest równa $16+6r$. Z warunku\n$$16+6r=46$$\notrzymujemy $6r=30$ i $r=5$.\n\n---\n\nDrugi wyraz jest równy $a_2=4+5=9$. Cały ciąg to $4$, $9$, $14$, $19$, a jego suma rzeczywiście wynosi $46$."
   },
   {
    "id": "PP-2026-06-16-B",
@@ -2028,7 +2077,8 @@
     "W ciągu geometrycznym $a_1a_5=a_2a_4=a_3^2$.",
     "Iloczyn to $a_3^5$."
    ],
-   "rozwiazanie": "$a_1a_5=a_2a_4=9$, iloczyn $=9\\cdot9\\cdot3=243=3^5$."
+   "rozwiazanie": "$a_1a_5=a_2a_4=9$, iloczyn $=9\\cdot9\\cdot3=243=3^5$.",
+   "opowiesc": "Mamy obliczyć iloczyn pięciu wyrazów ciągu geometrycznego, w którym wyraz środkowy jest równy $3$. Iloczyn wyrazów położonych symetrycznie względem środka jest równy kwadratowi wyrazu środkowego.\n\n---\n\nJeżeli iloraz oznaczymy przez $q$, to $a_2\\cdot a_4=\\frac3q\\cdot3q=9$ oraz $a_1\\cdot a_5=\\frac3{q^2}\\cdot3q^2=9$.\n\n---\n\nIloczyn wszystkich wyrazów jest równy $9\\cdot9\\cdot3=243$, czyli poprawna jest odpowiedź C. To piąta potęga wyrazu środkowego, $3^5=243$."
   },
   {
    "id": "PP-2026-06-17-B",
@@ -2063,7 +2113,8 @@
     "$\\sin\\alpha=\\frac{\\text{przyprostokątna naprzeciw }\\alpha}{\\text{przeciwprostokątna}}$.",
     "Druga przyprostokątna: $\\sqrt{81-9}=6\\sqrt2>3$."
    ],
-   "rozwiazanie": "Przyprostokątna naprzeciw $\\alpha$: $9\\cdot\\frac13=3$; druga: $6\\sqrt2$. Krótsza: $3$."
+   "rozwiazanie": "Przyprostokątna naprzeciw $\\alpha$: $9\\cdot\\frac13=3$; druga: $6\\sqrt2$. Krótsza: $3$.",
+   "opowiesc": "Mamy obliczyć krótszą przyprostokątną trójkąta prostokątnego o przeciwprostokątnej $9$, w którym $\\sin\\alpha=\\frac13$. Z sinusa obliczymy przyprostokątną leżącą naprzeciw kąta $\\alpha$, a z twierdzenia Pitagorasa drugą.\n\n---\n\nPrzyprostokątna naprzeciw kąta $\\alpha$ ma długość $9\\cdot\\frac13=3$. Druga ma długość $\\sqrt{81-9}=\\sqrt{72}=6\\sqrt2$.\n\n---\n\nPonieważ $6\\sqrt2>3$, krótsza przyprostokątna ma długość $3$. Poprawna jest odpowiedź B."
   },
   {
    "id": "PP-2026-06-18-B",
@@ -2099,7 +2150,8 @@
     "Kąt wpisany oparty na średnicy jest prosty: $|\\sphericalangle BAD|=90^\\circ$.",
     "Kąty $BCA$ i $BDA$ są wpisane i oparte na tym samym łuku $AB$."
    ],
-   "rozwiazanie": "$|\\sphericalangle BDA|=180^\\circ-90^\\circ-24^\\circ=66^\\circ=|\\sphericalangle BCA|$."
+   "rozwiazanie": "$|\\sphericalangle BDA|=180^\\circ-90^\\circ-24^\\circ=66^\\circ=|\\sphericalangle BCA|$.",
+   "opowiesc": "Mamy obliczyć miarę kąta $BCA$, wpisanego i opartego na łuku $AB$. Na tym samym łuku jest oparty kąt $ADB$, który obliczymy z trójkąta $ABD$ z kątem prostym opartym na średnicy.\n\n---\n\nKąt $BAD$ jest oparty na średnicy $BD$, więc ma $90^\\circ$. W trójkącie $ABD$\n$$|\\sphericalangle ADB|=180^\\circ-90^\\circ-24^\\circ=66^\\circ.$$\n\n---\n\nKąty $ADB$ i $ACB$ są oparte na tym samym łuku $AB$, więc $|\\sphericalangle BCA|=66^\\circ$. Poprawna jest odpowiedź C."
   },
   {
    "id": "PP-2026-06-19-B",
@@ -2135,7 +2187,8 @@
     "Trójkąty $ABC$ i $ADE$ są podobne (proste równoległe).",
     "$\\frac{|DE|}{|BC|}=\\frac{|AD|}{|AB|}=\\frac{10}{4}$."
    ],
-   "rozwiazanie": "$|DE|=3\\cdot\\frac{10}{4}=\\frac{15}2$."
+   "rozwiazanie": "$|DE|=3\\cdot\\frac{10}{4}=\\frac{15}2$.",
+   "opowiesc": "Mamy obliczyć długość odcinka $DE$. Proste $k$ i $l$ są równoległe, więc trójkąty $ABC$ i $ADE$ są podobne, a odcinki $BC$ i $DE$ mają się do siebie tak jak $AB$ i $AD$.\n\n---\n\nMamy $|AD|=|AB|+|BD|=4+6=10$, więc\n$$\\frac{|DE|}{3}=\\frac{10}{4}.$$\n\n---\n\nStąd $|DE|=3\\cdot\\frac52=\\frac{15}2$, czyli poprawna jest odpowiedź C. Odcinek $DE$ musi być dłuższy od $BC$, bo leży dalej od wierzchołka kąta; to od razu wyklucza odpowiedź A."
   },
   {
    "id": "PP-2026-06-20-B",
@@ -2170,7 +2223,8 @@
     "Trójkąt $ADB$ jest prostokątny, a $E$ to środek jego przeciwprostokątnej $AB$.",
     "Trójkąt $DCE$ jest równoramienny; kąt $EDB$ jest jego kątem zewnętrznym."
    ],
-   "rozwiazanie": "$E$ jest środkiem przeciwprostokątnej trójkąta prostokątnego $ADB$, więc $|DE|=|EB|$ i $|\\sphericalangle EDB|=|\\sphericalangle ABC|$. Z $|DC|=|DE|$: $|\\sphericalangle DCE|=|\\sphericalangle DEC|=\\gamma$, a kąt zewnętrzny $EDB=2\\gamma$. Zatem $|\\sphericalangle ABC|=2|\\sphericalangle BCE|$."
+   "rozwiazanie": "$E$ jest środkiem przeciwprostokątnej trójkąta prostokątnego $ADB$, więc $|DE|=|EB|$ i $|\\sphericalangle EDB|=|\\sphericalangle ABC|$. Z $|DC|=|DE|$: $|\\sphericalangle DCE|=|\\sphericalangle DEC|=\\gamma$, a kąt zewnętrzny $EDB=2\\gamma$. Zatem $|\\sphericalangle ABC|=2|\\sphericalangle BCE|$.",
+   "opowiesc": "Mamy wykazać, że kąt $ABC$ jest dwa razy większy od kąta $BCE$. Znajdziemy dwa trójkąty równoramienne: jeden wynika z warunku $|DC|=|DE|$, drugi z tego, że $E$ jest środkiem przeciwprostokątnej trójkąta prostokątnego $ADB$. Kąty połączymy twierdzeniem o kącie zewnętrznym.\n\n---\n\nOdcinek $AD$ jest wysokością, więc trójkąt $ADB$ ma kąt prosty przy $D$. Odcinek $CE$ jest środkową, więc $E$ jest środkiem boku $AB$, czyli przeciwprostokątnej trójkąta $ADB$. Środek przeciwprostokątnej jest jednakowo odległy od wszystkich wierzchołków trójkąta prostokątnego, zatem $|DE|=|EB|$.\n\n---\n\nOznaczmy $\\beta=|\\sphericalangle ABC|$ i $\\gamma=|\\sphericalangle BCE|$. Trójkąt $DEB$ jest równoramienny, więc $|\\sphericalangle EDB|=|\\sphericalangle EBD|=\\beta$. Trójkąt $DCE$ jest równoramienny, bo $|DC|=|DE|$, więc $|\\sphericalangle DEC|=|\\sphericalangle DCE|=\\gamma$.\n\n---\n\nPunkty $C$, $D$, $B$ leżą na jednej prostej, więc kąt $EDB$ jest kątem zewnętrznym trójkąta $DCE$ przy wierzchołku $D$. Jest on równy sumie dwóch kątów wewnętrznych do niego nieprzyległych:\n$$\\beta=\\gamma+\\gamma=2\\gamma.$$\nZatem $|\\sphericalangle ABC|=2\\cdot|\\sphericalangle BCE|$, co należało wykazać."
   },
   {
    "id": "PP-2026-06-21-B",
@@ -2205,7 +2259,8 @@
     "$\\sin^2\\alpha+\\cos^2\\alpha=1$.",
     "Dla kąta rozwartego $\\cos\\alpha<0$."
    ],
-   "rozwiazanie": "$\\cos^2\\alpha=1-\\frac{25}{169}=\\frac{144}{169}$, $\\cos\\alpha=-\\frac{12}{13}$."
+   "rozwiazanie": "$\\cos^2\\alpha=1-\\frac{25}{169}=\\frac{144}{169}$, $\\cos\\alpha=-\\frac{12}{13}$.",
+   "opowiesc": "Mamy obliczyć cosinus kąta rozwartego o sinusie $\\frac5{13}$. Z jedynki trygonometrycznej otrzymamy kwadrat cosinusa, a znak wynika z tego, że kąt jest rozwarty.\n\n---\n\nMamy\n$$\\cos^2\\alpha=1-\\frac{25}{169}=\\frac{144}{169},$$\nwięc $\\cos\\alpha=\\frac{12}{13}$ albo $\\cos\\alpha=-\\frac{12}{13}$.\n\n---\n\nCosinus kąta rozwartego jest ujemny, zatem $\\cos\\alpha=-\\frac{12}{13}$. Poprawna jest odpowiedź A."
   },
   {
    "id": "PP-2026-06-22-B",
@@ -2244,7 +2299,8 @@
     "$A$ to punkt wspólny prostych $AB$ i $AD$.",
     "$B=2K-A$, a $S$ jest środkiem przekątnej $BD$."
    ],
-   "rozwiazanie": "$x+2=3x-4\\Rightarrow A=(3,5)$. $B=(2\\cdot6-3,\\ 2\\cdot8-5)=(9,11)$. $S=\\left(\\frac{9+5}2,\\frac{11+11}2\\right)=(7,11)$."
+   "rozwiazanie": "$x+2=3x-4\\Rightarrow A=(3,5)$. $B=(2\\cdot6-3,\\ 2\\cdot8-5)=(9,11)$. $S=\\left(\\frac{9+5}2,\\frac{11+11}2\\right)=(7,11)$.",
+   "opowiesc": "Mamy obliczyć współrzędne punktu przecięcia przekątnych równoległoboku. Przekątne dzielą się na połowy, więc $S$ jest środkiem przekątnej $BD$. Wierzchołek $A$ znajdziemy jako punkt wspólny prostych $AB$ i $AD$, a wierzchołek $B$ z tego, że $K$ jest środkiem odcinka $AB$.\n\n---\n\nRównanie $x+2=3x-4$ daje $x=3$, a wtedy $y=5$. Zatem $A=(3,5)$.\n\n---\n\nPunkt $K=(6,8)$ jest środkiem odcinka $AB$, więc\n$$B=(2\\cdot6-3,\\ 2\\cdot8-5)=(9,11).$$\n\n---\n\nPunkt $S$ jest środkiem odcinka $BD$:\n$$S=\\left(\\frac{9+5}2,\\ \\frac{11+11}2\\right)=(7,11).$$\nPrzekątne przecinają się w punkcie $S=(7,11)$."
   },
   {
    "id": "PP-2026-06-23-B",
@@ -2279,7 +2335,8 @@
     "Kolejne wierzchołki wyznaczają bok kwadratu.",
     "$|AB|=\\sqrt{6^2+8^2}$."
    ],
-   "rozwiazanie": "$|AB|=\\sqrt{36+64}=10$, obwód $40$."
+   "rozwiazanie": "$|AB|=\\sqrt{36+64}=10$, obwód $40$.",
+   "opowiesc": "Mamy obliczyć obwód kwadratu, którego kolejnymi wierzchołkami są $A=(-2,3)$ i $B=(4,-5)$. Odcinek $AB$ jest bokiem kwadratu, więc obliczymy jego długość i pomnożymy przez $4$.\n\n---\n\nMamy\n$$|AB|=\\sqrt{6^2+(-8)^2}=\\sqrt{100}=10.$$\n\n---\n\nObwód kwadratu jest równy $40$, czyli poprawna jest odpowiedź C. Liczba $100$ z odpowiedzi D to pole tego kwadratu."
   },
   {
    "id": "PP-2026-06-24-B",
@@ -2314,7 +2371,8 @@
     "Środek okręgu to środek odcinka $AB$.",
     "$r=\\frac12|AB|$, a w równaniu jest $r^2$."
    ],
-   "rozwiazanie": "$S=(1,-1)$, $|AB|^2=16+36=52$, $r^2=13$: $(x-1)^2+(y+1)^2=13$."
+   "rozwiazanie": "$S=(1,-1)$, $|AB|^2=16+36=52$, $r^2=13$: $(x-1)^2+(y+1)^2=13$.",
+   "opowiesc": "Mamy wskazać równanie okręgu o średnicy $AB$. Środek okręgu to środek odcinka $AB$, a kwadrat promienia to ćwierć kwadratu długości średnicy.\n\n---\n\nŚrodek ma współrzędne $\\left(\\frac{-1+3}2,\\ \\frac{2+(-4)}2\\right)=(1,-1)$. Kwadrat długości średnicy to $|AB|^2=4^2+6^2=52$, więc $r^2=\\frac{52}4=13$.\n\n---\n\nOkrąg ma równanie $(x-1)^2+(y+1)^2=13$, czyli poprawna jest odpowiedź C."
   },
   {
    "id": "PP-2026-06-25-B",
@@ -2349,7 +2407,8 @@
     "Spodek wysokości to środek kwadratu; trójkąt: wysokość, połowa przekątnej, krawędź boczna.",
     "Połowa przekątnej: $4\\sqrt2$."
    ],
-   "rozwiazanie": "$H^2=9^2-(4\\sqrt2)^2=81-32=49$, $H=7$."
+   "rozwiazanie": "$H^2=9^2-(4\\sqrt2)^2=81-32=49$, $H=7$.",
+   "opowiesc": "Mamy obliczyć wysokość ostrosłupa prawidłowego czworokątnego o krawędzi podstawy $8$ i krawędzi bocznej $9$. Wysokość, krawędź boczna i połowa przekątnej podstawy tworzą trójkąt prostokątny, w którym krawędź boczna jest przeciwprostokątną.\n\n---\n\nPrzekątna kwadratu o boku $8$ ma długość $8\\sqrt2$, a jej połowa $4\\sqrt2$. Z twierdzenia Pitagorasa\n$$H^2=9^2-\\left(4\\sqrt2\\right)^2=81-32=49,$$\nwięc $H=7$.\n\n---\n\nPoprawna jest odpowiedź C. Liczba $\\sqrt{65}$ z odpowiedzi B to wysokość ściany bocznej, obliczona z połową krawędzi podstawy zamiast połowy przekątnej."
   },
   {
    "id": "PP-2026-06-26-B",
@@ -2383,7 +2442,8 @@
     "Promień, wysokość i tworząca tworzą trójkąt prostokątny.",
     "Kąt rozwarcia to podwojony kąt między wysokością a tworzącą."
    ],
-   "rozwiazanie": "$H=2$ (P). $\\sin\\beta=\\frac{\\sqrt3}2$, $\\beta=60^\\circ$, kąt rozwarcia $120^\\circ$ (F)."
+   "rozwiazanie": "$H=2$ (P). $\\sin\\beta=\\frac{\\sqrt3}2$, $\\beta=60^\\circ$, kąt rozwarcia $120^\\circ$ (F).",
+   "opowiesc": "Mamy ocenić dwa stwierdzenia o stożku o promieniu $2\\sqrt3$ i tworzącej $4$. Oba rozstrzygniemy w trójkącie prostokątnym utworzonym przez wysokość, promień i tworzącą.\n\n---\n\nZ twierdzenia Pitagorasa\n$$H=\\sqrt{4^2-\\left(2\\sqrt3\\right)^2}=\\sqrt{16-12}=2.$$\nPierwsze stwierdzenie jest prawdziwe.\n\n---\n\nKąt między wysokością a tworzącą to połowa kąta rozwarcia. Jego sinus jest równy $\\frac{2\\sqrt3}{4}=\\frac{\\sqrt3}2$, więc ma on $60^\\circ$, a cały kąt rozwarcia $120^\\circ$. Drugie stwierdzenie jest fałszywe: $60^\\circ$ to tylko połowa kąta rozwarcia."
   },
   {
    "id": "PP-2026-06-27-B",
@@ -2427,7 +2487,8 @@
     "Trójkąt $ABD$ jest prostokątny (kąt przy $A$): $|AB|=8\\cos60^\\circ$, $|AD|=8\\sin60^\\circ$.",
     "$r=\\frac{|AB|}2$; $V=\\pi r^2H$, $P_c=2\\pi r^2+2\\pi rH$."
    ],
-   "rozwiazanie": "$|AB|=4$, $r=2$, $H=4\\sqrt3$. $V=\\pi\\cdot4\\cdot4\\sqrt3=16\\sqrt3\\pi$, $P_c=8\\pi+2\\pi\\cdot2\\cdot4\\sqrt3=8\\pi+16\\sqrt3\\pi$."
+   "rozwiazanie": "$|AB|=4$, $r=2$, $H=4\\sqrt3$. $V=\\pi\\cdot4\\cdot4\\sqrt3=16\\sqrt3\\pi$, $P_c=8\\pi+2\\pi\\cdot2\\cdot4\\sqrt3=8\\pi+16\\sqrt3\\pi$.",
+   "opowiesc": "Mamy obliczyć objętość i pole powierzchni całkowitej walca. Odcinki $AD$ i $AB$ są prostopadłe, bo wysokość walca jest prostopadła do podstawy. Trójkąt $ABD$ jest więc prostokątny z przeciwprostokątną $BD$ i kątem $60^\\circ$ przy wierzchołku $B$. Z niego obliczymy średnicę i wysokość, a potem podstawimy je do wzorów.\n\n---\n\nŚrednica $AB$ przylega do kąta $60^\\circ$, a wysokość $AD$ leży naprzeciw niego:\n$$\\begin{aligned}|AB|&=8\\cos60^\\circ=4\\\\|AD|&=8\\sin60^\\circ=4\\sqrt3.\\end{aligned}$$\nPromień podstawy jest równy $r=2$, a wysokość walca $H=4\\sqrt3$.\n\n---\n\nObjętość jest równa\n$$V=\\pi r^2H=\\pi\\cdot4\\cdot4\\sqrt3=16\\sqrt3\\,\\pi.$$\n\n---\n\nPole powierzchni całkowitej to dwa koła i prostokąt powierzchni bocznej:\n$$P_c=2\\pi r^2+2\\pi rH=8\\pi+16\\sqrt3\\,\\pi.$$\nWalec ma objętość $16\\sqrt3\\,\\pi$ i pole powierzchni całkowitej $8\\pi+16\\sqrt3\\,\\pi$."
   },
   {
    "id": "PP-2026-06-28-B",
@@ -2461,7 +2522,8 @@
     "Cyfra jedności musi być nieparzysta, a cyfra tysięcy jest jej równa.",
     "Cyfra tysięcy: $5$ możliwości, setek i dziesiątek: po $10$."
    ],
-   "rozwiazanie": "$5\\cdot10\\cdot10\\cdot1=500$."
+   "rozwiazanie": "$5\\cdot10\\cdot10\\cdot1=500$.",
+   "opowiesc": "Mamy policzyć liczby czterocyfrowe nieparzyste, w których cyfra tysięcy jest równa cyfrze jedności. Najpierw wybierzemy cyfrę jedności, bo od niej zależą oba warunki, a potem pozostałe cyfry.\n\n---\n\nCyfra jedności musi być nieparzysta: $1$, $3$, $5$, $7$ lub $9$. Żadna z nich nie jest zerem, więc każda może też stać na początku liczby. Mamy $5$ możliwości, a wybór ustala jednocześnie pierwszą i ostatnią cyfrę. Cyfry setek i dziesiątek są dowolne, każda na $10$ sposobów.\n\n---\n\nTakich liczb jest $5\\cdot10\\cdot10=500$, czyli poprawna jest odpowiedź B."
   },
   {
    "id": "PP-2026-06-29-B",
@@ -2495,7 +2557,8 @@
     "To średnia ważona: wagi to liczby uczniów $2n$ i $n$.",
     "$\\frac{2n\\cdot3+n\\cdot4{,}5}{3n}$."
    ],
-   "rozwiazanie": "$\\frac{6+4{,}5}{3}=3{,}5$."
+   "rozwiazanie": "$\\frac{6+4{,}5}{3}=3{,}5$.",
+   "opowiesc": "Mamy obliczyć średnią ocen wszystkich uczniów dwóch klas o różnej liczebności. Obliczymy sumę wszystkich ocen i podzielimy ją przez liczbę uczniów.\n\n---\n\nOznaczmy liczbę uczniów drugiej klasy przez $n$; w pierwszej jest ich $2n$. Suma ocen w pierwszej klasie wynosi $2n\\cdot3=6n$, a w drugiej $n\\cdot4{,}5=4{,}5n$. Razem $10{,}5n$ przy $3n$ uczniach.\n\n---\n\nŚrednia jest równa $\\frac{10{,}5n}{3n}=3{,}5$, czyli poprawna jest odpowiedź B. Wynik leży bliżej średniej liczniejszej klasy."
   },
   {
    "id": "PP-2026-06-30-B",
@@ -2531,7 +2594,8 @@
     "Policz wszystkich uczniów i uporządkuj oceny rosnąco.",
     "Przy $22$ wynikach mediana to średnia $11.$ i $12.$ wyniku."
    ],
-   "rozwiazanie": "Uczniów: $22$. Narastająco: $1,4,11,17,21,22$. $11.$ ocena to $3$, $12.$ to $4$; mediana $3{,}5$."
+   "rozwiazanie": "Uczniów: $22$. Narastająco: $1,4,11,17,21,22$. $11.$ ocena to $3$, $12.$ to $4$; mediana $3{,}5$.",
+   "opowiesc": "Mamy wyznaczyć medianę ocen z diagramu. Policzymy uczniów, a potem będziemy dodawać liczebności kolejnych ocen, aż dojdziemy do środkowych miejsc.\n\n---\n\nZ diagramu odczytujemy, że uczniów jest $22$. Liczba jest parzysta, więc mediana to średnia arytmetyczna ocen na miejscach $11.$ i $12.$\n\n---\n\nLicząc uczniów narastająco, otrzymujemy $1$, $4$, $11$, $17$, $21$, $22$. Na miejscu $11.$ jest więc ostatnia ocena $3$, a na miejscu $12.$ pierwsza ocena $4$. Mediana jest równa $\\frac{3+4}2=3{,}5$, czyli poprawna jest odpowiedź B."
   },
   {
    "id": "PP-2026-06-31-B",
@@ -2565,7 +2629,8 @@
     "$|\\Omega|=6\\cdot5$ (bez zwracania, z kolejnością).",
     "Sprawdź pierwsze liczby $1,3,5$ po kolei i wypisz pary z iloczynem $>10$."
    ],
-   "rozwiazanie": "$|\\Omega|=30$. $A=\\{(3,4),(3,5),(3,6),(5,3),(5,4),(5,6)\\}$, $|A|=6$, $P(A)=\\frac6{30}=\\frac15$."
+   "rozwiazanie": "$|\\Omega|=30$. $A=\\{(3,4),(3,5),(3,6),(5,3),(5,4),(5,6)\\}$, $|A|=6$, $P(A)=\\frac6{30}=\\frac15$.",
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że pierwsza wylosowana liczba będzie nieparzysta, a iloczyn obu liczb większy od $10$. Wynikami są uporządkowane pary różnych liczb ze zbioru $K$. Policzymy wszystkie pary, a potem przejdziemy przez nieparzyste pierwsze liczby.\n\n---\n\nWszystkich wyników jest $6\\cdot5=30$.\n\n---\n\nJeżeli pierwsza jest $1$, iloczyn wynosi najwyżej $6$. Jeżeli pierwsza jest $3$, iloczyn przekracza $10$ dla drugiej liczby $4$, $5$ lub $6$. Jeżeli pierwsza jest $5$, pasują liczby $3$, $4$ i $6$; liczba $2$ daje dokładnie $10$, a to nie jest więcej niż $10$.\n\n---\n\nZdarzeniu $A$ sprzyja $6$ wyników, więc\n$$P(A)=\\frac6{30}=\\frac15.$$"
   },
   {
    "id": "PP-2026-06-32-B",
@@ -2604,7 +2669,8 @@
     "Pole $DEF$ = pole kwadratu minus pola trzech trójkątów prostokątnych.",
     "$|AE|=6-3x$, $|BF|=6-x$; potem wierzchołek paraboli."
    ],
-   "rozwiazanie": "$P=36-\\frac12\\cdot6(6-3x)-\\frac12\\cdot3x(6-x)-\\frac12\\cdot6x=\\frac32x^2-3x+18$. Wierzchołek $x=1\\in(0,2)$, $P(1)=\\frac{33}2$."
+   "rozwiazanie": "$P=36-\\frac12\\cdot6(6-3x)-\\frac12\\cdot3x(6-x)-\\frac12\\cdot6x=\\frac32x^2-3x+18$. Wierzchołek $x=1\\in(0,2)$, $P(1)=\\frac{33}2$.",
+   "opowiesc": "Mamy wyrazić pole trójkąta $DEF$ wzorem zależnym od $x$ i znaleźć najmniejsze pole. Trójkąt $DEF$ ma niewygodne położenie, ale razem z trzema trójkątami prostokątnymi przy brzegach wypełnia cały kwadrat. Obliczymy więc pole kwadratu i odejmiemy od niego pola tych trzech trójkątów. Otrzymamy funkcję kwadratową, której najmniejszą wartość znajdziemy w wierzchołku paraboli.\n\n---\n\nZ treści $|CF|=x$ i $|EB|=3x$, więc $|AE|=6-3x$ i $|BF|=6-x$. Trójkąty prostokątne przy brzegach mają pola\n$$\\begin{aligned}P_{DAE}&=\\frac12\\cdot6\\cdot(6-3x)\\\\P_{EBF}&=\\frac12\\cdot3x\\cdot(6-x)\\\\P_{FCD}&=\\frac12\\cdot6\\cdot x.\\end{aligned}$$\n\n---\n\nOdejmujemy je od pola kwadratu $36$:\n$$\\begin{aligned}P(x)&=36-(18-9x)\\\\&\\quad-\\left(9x-\\frac32x^2\\right)-3x,\\end{aligned}$$\nczyli\n$$P(x)=\\frac32x^2-3x+18.$$\n\n---\n\nWspółczynnik przy $x^2$ jest dodatni, więc parabola ma ramiona skierowane w górę i najmniejszą wartość przyjmuje w wierzchołku. Jego pierwsza współrzędna to $x_w=\\frac{3}{2\\cdot\\frac32}=1$, a ta liczba należy do przedziału $(0,2)$. Najmniejsze pole jest równe\n$$P(1)=\\frac32-3+18=\\frac{33}2.$$\n\n---\n\nPole trójkąta $DEF$ jest najmniejsze dla $x=1$ i wynosi $\\frac{33}2$. Na krańcach przedziału, przy $x$ bliskim $0$ i bliskim $2$, pole zbliża się do $18$, czyli do połowy kwadratu; dla $x=1$ jest o $\\frac32$ mniejsze."
   }
  ]
 }

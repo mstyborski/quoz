@@ -184,7 +184,7 @@
    ],
    "rozwiazanie": "$3n^2+6n+15=3\\left[(n+1)^2+4\\right]$. Dla nieparzystego $n$ liczba $n+1=2k$ jest parzysta, więc $(n+1)^2+4=4k^2+4=4(k^2+1)$. Stąd $3n^2+6n+15=12(k^2+1)$, czyli liczba jest podzielna przez $12$.",
    "latwosc_est": 0.41,
-   "opowiesc": "Mamy wykazać, że dla nieparzystego $n$ liczba $3n^2+6n+15$ dzieli się przez $12$. Ponieważ $12=3\\cdot4$, wyłączymy przed nawias trójkę, a w nawiasie uzupełnimy wyrażenie do kwadratu sumy. Pokażemy, że to, co zostanie w nawiasie, jest podzielne przez $4$.\n\n---\n\nWyłączamy $3$: $3n^2+6n+15=3\\left(n^2+2n+5\\right)$. W nawiasie $n^2+2n+1=(n+1)^2$, więc\n$$3n^2+6n+15=3\\left[(n+1)^2+4\\right].$$\n\n---\n\nLiczba $n$ jest nieparzysta, więc $n+1$ jest parzysta: $n+1=2k$ dla pewnej liczby całkowitej $k$. Wtedy\n$$(n+1)^2+4=4k^2+4=4\\left(k^2+1\\right),$$\na stąd\n$$3n^2+6n+15=3\\cdot4\\left(k^2+1\\right)=12\\left(k^2+1\\right).$$\n\n---\n\nLiczba $k^2+1$ jest całkowita, więc $3n^2+6n+15$ jest podzielna przez $12$, co należało wykazać."
+   "opowiesc": "Mamy wykazać, że dla nieparzystego $n$ liczba $3n^2+6n+15$ dzieli się przez $12$. Ponieważ $12=3\\cdot4$, wyłączymy przed nawias trójkę, a w nawiasie uzupełnimy wyrażenie do kwadratu sumy. Pokażemy, że to, co zostanie w nawiasie, jest podzielne przez $4$.\n\n---\n\nWyłączamy $3$: $3n^2+6n+15=3\\left(n^2+2n+5\\right)$. W nawiasie $n^2+2n+1=(n+1)^2$, więc\n$$3n^2+6n+15=3\\left[(n+1)^2+4\\right].$$\n\n---\n\nLiczba $n$ jest nieparzysta, więc $n+1$ jest parzysta: $n+1=2k$ dla pewnej liczby całkowitej $k$. Wtedy\n$$(n+1)^2+4=4k^2+4=4\\left(k^2+1\\right),$$\na stąd\n$$\\begin{aligned}3n^2+6n+15&=3\\cdot4\\left(k^2+1\\right)\\\\&=12\\left(k^2+1\\right).\\end{aligned}$$\n\n---\n\nLiczba $k^2+1$ jest całkowita, więc $3n^2+6n+15$ jest podzielna przez $12$, co należało wykazać."
   },
   {
    "id": "PP-2026-08-6",
@@ -546,7 +546,7 @@
    ],
    "rozwiazanie": "$2(x^2-4x+4)+4=2x^2-8x+8+4=2x^2-8x+12$.",
    "latwosc_est": 0.73,
-   "opowiesc": "Mamy zapisać funkcję $f(x)=2(x-2)^2+4$ w postaci ogólnej. Rozwiniemy kwadrat różnicy, pomnożymy wynik przez $2$ i dodamy $4$.\n\n---\n\nMamy $(x-2)^2=x^2-4x+4$. Zatem\n$$f(x)=2\\left(x^2-4x+4\\right)+4=2x^2-8x+8+4=2x^2-8x+12.$$\n\n---\n\nPoprawna jest odpowiedź D. Pozostałe odpowiedzi powstają z pominięcia wyrazu $-4x$ w rozwinięciu albo z niepomnożenia go przez $2$."
+   "opowiesc": "Mamy zapisać funkcję $f(x)=2(x-2)^2+4$ w postaci ogólnej. Rozwiniemy kwadrat różnicy, pomnożymy wynik przez $2$ i dodamy $4$.\n\n---\n\nMamy $(x-2)^2=x^2-4x+4$. Zatem\n$$\\begin{aligned}f(x)&=2\\left(x^2-4x+4\\right)+4\\\\&=2x^2-8x+8+4\\\\&=2x^2-8x+12.\\end{aligned}$$\n\n---\n\nPoprawna jest odpowiedź D. Pozostałe odpowiedzi powstają z pominięcia wyrazu $-4x$ w rozwinięciu albo z niepomnożenia go przez $2$."
   },
   {
    "id": "PP-2026-08-14.1",
@@ -1033,7 +1033,7 @@
    ],
    "rozwiazanie": "$r=|SA|=\\sqrt{144+81}=15$, więc $(x+8)^2+(y+6)^2=225$.",
    "latwosc_est": 0.66,
-   "opowiesc": "Mamy wskazać równanie okręgu o środku $S=(-8,-6)$. Promień to odległość środka od punktu $A$ leżącego na okręgu.\n\n---\n\nPromień jest równy\n$$r=|SA|=\\sqrt{(4+8)^2+(-15+6)^2}=\\sqrt{144+81}=15.$$\n\n---\n\nOkrąg ma równanie $(x+8)^2+(y+6)^2=225$, czyli poprawna jest odpowiedź A. Przy współrzędnych ujemnych środka w nawiasach pojawiają się plusy."
+   "opowiesc": "Mamy wskazać równanie okręgu o środku $S=(-8,-6)$. Promień to odległość środka od punktu $A$ leżącego na okręgu.\n\n---\n\nPromień jest równy\n$$\\begin{aligned}r&=|SA|\\\\&=\\sqrt{(4+8)^2+(-15+6)^2}\\\\&=\\sqrt{144+81}\\\\&=15.\\end{aligned}$$\n\n---\n\nOkrąg ma równanie $(x+8)^2+(y+6)^2=225$, czyli poprawna jest odpowiedź A. Przy współrzędnych ujemnych środka w nawiasach pojawiają się plusy."
   },
   {
    "id": "PP-2026-08-24",

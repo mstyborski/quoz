@@ -107,7 +107,7 @@
    ],
    "rozwiazanie": "$2\\log_3 5=\\log_3 25$ – prawda; $2+\\log_3 5=\\log_3 9+\\log_3 5=\\log_3 45$ – fałsz.",
    "latwosc_est": 0.78,
-   "opowiesc": "Mamy ocenić dwie równości z logarytmami o podstawie $3$. W pierwszej przeniesiemy współczynnik do wykładnika. W drugiej zapiszemy liczbę $2$ jako logarytm o podstawie $3$ i dodamy logarytmy.\n\n---\n\nWspółczynnik przed logarytmem staje się wykładnikiem liczby logarytmowanej: $2\\log_35=\\log_35^2=\\log_325$. Pierwsze stwierdzenie jest prawdziwe.\n\n---\n\nLiczba $2$ to $\\log_39$, bo $3^2=9$. Zatem\n$$2+\\log_35=\\log_39+\\log_35=\\log_3(9\\cdot5)=\\log_345.$$\nLiczba $\\log_345$ jest różna od $\\log_310$, więc drugie stwierdzenie jest fałszywe. Błąd polega na dodaniu liczby $2$ do liczby logarytmowanej, tak jakby $2+\\log_35$ było logarytmem z $2+5$ albo z $2\\cdot5$."
+   "opowiesc": "Mamy ocenić dwie równości z logarytmami o podstawie $3$. W pierwszej przeniesiemy współczynnik do wykładnika. W drugiej zapiszemy liczbę $2$ jako logarytm o podstawie $3$ i dodamy logarytmy.\n\n---\n\nWspółczynnik przed logarytmem staje się wykładnikiem liczby logarytmowanej: $2\\log_35=\\log_35^2=\\log_325$. Pierwsze stwierdzenie jest prawdziwe.\n\n---\n\nLiczba $2$ to $\\log_39$, bo $3^2=9$. Zatem\n$$\\begin{aligned}2+\\log_35&=\\log_39+\\log_35\\\\&=\\log_3(9\\cdot5)\\\\&=\\log_345.\\end{aligned}$$\nLiczba $\\log_345$ jest różna od $\\log_310$, więc drugie stwierdzenie jest fałszywe. Błąd polega na dodaniu liczby $2$ do liczby logarytmowanej, tak jakby $2+\\log_35$ było logarytmem z $2+5$ albo z $2\\cdot5$."
   },
   {
    "id": "PP-2025-06-4",
@@ -181,7 +181,7 @@
    ],
    "rozwiazanie": "$a+b=5k+5l+5=5(k+l+1)$, więc $a^2-b^2=(a-b)(a+b)$ jest podzielne przez $5$.",
    "latwosc_est": 0.4,
-   "opowiesc": "Mamy wykazać, że różnica kwadratów $a^2-b^2$ jest podzielna przez $5$, jeśli $a$ daje przy dzieleniu przez $5$ resztę $1$, a $b$ resztę $4$. Zapiszemy obie liczby za pomocą ilorazu i reszty, a różnicę kwadratów rozłożymy na iloczyn. Wystarczy pokazać, że jeden z czynników dzieli się przez $5$.\n\n---\n\nSkoro $a$ daje resztę $1$, to $a=5k+1$ dla pewnej liczby całkowitej $k$. Podobnie $b=5l+4$ dla pewnej liczby całkowitej $l$. Ze wzoru na różnicę kwadratów\n$$a^2-b^2=(a-b)(a+b).$$\n\n---\n\nSuma liczb $a$ i $b$ jest równa\n$$a+b=5k+1+5l+4=5k+5l+5=5(k+l+1).$$\nLiczba $k+l+1$ jest całkowita, więc $a+b$ dzieli się przez $5$. Iloczyn, którego jeden czynnik jest podzielny przez $5$, też jest podzielny przez $5$. Zatem $a^2-b^2$ jest podzielne przez $5$, co należało wykazać.\n\n---\n\nReszty $1$ i $4$ dają razem $5$ i właśnie dlatego suma liczb dzieli się przez $5$. Tę samą obserwację warto mieć w pamięci przy podobnych zadaniach z resztami."
+   "opowiesc": "Mamy wykazać, że różnica kwadratów $a^2-b^2$ jest podzielna przez $5$, jeśli $a$ daje przy dzieleniu przez $5$ resztę $1$, a $b$ resztę $4$. Zapiszemy obie liczby za pomocą ilorazu i reszty, a różnicę kwadratów rozłożymy na iloczyn. Wystarczy pokazać, że jeden z czynników dzieli się przez $5$.\n\n---\n\nSkoro $a$ daje resztę $1$, to $a=5k+1$ dla pewnej liczby całkowitej $k$. Podobnie $b=5l+4$ dla pewnej liczby całkowitej $l$. Ze wzoru na różnicę kwadratów\n$$a^2-b^2=(a-b)(a+b).$$\n\n---\n\nSuma liczb $a$ i $b$ jest równa\n$$\\begin{aligned}a+b&=5k+1+5l+4\\\\&=5k+5l+5\\\\&=5(k+l+1).\\end{aligned}$$\nLiczba $k+l+1$ jest całkowita, więc $a+b$ dzieli się przez $5$. Iloczyn, którego jeden czynnik jest podzielny przez $5$, też jest podzielny przez $5$. Zatem $a^2-b^2$ jest podzielne przez $5$, co należało wykazać.\n\n---\n\nReszty $1$ i $4$ dają razem $5$ i właśnie dlatego suma liczb dzieli się przez $5$. Tę samą obserwację warto mieć w pamięci przy podobnych zadaniach z resztami."
   },
   {
    "id": "PP-2025-06-6",
@@ -1024,7 +1024,7 @@
    ],
    "rozwiazanie": "$a^2=\\frac9{16}$, $a=\\frac34$, $V=64a^3=64\\cdot\\frac{27}{64}=27$.",
    "latwosc_est": 0.5,
-   "opowiesc": "Mamy obliczyć objętość prostopadłościanu, którego krawędzie wychodzące z jednego wierzchołka tworzą ciąg geometryczny o ilorazie $4$, a pole powierzchni całkowitej wynosi $94{,}5$. Oznaczymy najkrótszą krawędź przez $a$; wtedy pozostałe mają długości $4a$ i $16a$. Z pola obliczymy $a$, a potem objętość.\n\n---\n\nProstopadłościan ma po dwie ściany każdego z trzech rodzajów, więc\n$$2\\left(a\\cdot4a+a\\cdot16a+4a\\cdot16a\\right)=94{,}5.$$\nW nawiasie mamy $4a^2+16a^2+64a^2=84a^2$, zatem $168a^2=94{,}5$ i\n$$a^2=\\frac{94{,}5}{168}=\\frac{9}{16}.$$\nDługość krawędzi jest dodatnia, więc $a=\\frac34$.\n\n---\n\nObjętość jest równa\n$$V=a\\cdot4a\\cdot16a=64a^3=64\\cdot\\frac{27}{64}=27.$$\nKrawędzie mają długości $\\frac34$, $3$ i $12$; ich iloczyn to rzeczywiście $27$."
+   "opowiesc": "Mamy obliczyć objętość prostopadłościanu, którego krawędzie wychodzące z jednego wierzchołka tworzą ciąg geometryczny o ilorazie $4$, a pole powierzchni całkowitej wynosi $94{,}5$. Oznaczymy najkrótszą krawędź przez $a$; wtedy pozostałe mają długości $4a$ i $16a$. Z pola obliczymy $a$, a potem objętość.\n\n---\n\nProstopadłościan ma po dwie ściany każdego z trzech rodzajów, więc\n$$2\\left(a\\cdot4a+a\\cdot16a+4a\\cdot16a\\right)=94{,}5.$$\nW nawiasie mamy $4a^2+16a^2+64a^2=84a^2$, zatem $168a^2=94{,}5$ i\n$$a^2=\\frac{94{,}5}{168}=\\frac{9}{16}.$$\nDługość krawędzi jest dodatnia, więc $a=\\frac34$.\n\n---\n\nObjętość jest równa\n$$\\begin{aligned}V&=a\\cdot4a\\cdot16a\\\\&=64a^3\\\\&=64\\cdot\\frac{27}{64}\\\\&=27.\\end{aligned}$$\nKrawędzie mają długości $\\frac34$, $3$ i $12$; ich iloczyn to rzeczywiście $27$."
   },
   {
    "id": "PP-2025-06-25",
@@ -1197,7 +1197,7 @@
    ],
    "rozwiazanie": "$\\frac{5\\cdot36}{6}=30$.",
    "latwosc_est": 0.79,
-   "opowiesc": "Mamy obliczyć średnią arytmetyczną sześciu liczb $2a,3a,2b,3b,2c,3c$, wiedząc, że średnia liczb $a,b,c$ jest równa $12$. Ze średniej trzech liczb wyznaczymy ich sumę, a potem zapiszemy przez nią sumę sześciu nowych liczb.\n\n---\n\nSkoro $\\frac{a+b+c}{3}=12$, to $a+b+c=36$. Suma sześciu liczb jest równa\n$$2a+3a+2b+3b+2c+3c=5(a+b+c)=5\\cdot36=180.$$\n\n---\n\nŚrednia sześciu liczb to $\\frac{180}{6}=30$, więc poprawna jest odpowiedź C."
+   "opowiesc": "Mamy obliczyć średnią arytmetyczną sześciu liczb $2a,3a,2b,3b,2c,3c$, wiedząc, że średnia liczb $a,b,c$ jest równa $12$. Ze średniej trzech liczb wyznaczymy ich sumę, a potem zapiszemy przez nią sumę sześciu nowych liczb.\n\n---\n\nSkoro $\\frac{a+b+c}{3}=12$, to $a+b+c=36$. Suma sześciu liczb jest równa\n$$\\begin{aligned}&2a+3a+2b+3b+2c+3c\\\\&=5(a+b+c)=5\\cdot36=180.\\end{aligned}$$\n\n---\n\nŚrednia sześciu liczb to $\\frac{180}{6}=30$, więc poprawna jest odpowiedź C."
   },
   {
    "id": "PP-2025-06-30",
@@ -1271,7 +1271,7 @@
     }
    ],
    "latwosc_est": 0.65,
-   "opowiesc": "Mamy uzupełnić trzy zdania o wynikach $32$ uczniów: podać liczbę uczniów z wynikiem poniżej średniej, medianę i dominantę. Zaczniemy od średniej, bo bez niej nie rozstrzygniemy pierwszego zdania. Medianę odczytamy z uporządkowanych wyników, a dominantę z najliczniejszej grupy.\n\n---\n\nSuma punktów wszystkich uczniów to\n$$0\\cdot4+1\\cdot2+2\\cdot5+3\\cdot5+4\\cdot11+5\\cdot5=96,$$\nwięc średnia jest równa $\\frac{96}{32}=3$. Wynik niższy od $3$, czyli $0$, $1$ albo $2$ punkty, uzyskało $4+2+5=11$ uczniów.\n\n---\n\nUczniów jest $32$, więc mediana to średnia wyników ucznia $16$. i $17$. w uporządkowanym szeregu. Do wyniku $3$ punktów włącznie mamy $4+2+5+5=16$ uczniów, więc $16$. uczeń ma $3$ punkty, a $17$. już $4$. Mediana jest równa $\\frac{3+4}{2}=3{,}5$.\n\nDominanta to wynik, który występuje najczęściej. Najliczniejszą grupę, $11$ osób, stanowią uczniowie z wynikiem $4$, więc dominanta jest równa $4$."
+   "opowiesc": "Mamy uzupełnić trzy zdania o wynikach $32$ uczniów: podać liczbę uczniów z wynikiem poniżej średniej, medianę i dominantę. Zaczniemy od średniej, bo bez niej nie rozstrzygniemy pierwszego zdania. Medianę odczytamy z uporządkowanych wyników, a dominantę z najliczniejszej grupy.\n\n---\n\nSuma punktów wszystkich uczniów to\n$$\\begin{aligned}&0\\cdot4+1\\cdot2+2\\cdot5\\\\&\\quad+3\\cdot5+4\\cdot11+5\\cdot5=96,\\end{aligned}$$\nwięc średnia jest równa $\\frac{96}{32}=3$. Wynik niższy od $3$, czyli $0$, $1$ albo $2$ punkty, uzyskało $4+2+5=11$ uczniów.\n\n---\n\nUczniów jest $32$, więc mediana to średnia wyników ucznia $16$. i $17$. w uporządkowanym szeregu. Do wyniku $3$ punktów włącznie mamy $4+2+5+5=16$ uczniów, więc $16$. uczeń ma $3$ punkty, a $17$. już $4$. Mediana jest równa $\\frac{3+4}{2}=3{,}5$.\n\nDominanta to wynik, który występuje najczęściej. Najliczniejszą grupę, $11$ osób, stanowią uczniowie z wynikiem $4$, więc dominanta jest równa $4$."
   },
   {
    "id": "PP-2025-06-31",

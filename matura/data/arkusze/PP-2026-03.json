@@ -185,7 +185,7 @@
    ],
    "rozwiazanie": "$2501^4-2499^4=(2501^2-2499^2)(2501^2+2499^2)=(2501-2499)(2501+2499)(2501^2+2499^2)=2\\cdot5000\\cdot(2501^2+2499^2)=10\\,000\\cdot(2501^2+2499^2)$, a nawias jest liczbą całkowitą.",
    "latwosc_est": 0.51,
-   "opowiesc": "Mamy wykazać, że liczba $2501^4-2499^4$ dzieli się przez $10\\,000$. Obie liczby różnią się od $2500$ o $1$, a różnica czwartych potęg to różnica kwadratów kwadratów. Dwukrotnie skorzystamy ze wzoru $a^2-b^2=(a-b)(a+b)$ i zobaczymy, że czynnik $10\\,000$ pojawi się sam.\n\n---\n\nNajpierw traktujemy czwarte potęgi jako kwadraty kwadratów:\n$$2501^4-2499^4=\\left(2501^2-2499^2\\right)\\left(2501^2+2499^2\\right).$$\nPierwszy nawias rozkładamy jeszcze raz:\n$$2501^2-2499^2=(2501-2499)(2501+2499)=2\\cdot5000=10\\,000.$$\n\n---\n\nZatem $2501^4-2499^4=10\\,000\\cdot\\left(2501^2+2499^2\\right)$. Wyrażenie w nawiasie jest liczbą naturalną, więc badana liczba jest podzielna przez $10\\,000$, co należało wykazać."
+   "opowiesc": "Mamy wykazać, że liczba $2501^4-2499^4$ dzieli się przez $10\\,000$. Obie liczby różnią się od $2500$ o $1$, a różnica czwartych potęg to różnica kwadratów kwadratów. Dwukrotnie skorzystamy ze wzoru $a^2-b^2=(a-b)(a+b)$ i zobaczymy, że czynnik $10\\,000$ pojawi się sam.\n\n---\n\nNajpierw traktujemy czwarte potęgi jako kwadraty kwadratów:\n$$\\begin{aligned}2501^4-2499^4&=\\left(2501^2-2499^2\\right)\\\\&\\quad\\cdot\\left(2501^2+2499^2\\right).\\end{aligned}$$\nPierwszy nawias rozkładamy jeszcze raz:\n$$\\begin{aligned}&2501^2-2499^2\\\\&=(2501-2499)(2501+2499)\\\\&=2\\cdot5000=10\\,000.\\end{aligned}$$\n\n---\n\nZatem $2501^4-2499^4=10\\,000\\cdot\\left(2501^2+2499^2\\right)$. Wyrażenie w nawiasie jest liczbą naturalną, więc badana liczba jest podzielna przez $10\\,000$, co należało wykazać."
   },
   {
    "id": "PP-2026-03-6",
@@ -325,7 +325,7 @@
    ],
    "rozwiazanie": "$x_0+y_0=\\tfrac1{20}>0$ (P). $x_0=\\tfrac12\\left(\\tfrac1{20}+\\tfrac1{26}\\right)>0$, $y_0=\\tfrac12\\left(\\tfrac1{20}-\\tfrac1{26}\\right)>0$, więc iloczyn jest dodatni (P).",
    "latwosc_est": 0.64,
-   "opowiesc": "Mamy ocenić znaki sumy i iloczynu liczb $x_0$, $y_0$, które spełniają układ równań. Oba równania mają wygodną budowę: po podzieleniu pierwszego przez $20$, a drugiego przez $26$ dostaniemy od razu sumę i różnicę niewiadomych.\n\n---\n\nZ pierwszego równania $x_0+y_0=\\frac{1}{20}$, a z drugiego $x_0-y_0=\\frac{1}{26}$. Suma jest dodatnia, więc pierwsze stwierdzenie jest prawdziwe.\n\n---\n\nDodając i odejmując te równości stronami, otrzymujemy\n$$x_0=\\frac12\\left(\\frac1{20}+\\frac1{26}\\right),\\qquad y_0=\\frac12\\left(\\frac1{20}-\\frac1{26}\\right).$$\nLiczba $x_0$ jest oczywiście dodatnia. Liczba $y_0$ też, bo $\\frac1{20}>\\frac1{26}$. Iloczyn dwóch liczb dodatnich jest dodatni, więc drugie stwierdzenie jest prawdziwe."
+   "opowiesc": "Mamy ocenić znaki sumy i iloczynu liczb $x_0$, $y_0$, które spełniają układ równań. Oba równania mają wygodną budowę: po podzieleniu pierwszego przez $20$, a drugiego przez $26$ dostaniemy od razu sumę i różnicę niewiadomych.\n\n---\n\nZ pierwszego równania $x_0+y_0=\\frac{1}{20}$, a z drugiego $x_0-y_0=\\frac{1}{26}$. Suma jest dodatnia, więc pierwsze stwierdzenie jest prawdziwe.\n\n---\n\nDodając i odejmując te równości stronami, otrzymujemy\n$$\\begin{aligned}x_0&=\\frac12\\left(\\frac1{20}+\\frac1{26}\\right)\\\\y_0&=\\frac12\\left(\\frac1{20}-\\frac1{26}\\right).\\end{aligned}$$\nLiczba $x_0$ jest oczywiście dodatnia. Liczba $y_0$ też, bo $\\frac1{20}>\\frac1{26}$. Iloczyn dwóch liczb dodatnich jest dodatni, więc drugie stwierdzenie jest prawdziwe."
   },
   {
    "id": "PP-2026-03-10",
@@ -559,7 +559,7 @@
    ],
    "rozwiazanie": "$\\Delta=2304$, $x_1=\\dfrac{-40+48}{-32}=-\\tfrac14$, $x_2=\\dfrac{-40-48}{-32}=\\tfrac{11}{4}$, $|AB|=3$. $p=\\tfrac54$, $q=f\\left(\\tfrac54\\right)=-25+50+11=36$. $P=\\tfrac12\\cdot3\\cdot36=54$.",
    "latwosc_est": 0.56,
-   "opowiesc": "Mamy obliczyć pole trójkąta, którego wierzchołkami są dwa punkty przecięcia paraboli z osią $Ox$ i wierzchołek paraboli. Podstawą trójkąta jest odcinek $AB$ na osi $Ox$, a wysokością odległość wierzchołka $C$ od tej osi. Obliczymy miejsca zerowe i drugą współrzędną wierzchołka.\n\n---\n\nMiejsca zerowe wyznaczamy z równania $-16x^2+40x+11=0$. Wyróżnik jest równy $\\Delta=1600+704=2304=48^2$, więc\n$$x_1=\\frac{-40+48}{-32}=-\\frac14,\\qquad x_2=\\frac{-40-48}{-32}=\\frac{11}{4}.$$\nDługość podstawy to $|AB|=\\frac{11}{4}-\\left(-\\frac14\\right)=3$.\n\n---\n\nPierwsza współrzędna wierzchołka to średnia miejsc zerowych: $p=\\frac54$. Druga to wartość funkcji w tym punkcie:\n$$q=-16\\cdot\\frac{25}{16}+40\\cdot\\frac54+11=-25+50+11=36.$$\nWierzchołek leży więc $36$ jednostek nad osią $Ox$.\n\n---\n\nPole trójkąta jest równe\n$$P=\\frac12\\cdot3\\cdot36=54.$$"
+   "opowiesc": "Mamy obliczyć pole trójkąta, którego wierzchołkami są dwa punkty przecięcia paraboli z osią $Ox$ i wierzchołek paraboli. Podstawą trójkąta jest odcinek $AB$ na osi $Ox$, a wysokością odległość wierzchołka $C$ od tej osi. Obliczymy miejsca zerowe i drugą współrzędną wierzchołka.\n\n---\n\nMiejsca zerowe wyznaczamy z równania $-16x^2+40x+11=0$. Wyróżnik jest równy $\\Delta=1600+704=2304=48^2$, więc\n$$\\begin{aligned}x_1&=\\frac{-40+48}{-32}=-\\frac14\\\\x_2&=\\frac{-40-48}{-32}=\\frac{11}{4}.\\end{aligned}$$\nDługość podstawy to $|AB|=\\frac{11}{4}-\\left(-\\frac14\\right)=3$.\n\n---\n\nPierwsza współrzędna wierzchołka to średnia miejsc zerowych: $p=\\frac54$. Druga to wartość funkcji w tym punkcie:\n$$\\begin{aligned}q&=-16\\cdot\\frac{25}{16}+40\\cdot\\frac54+11\\\\&=-25+50+11\\\\&=36.\\end{aligned}$$\nWierzchołek leży więc $36$ jednostek nad osią $Ox$.\n\n---\n\nPole trójkąta jest równe\n$$P=\\frac12\\cdot3\\cdot36=54.$$"
   },
   {
    "id": "PP-2026-03-13",
@@ -672,7 +672,7 @@
    ],
    "rozwiazanie": "$a_{100}=5+99\\cdot2=203$, $S_{100}=\\tfrac{5+203}{2}\\cdot100=10\\,400$.",
    "latwosc_est": 0.73,
-   "opowiesc": "Mamy obliczyć sumę stu początkowych wyrazów ciągu, w którym $a_1=5$, a każdy następny wyraz jest o $2$ większy od poprzedniego. To ciąg arytmetyczny o różnicy $2$. Obliczymy setny wyraz i skorzystamy ze wzoru na sumę.\n\n---\n\nSetny wyraz to $a_{100}=a_1+99r=5+99\\cdot2=203$. Suma jest równa\n$$S_{100}=\\frac{a_1+a_{100}}{2}\\cdot100=\\frac{5+203}{2}\\cdot100=10\\,400.$$\n\n---\n\nPoprawna jest odpowiedź C. Między pierwszym a setnym wyrazem jest $99$ kroków, nie $100$; dlatego $a_{100}=203$, a nie $205$."
+   "opowiesc": "Mamy obliczyć sumę stu początkowych wyrazów ciągu, w którym $a_1=5$, a każdy następny wyraz jest o $2$ większy od poprzedniego. To ciąg arytmetyczny o różnicy $2$. Obliczymy setny wyraz i skorzystamy ze wzoru na sumę.\n\n---\n\nSetny wyraz to $a_{100}=a_1+99r=5+99\\cdot2=203$. Suma jest równa\n$$\\begin{aligned}S_{100}&=\\frac{a_1+a_{100}}{2}\\cdot100\\\\&=\\frac{5+203}{2}\\cdot100\\\\&=10\\,400.\\end{aligned}$$\n\n---\n\nPoprawna jest odpowiedź C. Między pierwszym a setnym wyrazem jest $99$ kroków, nie $100$; dlatego $a_{100}=203$, a nie $205$."
   },
   {
    "id": "PP-2026-03-16",
@@ -1079,7 +1079,7 @@
    ],
    "rozwiazanie": "$H=6\\operatorname{tg}30^\\circ=6\\cdot\\tfrac{\\sqrt3}{3}=2\\sqrt3$. $V=\\tfrac13\\cdot144\\cdot2\\sqrt3=96\\sqrt3$.",
    "latwosc_est": 0.42,
-   "opowiesc": "Mamy obliczyć objętość ostrosłupa prawidłowego czworokątnego o krawędzi podstawy $12$, w którym ściana boczna jest nachylona do podstawy pod kątem $30^\\circ$. Do objętości potrzebujemy wysokości. Obliczymy ją z trójkąta prostokątnego, którego przyprostokątnymi są wysokość ostrosłupa i odcinek łączący środek podstawy ze środkiem krawędzi.\n\n---\n\nOdcinek łączący środek kwadratu ze środkiem boku ma długość $6$. W trójkącie prostokątnym wysokość $H$ leży naprzeciw kąta $30^\\circ$, a odcinek długości $6$ przy nim, więc\n$$H=6\\operatorname{tg}30^\\circ=6\\cdot\\frac{\\sqrt3}{3}=2\\sqrt3.$$\n\n---\n\nObjętość ostrosłupa jest równa\n$$V=\\frac13\\cdot12^2\\cdot2\\sqrt3=\\frac13\\cdot144\\cdot2\\sqrt3=96\\sqrt3.$$"
+   "opowiesc": "Mamy obliczyć objętość ostrosłupa prawidłowego czworokątnego o krawędzi podstawy $12$, w którym ściana boczna jest nachylona do podstawy pod kątem $30^\\circ$. Do objętości potrzebujemy wysokości. Obliczymy ją z trójkąta prostokątnego, którego przyprostokątnymi są wysokość ostrosłupa i odcinek łączący środek podstawy ze środkiem krawędzi.\n\n---\n\nOdcinek łączący środek kwadratu ze środkiem boku ma długość $6$. W trójkącie prostokątnym wysokość $H$ leży naprzeciw kąta $30^\\circ$, a odcinek długości $6$ przy nim, więc\n$$H=6\\operatorname{tg}30^\\circ=6\\cdot\\frac{\\sqrt3}{3}=2\\sqrt3.$$\n\n---\n\nObjętość ostrosłupa jest równa\n$$\\begin{aligned}V&=\\frac13\\cdot12^2\\cdot2\\sqrt3\\\\&=\\frac13\\cdot144\\cdot2\\sqrt3\\\\&=96\\sqrt3.\\end{aligned}$$"
   },
   {
    "id": "PP-2026-03-27",
