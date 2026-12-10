@@ -6,7 +6,7 @@ window.QM_STRONA = {
 
   // skórka strony: misa, morze, daltonizm (niebieska), stokrotki, japonia, alhambra;
   // w wersji roboczej można ją podejrzeć adresem …/?skora=stokrotki
-  skora: 'misa',
+  skora: 'daltonizm',
 
   // cena regularna i promocyjna w złotych (liczby, np. 249 i 199); null = „do ustalenia”
   cena: null,

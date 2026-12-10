@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Q Matura">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#16535f">
+<meta name="theme-color" content="#00466e">
 <title>Q Matura</title>
 <link rel="stylesheet" href="../vendor/katex/katex.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat+Brush&display=swap">
@@ -446,7 +446,7 @@ const REASONS=[["koncepcja","Nie rozumiem idei / pojęcia"],["start","Nie wiem, 
 const EXAM=new Date('2027-05-05T09:00:00');
 const OFFLINE=new Set(['wybor','pf','krotka','uzupelnij']);
 // ---------- stan ----------
-const SDEF={ciek:false,ciekAsk:false,cs:[],theme:'morze',font:false,big:false,space:false,calm:false,focus:false,countdown:true,inter:true,level:0,ni:0,conf:true,metAsk:false,snd:true};
+const SDEF={ciek:false,ciekAsk:false,cs:[],theme:'daltonizm',font:false,big:false,space:false,calm:false,focus:false,countdown:true,inter:true,level:0,ni:0,conf:true,metAsk:false,snd:true};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem('qm_'+k)||'';if(v===null)localStorage.removeItem('qm_'+k);else localStorage.setItem('qm_'+k,v)}catch(e){return ''}}
 let S=null,ADMIN=null,CODE=ls('code');
 const PREVIEW=location.hash==='#podglad';   // podgląd ucznia z panelu prowadzącego: bez konta, nic nie jest zapisywane
@@ -698,7 +698,7 @@ function drawer(){const d=document.createElement('div');d.className='drawer';let
  d.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{close();go(b.dataset.v)});
  d.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{ls('adminTheme',b.dataset.at);document.documentElement.dataset.theme=b.dataset.at;close();drawer()});
  document.getElementById('dout').onclick=()=>{close();PREVIEW?(location.hash='admin'):ADMIN?adminOut():studentOut()};const da=document.getElementById('dadm');if(da)da.onclick=()=>{location.hash='admin'}}
-function adminTheme(){return ls('adminTheme')||'morze'}
+function adminTheme(){return ls('adminTheme')||'daltonizm'}
 function go(v){view=v;nav();(document.querySelector('.drawer')||{remove(){}}).remove();({pulpit:vPulpit,start:vStart,cwicz:vCwicz,wzory:vWzory,mapa:vMapa,omat:vOmat,ust:vUst,naucz:vNaucz,lista:vLista,baza:vBaza,naucz_t:vTeachers,ludzie:vLudzie,ciek:vCiek,opow:vOpow,stat:vStats,guide:vGuide,metoda:()=>vMetoda(),quiz:vQuiz,ankieta:vAnk,pomoce:vPomoce,spot:vSpot,podglad:()=>{location.hash='podglad'}})[v]();window.scrollTo(0,0)}
 function ringSVG(pct,size=170,goal){const r=size/2-12,C=2*Math.PI*r;let ticks='';LEVELS.forEach(L=>{const a=L.p/100*2*Math.PI;const x1=size/2+(r-9)*Math.cos(a),y1=size/2+(r-9)*Math.sin(a),x2=size/2+(r+9)*Math.cos(a),y2=size/2+(r+9)*Math.sin(a);ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="2" opacity=".55"/>`});
  const lv=LEVELS.filter(L=>pct>=L.p).pop();const col=lv?`var(--${lv.k})`:'var(--rfg,rgba(255,255,255,.9))';

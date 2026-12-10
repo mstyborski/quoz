@@ -9,14 +9,14 @@ Podgląd: https://mstyborski.github.io/quoz/strona-qmatura/
 - `index.html` – krótka strona główna (decyzja właściciela 2026-12-09, po pokazaniu strony maturzystce: na pierwszy rzut oka minimum informacji): nagłówek z mottem i przyciskiem, cztery wyróżniki prowadzące do szczegółów, cena, pięć pytań. `jak-to-dziala.html` – wszystko dla chętnych: metoda, nagrania, zasady, skórki, jak zacząć, nauczyciele i szkoły, rodzice. Przy każdej funkcji widać tylko nagłówek, jedno zdanie (`.lead2`) i obraz lub nagranie; dalszy opis i ramka „dlaczego” są w rozwijanym `details.dalej` (decyzja z 2026-12-10: młodzi ludzie nie lubią długich tekstów). Na stronie głównej pod czterema wyróżnikami są krótkie kafelki „A także” z pozostałymi funkcjami. `proba-lektora.html` – niepodlinkowana próbka lektora na syntezatorze przeglądarki (do decyzji właściciela). `regulamin.html` i `prywatnosc.html` – miejsca na dokumenty prawne.
 - `konfiguracja.js` – jedyne miejsce do zmian przed publikacją: cena, cena promocyjna i jej termin, adres płatności, adres aplikacji, kontakt, przełącznik wersji roboczej.
 - `strona.js` – wstawia wartości z konfiguracji, odlicza dni do matury, prowadzi napis w Minucie oddechu.
-- `styl.css` – paleta skórki Misa tybetańska, tryb nocny według ustawień systemu.
+- `styl.css` – paleta bazowa (Misa tybetańska) i bloki pozostałych skórek, tryb nocny według ustawień systemu.
 - `obrazy/` – logo w każdej skórce i zrzuty ekranu (WebP, 560 px szerokości).
 - `animacje/` – nagrania z aplikacji (MP4 H.264 bez dźwięku, 560 px, z kadrem startowym JPG): rosnąca prognoza wyniku na ekranie startowym (w nagłówku strony), ruchomy rysunek, zakreślacz i wykres w kratce w każdej skórce, Minuta oddechu w skórkach Misa, Japonia i Alhambra. Strona odtwarza nagranie tylko wtedy, gdy jest na ekranie; przy ograniczeniu ruchu w systemie pokazuje kadr i przyciski odtwarzania.
 - `fonty/` – Caveat Brush (Stokrotki) i Zen Maru Gothic (Japonia), licencja OFL.
 
 ## Skórki
 
-Misa (domyślna), Morze, Niebieska (`daltonizm`, paleta Okabe–Ito), Stokrotki, Japonia, Alhambra. Skórkę ustawia `skora` w `konfiguracja.js`; w wersji roboczej można ją podejrzeć adresem `?skora=stokrotki` albo przełącznikiem u dołu strony. Kolory i dekoracje są w `styl.css` (bloki `html[data-skora=…]`, dekoracje `.dek-<skórka>` w `index.html` i `jak-to-dziala.html`).
+Niebieska (`daltonizm`, paleta Okabe–Ito; domyślna na stronie i w aplikacji, decyzja właściciela z 2026-12-10), Misa, Morze, Stokrotki, Japonia, Alhambra. Skórkę ustawia `skora` w `konfiguracja.js`; w wersji roboczej można ją podejrzeć adresem `?skora=stokrotki` albo przełącznikiem u dołu strony. Kolory i dekoracje są w `styl.css` (bloki `html[data-skora=…]`, dekoracje `.dek-<skórka>` w `index.html` i `jak-to-dziala.html`).
 
 Nagrania odtwarza się skryptem Playwright na mocku Q Matury (CDP screencast, potem ffmpeg); przy zmianie wyglądu aplikacji warto je nagrać ponownie.
 

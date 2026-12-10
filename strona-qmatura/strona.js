@@ -10,7 +10,7 @@
   // skórka strony: ?skora=… (podgląd) albo QM_STRONA.skora; logo i ekran startowy w hero w tej samej skórce
   var SK = ['misa', 'morze', 'daltonizm', 'stokrotki', 'japonia', 'alhambra'];
   var sk = d.documentElement.getAttribute('data-skora');
-  if (SK.indexOf(sk) < 0) { sk = 'misa'; d.documentElement.setAttribute('data-skora', sk); }
+  if (SK.indexOf(sk) < 0) { sk = 'daltonizm'; d.documentElement.setAttribute('data-skora', sk); }
   all('img[data-logo]', function (e) { e.src = 'obrazy/logo-' + sk + '.svg'; });
   all('link[data-logo]', function (e) { e.href = 'obrazy/logo-' + sk + '.svg'; });
   var TC = { misa: '#5a3d55', morze: '#16535f', daltonizm: '#005a8c', stokrotki: '#f4efe4', japonia: '#7a6584', alhambra: '#22344e' };
