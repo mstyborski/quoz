@@ -188,9 +188,14 @@ def main():
             if disp is None: err('wym ' + c, f'niezamknięty znak $ przy „{tex}”')
             else: mathq.append(['wym ' + c, 'wym', disp, tex])
         if re.search('[\U0001D400-\U0001D7FF]', s): err('wym ' + c, 'znaki matematyczne Unicode skopiowane z PDF – zapisz wzór w LaTeX')
+    WYMK = core.get('wymk', {})   # krótkie nazwy wymagań (krok wstecz, Postępy, raport prowadzącego)
+    for c in WYM:
+        if not WYMK.get(c): err('content.json', f'brak krótkiej nazwy wymagania {c} w „wymk”')
+    for c in WYMK:
+        if c not in WYM: err('content.json', f'krótka nazwa nieznanego wymagania {c} w „wymk”')
+    G = {}
     zal = os.path.join(DATA, 'zaleznosci.csv')   # graf zależności wymagań: kod;fundament;zrodlo;uwaga
     if os.path.exists(zal):
-        G = {}
         for i, line in enumerate(open(zal, encoding='utf-8-sig').read().splitlines()):
             p = [x.strip() for x in line.split(';')]
             if not line.strip() or (i == 0 and p[0].lower() == 'kod'): continue
@@ -252,6 +257,7 @@ def main():
         ci = idx['kol'].index('w_aplikacji')
         for r in idx['wiersze']: r[ci] = 1 if r[0] in ids else r[ci]
     core['arkusze'] = [{k: v for k, v in m.items() if k != 'kolejnosc'} for m in sheets]
+    core['zal'] = {k: sorted(v) for k, v in sorted(G.items())}   # graf dla aplikacji: wymaganie → bezpośrednie fundamenty (źródłem jest zaleznosci.csv)
     core_raw = json.dumps(core, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
     open(os.path.join(DATA, 'content.json'), 'wb').write(core_raw)
     kat = {'wersja': 1, 'rdzen': h8(core_raw), 'pliki': hashes, 'kol': KAT_COLS, 'zadania': rows}
