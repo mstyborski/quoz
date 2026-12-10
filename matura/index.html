@@ -34,6 +34,11 @@ h2{font-size:1.15em;margin:0 0 8px} h3{font-size:1em;margin:12px 0 6px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;cursor:pointer}
 .btn.sec{background:var(--acc2);color:var(--acc);border:1.5px solid var(--acc)}
+.qk-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;margin:8px 0 0;padding:10px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;border:1.5px solid #747775;background:#fff;color:#1f1f1f}
+.qk-apple{background:#000;color:#fff;border-color:#000}[data-theme=noc] .qk-apple,[data-theme=kontrast] .qk-apple{background:#fff;color:#000;border-color:#fff}
+.qk-email{background:var(--acc2);color:var(--acc);border-color:var(--acc)}
+.qk-or{display:flex;align-items:center;gap:10px;color:var(--mut);margin:4px 0 2px}.qk-or:before,.qk-or:after{content:"";flex:1;border-top:1px solid var(--line)}
+.qk-in{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1.5px solid var(--line);font:inherit;margin:8px 0}
 .btn.big{padding:14px 18px;font-size:1.05em;flex:1;min-width:140px;text-align:left}
 .btn small{display:block;opacity:.85;font-size:.78em}
 .hero{background:linear-gradient(135deg,var(--hero),var(--acc));color:#fff;border:0}
@@ -388,7 +393,7 @@ h3.pcat{font-size:1em;margin:0 0 10px}
 @media (max-width:600px){.sheet.pom{align-items:stretch}.sheet.pom .box{height:100vh;height:100dvh;max-height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top)}}
 .pomh{position:sticky;top:0;background:var(--card);z-index:2}
 .ciek{border-left:5px solid var(--lv4)}
-</style><script src="../haptyka.js"></script><script src="../quoz-swieta.js"></script><script src="../quoz-japonia.js"></script><script src="../quoz-misa.js"></script><script src="symbole.js"></script><script src="ikony.js"></script><script src="zakreslacz.js"></script><script src="ruch.js"></script><script src="../quoz-logo.js"></script></head>
+</style><script src="../haptyka.js"></script><script src="../quoz-swieta.js"></script><script src="../quoz-japonia.js"></script><script src="../quoz-misa.js"></script><script src="symbole.js"></script><script src="ikony.js"></script><script src="zakreslacz.js"></script><script src="ruch.js"></script><script src="../quoz-logo.js"></script><script src="../quoz-konto.js"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="crayon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.4" result="d"/><feComposite in="d" in2="t" operator="in" result="c"/><feBlend in="d" in2="c" mode="multiply"/></filter>
@@ -1045,12 +1050,13 @@ function vUst_(){const s=S.settings;const themes=[['morze','Morski spokój','#1f
  <div class="sw"><span>Twój cel na maturze<br><span class="mut">${s.goal?['PP','PR'].filter(l=>s.goal[l]).map(l=>(l==='PP'?'podstawowy ':'rozszerzony ')+s.goal[l]+'%').join(' · '):'nie ustalony'}</span></span><button class="btn sec" data-goal="1">${s.goal?'Zmień':'Ustal'}</button></div>
  <div class="sw"><span>Zwracaj się do mnie<br><span class="mut">np. „Rozumiem, ale się pomyliłem/pomyliłam”</span></span><span style="display:flex;gap:6px"><button class="chip ${fem()?'':'on'}" data-g="m">pomyliłem</button><button class="chip ${fem()?'on':''}" data-g="f">pomyliłam</button></span></div>
  <div class="sw"><span>Wyloguj z tego urządzenia</span><button class="btn sec" id="rst">Wyloguj</button></div></div>
+ <div class="card" id="qkset"><h2>Logowanie bez kodu</h2><p class="mut">Wczytuję…</p></div>
  <div class="card" id="ankc"><h2>Twoja opinia o Q Maturze</h2>${ankDone()?`<p class="mut" style="margin:0">Dziękuję za wypełnienie ankiety w tym miesiącu. Jeśli zechcesz, możesz to zrobić znowu w następnym.</p>`:`<p class="mut">Anonimowa ankieta, około minuty. Pomaga ulepszać aplikację. <button class="lnk" data-met="ankieta">Jak dbamy o anonimowość?</button></p><button class="btn sec" id="ankgo">Wypełnij ankietę</button>`}</div>`;
  const ag=document.getElementById('ankgo');if(ag)ag.onclick=()=>go('ankieta');metLinks();bindGoal(M);
  M.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{s.theme=b.dataset.t;syncSettings();applySettings();vUst()});
  M.querySelectorAll('[data-s]').forEach(b=>b.onchange=()=>{s[b.dataset.s]=b.checked;syncSettings();applySettings();if(b.dataset.s==='snd'&&b.checked)chime(true)});
  M.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{s.g=b.dataset.g;syncSettings();vUst()});
- document.getElementById('rst').onclick=()=>logout();}
+ document.getElementById('rst').onclick=()=>logout();qkSettings();}
 // ---------- ankieta (anonimowa, schowana w Ustawieniach) ----------
 // S1–S10: System Usability Scale (Brooke 1996), nasze tłumaczenie w formie bezosobowej; W1–W3: pytania własne Q Matury.
 const ANK_V='1',ANK=['Chcę często korzystać z Q Matury.','Q Matura jest niepotrzebnie skomplikowana.','Q Matura jest łatwa w użyciu.','Aby korzystać z Q Matury, potrzebuję pomocy kogoś, kto dobrze zna się na technice.','Poszczególne części Q Matury dobrze ze sobą współgrają.','W Q Maturze jest zbyt wiele niespójności.','Większość osób bardzo szybko nauczy się korzystać z Q Matury.','Korzystanie z Q Matury jest bardzo uciążliwe.','Korzystając z Q Matury, czuję się pewnie.','Zanim zacznie się korzystać z Q Matury, trzeba się nauczyć wielu rzeczy.','Q Matura pomaga mi się uczyć matematyki.','Komunikaty w Q Maturze są jasne i życzliwe.','Dzięki Q Maturze czuję się pewniej przed maturą.'];
@@ -1313,7 +1319,8 @@ function vNaucz(){ensurePool();
  h+=`<div class="card"><h2>Błędy bez zgłoszenia</h2><div class="mut">Zadania z utratą punktów, których uczeń nie oznaczył – możliwe nieuświadomione luki.</div>${wrong.filter(t=>!S.feel[t.id]||S.feel[t.id].f==='ok').map(t=>`<div>${lbl(t,1)} (${lastScore(t.id).p}/${t.pkt}) · ${t.wym_szczegolowe.join(', ')}</div>`).join('')||'<div class="mut">Brak.</div>'}</div>`;
  h+=`<div class="card"><h2>Ustawienia zadań na tydzień</h2><div class="sw"><span>Liczba zadań na tydzień</span><input type="number" id="pn" min="3" max="20" value="${S.poolN}" style="width:70px;padding:6px"></div><div class="sw"><span>Data najbliższej lekcji tego ucznia</span><input type="date" id="ld" value="${S.lesson}"></div>${S.pool?`<div class="mut">Obecne zadania (${poolDone()}/${S.pool.ids.length} zrobione): ${S.pool.ids.map(i=>byId[i]?lbl(byId[i]):i).join(', ')}</div>`:''}<button class="btn" id="np">Wylosuj inne zadania</button><div class="mut" style="margin-top:6px">Zadania są dobierane do działów, które sprawiają uczniowi najwięcej trudności, i do zadań jeszcze nierozwiązanych.</div></div>`;
  if(ADMIN&&ROSTER){const su=(ROSTER.students||[]).find(u=>u.code===S.code)||{};h+=`<div class="card" id="dane"><h2>Dane ucznia</h2><p class="mut" style="margin:0 0 10px">Możesz pobrać wszystkie dane ucznia zapisane na serwerze albo usunąć ucznia razem z całą historią. Jeśli uczeń ma tylko czasowo stracić dostęp, wystarczy wyłączyć go na liście uczniów.</p><div class="row"><button class="btn sec" id="exp">Pobierz dane ucznia</button><button class="btn sec" id="del">Usuń ucznia…</button></div>
-  <div class="fb r" id="delbox" hidden style="margin-top:10px"><b>Usunięcia nie można cofnąć.</b> Znikną konto i kod ucznia, wszystkie zapisane rozwiązania (${su.attempts||0}), samoocena i zgłoszenia, historia korzystania z pomocy oraz spotkania. Anonimowe odpowiedzi w ankiecie zostaną, bo nie da się ich przypisać do ucznia. Przez kilka tygodni dane będą jeszcze w kopiach zapasowych arkusza.<br><br>Aby potwierdzić, wpisz kod ucznia <b style="white-space:nowrap">${esc(S.code)}</b>:<input id="delc" autocomplete="off" autocapitalize="characters" style="width:100%;box-sizing:border-box;padding:10px;border-radius:9px;border:1.5px solid var(--line);font:inherit;margin:6px 0"><div class="row"><button class="btn" id="delgo" disabled style="background:var(--no);color:var(--card)">Usuń na stałe</button><button class="btn sec" id="delno">Anuluj</button></div></div></div>`}
+  <h3 style="margin:16px 0 4px">Logowanie bez kodu</h3><p class="mut" style="margin:0">Uczeń może połączyć z kodem konto Google lub Apple albo adres e-mail. Jeśli wpiszesz tu adres ucznia, połączenie nastąpi samo przy pierwszym logowaniu kontem z tym adresem.</p><div class="row" style="margin-top:6px"><input id="uem" type="email" autocomplete="off" autocapitalize="none" value="${esc(su.email||'')}" placeholder="adres e-mail ucznia" style="flex:1;min-width:200px;padding:9px;border-radius:9px;border:1.5px solid var(--line);font:inherit"><button class="btn sec" id="uems">Zapisz adres</button></div><div id="uacc" class="mut" style="margin-top:6px">${su.acc?'Wczytuję połączone konta…':'Brak połączonych kont.'}</div>
+  <div class="fb r" id="delbox" hidden style="margin-top:10px"><b>Usunięcia nie można cofnąć.</b> Znikną konto i kod ucznia, połączone konta logowania, wszystkie zapisane rozwiązania (${su.attempts||0}), samoocena i zgłoszenia, historia korzystania z pomocy oraz spotkania. Anonimowe odpowiedzi w ankiecie zostaną, bo nie da się ich przypisać do ucznia. Przez kilka tygodni dane będą jeszcze w kopiach zapasowych arkusza.<br><br>Aby potwierdzić, wpisz kod ucznia <b style="white-space:nowrap">${esc(S.code)}</b>:<input id="delc" autocomplete="off" autocapitalize="characters" style="width:100%;box-sizing:border-box;padding:10px;border-radius:9px;border:1.5px solid var(--line);font:inherit;margin:6px 0"><div class="row"><button class="btn" id="delgo" disabled style="background:var(--no);color:var(--card)">Usuń na stałe</button><button class="btn sec" id="delno">Anuluj</button></div></div></div>`}
  M.innerHTML=h;rend(M);if(document.getElementById('dane'))bindDane();{const mc=document.getElementById('mc');if(mc){const rd=()=>{mc.innerHTML='<h2>Spotkania</h2>'+meetHTML(S.code,'all');bindMeet(mc,S.code,rd)};bindMeet(mc,S.code,rd);const mv=document.getElementById('mvis');if(mv)mv.onchange=()=>adm({op:'set',code:S.code,mv:mv.checked}).then(d=>{if(d.ok){ROSTER.students=d.students;rd()}})}}
  document.getElementById('np').onclick=()=>{const n=+document.getElementById('pn').value||8,l=document.getElementById('ld').value||S.lesson;S.poolN=n;const ids=pick(n).map(t=>t.id);
   adm({op:'set',code:S.code,lesson:l,pool:ids}).then(d=>{if(d.ok)openStudent(S.code)})};
@@ -1421,9 +1428,14 @@ function credBox(u,fresh){const link=location.href.split('#')[0].split('?')[0]+'
  el.querySelector('[data-x]').onclick=close;el.querySelector('[data-x]').focus()}
 // eksport danych ucznia (plik JSON) i usunięcie ucznia z potwierdzeniem kodem; uprawnienia sprawdza serwer
 function bindDane(){const code=S.code,name=S.name,ck=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
- document.getElementById('exp').onclick=()=>adm({op:'student',code}).then(d=>{if(!d.ok)return;const su=(ROSTER.students||[]).find(u=>u.code===code)||{};
-  const o={eksport:new Date().toISOString(),uczen:{kod:code,imie:su.name,poziom:su.level,tryb:su.mode,nauczyciel:su.teacher||'',uwagi:su.note||''},stan:d.state,pomoce:d.pom||[],spotkania:(ROSTER.meetings||[]).filter(m=>m.code===code)};
+ document.getElementById('exp').onclick=()=>Promise.all([adm({op:'student',code}),adm({op:'accounts',code})]).then(([d,ac])=>{if(!d.ok)return;const su=(ROSTER.students||[]).find(u=>u.code===code)||{};
+  const o={eksport:new Date().toISOString(),uczen:{kod:code,imie:su.name,poziom:su.level,tryb:su.mode,nauczyciel:su.teacher||'',uwagi:su.note||'',email:su.email||''},stan:d.state,pomoce:d.pom||[],spotkania:(ROSTER.meetings||[]).filter(m=>m.code===code),konta_logowania:(ac&&ac.accounts)||[]};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='q-matura-'+ck(code)+'-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)});
+ const ua=document.getElementById('uacc'),NM={google:'Google',apple:'Apple',email:'e-mail'};
+ const accDraw=L=>{ua.innerHTML=L.length?L.map(a=>`<div class="sw"><span style="min-width:0;overflow-wrap:anywhere">${esc(NM[a.p]||'Konto')}${a.email?' · '+esc(a.email):''}<br><span class="mut">połączono ${esc(a.since)}${a.last?', ostatnio '+esc(a.last):''}</span></span><button class="btn sec" data-unl="${esc(a.id)}">Odłącz</button></div>`).join(''):'Brak połączonych kont.';
+  ua.querySelectorAll('[data-unl]').forEach(b=>b.onclick=()=>{if(!confirm('Odłączyć to konto od ucznia? Kod ucznia nadal będzie działać.'))return;adm({op:'accounts',code,unlink:b.dataset.unl}).then(d=>{if(d.ok){if(d.students)ROSTER.students=d.students;accDraw(d.accounts)}})})};
+ if((ROSTER.students||[]).find(u=>u.code===code&&u.acc))adm({op:'accounts',code}).then(d=>{if(d.ok)accDraw(d.accounts)});
+ document.getElementById('uems').onclick=()=>{const b=document.getElementById('uems');adm({op:'set',code,email:document.getElementById('uem').value}).then(d=>{if(d.ok){ROSTER.students=d.students;b.textContent='Zapisano ✓';setTimeout(()=>b.textContent='Zapisz adres',1500)}})};
  const box=document.getElementById('delbox'),inp=document.getElementById('delc'),goB=document.getElementById('delgo');
  document.getElementById('del').onclick=()=>{box.hidden=false;inp.focus();box.scrollIntoView({block:'nearest'})};
  document.getElementById('delno').onclick=()=>{box.hidden=true;inp.value='';goB.disabled=true};
@@ -1469,7 +1481,8 @@ function vLudzie(){S=null;document.documentElement.dataset.theme=adminTheme();na
  h+=`<div class="card"><h2>MSt <span class="mut">· właściciel · ${cnt(own.length)}</span></h2>${tab(own)}</div>`;
  h+=T.map(t=>{const L=U.filter(u=>u.teacher===t.login);return `<div class="card"><h2>${esc(t.name)} <span class="mut">· nauczyciel · ${cnt(L.length)}</span></h2><div class="mut">Login <code>${esc(t.login)}</code> · ostatnie logowanie: ${esc(t.last||'–')} · konto ${t.on?'aktywne':'wyłączone'}</div>${tab(L)}</div>`}).join('');
  const lost=U.filter(u=>u.teacher&&!tl.has(u.teacher));if(lost.length)h+=`<div class="card"><h2>Uczniowie nieistniejącego konta nauczyciela</h2>${tab(lost)}</div>`;
- M.innerHTML=h;M.querySelectorAll('[data-c]').forEach(a=>a.onclick=e=>{e.preventDefault();openStudent(a.dataset.c)});M.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}
+ {const A=ROSTER.auth||{p:[],ready:false},nacc=n(u=>u.acc>0);h+=`<div class="card" id="qklog"><h2>Logowanie uczniów</h2><p class="mut" style="margin:0 0 6px">Kod od prowadzącego działa zawsze. Dodatkowe sposoby włącz dopiero po skonfigurowaniu dostawcy w Supabase (instrukcja: docs/LOGOWANIE.md). Uczniowie z połączonym kontem: ${nacc}.</p>${A.ready?'':'<div class="fb r">Serwer nie widzi adresu ani klucza Supabase Auth, więc przyciski nie pojawią się uczniom.</div>'}${[['google','Google'],['apple','Apple'],['email','Link i kod w wiadomości e-mail']].map(([k,l])=>`<label class="sw"><span>${l}</span><input type="checkbox" data-lp="${k}" ${A.p.includes(k)?'checked':''}></label>`).join('')}</div>`}
+ M.innerHTML=h;M.querySelectorAll('[data-lp]').forEach(x=>x.onchange=()=>{const p=[...M.querySelectorAll('[data-lp]')].filter(y=>y.checked).map(y=>y.dataset.lp);adm({op:'logowanie',providers:p}).then(d=>{if(d.ok)ROSTER.auth=d.auth;vLudzie()})});M.querySelectorAll('[data-c]').forEach(a=>a.onclick=e=>{e.preventDefault();openStudent(a.dataset.c)});M.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}
 // właściciel: zadania z rozwiązaniem-opowieścią (data/opowiesci), z podglądem treści i opowieści
 // Korekta opowieści: znacznik „sprawdzone” zapisuje serwer razem ze skrótem treści (t.op z katalogu); poprawka opowieści po sprawdzeniu zdejmuje znacznik
 let OREV=null,OFLT='all';const oDay=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d||'');return m?`${+m[3]} ${['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'][m[2]-1]}`:''};
@@ -1621,16 +1634,68 @@ function vMetoda(a){if(!BOOK)return bookLoad(()=>vMetoda(a));const L=[];BOOK.rep
 // ---------- logowanie ucznia ----------
 function login(msg){if(SERWIS)msg='Logowanie wróci po zakończeniu prac serwisowych, zwykle w ciągu godziny.';document.getElementById('nav').innerHTML='';const tbx=document.getElementById('tabbar');if(tbx)tbx.innerHTML='';document.body.classList.remove('hasTabs');const k=new URLSearchParams(location.search).get('k')||'';
  M.innerHTML=`<div class="card hero" style="max-width:420px;margin:30px auto"><h2 style="font-size:1.6em;margin-bottom:2px">Q Matura</h2><p class="motto" style="font-size:1.25em">Nie zadania, a wyzwania!</p><p class="mut">Matematyka do matury – po trochu, codziennie, bez stresu.</p></div>
- <div class="card" style="max-width:420px;margin:0 auto">${msg?`<div class="fb r">${msg}</div>`:''}<label>Twój kod od prowadzącego<input id="code" value="${k}" autocapitalize="characters" autocomplete="off" placeholder="np. ABC-123" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-size:1.2em;letter-spacing:.1em;margin:8px 0"></label><button class="btn" id="go" style="width:100%">Zaczynam</button><p class="mut">Kod wpisujesz tylko raz na tym urządzeniu.</p>${ls('pin')||localStorage.getItem('quoz_prow')?`<p class="mut" style="text-align:right;margin:0"><a href="#admin">Panel prowadzącego →</a></p>`:''}</div>`;
+ <div class="card" style="max-width:420px;margin:0 auto">${msg?`<div class="fb r">${msg}</div>`:''}<label>Twój kod od prowadzącego<input id="code" value="${k}" autocapitalize="characters" autocomplete="off" placeholder="np. ABC-123" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-size:1.2em;letter-spacing:.1em;margin:8px 0"></label><button class="btn" id="go" style="width:100%">Zaczynam</button><p class="mut">Kod wpisujesz tylko raz na tym urządzeniu.</p><div id="qk"></div>${ls('pin')||localStorage.getItem('quoz_prow')?`<p class="mut" style="text-align:right;margin:0"><a href="#admin">Panel prowadzącego →</a></p>`:''}</div>`;
  const f=()=>{const c=document.getElementById('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<6){login('Kod ma 6 znaków.');return}
   document.getElementById('go').textContent='Sprawdzam…';postJ({type:'login',code:c}).then(d=>{if(d.ok){CODE=c;ls('code',c);history.replaceState(null,'',location.pathname);start(d.state)}else login(d.error)}).catch(()=>login('Brak połączenia z serwerem. Spróbuj ponownie.'))};
- document.getElementById('go').onclick=f;document.getElementById('code').onkeydown=e=>{if(e.key==='Enter')f()}}
+ document.getElementById('go').onclick=f;document.getElementById('code').onkeydown=e=>{if(e.key==='Enter')f()};
+ if(!SERWIS)authCfg().then(()=>{const q=document.getElementById('qk');if(q)qkLogin(q)})}
+// ---------- logowanie przez Google, Apple albo link z e-maila (quoz-konto.js, Supabase Auth) ----------
+// Konto zewnętrzne jest tylko drugim kluczem do konta ucznia: serwer łączy je z kodem od prowadzącego.
+// Po zalogowaniu aplikacja pracuje jak dotąd z kodem ucznia zapisanym na urządzeniu.
+let AUTHP=null,AFTER='',AMSG='';
+function authCfg(){if(!AUTHP)AUTHP=fetch(SCRIPT_URL+(SCRIPT_URL.includes('?')?'&':'?')+'action=config').then(r=>r.json()).then(c=>{if(window.QKonto)QKonto.init(c&&c.auth);return c}).catch(()=>null);return AUTHP}
+const qkName=p=>window.QKonto?QKonto.NAME[p]||p:p;
+function qkEnter(d){CODE=String(d.state.code).toUpperCase().replace(/[^A-Z0-9]/g,'');ls('code',CODE);start(d.state)}
+function qkErr(e){return (e&&e.message)||'Brak połączenia z serwerem. Spróbuj ponownie.'}
+// Token z Supabase Auth: logowanie albo (intent 'link') połączenie konta z uczniem zalogowanym kodem.
+function authUse(r){
+ if(r.intent==='link'&&CODE)return postJ({type:'konta',op:'link',code:CODE,auth:r.token,via:r.via}).then(d=>{QKonto.done(r.token);AMSG=d.ok?`<div class="fb g">Połączono: ${esc(qkName(r.via))}. Na nowym urządzeniu wystarczy teraz przycisk logowania.</div>`:`<div class="fb r">${esc(d.error||'Nie udało się połączyć konta.')}</div>`;AFTER='ust';bootStudent()});
+ return postJ({type:'login',auth:r.token,via:r.via}).then(d=>{if(d.ok){QKonto.done(r.token);qkEnter(d)}else if(d.unknown)qkLink(r,d.email);else{QKonto.done(r.token);login(esc(d.error))}})}
+// Powrót z Google, Apple albo z linku w wiadomości (adres z ?code=… lub ?error=…).
+function authLanding(){const q=new URLSearchParams(location.search);if(!q.get('code')&&!q.get('error')&&!/error_description=/.test(location.hash))return false;
+ M.innerHTML='<div class="card" style="max-width:420px;margin:30px auto">Sprawdzam logowanie…</div>';
+ authCfg().then(()=>QKonto.back()).then(r=>r?authUse(r):CODE?bootStudent():login()).catch(e=>{if(CODE){AMSG=`<div class="fb r">${esc(qkErr(e))}</div>`;AFTER='ust';bootStudent()}else login(esc(qkErr(e)))});return true}
+// Pierwsze logowanie kontem, którego serwer jeszcze nie zna: uczeń raz wpisuje kod od prowadzącego.
+function qkLink(r,email,msg){const nm=qkName(r.via);
+ M.innerHTML=`<div class="card" style="max-width:420px;margin:30px auto"><h2>Połącz konto z Q Maturą</h2>${msg?`<div class="fb r">${msg}</div>`:''}<p>Zalogowano przez ${r.via==='email'?'adres':'konto'} ${esc(nm)}${email?` (<b>${esc(email)}</b>)`:''}. Tego konta nie połączono jeszcze z żadnym uczniem.</p><p>Wpisz raz kod od prowadzącego. Na kolejnych urządzeniach wystarczy już przycisk logowania.</p><label>Twój kod od prowadzącego<input id="lcode" class="qk-in" autocapitalize="characters" autocomplete="off" placeholder="np. ABC-123" style="font-size:1.2em;letter-spacing:.1em"></label><button class="btn" id="lgo" style="width:100%">Połącz i zaczynam</button><p class="mut" style="text-align:right;margin:10px 0 0"><button class="lnk" id="lno">Anuluj</button></p></div>`;
+ const f=()=>{const c=document.getElementById('lcode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<6)return qkLink(r,email,'Kod ma 6 znaków.');document.getElementById('lgo').textContent='Sprawdzam…';
+  postJ({type:'login',code:c,auth:r.token,via:r.via}).then(d=>{if(d.ok){QKonto.done(r.token);qkEnter(d)}else qkLink(r,email,esc(d.error||'Nie udało się połączyć konta.'))}).catch(()=>qkLink(r,email,'Brak połączenia z serwerem. Spróbuj ponownie.'))};
+ document.getElementById('lgo').onclick=f;document.getElementById('lcode').onkeydown=e=>{if(e.key==='Enter')f()};
+ document.getElementById('lno').onclick=()=>{QKonto.done(r.token);login()}}
+// Przyciski i wysyłka wiadomości e-mail; intent 'login' (ekran logowania) albo 'link' (Ustawienia).
+function qkButtons(box,intent,onMsg){
+ box.querySelectorAll('[data-qk]').forEach(b=>b.onclick=()=>{const p=b.dataset.qk;if(p!=='email'){b.disabled=true;QKonto.go(p,intent).catch(e=>{b.disabled=false;onMsg(esc(qkErr(e)))});return}qkMail(box,intent,onMsg)})}
+function qkMail(box,intent,onMsg,sent,msg){const pend=sent||null;
+ box.innerHTML=(msg?`<div class="fb r">${msg}</div>`:'')+(pend?`<p style="margin:8px 0 0">Wysłaliśmy wiadomość na adres <b>${esc(pend)}</b>. Otwórz link z wiadomości albo wpisz poniżej podany w niej kod.</p><input id="qkc" class="qk-in" inputmode="numeric" autocomplete="one-time-code" placeholder="np. 123456" style="font-size:1.2em;letter-spacing:.15em"><button class="btn" id="qkcgo" style="width:100%">${intent==='link'?'Połącz':'Zaloguj się'}</button><p class="mut" style="margin:8px 0 0">Nie widzisz wiadomości? Sprawdź folder ze spamem. <button class="lnk" id="qkre">Wyślij ponownie</button> · <button class="lnk" id="qkch">Zmień adres</button></p>`
+  :`<label style="display:block;margin-top:8px">Twój adres e-mail<input id="qke" class="qk-in" type="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="np. ola@example.com"></label><button class="btn" id="qkego" style="width:100%">Wyślij link</button><p class="mut" style="margin:8px 0 0">Dostaniesz wiadomość z linkiem i kodem. <button class="lnk" id="qkback">Wróć</button></p>`);
+ const $=id=>document.getElementById(id);
+ if(!pend){const send=()=>{const e=$('qke').value;$('qkego').disabled=true;$('qkego').textContent='Wysyłam…';QKonto.mail(e,intent).then(em=>qkMail(box,intent,onMsg,em)).catch(x=>qkMail(box,intent,onMsg,null,esc(qkErr(x))))};
+  $('qkego').onclick=send;$('qke').onkeydown=e=>{if(e.key==='Enter')send()};$('qkback').onclick=()=>onMsg('');setTimeout(()=>$('qke')&&$('qke').focus(),50);return}
+ const ok=()=>{$('qkcgo').disabled=true;$('qkcgo').textContent='Sprawdzam…';QKonto.code(pend,$('qkc').value).then(authUse).catch(x=>qkMail(box,intent,onMsg,pend,esc(qkErr(x))))};
+ $('qkcgo').onclick=ok;$('qkc').onkeydown=e=>{if(e.key==='Enter')ok()};
+ $('qkre').onclick=()=>QKonto.mail(pend,intent).then(()=>qkMail(box,intent,onMsg,pend)).catch(x=>qkMail(box,intent,onMsg,pend,esc(qkErr(x))));
+ $('qkch').onclick=()=>{QKonto.clear();qkMail(box,intent,onMsg)}}
+function qkLogin(box,msg){if(!window.QKonto||!QKonto.providers().length){box.innerHTML='';return}
+ const pend=QKonto.pending();if(pend&&pend.intent==='login')return qkMail(box,'login',m=>qkLogin(box,m),pend.email);
+ box.innerHTML=`${msg?`<div class="fb r">${msg}</div>`:''}<div class="qk-or"><span>albo</span></div>${QKonto.buttons('login')}<p class="mut" style="margin:10px 0 0">Za pierwszym razem poprosimy jeszcze o kod od prowadzącego, żeby połączyć konto z Twoimi wynikami.</p>`;
+ qkButtons(box,'login',m=>qkLogin(box,m))}
+// Ustawienia ucznia: połączone konta, łączenie i odłączanie.
+function qkSettings(){const box=document.getElementById('qkset');if(!box||PREVIEW)return;
+ authCfg().then(()=>postJ({type:'konta',op:'list',code:CODE})).then(d=>{if(!d||!d.ok){box.remove();return}const L=d.accounts||[],P=window.QKonto?QKonto.providers():[];
+  if(!L.length&&!P.length){box.remove();return}
+  const draw=msg=>{box.innerHTML=`<h2>Logowanie bez kodu</h2>${AMSG}${msg?`<div class="fb r">${msg}</div>`:''}<p class="mut" style="margin:0 0 6px">Połącz konto Google lub Apple albo adres e-mail z Q Maturą. Na nowym urządzeniu zalogujesz się wtedy jednym przyciskiem. Kod od prowadzącego nadal działa.</p>`+
+   L.map(a=>`<div class="sw"><span style="min-width:0;overflow-wrap:anywhere">${esc(qkName(a.p)||'Konto')}${a.email?`<br><span class="mut">${esc(a.email)}</span>`:''}</span><button class="btn sec" data-unl="${esc(a.id)}">Odłącz</button></div>`).join('')+
+   (P.length?`<div id="qkb">${QKonto.buttons('link')}</div>`:'<p class="mut">Łączenie nowych kont jest teraz wyłączone.</p>');AMSG='';
+   box.querySelectorAll('[data-unl]').forEach(b=>b.onclick=()=>{if(!confirm('Odłączyć to konto? Logowanie kodem nadal będzie działać.'))return;b.disabled=true;
+    postJ({type:'konta',op:'unlink',code:CODE,id:b.dataset.unl}).then(x=>{if(x.ok){L.splice(0,L.length,...x.accounts);draw()}else draw(esc(x.error))}).catch(()=>draw('Brak połączenia z serwerem.'))});
+   const qb=document.getElementById('qkb');if(qb)qkButtons(qb,'link',m=>draw(m))};
+  draw()}).catch(()=>box.remove())}
 function logout(msg){ls('code',null);CODE='';S=null;login(msg)}
 function start(st){const pend=queue();S=fromServer(st);
  // zdarzenia jeszcze niewysłane (np. bez zasięgu) dokładamy do stanu z serwera
  pend.forEach(it=>{if(it.k==='attempt')(S.attempts[it.id]=S.attempts[it.id]||[]).push({p:it.p,d:it.d,ts:it.ts,dt:it.dt,h:it.h,diag:it.diag,tr:it.tr});else if(it.k==='feel')S.feel[it.id]=it;else if(it.k==='skip')S.skips.push(it);else if(it.k==='early')S.early++;else if(it.k==='metoda')S.met.push({id:it.id,p:it.p,ok:it.ok,w:it.w,d:it.d});else if(it.k==='pool')S.pool={ids:it.ids,lesson:it.lesson,since:it.d}});
  pend.filter(x=>x.k==='attempt').forEach(x=>{if(!S.days.includes(x.d))S.days.push(x.d)});
- save();applySettings();const tm=(location.hash.match(/^#temat=(.+)$/)||[])[1];if(tm){history.replaceState(null,'',location.pathname);go('cwicz');startTopic(decodeURIComponent(tm))}else go('start');flush()}
+ save();applySettings();const tm=(location.hash.match(/^#temat=(.+)$/)||[])[1];if(tm){history.replaceState(null,'',location.pathname);go('cwicz');startTopic(decodeURIComponent(tm))}else{go(AFTER||'start');AFTER=''}flush()}
 // ---------- baza zadań: katalog (metadane wszystkich zadań) + arkusze pobierane na żądanie ----------
 // data/katalog.json jest mały i zawsze aktualny (no-cache); pełne treści zadań leżą w data/arkusze/<ID>.json
 // i są pobierane dopiero przy rozwiązywaniu (z kontrolą wersji po skrócie pliku). Budowa: matura/narzedzia/buduj.py.
@@ -1652,10 +1717,13 @@ function boot(){let loc={};try{loc=JSON.parse(ls('set')||'{}')}catch(e){}S={sett
   if(location.hash==='#admin'){const p=ls('pin');ALOGIN=ls('login');if(p){ADMIN=p;adm({op:'load'}).then(d=>{if(d.ok){ROSTER=d;go('pulpit')}})}else adminLogin();return}
   if(PREVIEW){S=fromServer({name:'Podgląd ucznia',code:'',level:'PP',mode:'kurs',lesson:nextLessonDefault(),poolN:8});applySettings();
    const b=document.createElement('div');b.id='pvbar';b.innerHTML='👁 Podgląd ucznia – bez personalizacji, nic nie jest zapisywane · <a href="#admin">Wróć do panelu</a>';document.body.prepend(b);go('start');return}
+  if(authLanding())return;
   if(!CODE){login();return}
-  let cached=null;try{cached=JSON.parse(ls('cache_'+CODE)||'null');if(!cached)for(const k of Object.keys(localStorage))if(/cache_/.test(k)&&k.replace(/^.*cache_/,'').toUpperCase().replace(/[^A-Z0-9]/g,'')===CODE){cached=JSON.parse(localStorage.getItem(k));break}}catch(e){}
-  postJ({type:'login',code:CODE}).then(d=>{if(d.ok)start(d.state);else logout(d.error)}).catch(()=>{if(cached){S=fromServer(cached);S.attempts=cached.attempts;applySettings();go('start')}else login('Brak połączenia z serwerem.')})})
+  bootStudent()})
  .catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać zadań. Sprawdź połączenie i odśwież stronę.</div>'})}
+function bootStudent(){if(!CODE){login();return}
+  let cached=null;try{cached=JSON.parse(ls('cache_'+CODE)||'null');if(!cached)for(const k of Object.keys(localStorage))if(/cache_/.test(k)&&k.replace(/^.*cache_/,'').toUpperCase().replace(/[^A-Z0-9]/g,'')===CODE){cached=JSON.parse(localStorage.getItem(k));break}}catch(e){}
+  postJ({type:'login',code:CODE}).then(d=>{if(d.ok)start(d.state);else logout(d.error)}).catch(()=>{if(cached){S=fromServer(cached);S.attempts=cached.attempts;applySettings();go('start')}else login('Brak połączenia z serwerem.')})}
 window.addEventListener('online',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
 window.addEventListener('hashchange',()=>{if(location.hash==='#admin'||location.hash==='#podglad'||location.hash.startsWith('#temat='))location.reload()});
 boot();

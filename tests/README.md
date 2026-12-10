@@ -82,10 +82,13 @@ Ten sam test na serwerze Supabase (Postgres 16 lokalnie, Deno; bez Dockera i bez
 ```
 bash tests/supabase/uruchom.sh           # baza z supabase/migrations, serwer tests/supabase/serwer.ts na 8794, tests/e2e_matura.py
 bash tests/supabase/uruchom.sh serwer    # tylko baza i serwer: http://localhost:8794/matura/?k=ABC234
+bash tests/supabase/uruchom.sh logowanie [katalog_na_zrzuty]   # logowanie przez Google, Apple i e-mail (tests/e2e_matura_logowanie.py)
 ```
 
 Serwer testowy wykonuje ten sam kod co Edge Function (`supabase/functions/qmatura/app.ts`). `/__reset` wczytuje
-`tests/matura_fixture.json` przez import z arkusza, a `/__sheet` zwraca karty z eksportu do arkusza.
+`tests/matura_fixture.json` przez import z arkusza, a `/__sheet` zwraca karty z eksportu do arkusza. Pod `/auth/v1` działa
+atrapa Supabase Auth (PKCE, wiadomość z linkiem i kodem); `/__auth?email=…&prov=…` ustala tożsamość przy następnym logowaniu,
+`/__auth/mail?email=…` zwraca ostatnią „wysłaną” wiadomość.
 
 ## Q Test
 

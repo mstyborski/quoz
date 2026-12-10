@@ -38,7 +38,7 @@ kontraktem i wpisania jego adresu w `quoz-config.js`.
 | pytania | `config`, `state` | `ask`, `vote`, `withdraw`, `host`, `pub`, `ans`, `hid`, `pend`, `del` | (polecenia prowadzącego jako `type`) |
 | fiszki | `config` | `login`, `load`, `sync`, `admin` | `load`, `access`, `uset`, `gadd`, `gset`, `import`, `quizcats`, `stats` |
 | test | `config` | `start`, `resume`, `save`, `ping`, `host` | (polecenia jako `cmd` w `host`) |
-| matura | `config` | `login`, `sync`, `admin`, `survey`, `meet` | `load`, `student`, `add`, `set`, `defaults`, `discussed`, `delStudent`, `addTeacher`, `setTeacher`, `meetAdd`, `meetSet`, `stats`, `survey` |
+| matura | `config` | `login`, `sync`, `admin`, `survey`, `meet`, `konta` | `load`, `student`, `add`, `set`, `defaults`, `discussed`, `delStudent`, `exportStudent`, `addTeacher`, `setTeacher`, `meetAdd`, `meetSet`, `stats`, `survey`, `logowanie`, `accounts` |
 
 \* `gpsubmit` i `claim` zapisują dane mimo metody GET (zgodność wsteczna). Na nowym serwerze warto przyjmować je
 także jako POST, a GET wycofać po zmianie stron.
@@ -116,6 +116,13 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
 - **Import i eksport.** Operacje `import` i `export` (token z sekretów funkcji `QUOZ_IMPORT_TOKEN`,
   `QUOZ_EXPORT_TOKEN`) przyjmują i zwracają karty w układzie arkusza Google. Import jednorazowo przenosi dane z arkusza
   prosto do bazy; eksport zasila arkusz raportów właściciela. Bez ustawionego tokenu obie są wyłączone.
+- **Logowanie przez Google, Apple i e-mail (Q Matura, od 2026-12-10).** Supabase Auth w przepływie PKCE, po stronie przeglądarki
+  `quoz-konto.js` (bez bibliotek). `login` przyjmuje token dostępu (`auth`, opcjonalnie `via` i `code`); serwer sprawdza go
+  przez `GET /auth/v1/user` i szuka ucznia w `qmatura.konta` (auth_id → kod), a przy pierwszym logowaniu łączy konto z kodem
+  albo z adresem e-mail wpisanym przez prowadzącego. Dalej strona pracuje z kodem ucznia, jak przed zmianą. `konta` (uczeń):
+  lista, połączenie, odłączenie; `accounts` i `logowanie` (prowadzący, właściciel). `GET ?action=config` zwraca `auth`
+  (adres, klucz publiczny, włączone sposoby) tylko wtedy, gdy właściciel włączył któryś sposób. Konfiguracja dostawców
+  i szablony wiadomości: `docs/LOGOWANIE.md`.
 - **RODO.** `exportStudent` zwraca wszystko, co serwer wie o uczniu, `delStudent` usuwa ucznia kaskadowo ze wszystkimi
   zdarzeniami i spotkaniami; kopie zapasowe Supabase znikają po 7 dniach. `wspolne.dziennik_dostepu` zapisuje
   oglądanie raportów, zmiany, usunięcia, import i eksport.

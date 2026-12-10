@@ -54,11 +54,12 @@ function opts(v: unknown): string[] {
 }
 
 // ---------- konfiguracja ----------
-type Cfg = { title: string; lesson: string; poolN: number; google: boolean };
+type Cfg = { title: string; lesson: string; poolN: number; google: boolean; providers: string[] };
 async function cfg(sql: Sql): Promise<Cfg> {
   const rows = await sql`select klucz, wartosc from wspolne.ustawienia where modul = ${M}`;
   const c: O = { ...DEF }; rows.forEach((r: O) => { c[r.klucz] = r.wartosc; });
-  return { title: String(c.nazwa || DEF.nazwa), lesson: day(c.lekcja), poolN: clamp(num(c.pulaN, 8) || 8, 3, 20), google: !!c.google };
+  return { title: String(c.nazwa || DEF.nazwa), lesson: day(c.lekcja), poolN: clamp(num(c.pulaN, 8) || 8, 3, 20), google: !!c.google,
+    providers: (Array.isArray(c.logowanie) ? c.logowanie : []).filter((x: string) => PROV.includes(x)) };
 }
 async function setCfg(sql: Sql, k: string, v: unknown) {
   await sql`insert into wspolne.ustawienia (modul, klucz, wartosc) values (${M}, ${k}, ${sql.json(v as any)})
@@ -128,9 +129,103 @@ async function state(sql: Sql, u: O, c0: Cfg): Promise<O> {
   };
 }
 
-async function login(sql: Sql, d: O, c: Cfg) {
+async function login(sql: Sql, d: O, c: Cfg, env: Env) {
+  if (d.auth) return await loginAuth(sql, d, c, env);
   const u = await auth(sql, d); if (u.error) return { ok: 0, error: u.error };
   return { ok: 1, today: today(), state: await state(sql, u, c) };
+}
+
+// ---------- konta zewnętrzne: Google, Apple, link z e-maila (Supabase Auth) ----------
+// Strona loguje ucznia w Supabase Auth i przysyła jednorazowo token dostępu (d.auth). Serwer sprawdza go w Supabase Auth
+// (GET /auth/v1/user), odczytuje identyfikator konta i szuka połączonego ucznia. Po zalogowaniu strona pracuje jak dotąd
+// z kodem ucznia, a token odrzuca. Kod od prowadzącego działa zawsze, także gdy logowanie przez konta jest wyłączone.
+// Połączenie konta z uczniem: (1) uczeń zalogowany kodem łączy konto w Ustawieniach, (2) przy pierwszym logowaniu kontem
+// uczeń raz wpisuje kod, (3) prowadzący wpisał uczniowi adres e-mail, a konto ma ten sam, potwierdzony adres.
+type Env = (k: string) => string | undefined;
+const PROV = ['google', 'apple', 'email'];
+type AU = { id: string; email: string; prov: string };
+export function authBase(env: Env): string { return String(env('QMATURA_AUTH_URL') || env('SUPABASE_URL') || '').replace(/\/+$/, ''); }
+function keyFrom(env: Env, dict: string, legacy: string): string {
+  try { const o = JSON.parse(env(dict) || '{}'); const k = o.default || Object.values(o)[0]; if (k) return String(k); } catch { /* klucze w starym formacie */ }
+  return String(env(legacy) || '');
+}
+export const authKey = (env: Env) => keyFrom(env, 'SUPABASE_PUBLISHABLE_KEYS', 'SUPABASE_ANON_KEY');   // klucz publiczny, ten sam co w przeglądarce
+const adminKey = (env: Env) => keyFrom(env, 'SUPABASE_SECRET_KEYS', 'SUPABASE_SERVICE_ROLE_KEY');
+async function authUser(env: Env, token: unknown, via: unknown): Promise<AU | null> {
+  const base = authBase(env), key = authKey(env), t = String(token ?? '');
+  if (!base || !key || t.length < 20 || t.length > 8000) return null;
+  try {
+    const r = await fetch(base + '/auth/v1/user', { headers: { apikey: key, Authorization: 'Bearer ' + t } });
+    if (!r.ok) return null;
+    const u = await r.json();
+    if (!u || !/^[0-9a-f-]{36}$/i.test(String(u.id))) return null;
+    const ids = (Array.isArray(u.identities) ? u.identities : []).map((i: O) => String(i.provider));
+    const v = String(via ?? ''), first = String(u.app_metadata?.provider || '');
+    const prov = PROV.includes(v) && ids.includes(v) ? v : PROV.includes(first) ? first : '';
+    const email = u.email_confirmed_at || u.confirmed_at ? clean(u.email, 200).toLowerCase() : '';
+    return { id: String(u.id).toLowerCase(), email, prov };
+  } catch (e) { console.error('auth', e); return null; }
+}
+// Usuwa konta z Supabase Auth po odłączeniu albo usunięciu ucznia (adres e-mail nie zostaje w Supabase bez potrzeby).
+async function dropAuth(env: Env, ids: string[]) {
+  const base = authBase(env), key = adminKey(env); if (!base || !key) return;
+  for (const id of ids) {
+    try { await fetch(base + '/auth/v1/admin/users/' + id, { method: 'DELETE', headers: { apikey: key, Authorization: 'Bearer ' + key } }); }
+    catch (e) { console.error('auth delete', e); }
+  }
+}
+async function linkAcc(sql: Sql, u: O, a: AU, actor = 'uczeń'): Promise<string> {
+  const [n] = await sql`select count(*)::int as n from qmatura.konta where kod = ${u.kod}`;
+  const ins = n.n >= 5 ? [] : await sql`insert into qmatura.konta (auth_id, kod, dostawca, email) values (${a.id}, ${u.kod}, ${a.prov}, ${a.email})
+    on conflict (auth_id) do nothing returning kod`;
+  if (!ins.length) {
+    const [o] = await sql`select kod from qmatura.konta where auth_id = ${a.id}`;
+    if (o && o.kod === u.kod) return '';
+    if (o) return 'To konto jest już połączone z innym uczniem. Jeśli to pomyłka, napisz do prowadzącego.';
+    return 'Z jednym uczniem można połączyć najwyżej 5 kont. Odłącz w Ustawieniach konto, którego już nie używasz.';
+  }
+  await log(sql, M, actor, 'połączenie konta', u.kod + ': ' + (a.prov || 'konto'));
+  return '';
+}
+async function accounts(sql: Sql, kod: string) {
+  return (await sql`select auth_id::text as id, dostawca, email, polaczono, ostatnio from qmatura.konta where kod = ${kod} order by polaczono`)
+    .map((r: O) => ({ id: r.id, p: r.dostawca, email: r.email, since: stamp(r.polaczono), last: stamp(r.ostatnio) }));
+}
+const AUTH_OFF = 'Logowanie przez Google, Apple i e-mail jest wyłączone. Zaloguj się kodem od prowadzącego.';
+const AUTH_BAD = 'Nie udało się potwierdzić logowania. Spróbuj jeszcze raz albo zaloguj się kodem.';
+async function loginAuth(sql: Sql, d: O, c: Cfg, env: Env) {
+  if (!c.providers.length) return { ok: 0, error: AUTH_OFF };
+  if (await peek(sql, 'qm_kod_blad') >= 30) return { ok: 0, error: 'Zbyt wiele nieudanych prób. Spróbuj za 10 minut.' };
+  const a = await authUser(env, d.auth, d.via);
+  if (!a) { await bump(sql, 'qm_kod_blad', 600); return { ok: 0, error: AUTH_BAD }; }
+  const [k] = await sql`select kod from qmatura.konta where auth_id = ${a.id}`;
+  let u: O | undefined = k ? await userByKey(sql, ckey(k.kod)) : undefined;
+  if (!u && d.code) {
+    const x = await auth(sql, d); if (x.error) return { ok: 0, unknown: 1, email: a.email, error: x.error };
+    const e = await linkAcc(sql, x, a); if (e) return { ok: 0, error: e };
+    u = x;
+  }
+  if (!u && a.email) {
+    const m = await sql`select kod from qmatura.uczniowie where lower(email) = ${a.email} and aktywny limit 2`;
+    if (m.length === 1) { const x = await userByKey(sql, ckey(m[0].kod)); if (x && !(await linkAcc(sql, x, a, 'e-mail od prowadzącego'))) u = x; }
+  }
+  if (!u) return { ok: 0, unknown: 1, email: a.email, error: '' };
+  if (!u.aktywny) return { ok: 0, error: 'Twój dostęp jest wyłączony. Skontaktuj się z prowadzącym.' };
+  await sql`update qmatura.konta set ostatnio = now() where auth_id = ${a.id}`;
+  return { ok: 1, today: today(), state: await state(sql, u, c) };
+}
+// Uczeń zalogowany kodem: lista połączonych kont, połączenie nowego (token z Supabase Auth), odłączenie.
+async function konta(sql: Sql, d: O, c: Cfg, env: Env) {
+  const u = await auth(sql, d); if (u.error) return { ok: 0, error: u.error, relogin: 1 };
+  if (d.op === 'link') {
+    if (!c.providers.length) return { ok: 0, error: AUTH_OFF };
+    const a = await authUser(env, d.auth, d.via); if (!a) return { ok: 0, error: AUTH_BAD };
+    const e = await linkAcc(sql, u, a); if (e) return { ok: 0, error: e };
+  } else if (d.op === 'unlink') {
+    const del = await sql`delete from qmatura.konta where kod = ${u.kod} and auth_id::text = ${String(d.id ?? '').toLowerCase()} returning auth_id::text as id`;
+    if (del.length) { await log(sql, M, 'uczeń', 'odłączenie konta', u.kod); await dropAuth(env, del.map((r: O) => r.id)); }
+  }
+  return { ok: 1, accounts: await accounts(sql, u.kod), providers: c.providers };
 }
 
 // Zapis zdarzeń z kolejki przeglądarki do dziennika. Każde ma własny uid, więc ponowne wysłanie paczki niczego nie dubluje.
@@ -194,12 +289,13 @@ async function roster(sql: Sql, c: Cfg, me: Me) {
   const n: O = {}, f: O = {};
   (await sql`select kod, count(*)::int as n from qmatura.zdarzenia where rodzaj = 'attempt' group by kod`).forEach((r: O) => { n[r.kod] = r.n; });
   (await feels(sql, null)).forEach((r: O) => { if (!quiet(r.dane?.f) && !r.omowione) f[r.kod] = (f[r.kod] || 0) + 1; });
-  const tc: O = {};
+  const tc: O = {}, na: O = {};
+  (await sql`select kod, count(*)::int as n from qmatura.konta group by kod`).forEach((r: O) => { na[r.kod] = r.n; });
   const out = [];
   for (const u of us) {
     const k = u.nauczyciel || ''; if (!(k in tc)) tc[k] = await tcfg(sql, u.nauczyciel, c);
     out.push({ code: u.kod, name: u.imie, level: u.poziom, mode: u.tryb, on: u.aktywny, last: stamp(u.ostatnio), attempts: n[u.kod] || 0, open: f[u.kod] || 0,
-      lesson: u.data_lekcji || tc[k].lesson, note: u.uwagi, teacher: u.nauczyciel || '', mv: u.widzi_spotkania });
+      lesson: u.data_lekcji || tc[k].lesson, note: u.uwagi, teacher: u.nauczyciel || '', mv: u.widzi_spotkania, email: u.email, acc: na[u.kod] || 0 });
   }
   return out;
 }
@@ -289,10 +385,26 @@ async function smeet(sql: Sql, d: O) {
 }
 
 // ---------- panel prowadzącego ----------
-async function admin(sql: Sql, d: O, c: Cfg) {
+async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
   const me0 = await who(sql, d); if ('error' in me0) return { ok: 0, error: me0.error };
   const me = me0, op = String(d.op || ''), owner = me.role === 'owner';
-  if (op === 'load') { const cc = await tcfg(sql, me.login || null, c); return { ok: 1, title: c.title, lesson: cc.lesson, poolN: cc.poolN, students: await roster(sql, c, me), me, teachers: owner ? await tlist(sql) : [], meetings: await meets(sql, me) }; }
+  if (op === 'load') { const cc = await tcfg(sql, me.login || null, c); return { ok: 1, title: c.title, lesson: cc.lesson, poolN: cc.poolN, students: await roster(sql, c, me), me, teachers: owner ? await tlist(sql) : [], meetings: await meets(sql, me),
+    auth: { p: c.providers, ready: !!(authBase(env) && authKey(env)) } }; }
+  // Logowanie przez konta zewnętrzne: które sposoby widzą uczniowie (włącza właściciel po skonfigurowaniu dostawców w Supabase).
+  if (op === 'logowanie') {
+    if (!owner) return { ok: 0, error: 'Sposoby logowania ustawia właściciel.' };
+    const p = PROV.filter((x) => Array.isArray(d.providers) && d.providers.includes(x));
+    await setCfg(sql, 'logowanie', p); await log(sql, M, me.login, 'sposoby logowania', p.join(',') || 'tylko kod');
+    return { ok: 1, auth: { p, ready: !!(authBase(env) && authKey(env)) } };
+  }
+  if (op === 'accounts') {
+    const u = await myUser(sql, me, d.code); if (!u) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
+    if (d.unlink) {
+      const del = await sql`delete from qmatura.konta where kod = ${u.kod} and auth_id::text = ${String(d.unlink).toLowerCase()} returning auth_id::text as id`;
+      if (del.length) { await log(sql, M, me.login, 'odłączenie konta ucznia', u.kod); await dropAuth(env, del.map((r: O) => r.id)); }
+    }
+    return { ok: 1, accounts: await accounts(sql, u.kod), students: d.unlink ? await roster(sql, c, me) : undefined };
+  }
   if (op === 'meetings') return { ok: 1, meetings: await meets(sql, me) };
   if (op === 'student') {
     const u = await myUser(sql, me, d.code); if (!u) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
@@ -340,6 +452,11 @@ async function admin(sql: Sql, d: O, c: Cfg) {
     if (d.pool !== undefined) { s.pula = (Array.isArray(d.pool) ? d.pool : []).map(tid).filter(String).slice(0, 20); s.pula_od = today(); }
     if (d.note !== undefined) s.uwagi = String(d.note).slice(0, 1000);
     if (d.mv !== undefined) s.widzi_spotkania = !!d.mv;
+    if (d.email !== undefined) {   // adres do połączenia konta przy pierwszym logowaniu (Google, Apple, e-mail)
+      const e = clean(d.email, 200).toLowerCase();
+      if (e && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return { ok: 0, error: 'Nieprawidłowy adres e-mail.' };
+      s.email = e;
+    }
     if (d.teacher !== undefined && owner) {
       const t = clean(d.teacher, 40).toLowerCase();
       const [x] = t ? await sql`select login from wspolne.prowadzacy where login = ${t} and rola = 'teacher'` : [];
@@ -429,9 +546,11 @@ async function admin(sql: Sql, d: O, c: Cfg) {
       count(*) filter (where rodzaj in ('skip', 'early'))::int as e, count(*) filter (where rodzaj = 'pom')::int as p
       from qmatura.zdarzenia where kod = ${ux.kod}`;
     const [m] = await sql`select count(*)::int as n from qmatura.spotkania where kod = ${ux.kod}`;
+    const acc = (await sql`select auth_id::text as id from qmatura.konta where kod = ${ux.kod}`).map((r: O) => r.id);
     await sql`delete from qmatura.uczniowie where kod = ${ux.kod}`;
     await log(sql, M, me.login, 'usunięcie ucznia', ux.kod);
-    return { ok: 1, removed: { 'Próby': n.a, 'Zgłoszenia': n.f, Zdarzenia: n.e, Pomoce: n.p, Spotkania: m.n }, students: await roster(sql, c, me), meetings: await meets(sql, me) };
+    await dropAuth(env, acc);
+    return { ok: 1, removed: { 'Próby': n.a, 'Zgłoszenia': n.f, Zdarzenia: n.e, Pomoce: n.p, Spotkania: m.n, 'Połączone konta': acc.length }, students: await roster(sql, c, me), meetings: await meets(sql, me) };
   }
   // Eksport danych jednego ucznia (prawo dostępu do danych): wszystko, co serwer o nim wie.
   if (op === 'exportStudent') {
@@ -439,7 +558,7 @@ async function admin(sql: Sql, d: O, c: Cfg) {
     await log(sql, M, me.login, 'eksport danych ucznia', ux.kod);
     const ev = await sql`select rodzaj, zadanie, dzien::text as dzien, ts, dane, przyjeto from qmatura.zdarzenia where kod = ${ux.kod} order by id`;
     const sp = await sql.unsafe(`select ${MCOLS} from qmatura.spotkania where kod = $1`, [ux.kod]);
-    return { ok: 1, student: ux, events: ev, meetings: sp };
+    return { ok: 1, student: ux, events: ev, meetings: sp, accounts: await accounts(sql, ux.kod) };
   }
   return { ok: 0, error: 'Nieznana operacja' };
 }
@@ -577,7 +696,7 @@ export async function exportSheets(sql: Sql): Promise<Record<string, unknown[][]
   const out: Record<string, unknown[][]> = {};
   const [own] = await sql`select pin_hash from wspolne.prowadzacy where rola = 'owner'`;
   out.Sterowanie = [HEAD.Sterowanie, ['Nazwa', c.title], ['PIN prowadzącego', own?.pin_hash ? '(ustawiony w bazie)' : ''], ['Data najbliższej lekcji (domyślna)', c.lesson],
-    ['Liczba zadań w puli tygodnia', c.poolN], ['Logowanie Google', c.google ? 'Włączone' : 'Wyłączone']];
+    ['Liczba zadań w puli tygodnia', c.poolN], ['Logowanie Google', c.providers.includes('google') ? 'Włączone' : 'Wyłączone']];
   out.Uczniowie = [HEAD.Uczniowie, ...(await sql.unsafe(`select ${UCOLS} from qmatura.uczniowie order by utworzono, kod`)).map((u: O) => [u.kod, u.imie, u.poziom, u.tryb,
     u.aktywny ? 'TAK' : 'NIE', u.email, stamp(u.utworzono), stamp(u.ostatnio), u.data_lekcji || '', u.pula.join('; '), u.pula_od || '',
     Object.keys(u.ustawienia || {}).length ? JSON.stringify(u.ustawienia) : '', u.uwagi, u.nauczyciel || '', u.widzi_spotkania ? 'TAK' : 'NIE'])];
@@ -605,7 +724,11 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
   try {
     if (req.method === 'GET') {
       const p = new URL(req.url).searchParams;
-      if (p.get('action') === 'config') { const c = await cfg(sql); return json({ ok: 1, title: c.title, google: c.google }); }
+      if (p.get('action') === 'config') {
+        const c = await cfg(sql), base = authBase(env), key = authKey(env);
+        // auth: adres Supabase Auth i klucz publiczny (przeznaczony dla przeglądarki) oraz włączone sposoby logowania
+        return json({ ok: 1, title: c.title, google: c.providers.includes('google'), auth: c.providers.length && base && key ? { url: base, key, p: c.providers } : null });
+      }
       return json({ ok: 0, error: 'unknown action' });
     }
     const body = await req.text();
@@ -614,9 +737,10 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     let d: O; try { d = JSON.parse(body); } catch { return json({ ok: 0, error: 'json' }); }
     if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
     const c = await cfg(sql);
-    if (d.type === 'login') return json(await login(sql, d, c));
+    if (d.type === 'login') return json(await login(sql, d, c, env));
+    if (d.type === 'konta') return json(await konta(sql, d, c, env));
     if (d.type === 'sync') return json(await sync(sql, d));
-    if (d.type === 'admin') return json(await admin(sql, d, c));
+    if (d.type === 'admin') return json(await admin(sql, d, c, env));
     if (d.type === 'survey') return json(await survey(sql, d));
     if (d.type === 'meet') return json(await smeet(sql, d));
     if (d.type === 'import' || d.type === 'export') {
