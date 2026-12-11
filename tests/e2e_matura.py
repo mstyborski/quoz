@@ -375,7 +375,17 @@ with sync_playwright() as p:
     ok(pg.evaluate("S.settings.goal&&S.settings.goal.PP===70") and 'Twój cel: 70%' in pg.inner_text('.hero') and pg.locator('.hero .rgoal').count() == 1, 'cel ucznia: zapis w ustawieniach, kreska na pierścieniu prognozy i opis drogi')
     ok('Twój cel: 70%' in pg.inner_text('#tlc'), 'cel na osi czasu przy dniu matury')
     pg.evaluate("go('ust')"); ok('podstawowy 70%' in pg.inner_text('main'), 'cel widoczny w Ustawieniach')
-    pg.evaluate("delete S.settings.goal;save()")
+    # cel przekroczony: jeden dzień nad celem to dopiero „sięga”; po tygodniu propozycja podniesienia celu i zadania-wyzwania
+    gx = pg.evaluate("""(()=>{const kA=S.attempts,A={};TASKS.filter(t=>CKE(t)&&(t.poziom||'PP')==='PP').slice(0,12).forEach((t,i)=>A[t.id]=[{d:i<6?isoAdd(-10):today(),p:t.pkt,t:Date.now()}]);S.attempts=A;
+      const f=forecast(),k=fcAt,n0=f.n;S.settings.goal={PP:Math.max(1,f.pct-5)};window.fcAt=()=>({ready:false});go('start');const a=document.querySelector('.hero').innerText;
+      window.fcAt=()=>({ready:true,pct:100});go('start');const b=document.querySelector('.hero').innerText,up=document.querySelector('.hero [data-gup]'),ch=!!document.querySelector('#nowc [data-tl="chal"]'),ids=chalIds();
+      document.querySelector('.hero [data-gack]')&&document.querySelector('.hero [data-gack]').click();const c=document.querySelector('.hero').innerText,ack=S.settings.goalAck&&S.settings.goalAck.PP===S.settings.goal.PP;
+      window.fcAt=k;S.attempts=kA;return {n0,a,b,up:up&&+up.dataset.gup,g:S.settings.goal.PP,pct:f.pct,ch,c,ack,ids:ids.length,hard:ids.every(i=>{const t=byId[i],l=t.latwosc_cke!=null?t.latwosc_cke:t.latwosc_est;return l<.45})}})()""")
+    ok('sięga celu' in gx['a'] and 'Podnieś' not in gx['a'], 'cel: prognoza nad celem tylko dziś – bez ogłaszania sukcesu')
+    ok(('Od co najmniej tygodnia' in gx['b'] and gx['up'] and gx['up'] > gx['pct'] and gx['up'] % 5 == 0 and gx['ch']), 'cel utrzymany od tygodnia: propozycja wyższego celu i zadań-wyzwań (n=%d)' % gx['n0'])
+    ok((gx['ack'] and 'utrzymuje się powyżej celu' in gx['c'] and 'Podnieś' not in gx['c']), 'cel: „Zostaję przy obecnym celu” wycisza propozycję')
+    ok(gx['ids'] > 0 and gx['hard'], 'zadania-wyzwania: tylko trudne zadania (łatwość < 0,45)')
+    pg.evaluate("delete S.settings.goal;delete S.settings.goalAck;delete S.settings.goalHit;save()")
     # karta „Teraz”: zawsze jedno główne działanie; spotkania z prowadzącym na osi najbliższych dni
     tn = pg.evaluate("""(()=>{const k=JSON.stringify([S.mv,S.meet,S.days]);S.mv=true;S.meet=[{id:'t1',date:isoAdd(1),time:'17:30',dur:60,kind:'spotkanie',st:'',opts:[]},{id:'t2',date:isoAdd(10),time:'17:30',dur:45,kind:'spotkanie',st:'pasuje',opts:[]}];go('start');
       const n=document.getElementById('nowc'),t=document.getElementById('tlc').innerText,r=[!!n&&n.querySelectorAll('h2').length===1,n.textContent.includes('Teraz'),!!n.querySelector('[data-tl="smc"]'),t.includes('JUTRO')||t.includes('Jutro'),t.includes('potwierdź termin'),t.includes('potwierdzone')];

@@ -796,11 +796,12 @@ function nowPlan(){const t0=today(),now=Date.now(),Z=pathState(),RV=reviews(),f=
  if(pool&&!pool.soon)C.push(pool);
  if(!f.ready){const k=Math.max(1,3-f.n);C.push({k:'first',t:k===3?'Trzy pierwsze zadania':`Jeszcze ${k} ${pl(k,'zadanie','zadania','zadania')}`,m:`ok. ${k*3+1} min`,w:'Po trzech zadaniach pokażę prognozę wyniku i zacznę dobierać zadania do Ciebie.',b:'Zacznij',act:'first',n:k})}
  const g=goalOf(LVL()),D=g&&f.ready&&f.pct<g?goalDz(LVL()):null;
+ {const G=goalState(LVL(),f);if(G&&(G.k==='held'||G.k==='sure'))C.push({k:'chal',t:'Zadania-wyzwania',m:'3 trudne zadania · ok. 15 min',w:`Od co najmniej tygodnia prognoza jest powyżej Twojego celu (${G.g}%). Te zadania należą do najtrudniejszych na arkuszach. Częściowe rozwiązanie też się liczy, bo na maturze punkty przyznaje się za kolejne etapy.`,b:'Spróbuj',act:'chal'})}
  if(D)C.push({k:'gdz',t:'Dział: '+DZ[D.k],m:'5 zadań · ok. 15 min',w:`Ten dział daje teraz najwięcej punktów potrzebnych do Twojego celu (${g}%).`,b:'Ćwicz ten dział',act:'gdz',dz:D.k});
  const conf=M.filter(mAns)[0],more=[];
  if(conf)more.push({k:'conf',t:'Odpowiedz na termin spotkania',m:slotTxt(conf.date+(conf.time?' '+conf.time:'')),b:'Pokaż',act:'smc'});
  // dział z celu to praca bez końca: gdy uczeń już dziś ćwiczył i nic innego nie czeka, dzień uznajemy za zrobiony, a dział zostaje propozycją
- const doneToday=(S.days||[]).includes(t0);let main=C.length===1&&C[0].k==='gdz'&&doneToday?null:C[0];
+ const doneToday=(S.days||[]).includes(t0);let main=C.length===1&&['gdz','chal'].includes(C[0].k)&&doneToday?null:C[0];
  if(!main){
   main=doneToday||(Z&&Z.weekDone)?{k:'done',t:'Na dziś zrobione',w:'Dzisiejszy plan jest wykonany. Możesz odpocząć ze spokojną głową.'+(Z&&Z.next?` Następna część ścieżki: ${dayLbl(Z.next.date).toLowerCase()}.`:'')+' Jeśli masz jeszcze ochotę, wybierz krótkie zadanie albo quiz.'}
    :{k:'one',t:'Jedno zadanie na dziś',m:'ok. 3 min',w:'Dziś nic nie czeka. Krótka, codzienna praca utrwala wiedzę lepiej niż długa nauka raz w tygodniu.',b:'Zacznij',act:'one'}}
@@ -846,7 +847,7 @@ function bindTl(){['nowc','tlc'].forEach(id=>{const c=document.getElementById(id
  else if(k==='pool')session(S.pool.ids.filter(id=>!(S.attempts[id]||[]).some(a=>a.d>=S.pool.since)).map(i=>byId[i]),'Zadania na ten tydzień');
  else if(k==='first')session(pick(+b.dataset.n||3,{offline:true}),'Pierwsze zadania');
  else if(k==='gdz'){const z=b.dataset.dz;session(pick(5,{ids:MYT().filter(t=>t.wym_szczegolowe.some(c=>dzOf(c).includes(z))).map(t=>t.id)}),DZ[z])}
- else if(k==='kw')kwStart(b.dataset.f,b.dataset.c);else if(k==='kwno'){kwOff(b.dataset.c);rerender()}
+ else if(k==='chal')chalStart();else if(k==='kw')kwStart(b.dataset.f,b.dataset.c);else if(k==='kwno'){kwOff(b.dataset.c);rerender()}
  else if(k==='quiz')go('quiz');else if(k==='breathe'){if(window.QMisa)QMisa.breathe()}
  else if(k==='smc'){const e=document.getElementById('smc');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
  else session(pick(1,{offline:true}),'Jedno zadanie')})})}
@@ -857,12 +858,30 @@ function goalOf(l){const g=S&&S.settings.goal;return g&&g[l]?+g[l]:null}
 function goalDz(l){const ref=TASKS.filter(t=>CKE(t)&&t.latwosc_cke!=null&&(t.poziom||'PP')===l),W={};let tot=0;
  ref.forEach(t=>{const k=dzOf(t.wym_szczegolowe[0])[0];if(!k||!DZ[k])return;W[k]=(W[k]||0)+t.pkt;tot+=t.pkt});
  let best=null;Object.entries(W).forEach(([k,w])=>{const ms=Object.keys(WYM).filter(c=>c.split('.')[0]===k).map(reqMastery).filter(x=>x!==null),m=ms.length?ms.reduce((a,b)=>a+b,0)/ms.length:.4,g=w/tot*(1-m);if(!best||g>best.g)best={k,g,pts:Math.max(1,Math.round(w/tot*(1-m)*APTS[l]))}});return best}
+// prognoza z prób zapisanych do dnia d włącznie (jak w fcHist)
+function fcAt(d,l){const keep=S.attempts,F={};Object.entries(keep||{}).forEach(([k,L])=>{const x=L.filter(a=>!a.d||a.d<=d);if(x.length)F[k]=x});S.attempts=F;try{return forecast(l)}finally{S.attempts=keep}}
+// stan celu, odporny na jednorazowy skok prognozy: reach – prognoza sięga celu od niedawna; held – sięgała go już tydzień temu (i jest ≥ 8 zadań);
+// sure – do tego dolna granica zakresu jest nad celem. goalHit[l] = cel, który już się utrzymał; goalAck[l] = cel, przy którym uczeń zostaje
+function goalState(l,f){const g=goalOf(l),s=S.settings;if(!g||!f.ready)return null;
+ if(f.pct<g)return {k:'below',g,was:(s.goalHit||{})[l]===g};
+ const w=fcAt(isoAdd(-7),l),held=f.n>=8&&w.ready&&w.pct>=g;
+ if(held&&(s.goalHit||{})[l]!==g){(s.goalHit=s.goalHit||{})[l]=g;syncSettings()}
+ const left=l==='PR'?Math.max(0,Math.ceil((new Date('2027-05-11T09:00:00')-new Date())/864e5)):days();
+ return {k:held?(f.lo!=null&&f.lo>=g?'sure':'held'):'reach',g,left,ack:(s.goalAck||{})[l]===g,up:g<100&&left>21?Math.min(100,Math.ceil(f.pct/5)*5+5):0}}
+// zadania-wyzwania: najtrudniejsze zadania poziomu ucznia (łatwość CKE lub szacowana < 0,45), jeszcze nierozwiązane w całości
+function chalIds(){const L=t=>t.latwosc_cke!=null?t.latwosc_cke:t.latwosc_est;
+ return MYT().filter(t=>L(t)!=null&&L(t)<.45&&!(lastScore(t.id)&&lastScore(t.id).p>=t.pkt)).sort((a,b)=>L(a)-L(b)).slice(0,30).map(t=>t.id)}
+function chalStart(){const ids=chalIds();session(pick(3,ids.length?{ids}:{}),'Zadania-wyzwania')}
 function goalHTML(f){const l=LVL(),g=goalOf(l);
  if(!g)return `<div class="goal"><button class="lnk" data-goal="1">Ustal swój cel na maturze</button></div>`;
  if(!f.ready)return `<div class="goal">Twój cel: <b>${g}%</b>. Drogę do niego pokażę po pierwszych trzech zadaniach. <button class="lnk" data-goal="1">zmień</button></div>`;
- if(f.pct>=g)return `<div class="goal">Twój cel: <b>${g}%</b>. Prognoza już go osiąga. Teraz najwięcej da utrzymanie formy: spokojne powtórki i próba generalna raz na kilka tygodni. <button class="lnk" data-goal="1">zmień cel</button></div>`;
+ const G=goalState(l,f),zm=` <button class="lnk" data-goal="1">zmień cel</button>`,ch=`<button class="btn sec" data-chal="1">Zadania-wyzwania</button>`;
+ if(G.k==='reach')return `<div class="goal">Twój cel: <b>${g}%</b>. Dzisiejsza prognoza sięga celu. Wyniki z pojedynczych dni bywają zmienne, dlatego zobaczmy, czy utrzyma się przez tydzień. W tym czasie najwięcej dadzą powtórki, bo utrwalają świeżo zdobyte umiejętności.${zm}</div>`;
+ if(G.k!=='below'){const lo=G.k==='sure'?` Nawet dolna granica prawdopodobnego zakresu (${f.lo}%) przekracza cel.`:'';
+  if(G.ack||!G.up)return `<div class="goal">Twój cel: <b>${g}%</b>. Prognoza utrzymuje się powyżej celu.${lo} ${G.left<=21?'W ostatnich tygodniach przed maturą najwięcej da utrzymanie formy: powtórki i spokojna próba generalna.':'Żeby tak zostało do maja, wystarczą powtórki i próba generalna raz na kilka tygodni. A gdy przyjdzie ochota na coś trudniejszego, czekają zadania-wyzwania.'}<br><div class="row" style="margin-top:6px">${ch}</div>${zm}</div>`;
+  return `<div class="goal">Twój cel: <b>${g}%</b>. Od co najmniej tygodnia prognoza jest powyżej celu.${lo} To zasługa Twojej pracy. Do matury ${pl(G.left,'został','zostały','zostało')} ${G.left} ${pl(G.left,'dzień','dni','dni')}, więc jest czas, żeby sięgnąć wyżej: podnieść cel albo zmierzyć się z najtrudniejszymi zadaniami z arkuszy.<br><div class="row" style="margin-top:6px"><button class="btn sec" data-gup="${G.up}">Podnieś cel do ${G.up}%</button>${ch}</div><p style="margin:8px 0 0"><button class="lnk" data-gack="1">Zostaję przy obecnym celu</button></p></div>`}
  const gap=Math.max(1,Math.ceil((g-f.pct)/100*APTS[l])),D=goalDz(l);
- return `<div class="goal">Twój cel: <b>${g}%</b>. Do celu brakuje ok. <b>${gap} ${pl(gap,'punktu','punktów','punktów')}</b> na arkuszu.${D?` Najwięcej da teraz dział <b>${DZ[D.k]}</b>.<br><button class="btn sec" data-gdz="${D.k}" style="margin-top:6px">Ćwicz ten dział</button>`:''} <button class="lnk" data-goal="1">zmień cel</button></div>`}
+ return `<div class="goal">Twój cel: <b>${g}%</b>. ${G.was?`Prognoza była już powyżej celu, a teraz brakuje do niego ok. <b>${gap} ${pl(gap,'punktu','punktów','punktów')}</b>. Takie wahania są czymś zwyczajnym i zwykle mijają po kilku powtórkach.`:`Do celu brakuje ok. <b>${gap} ${pl(gap,'punktu','punktów','punktów')}</b> na arkuszu.`}${D?` Najwięcej da teraz dział <b>${DZ[D.k]}</b>.<br><button class="btn sec" data-gdz="${D.k}" style="margin-top:6px">Ćwicz ten dział</button>`:''}${zm}</div>`}
 function goalSheet(){const s=S.settings,PR=LVL()==='PR',g=Object.assign({},s.goal||{});const d=document.createElement('div');d.className='sheet';document.body.appendChild(d);const close=()=>d.remove();d.onclick=e=>{if(e.target===d)close()};
  const row=(l,name,min)=>{const v=g[l]||'';return `<div class="pfl">${name}</div><div>${(l==='PP'?[30,50,70,90]:[30,50,70,90]).map(p=>`<button class="chip${+v===p?' on':''}" data-gl="${l}" data-gv="${p}">${p}%</button>`).join('')}</div>
   <div class="row" style="align-items:center;margin-top:8px"><input type="range" min="${min}" max="100" step="1" value="${v||(l==='PP'?60:50)}" data-gr="${l}" style="flex:1;accent-color:var(--acc)" aria-label="${name}"><b data-gs="${l}" style="min-width:4ch;text-align:right">${v?v+'%':'–'}</b></div>`};
@@ -877,6 +896,8 @@ function goalSheet(){const s=S.settings,PR=LVL()==='PR',g=Object.assign({},s.goa
   d.querySelector('#gsv').onclick=()=>{const o={};['PP','PR'].forEach(l=>{if(g[l]&&(l==='PP'||PR))o[l]=Math.max(1,Math.min(100,Math.round(g[l])))});if(Object.keys(o).length)s.goal=o;else delete s.goal;syncSettings();close();rerender()}};
  draw()}
 function bindGoal(root){(root||document).querySelectorAll('[data-goal]').forEach(b=>b.onclick=goalSheet);
+ (root||document).querySelectorAll('[data-chal]').forEach(b=>b.onclick=chalStart);
+ (root||document).querySelectorAll('[data-gup],[data-gack]').forEach(b=>b.onclick=()=>{const s=S.settings,l=LVL();if(b.dataset.gup){s.goal=Object.assign({},s.goal,{[l]:+b.dataset.gup})}else{(s.goalAck=s.goalAck||{})[l]=goalOf(l)}syncSettings();rerender()});
  (root||document).querySelectorAll('[data-gdz]').forEach(b=>b.onclick=()=>{const k=b.dataset.gdz;session(pick(10,{ids:MYT().filter(t=>t.wym_szczegolowe.some(c=>dzOf(c).includes(k))).map(t=>t.id)}),DZ[k])})}
 // ---------- tryby pracy z arkuszem i ścieżka arkuszy (podręcznik, rozdz. 5.3a) ----------
 // waga próby w pomiarze: cały arkusz po kolei (a) – pełna; zadania wybrane samodzielnie (w) – połowa;
@@ -1256,7 +1277,7 @@ function drogaHTML(){const H=fcHist();if(H.length<2)return `<div class="card"><h
  ${poly?`<polygon class="dg-b" points="${poly}"/>`:''}
  <polyline class="dg-l" points="${H.map(p=>`${X(p.d).toFixed(1)},${Y(p.pct).toFixed(1)}`).join(' ')}"/>
  ${H.map((p,i)=>`<circle class="dg-p${i===H.length-1?' now':''}" cx="${X(p.d).toFixed(1)}" cy="${Y(p.pct).toFixed(1)}" r="${i===H.length-1?5:3}"/>`).join('')}
- </svg><p class="mut" style="margin:4px 0 0">Dziś: <b>${last.pct}%</b>${last.lo!=null?`, prawdopodobny zakres <b>${last.lo}–${last.hi}%</b>`:''}. ${band.length>1?'Jasny pas pokazuje prawdopodobny zakres wyniku. Zwęża się, gdy przybywa rozwiązanych zadań.':''}</p></div>`}
+ </svg><p class="mut" style="margin:4px 0 0">Dziś: <b>${last.pct}%</b>${last.lo!=null?`, prawdopodobny zakres <b>${last.lo}–${last.hi}%</b>`:''}. ${band.length>1?'Jasny pas pokazuje prawdopodobny zakres wyniku. Zwęża się, gdy przybywa rozwiązanych zadań.':''}${(()=>{if(!g||last.pct<g)return '';let i=H.length-1;while(i>0&&H[i-1].pct>=g)i--;if(i>H.length-3)return '';if(!i)return ' Prognoza od początku jest na poziomie Twojego celu albo wyżej.';const dt=new Date(H[i].d+'T12:00:00');return ` Od ${dt.getDate()} ${MGEN[dt.getMonth()]} prognoza jest powyżej Twojego celu.`})()}</p></div>`}
 // szczegóły wymagania na Mapie: stan, fundamenty i wymagania, które z niego korzystają (graf zależności), krok wstecz i ćwiczenie
 function wymDet(c,host){const tile=[...M.querySelectorAll('.map .cell')].find(x=>x.dataset.wy===c),box=tile?tile.closest('.tile').querySelector('.wymd'):host;if(!box)return;
  M.querySelectorAll('.wymd').forEach(x=>{if(x!==box){x.style.display='none';x.dataset.c='';x.parentNode.classList.remove('open')}});if(box.dataset.c===c&&box.style.display!=='none'){box.style.display='none';box.dataset.c='';box.parentNode.classList.remove('open');return}
