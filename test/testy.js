@@ -6,4 +6,6 @@
 // Instrukcja zakładania skoroszytu dla nowego przedmiotu: panel prowadzącego → „Testy i nowy przedmiot”, albo test/README.md.
 window.QTESTY = {
   // rr2: { n: 'Równania różniczkowe 2', url: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qtest/rr2' },
+  kolosp: { n: 'Kółko olimpijskie SP – test wejścia', url: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qtest/kolosp' },
+  kolospp: { n: 'Kółko olimpijskie SPP – test wejścia', url: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qtest/kolospp' },
 };
