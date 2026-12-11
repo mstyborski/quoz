@@ -164,7 +164,7 @@ details{margin-top:8px} details.przypis{margin:10px 0;padding:8px 12px;border-le
 .bzt tr.bz.pp td{background:rgba(59,130,246,.07)} .bzt tr.bz.pp:nth-child(even) td{background:rgba(59,130,246,.15)} .bzt tr.bz.pp td:first-child{border-left:4px solid #3b82f6}
 .bzt tr.bz.pr td{background:rgba(234,88,12,.07)} .bzt tr.bz.pr:nth-child(even) td{background:rgba(234,88,12,.15)} .bzt tr.bz.pr td:first-child{border-left:4px solid #ea580c}
 .bzt tr.bzh th{padding-top:12px;border-left:0;border-right:0;background:transparent} .bzt tr.bzh.pp th{box-shadow:inset 4px 0 #3b82f6;padding-left:12px} .bzt tr.bzh.pr th{box-shadow:inset 4px 0 #ea580c;padding-left:12px} .bzt tr.bzh th .mut{font-weight:400}
-.guide table{border-collapse:collapse;font-size:.9em;margin:8px 0} .guide td,.guide th{border:1px solid var(--line);padding:5px 7px;vertical-align:top}
+.guide img{max-width:100%;height:auto;display:block;margin:8px auto;border-radius:8px} .guide table{border-collapse:collapse;font-size:.9em;margin:8px 0} .guide td,.guide th{border:1px solid var(--line);padding:5px 7px;vertical-align:top}
 .heat td{text-align:center;padding:5px;border:1px solid var(--line);font-size:.85em}
 
 /* skórka „Misa tybetańska”: piasek, mosiądz i bordo, Himalaje o zmierzchu; grafika i „Minuta oddechu” w ../quoz-misa.js */
@@ -549,15 +549,11 @@ function kwNote(t){const x=SES&&SES.kwi&&SES.kwi[t.id];return x?`<div class="rvn
 function kwWhy(x){const st=x.s==='nowe'?'której nie było jeszcze w Twoich zadaniach':x.m<.005?'w której nie udało się jeszcze zdobyć punktów':`w której masz na razie ${Math.round(x.m*100)}% punktów`;
  return `W dwóch ostatnich zadaniach na „${esc(wymK(x.c))}” zabrakło punktów. Te zadania korzystają z umiejętności „${esc(wymK(x.f))}”, ${st}.`}
 function kwOff(c){(S.settings.kwNo=S.settings.kwNo||{})[c]=today();const td=today();Object.keys(S.settings.kwNo).forEach(k=>{if(dDiff(S.settings.kwNo[k],td)>=7)delete S.settings.kwNo[k]});syncSettings()}
-function forecast(lvl){let got=0,exp=0,n=0;const ref=TASKS.filter(t=>CKE(t)&&t.latwosc_cke!=null&&(t.poziom||'PP')===(lvl||LVL()));
- TASKS.forEach(t=>{const a=lastScore(t.id);if(!a)return;if(CKE(t))n++;if(t.latwosc_cke!=null){got+=a.p;exp+=t.latwosc_cke*t.pkt}});
- const s=Math.max(.4,Math.min(1.7,(got+4)/(exp+4)));let tot=0,max=0;
-// prognoza na arkuszu referencyjnym (z łatwościami CKE); bez próby oryginału: wynik bliźniaka, a dalej średnia z łatwości (×s) i opanowania wymagań z całej bazy
- ref.forEach(t=>{max+=t.pkt;const tw=byId[t.id+'-B'];const a=lastScore(t.id)||(tw?lastScore(tw.id):null);if(a){tot+=a.p;return}
-  const b=Math.min(1,t.latwosc_cke*s),ms=t.wym_szczegolowe.map(reqMastery).filter(x=>x!==null);tot+=(ms.length?(b+ms.reduce((x,y)=>x+y,0)/ms.length)/2:b)*t.pkt});
- const pct=max?Math.round(tot/max*100):0,o={pct,n,ready:n>=3&&max>0,conf:n<8?'wstępna':n<20?'umiarkowana':'dobra'};
-// zakres 80%: środek z prognozy empirycznej, szerokość z błędu standardowego θ w modelu Rascha
- const R=rasch();if(o.ready&&R.n>=3&&ref.length){const z=1.2816,e0=expPct(R.th,ref);o.lo=Math.max(0,Math.round(pct-(e0-expPct(R.th-z*R.se,ref))*100));o.hi=Math.min(100,Math.round(pct+(expPct(R.th+z*R.se,ref)-e0)*100));o.th=R.th;o.se=R.se;o.pass=PHI((R.th-thetaAt(.3,ref))/R.se)}
+// prognoza: oczekiwany odsetek punktów na arkuszach referencyjnych (majowe arkusze CKE z poziomu ucznia) przy dzisiejszej umiejętności θ z filtru Wienera (podręcznik, rozdz. 5.4–5.5)
+function forecast(lvl,D){lvl=lvl||LVL();D=D||today();const s=fwState(D),ref=TASKS.filter(t=>CKE(t)&&t.latwosc_cke!=null&&(t.poziom||'PP')===lvl);
+ const o={pct:ref.length?Math.round(expPct(s.th,ref)*100):0,n:s.n,ready:s.n>=3&&ref.length>0,conf:s.n<8?'wstępna':s.n<20?'umiarkowana':'dobra'};
+// zakres 80%: θ ± 1,2816·σ przeliczone na arkusz referencyjny; σ rośnie z każdym dniem bez zadań
+ if(o.ready){const z=1.2816;o.lo=Math.round(expPct(s.th-z*s.se,ref)*100);o.hi=Math.round(expPct(s.th+z*s.se,ref)*100);o.th=s.th;o.se=s.se;o.pass=PHI((s.th-thetaAt(.3,ref))/s.se)}
  return o}
 // ---------- pomiar: model Rascha z trudnościami z łatwości CKE (podręcznik, rozdz. 5) ----------
 const sig=x=>1/(1+Math.exp(-x));
@@ -567,11 +563,20 @@ const PHI=z=>.5*(1+erf(z/Math.SQRT2));
 // łatwość: CKE, bliźniak po oryginale, a w braku obu – szacunek z modelu (narzedzia/latwosc.py, podręcznik 5.2a)
 function latOf(t){const o=t.blizniak_od&&byId[t.blizniak_od];const c=t.latwosc_cke!=null?t.latwosc_cke:o&&o.latwosc_cke!=null?o.latwosc_cke:null;if(c!=null)return {L:c,est:false};const e=t.latwosc_est!=null?t.latwosc_est:o?o.latwosc_est:null;return e!=null?{L:e,est:true}:null}
 function bOf(t){const x=latOf(t);if(!x)return null;let L=x.L;L=Math.min(.97,Math.max(.03,L));return Math.log((1-L)/L)}
-// estymacja MAP umiejętności θ (rozkład a priori N(0; 1,2²) = przeciętny maturzysta 2026); ostatnia próba zadania, punkty po podpowiedziach ×(1−0,3h)
-// zadania z łatwością szacowaną wchodzą z wagą 0,5 (niepewna trudność)
-function rasch(){const D=[];TASKS.forEach(t=>{const a=lastScore(t.id),b=bOf(t);if(!a||b===null)return;const w=(latOf(t).est?.5:1)*(TRW[a.tr]||1);D.push([w*Math.min(t.pkt,a.p*(a.h?Math.max(.4,1-.3*a.h):1)),w*t.pkt,b])});
- const T2=1.44;let th=0,inf=1/T2;for(let it=0;it<40;it++){let g=-th/T2,hh=1/T2;D.forEach(([y,n,b])=>{const p=sig(th-b);g+=y-n*p;hh+=n*p*(1-p)});const st=Math.max(-1,Math.min(1,g/hh));th+=st;inf=hh;if(Math.abs(st)<1e-7)break}
- return {th,se:1/Math.sqrt(inf),n:D.length}}
+// umiejętność θ zmienia się w czasie: błądzenie losowe (proces Wienera) z wariancją FWQ na dzień, rozkład a priori N(0; 1,2²) = przeciętny maturzysta 2026
+// po każdej próbie rozkład a posteriori przybliżamy rozkładem normalnym w jego maksimum (krok Laplace'a, rozszerzony filtr Kalmana)
+// wszystkie próby w kolejności czasu; punkty po podpowiedziach ×(1−0,3h); waga: łatwość szacowana 0,5, tryb (TRW), ponowna próba tego samego zadania 0,5
+let FWQ=.0035;const FWT2=1.44;
+function fwObs(){const O=[];TASKS.forEach(t=>{const L=S.attempts[t.id],b=bOf(t);if(!L||!L.length||b===null)return;const ce=latOf(t).est?.5:1,ck=CKE(t);
+ L.forEach((a,i)=>{const w=ce*(TRW[a.tr]||1)*(i?.5:1);O.push({d:a.d||'',ts:a.ts||0,y:w*Math.min(t.pkt,a.p*(a.h?Math.max(.4,1-.3*a.h):1)),n:w*t.pkt,b,id:t.id,ck})})});
+ return O.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.ts-y.ts)}
+function fwState(D){
+ let m=0,P=FWT2,last='';const cke=new Set(),all=new Set();
+ fwObs().forEach(o=>{if(o.d&&o.d>D)return;if(o.d){if(last)P+=FWQ*Math.max(0,dDiff(last,o.d));last=o.d}
+  let th=m;for(let it=0;it<20;it++){const p=sig(th-o.b),st=Math.max(-1,Math.min(1,(o.y-o.n*p-(th-m)/P)/(o.n*p*(1-p)+1/P)));th+=st;if(Math.abs(st)<1e-7)break}
+  const p=sig(th-o.b);P=1/(o.n*p*(1-p)+1/P);m=th;all.add(o.id);if(o.ck)cke.add(o.id)});
+ return {th:m,se:Math.sqrt(P+(last?FWQ*Math.max(0,dDiff(last,D)):0)),n:cke.size,nt:all.size}}
+function rasch(){const s=fwState(today());return {th:s.th,se:s.se,n:s.nt}}
 const REF=()=>TASKS.filter(t=>CKE(t)&&t.latwosc_cke!=null&&(t.poziom||'PP')===LVL());
 function expPct(th,ref){let e=0,m=0;ref.forEach(t=>{const b=bOf(t);e+=t.pkt*sig(th-b);m+=t.pkt});return m?e/m:0}
 function thetaAt(q,ref){let lo=-8,hi=8;for(let i=0;i<50;i++){const m=(lo+hi)/2;expPct(m,ref)<q?lo=m:hi=m}return (lo+hi)/2}
@@ -865,7 +870,7 @@ function goalDz(l){const ref=TASKS.filter(t=>CKE(t)&&t.latwosc_cke!=null&&(t.poz
  ref.forEach(t=>{const k=dzOf(t.wym_szczegolowe[0])[0];if(!k||!DZ[k])return;W[k]=(W[k]||0)+t.pkt;tot+=t.pkt});
  let best=null;Object.entries(W).forEach(([k,w])=>{const ms=Object.keys(WYM).filter(c=>c.split('.')[0]===k).map(reqMastery).filter(x=>x!==null),m=ms.length?ms.reduce((a,b)=>a+b,0)/ms.length:.4,g=w/tot*(1-m);if(!best||g>best.g)best={k,g,pts:Math.max(1,Math.round(w/tot*(1-m)*APTS[l]))}});return best}
 // prognoza z prób zapisanych do dnia d włącznie (jak w fcHist)
-function fcAt(d,l){const keep=S.attempts,F={};Object.entries(keep||{}).forEach(([k,L])=>{const x=L.filter(a=>!a.d||a.d<=d);if(x.length)F[k]=x});S.attempts=F;try{return forecast(l)}finally{S.attempts=keep}}
+function fcAt(d,l){return forecast(l,d)}
 // stan celu, odporny na jednorazowy skok prognozy: reach – prognoza sięga celu od niedawna; held – sięgała go już tydzień temu (i jest ≥ 8 zadań);
 // sure – do tego dolna granica zakresu jest nad celem. goalHit[l] = cel, który już się utrzymał; goalAck[l] = cel, przy którym uczeń zostaje
 function goalState(l,f){const g=goalOf(l),s=S.settings;if(!g||!f.ready)return null;
@@ -1261,13 +1266,11 @@ function vMapa(){const R=reqStates();let h=`<div class="card"><h2>Mapa umiejętn
  h+=`</div><div class="card mapleg"><h2>Co oznaczają kolory pól</h2>${LEG.map(([c,y,n,d])=>`<div class="mlr"><span class="cell ${c}" aria-hidden="true">${y}</span><span><b>${n}</b><br><span class="mut">${d}</span></span></div>`).join('')}<p class="mut" style="margin:8px 0 0">Kolor zawsze idzie w parze ze znakiem, więc stan da się odczytać także bez rozróżniania barw. Pasek pod nazwą działu pokazuje średni wynik w ćwiczonych wymaganiach.</p>`;
  M.innerHTML=drogaHTML()+calHTML(false)+h+'</div>';rend(M);metLinks();
  M.querySelectorAll('.map [data-wy]').forEach(b=>b.onclick=()=>wymDet(b.dataset.wy))}
-// „Twoja droga do matury” (Postępy): prognoza liczona wstecz na koniec każdego tygodnia z zapisanych rozwiązań, z zakresem i celem; bez przewidywania przyszłości
+// „Twoja droga do matury” (Postępy): prognoza z filtru Wienera na koniec każdego tygodnia (tylko z rozwiązań do tego dnia), z zakresem i celem; bez przewidywania przyszłości
 function fcHist(){const A=S.attempts||{},ds=[];Object.values(A).forEach(L=>L.forEach(a=>{if(a.d)ds.push(a.d)}));if(!ds.length)return [];
  ds.sort();const t0=today();let c=ds[0];const wd=(new Date(c+'T12:00:00').getDay()+6)%7;c=dAdd(c,6-wd);const P=[];
  for(let i=0;i<60&&c<t0;i++,c=dAdd(c,7))P.push(c);P.push(t0);
- const keep=S.attempts,out=[];
- try{P.forEach(d=>{const F={};Object.entries(keep).forEach(([k,L])=>{const x=L.filter(a=>!a.d||a.d<=d);if(x.length)F[k]=x});S.attempts=F;const f=forecast();if(f.ready)out.push({d,pct:f.pct,lo:f.lo,hi:f.hi})})}
- finally{S.attempts=keep}return out}
+ return P.map(d=>[d,forecast(null,d)]).filter(x=>x[1].ready).map(([d,f])=>({d,pct:f.pct,lo:f.lo,hi:f.hi}))}
 function drogaHTML(){const H=fcHist();if(H.length<2)return `<div class="card"><h2>Twoja droga do matury</h2><p class="mut" style="margin:0">Tu pojawi się wykres prognozy tydzień po tygodniu. Potrzeba do tego co najmniej dwóch tygodni pracy, w których prognoza była już liczona.</p></div>`;
  const W=330,Hh=180,L=34,R=12,T=14,B=28,d0=new Date(H[0].d+'T12:00:00'),d1=EXAM,X=d=>L+(new Date(d+'T12:00:00')-d0)/(d1-d0)*(W-L-R),Y=p=>T+(100-p)/100*(Hh-T-B),g=goalOf(LVL());
  const ms=[];for(let m=new Date(d0.getFullYear(),d0.getMonth()+1,1);m<=d1;m.setMonth(m.getMonth()+1))ms.push(new Date(m));
@@ -1283,7 +1286,7 @@ function drogaHTML(){const H=fcHist();if(H.length<2)return `<div class="card"><h
  ${poly?`<polygon class="dg-b" points="${poly}"/>`:''}
  <polyline class="dg-l" points="${H.map(p=>`${X(p.d).toFixed(1)},${Y(p.pct).toFixed(1)}`).join(' ')}"/>
  ${H.map((p,i)=>`<circle class="dg-p${i===H.length-1?' now':''}" cx="${X(p.d).toFixed(1)}" cy="${Y(p.pct).toFixed(1)}" r="${i===H.length-1?5:3}"/>`).join('')}
- </svg><p class="mut" style="margin:4px 0 0">Dziś: <b>${last.pct}%</b>${last.lo!=null?`, prawdopodobny zakres <b>${last.lo}–${last.hi}%</b>`:''}. ${band.length>1?'Jasny pas pokazuje prawdopodobny zakres wyniku. Zwęża się, gdy przybywa rozwiązanych zadań.':''}${(()=>{if(!g||last.pct<g)return '';let i=H.length-1;while(i>0&&H[i-1].pct>=g)i--;if(i>H.length-3)return '';if(!i)return ' Prognoza od początku jest na poziomie Twojego celu albo wyżej.';const dt=new Date(H[i].d+'T12:00:00');return ` Od ${dt.getDate()} ${MGEN[dt.getMonth()]} prognoza jest powyżej Twojego celu.`})()}</p></div>`}
+ </svg><p class="mut" style="margin:4px 0 0">Dziś: <b>${last.pct}%</b>${last.lo!=null?`, prawdopodobny zakres <b>${last.lo}–${last.hi}%</b>`:''}. ${band.length>1?'Jasny pas pokazuje prawdopodobny zakres wyniku. Zwęża się, gdy przybywa rozwiązanych zadań, a po dłuższej przerwie trochę się poszerza.':''}${(()=>{if(!g||last.pct<g)return '';let i=H.length-1;while(i>0&&H[i-1].pct>=g)i--;if(i>H.length-3)return '';if(!i)return ' Prognoza od początku jest na poziomie Twojego celu albo wyżej.';const dt=new Date(H[i].d+'T12:00:00');return ` Od ${dt.getDate()} ${MGEN[dt.getMonth()]} prognoza jest powyżej Twojego celu.`})()}</p></div>`}
 // szczegóły wymagania na Mapie: stan, fundamenty i wymagania, które z niego korzystają (graf zależności), krok wstecz i ćwiczenie
 function wymDet(c,host){const tile=[...M.querySelectorAll('.map .cell')].find(x=>x.dataset.wy===c),box=tile?tile.closest('.tile').querySelector('.wymd'):host;if(!box)return;
  M.querySelectorAll('.wymd').forEach(x=>{if(x!==box){x.style.display='none';x.dataset.c='';x.parentNode.classList.remove('open')}});if(box.dataset.c===c&&box.style.display!=='none'){box.style.display='none';box.dataset.c='';box.parentNode.classList.remove('open');return}
@@ -1581,7 +1584,7 @@ function vNaucz(){ensurePool();
  if(ADMIN&&S.pomUse){const g={};S.pomUse.forEach(r=>{const a=(g[r.t]=g[r.t]||{n:0,s:0,z:0,last:''});a.n++;a.s+=r.s;if(r.src==='zadanie')a.z++;if(r.d>a.last)a.last=r.d});const ks=Object.keys(g).sort((a,b)=>g[b].n-g[a].n);
   h+=`<div class="card" id="pomu"><h2>Animacje</h2>${ks.length?`<div class="chips">${ks.map(t=>{const o=POM.find(x=>x.id===t)||{e:'',n:t},a=g[t];return `<span class="chip" title="ostatnio ${a.last}; z zadania: ${a.z}">${o.e} ${o.n} ×${a.n} · ${a.s<60?a.s+' s':Math.round(a.s/60)+' min'}</span>`}).join('')}</div><p class="mut" style="margin:6px 0 0">Otwarcia przy zadaniach pokazują, gdzie uczeń sam szukał wsparcia – warto porównać je z agendą zgłoszeń.</p>`:'<div class="mut">Uczeń nie otwierał jeszcze animacji.</div>'}</div>`}
  if(ADMIN&&ROSTER){const su=(ROSTER.students||[]).find(u=>u.code===S.code)||{};h+=`<div class="card"><h2>Spotkania</h2><label class="sw rmv"><span><b>Uczeń widzi swoje spotkania</b><br><span class="mut">na stronie startowej zobaczy najbliższe spotkanie, może potwierdzić termin, napisać, że nie pasuje, zaproponować inny albo poprosić o spotkanie; nie widzi płatności ani Twoich notatek</span></span><input type="checkbox" id="mvis" ${su.mv?'checked':''}></label><div id="mc">${meetHTML(S.code,'all',1)}</div></div>`}
- {const f=forecast(),RV=reviews(),F=x=>x.toFixed(2).replace('.',',');h+=`<div class="card"><h2>Pomiar</h2>${f.th!=null?`<div class="sw"><span>Umiejętność θ (model Rascha, skala logitowa; 0 = przeciętny maturzysta 2026)</span><b>${F(f.th)} ± ${F(f.se)}</b></div><div class="sw"><span>Prognoza i zakres 80%</span><b>${f.pct}% (${f.lo}–${f.hi}%)</b></div>${LVL()==='PP'?`<div class="sw"><span>Szansa na wynik ≥ 30% (model)</span><b>${Math.round(f.pass*100)}%</b></div>`:''}`:'<div class="mut">Za mało prób do pomiaru (potrzebne 3 zadania z łatwością CKE).</div>'}<div class="sw"><span>Powtórki na dziś: po błędzie (2, 5, 12 dni) · podtrzymujące (15% dni do matury, 3–21 dni)</span><b>${RV.filter(x=>!x.m).length} · ${RV.filter(x=>x.m).length}</b></div><div class="mut">Metoda i ograniczenia: Podręcznik, rozdz. 4–7.</div></div>`+calHTML(true)}
+ {const f=forecast(),RV=reviews(),F=x=>x.toFixed(2).replace('.',',');h+=`<div class="card"><h2>Pomiar</h2>${f.th!=null?`<div class="sw"><span>Umiejętność θ dziś (model Rascha z filtrem Wienera, skala logitowa; 0 = przeciętny maturzysta 2026)</span><b>${F(f.th)} ± ${F(f.se)}</b></div><div class="sw"><span>Prognoza i zakres 80%</span><b>${f.pct}% (${f.lo}–${f.hi}%)</b></div>${LVL()==='PP'?`<div class="sw"><span>Szansa na wynik ≥ 30% (model)</span><b>${Math.round(f.pass*100)}%</b></div>`:''}`:'<div class="mut">Za mało prób do pomiaru (potrzebne 3 zadania z łatwością CKE).</div>'}<div class="sw"><span>Powtórki na dziś: po błędzie (2, 5, 12 dni) · podtrzymujące (15% dni do matury, 3–21 dni)</span><b>${RV.filter(x=>!x.m).length} · ${RV.filter(x=>x.m).length}</b></div><div class="mut">Metoda i ograniczenia: Podręcznik, rozdz. 4–7.</div></div>`+calHTML(true)}
  {const RS=reqStates(),N={nowe:0,nauka:0,opan:0,utrw:0},my=Object.keys(RS).filter(c=>RAV&&RAV[c]);my.forEach(c=>N[RS[c].s]++);const K=kwList();
   h+=`<div class="card"><h2>Opanowanie wymagań</h2><div class="mut">Stan według grafu zależności: opanowane to co najmniej 70% punktów i samodzielne poprawne rozwiązania z trzech różnych dni (z dwóch zadań), utrwalone – potwierdzone co najmniej tydzień później.</div><div class="sw"><span>Utrwalone · opanowane · w nauce · jeszcze nie ćwiczone</span><b>${N.utrw} · ${N.opan} · ${N.nauka} · ${N.nowe}</b></div>${K.length?`<div style="margin-top:6px"><b>Krok wstecz</b> <span class="mut">(dwa ostatnie zadania z wymaganiem bez kompletu punktów i słaby fundament)</span><ul style="margin:4px 0 0">${K.map(x=>`<li>${x.c} ${esc(wymK(x.c))} → fundament ${x.f} ${esc(wymK(x.f))} <span class="mut">(${stTxt(reqSt(x.f))})</span></li>`).join('')}</ul></div>`:''}</div>`}
  const sg=signals();h+=`<div class="card"><h2>Sygnały diagnostyczne</h2><div class="mut">Wzorce odczytane z wyników, czasu, podpowiedzi, samooceny i pominięć. Każdy sygnał ma interpretację i propozycję interwencji.</div>${sg.length?sg.map(x=>`<details class="kb"><summary><b>${x.ico} ${x.n}</b> <span class="mut">(${x.it.length})</span></summary><div class="mut" style="margin:6px 0">${x.it.join(' · ')}</div><div><b>Co to może znaczyć:</b> ${x.i}</div><div style="margin-top:4px"><b>Co zrobić:</b> ${x.v}</div></details>`).join(''):'<div class="mut">Za mało danych – sygnały pojawią się po kilku zadaniach.</div>'}</div>`;
@@ -1894,7 +1897,7 @@ function vStats(){S=null;nav();M.innerHTML='<div class="card">Liczę statystyki�
 // ---------- podręcznik metodologiczny (prowadzący) i zakładka „Jak to działa” (uczeń) ----------
 // jedno źródło: data/podrecznik.md; bloki „:::uczen <id>” … „:::” trafiają też do zakładki ucznia
 let BOOK='';const UCZ=/^:::uczen[ \t]*([\w-]*)[ \t]*\n([\s\S]*?)^:::[ \t]*$/gm;
-function bookLoad(cb){if(BOOK)return cb();M.innerHTML='<div class="card">Wczytuję podręcznik…</div>';fetch('data/podrecznik.md?v=2026-12-11b').then(r=>r.text()).then(t=>{BOOK=t;cb()}).catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać podręcznika.</div>'})}
+function bookLoad(cb){if(BOOK)return cb();M.innerHTML='<div class="card">Wczytuję podręcznik…</div>';fetch('data/podrecznik.md?v=2026-12-11c').then(r=>r.text()).then(t=>{BOOK=t;cb()}).catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać podręcznika.</div>'})}
 const slug=x=>x.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function vGuide(){S=null;nav();if(!BOOK)return bookLoad(vGuide);const P=[];
  const src=BOOK.replace(UCZ,(_,id,b)=>{P.push(b);return '\n\n@@UCZ'+(P.length-1)+'@@\n\n'});

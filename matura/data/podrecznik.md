@@ -229,7 +229,7 @@ Dlatego zadania z łatwością szacowaną wchodzą do oszacowania $\theta$ z wag
 
 Zadanie za $n$ punktów traktujemy jak $n$ niezależnych prób o tej samej trudności (model dwumianowy). Na przykład 2 punkty z 3 to dwie próby udane i jedna nieudana. To uproszczenie modelu wielokategorialnego (*partial credit*), ale przy niewielkiej liczbie danych o jednym uczniu wystarcza.
 
-Wynik uzyskany po podpowiedziach mniej mówi o umiejętności. Punkty zdobyte po $h$ podpowiedziach mnożymy przez $\max(0{,}4;\ 1-0{,}3h)$: po jednej podpowiedzi liczą się w 70%, a po dwóch – w 40%. Z każdego zadania bierzemy tylko ostatnią próbę, bo opisuje obecny stan wiedzy.
+Wynik uzyskany po podpowiedziach mniej mówi o umiejętności. Punkty zdobyte po $h$ podpowiedziach mnożymy przez $\max(0{,}4;\ 1-0{,}3h)$: po jednej podpowiedzi liczą się w 70%, a po dwóch – w 40%. Do pomiaru trafiają wszystkie próby, w kolejności, w jakiej powstały. Ponowna próba tego samego zadania liczy się z wagą 0,5, bo uczeń może pamiętać jego rozwiązanie. O tym, że dawne próby znaczą mniej niż świeże, decyduje filtr opisany w rozdz. 5.4.
 
 Waga wyniku zależy też od tego, w jaki sposób zadanie trafiło do ucznia:
 
@@ -249,37 +249,99 @@ Przy układaniu ścieżki aplikacja proponuje liczbę arkuszy według brakujący
 
 Gdy prognoza dojdzie do celu, aplikacja nie ogłasza od razu sukcesu, bo pojedynczy dobry wynik bywa przypadkowy. Mówi tylko, że prognoza sięga celu, proponuje powtórki i czeka tydzień. Jeśli prognoza była nad celem także tydzień wcześniej, a uczeń ma za sobą co najmniej 8 zadań, aplikacja docenia jego pracę i proponuje sięgnąć wyżej. Uczeń może podnieść cel: aplikacja zaokrągla prognozę w górę do pełnej piątki i dodaje 5 punktów procentowych, więc przy prognozie 62% proponuje 70%, a przy 60% – 65%. Może też zmierzyć się z zadaniami-wyzwaniami. Są to najtrudniejsze zadania z jego poziomu (łatwość poniżej 0,45), których jeszcze nie rozwiązał w całości. Gdy nad celem jest nawet dolna granica zakresu prognozy, aplikacja mówi o tym wprost. Uczeń może zostać przy swoim celu: propozycja znika, a zostaje zachęta do utrzymania formy. W ostatnich trzech tygodniach przed maturą aplikacja nie proponuje już podnoszenia celu. Gdy prognoza spadnie pod cel, który już się utrzymał, aplikacja nazywa to zwykłym wahaniem i wskazuje dział do ćwiczenia.
 
-### 5.4. Estymacja
+### 5.4. Estymacja: umiejętność, która się zmienia
 
-Umiejętność $\theta$ szacujemy metodą MAP, czyli jako maksimum rozkładu a posteriori. Z góry zakładamy, że $\theta$ ma rozkład normalny $N(0;\ \tau^2)$ z $\tau=1{,}2$. Ten rozkład a priori trzyma oszacowanie blisko przeciętnej, dopóki uczeń ma za sobą tylko kilka zadań, a jego wpływ maleje, gdy danych przybywa. Szukamy $\theta$, dla którego największą wartość ma funkcja
-$$\ell(\theta)=\sum_i\Big[y_i\ln\sigma(\theta-b_i)+(n_i-y_i)\ln\big(1-\sigma(\theta-b_i)\big)\Big]-\frac{\theta^2}{2\tau^2}.$$
-Tu $y_i$ to punkty zdobyte w zadaniu $i$, a $n_i$ to punkty możliwe do zdobycia, obie liczby po uwzględnieniu wag z rozdz. 5.2a i 5.3. Maksimum znajdujemy metodą Newtona:
-$$\theta\leftarrow\theta+\frac{\sum_i\big(y_i-n_iP_i\big)-\theta/\tau^2}{\sum_i n_iP_i(1-P_i)+1/\tau^2}, \qquad P_i=\sigma(\theta-b_i).$$
-Pojedynczy krok ograniczamy do 1 logitu, żeby obliczenia nie rozbiegały się przy nietypowych danych. Mianownik tego wzoru w punkcie optimum to informacja Fishera powiększona o $1/\tau^2$, czyli o precyzję rozkładu a priori. Oznaczmy go $I(\hat\theta)$. Błąd standardowy oszacowania wynosi $SE=1/\sqrt{I(\hat\theta)}$. Przykład: 20 punktów do zdobycia w zadaniach, w których szansa ucznia wynosi około 70%, daje $I\approx 20\cdot0{,}7\cdot0{,}3+1/1{,}44\approx4{,}9$, a więc $SE\approx0{,}45$ logitu.
+Uczeń, który pracuje, robi postępy, więc jego umiejętność $\theta$ zmienia się z tygodnia na tydzień. Tę zmienność opisujemy najprostszym modelem: **błądzeniem losowym**, czyli procesem Wienera [czyt. winera] w czasie dyskretnym. Jeśli między dwoma zadaniami minęło $\Delta t$ dni, to
+$$\theta_{\text{po}}=\theta_{\text{przed}}+\varepsilon, \qquad \varepsilon\sim N(0;\ q\,\Delta t).$$
+Model nie zakłada z góry, czy umiejętność rośnie, czy maleje. Zakłada tylko, że po dłuższym czasie może się zmienić bardziej niż po krótkim. Parametr $q$ mówi, jak szybko to się dzieje. Przyjmujemy $q=0{,}0035$ logitu² na dzień (uzasadnienie w rozdz. 5.5a). Odchylenie standardowe zmiany w ciągu miesiąca wynosi wtedy $\sqrt{0{,}0035\cdot30}\approx0{,}32$ logitu, czyli mniej więcej 7 punktów procentowych wyniku na arkuszu.
+
+Wiedzę o $\theta$ opisujemy rozkładem normalnym o średniej $m$ i wariancji $V$. Na początku jest to rozkład a priori $N(0;\ \tau^2)$ z $\tau=1{,}2$, czyli przeciętny maturzysta z 2026 r. z dużą niepewnością. Potem aplikacja przechodzi przez wszystkie próby ucznia w kolejności czasu i dla każdej wykonuje dwa kroki. Taką procedurę nazywa się filtrem Kalmana; w wersji dla modelu nieliniowego – rozszerzonym filtrem Kalmana. W podręczniku i w aplikacji mówimy krótko: **filtr Wienera**.
+
+**Krok 1, upływ czasu.** Średnia się nie zmienia, a niepewność rośnie: $V\leftarrow V+q\,\Delta t$. Im dłuższa przerwa, tym mniej wiemy o dzisiejszej umiejętności.
+
+**Krok 2, nowy wynik.** Zadanie o trudności $b$, za które uczeń zdobył $y$ z $n$ punktów (po uwzględnieniu wag z rozdz. 5.2a i 5.3), zmienia rozkład. Nowa średnia to maksimum funkcji
+$$\ell(\theta)=y\ln\sigma(\theta-b)+(n-y)\ln\big(1-\sigma(\theta-b)\big)-\frac{(\theta-m)^2}{2V},$$
+które znajdujemy metodą Newtona:
+$$\theta\leftarrow\theta+\frac{y-n\,s-(\theta-m)/V}{n\,s(1-s)+1/V}, \qquad s=\sigma(\theta-b),$$
+z krokiem ograniczonym do 1 logitu. Nową wariancję daje krzywizna w maksimum: $V\leftarrow\big(n\,s(1-s)+1/V\big)^{-1}$. Rozkład a posteriori przybliżamy więc rozkładem normalnym w jego maksimum (przybliżenie Laplace'a [czyt. laplasa]).
+
+Wzór ma prostą interpretację. Gdy $V$ jest duże, czyli wiemy mało, nowy wynik mocno przesuwa oszacowanie. Gdy $V$ jest małe, przesuwa je słabo. Upływ czasu powiększa $V$, dlatego świeże wyniki ważą więcej niż dawne. Dzisiejsze oszacowanie to średnia $\hat\theta=m$ po ostatnim zadaniu, a jego błąd standardowy to
+$$SE=\sqrt{V+q\cdot(\text{liczba dni od ostatniego zadania})}.$$
+
+Ile filtr „pamięta”? Uczeń, który rozwiązuje około 18 zadań tygodniowo, dostarcza mniej więcej $I\approx0{,}7$ jednostki informacji Fishera na dzień. Po kilku tygodniach wariancja ustala się na poziomie $V\approx\sqrt{q/I}\approx0{,}07$, czyli $SE\approx0{,}27$ logitu. Waga dawnego wyniku maleje wtedy mniej więcej jak $e^{-t/20}$, gdzie $t$ to liczba dni od tego wyniku: po trzech tygodniach liczy się w około jednej trzeciej, a po dwóch miesiącach – w kilku procentach. Wynika z tego też, że **zakres prognozy nie zwęża się bez końca**. Przy stałej pracy zatrzymuje się na szerokości około 16 punktów procentowych, bo umiejętność wciąż może się zmieniać.
+
+Przykład: uczeń ze stałą pracą ma $SE=0{,}27$, a potem przez miesiąc nie rozwiązuje zadań. Wtedy $SE=\sqrt{0{,}07+0{,}0035\cdot30}\approx0{,}42$, więc zakres prognozy rozszerza się mniej więcej o połowę. Po powrocie do pracy pierwsze zadania szybko przesuwają oszacowanie, a zakres znów się zwęża.
+
+Dawny model (do grudnia 2026 r.) zakładał, że umiejętność jest stała, i z każdego zadania brał tylko ostatnią próbę. To szczególny przypadek filtru z $q=0$. Rozdział 5.5a pokazuje, dlaczego go zmieniliśmy.
 
 ### 5.5. Prognoza i jej zakres
 
-Prognoza procentowa na ekranie startowym jest liczona wprost z wyników ucznia na arkuszach referencyjnych, czyli majowych arkuszach CKE z jego poziomu. Za zadanie, które uczeń już rozwiązał (albo za jego bliźniaka), liczymy zdobyte punkty. Za zadanie nierozwiązane liczymy punkty oczekiwane: łatwość CKE skorygowaną o dotychczasowe wyniki ucznia, uśrednioną z opanowaniem wymagań tego zadania. Model Rascha służy tu do oszacowania **niepewności** prognozy. Oczekiwany odsetek punktów na arkuszu referencyjnym przy umiejętności $\theta$ to
+Prognoza procentowa to oczekiwany odsetek punktów na arkuszach referencyjnych, czyli majowych arkuszach CKE z poziomu ucznia, przy dzisiejszej umiejętności $\hat\theta$:
 $$E(\theta)=\frac{\sum_j p_j\,\sigma(\theta-b_j)}{\sum_j p_j},$$
-gdzie $p_j$ to punkty za zadanie $j$. Przedział 80% wyznaczamy tak: liczymy $E$ dla $\hat\theta-1{,}2816\cdot SE$ i dla $\hat\theta+1{,}2816\cdot SE$ (1,2816 to kwantyl rzędu 0,9 rozkładu normalnego), a potem przesuwamy przedział tak, by prognoza leżała w nim w tym samym miejscu co $E(\hat\theta)$. Przykład: jeśli $E(\hat\theta)=55\%$, a końce dają 47% i 62%, to przy prognozie 58% zakres wynosi 50–65%. Przedział zwęża się, gdy uczeń rozwiązuje kolejne zadania. Uczniowi łatwo to wyjaśnić: im więcej danych, tym pewniejsza prognoza.
+gdzie $p_j$ to punkty za zadanie $j$. Zakres 80% to $E\big(\hat\theta-1{,}2816\cdot SE\big)$ – $E\big(\hat\theta+1{,}2816\cdot SE\big)$, bo 1,2816 to kwantyl rzędu 0,9 rozkładu normalnego. Przykład: $\hat\theta=0{,}4$ i $SE=0{,}3$ dają na arkuszu referencyjnym PP prognozę 69% i zakres 61–76%. Zakres nie jest symetryczny, bo funkcja $E$ spłaszcza się przy wysokich wynikach. Prognoza pojawia się, gdy uczeń rozwiązał co najmniej 3 zadania z arkuszy CKE.
+
+Prognoza jest jedną liczbą obliczaną z modelu, więc pierścień na Starcie, cel ucznia, „Twoja droga do matury” w Postępach i raport prowadzącego pokazują to samo. „Twoja droga do matury” to prognoza policzona na koniec każdego tygodnia tylko z prób, które były już wtedy zapisane.
 
 Prowadzący widzi dodatkowo **szansę na wynik co najmniej 30%**, czyli próg zdania na poziomie podstawowym:
 $$P(\text{zdanie})\approx\Phi\!\left(\frac{\hat\theta-\theta_{30}}{SE}\right), \qquad E(\theta_{30})=0{,}30 .$$
 Wartość $\theta_{30}$ wyznaczamy metodą bisekcji. Tej szansy **nie pokazujemy uczniowi**. Przy niskiej wartości mogłaby odebrać mu nadzieję, a informację o niepewności przekazuje już zakres prognozy. W rozmowie warto mówić o niej ostrożnie i zawsze razem z planem, co można poprawić.
 
+### 5.5a. Dlaczego filtr Wienera: symulacja
+
+Zanim zmieniliśmy model, sprawdziliśmy oba na uczniach symulowanych. Symulacja korzysta z prawdziwej aplikacji, prawdziwej bazy zadań i prawdziwych trudności CKE. Zmyślony jest tylko uczeń.
+
+**Założenia.** Uczeń poziomu podstawowego pracuje od 11 grudnia 2026 r. do 4 maja 2027 r. Każdego dnia siada do nauki z prawdopodobieństwem 3/7, czyli średnio trzy razy w tygodniu. W jednej sesji rozwiązuje 6 losowych zadań PP. Jego „prawdziwy poziom” to oczekiwany wynik na arkuszu referencyjnym, przeliczony na $\theta$. Punkt za zadanie zdobywa z prawdopodobieństwem $\sigma(\theta+f-b)$, gdzie $f\sim N(0;\ 0{,}3^2)$ to forma danego dnia. Sprawdziliśmy trzy przebiegi nauki:
+
+- **A. Równy postęp:** poziom rośnie z każdą sesją od 45% do 72%, a przyrosty powoli maleją.
+- **B. Szybki start, potem zastój:** w pierwszych tygodniach poziom rośnie do 62%, a później stoi w miejscu.
+- **C. Przerwa w lutym i powrót:** do końca stycznia równy postęp, potem trzy tygodnie przerwy i spadek o 4 punkty procentowe, a od końca lutego praca 3,5 razy w tygodniu i dojście do około 68%.
+
+![Dawna prognoza i filtr Wienera na tych samych danych symulowanych](data/rys/prognoza-fw.webp)
+
+*Rysunek. Ten sam uczeń w trzech wariantach. Pomarańczowa linia to założony poziom, niebieska – prognoza w aplikacji, jasny pas – zakres 80%. Na lewych wykresach dawna prognoza, na prawych filtr Wienera. Dane są symulowane.*
+
+Dawna prognoza prawie nie reaguje na postęp. Przy 556 zadaniach PP uczeń rozwiązuje prawie każde zadanie tylko raz, często już w grudniu, a model pamiętał ten wynik do maja. Prognoza była więc w praktyce średnią z całego okresu nauki. W wariancie B, w którym uczeń stoi w miejscu, wyglądała prawie tak samo jak w wariancie A, w którym uczeń naprawdę się rozwija. W wariancie C kończyła się na 46% przy poziomie 68%. Jej zakres był przy tym wąski i zwykle mijał prawdziwy poziom. Filtr Wienera nadąża za uczniem, a w czasie przerwy w wariancie C jego zakres wyraźnie się poszerza.
+
+Jak często zakres 80% obejmuje prawdziwy poziom ucznia (pokrycie) i o ile średnio myli się prognoza (pierwiastek błędu średniokwadratowego)? Liczyliśmy od czwartego tygodnia, w 100 przebiegach losowych dla dawnej prognozy i w 40 dla filtru:
+
+| Wariant | Dawna prognoza: pokrycie, błąd | Filtr Wienera: pokrycie, błąd | Szerokość zakresu: dawniej / filtr |
+| --- | --- | --- | --- |
+| A. Równy postęp | 27%, 10,0 pp | 84%, 5,6 pp | 9 / 16 pp |
+| B. Zastój | 49%, 6,4 pp | 92%, 4,8 pp | 9 / 16 pp |
+| C. Przerwa | 43%, 8,6 pp | 84%, 5,6 pp | 10 / 17 pp |
+
+Zakres, który miał obejmować poziom ucznia w 80% przypadków, robił to dawniej w 27–49%. Dawna prognoza nie była więc tylko mniej dokładna. Przede wszystkim była zbyt pewna siebie. Filtr Wienera ma szerszy zakres, ale ten zakres mówi prawdę.
+
+**Wybór $q$.** Sprawdziliśmy sześć wartości:
+
+| $q$ (na dzień) | Pokrycie A / B / C | Błąd A / B / C (pp) | Szerokość zakresu (pp) |
+| --- | --- | --- | --- |
+| 0,0010 | 51 / 86 / 60% | 6,7 / 4,5 / 6,3 | 12–13 |
+| 0,0015 | 62 / 88 / 69% | 6,3 / 4,6 / 6,0 | 13–14 |
+| 0,0020 | 73 / 90 / 75% | 6,0 / 4,6 / 5,8 | 14–15 |
+| 0,0025 | 77 / 91 / 79% | 5,8 / 4,6 / 5,7 | 15–16 |
+| **0,0035** | **84 / 92 / 84%** | **5,6 / 4,8 / 5,6** | **16–17** |
+| 0,0050 | 88 / 93 / 89% | 5,5 / 4,9 / 5,6 | 17–18 |
+
+Mniejsze $q$ daje węższy zakres, ale za bardzo przywiązuje się do dawnych wyników i przy postępie mija prawdziwy poziom. Większe $q$ poszerza zakres. Wybraliśmy najmniejsze $q$, przy którym pokrycie we wszystkich trzech wariantach wynosi co najmniej 80%. Prawdziwi uczniowie są mniej przewidywalni niż symulowani, więc wolimy zakres raczej trochę za szeroki niż za wąski.
+
+**Czego symulacja nie pokazuje.** Symulowany uczeń zachowuje się dokładnie tak, jak zakłada model Rascha, a trudności zadań są znane. U prawdziwego ucznia trudności CKE są tylko przybliżeniem (rozdz. 5.2), a do tego dochodzą podpowiedzi, wybór zadań i praca w domu. Wartość $q$ i pokrycie zakresu sprawdzimy więc na danych aplikacji i na wynikach matury w maju 2027 r. (rozdz. 11).
+
 ### 5.6. Ograniczenia
 
-- Model zakłada, że wyniki różnych zadań są od siebie niezależne, gdy znamy umiejętność ucznia. Powtórki tego samego zadania i zadania bliźniacze to założenie naruszają. Dlatego z każdego zadania bierzemy tylko ostatnią próbę.
+- Model zakłada, że wyniki różnych zadań są od siebie niezależne, gdy znamy umiejętność ucznia. Powtórki tego samego zadania i zadania bliźniacze to założenie naruszają. Dlatego ponowna próba tego samego zadania liczy się z połową wagi.
+- Filtr nie zakłada, że uczeń robi postępy. Przy równym, stałym wzroście prognoza spóźnia się więc o kilka punktów procentowych za prawdziwym poziomem. Wersja z dryfem usunęłaby to opóźnienie, ale z góry zakładałaby, że każdy uczeń się rozwija.
+- Ta sama wartość $q$ obowiązuje wszystkich uczniów. Gdy zbierzemy dane, można ją oszacować, także osobno dla poziomów PP i PR.
 - Model zakłada jedną umiejętność: „matematyka na maturze”. Mocne i słabe działy pokazuje Mapa umiejętności.
 - Trudności CKE pochodzą z egzaminu, a uczeń pracuje w domu, bez presji czasu i z dostępem do wzorów. Zwykle zawyża to wyniki, dlatego prognozę warto sprawdzać pełną próbą generalną.
-- Inną możliwością byłby system Elo, znany z szachów. Poprawia on ocenę po każdym zadaniu i jest prostszy, ale nie daje w naturalny sposób błędu standardowego.
+- Filtr Wienera przypomina system Elo, znany z szachów: także poprawia ocenę po każdym zadaniu. W odróżnieniu od Elo podaje jednak niepewność oceny i zwiększa ją, gdy uczeń długo nie ćwiczy, tak jak system Glicko [czyt. glikko] w szachach internetowych (Glickman, 1999).
 
 :::uczen prognoza
 ### Skąd prognoza i dlaczego ma zakres
 
-Prognoza na ekranie startowym szacuje, jaki wynik prawdopodobnie uzyskasz na maturze przy obecnym stanie wiedzy. Opiera się na Twoich rozwiązaniach i na danych CKE o tym, jaki odsetek maturzystów rozwiązał każde zadanie. Rozwiązanie zadania, z którym rocznik miał kłopot, podnosi prognozę bardziej niż rozwiązanie zadania łatwego.
+Prognoza na ekranie startowym szacuje, jaki wynik prawdopodobnie uzyskasz na maturze przy obecnym stanie wiedzy. Opiera się na wszystkich Twoich rozwiązaniach i na danych CKE o tym, jaki odsetek maturzystów rozwiązał każde zadanie. Rozwiązanie zadania, z którym rocznik miał kłopot, podnosi prognozę bardziej niż rozwiązanie zadania łatwego. Ostatnie tygodnie liczą się bardziej niż dawne, bo to one mówią najwięcej o tym, co umiesz dziś. Dzięki temu prognoza nadąża za Twoją pracą.
 
-Pod prognozą widzisz **prawdopodobny zakres**, np. „52–64%”. Po kilku zadaniach jest szeroki, bo danych jest jeszcze mało. Każde kolejne zadanie go zawęża. Zakres liczymy za pomocą **modelu Rascha** [czyt. rasz]. Modele z tej samej rodziny stosuje się w badaniach międzynarodowych, takich jak PISA.
+Pod prognozą widzisz **prawdopodobny zakres**, np. „52–66%”. Po kilku zadaniach jest szeroki, bo danych jest jeszcze mało. Kolejne zadania go zawężają, ale tylko do pewnej granicy, bo przez cały czas się uczysz i Twój wynik może się jeszcze zmienić. Po dłuższej przerwie zakres znowu się poszerza, a pierwsze zadania po powrocie szybko pokazują, gdzie jesteś. Zakres liczymy za pomocą **modelu Rascha** [czyt. rasz]. Modele z tej samej rodziny stosuje się w badaniach międzynarodowych, takich jak PISA.
 
 Najwięcej o Twoim przygotowaniu mówią arkusze rozwiązywane w całości i po kolei, bo wtedy, tak jak na maturze, nie wybierasz zadań. Zadania wybrane z arkusza samodzielnie liczą się do prognozy z połową wagi, bo wszyscy chętniej sięgamy po to, co już znamy. Zadanie rozwiązane po przeczytaniu opowieści liczy się w jednej czwartej. Takie ćwiczenie jest bardzo cenne dla nauki, tylko mniej mówi o wyniku w maju, dlatego zakres prognozy robi się wtedy szerszy.
 
@@ -539,9 +601,11 @@ Przy małej grupie odpowiedź otwartą da się czasem rozpoznać po treści, dla
 - Ebbinghaus, H. (1885). *Über das Gedächtnis*. Leipzig: Duncker & Humblot.
 - Embretson, S. E., Reise, S. P. (2000). *Item Response Theory for Psychologists*. Lawrence Erlbaum.
 - Flavell, J. H. (1979). Metacognition and cognitive monitoring. *American Psychologist*, 34(10), 906–911.
+- Glickman, M. E. (1999). Parameter estimation in large dynamic paired comparison experiments. *Journal of the Royal Statistical Society: Series C (Applied Statistics)*, 48(3), 377–394.
 - Gollwitzer, P. M., Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. *Advances in Experimental Social Psychology*, 38, 69–119.
 - Hattie, J., Timperley, H. (2007). The power of feedback. *Review of Educational Research*, 77(1), 81–112.
 - Jamieson, J. P., Mendes, W. B., Blackstock, E., Schmader, T. (2010). Turning the knots in your stomach into bows: Reappraising arousal improves performance on the GRE. *Journal of Experimental Social Psychology*, 46(1), 208–212.
+- Kalman, R. E. (1960). A new approach to linear filtering and prediction problems. *Journal of Basic Engineering*, 82(1), 35–45.
 - Kalyuga, S., Ayres, P., Chandler, P., Sweller, J. (2003). The expertise reversal effect. *Educational Psychologist*, 38(1), 23–31.
 - Kruger, J., Dunning, D. (1999). Unskilled and unaware of it. *Journal of Personality and Social Psychology*, 77(6), 1121–1134.
 - Lichtenstein, S., Fischhoff, B., Phillips, L. D. (1982). Calibration of probabilities: The state of the art to 1980. W: D. Kahneman, P. Slovic, A. Tversky (red.), *Judgment under Uncertainty: Heuristics and Biases*. Cambridge University Press.
