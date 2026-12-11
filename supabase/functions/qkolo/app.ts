@@ -2,7 +2,7 @@
 // GET ?action=… (tablica, obraz slajdu), POST z JSON jako text/plain, odpowiedź { ok: 1, … } albo { ok: 0, error }.
 // Uczeń loguje się kodem i widzi tylko siebie. Tablica dostaje wyłącznie liczby, bez imion. Panel tylko dla właściciela
 // (PIN z wspolne.prowadzacy). Klucz odpowiedzi nigdy nie wychodzi poza panel, rozwiązanie dopiero po odsłonięciu.
-import { bump, checkPin, clean, gate, json, log, peek, type Sql, stamp, today } from '../_shared/wspolne.ts';
+import { bump, checkPin, clean, gate, hashPin, json, log, peek, safeEq, type Sql, stamp, today } from '../_shared/wspolne.ts';
 
 const M = 'qkolo';
 // deno-lint-ignore no-explicit-any
@@ -125,7 +125,7 @@ async function live(sql: Sql, grupa: string): Promise<{ stan: O; wersja: number 
 }
 
 // ---------- uczeń ----------
-const UCOLS = `u.kod, u.imie, u.grupa, u.aktywny, u.wygasa::text as wygasa, coalesce(u.wygasa, g.wygasa)::text as koniec, g.nazwa as gnazwa, u.ostatnio, u.utworzono`;
+const UCOLS = `u.kod, u.imie, u.grupa, u.aktywny, u.pin_od, u.wygasa::text as wygasa, coalesce(u.wygasa, g.wygasa)::text as koniec, g.nazwa as gnazwa, u.ostatnio, u.utworzono`;
 async function auth(sql: Sql, d: O): Promise<O> {
   const key = ckey(d.code);
   if (key.length < 6) return { error: 'Wpisz swój kod (6 znaków, np. ABC-123).' };
@@ -135,6 +135,54 @@ async function auth(sql: Sql, d: O): Promise<O> {
   if (!u.aktywny) return { error: 'Twój dostęp jest wyłączony. Porozmawiaj z prowadzącym.' };
   if (u.koniec && u.koniec < today()) return { error: 'Program kółka się zakończył i konto wygasło. Dziękujemy za udział!' };
   return u;
+}
+
+// ---------- wejście z listy: kod wejścia grupy, wybór siebie z listy, własny PIN ----------
+// Lista pokazuje imię i inicjał nazwiska (przy powtórce dłuższy skrót) i jest dostępna tylko z kodem wejścia grupy,
+// który prowadzący podaje na sali. Pierwsze wejście ustawia PIN; prowadzący widzi, kiedy to nastąpiło, i może PIN wyzerować.
+export function labels(names: string[]): string[] {
+  const parts = names.map((n) => String(n).trim().split(/\s+/).filter(Boolean));
+  const mk = (w: string[], k: number) => w.length < 2 ? (w[0] || '?') : w[0] + ' ' + (k >= w[w.length - 1].length ? w[w.length - 1] : w[w.length - 1].slice(0, k) + '.');
+  const out = parts.map((w) => mk(w, 1));
+  for (let k = 2; k < 30; k++) {
+    const dups = out.map((l) => out.filter((x) => x === l).length > 1);
+    if (!dups.some(Boolean)) break;
+    dups.forEach((dp, i) => { if (dp) out[i] = mk(parts[i], k); });
+  }
+  return out;
+}
+async function entryGroup(sql: Sql, d: O): Promise<O> {
+  if (await peek(sql, 'qk_wej_blad') >= 30) return { error: 'Zbyt wiele prób. Spróbuj ponownie za 10 minut.' };
+  const [g] = await sql`select id, wejscie, wygasa::text as wygasa from qkolo.grupy where id = ${ckey(d.grupa).slice(0, 8)}`;
+  const w = ckey(d.wejscie);
+  if (!g || !g.wejscie || !w || !safeEq(w, g.wejscie)) { await bump(sql, 'qk_wej_blad', 600); return { error: 'Nie znam tego kodu grupy. Sprawdź go albo zapytaj prowadzącego.' }; }
+  if (g.wygasa && g.wygasa < today()) return { error: 'Program kółka się zakończył. Dziękujemy za udział!' };
+  return g;
+}
+async function entry(sql: Sql, d: O): Promise<O> {
+  const g = await entryGroup(sql, d); if (g.error) return { ok: 0, error: g.error };
+  if (d.type === 'lista') {
+    const us = await sql`select nr, imie, pin_hash is not null as pin from qkolo.uczniowie u
+      where grupa = ${g.id} and aktywny and (u.wygasa is null or u.wygasa >= ${today()}::date) order by imie, nr`;
+    const lb = labels(us.map((u: O) => u.imie));
+    return { ok: 1, grupa: g.id, students: us.map((u: O, i: number) => ({ id: Number(u.nr), n: lb[i], pin: !!u.pin })).sort((a: O, b: O) => a.n.localeCompare(b.n, 'pl')) };
+  }
+  const pin = String(d.pin ?? '').trim();
+  if (!/^[0-9]{4,8}$/.test(pin)) return { ok: 0, error: 'PIN to od 4 do 8 cyfr.' };
+  const [u] = await sql`select kod, nr, pin_hash, aktywny, wygasa::text as wygasa from qkolo.uczniowie where nr = ${int(d.id)} and grupa = ${g.id}`;
+  if (!u) return { ok: 0, error: 'Wybierz siebie z listy.' };
+  if (!u.aktywny) return { ok: 0, error: 'Twój dostęp jest wyłączony. Porozmawiaj z prowadzącym.' };
+  if (u.wygasa && u.wygasa < today()) return { ok: 0, error: 'Program kółka się zakończył i konto wygasło. Dziękujemy za udział!' };
+  if (!u.pin_hash) {
+    const r = await sql`update qkolo.uczniowie set pin_hash = ${await hashPin(pin)}, pin_od = now() where nr = ${u.nr} and pin_hash is null returning kod`;
+    if (!r.length) return { ok: 0, error: 'Ktoś przed chwilą ustawił PIN dla tej osoby. Jeśli to nie Ty, powiedz prowadzącemu.' };
+    await log(sql, M, '', 'ustawienie PIN-u ucznia', u.kod);
+    return { ok: 1, code: u.kod, nowy: 1 };
+  }
+  const lk = 'qk_upin_' + u.nr;
+  if (await peek(sql, lk) >= 5) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj za 10 minut albo poproś prowadzącego o nowy PIN.' };
+  if (!(await checkPin(pin, u.pin_hash))) { await bump(sql, lk, 600); return { ok: 0, error: 'Błędny PIN.' }; }
+  return { ok: 1, code: u.kod };
 }
 
 // Zadanie w wersji dla ucznia i tablicy: bez klucza; rozwiązanie tylko po odsłonięciu.
@@ -312,7 +360,7 @@ async function owner(sql: Sql, d: O): Promise<string | null> {
 
 async function adminLoad(sql: Sql): Promise<O> {
   await cleanup(sql);
-  const groups = await sql`select id, nazwa, wygasa::text as wygasa from qkolo.grupy order by poz, id`;
+  const groups = await sql`select id, nazwa, wygasa::text as wygasa, wejscie from qkolo.grupy order by poz, id`;
   const st = await sql.unsafe(`select ${UCOLS} from qkolo.uczniowie u join qkolo.grupy g on g.id = u.grupa order by u.grupa, u.utworzono, u.kod`);
   const sp = await sql`select id, grupa, nr, dzien::text as dzien, temat, opis, otwarte from qkolo.spotkania order by grupa, nr, id`;
   const zs = await sql`select id, spotkanie, poz, tytul, tresc, typ, opcje, klucz, wskazowki, rozwiazanie, rozw_widoczne, ukryte, poziom from qkolo.zadania order by poz, id`;
@@ -321,7 +369,7 @@ async function adminLoad(sql: Sql): Promise<O> {
   const lv = await sql`select grupa, stan, wersja from qkolo.zajecia`;
   return { ok: 1, today: today(), przechowywanie: await retention(sql),
     groups: groups.map((g: O) => ({ ...g, live: (lv.find((l: O) => l.grupa === g.id) || { stan: {} }).stan })),
-    students: st.map((u: O) => ({ code: u.kod, name: u.imie, group: u.grupa, wygasa: u.wygasa || '', koniec: u.koniec || '', on: u.aktywny, last: stamp(u.ostatnio) })),
+    students: st.map((u: O) => ({ code: u.kod, name: u.imie, group: u.grupa, wygasa: u.wygasa || '', koniec: u.koniec || '', on: u.aktywny, last: stamp(u.ostatnio), pin: u.pin_od ? stamp(u.pin_od) : '' })),
     meetings: sp.map((s: O) => ({ id: Number(s.id), grupa: s.grupa, nr: s.nr, dzien: s.dzien || '', temat: s.temat, opis: s.opis, otwarte: s.otwarte,
       tasks: zs.filter((z: O) => Number(z.spotkanie) === Number(s.id)).map((z: O) => ({ id: Number(z.id), tytul: z.tytul, tresc: z.tresc, typ: z.typ, opcje: z.opcje,
         klucz: z.klucz, wskazowki: z.wskazowki, rozwiazanie: z.rozwiazanie, rozw: z.rozw_widoczne, ukryte: z.ukryte, poziom: z.poziom })),
@@ -359,6 +407,8 @@ async function admin(sql: Sql, d: O): Promise<O> {
     const id = ckey(d.id).slice(0, 8); if (!id) return { ok: 0, error: 'Podaj skrót grupy (litery i cyfry, np. SP).' };
     await sql`insert into qkolo.grupy (id, nazwa, wygasa, poz) values (${id}, ${clean(d.nazwa, 120)}, ${dateOr(d.wygasa)}, ${int(d.poz)})
       on conflict (id) do update set nazwa = excluded.nazwa, wygasa = excluded.wygasa`;
+    const [g] = await sql`select wejscie from qkolo.grupy where id = ${id}`;
+    if (!g.wejscie || d.wejscie === 'nowy') await sql`update qkolo.grupy set wejscie = ${ckey(newCode())} where id = ${id}`;
     return { ok: 1 };
   }
   if (op === 'delGroup') {
@@ -402,6 +452,7 @@ async function admin(sql: Sql, d: O): Promise<O> {
     }
     if (d.wygasa !== undefined) await sql`update qkolo.uczniowie set wygasa = ${dateOr(d.wygasa)} where kod = ${u.kod}`;
     if (d.on !== undefined) await sql`update qkolo.uczniowie set aktywny = ${!!d.on} where kod = ${u.kod}`;
+    if (d.resetPin) await sql`update qkolo.uczniowie set pin_hash = null, pin_od = null where kod = ${u.kod}`;
     await log(sql, M, '', 'zmiana ucznia', u.kod);
     return { ok: 1 };
   }
@@ -604,6 +655,7 @@ export async function handle(req: Request, sql: Sql, _env: Env): Promise<Respons
     const big = d.type === 'admin' && d.op === 'slajd';   // obraz slajdu może być większy niż zwykłe żądanie
     const g = await gate(sql, req, big ? '' : body, M); if (g) return json(g);
     if (d.type === 'admin') return json(await admin(sql, d));
+    if (d.type === 'lista' || d.type === 'wejdz') return json(await entry(sql, d));
     if (['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'slajdy'].includes(String(d.type))) return json(await student(sql, d));
     return json({ ok: 0, error: 'unknown type' });
   } catch (err) {

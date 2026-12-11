@@ -27,3 +27,7 @@ na jakiej gałęzi i których wspólnych plików dotyka. Dopisuj wpisy na końcu
 - Bezpośrednio na `main` (commit 05ade60): wpisy `kolosp` i `kolospp` w `test/testy.js` (test wejścia kółka w Q Teście).
 - Licznik wejść: serwer quizu (`HIT_KEYS` w `qquiz/app.ts`) nie zna jeszcze klucza `kolo`, więc wejścia na Q Koło nie są
   liczone. Celowo nie ruszałem serwera quizu; dopisanie `kolo` do `HIT_KEYS` można zrobić przy okazji.
+
+## 2026-12-11, wątek „Q Koło” (gałąź claude/project-thread-otkz9i)
+
+Logowanie w Q Koło: kod grupy, wybór z listy i PIN ucznia (prośba właściciela). Migracja `20261211210000_qkolo.sql` nie była jeszcze wdrożona, więc rozszerzyłem ją w miejscu (kolumny `grupy.wejscie`, `uczniowie.nr`, `pin_hash`, `pin_od`). Poza `kolo/`, `supabase/functions/qkolo` i testami nic nie zmieniam.

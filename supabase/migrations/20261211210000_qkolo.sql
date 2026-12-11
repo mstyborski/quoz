@@ -3,7 +3,8 @@
 -- stan zajęć na żywo (zadanie na tablicy). Treść zadań i rozwiązań leży w bazie, bo repozytorium jest publiczne.
 --
 -- Dane osobowe i uzasadnienie (minimalizacja): imię ucznia (imię i nazwisko albo pseudonim, jak wpisze prowadzący;
--- prowadzący potrzebuje go, żeby wiedzieć, komu pomóc) i kod logowania. Nic więcej. Imię widzi tylko prowadzący i sam
+-- prowadzący potrzebuje go, żeby wiedzieć, komu pomóc), kod logowania i skrót PIN-u, który uczeń ustawia sam. Nic więcej.
+-- Lista wyboru przy logowaniu pokazuje tylko imię i inicjał nazwiska i jest dostępna wyłącznie z kodem wejścia grupy. Imię widzi tylko prowadzący i sam
 -- uczeń; tablica pokazuje wyłącznie liczby. Okres przechowywania: do wygaśnięcia konta + 30 dni (decyzja właściciela
 -- z 2026-12-11, ustawienie 'przechowywanie' w wspolne.ustawienia), potem serwer usuwa ucznia kaskadowo z dziennikiem.
 -- Wszystkie tabele mają RLS bez polityk: dostęp ma tylko serwer (rola postgres w Edge Functions).
@@ -14,7 +15,8 @@ create table qkolo.grupy (
   id     text primary key check (id ~ '^[A-Z0-9]{1,8}$'),
   nazwa  text not null default '',
   wygasa date,                                     -- koniec programu: po tej dacie konta grupy nie logują się
-  poz    integer not null default 0
+  poz    integer not null default 0,
+  wejscie text not null default ''                 -- kod wejścia grupy (podaje prowadzący na sali); bez niego lista imion jest niedostępna
 );
 
 create table qkolo.uczniowie (
@@ -25,7 +27,10 @@ create table qkolo.uczniowie (
   wygasa    date,                                  -- puste = data grupy
   aktywny   boolean not null default true,
   utworzono timestamptz not null default now(),
-  ostatnio  timestamptz
+  ostatnio  timestamptz,
+  nr        bigint generated always as identity unique, -- identyfikator na liście wyboru (kod logowania nie wychodzi poza ucznia)
+  pin_hash  text,                                  -- PIN ustawiony przez ucznia przy pierwszym wejściu (PBKDF2); prowadzący może go wyzerować
+  pin_od    timestamptz
 );
 create index uczniowie_grupa on qkolo.uczniowie (grupa);
 

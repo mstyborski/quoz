@@ -5,7 +5,10 @@ ponadpodstawowa), po 10 spotkań do czerwca 2027. Projekt zaakceptowany przez w�
 
 ## Zasada
 
-Każdy uczeń ma konto na czas programu i loguje się kodem `XXX-XXX`. Spotkanie widzi jako stronę www: slajdy (obrazy,
+Każdy uczeń ma konto na czas programu. Wchodzi tak (prośba właściciela, 2026-12-11): wybiera grupę, wpisuje kod grupy
+podany przez prowadzącego na sali, wybiera siebie z listy (imię i inicjał nazwiska; bez kodu grupy lista jest niedostępna)
+i przy pierwszym wejściu ustawia własny PIN (4–8 cyfr). Prowadzący widzi w panelu, kto i kiedy ustawił PIN, może go wyzerować
+i zmienić kod grupy. Zapasowo działa osobisty kod `XXX-XXX` z kartki. Spotkanie widzi jako stronę www: slajdy (obrazy,
 bez pliku do pobrania) i zadania z wzorami w KaTeX-u. Prowadzący odsłania stopniowo spotkania, kolejne slajdy
 i poszczególne zadania, a rozwiązania włącza ręcznie (decyzja właściciela, 2026-12-11). Treść zadania jest jednocześnie
 na tablicy i w telefonie. W pracy własnej uczeń przechodzi do kolejnego zadania we własnym tempie, a prowadzący widzi
@@ -41,7 +44,7 @@ potem w panelu „Wczytaj zadania z tekstu”. Ten sam format można pisać ręc
 
 ## Dane osobowe
 
-Tylko imię (imię i nazwisko albo pseudonim, jak wpisze prowadzący) i kod. Imię widzi prowadzący i sam uczeń, nigdy
+Tylko imię (imię i nazwisko albo pseudonim, jak wpisze prowadzący), kod i skrót PIN-u ustawionego przez ucznia. Imię widzi prowadzący i sam uczeń, nigdy
 tablica. Po dacie końca programu logowanie jest zablokowane, a po 30 dniach (decyzja właściciela, 2026-12-11; ustawienie
 w panelu) serwer usuwa ucznia kaskadowo z dziennikiem. Eksport i usunięcie danych osoby w panelu, wpisy w
 `wspolne.dziennik_dostepu`. Wymagania formalne dla niepełnoletnich jak w CLAUDE.md („Dane osobowe”).

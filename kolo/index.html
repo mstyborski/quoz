@@ -36,6 +36,7 @@ h2{font-size:19px;margin:0;color:var(--navy)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .inp{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:17px}
 .inp:focus{outline:none;border-color:var(--navy2)}
+.bigcode{position:fixed;inset:0;background:var(--navy,#003767);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;z-index:50;cursor:pointer}.bigcode .c{font:700 min(22vw,200px)/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;margin:12px 0}.bigcode .small{font-size:20px;opacity:.85}
 textarea.inp{min-height:110px;line-height:1.4;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
 input.code{text-transform:uppercase;letter-spacing:.25em;font-weight:700;font-size:28px;text-align:center}
 .muted{color:var(--muted)}.small{font-size:14px}
@@ -173,6 +174,7 @@ function post(o) {
 function get(q) { return fetch(API + (API.indexOf('?') >= 0 ? '&' : '?') + q).then(function (r) { return r.json(); }).catch(function () { return { ok: 0, net: 1 }; }); }
 function toast(t, bad) { var e = $('toast'); e.textContent = t; e.className = 'toast on' + (bad ? ' bad' : ''); clearTimeout(e._t); e._t = setTimeout(function () { e.className = 'toast' + (bad ? ' bad' : ''); }, 2600); }
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+function fmtCode(c) { c = String(c || ''); return c.length === 6 ? c.slice(0, 3) + '-' + c.slice(3) : c; }
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
 var LOGO = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#fff"/><circle cx="31" cy="30" r="16" fill="none" stroke="#003767" stroke-width="7"/><circle cx="31" cy="30" r="5" fill="#E31B23"/><path d="M38 38 L49 49" stroke="#003767" stroke-width="8" stroke-linecap="round"/></svg>';
 var LV = { 1: '●', 2: '◆', 3: '★' }, LVN = { 1: 'podstawowe', 2: 'rozszerzone', 3: 'z gwiazdką' };
@@ -205,16 +207,73 @@ function qr(el, text, size) { if (el && window.QRCode) { el.innerHTML = ''; new 
 // UCZEŃ
 // =====================================================================
 var U = { code: store('qk_kod') || '', d: null, open: {}, view: null, drafts: {}, busy: false, timer: 0 };
+function stuHead() { return '<div class="top"><div class="in">' + LOGO + '<div class="nm">Q Koło<small>Kółko olimpijskie z matematyki</small></div></div></div>'; }
+var FOOT = '<p class="foot">Na liście widać tylko imię i pierwszą literę nazwiska. Pełne imię widzi tylko prowadzący, a na tablicy są wyłącznie liczby.<br>© 2026 QUOZ · MSt</p>';
+function loggedIn(code) { U.code = code; store('qk_kod', code); stuStart(); }
+// Wejście: grupa i kod grupy (od prowadzącego) → wybór siebie z listy → PIN (przy pierwszym wejściu uczeń go ustawia).
 function stuLogin(err) {
   document.body.className = '';
-  $('app').innerHTML = '<div class="top"><div class="in">' + LOGO + '<div class="nm">Q Koło<small>Kółko olimpijskie z matematyki</small></div></div></div>' +
-    '<div class="wrap"><h1>Zaloguj się</h1><div class="redbar"></div>' +
-    '<div class="card"><p style="margin-top:0">Wpisz kod, który dostajesz od prowadzącego.</p>' +
+  $('app').innerHTML = stuHead() + '<div class="wrap"><h1>Zaloguj się</h1><div class="redbar"></div>' +
+    '<div class="card"><form id="gf"><label class="f" for="lg">Grupa</label><select class="inp" id="lg"></select>' +
+    '<label class="f" for="lw" style="margin-top:10px;display:block">Kod grupy (podaje prowadzący)</label><input class="inp code" id="lw" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-123">' +
+    '<button class="btn wide" style="margin-top:12px" type="submit">Dalej</button></form>' +
+    '<div class="err" id="le">' + esc(err || '') + '</div>' +
+    '<p class="small" style="margin-bottom:0"><a href="#" id="lk">Mam osobisty kod od prowadzącego</a></p></div>' + FOOT + '</div>';
+  $('lw').value = store('qk_wej') || '';
+  get('action=config').then(function (r) {
+    var gs = (r && r.groups) || [], last = store('qk_grupa') || '';
+    $('lg').innerHTML = gs.map(function (g) { return '<option value="' + esc(g.id) + '"' + (g.id === last ? ' selected' : '') + '>' + esc(g.id + (g.nazwa ? ' – ' + g.nazwa : '')) + '</option>'; }).join('');
+  });
+  $('lk').onclick = function (e) { e.preventDefault(); stuCodeLogin(); };
+  $('gf').onsubmit = function (e) {
+    e.preventDefault();
+    var g = $('lg').value, w = $('lw').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!g) { $('le').textContent = 'Wybierz grupę.'; return; }
+    if (w.length !== 6) { $('le').textContent = 'Kod grupy ma 6 znaków, np. ABC-123.'; return; }
+    post({ type: 'lista', grupa: g, wejscie: w }).then(function (r) {
+      if (!r.ok) { $('le').textContent = r.error || 'Nie udało się.'; return; }
+      store('qk_grupa', g); store('qk_wej', w); stuPick(g, w, r.students);
+    });
+  };
+}
+function stuPick(g, w, list) {
+  var last = store('qk_ja') || '';
+  $('app').innerHTML = stuHead() + '<div class="wrap"><h1>Kim jesteś?</h1><div class="redbar"></div>' +
+    '<div class="card"><form id="pf"><label class="f" for="pu">Wybierz siebie z listy</label><select class="inp" id="pu"><option value="">–</option>' +
+    list.map(function (s) { return '<option value="' + s.id + '"' + (String(s.id) === last ? ' selected' : '') + '>' + esc(s.n) + '</option>'; }).join('') + '</select>' +
+    '<div id="pinbox" style="margin-top:10px"></div><button class="btn wide" style="margin-top:12px" type="submit">Wejdź</button></form>' +
+    '<div class="err" id="le"></div><p class="small" style="margin-bottom:0"><a href="#" id="back">Inna grupa</a></p></div>' + FOOT + '</div>';
+  function box() {
+    var s = list.filter(function (x) { return String(x.id) === $('pu').value; })[0];
+    if (!s) { $('pinbox').innerHTML = ''; return; }
+    $('pinbox').innerHTML = s.pin ? '<label class="f" for="p1">Twój PIN</label><input class="inp" id="p1" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8">'
+      : '<p class="small" style="margin:0 0 6px">To Twoje pierwsze wejście. Wymyśl PIN (od 4 do 8 cyfr) i zapamiętaj go; będzie potrzebny na innym urządzeniu.</p>' +
+        '<label class="f" for="p1">Nowy PIN</label><input class="inp" id="p1" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8">' +
+        '<label class="f" for="p2" style="margin-top:8px;display:block">Powtórz PIN</label><input class="inp" id="p2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8">';
+  }
+  $('pu').onchange = box; box();
+  $('back').onclick = function (e) { e.preventDefault(); stuLogin(); };
+  $('pf').onsubmit = function (e) {
+    e.preventDefault();
+    var id = $('pu').value, s = list.filter(function (x) { return String(x.id) === id; })[0];
+    if (!s) { $('le').textContent = 'Wybierz siebie z listy.'; return; }
+    var p1 = $('p1').value.trim();
+    if (!/^[0-9]{4,8}$/.test(p1)) { $('le').textContent = 'PIN to od 4 do 8 cyfr.'; return; }
+    if (!s.pin && $('p2').value.trim() !== p1) { $('le').textContent = 'Oba PIN-y muszą być takie same.'; return; }
+    post({ type: 'wejdz', grupa: g, wejscie: w, id: Number(id), pin: p1 }).then(function (r) {
+      if (!r.ok) { $('le').textContent = r.error || 'Nie udało się zalogować.'; return; }
+      store('qk_ja', id); loggedIn(r.code);
+    });
+  };
+}
+function stuCodeLogin(err) {
+  $('app').innerHTML = stuHead() + '<div class="wrap"><h1>Zaloguj się kodem</h1><div class="redbar"></div>' +
+    '<div class="card"><p style="margin-top:0">Wpisz osobisty kod, który dostajesz od prowadzącego.</p>' +
     '<form id="lf"><input class="inp code" id="lc" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-123" aria-label="Kod ucznia">' +
     '<button class="btn wide" style="margin-top:12px" type="submit">Wejdź</button></form>' +
-    '<div class="err" id="le">' + esc(err || '') + '</div></div>' +
-    '<p class="foot">Twoje imię widzi tylko prowadzący. Na tablicy pojawiają się wyłącznie liczby, bez imion.<br>© 2026 QUOZ · MSt</p></div>';
+    '<div class="err" id="le">' + esc(err || '') + '</div><p class="small" style="margin-bottom:0"><a href="#" id="back">Wejście z listą i PIN-em</a></p></div>' + FOOT + '</div>';
   $('lc').value = U.code;
+  $('back').onclick = function (e) { e.preventDefault(); stuLogin(); };
   $('lf').onsubmit = function (e) {
     e.preventDefault();
     var c = $('lc').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -303,7 +362,7 @@ function stuRender() {
   var y = window.scrollY;
   $('app').innerHTML = h; window.scrollTo(0, y);
   bindTask();
-  $('out').onclick = function () { QOkno.pytaj({ tytul: 'Wylogować?', tekst: 'Do ponownego wejścia potrzebny będzie Twój kod.', ok: 'Wyloguj' }).then(function (y) { if (y) { store('qk_kod', null); U.code = ''; U.d = null; clearTimeout(U.timer); stuLogin(); } }); };
+  $('out').onclick = function () { QOkno.pytaj({ tytul: 'Wylogować?', tekst: 'Do ponownego wejścia potrzebny będzie Twój PIN (albo kod od prowadzącego).', ok: 'Wyloguj' }).then(function (y) { if (y) { store('qk_kod', null); U.code = ''; U.d = null; clearTimeout(U.timer); stuLogin(); } }); };
   if ($('back')) $('back').onclick = function (e) { e.preventDefault(); U.view = null; stuRender(); window.scrollTo(0, 0); };
   document.querySelectorAll('[data-tog]').forEach(function (e) { e.onclick = function () { var id = +e.dataset.tog, m = meetingById(id); var on = U.open[id] !== undefined ? U.open[id] : id === L.spotkanie || m === d.meetings[d.meetings.length - 1]; U.open[id] = !on; stuRender(); }; });
   document.querySelectorAll('[data-view]').forEach(function (e) { e.onclick = function (ev) { ev.preventDefault(); U.view = +e.dataset.view; stuRender(); window.scrollTo(0, 0); }; });
@@ -742,13 +801,16 @@ function tabStudents() {
   var us = P.d.students.filter(function (s) { return s.group === P.g; }), g = P.d.groups.filter(function (x) { return x.id === P.g; })[0], h = '';
   h += '<div class="card noprint"><h2>Dodaj uczniów do grupy ' + esc(P.g) + '</h2><p class="small muted">Jedna osoba w wierszu: imię i nazwisko albo pseudonim. Imię widzi tylko prowadzący i sam uczeń. Konta wygasają ' + (g.wygasa ? fmtDay(g.wygasa) : 'w dniu ustawionym dla grupy (zakładka „Grupy i ustawienia”)') + '; dane usuwamy ' + P.d.przechowywanie + ' dni później.</p>' +
     '<form id="sadd"><textarea class="inp" name="names" style="font-family:var(--sans);font-size:16px" placeholder="Ala Kowalska&#10;Bartek Nowak"></textarea><button class="btn" style="margin-top:8px">Dodaj i nadaj kody</button></form></div>';
+  var npin = us.filter(function (s) { return s.pin; }).length;
+  h += '<div class="card noprint"><h2>Wejście do grupy ' + esc(P.g) + '</h2><p class="small muted">Uczeń wybiera grupę, wpisuje kod grupy, wybiera siebie z listy (imię i inicjał nazwiska) i przy pierwszym wejściu ustawia własny PIN. Kod grupy podawaj tylko na sali; zmień go, gdy wyjdzie poza grupę. PIN ustawiło: ' + npin + ' z ' + us.length + '.</p>' +
+    '<div class="row"><div class="tag" style="font-size:26px;letter-spacing:3px;padding:6px 14px">' + esc(fmtCode(g.wejscie)) + '</div><button class="btn sm ghost" id="wshow">Pokaż na ekranie</button><button class="btn sm ghost" id="wnew">Nowy kod grupy</button></div></div>';
   h += '<div class="card"><div class="row noprint"><h2 style="flex:1">Uczniowie (' + us.length + ')</h2><button class="btn sm ghost" id="sprint">Drukuj kartki z kodami</button></div>';
   if (!us.length) h += '<p class="muted">Brak uczniów.</p>';
   us.forEach(function (s) {
-    h += '<div class="li noprint"><div class="x"><b>' + esc(s.name) + '</b> <span class="tag">' + esc(s.code) + '</span>' + (s.on ? '' : ' <span class="tag bad">wyłączony</span>') +
+    h += '<div class="li noprint"><div class="x"><b>' + esc(s.name) + '</b> <span class="tag">' + esc(s.code) + '</span>' + (s.on ? '' : ' <span class="tag bad">wyłączony</span>') + (s.pin ? ' <span class="tag">PIN od ' + esc(s.pin) + '</span>' : ' <span class="tag bad">bez PIN-u</span>') +
       '<div class="small muted">ostatnio: ' + esc(s.last || '–') + ' · konto do ' + esc(s.koniec ? fmtDay(s.koniec) : 'bez daty') + (s.wygasa ? ' (własna data)' : '') + '</div></div>' +
       '<button class="btn sm ghost" data-sed="' + esc(s.code) + '">Zmień</button><button class="btn sm ghost" data-son="' + esc(s.code) + '" data-v="' + (s.on ? 0 : 1) + '">' + (s.on ? 'Wyłącz' : 'Włącz') + '</button>' +
-      '<button class="btn sm ghost" data-sexp="' + esc(s.code) + '">Eksport</button><button class="btn sm ghost" data-sdel="' + esc(s.code) + '">Usuń</button></div>';
+      (s.pin ? '<button class="btn sm ghost" data-spin="' + esc(s.code) + '">Zeruj PIN</button>' : '') + '<button class="btn sm ghost" data-sexp="' + esc(s.code) + '">Eksport</button><button class="btn sm ghost" data-sdel="' + esc(s.code) + '">Usuń</button></div>';
   });
   h += '<div class="codes" id="kcodes">' + us.filter(function (s) { return s.on; }).map(function (s) { return '<div class="kc"><div class="qrk" data-qr="' + esc(s.code) + '"></div><div><div>' + esc(s.name) + '</div><div class="c">' + esc(s.code) + '</div><div class="small muted">' + esc(PAGE.replace(/^https?:\/\//, '')) + '</div></div></div>'; }).join('') + '</div>';
   return h + '</div>';
@@ -763,6 +825,14 @@ function bindStudents() {
     act(adm('addStudents', { grupa: P.g, names: names }), 'Dodano uczniów: ' + names.length + '.');
   };
   $('sprint').onclick = function () { window.print(); };
+  var g = P.d.groups.filter(function (x) { return x.id === P.g; })[0];
+  $('wnew').onclick = function () { QOkno.pytaj({ tytul: 'Nowy kod grupy?', tekst: 'Dotychczasowy kod przestanie działać. Uczniowie, którzy są już zalogowani, pozostaną zalogowani.', ok: 'Zmień kod' }).then(function (y) { if (y) act(adm('group', { id: g.id, nazwa: g.nazwa, wygasa: g.wygasa, wejscie: 'nowy' }), 'Nowy kod grupy gotowy.'); }); };
+  $('wshow').onclick = function () {
+    var o = document.createElement('div'); o.className = 'bigcode';
+    o.innerHTML = '<div><div class="small">' + esc(PAGE.replace(/^https?:\/\//, '')) + ' · grupa ' + esc(g.id) + '</div><div class="c">' + esc(fmtCode(g.wejscie)) + '</div><div class="small">Kliknij, aby zamknąć</div></div>';
+    o.onclick = function () { o.remove(); }; document.body.appendChild(o);
+  };
+  document.querySelectorAll('[data-spin]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Wyzerować PIN?', tekst: 'Uczeń ustawi nowy PIN przy następnym wejściu z listy. Urządzenia, na których jest zalogowany, pozostaną zalogowane.', ok: 'Zeruj PIN' }).then(function (y) { if (y) act(adm('setStudent', { code: b.dataset.spin, resetPin: 1 }), 'PIN wyzerowany.'); }); }; });
   document.querySelectorAll('[data-sed]').forEach(function (b) {
     b.onclick = function () {
       var s = P.d.students.filter(function (x) { return x.code === b.dataset.sed; })[0];

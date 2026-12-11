@@ -27,6 +27,31 @@ const day = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
   const addP = await adm('addStudents', { grupa: 'SPP', names: ['Dawid'] });
   const D = addP.added[0].code;
 
+  // wejście z listy: kod grupy, wybór z listy, PIN ustawiany przy pierwszym wejściu
+  let G = (await adm('load')).groups.find((g) => g.id === 'SP');
+  ok(/^[A-Z2-9]{6}$/.test(G.wejscie), 'grupa dostaje kod wejścia');
+  ok((await post({ type: 'lista', grupa: 'SP', wejscie: 'ZZZZZZ' })).ok === 0, 'lista bez kodu grupy niedostępna');
+  ok((await post({ type: 'lista', grupa: 'SPP', wejscie: G.wejscie })).ok === 0, 'kod innej grupy nie działa');
+  let li = await post({ type: 'lista', grupa: 'sp', wejscie: G.wejscie.slice(0, 3) + '-' + G.wejscie.slice(3) });
+  ok(li.ok && li.students.map((x) => x.n).join() === 'Ala K.,Bartek N.,Celina' && li.students.every((x) => !x.pin), 'lista: imię i inicjał ' + JSON.stringify(li.students));
+  ok(!JSON.stringify(li).includes(A) && !JSON.stringify(li).includes('Kowalska'), 'lista bez kodów i nazwisk');
+  const ia = li.students[0].id;
+  ok((await post({ type: 'wejdz', grupa: 'SP', wejscie: G.wejscie, id: ia, pin: '12' })).ok === 0, 'za krótki PIN');
+  const w1 = await post({ type: 'wejdz', grupa: 'SP', wejscie: G.wejscie, id: ia, pin: '4821' });
+  ok(w1.ok && w1.nowy && w1.code === A, 'pierwsze wejście ustawia PIN i daje kod');
+  ok((await post({ type: 'lista', grupa: 'SP', wejscie: G.wejscie })).students[0].pin, 'lista wie, że PIN jest ustawiony');
+  ok((await post({ type: 'wejdz', grupa: 'SP', wejscie: G.wejscie, id: ia, pin: '1111' })).error === 'Błędny PIN.', 'zły PIN');
+  ok((await post({ type: 'wejdz', grupa: 'SP', wejscie: G.wejscie, id: ia, pin: '4821' })).code === A, 'ponowne wejście PIN-em');
+  ok((await post({ type: 'wejdz', grupa: 'SPP', wejscie: (await adm('load')).groups.find((g) => g.id === 'SPP').wejscie, id: ia, pin: '4821' })).ok === 0, 'uczeń spoza grupy');
+  let Lp = await adm('load');
+  ok(Lp.students.find((x) => x.code === A).pin && !Lp.students.find((x) => x.code === B).pin, 'panel widzi, kto ustawił PIN');
+  await adm('setStudent', { code: A, resetPin: 1 });
+  ok(!(await post({ type: 'lista', grupa: 'SP', wejscie: G.wejscie })).students[0].pin, 'zerowanie PIN-u');
+  ok((await post({ type: 'wejdz', grupa: 'SP', wejscie: G.wejscie, id: ia, pin: '7777' })).nowy, 'nowy PIN po wyzerowaniu');
+  await adm('group', { id: 'SP', nazwa: 'Szkoła podstawowa', wygasa: day(100), wejscie: 'nowy' });
+  ok((await post({ type: 'lista', grupa: 'SP', wejscie: G.wejscie })).ok === 0, 'stary kod grupy po zmianie nie działa');
+  G = (await adm('load')).groups.find((g) => g.id === 'SP');
+
   // spotkanie i zadania
   const m = await adm('meeting', { grupa: 'SP', nr: 2, dzien: day(1), temat: 'Podzielność' });
   ok(m.ok && m.id, 'spotkanie');
