@@ -32,7 +32,15 @@
   /* ---------- strona (kartka w kratkę) ---------- */
   QM.Strona = class {
     constructor(canvas, w, h) {
-      this.c = canvas; this.ctx = canvas.getContext('2d'); this.w = w; this.h = h;
+      this.c = canvas; this.w = w; this.h = h;
+      // desynchronized: płótno omija część potoku kompozycji (mniejsze opóźnienie pióra tam, gdzie przeglądarka to obsługuje)
+      this.ctx = canvas.getContext('2d', { desynchronized: true }) || canvas.getContext('2d');
+      // iPadOS: Scribble (pismo odręczne do pól tekstowych) przechwytuje rysik i gubi początki kresek;
+      // nieodwołane zdarzenia dotyku na płótnie go wyłączają, a przy okazji blokują przewijanie i odświeżanie gestem
+      const stop = e => { if (e.cancelable) e.preventDefault(); };
+      canvas.addEventListener('touchstart', stop, { passive: false });
+      canvas.addEventListener('touchmove', stop, { passive: false });
+      canvas.addEventListener('contextmenu', stop);
       this.ro = new ResizeObserver(() => this.dopasuj()); this.ro.observe(canvas);
       this.narysuj = () => {};
       this.dopasuj();
@@ -58,36 +66,76 @@
     }
   };
 
+  /* Kreska jako krzywa przez środki kolejnych odcinków (wygładzenie bez opóźnienia).
+     Ten sam kształt powstaje przy pisaniu (dorysuj, przyrostowo) i przy odtwarzaniu (rysuj). */
+  const odcinek = (ctx, p, i, s) => {
+    // fragment kreski między środkiem odcinka (i-2,i-1) a środkiem odcinka (i-1,i); i liczone w punktach
+    const ax = i >= 2 ? (p[3 * i - 6] + p[3 * i - 3]) / 2 : p[3 * i - 3], ay = i >= 2 ? (p[3 * i - 5] + p[3 * i - 2]) / 2 : p[3 * i - 2];
+    const bx = (p[3 * i - 3] + p[3 * i]) / 2, by = (p[3 * i - 2] + p[3 * i + 1]) / 2;
+    ctx.moveTo(ax * s, ay * s);
+    ctx.quadraticCurveTo(p[3 * i - 3] * s, p[3 * i - 2] * s, bx * s, by * s);
+  };
+  const ogon = (ctx, p, n, s) => {   // od środka ostatniego odcinka do ostatniego punktu
+    if (n < 2) return;
+    ctx.moveTo((p[3 * n - 6] + p[3 * n - 3]) / 2 * s, (p[3 * n - 5] + p[3 * n - 2]) / 2 * s);
+    ctx.lineTo(p[3 * n - 3] * s, p[3 * n - 2] * s);
+  };
+  const ustaw = (ctx, sl, s, opcje) => {
+    const kol = opcje.kolor || QM.KOLORY[sl.k] || QM.KOLORY[0];
+    ctx.strokeStyle = kol; ctx.fillStyle = kol; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    return (sl.w || 3.4) * s;
+  };
+  const grub = (sl, w0, i) => sl.q ? w0 * (0.45 + sl.q[Math.min(i, sl.q.length - 1)] / 9 * 0.9) : w0;
+  /* rysuje fragment kreski: punkty od a (włącznie) do b (wyłącznie) */
+  const kawalek = (ctx, sl, a, b, s, opcje, zOgonem) => {
+    const p = sl.p, w0 = ustaw(ctx, sl, s, opcje);
+    if (b <= 0) return;
+    if (b === 1) { ctx.beginPath(); ctx.arc(p[0] * s, p[1] * s, grub(sl, w0, 0) / 2, 0, 7); ctx.fill(); return; }
+    if (sl.q) {
+      for (let i = Math.max(1, a); i < b; i++) { ctx.lineWidth = grub(sl, w0, i); ctx.beginPath(); odcinek(ctx, p, i, s); ctx.stroke(); }
+    } else {
+      ctx.lineWidth = w0; ctx.beginPath();
+      for (let i = Math.max(1, a); i < b; i++) odcinek(ctx, p, i, s);
+      ctx.stroke();
+    }
+    if (zOgonem) { ctx.lineWidth = grub(sl, w0, b - 1); ctx.beginPath(); ogon(ctx, p, b, s); ctx.stroke(); }
+  };
+
   /* rysuje ślady do chwili t (Infinity = całość); alfa < 1 przygasza */
   QM.rysuj = (strona, slady, t, opcje) => {
     const ctx = strona.ctx, s = strona.s;
     opcje = opcje || {};
     ctx.save();
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     if (opcje.alfa != null) ctx.globalAlpha = opcje.alfa;
     for (const sl of slady) {
       if (sl.u != null && sl.u <= t) continue;
       const p = sl.p;
       if (!p.length || p[2] > t) continue;
-      const kol = opcje.kolor || QM.KOLORY[sl.k] || QM.KOLORY[0];
-      const w0 = (sl.w || 3.4) * s;
-      ctx.strokeStyle = kol; ctx.fillStyle = kol;
-      if (p.length === 3 || p[5] > t) {           // pojedyncza kropka
-        ctx.beginPath(); ctx.arc(p[0] * s, p[1] * s, w0 / 2, 0, 7); ctx.fill(); continue;
-      }
-      if (sl.q) {                                  // grubość z nacisku rysika
-        for (let i = 3; i < p.length && p[i + 2] <= t; i += 3) {
-          ctx.lineWidth = w0 * (0.45 + sl.q[i / 3] / 9 * 0.9);
-          ctx.beginPath(); ctx.moveTo(p[i - 3] * s, p[i - 2] * s); ctx.lineTo(p[i] * s, p[i + 1] * s); ctx.stroke();
-        }
-        continue;
-      }
-      ctx.lineWidth = w0;
-      ctx.beginPath(); ctx.moveTo(p[0] * s, p[1] * s);
-      for (let i = 3; i < p.length && p[i + 2] <= t; i += 3) ctx.lineTo(p[i] * s, p[i + 1] * s);
-      ctx.stroke();
+      let n = p.length / 3;
+      if (t !== Infinity) { let i = 0; while (i < n && p[3 * i + 2] <= t) i++; n = i; }
+      kawalek(ctx, sl, 1, n, s, opcje, true);
     }
     ctx.restore();
+  };
+
+  /* pisanie na żywo: dorysowuje tylko nowe punkty kreski, bez przerysowania kartki */
+  const narysowane = new WeakMap();
+  QM.dorysuj = (strona, sl, opcje) => {
+    const n = sl.p.length / 3, od = narysowane.get(sl) || 0;
+    if (n === od) return;
+    const ctx = strona.ctx;
+    ctx.save();
+    if (opcje && opcje.alfa != null) ctx.globalAlpha = opcje.alfa;
+    if (od === 0) kawalek(ctx, sl, 0, 1, strona.s, opcje || {}, false);
+    kawalek(ctx, sl, Math.max(1, od), n, strona.s, opcje || {}, false);
+    ctx.restore();
+    narysowane.set(sl, n);
+  };
+  QM.domknij = (strona, sl, opcje) => {   // ostatni kawałek kreski po podniesieniu pióra
+    const n = sl.p.length / 3; if (n < 2) return;
+    const ctx = strona.ctx; ctx.save();
+    const w0 = ustaw(ctx, sl, strona.s, opcje || {});
+    ctx.lineWidth = grub(sl, w0, n - 1); ctx.beginPath(); ogon(ctx, sl.p, n, strona.s); ctx.stroke(); ctx.restore();
   };
 
   /* ostatni narysowany punkt do chwili t – do „wskaźnika pióra” */
@@ -102,13 +150,13 @@
 
   /* ---------- pióro: zbiera ślady z myszy, palca albo rysika ---------- */
   QM.pioro = (strona, cfg) => {
-    // cfg: { aktywne(), czas(), kolor(), grubosc(), tylkoRysik(), gotowy(slad), rysujNaBiezaco(slad) }
+    // cfg: { aktywne(), czas(), kolor(), grubosc(), tylkoRysik(), gotowy(slad), rysujNaBiezaco(slad), opcjeRysowania() }
     let sl = null, id = null;
     const c = strona.c;
     const dodaj = e => {
       const [x, y] = strona.punkt(e);
       const p = sl.p;
-      if (p.length && Math.abs(p[p.length - 3] - x) + Math.abs(p[p.length - 2] - y) < 2) return;
+      if (p.length && Math.abs(p[p.length - 3] - x) + Math.abs(p[p.length - 2] - y) < 1) return;
       p.push(x, y, Math.round(cfg.czas()));
       if (sl.q) sl.q.push(Math.max(1, Math.min(9, Math.round((e.pressure || 0.5) * 9))));
     };
@@ -117,7 +165,8 @@
       if (!cfg.aktywne()) { cfg.nieaktywne && cfg.nieaktywne(); return; }
       if (e.pointerType === 'pen') cfg.wykrytoRysik && cfg.wykrytoRysik();
       e.preventDefault();
-      c.setPointerCapture(e.pointerId); id = e.pointerId;
+      try { c.setPointerCapture(e.pointerId); } catch (err) {}
+      id = e.pointerId;
       sl = { k: cfg.kolor(), p: [] };
       const g = cfg.grubosc ? cfg.grubosc() : 3.4; if (g !== 3.4) sl.w = g;
       if (e.pointerType === 'pen' && e.pressure > 0) sl.q = [];
@@ -131,7 +180,9 @@
     });
     const koniec = e => {
       if (!sl || e.pointerId !== id) return;
+      if (e.type === 'pointerup') dodaj(e);
       const gotowy = sl; sl = null; id = null;
+      cfg.rysujNaBiezaco(gotowy); QM.domknij(strona, gotowy, cfg.opcjeRysowania && cfg.opcjeRysowania());
       cfg.gotowy(gotowy);
     };
     c.addEventListener('pointerup', koniec);
@@ -262,6 +313,38 @@
   QM.usunLokalnie = async id => {
     const d = await db();
     return new Promise(ok => { const tx = d.transaction('nagrania', 'readwrite'); tx.objectStore('nagrania').delete(id); tx.oncomplete = ok; });
+  };
+
+  /* kopie zapasowe: przed każdą zmianą, której nie da się cofnąć ręcznie, i po każdym nagraniu */
+  const KOPII = 15;
+  QM.zapiszKopie = async (id, dane, opis) => {
+    const d = await db();
+    const klucz = 'kopia:' + id + ':' + Date.now();
+    await new Promise((ok, zle) => {
+      const tx = d.transaction('nagrania', 'readwrite'), st = tx.objectStore('nagrania');
+      st.put({ czas: Date.now(), opis, dane: JSON.parse(JSON.stringify(dane)) }, klucz);
+      const r = st.getAllKeys();
+      r.onsuccess = () => {
+        const moje = r.result.filter(k => String(k).startsWith('kopia:' + id + ':')).sort();
+        moje.slice(0, Math.max(0, moje.length - KOPII)).forEach(k => st.delete(k));
+      };
+      tx.oncomplete = ok; tx.onerror = () => zle(tx.error);
+    });
+  };
+  QM.kopie = async id => {
+    try {
+      const d = await db();
+      return await new Promise(ok => {
+        const st = d.transaction('nagrania').objectStore('nagrania'), r = st.getAllKeys(), wynik = [];
+        r.onsuccess = () => {
+          const moje = r.result.filter(k => String(k).startsWith('kopia:' + id + ':')).sort().reverse();
+          if (!moje.length) return ok([]);
+          let n = 0;
+          moje.forEach((k, i) => { const g = st.get(k); g.onsuccess = () => { wynik[i] = Object.assign({ klucz: k }, g.result); if (++n === moje.length) ok(wynik); }; });
+        };
+        r.onerror = () => ok([]);
+      });
+    } catch (e) { return []; }
   };
 
   QM.wczytajPlik = async id => {

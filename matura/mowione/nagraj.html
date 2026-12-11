@@ -14,7 +14,7 @@
     <div class="zrodlo" id="zrodlo"></div>
     <div class="tresc" id="tresc"></div>
     <details class="sekcja"><summary>Jak nagrywać</summary>
-      <p class="mut">Każdy krok nagrywa się osobno: naciśnij „Nagraj krok”, pisz na kartce i mów, a na koniec naciśnij „Zakończ krok”. Kartka zachowuje wszystko, co powstało we wcześniejszych krokach. Nagranie kroku można powtórzyć dowolnie wiele razy; zastępuje ono wtedy poprzednie.</p>
+      <p class="mut">Każdy krok nagrywa się osobno: naciśnij „Nagraj krok”, pisz na kartce i mów, a na koniec naciśnij „Zakończ krok”. Kartka zachowuje wszystko, co powstało we wcześniejszych krokach. Nagranie kroku można powtórzyć dowolnie wiele razy; poprzednie trafia wtedy do wcześniejszych wersji, skąd można je przywrócić.</p>
       <p class="mut">Pole „Zapis” to wzory, które uczeń zobaczy jako tekst w gotowym rozwiązaniu (LaTeX, jedna linijka na wiersz). Pole „Co mówisz” jest planem wypowiedzi i zarazem napisami dla ucznia; nie trzeba go wypełniać. Odgałęzienie to krótkie nagranie o typowym błędzie w danym kroku: uczeń zobaczy je na żądanie, a pismo z odgałęzienia zniknie po jego zakończeniu.</p>
       <p class="mut">Wszystko zapisuje się na tym urządzeniu. Aby udostępnić nagranie uczniom, pobierz plik i prześlij go w projekcie; trafi do katalogu <code>matura/mowione/dane/</code>.</p>
     </details>
@@ -57,12 +57,17 @@
         <div class="przyciski">
           <label class="btn sec" style="display:inline-flex;align-items:center">Wczytaj plik<input type="file" id="plik" accept=".json,application/json" hidden></label>
           <button class="btn sec" id="wysokosc">Wysokość kartki</button>
-          <button class="btn sec" id="odNowa">Zacznij od nowa</button>
+          <button class="btn sec" id="wersje">Wcześniejsze wersje</button>
+        </div>
+        <div class="przyciski sekcja">
+          <button class="chip" id="usunK">Usuń bieżący krok</button>
+          <button class="chip" id="odNowa">Zacznij od nowa</button>
         </div>
       </section>
     </div>
   </div>
 </main>
+<dialog class="okno" id="okno"></dialog>
 <footer class="stopka">© 2026 QUOZ · MSt</footer>
 
 <script src="../../vendor/katex/katex.min.js"></script>
@@ -97,15 +102,29 @@
   const S = { k: 0, cel: 'krok', kolor: 0, grubosc: 3.4, rec: null, uzbrojone: null };
 
   /* ---------- zapis na urządzeniu ---------- */
-  let zt;
+  let zt, oczekuje = false;
   const zapisz = () => {
     $('stanZapisu').textContent = 'Zapisywanie…';
-    clearTimeout(zt);
+    clearTimeout(zt); oczekuje = true;
     zt = setTimeout(async () => {
-      try { await QM.zapiszLokalnie(ID, D); $('stanZapisu').textContent = 'Zapisano na tym urządzeniu.'; }
+      try { await QM.zapiszLokalnie(ID, D); oczekuje = false; $('stanZapisu').textContent = 'Zapisano na tym urządzeniu.'; }
       catch (e) { $('stanZapisu').textContent = 'Nie udało się zapisać na urządzeniu. Pobierz plik, aby nie stracić nagrania.'; }
     }, 400);
   };
+  const kopia = opis => QM.zapiszKopie(ID, D, opis).catch(() => {});
+  // ostrzeżenie przed odświeżeniem albo zamknięciem strony w trakcie nagrania lub zapisu
+  addEventListener('beforeunload', e => { if (S.rec || oczekuje) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* okno potwierdzenia: przycisk bezpieczny po lewej, działanie po prawej */
+  function potwierdz(tekst, dzialanie) {
+    return new Promise(ok => {
+      const d = $('okno');
+      d.innerHTML = '<p>' + tekst + '</p><div class="przyciski"><button class="btn sec" value="nie" autofocus>Anuluj</button><button class="btn usun" value="tak">' + dzialanie + '</button></div>';
+      d.querySelectorAll('button').forEach(b => b.onclick = () => { d.close(); ok(b.value === 'tak'); });
+      d.oncancel = () => ok(false);
+      d.showModal();
+    });
+  }
 
   /* ---------- kartka ---------- */
   const nagrBiez = () => S.cel === 'krok' ? D.kroki[S.k].nagranie : (D.kroki[S.k].odgalezienie || {}).nagranie;
@@ -131,8 +150,8 @@
     grubosc: () => S.grubosc,
     tylkoRysik: () => $('rysik').checked,
     wykrytoRysik: () => { if (!$('rysik').checked && !S.rysikZnany) { S.rysikZnany = true; $('rysik').checked = true; kom('Wykryto rysik. Dotyk dłoni nie będzie już zostawiał śladów.'); } },
-    rysujNaBiezaco: sl => rysuj(sl),
-    gotowy: sl => { S.rec.slady.push(sl); $('cofnij').disabled = false; rysuj(); },
+    rysujNaBiezaco: sl => QM.dorysuj(strona, sl),
+    gotowy: sl => { S.rec.slady.push(sl); $('cofnij').disabled = false; },
   });
 
   /* ---------- narzędzia pisania ---------- */
@@ -228,7 +247,7 @@
     $('odsluchaj').disabled = false; $('cofnij').disabled = true; $('znacznik').hidden = true;
     blokujPola(false);
     kom('Nagrano ' + mmss(czas) + (audio ? ' z głosem.' : ' bez głosu.') + ' Możesz odsłuchać albo przejść do następnego kroku.');
-    zapisz(); pokazZakladki(); rysuj();
+    zapisz(); kopia('po nagraniu ' + (S.cel === 'krok' ? 'kroku ' : 'odgałęzienia do kroku ') + (S.k + 1)); pokazZakladki(); rysuj();
   }
   const tekstNagraj = () => {
     const ma = QM.maNagranie(nagrBiez());
@@ -237,12 +256,10 @@
   };
   $('nagraj').onclick = async () => {
     if (S.rec) return stop();
-    if (QM.maNagranie(nagrBiez()) && S.uzbrojone !== 'nagraj') {
-      S.uzbrojone = 'nagraj'; setTimeout(() => { if (S.uzbrojone === 'nagraj') S.uzbrojone = null; }, 5000);
-      kom('Nowe nagranie zastąpi obecne. Naciśnij przycisk jeszcze raz, aby zacząć.');
-      return;
+    if (QM.maNagranie(nagrBiez())) {
+      if (!await potwierdz('Nowe nagranie zastąpi obecne nagranie ' + (S.cel === 'krok' ? 'kroku ' + (S.k + 1) : 'odgałęzienia') + '. Obecne trafi do wcześniejszych wersji.', 'Nagraj ponownie')) return;
+      await kopia('przed ponownym nagraniem kroku ' + (S.k + 1));
     }
-    S.uzbrojone = null;
     start();
   };
   $('odsluchaj').onclick = async () => {
@@ -282,7 +299,7 @@
       (S.cel === 'odg' ? '<div class="sekcja"><label class="pole">Tytuł odgałęzienia (uczeń zobaczy go na przycisku)<input id="fOT" placeholder="Na przykład: Obie wartości w odpowiedzi"></label>' +
         '<label class="pole">Co mówisz w odgałęzieniu (nieobowiązkowo)<textarea id="fON" rows="3"></textarea></label>' +
         (o ? '<button class="chip" id="usunO">Usuń odgałęzienie</button>' : '') + '</div>' : '') +
-      '<div class="przyciski"><button class="chip" id="usunK">Usuń krok</button></div>';
+      '';
     $('fPyt').value = k.pytanie || '';
     $('fZap').value = (k.zapis || []).join('\n');
     $('fNap').value = k.napis || '';
@@ -298,17 +315,56 @@
     }
     $('celK').onclick = () => { if (S.rec) return; odtw.stop(); S.cel = 'krok'; pokazWszystko(); };
     $('celO').onclick = () => { if (S.rec) return; odtw.stop(); S.cel = 'odg'; pokazWszystko(); };
-    if ($('usunO')) $('usunO').onclick = () => {
-      if (S.uzbrojone !== 'usunO') { S.uzbrojone = 'usunO'; kom('Naciśnij jeszcze raz, aby usunąć odgałęzienie razem z nagraniem.'); return; }
-      S.uzbrojone = null; k.odgalezienie = null; S.cel = 'krok'; zapisz(); pokazWszystko(); kom('Usunięto odgałęzienie.');
-    };
-    $('usunK').onclick = () => {
-      if (D.kroki.length < 2) { kom('Rozwiązanie musi mieć co najmniej jeden krok.'); return; }
-      if (S.uzbrojone !== 'usunK') { S.uzbrojone = 'usunK'; kom('Naciśnij jeszcze raz, aby usunąć krok ' + (S.k + 1) + ' razem z nagraniem.'); return; }
-      S.uzbrojone = null; D.kroki.splice(S.k, 1); S.k = Math.max(0, S.k - 1); S.cel = 'krok'; zapisz(); pokazWszystko(); kom('Usunięto krok.');
+    if ($('usunO')) $('usunO').onclick = async () => {
+      if (!await potwierdz('Usunąć odgałęzienie do kroku ' + (S.k + 1) + ' razem z nagraniem? Można je potem przywrócić z wcześniejszych wersji.', 'Usuń odgałęzienie')) return;
+      await kopia('przed usunięciem odgałęzienia do kroku ' + (S.k + 1));
+      k.odgalezienie = null; S.cel = 'krok'; zapisz(); pokazWszystko(); kom('Usunięto odgałęzienie. Cofniesz to we „Wcześniejszych wersjach”.');
     };
   }
-  function blokujPola(b) { document.querySelectorAll('#pola textarea, #pola input, #pola button, #zakladki button, #pobierz, #plik, #odNowa, #wysokosc').forEach(x => x.disabled = b); }
+  function blokujPola(b) { document.querySelectorAll('#pola textarea, #pola input, #pola button, #zakladki button, #pobierz, #plik, #odNowa, #wysokosc, #wersje, #usunK').forEach(x => x.disabled = b); }
+  $('usunK').onclick = async () => {
+    if (D.kroki.length < 2) { kom('Rozwiązanie musi mieć co najmniej jeden krok.'); return; }
+    if (!await potwierdz('Usunąć krok ' + (S.k + 1) + ' razem z jego nagraniem i odgałęzieniem? Można go potem przywrócić z wcześniejszych wersji.', 'Usuń krok ' + (S.k + 1))) return;
+    await kopia('przed usunięciem kroku ' + (S.k + 1));
+    D.kroki.splice(S.k, 1); S.k = Math.max(0, S.k - 1); S.cel = 'krok'; zapisz(); pokazWszystko(); kom('Usunięto krok. Cofniesz to we „Wcześniejszych wersjach”.');
+  };
+
+  /* wcześniejsze wersje i kroki z wzorca zadania */
+  $('wersje').onclick = async () => {
+    const lista = await QM.kopie(ID);
+    const d = $('okno');
+    const fmt = t => new Date(t).toLocaleString('pl-PL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const opisD = x => x.dane.kroki.length + ' kroków, z nagraniem: ' + x.dane.kroki.filter(k => QM.maNagranie(k.nagranie)).length;
+    d.innerHTML = '<h2>Wcześniejsze wersje</h2>' +
+      '<p class="mut">Kopia powstaje po każdym nagraniu i przed każdym usunięciem lub zastąpieniem. Przywrócenie wersji też najpierw zapisuje kopię obecnego stanu.</p>' +
+      (lista.length ? '<ul class="wersje">' + lista.map((x, i) => '<li><span>' + fmt(x.czas) + '<small>' + QM.esc(x.opis) + ' · ' + opisD(x) + '</small></span><button class="chip" data-i="' + i + '">Przywróć</button></li>').join('') + '</ul>'
+        : '<p>Nie ma jeszcze żadnych kopii.</p>') +
+      '<p class="mut">Jeśli brakuje kroków, które były we wzorcu zadania, możesz je dodać z powrotem: wrócą pytanie, zapis i plan wypowiedzi, bez nagrania.</p>' +
+      '<div class="przyciski"><button class="btn sec" id="wzorzec">Dodaj brakujące kroki z wzorca</button><button class="btn" id="zamknij">Zamknij</button></div>';
+    d.querySelectorAll('[data-i]').forEach(b => b.onclick = async () => {
+      const x = lista[+b.dataset.i];
+      await kopia('przed przywróceniem wersji z ' + fmt(x.czas));
+      D = x.dane; strona.ustawWysokosc(D.strona.h); S.k = 0; S.cel = 'krok'; zapisz(); d.close(); pokazWszystko(); kom('Przywrócono wersję z ' + fmt(x.czas) + '.');
+    });
+    $('wzorzec').onclick = async () => {
+      const wz = await QM.wczytajPlik(ID);
+      const klucz = k => (k.zapis || []).join('|');
+      const uzyte = new Set(), nowe = [];
+      let dodane = 0;
+      for (const w of wz.kroki) {
+        const i = D.kroki.findIndex((k, j) => !uzyte.has(j) && (klucz(k) === klucz(w) || (k.pytanie && k.pytanie === w.pytanie)));
+        if (i >= 0) { uzyte.add(i); nowe.push(D.kroki[i]); }
+        else { dodane++; nowe.push({ pytanie: w.pytanie, zapis: w.zapis, napis: w.napis, nagranie: pusty(), odgalezienie: w.odgalezienie ? { tytul: w.odgalezienie.tytul, napis: w.odgalezienie.napis, nagranie: pusty() } : null }); }
+      }
+      D.kroki.forEach((k, j) => { if (!uzyte.has(j)) nowe.push(k); });
+      if (!dodane) { kom('Wszystkie kroki z wzorca są na miejscu.'); d.close(); return; }
+      await kopia('przed dodaniem kroków z wzorca');
+      D.kroki = nowe; S.k = 0; S.cel = 'krok'; zapisz(); d.close(); pokazWszystko();
+      kom('Dodano kroki z wzorca: ' + dodane + '. Trzeba je nagrać.');
+    };
+    $('zamknij').onclick = () => d.close();
+    d.showModal();
+  };
   function pokazWszystko() {
     pokazZakladki(); pokazPola();
     $('nagraj').textContent = tekstNagraj();
@@ -330,14 +386,15 @@
     try {
       const d = JSON.parse(await f.text());
       if (d.format !== 'qm-mowione/1' || !Array.isArray(d.kroki)) throw new Error();
-      if (d.id !== ID) { kom('Ten plik dotyczy zadania ' + d.id + ', a nie ' + ID + '.'); return; }
+      if (d.id !== ID) { kom('Ten plik dotyczy innego zadania (' + d.id + ').'); return; }
+      await kopia('przed wczytaniem pliku ' + f.name);
       D = d; strona.ustawWysokosc(D.strona.h); S.k = 0; S.cel = 'krok'; zapisz(); pokazWszystko(); kom('Wczytano plik ' + f.name + '.');
     } catch (err) { kom('To nie jest plik rozwiązania mówionego.'); }
     e.target.value = '';
   };
   $('odNowa').onclick = async () => {
-    if (S.uzbrojone !== 'odNowa') { S.uzbrojone = 'odNowa'; kom('Naciśnij jeszcze raz, aby usunąć wszystkie nagrania z tego urządzenia i zacząć od szkieletu zadania.'); return; }
-    S.uzbrojone = null;
+    if (!await potwierdz('Zacząć od nowa? Wszystkie kroki wrócą do wzorca zadania, bez nagrań. Obecny stan trafi do wcześniejszych wersji.', 'Zacznij od nowa')) return;
+    await kopia('przed rozpoczęciem od nowa');
     D = await szkielet(); strona.ustawWysokosc(D.strona.h); S.k = 0; S.cel = 'krok'; zapisz(); pokazWszystko(); kom('Zaczynamy od nowa.');
   };
 

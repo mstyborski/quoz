@@ -104,8 +104,9 @@
   QM.pioro(strona, {
     aktywne: () => stan.tryb === 'kroki' && stan.faza === 'pytanie' && odtw.stan === 'stop',
     czas: () => 0, kolor: () => 0,
-    rysujNaBiezaco: sl => { narysujStan(); QM.rysuj(strona, [sl], Infinity, { kolor: QM.UCZEN }); },
-    gotowy: sl => { (stan.notatki[stan.k] = stan.notatki[stan.k] || []).push(sl); narysujStan(); pokazKrok(); },
+    rysujNaBiezaco: sl => QM.dorysuj(strona, sl, { kolor: QM.UCZEN }),
+    opcjeRysowania: () => ({ kolor: QM.UCZEN }),
+    gotowy: sl => { const pierwsza = !(stan.notatki[stan.k] || []).length; (stan.notatki[stan.k] = stan.notatki[stan.k] || []).push(sl); if (pierwsza) pokazKrok(); },
   });
 
   /* napisy i postęp */
