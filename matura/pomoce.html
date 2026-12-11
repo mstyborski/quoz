@@ -132,6 +132,18 @@ body.emb footer{display:none}
 .rzlab{font-weight:700;color:var(--c)} .rzm{overflow-x:auto}
 .rzchk{margin-top:10px} .rzchk summary{cursor:pointer;color:var(--acc);font-weight:700;min-height:32px}
 .rztab{overflow-x:auto} .rztab table{border-collapse:collapse;font-variant-numeric:tabular-nums} .rztab th,.rztab td{border:1px solid var(--line);padding:4px 8px;text-align:center} .rztab th{text-align:left;font-weight:600;white-space:nowrap;background:var(--acc2)}
+/* dwie kostki: tablica zdarzeń */
+.kkg{display:grid;grid-template-columns:30px repeat(6,minmax(0,1fr)) 30px;gap:4px;max-width:440px;margin:6px auto 0;align-items:center}
+.kk0{font-size:.75em;color:var(--mut);text-align:center}
+.kkh{display:flex;justify-content:center} .kkd{width:26px;height:26px;display:block} .kkd rect{fill:var(--card);stroke:var(--acc);stroke-width:1.6} .kkd circle{fill:var(--acc)}
+.kkc{aspect-ratio:1;min-height:34px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:.74em;font-variant-numeric:tabular-nums;letter-spacing:-.02em;transition:background .25s,color .25s,opacity .25s}
+.kkc.big{font-size:1em;font-weight:600} .kkc.out{color:var(--mut);opacity:.7}
+.kkc.in{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700;opacity:1}
+.kkn{text-align:center;font-weight:700;color:var(--acc)}
+.kkg .hid{visibility:hidden}
+.kkg .nw{animation:kkfade .45s ease-out backwards;animation-delay:var(--d)} @keyframes kkfade{from{opacity:0;transform:translateX(-8px)}}
+.kkc.lit{animation:kklit .45s ease-out backwards;animation-delay:var(--d)} @keyframes kklit{from{background:var(--card);color:var(--ink);transform:scale(.75)}}
+.kkl{overflow-x:auto} .kk .kbt .btn:disabled{opacity:.4}
 </style></head>
 <body>
 <header id="tabs"></header>
@@ -150,7 +162,7 @@ const GROUPS=[['Funkcje',[['kartezjusz','Układ współrzędnych'],['liniowa','F
  ['Liczby i wielomiany',[['przedzialy','Przedziały na osi liczbowej'],['reszty','Reszty z dzielenia i przypadki'],['newton','Dwumian Newtona'],['horner','Schemat Hornera'],['bezout','Twierdzenie Bézouta']]],
  ['Ciągi i pochodne',[['ciagi','Ciąg arytmetyczny i geometryczny'],['granica','Granica funkcji'],['pochodna','Pochodna']]],
  ['Geometria',[['okrag','Równanie okręgu'],['okregi','Położenie dwóch okręgów'],['symetrie','Symetria osiowa i środkowa'],['bryly','Bryły: objętości i pola'],['przekroje','Z bryły na płaszczyznę'],['cavalieri','Zasada Cavalieriego']]],
- ['Prawdopodobieństwo',[['pascal','Trójkąt Pascala'],['kombi','Schematy kombinatoryczne'],['prawd','Prawdopodobieństwo klasyczne'],['calk','Prawdopodobieństwo całkowite'],['bernoulli','Schemat Bernoulliego'],['oczek','Wartość oczekiwana'],['srednie','Średnie']]],
+ ['Prawdopodobieństwo',[['pascal','Trójkąt Pascala'],['kombi','Schematy kombinatoryczne'],['prawd','Prawdopodobieństwo klasyczne'],['kostki','Dwie kostki: tablica zdarzeń'],['calk','Prawdopodobieństwo całkowite'],['bernoulli','Schemat Bernoulliego'],['oczek','Wartość oczekiwana'],['srednie','Średnie']]],
  ['Dla dociekliwych',[['fraktale','Fraktale'],['buffon','Liczba π losowo'],['kulen','Kule w wyższych wymiarach']]]];
 const TOOLS=[].concat(...GROUPS.map(g=>g[1]));
 let timers=[];const clearT=()=>{timers.forEach(t=>{clearInterval(t);cancelAnimationFrame(t)});timers=[]};
@@ -1461,8 +1473,97 @@ function tReszty(){const S=RZ;
  document.querySelectorAll('#rzx [data-x]').forEach(b=>b.onclick=()=>{S.ex=b.dataset.x;S.show=1;proof()});
  grid();proof()}
 
+// =================== DWIE KOSTKI: TABLICA ZDARZEŃ ===================
+// Ω budowane etapami (pierwsza kostka, druga kostka, wiersz po wierszu), potem zapalają się pola zdarzenia A i liczymy |A| wierszami.
+const KS={f:'s',rel:'=',k:7,pk:12,px:'sp',ox:'d',c:'',st:-1};
+const KKX={pp:['obie liczby parzyste','na obu kostkach wypadła liczba parzysta','a,\\,b\\ \\text{parzyste}',(a,b)=>a%2===0&&b%2===0,'Na każdej kostce są 3 wyniki parzyste, więc z reguły mnożenia \\(|A|=3\\cdot 3=9\\). Pola tworzą kratkę w wierszach i kolumnach 2, 4, 6.'],
+ nn:['obie nieparzyste','na obu kostkach wypadła liczba nieparzysta','a,\\,b\\ \\text{nieparzyste}',(a,b)=>a%2===1&&b%2===1,'Na każdej kostce są 3 wyniki nieparzyste, więc \\(|A|=3\\cdot 3=9\\). Pola leżą w wierszach i kolumnach 1, 3, 5.'],
+ sp:['suma parzysta','suma oczek jest parzysta','2\\mid a+b',(a,b)=>(a+b)%2===0,'Suma jest parzysta, gdy obie liczby mają tę samą parzystość: \\(3\\cdot 3+3\\cdot 3=18\\). Pola układają się jak jeden kolor szachownicy.'],
+ sn:['suma nieparzysta','suma oczek jest nieparzysta','2\\nmid a+b',(a,b)=>(a+b)%2===1,'Suma jest nieparzysta, gdy jedna liczba jest parzysta, a druga nieparzysta: \\(3\\cdot 3+3\\cdot 3=18\\). To zdarzenie przeciwne do „suma parzysta”, więc pola to drugi kolor szachownicy.'],
+ ip:['iloczyn parzysty','iloczyn oczek jest parzysty','2\\mid a\\cdot b',(a,b)=>a*b%2===0,'Iloczyn jest parzysty, gdy co najmniej jedna liczba jest parzysta. Najprościej przez zdarzenie przeciwne: obie liczby nieparzyste to 9 pól, więc \\(|A|=36-9=27\\).'],
+ in:['iloczyn nieparzysty','iloczyn oczek jest nieparzysty','2\\nmid a\\cdot b',(a,b)=>a*b%2===1,'Iloczyn jest nieparzysty tylko wtedy, gdy obie liczby są nieparzyste: \\(|A|=3\\cdot 3=9\\). Wystarczy jedna liczba parzysta, by iloczyn był parzysty.']};
+const KKO={d:['dublet','na obu kostkach wypadła ta sama liczba','a=b',(a,b)=>a===b,'Dublety leżą na przekątnej tablicy: 6 pól.'],
+ g:['pierwsza większa','na pierwszej kostce wypadło więcej oczek niż na drugiej','a>b',(a,b)=>a>b,'Pola leżą pod przekątną. Poza przekątną jest \\(36-6=30\\) pól, a symetria tablicy dzieli je po połowie: \\(|A|=15\\).'],
+ r:['różnica 1','liczby oczek różnią się o 1','|a-b|=1',(a,b)=>Math.abs(a-b)===1,'Pola leżą na dwóch liniach tuż obok przekątnej: \\(5+5=10\\).'],
+ 6:['co najmniej jedna szóstka','wypadła co najmniej jedna szóstka','a=6\\ \\text{lub}\\ b=6',(a,b)=>a===6||b===6,'To ostatni wiersz i ostatnia kolumna: \\(6+6-1=11\\), bo pole \\((6,6)\\) liczymy raz. Przez zdarzenie przeciwne: brak szóstki to \\(5\\cdot 5=25\\) pól, więc \\(|A|=36-25=11\\).']};
+const KKR={'=':(v,k)=>v===k,'<':(v,k)=>v<k,'>':(v,k)=>v>k,'≤':(v,k)=>v<=k,'≥':(v,k)=>v>=k,'|':(v,k)=>v%k===0};
+function kkEv(S){const tx={'=':'=','<':'<','>':'>','≤':'\\le','≥':'\\ge'};
+ if(S.f==='s'){const k=S.k,w={'=':'jest równa','<':'jest mniejsza niż','>':'jest większa niż','≤':'wynosi co najwyżej','≥':'wynosi co najmniej'}[S.rel];return{f:(a,b)=>KKR[S.rel](a+b,k),tx:`a+b${tx[S.rel]}${k}`,w:`suma oczek ${w} ${k}`}}
+ if(S.f==='p'){const k=S.pk;if(S.rel==='|')return{f:(a,b)=>a*b%k===0,tx:`${k}\\mid a\\cdot b`,w:`iloczyn oczek dzieli się przez ${k}`};
+  const w={'=':'jest równy','<':'jest mniejszy niż','>':'jest większy niż','≤':'wynosi co najwyżej','≥':'wynosi co najmniej'}[S.rel];return{f:(a,b)=>KKR[S.rel](a*b,k),tx:`a\\cdot b${tx[S.rel]}${k}`,w:`iloczyn oczek ${w} ${k}`}}
+ const o=S.f==='x'?KKX[S.px]:KKO[S.ox];return{f:o[3],tx:o[2],w:o[1],n:o[4]}}
+function kkDie(n){const P={1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[3,1],[1,3],[3,3]],5:[[1,1],[3,1],[2,2],[1,3],[3,3]],6:[[1,1],[1,2],[1,3],[3,1],[3,2],[3,3]]};
+ return `<svg class="kkd" viewBox="0 0 24 24" role="img" aria-label="${n}"><rect x="1.5" y="1.5" width="21" height="21" rx="5"/>${P[n].map(([x,y])=>`<circle cx="${x*6}" cy="${y*6}" r="2.1"/>`).join('')}</svg>`}
+function tKostki(){const S=KS,N=9;
+ M.innerHTML=`<div class="card"><h1>Dwie kostki: tablica zdarzeń</h1><div class="fx" style="margin:4px 0">${KX('P(A)=\\dfrac{|A|}{|\\Omega|}')}</div><p class="mut" style="margin:4px 0 0">Rzucamy dwa razy kostką albo raz dwiema kostkami. Wynikiem jest para \\((a,b)\\): \\(a\\) to liczba oczek na pierwszej kostce, \\(b\\) na drugiej. Wszystkie wyniki ułożone w tablicę \\(6\\times 6\\) tworzą zbiór \\(\\Omega\\). Gdy zadanie opisuje zdarzenie słowami, zaznaczmy najpierw jego pola w tablicy, a dopiero potem liczmy.</p></div>
+ <div class="lay kk"><div class="card"><div id="kkev"></div><div id="kkg"></div><div class="kbt"><button class="btn sec" id="kkb">‹ Wstecz</button><button class="btn" id="kkf">Dalej ›</button><button class="btn sec" id="kkp">▶ Od początku</button></div><p class="mut" id="kks" style="margin:6px 0 0;text-align:center"></p></div>
+ <div class="card"><div id="kki"></div></div></div>
+ <div class="card"><h2>Jak z tego korzystać w zadaniu</h2><ul class="props">
+  <li><b>Najpierw \\(\\Omega\\), potem \\(A\\).</b> Tablicę można naszkicować na brudnopisie. W rozwiązaniu zapisujemy \\(|\\Omega|=36\\), wypisujemy elementy \\(A\\) albo opisujemy, jak je policzyliśmy, i podajemy prawdopodobieństwo.</li>
+  <li><b>Kolejność ma znaczenie.</b> Pary \\((1,2)\\) i \\((2,1)\\) to dwa różne wyniki, bo kostki rozróżniamy. Dlatego suma \\(3\\) ma dwa pola, a dublet \\((1,1)\\) tylko jedno.</li>
+  <li><b>Szukajmy kształtu.</b> Stała suma to ukośna linia, dublety leżą na przekątnej, „co najmniej jedna szóstka” to ostatni wiersz i ostatnia kolumna, a parzystość układa się w szachownicę.</li>
+  <li><b>Gdy pól jest dużo, liczmy zdarzenie przeciwne.</b> \\(P(A)=1-P(A')\\), a \\(|A'|=36-|A|\\).</li></ul></div>`;
+ const gcd=(a,b)=>b?gcd(b,a%b):a;
+ function ctls(){const s=S.f==='s',p=S.f==='p';
+  const fam=[['s','suma'],['p','iloczyn'],['x','parzystość'],['o','inne']].map(([f,t])=>`<button class="chip${S.f===f?' on':''}" data-f="${f}" aria-pressed="${S.f===f}">${t}</button>`).join('');
+  let h=`<p style="margin:0 0 4px"><b>Zdarzenie A:</b></p><div class="chips" id="kkf1">${fam}</div>`;
+  if(s||p){const rl=[['=','='],['<','<'],['>','>'],['≤','≤'],['≥','≥']].concat(p?[['|','']]:[]);
+   h+=`<div class="chips" id="kkr">${rl.map(([r,t])=>`<button class="chip${S.rel===r?' on':''}" data-r="${r}" aria-pressed="${S.rel===r}">${r==='|'?'k dzieli a · b':(s?'a + b ':'a · b ')+t+' k'}</button>`).join('')}</div>`;
+   h+=s?ctl('k','k',2,12,1,S.k,'ca'):S.rel==='|'?ctl('pk','k',2,6,1,S.pk,'ca'):ctl('pk','k',1,36,1,S.pk,'ca')}
+  else{const L=S.f==='x'?KKX:KKO,cur=S.f==='x'?S.px:S.ox;h+=`<div class="chips" id="kkx">${Object.entries(L).map(([id,o])=>`<button class="chip${id===cur?' on':''}" data-x="${id}" aria-pressed="${id===cur}">${o[0]}</button>`).join('')}</div>`}
+  const c=S.c||(s?'s':p?'p':'a');
+  h+=`<div class="chips" id="kkc" style="align-items:center"><span class="mut">W polach:</span>${[['a','para'],['s','suma'],['p','iloczyn']].map(([m,t])=>`<button class="chip${c===m?' on':''}" data-c="${m}" aria-pressed="${c===m}">${t}</button>`).join('')}</div>`;
+  const el=document.getElementById('kkev');el.innerHTML=h;bindCtl(el,S,()=>evChange(false));
+  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.f=b.dataset.f;S.c='';if(S.f==='s'&&S.rel==='|')S.rel='=';evChange(true)});
+  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.rel=b.dataset.r;if(S.rel==='|'&&S.pk>6)S.pk=2;evChange(true)});
+  el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(S.f==='x')S.px=b.dataset.x;else S.ox=b.dataset.x;evChange(true)});
+  el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.c=b.dataset.c;ctls();draw(0)})}
+ function evChange(re){clearT();if(S.st<8)S.st=N;if(re)ctls();draw(2)}
+ // an: 0 – bez animacji, 1 – nowy wiersz pojawia się, 2 – pola zdarzenia zapalają się po kolei
+ function draw(an){const st=S.st,E=kkEv(S),c=S.c||(S.f==='s'?'s':S.f==='p'?'p':'a'),calm=CALM();
+  const inA=[];for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(E.f(a,b))inA.push([a,b]);
+  const n=inA.length,dl=n?Math.min(70,1100/n):0,rc=[1,2,3,4,5,6].map(a=>inA.filter(x=>x[0]===a).length);
+  let g=`<div class="kkg"><div class="kk0">${KX('a\\backslash b')}</div>`;
+  for(let b=1;b<=6;b++)g+=`<div class="kkh${st>=1?'':' hid'}${an===1&&st===1&&!calm?' nw':''}">${kkDie(b)}</div>`;
+  g+=`<div class="kkn${st>=N?'':' hid'}" title="liczba pól A w wierszu">${KX('|A|')}</div>`;
+  for(let a=1;a<=6;a++){g+=`<div class="kkh">${kkDie(a)}</div>`;
+   for(let b=1;b<=6;b++){const vis=st>=a+1,on=st>=8&&E.f(a,b),i=inA.findIndex(x=>x[0]===a&&x[1]===b);
+    const nw=an===1&&st===a+1&&!calm,lit=on&&an===2&&!calm,t=c==='s'?a+b:c==='p'?a*b:`(${a},${b})`;
+    g+=`<div class="kkc${vis?'':' hid'}${c!=='a'?' big':''}${nw?' nw':''}${on?' in':''}${lit?' lit':''}${st>=8&&!on?' out':''}" style="--d:${nw?(b-1)*70:lit?Math.round(i*dl):0}ms" aria-label="(${a}, ${b})${on?', należy do A':''}">${t}</div>`}
+   g+=`<div class="kkn${st>=N?'':' hid'}">${rc[a-1]}</div>`}
+  g+=`</div><p class="mut" style="text-align:center;margin:6px 0 0">Wiersz to wynik pierwszej kostki \\(a\\), kolumna – drugiej kostki \\(b\\).</p>`;
+  document.getElementById('kkg').innerHTML=g;
+  document.getElementById('kks').textContent=`Krok ${st+1} z ${N+1}`;
+  document.getElementById('kkb').disabled=st<=0;document.getElementById('kkf').disabled=st>=N;
+  // opis kroku i wynik
+  const fr=n===0?'0':n===36?'1':gcd(n,36)>1?`\\dfrac{${n/gcd(n,36)}}{${36/gcd(n,36)}}`:'';
+  let h='';
+  if(st===0)h=`<div class="note"><b>Pierwsza kostka.</b> Wynik pierwszego rzutu oznaczmy literą ${KX('a')}. Może to być każda z liczb ${KX('1,2,\\ldots,6')}: to wiersze tablicy.</div>`;
+  else if(st===1)h=`<div class="note"><b>Druga kostka.</b> Wynik drugiego rzutu oznaczmy literą ${KX('b')}. To też jedna z liczb od ${KX('1')} do ${KX('6')}: to kolumny tablicy.</div>`;
+  else if(st<=7){const r=st-1;h=`<div class="note"><b>Wiersz ${KX('a='+r)}.</b> Gdy na pierwszej kostce wypadło ${r}, na drugiej może wypaść każda z sześciu liczb: ${KX(`(${r},1),(${r},2),\\ldots,(${r},6)`)}.</div>`;
+   if(r===6)h+=`<div class="note">Każdy z sześciu wierszy ma sześć pól, więc ${KX('|\\Omega|=6\\cdot 6=36')}. Wszystkie pary są jednakowo prawdopodobne, dlatego możemy liczyć pola.</div>`}
+  else{h=`<div class="note"><b>Zdarzenie A:</b> ${E.w}. ${st===8?'Zapalają się pola, które mu sprzyjają.':''}</div><div class="fx">${KX(`A=\\{(a,b)\\in\\Omega:\\ ${E.tx}\\}`)}</div>`;
+   if(st>=N){if(n&&n<=12)h+=`<div class="fx kkl">${KX(`A=\\{${inA.map(([a,b])=>`(${a},${b})`).join(',\\,')}\\}`)}</div>`;
+    h+=`<p style="margin:8px 0 2px">Liczymy pola wierszami (prawa kolumna tablicy):</p><div class="fx">${KX(n?`|A|=${rc.join('+')}=${n}`:'|A|=0')}</div>`;
+    h+=`<div class="fx" style="font-size:1.1em">${KX(`P(A)=\\dfrac{|A|}{|\\Omega|}=\\dfrac{${n}}{36}${fr?'='+fr:''}`)}</div>`;
+    let nt=E.n||'';
+    if(S.f==='s'){const sums=[];for(let v=2;v<=12;v++)if(KKR[S.rel](v,S.k))sums.push(v);const cnt=v=>6-Math.abs(7-v);
+     if(S.rel==='=')nt=n?`Pola z sumą ${S.k} leżą na jednej ukośnej linii, od prawego górnego rogu w stronę lewego dolnego. Takich pól jest ${n}; najwięcej, bo sześć, ma suma 7.`:`Suma oczek na dwóch kostkach jest liczbą od 2 do 12, więc tego zdarzenia nie ma w tablicy.`;
+     else if(n&&n<36)nt=`Zdarzenie składa się z ${sums.length===1?'jednej ukośnej linii':'kilku ukośnych linii'} o stałej sumie (${sums.join(', ')}). Można je też liczyć linia po linii: ${KX(`|A|=${sums.map(cnt).join('+')}=${n}`)}.`}
+    if(S.f==='p'&&n&&n<36)nt=(S.rel==='='?`Rozkładamy ${S.pk} na dwa czynniki od 1 do 6. `:'')+`Iloczyn się nie zmienia po zamianie czynników, więc pola leżą symetrycznie względem przekątnej. Para ${KX('(a,b)')} i para ${KX('(b,a)')} to dwa różne wyniki, chyba że ${KX('a=b')}.`;
+    if(nt)h+=`<div class="note">${nt}</div>`;
+    if(n>18&&n<36&&!/przeciwne/.test(nt))h+=`<div class="note">Pól jest więcej niż połowa. Szybciej policzyć zdarzenie przeciwne: ${KX(`|A'|=36-${n}=${36-n}`)}, więc ${KX(`P(A)=1-\\dfrac{${36-n}}{36}`)}.</div>`;
+    if(n===0)h+=`<div class="note">To zdarzenie niemożliwe: ${KX('A=\\varnothing')}, więc ${KX('P(A)=0')}.</div>`;
+    if(n===36)h+=`<div class="note">To zdarzenie pewne: ${KX('A=\\Omega')}, więc ${KX('P(A)=1')}.</div>`}
+   else h+=`<p class="mut">Naciśnij „Dalej”, a policzymy pola.</p>`}
+  document.getElementById('kki').innerHTML=h}
+ function step(d){clearT();const o=S.st;S.st=Math.max(0,Math.min(N,S.st+d));draw(d>0&&S.st!==o?(S.st===8?2:S.st<=7?1:0):0)}
+ function play(){clearT();S.st=0;draw(0);timers.push(setInterval(()=>{if(S.st>=N){clearT();return}S.st++;draw(S.st===8?2:S.st<=7?1:0)},S.st<2?1300:1100))}
+ document.getElementById('kkb').onclick=()=>step(-1);document.getElementById('kkf').onclick=()=>step(1);document.getElementById('kkp').onclick=play;
+ ctls();if(S.st<0&&!CALM())play();else{if(S.st<0)S.st=N;draw(0)}}
+
 // ---------- nawigacja ----------
-const VIEWS={kratka:()=>tKratka('sin'),kratkah:()=>tKratka('h1'),kratkaw:()=>tKratka('e2'),viete:tViete,prawd:tPrawd,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,reszty:tReszty,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,przekroje:tPrzekroje,cavalieri:tCavalieri,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi,fraktale:tFraktale,buffon:tBuffon};
+const VIEWS={kratka:()=>tKratka('sin'),kratkah:()=>tKratka('h1'),kratkaw:()=>tKratka('e2'),viete:tViete,prawd:tPrawd,kostki:tKostki,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,reszty:tReszty,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,przekroje:tPrzekroje,cavalieri:tCavalieri,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi,fraktale:tFraktale,buffon:tBuffon};
 // skróty z ciekawostek: otwierają narzędzie od razu we właściwym trybie
 const ALIAS={cantor:['fraktale','cantor'],koch:['fraktale','koch'],sierpinski:['fraktale','sier'],igla:['buffon','igla'],montecarlo:['buffon','mc']};
 function route(){clearT();onTheme=null;let k=(location.hash||'#pascal').slice(1),md;if(ALIAS[k])[k,md]=ALIAS[k];const v=VIEWS[k]?k:'pascal';
