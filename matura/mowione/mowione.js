@@ -2,7 +2,7 @@
    Wspólne części odtwarzacza (index.html) i narzędzia do nagrywania (nagraj.html).
 
    Format pliku „qm-mowione/1”:
-   { format, id, zastepcze, autor, strona:{w,h}, zadanie:{zrodlo,tresc},
+   { format, id, zastepcze, autor, strona:{w,h}, wygladzanie (0–2, domyślnie 1), zadanie:{zrodlo,tresc},
      kroki:[{ pytanie, zapis:[LaTeX…], napis, nagranie, odgalezienie:{tytul,napis,nagranie}|null }] }
    nagranie = { czas (ms), audio (data URL albo null), slady:[{ k (kolor), w (grubość)?, p:[x,y,t, x,y,t, …], q:[nacisk 1–9]?, u (czas cofnięcia)? }] }
    Współrzędne w jednostkach strony (szerokość 1000), czas w milisekundach od początku nagrania kroku. */
@@ -41,6 +41,12 @@
       canvas.addEventListener('touchstart', stop, { passive: false });
       canvas.addEventListener('touchmove', stop, { passive: false });
       canvas.addEventListener('contextmenu', stop);
+      // warstwa dla kreski, która właśnie powstaje
+      const wa = document.createElement('canvas');
+      wa.className = 'warstwa'; wa.setAttribute('aria-hidden', 'true');
+      canvas.insertAdjacentElement('afterend', wa);
+      this.warstwa = wa;
+      this.wctx = wa.getContext('2d', { desynchronized: true }) || wa.getContext('2d');
       this.ro = new ResizeObserver(() => this.dopasuj()); this.ro.observe(canvas);
       this.narysuj = () => {};
       this.dopasuj();
@@ -54,6 +60,7 @@
       this.c.style.aspectRatio = this.w + ' / ' + this.h;
       const W = Math.round(r.width * dpr), H = Math.round(r.width * this.h / this.w * dpr);
       if (this.c.width !== W || this.c.height !== H) { this.c.width = W; this.c.height = H; }
+      if (this.warstwa.width !== W || this.warstwa.height !== H) { this.warstwa.width = W; this.warstwa.height = H; }
       this.s = W / this.w;
       const kratka = 25 * r.width / this.w;   // kratka 5 mm przy szerokości kartki A4
       this.c.style.backgroundSize = kratka + 'px ' + kratka + 'px';
@@ -66,76 +73,95 @@
     }
   };
 
-  /* Kreska jako krzywa przez środki kolejnych odcinków (wygładzenie bez opóźnienia).
-     Ten sam kształt powstaje przy pisaniu (dorysuj, przyrostowo) i przy odtwarzaniu (rysuj). */
-  const odcinek = (ctx, p, i, s) => {
-    // fragment kreski między środkiem odcinka (i-2,i-1) a środkiem odcinka (i-1,i); i liczone w punktach
-    const ax = i >= 2 ? (p[3 * i - 6] + p[3 * i - 3]) / 2 : p[3 * i - 3], ay = i >= 2 ? (p[3 * i - 5] + p[3 * i - 2]) / 2 : p[3 * i - 2];
-    const bx = (p[3 * i - 3] + p[3 * i]) / 2, by = (p[3 * i - 2] + p[3 * i + 1]) / 2;
-    ctx.moveTo(ax * s, ay * s);
-    ctx.quadraticCurveTo(p[3 * i - 3] * s, p[3 * i - 2] * s, bx * s, by * s);
+  /* Kształt kreski: obrys z biblioteki perfect-freehand (ta sama metoda co w tldraw i Excalidraw).
+     Grubość zależy od nacisku rysika; bez nacisku (mysz, palec, nagranie zastępcze) – od prędkości ruchu.
+     Ten sam kształt powstaje przy pisaniu i przy odtwarzaniu. */
+  const PF = () => window.perfectFreehand && window.perfectFreehand.getStroke;
+  // wygładzanie: 0 – lekkie, 1 – średnie, 2 – mocne; zapisane w pliku nagrania (pole „wygladzanie”), więc odtwarzacz rysuje tak samo
+  const WYG = [{ smoothing: 0.55, streamline: 0.25 }, { smoothing: 0.72, streamline: 0.42 }, { smoothing: 0.86, streamline: 0.58 }];
+  QM.NAZWY_WYG = ['lekkie', 'średnie', 'mocne'];
+  let wyg = 1;
+  QM.ustawWygladzanie = v => { wyg = Math.max(0, Math.min(2, v == null ? 1 : v)); pelne = new WeakMap(); };
+  QM.wygladzanie = () => wyg;
+  const opcjePF = (sl, ostatni) => ({
+    size: (sl.w || 3.4) * (sl.q ? 1.75 : 1.4), thinning: sl.q ? 0.62 : 0.3, smoothing: WYG[wyg].smoothing, streamline: WYG[wyg].streamline,
+    simulatePressure: !sl.q, last: ostatni,
+    start: { cap: true, taper: 0 }, end: { cap: true, taper: 0 },
+  });
+  const punktyPF = (sl, n, dodatkowe) => {
+    const p = sl.p, out = [];
+    for (let i = 0; i < n; i++) out.push([p[3 * i], p[3 * i + 1], sl.q ? sl.q[Math.min(i, sl.q.length - 1)] / 9 : 0.5]);
+    if (dodatkowe) for (const d of dodatkowe) out.push([d[0], d[1], out.length ? out[out.length - 1][2] : 0.5]);
+    return out;
   };
-  const ogon = (ctx, p, n, s) => {   // od środka ostatniego odcinka do ostatniego punktu
-    if (n < 2) return;
-    ctx.moveTo((p[3 * n - 6] + p[3 * n - 3]) / 2 * s, (p[3 * n - 5] + p[3 * n - 2]) / 2 * s);
-    ctx.lineTo(p[3 * n - 3] * s, p[3 * n - 2] * s);
-  };
-  const ustaw = (ctx, sl, s, opcje) => {
-    const kol = opcje.kolor || QM.KOLORY[sl.k] || QM.KOLORY[0];
-    ctx.strokeStyle = kol; ctx.fillStyle = kol; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    return (sl.w || 3.4) * s;
-  };
-  const grub = (sl, w0, i) => sl.q ? w0 * (0.45 + sl.q[Math.min(i, sl.q.length - 1)] / 9 * 0.9) : w0;
-  /* rysuje fragment kreski: punkty od a (włącznie) do b (wyłącznie) */
-  const kawalek = (ctx, sl, a, b, s, opcje, zOgonem) => {
-    const p = sl.p, w0 = ustaw(ctx, sl, s, opcje);
-    if (b <= 0) return;
-    if (b === 1) { ctx.beginPath(); ctx.arc(p[0] * s, p[1] * s, grub(sl, w0, 0) / 2, 0, 7); ctx.fill(); return; }
-    if (sl.q) {
-      for (let i = Math.max(1, a); i < b; i++) { ctx.lineWidth = grub(sl, w0, i); ctx.beginPath(); odcinek(ctx, p, i, s); ctx.stroke(); }
-    } else {
-      ctx.lineWidth = w0; ctx.beginPath();
-      for (let i = Math.max(1, a); i < b; i++) odcinek(ctx, p, i, s);
-      ctx.stroke();
+  const sciezka = obrys => {
+    const pa = new Path2D();
+    const n = obrys.length;
+    if (n < 3) return pa;
+    pa.moveTo(obrys[0][0], obrys[0][1]);
+    for (let i = 1; i < n; i++) {
+      const a = obrys[i], b = obrys[(i + 1) % n];
+      pa.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
     }
-    if (zOgonem) { ctx.lineWidth = grub(sl, w0, b - 1); ctx.beginPath(); ogon(ctx, p, b, s); ctx.stroke(); }
+    pa.closePath();
+    return pa;
+  };
+  let pelne = new WeakMap();   // gotowe obrysy całych kresek (w jednostkach strony)
+  const obrysKreski = (sl, n, ostatni, dodatkowe) => {
+    const caly = n === sl.p.length / 3 && !dodatkowe;
+    if (caly && ostatni) { const c = pelne.get(sl); if (c && c.n === n) return c.pa; }
+    let pa;
+    const g = PF();
+    if (g) pa = sciezka(g(punktyPF(sl, n, dodatkowe), opcjePF(sl, ostatni)));
+    else {                       // awaryjnie, gdyby biblioteka się nie wczytała: zwykła łamana
+      pa = new Path2D(); const p = sl.p; pa.moveTo(p[0], p[1]);
+      for (let i = 1; i < n; i++) pa.lineTo(p[3 * i], p[3 * i + 1]);
+      pa.zwykla = true;
+    }
+    if (caly && ostatni) pelne.set(sl, { n, pa });
+    return pa;
+  };
+  const wypelnij = (ctx, s, sl, n, opcje, ostatni, dodatkowe) => {
+    if (n < 1) return;
+    const kol = opcje.kolor || QM.KOLORY[sl.k] || QM.KOLORY[0];
+    ctx.save();
+    ctx.setTransform(s, 0, 0, s, 0, 0);
+    if (opcje.alfa != null) ctx.globalAlpha = opcje.alfa;
+    if (n === 1 && !(dodatkowe && dodatkowe.length)) {
+      ctx.fillStyle = kol; ctx.beginPath(); ctx.arc(sl.p[0], sl.p[1], (sl.w || 3.4) * 0.8, 0, 7); ctx.fill();
+    } else {
+      const pa = obrysKreski(sl, n, ostatni, dodatkowe);
+      if (pa.zwykla) { ctx.strokeStyle = kol; ctx.lineWidth = sl.w || 3.4; ctx.lineCap = ctx.lineJoin = 'round'; ctx.stroke(pa); }
+      else { ctx.fillStyle = kol; ctx.fill(pa); }
+    }
+    ctx.restore();
   };
 
   /* rysuje ślady do chwili t (Infinity = całość); alfa < 1 przygasza */
   QM.rysuj = (strona, slady, t, opcje) => {
-    const ctx = strona.ctx, s = strona.s;
     opcje = opcje || {};
-    ctx.save();
-    if (opcje.alfa != null) ctx.globalAlpha = opcje.alfa;
     for (const sl of slady) {
       if (sl.u != null && sl.u <= t) continue;
       const p = sl.p;
       if (!p.length || p[2] > t) continue;
-      let n = p.length / 3;
-      if (t !== Infinity) { let i = 0; while (i < n && p[3 * i + 2] <= t) i++; n = i; }
-      kawalek(ctx, sl, 1, n, s, opcje, true);
+      const N = p.length / 3;
+      let n = N;
+      if (t !== Infinity) { let i = 0; while (i < N && p[3 * i + 2] <= t) i++; n = i; }
+      wypelnij(strona.ctx, strona.s, sl, n, opcje, n === N);
     }
-    ctx.restore();
   };
 
-  /* pisanie na żywo: dorysowuje tylko nowe punkty kreski, bez przerysowania kartki */
-  const narysowane = new WeakMap();
-  QM.dorysuj = (strona, sl, opcje) => {
-    const n = sl.p.length / 3, od = narysowane.get(sl) || 0;
-    if (n === od) return;
-    const ctx = strona.ctx;
-    ctx.save();
-    if (opcje && opcje.alfa != null) ctx.globalAlpha = opcje.alfa;
-    if (od === 0) kawalek(ctx, sl, 0, 1, strona.s, opcje || {}, false);
-    kawalek(ctx, sl, Math.max(1, od), n, strona.s, opcje || {}, false);
-    ctx.restore();
-    narysowane.set(sl, n);
+  /* pisanie na żywo: bieżąca kreska powstaje na osobnej, przezroczystej warstwie nad kartką,
+     więc każda klatka rysuje tylko ją (z punktami przewidywanymi przez przeglądarkę, jeśli je podaje) */
+  QM.dorysuj = (strona, sl, opcje, przewidywane) => {
+    const w = strona.warstwa, ctx = strona.wctx;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w.width, w.height);
+    wypelnij(ctx, strona.s, sl, sl.p.length / 3, opcje || {}, false, przewidywane);
   };
-  QM.domknij = (strona, sl, opcje) => {   // ostatni kawałek kreski po podniesieniu pióra
-    const n = sl.p.length / 3; if (n < 2) return;
-    const ctx = strona.ctx; ctx.save();
-    const w0 = ustaw(ctx, sl, strona.s, opcje || {});
-    ctx.lineWidth = grub(sl, w0, n - 1); ctx.beginPath(); ogon(ctx, sl.p, n, strona.s); ctx.stroke(); ctx.restore();
+  QM.domknij = (strona, sl, opcje) => {   // po podniesieniu pióra: kreska przechodzi na kartkę, warstwa się czyści
+    const w = strona.warstwa;
+    strona.wctx.setTransform(1, 0, 0, 1, 0, 0); strona.wctx.clearRect(0, 0, w.width, w.height);
+    wypelnij(strona.ctx, strona.s, sl, sl.p.length / 3, opcje || {}, true);
   };
 
   /* ostatni narysowany punkt do chwili t – do „wskaźnika pióra” */
@@ -150,39 +176,45 @@
 
   /* ---------- pióro: zbiera ślady z myszy, palca albo rysika ---------- */
   QM.pioro = (strona, cfg) => {
-    // cfg: { aktywne(), czas(), kolor(), grubosc(), tylkoRysik(), gotowy(slad), rysujNaBiezaco(slad), opcjeRysowania() }
-    let sl = null, id = null;
+    // cfg: { aktywne(), czas(), kolor(), grubosc(), tylkoRysik(), gotowy(slad), opcjeRysowania(), nieaktywne(), wykrytoRysik() }
+    let sl = null, id = null, przew = null, klatka = 0;
     const c = strona.c;
+    const opc = () => (cfg.opcjeRysowania && cfg.opcjeRysowania()) || {};
     const dodaj = e => {
       const [x, y] = strona.punkt(e);
       const p = sl.p;
-      if (p.length && Math.abs(p[p.length - 3] - x) + Math.abs(p[p.length - 2] - y) < 1) return;
+      if (p.length && Math.abs(p[p.length - 3] - x) + Math.abs(p[p.length - 2] - y) < 0.6) return;
       p.push(x, y, Math.round(cfg.czas()));
       if (sl.q) sl.q.push(Math.max(1, Math.min(9, Math.round((e.pressure || 0.5) * 9))));
     };
+    const rysujKlatke = () => { klatka = 0; if (sl) QM.dorysuj(strona, sl, opc(), przew); };
+    const zaplanuj = () => { if (!klatka) klatka = requestAnimationFrame(rysujKlatke); };
     c.addEventListener('pointerdown', e => {
       if (cfg.tylkoRysik && cfg.tylkoRysik() && e.pointerType === 'touch') return;
       if (!cfg.aktywne()) { cfg.nieaktywne && cfg.nieaktywne(); return; }
       if (e.pointerType === 'pen') cfg.wykrytoRysik && cfg.wykrytoRysik();
       e.preventDefault();
       try { c.setPointerCapture(e.pointerId); } catch (err) {}
-      id = e.pointerId;
+      id = e.pointerId; przew = null;
       sl = { k: cfg.kolor(), p: [] };
       const g = cfg.grubosc ? cfg.grubosc() : 3.4; if (g !== 3.4) sl.w = g;
       if (e.pointerType === 'pen' && e.pressure > 0) sl.q = [];
-      dodaj(e); cfg.rysujNaBiezaco(sl);
+      dodaj(e); rysujKlatke();
     });
     c.addEventListener('pointermove', e => {
       if (!sl || e.pointerId !== id) return;
-      const lista = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+      const lista = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
       for (const ev of (lista.length ? lista : [e])) dodaj(ev);
-      cfg.rysujNaBiezaco(sl);
+      const pr = e.getPredictedEvents ? e.getPredictedEvents() : [];
+      przew = pr.length ? pr.map(ev => strona.punkt(ev)) : null;
+      zaplanuj();
     });
     const koniec = e => {
       if (!sl || e.pointerId !== id) return;
       if (e.type === 'pointerup') dodaj(e);
-      const gotowy = sl; sl = null; id = null;
-      cfg.rysujNaBiezaco(gotowy); QM.domknij(strona, gotowy, cfg.opcjeRysowania && cfg.opcjeRysowania());
+      if (klatka) { cancelAnimationFrame(klatka); klatka = 0; }
+      const gotowy = sl; sl = null; id = null; przew = null;
+      QM.domknij(strona, gotowy, opc());
       cfg.gotowy(gotowy);
     };
     c.addEventListener('pointerup', koniec);

@@ -12,7 +12,7 @@ odgałęzienie, które pokazuje się na żądanie i znika po odtworzeniu. Wzory 
   (`"zastepcze": true`): pismo wygenerowane z glifów skryptem `matura/narzedzia/mowione_zastepcze.py`,
   głos z syntezatora mowy przeglądarki na podstawie pola `napis`. Odtwarzacz wyraźnie to oznacza.
 
-Ochrona przed utratą: usuwanie i ponowne nagrywanie wymaga potwierdzenia w oknie, a stan przed taką zmianą i po każdym nagraniu trafia do „Wcześniejszych wersji” (15 ostatnich kopii w IndexedDB). Pisanie rysuje przyrostowo tylko nowe punkty kreski; na iPadzie płótno wyłącza Scribble.
+Ochrona przed utratą: usuwanie i ponowne nagrywanie wymaga potwierdzenia w oknie, a stan przed taką zmianą i po każdym nagraniu trafia do „Wcześniejszych wersji” (15 ostatnich kopii w IndexedDB). Kształt kreski liczy perfect-freehand (`vendor/perfect-freehand.js`): wygładzanie w trzech stopniach (pole `wygladzanie` pliku) i grubość z nacisku rysika albo z prędkości. Bieżąca kreska powstaje na osobnej warstwie nad kartką, z punktami przewidywanymi tam, gdzie przeglądarka je podaje; na iPadzie płótno wyłącza Scribble.
 
 Publikacja nagrania autora: „Pobierz plik” w `nagraj.html`, plik zapisać jako `dane/<ID>.json` (pole `zastepcze` ma wartość `false`).
 Prototyp nie jest połączony z aplikacją Q Matura ani z serwerem; strony mają `noindex`.

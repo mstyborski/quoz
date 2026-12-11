@@ -29,6 +29,7 @@
       <div class="narzedzia">
         <span id="kolory"></span>
         <button class="chip" id="grubosc">Linia: średnia</button>
+        <button class="chip" id="wyg">Wygładzanie: średnie</button>
         <button class="chip" id="cofnij" disabled>Cofnij kreskę</button>
         <label class="przel"><input type="checkbox" id="rysik"> Pisz tylko rysikiem</label>
       </div>
@@ -72,6 +73,7 @@
 <footer class="stopka">© 2026 QUOZ · MSt</footer>
 
 <script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../vendor/perfect-freehand.js"></script>
 <script src="mowione.js"></script>
 <script>
 (async function () {
@@ -151,7 +153,6 @@
     grubosc: () => S.grubosc,
     tylkoRysik: () => $('rysik').checked,
     wykrytoRysik: () => { if (!$('rysik').checked && !S.rysikZnany) { S.rysikZnany = true; $('rysik').checked = true; kom('Wykryto rysik. Dotyk dłoni nie będzie już zostawiał śladów.'); } },
-    rysujNaBiezaco: sl => QM.dorysuj(strona, sl),
     gotowy: sl => { S.rec.slady.push(sl); $('cofnij').disabled = false; },
   });
 
@@ -172,6 +173,13 @@
     const ost = [...S.rec.slady].reverse().find(s => s.u == null);
     if (ost) ost.u = Math.round(performance.now() - S.rec.t0);   // w odtwarzaczu kreska zniknie w tej chwili
     rysuj();
+  };
+  const pokazWyg = () => { $('wyg').textContent = 'Wygładzanie: ' + QM.NAZWY_WYG[QM.wygladzanie()]; };
+  QM.ustawWygladzanie(D.wygladzanie); pokazWyg();
+  $('wyg').onclick = () => {
+    D.wygladzanie = (QM.wygladzanie() + 1) % 3; QM.ustawWygladzanie(D.wygladzanie); pokazWyg(); zapisz();
+    rysuj();
+    kom('Wygładzanie dotyczy całego nagrania, także kresek już zapisanych; uczeń zobaczy je tak samo.');
   };
   const WYS = [1100, 1400, 1800];
   $('wysokosc').onclick = () => {
@@ -349,7 +357,7 @@
     d.querySelectorAll('[data-i]').forEach(b => b.onclick = async () => {
       const x = lista[+b.dataset.i];
       await kopia('przed przywróceniem wersji z ' + fmt(x.czas));
-      D = x.dane; strona.ustawWysokosc(D.strona.h); S.k = 0; S.cel = 'krok'; zapisz(); d.close(); pokazWszystko(); kom('Przywrócono wersję z ' + fmt(x.czas) + '.');
+      D = x.dane; QM.ustawWygladzanie(D.wygladzanie); pokazWyg(); strona.ustawWysokosc(D.strona.h); S.k = 0; S.cel = 'krok'; zapisz(); d.close(); pokazWszystko(); kom('Przywrócono wersję z ' + fmt(x.czas) + '.');
     });
     $('wzorzec').onclick = async () => {
       const wz = await QM.wczytajPlik(ID);
@@ -407,7 +415,7 @@
       if (d.format !== 'qm-mowione/1' || !Array.isArray(d.kroki)) throw new Error();
       if (d.id !== ID) { kom('Ten plik dotyczy innego zadania (' + d.id + ').'); return; }
       await kopia('przed wczytaniem pliku ' + f.name);
-      D = d; strona.ustawWysokosc(D.strona.h); S.k = 0; S.cel = 'krok'; zapisz(); pokazWszystko(); kom('Wczytano plik ' + f.name + '.');
+      D = d; QM.ustawWygladzanie(D.wygladzanie); pokazWyg(); strona.ustawWysokosc(D.strona.h); S.k = 0; S.cel = 'krok'; zapisz(); pokazWszystko(); kom('Wczytano plik ' + f.name + '.');
     } catch (err) { kom('To nie jest plik rozwiązania mówionego.'); }
     e.target.value = '';
   };

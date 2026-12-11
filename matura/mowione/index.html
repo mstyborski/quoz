@@ -46,6 +46,7 @@
 <footer class="stopka">© 2026 QUOZ · MSt</footer>
 
 <script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../vendor/perfect-freehand.js"></script>
 <script src="mowione.js"></script>
 <script>
 (async function () {
@@ -58,6 +59,7 @@
     try { D = await QM.wczytajPlik(ID); }
     catch (e) { $('zad').innerHTML = '<p>' + QM.esc(e.message) + '</p>'; return; }
   }
+  QM.ustawWygladzanie(D.wygladzanie);
   const K = D.kroki;
   const N = K.length;
 
@@ -104,7 +106,6 @@
   QM.pioro(strona, {
     aktywne: () => stan.tryb === 'kroki' && stan.faza === 'pytanie' && odtw.stan === 'stop',
     czas: () => 0, kolor: () => 0,
-    rysujNaBiezaco: sl => QM.dorysuj(strona, sl, { kolor: QM.UCZEN }),
     opcjeRysowania: () => ({ kolor: QM.UCZEN }),
     gotowy: sl => { const pierwsza = !(stan.notatki[stan.k] || []).length; (stan.notatki[stan.k] = stan.notatki[stan.k] || []).push(sl); if (pierwsza) pokazKrok(); },
   });
