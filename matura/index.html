@@ -1356,7 +1356,7 @@ function calHTML(T){const K=calib();const lab=c=>CONF[c-1][1];let h=`<div class=
  if(n3>=4&&y3/n3<.75)msg.push(T?`Nadmierna pewność: przy „na pewno” tylko ${Math.round(y3/n3*100)}% punktów.`:`Gdy mówisz „na pewno”, masz rację w ${Math.round(y3/n3*100)}% przypadków. Przy takich odpowiedziach warto zrobić szybkie sprawdzenie, zwłaszcza w zadaniach zamkniętych.`);
  if(n1>=4&&y1/n1>.55)msg.push(T?`Niedoszacowanie: przy „zgaduję” aż ${Math.round(y1/n1*100)}% punktów.`:`Gdy mówisz „zgaduję”, zdobywasz ${Math.round(y1/n1*100)}% punktów. Umiesz więcej, niż sądzisz: w takich zadaniach warto doprowadzić rozwiązanie do końca.`);
  if(!msg.length)msg.push(T?'Kalibracja w normie.':'Twoja pewność dobrze odpowiada wynikom. Na egzaminie pomaga to zdecydować, które odpowiedzi sprawdzić.');
- if(T)msg.push(`Miara Briera: <b>${K.brier.toFixed(3).replace('.',',')}</b> (0 = ideał; 0,25 = stałe „pół na pół”). Indeks pewności: <b>${K.over>0?'+':''}${Math.round(K.over*100)} pp</b> (średnia deklaracja − średni wynik; dodatni = nadmierna pewność).`);
+ if(T)msg.push(`Miara Briera: <b>${K.brier.toFixed(3).replace('.',',')}</b> (0 = ideał; 0,25 = stałe „pół na pół” przy wynikach 0 lub 1). Indeks pewności: <b>${K.over>0?'+':''}${Math.round(K.over*100)} pp</b> (średnia deklaracja − średni wynik; dodatni = nadmierna pewność).`);
  return h+`<p style="margin:6px 0 0">${msg.join(' ')}</p>${T?'':'<button class="lnk mut" data-met="kalibracja">Jak to działa?</button>'}</div>`}
 function metLinks(){M.querySelectorAll('[data-met]').forEach(b=>b.onclick=()=>{if(!ADMIN)view='metoda';nav();vMetoda(b.dataset.met)})}
 const QZN=10,QZT=60;let QZ=null;
@@ -1894,7 +1894,7 @@ function vStats(){S=null;nav();M.innerHTML='<div class="card">Liczę statystyki�
 // ---------- podręcznik metodologiczny (prowadzący) i zakładka „Jak to działa” (uczeń) ----------
 // jedno źródło: data/podrecznik.md; bloki „:::uczen <id>” … „:::” trafiają też do zakładki ucznia
 let BOOK='';const UCZ=/^:::uczen[ \t]*([\w-]*)[ \t]*\n([\s\S]*?)^:::[ \t]*$/gm;
-function bookLoad(cb){if(BOOK)return cb();M.innerHTML='<div class="card">Wczytuję podręcznik…</div>';fetch('data/podrecznik.md?v=2026-12-10u').then(r=>r.text()).then(t=>{BOOK=t;cb()}).catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać podręcznika.</div>'})}
+function bookLoad(cb){if(BOOK)return cb();M.innerHTML='<div class="card">Wczytuję podręcznik…</div>';fetch('data/podrecznik.md?v=2026-12-11a').then(r=>r.text()).then(t=>{BOOK=t;cb()}).catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać podręcznika.</div>'})}
 const slug=x=>x.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function vGuide(){S=null;nav();if(!BOOK)return bookLoad(vGuide);const P=[];
  const src=BOOK.replace(UCZ,(_,id,b)=>{P.push(b);return '\n\n@@UCZ'+(P.length-1)+'@@\n\n'});

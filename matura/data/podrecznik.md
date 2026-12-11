@@ -154,7 +154,11 @@ Wynik próby $y\in[0,1]$ to odsetek punktów ($y = p/p_{\max}$). Aplikacja liczy
 
 **Miara Briera:**
 $$B=\frac1n\sum_{i=1}^{n}\left(\hat p_i-y_i\right)^2 .$$
-$B=0$ oznacza ideał. Stała odpowiedź „pół na pół” daje $B=0{,}25$ przy $y\in\{0,1\}$. Miara łączy trafność i kalibrację, więc porównuje się ją w czasie u tego samego ucznia, a nie między uczniami o różnym poziomie.
+$B=0$ oznacza ideał. Punktem odniesienia jest uczeń, który przed każdym zadaniem deklaruje $\hat p=0{,}5$, czyli „pół na pół”. Takiej deklaracji w aplikacji nie ma, ale dobrze pokazuje, ile wynosi miara, gdy deklaracje niczego nie mówią o zadaniu. Jeśli wynik jest zero-jedynkowy ($y\in\{0,1\}$), każdy składnik sumy jest równy $(0{,}5-1)^2=(0{,}5-0)^2=0{,}25$, więc także $B=0{,}25$. Wynik poniżej tego progu znaczy, że deklaracje ucznia trafiają lepiej niż stała odpowiedź „pół na pół”, a wynik powyżej – że gorzej. Na przykład uczeń, który zawsze mówi „na pewno” ($\hat p=0{,}9$) i ma rację w 8 przypadkach na 10, uzyskuje $B=(8\cdot 0{,}01+2\cdot 0{,}81)/10=0{,}17$.
+
+Próg $0{,}25$ obowiązuje ściśle tylko przy wynikach zero-jedynkowych. W aplikacji $y$ jest odsetkiem punktów, więc przy wynikach częściowych ta sama stała odpowiedź daje $B=\frac1n\sum_{i=1}^{n}(0{,}5-y_i)^2\le 0{,}25$, a gdy uczeń zdobywa zawsze połowę punktów ($y_i=0{,}5$), nawet $B=0$. Im więcej zadań otwartych z częściowymi punktami, tym niżej leży więc rzeczywisty punkt odniesienia.
+
+Miara łączy trafność i kalibrację, więc porównuje się ją w czasie u tego samego ucznia, a nie między uczniami o różnym poziomie.
 
 **Indeks pewności** (różnica średniej deklaracji i średniego wyniku):
 $$O=\bar{\hat p}-\bar y .$$
