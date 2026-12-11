@@ -8,12 +8,12 @@
   if (!C.robocza) d.documentElement.classList.remove('tryb-roboczy');
 
   // skórka strony: ?skora=… (podgląd) albo QM_STRONA.skora; logo i ekran startowy w hero w tej samej skórce
-  var SK = ['misa', 'morze', 'daltonizm', 'stokrotki', 'japonia', 'alhambra'];
+  var SK = ['daltonizm', 'stokrotki', 'japonia', 'misa', 'alhambra', 'nokturn'];
   var sk = d.documentElement.getAttribute('data-skora');
   if (SK.indexOf(sk) < 0) { sk = 'daltonizm'; d.documentElement.setAttribute('data-skora', sk); }
   all('img[data-logo]', function (e) { e.src = 'obrazy/logo-' + sk + '.svg'; });
   all('link[data-logo]', function (e) { e.href = 'obrazy/logo-' + sk + '.svg'; });
-  var TC = { misa: '#5a3d55', morze: '#16535f', daltonizm: '#005a8c', stokrotki: '#f4efe4', japonia: '#7a6584', alhambra: '#22344e' };
+  var TC = { misa: '#5a3d55', nokturn: '#141f33', daltonizm: '#005a8c', stokrotki: '#f4efe4', japonia: '#7a6584', alhambra: '#22344e' };
   var mt = d.querySelector('meta[name=theme-color]'); if (mt) mt.content = TC[sk];
   all('[data-sk]', function (e) { if (e.getAttribute('data-sk') === sk) { e.classList.add('on'); e.setAttribute('aria-current', 'true'); } });
   // linki do dokumentów zachowują wybraną skórkę
@@ -67,8 +67,10 @@
   var spokoj = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   all('video[data-anim]', function (v) {
     var n = v.getAttribute('data-anim');
-    v.poster = 'animacje/' + n + '-' + sk + '.jpg';
-    v.querySelector('source').src = 'animacje/' + n + '-' + sk + '.mp4';
+    // Nokturn nie ma jeszcze własnych nagrań: pokazuje nagrania ze skórki Niebieskiej
+    var vs = sk === 'nokturn' ? 'daltonizm' : sk;
+    v.poster = 'animacje/' + n + '-' + vs + '.jpg';
+    v.querySelector('source').src = 'animacje/' + n + '-' + vs + '.mp4';
     v.load();
   });
   all('video', function (v) {

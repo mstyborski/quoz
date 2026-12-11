@@ -225,7 +225,7 @@ footer a{color:var(--mut)}
 
 /* ===== skórki strony: html[data-skora=…]; dekoracje .dek-<skórka> widoczne tylko we własnej skórce ===== */
 .dek{display:none}
-html[data-skora=misa] .dek-misa,html[data-skora=morze] .dek-morze,html[data-skora=daltonizm] .dek-daltonizm,
+html[data-skora=misa] .dek-misa,html:is([data-skora=daltonizm],[data-skora=nokturn]) .dek-daltonizm,
 html[data-skora=stokrotki] .dek-stokrotki,html[data-skora=japonia] .dek-japonia,html[data-skora=alhambra] .dek-alhambra{display:block}
 .hero .wrap{z-index:1}
 
@@ -237,26 +237,26 @@ html[data-skora=stokrotki] .dek-stokrotki,html[data-skora=japonia] .dek-japonia,
 @media (max-width:520px){.przelacznik{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;left:8px;right:8px;transform:none;max-width:none;-webkit-overflow-scrolling:touch;scrollbar-width:none}.przelacznik span{display:none}.przelacznik a{padding:6px 10px;white-space:nowrap;flex:none}}
 html.tryb-roboczy body{padding-bottom:64px}
 
-/* — Morze: domyślna skórka aplikacji, turkus i granat — */
-html[data-skora=morze]{--bg:#f3f6f6;--card:#fff;--ink:#1c2526;--mut:#56656a;--line:#d6e2e4;--acc:#1f7a8c;--acc-ink:#fff;--acc2:#e9f4f6;--fig:#2e8b57;--brass:#1f7a8c;--gold:#f4d58d;
-  --hero1:#0f2a43;--hero2:#16535f;--hero3:#1f7a8c;--hero-btn:#fff;--hero-btn-ink:#16535f;--hero-lab:#9fd9e4;--hero-ink:#f1fafb;--hero-mut:#d3ecf0;--hero-line:rgba(255,255,255,.55);--naglowek:var(--sans);--sh:0 4px 18px rgba(15,42,67,.08)}
-html[data-skora=morze] body,html[data-skora=daltonizm] body{background-image:none}
-html[data-skora=morze] :is(h1,h2,h3){font-weight:800;letter-spacing:-.01em}
-html[data-skora=morze] .fale,html[data-skora=daltonizm] .fale{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px}
-html[data-skora=morze] .roza{position:absolute;right:-60px;top:-50px;width:300px;height:300px;opacity:.8}
-html[data-skora=morze] .karta-ceny{border-color:#9fd9e4}
-.lodka{animation:kolysanie 7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes kolysanie{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(3px)}}
 
 /* — Niebieska: paleta bezpieczna dla daltonistów (Okabe–Ito), jasna i czytelna — */
 html[data-skora=daltonizm]{--bg:#f4f8fb;--card:#fff;--ink:#14212b;--mut:#4f5f6b;--line:#d5e3ee;--acc:#0072b2;--acc-ink:#fff;--acc2:#e6f1f8;--fig:#009e73;--brass:#0072b2;--gold:#f0e442;
   --hero1:#00466e;--hero2:#005a8c;--hero3:#0072b2;--hero-btn:#fff;--hero-btn-ink:#00466e;--hero-lab:#9fd3f2;--hero-ink:#f2f8fc;--hero-mut:#d5e9f6;--hero-line:rgba(255,255,255,.6);--naglowek:var(--sans);--sh:0 4px 18px rgba(0,70,110,.08)}
 html[data-skora=daltonizm] :is(h1,h2,h3){font-weight:800;letter-spacing:-.01em}
-html[data-skora=daltonizm] .uklad{position:absolute;right:-20px;top:0;width:min(520px,60vw);height:auto;opacity:.55;pointer-events:none}
-@media (max-width:860px){html[data-skora=daltonizm] .uklad{width:90vw;opacity:.25}}
+html:is([data-skora=daltonizm],[data-skora=nokturn]) .uklad{position:absolute;right:-20px;top:0;width:min(520px,60vw);height:auto;opacity:.55;pointer-events:none}
+@media (max-width:860px){html:is([data-skora=daltonizm],[data-skora=nokturn]) .uklad{width:90vw;opacity:.25}}
 html[data-skora=daltonizm] .opcje .zle{border-color:#d55e00;background:#fcefe6}
 html[data-skora=daltonizm] .diag{background:#fcefe6}html[data-skora=daltonizm] .diag b{color:#a84800}
 html[data-skora=daltonizm] .karta-ceny{border-color:#56b4e9}
+
+/* — Nokturn: ciemna odmiana skórki Niebieskiej (jak w aplikacji). Granat zamiast czerni, przygaszona biel,
+   błękit o niskim nasyceniu i złoto lampy; dobrze – błękit, źle – pomarańcz; kontrast tekstu co najmniej 4,5:1 — */
+html[data-skora=nokturn]{color-scheme:dark;--bg:#151b26;--card:#1d2533;--ink:#e2e6ed;--mut:#a6b0c0;--line:#313c4f;--acc:#8ab8e6;--acc-ink:#101a28;--acc2:#23324a;--fig:#4cc5a0;--brass:#8ab8e6;--gold:#e3c06f;
+  --hero1:#141f33;--hero2:#1b2a44;--hero3:#24385a;--hero-btn:#e3c06f;--hero-btn-ink:#1a2840;--hero-lab:#e3c06f;--hero-ink:#e2e6ed;--hero-h:#f4f1ea;--hero-mut:#c3cddc;--hero-line:rgba(227,192,111,.55);--naglowek:var(--serif);--sh:0 4px 20px rgba(0,0,0,.35)}
+html[data-skora=nokturn] body{background-image:none}
+html[data-skora=nokturn] .opcje .zle{border-color:#f0a35e;background:#3b2a1d}
+html[data-skora=nokturn] .diag{background:#3b2a1d}html[data-skora=nokturn] .diag b{color:#f0a35e}
+html[data-skora=nokturn] .karta-ceny{border-color:#e3c06f}
+html[data-skora=nokturn] .tel{box-shadow:0 18px 40px rgba(0,0,0,.5)}
 
 /* — Stokrotki: papier, granat i żółć, pismo odręczne, kwiaty — */
 @font-face{font-family:"Caveat Brush";src:url(fonty/caveat-brush-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap}
@@ -302,7 +302,7 @@ html[data-skora=japonia] .krag i{background:radial-gradient(circle at 40% 35%,#f
 .platki{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .platki i{position:absolute;top:-20px;left:var(--x);width:12px;height:9px;border-radius:12px 0 12px 0;background:#f6c1cc;opacity:.85;animation:platek var(--t) linear var(--d) infinite}
 @keyframes platek{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-120px,720px) rotate(540deg)}}
-@media (prefers-reduced-motion:reduce){.platki{display:none!important}.lodka{animation:none}}
+@media (prefers-reduced-motion:reduce){.platki{display:none!important}}
 
 /* — Alhambra: tynk, zieleń zellige, złoto i terakota, ostrołuk z gwiazdami — */
 html[data-skora=alhambra]{--bg:#f4eee3;--card:#fffaf1;--ink:#2b2a2e;--mut:#625c55;--line:#e6dccb;--acc:#2e6b65;--acc-ink:#fff;--acc2:#e2eee9;--fig:#3f7d5a;--brass:#b4623f;--gold:#e2c27d;
@@ -318,15 +318,14 @@ html[data-skora=alhambra] .krag span{color:#fff}
 
 /* tryb nocny dla skórek innych niż misa: ciemne tło, jaśniejszy akcent */
 @media (prefers-color-scheme:dark){
-  html:is([data-skora=morze],[data-skora=daltonizm],[data-skora=stokrotki],[data-skora=japonia],[data-skora=alhambra]){--bg:#151b1e;--card:#1e262a;--ink:#e8eef0;--mut:#a9b6ba;--line:#2f3b40;--acc2:#24343a;--sh:0 4px 20px rgba(0,0,0,.35)}
-  html[data-skora=morze]{--acc:#5cc3d6;--acc-ink:#0b2228;--fig:#5ccf8f}
+  html:is([data-skora=daltonizm],[data-skora=stokrotki],[data-skora=japonia],[data-skora=alhambra]){--bg:#151b1e;--card:#1e262a;--ink:#e8eef0;--mut:#a9b6ba;--line:#2f3b40;--acc2:#24343a;--sh:0 4px 20px rgba(0,0,0,.35)}
   html[data-skora=daltonizm]{--acc:#56b4e9;--acc-ink:#0b1f2c;--fig:#2ec29a}
   html[data-skora=stokrotki]{--bg:#1a1d26;--card:#232836;--acc:#8fb0f0;--acc-ink:#121a2c;--hero1:#232836;--hero2:#232836;--hero3:#2a2f3e;--hero-ink:#eef1f8;--hero-h:#c8d6f7;--hero-mut:#c3c9d8;--hero-btn:#f1c232;--hero-btn-ink:#24304a;--hero-line:#8fb0f0;--sh:0 4px 20px rgba(0,0,0,.4)}
   html[data-skora=stokrotki] .tel{box-shadow:0 18px 40px rgba(0,0,0,.45)}
   html[data-skora=stokrotki] .karta-ceny{box-shadow:0 0 0 2px var(--gold),0 12px 30px rgba(0,0,0,.4)}
   html[data-skora=japonia]{--bg:#1d181b;--card:#282126;--acc:#f0a3b2;--acc-ink:#3a1820;--fig:#8fbf8a}
   html[data-skora=alhambra]{--bg:#181b1d;--card:#22272a;--acc:#7cc3b4;--acc-ink:#0f2522;--fig:#7cc39a}
-  html:is([data-skora=morze],[data-skora=daltonizm],[data-skora=stokrotki],[data-skora=japonia],[data-skora=alhambra]) body{background-image:none}
+  html:is([data-skora=daltonizm],[data-skora=stokrotki],[data-skora=japonia],[data-skora=alhambra]) body{background-image:none}
   html[data-skora=alhambra] .top{background:var(--bg)}
 }
 

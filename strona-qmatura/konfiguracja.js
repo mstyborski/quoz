@@ -4,7 +4,7 @@ window.QM_STRONA = {
   // true: pasek „Wersja robocza” i wyróżnienie miejsc do uzupełnienia; false: strona gotowa do publikacji
   robocza: true,
 
-  // skórka strony: misa, morze, daltonizm (niebieska), stokrotki, japonia, alhambra;
+  // skórka strony: daltonizm (niebieska), stokrotki, japonia, misa, alhambra, nokturn (ciemna);
   // w wersji roboczej można ją podejrzeć adresem …/?skora=stokrotki
   skora: 'daltonizm',
 

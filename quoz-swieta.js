@@ -3,7 +3,7 @@
 // (właściwość skryptu „quoz_swieta”), a strona pyta o niego najwyżej raz na 30 minut i tylko od listopada do stycznia.
 // Podgląd bez włączania dla wszystkich: dopisz do adresu ?swieta=1 (albo ?swieta=0, żeby na chwilę go ukryć).
 // Uczestnik może wyłączyć same ozdoby w „Mój wygląd”; przy skórce „Wysoki kontrast” ozdób nie ma, a spokojny tryb
-// zatrzymuje śnieg, sanie i migotanie. Plik wczytuje się w <head> przed quoz-profil.js (Q Matura: same ozdoby albo skórka „Święta”).
+// zatrzymuje śnieg, sanie i migotanie. Plik wczytuje się w <head> przed quoz-profil.js (Q Matura: same ozdoby; skórkę „Święta” usunięto 2026-12-11).
 (function () {
   if (window.QSwieta) return;
   var SRV = window.QUOZ_HUB || 'https://script.google.com/macros/s/AKfycbz4e9oBETSZ1E2W5HgDCMPa7KP2Uzk7VcQupOLNoCw4yFNaVEXits1yqmRA9E-XT5jb/exec';

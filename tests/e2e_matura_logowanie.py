@@ -79,7 +79,7 @@ with sync_playwright() as p:
     ok(pg.locator('.qk-btn').count() == 3, 'ekran logowania: trzy przyciski (Google, Apple, e-mail)')
     ok('Zaloguj się przez Google' in pg.inner_text('#qk') and 'Wyślij mi link na e-mail' in pg.inner_text('#qk'), 'opisy przycisków')
     shot('logowanie-ekran')
-    shot('logowanie-ekran-noc', 'noc')
+    shot('logowanie-ekran-noc', 'nokturn')
 
     # 1) Google, konto jeszcze nieznane: raz kod, potem jednym przyciskiem
     who('ola.google@example.com', 'google')

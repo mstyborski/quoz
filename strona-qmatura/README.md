@@ -16,7 +16,7 @@ Podgląd: https://mstyborski.github.io/quoz/strona-qmatura/
 
 ## Skórki
 
-Niebieska (`daltonizm`, paleta Okabe–Ito; domyślna na stronie i w aplikacji, decyzja właściciela z 2026-12-10), Misa, Morze, Stokrotki, Japonia, Alhambra. Skórkę ustawia `skora` w `konfiguracja.js`; w wersji roboczej można ją podejrzeć adresem `?skora=stokrotki` albo przełącznikiem u dołu strony. Kolory i dekoracje są w `styl.css` (bloki `html[data-skora=…]`, dekoracje `.dek-<skórka>` w `index.html` i `jak-to-dziala.html`).
+Niebieska (`daltonizm`, paleta Okabe–Ito; domyślna na stronie i w aplikacji, decyzja właściciela z 2026-12-10), Stokrotki, Japonia, Misa, Alhambra i ciemny Nokturn (od 2026-12-11, jak w aplikacji; Morze usunięte). Nokturn nie ma jeszcze własnych nagrań, więc pokazuje nagrania ze skórki Niebieskiej. Skórkę ustawia `skora` w `konfiguracja.js`; w wersji roboczej można ją podejrzeć adresem `?skora=stokrotki` albo przełącznikiem u dołu strony. Kolory i dekoracje są w `styl.css` (bloki `html[data-skora=…]`, dekoracje `.dek-<skórka>` w `index.html` i `jak-to-dziala.html`).
 
 Nagrania odtwarza się skryptem Playwright na mocku Q Matury (CDP screencast, potem ffmpeg); przy zmianie wyglądu aplikacji warto je nagrać ponownie.
 
