@@ -237,8 +237,9 @@ async function taskFor(sql: Sql, u: O, id: unknown): Promise<O | null> {
   return Number(stan.zadanie) === Number(z.id) ? z : null;
 }
 
-async function student(sql: Sql, d: O): Promise<O> {
-  const u = await auth(sql, d); if (u.error) return { ok: 0, error: u.error, relogin: 1 };
+// pv: podgląd prowadzącego (widok ucznia grupy bez konta): nic nie zapisujemy, wskazówki liczy przeglądarka.
+async function student(sql: Sql, d: O, pv?: O): Promise<O> {
+  const u = pv || await auth(sql, d); if (u.error) return { ok: 0, error: u.error, relogin: 1 };
   const t = String(d.type);
   if (t === 'login') {
     await sql`update qkolo.uczniowie set ostatnio = now() where kod = ${u.kod}`;
@@ -258,6 +259,7 @@ async function student(sql: Sql, d: O): Promise<O> {
   const z = await taskFor(sql, u, d.task); if (!z) return { ok: 0, error: 'To zadanie nie jest teraz dostępne.' };
   const uid = uidOk(d.uid); if (!uid) return { ok: 0, error: 'uid' };
   const put = async (rodzaj: string, dane: O) => {
+    if (pv) return;
     await sql`insert into qkolo.zdarzenia (uid, kod, zadanie, rodzaj, dane) values (${uid}, ${u.kod}, ${z.id}, ${rodzaj}, ${sql.json(dane)})
       on conflict (kod, uid) do nothing`;
     await sql`update qkolo.uczniowie set ostatnio = now() where kod = ${u.kod}`;
@@ -269,13 +271,13 @@ async function student(sql: Sql, d: O): Promise<O> {
     const { stan } = await live(sql, u.grupa);
     const isLive = stan.tryb === 'pytanie' && Number(stan.zadanie) === Number(z.id);
     if (isLive && !stan.otwarte) return { ok: 0, error: 'Prowadzący zamknął już to pytanie.' };
-    if (await bump(sql, `qk_odp|${u.kod}|${Math.floor(Date.now() / 60000)}`, 120) > 30) return { ok: 0, error: 'Za dużo odpowiedzi w ciągu minuty. Chwila przerwy.' };
+    if (!pv && await bump(sql, `qk_odp|${u.kod}|${Math.floor(Date.now() / 60000)}`, 120) > 30) return { ok: 0, error: 'Za dużo odpowiedzi w ciągu minuty. Chwila przerwy.' };
     const ok = check(z, a);
     await put('odp', { a, ok });
     return { ok: 1, wynik: isLive ? 'czeka' : ok };
   }
   if (t === 'wsk') {
-    const [r] = await sql`select coalesce(max((dane->>'n')::int), 0) as n from qkolo.zdarzenia where kod = ${u.kod} and zadanie = ${z.id} and rodzaj = 'wsk'`;
+    const [r] = pv ? [{ n: int(d.n) }] : await sql`select coalesce(max((dane->>'n')::int), 0) as n from qkolo.zdarzenia where kod = ${u.kod} and zadanie = ${z.id} and rodzaj = 'wsk'`;
     const n = Number(r.n) + 1;
     if (n > z.wskazowki.length) return { ok: 0, error: 'To już wszystkie wskazówki.' };
     await put('wsk', { n });
@@ -402,6 +404,14 @@ async function admin(sql: Sql, d: O): Promise<O> {
   const e = await owner(sql, d); if (e) return { ok: 0, error: e };
   const op = String(d.op || '');
   if (op === 'load') return await adminLoad(sql);
+  if (op === 'podglad') {
+    const [g] = await sql`select id, nazwa, wygasa::text as wygasa from qkolo.grupy where id = ${ckey(d.grupa).slice(0, 8)}`;
+    if (!g) return { ok: 0, error: 'Nie ma takiej grupy.' };
+    const s = d.s && typeof d.s === 'object' ? d.s : {};
+    if (!['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'slajdy'].includes(String(s.type))) return { ok: 0, error: 'unknown type' };
+    const r = await student(sql, s, { kod: '', grupa: g.id, imie: 'Widok ucznia', gnazwa: g.nazwa, koniec: g.wygasa || '', aktywny: true });
+    return s.type === 'login' || s.type === 'stan' ? { ...r, podglad: 1 } : r;
+  }
 
   if (op === 'group') {
     const id = ckey(d.id).slice(0, 8); if (!id) return { ok: 0, error: 'Podaj skrót grupy (litery i cyfry, np. SP).' };

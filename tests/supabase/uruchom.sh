@@ -80,7 +80,7 @@ if [[ "${1:-}" == qkolo ]]; then   # Q Koło: serwer na porcie 8800, test API i 
   if [[ "${2:-}" == serwer ]]; then echo "Serwer: http://localhost:8800/kolo/  (Ctrl+C kończy)"; wait $SRV; exit; fi
   FAIL=0
   node tests/supabase/qkolo_test.js http://localhost:8800 || FAIL=1
-  KATEX=vendor/katex python3 tests/e2e_kolo.py http://localhost:8800 || FAIL=1
+  KATEX=vendor/katex python3 tests/e2e_kolo.py http://localhost:8800 $KOLO_SHOTS || FAIL=1
   exit $FAIL
 fi
 if [[ "${1:-}" == qtest ]]; then   # Q Test: serwer na porcie 8795, e2e_test.py i symulacja 65 osób naraz

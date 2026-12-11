@@ -8,7 +8,11 @@ ponadpodstawowa), po 10 spotkań do czerwca 2027. Projekt zaakceptowany przez w�
 Każdy uczeń ma konto na czas programu. Wchodzi tak (prośba właściciela, 2026-12-11): wybiera grupę, wpisuje kod grupy
 podany przez prowadzącego na sali, wybiera siebie z listy (imię i inicjał nazwiska; bez kodu grupy lista jest niedostępna)
 i przy pierwszym wejściu ustawia własny PIN (4–8 cyfr). Prowadzący widzi w panelu, kto i kiedy ustawił PIN, może go wyzerować
-i zmienić kod grupy. Zapasowo działa osobisty kod `XXX-XXX` z kartki. Spotkanie widzi jako stronę www: slajdy (obrazy,
+i zmienić kod grupy. Zapasowo działa osobisty kod `XXX-XXX` z kartki.
+Prowadzący wchodzi do panelu przez `kolo/#panel`; na ekranie logowania odnośnik „Panel prowadzącego” widać tylko na urządzeniu
+prowadzącego (tryb prowadzącego QUOZ albo zapisany PIN), a na każdym urządzeniu działa trzykrotne stuknięcie w nazwę „Q Koło”
+(także w aplikacji na ekranie głównym, bez paska adresu). Przycisk „Widok ucznia” w panelu (`#podglad/<grupa>`, op `podglad`)
+pokazuje stronę tak jak uczeń grupy: odpowiedzi są sprawdzane, ale nic nie trafia do bazy ani do statystyk. Spotkanie widzi jako stronę www: slajdy (obrazy,
 bez pliku do pobrania) i zadania z wzorami w KaTeX-u. Prowadzący odsłania stopniowo spotkania, kolejne slajdy
 i poszczególne zadania, a rozwiązania włącza ręcznie (decyzja właściciela, 2026-12-11). Treść zadania jest jednocześnie
 na tablicy i w telefonie. W pracy własnej uczeń przechodzi do kolejnego zadania we własnym tempie, a prowadzący widzi

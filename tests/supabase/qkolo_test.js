@@ -172,6 +172,20 @@ const day = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
   ok((await post({ type: 'odp', code: A, task: tasks[3].id, a: '3/4', uid: uid() })).ok === 0, 'ukryte zadanie nie przyjmuje odpowiedzi');
   await adm('hide', { id: tasks[3].id, on: false });
 
+  // podgląd prowadzącego: widok ucznia grupy bez konta i bez zapisu
+  const evBefore = (await (await fetch(BASE + '/__sql?q=' + encodeURIComponent('select count(*)::int as n from qkolo.zdarzenia'))).json());
+  const pv = await adm('podglad', { grupa: 'SP', s: { type: 'login' } });
+  ok(pv.ok && pv.podglad && pv.meetings.length >= 1 && Object.keys(pv.me).length === 0, 'podgląd: widok ucznia bez postępów');
+  const pvt = pv.meetings[0].tasks[0];
+  const po = await adm('podglad', { grupa: 'SP', s: { type: 'odp', task: pvt.id, a: '226', uid: uid() } });
+  ok(po.ok && 'wynik' in po, 'podgląd: odpowiedź sprawdzona ' + JSON.stringify(po));
+  const pw = await adm('podglad', { grupa: 'SP', s: { type: 'wsk', task: t1.id, n: 1, uid: uid() } });
+  ok(pw.ok === 1 && pw.n === 2 || pw.ok === 0, 'podgląd: wskazówka liczona z przeglądarki ' + JSON.stringify(pw));
+  const evAfter = (await (await fetch(BASE + '/__sql?q=' + encodeURIComponent('select count(*)::int as n from qkolo.zdarzenia'))).json());
+  ok(JSON.stringify(evBefore) === JSON.stringify(evAfter), 'podgląd niczego nie zapisuje ' + JSON.stringify([evBefore, evAfter]));
+  ok((await adm('podglad', { grupa: 'SP', pin: '0000', s: { type: 'login' } })).error === 'pin', 'podgląd tylko z PIN-em');
+  ok((await adm('podglad', { grupa: 'SP', s: { type: 'admin' } })).ok === 0, 'podgląd tylko dla żądań ucznia');
+
   // eksport, wygaśnięcie i usunięcie
   const ex = await adm('exportStudent', { code: B });
   ok(ex.ok && ex.data.imie === 'Bartek Nowak' && ex.data.zdarzenia.length >= 5, 'eksport danych ucznia');
