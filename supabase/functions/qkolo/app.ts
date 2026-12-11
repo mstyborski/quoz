@@ -1,0 +1,579 @@
+// Q Koło: serwer strony kółka olimpijskiego (docs/Q_KOLO.md). Kontrakt jak w pozostałych modułach (docs/ARCHITEKTURA.md):
+// GET ?action=… (tablica, pobranie materiału), POST z JSON jako text/plain, odpowiedź { ok: 1, … } albo { ok: 0, error }.
+// Uczeń loguje się kodem i widzi tylko siebie. Tablica dostaje wyłącznie liczby, bez imion. Panel tylko dla właściciela
+// (PIN z wspolne.prowadzacy). Klucz odpowiedzi nigdy nie wychodzi poza panel, rozwiązanie dopiero po odsłonięciu.
+import { bump, checkPin, clean, gate, json, log, peek, type Sql, stamp, today } from '../_shared/wspolne.ts';
+
+const M = 'qkolo';
+// deno-lint-ignore no-explicit-any
+type O = Record<string, any>;
+type Env = (k: string) => string | undefined;
+
+const TYPY = ['otwarte', 'liczba', 'wybor'];
+const LIT = 'ABCDEFGH';
+const MAXPLIK = 15 * 1024 * 1024;
+const DEF_PRZECH = 30;   // dni przechowywania danych ucznia po wygaśnięciu konta (decyzja właściciela, 2026-12-11)
+
+export const ckey = (s: unknown) => String(s ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const num = (v: unknown, d = 0) => { const x = Number(v); return isFinite(x) ? x : d; };
+const int = (v: unknown) => { const x = Math.round(Number(v)); return isFinite(x) ? x : 0; };
+const dateOr = (v: unknown) => /^\d{4}-\d{2}-\d{2}$/.test(String(v ?? '')) ? String(v) : null;
+const text = (s: unknown, n: number) => String(s ?? '').replace(/\r\n?/g, '\n').slice(0, n);
+function rnd(n: number) { return crypto.getRandomValues(new Uint32Array(1))[0] % n; }
+function newCode(): string { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let o = ''; for (let i = 0; i < 6; i++) o += a.charAt(rnd(a.length)); return o.slice(0, 3) + '-' + o.slice(3); }
+function token(): string { const b = crypto.getRandomValues(new Uint8Array(24)); return Array.from(b, (x) => x.toString(16).padStart(2, '0')).join(''); }
+const uidOk = (s: unknown) => /^[A-Za-z0-9_-]{6,40}$/.test(String(s ?? '')) ? String(s) : '';
+
+// ---------- sprawdzanie odpowiedzi ----------
+// Liczba: przecinek lub kropka, ułamek a/b, spacje bez znaczenia; kilka poprawnych odpowiedzi w kluczu po średniku.
+function asNum(s: string): number | null {
+  const t = s.replace(/\s+/g, '').replace(/\$/g, '').replace(/,/g, '.').replace(/−/g, '-');
+  if (/^[-+]?\d+(\.\d+)?$/.test(t)) return Number(t);
+  const m = t.match(/^([-+]?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  if (m && Number(m[2]) !== 0) return Number(m[1]) / Number(m[2]);
+  return null;
+}
+const plain = (s: string) => s.toLowerCase().replace(/\s+/g, '').replace(/\$/g, '').replace(/,/g, '.');
+export function check(z: O, a: unknown): boolean | null {
+  const ans = String(a ?? '').trim();
+  if (!ans) return false;
+  if (z.typ === 'wybor') return ans.toUpperCase() === String(z.klucz).trim().toUpperCase();
+  if (z.typ === 'liczba') {
+    const x = asNum(ans);
+    return String(z.klucz).split(';').map((k) => k.trim()).filter(Boolean).some((k) => {
+      const y = asNum(k);
+      return x !== null && y !== null ? Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(y)) : plain(k) === plain(ans);
+    });
+  }
+  return null;
+}
+
+// ---------- import zadań z tekstu ----------
+// Zadanie zaczyna się od wiersza „## Tytuł”. W środku: treść (markdown z LaTeX-em), opcje „A) …”, „Odpowiedź: …”,
+// „Wskazówka: …” (może być kilka, ciągną się do następnego znacznika), „Poziom: 1–3”, „Rozwiązanie:” (do końca zadania).
+export function parseTasks(src: string): { tasks: O[]; errors: string[] } {
+  const lines = text(src, 500000).split('\n'), tasks: O[] = [], errors: string[] = [];
+  let cur: O | null = null, mode = 'tresc';
+  const end = () => {
+    if (!cur) return;
+    const t = cur;
+    t.tresc = t.tresc.join('\n').trim(); t.rozwiazanie = t.rozwiazanie.join('\n').trim();
+    t.wskazowki = t.wskazowki.map((w: string[]) => w.join('\n').trim()).filter(Boolean);
+    t.typ = t.opcje.length ? 'wybor' : t.klucz ? 'liczba' : 'otwarte';
+    if (!t.tresc) errors.push(`Zadanie „${t.tytul}” (wiersz ${t.wiersz}) nie ma treści.`);
+    if (t.typ === 'wybor') {
+      if (!t.klucz) errors.push(`Zadanie „${t.tytul}” (wiersz ${t.wiersz}) ma opcje, ale nie ma wiersza „Odpowiedź: …”.`);
+      else if (!/^[A-H]$/i.test(t.klucz) || LIT.indexOf(t.klucz.toUpperCase()) >= t.opcje.length) errors.push(`Zadanie „${t.tytul}” (wiersz ${t.wiersz}): odpowiedź musi być literą jednej z opcji.`);
+      else t.klucz = t.klucz.toUpperCase();
+    }
+    tasks.push(t); cur = null;
+  };
+  lines.forEach((ln, i) => {
+    const h = ln.match(/^#{2,3}\s+(.*)$/);
+    if (h) { end(); cur = { tytul: clean(h[1], 200), tresc: [], opcje: [], klucz: '', wskazowki: [], rozwiazanie: [], poziom: 1, wiersz: i + 1 }; mode = 'tresc'; return; }
+    if (!cur) { if (ln.trim()) errors.push(`Wiersz ${i + 1}: tekst przed pierwszym zadaniem (zadanie zaczyna się od „## Tytuł”).`); return; }
+    const c = cur;
+    if (mode !== 'rozw') {
+      let m = ln.match(/^\s*([A-H])\)\s+(.*)$/);
+      if (m && mode === 'tresc' && LIT.indexOf(m[1]) === c.opcje.length) { c.opcje.push(m[2].trim()); return; }
+      m = ln.match(/^\s*Odpowied[źz]\s*:\s*(.*)$/i);
+      if (m) { c.klucz = m[1].trim(); mode = 'po'; return; }
+      m = ln.match(/^\s*Poziom\s*:\s*([123])\s*$/i);
+      if (m) { c.poziom = Number(m[1]); return; }
+      m = ln.match(/^\s*Wskaz[óo]wka\s*:\s*(.*)$/i);
+      if (m) { c.wskazowki.push([m[1]]); mode = 'wsk'; return; }
+      m = ln.match(/^\s*Rozwi[ąa]zanie\s*:\s*(.*)$/i);
+      if (m) { c.rozwiazanie.push(m[1]); mode = 'rozw'; return; }
+    }
+    if (mode === 'rozw') c.rozwiazanie.push(ln);
+    else if (mode === 'wsk') c.wskazowki[c.wskazowki.length - 1].push(ln);
+    else if (mode === 'tresc') c.tresc.push(ln);
+    else if (ln.trim()) errors.push(`Wiersz ${i + 1}: po „Odpowiedź:” oczekuję „Wskazówka:”, „Poziom:” albo „Rozwiązanie:”.`);
+  });
+  end();
+  if (!tasks.length && !errors.length) errors.push('Nie znalazłem żadnego zadania (zadanie zaczyna się od „## Tytuł”).');
+  return { tasks, errors };
+}
+
+// ---------- ustawienia i porządki ----------
+async function retention(sql: Sql): Promise<number> {
+  const [r] = await sql`select wartosc from wspolne.ustawienia where modul = ${M} and klucz = 'przechowywanie'`;
+  const n = r ? int(r.wartosc) : DEF_PRZECH;
+  return n >= 0 && n <= 730 ? n : DEF_PRZECH;
+}
+// Usuwa uczniów, których konto wygasło dawniej niż okres przechowywania, i nieważne odnośniki. Najwyżej co 10 minut na instancję.
+let lastClean = 0;
+export async function cleanup(sql: Sql, force = false): Promise<number> {
+  if (!force && Date.now() - lastClean < 600000) return 0;
+  lastClean = Date.now();
+  const days = await retention(sql);
+  const del = await sql`delete from qkolo.uczniowie u using qkolo.grupy g
+    where u.grupa = g.id and coalesce(u.wygasa, g.wygasa) is not null and coalesce(u.wygasa, g.wygasa) + ${days}::int < ${today()}::date returning u.kod`;
+  await sql`delete from qkolo.odnosniki where do_kiedy < now()`;
+  if (del.length) await log(sql, M, 'system', 'usunięcie po okresie przechowywania', String(del.length));
+  return del.length;
+}
+
+async function bumpV(sql: Sql, grupa: string) {
+  await sql`insert into qkolo.zajecia (grupa, wersja) values (${grupa}, 1)
+    on conflict (grupa) do update set wersja = qkolo.zajecia.wersja + 1, zmiana = now()`;
+}
+async function live(sql: Sql, grupa: string): Promise<{ stan: O; wersja: number }> {
+  const [r] = await sql`select stan, wersja from qkolo.zajecia where grupa = ${grupa}`;
+  return r ? { stan: r.stan || {}, wersja: Number(r.wersja) } : { stan: {}, wersja: 0 };
+}
+
+// ---------- uczeń ----------
+const UCOLS = `u.kod, u.imie, u.grupa, u.aktywny, u.wygasa::text as wygasa, coalesce(u.wygasa, g.wygasa)::text as koniec, g.nazwa as gnazwa, u.ostatnio, u.utworzono`;
+async function auth(sql: Sql, d: O): Promise<O> {
+  const key = ckey(d.code);
+  if (key.length < 6) return { error: 'Wpisz swój kod (6 znaków, np. ABC-123).' };
+  if (await peek(sql, 'qk_kod_blad') >= 30) return { error: 'Zbyt wiele błędnych kodów. Spróbuj ponownie za 10 minut.' };
+  const [u] = await sql.unsafe(`select ${UCOLS} from qkolo.uczniowie u join qkolo.grupy g on g.id = u.grupa where u.klucz = $1`, [key]);
+  if (!u) { await bump(sql, 'qk_kod_blad', 600); return { error: 'Nie znam tego kodu. Sprawdź go albo zapytaj prowadzącego.' }; }
+  if (!u.aktywny) return { error: 'Twój dostęp jest wyłączony. Porozmawiaj z prowadzącym.' };
+  if (u.koniec && u.koniec < today()) return { error: 'Program kółka się zakończył i konto wygasło. Dziękujemy za udział!' };
+  return u;
+}
+
+// Zadanie w wersji dla ucznia i tablicy: bez klucza; rozwiązanie tylko po odsłonięciu.
+const pub = (z: O) => ({ id: Number(z.id), sp: Number(z.spotkanie), tytul: z.tytul, tresc: z.tresc, typ: z.typ, opcje: z.opcje, nw: z.wskazowki.length,
+  poziom: z.poziom, rozw: z.rozw_widoczne ? z.rozwiazanie : '' });
+
+async function studentView(sql: Sql, u: O): Promise<O> {
+  const { stan, wersja } = await live(sql, u.grupa);
+  const sp = await sql`select id, nr, dzien::text as dzien, temat, opis from qkolo.spotkania where grupa = ${u.grupa} and otwarte order by nr, id`;
+  const ids = sp.map((s: O) => s.id);
+  const zs = ids.length ? await sql`select * from qkolo.zadania where spotkanie in ${sql(ids)} order by poz, id` : [];
+  const mat = ids.length ? await sql`select id, spotkanie, nazwa, rozmiar from qkolo.materialy where spotkanie in ${sql(ids)} order by id` : [];
+  // zadanie z tablicy jest widoczne, nawet gdy jego spotkanie nie jest jeszcze otwarte
+  let lz: O | null = null;
+  if (stan.zadanie) {
+    const [z] = await sql`select z.* from qkolo.zadania z join qkolo.spotkania s on s.id = z.spotkanie where z.id = ${stan.zadanie} and s.grupa = ${u.grupa}`;
+    if (z) lz = z;
+  }
+  const all = lz && !zs.some((z: O) => Number(z.id) === Number(lz!.id)) ? [...zs, lz] : zs;
+  const tids = all.map((z: O) => z.id);
+  const ev = tids.length ? await sql`select zadanie, rodzaj, dane, przyjeto from qkolo.zdarzenia where kod = ${u.kod} and zadanie in ${sql(tids)} order by id` : [];
+  const me: O = {};
+  const byId: O = {}; all.forEach((z: O) => { byId[z.id] = z; });
+  for (const e of ev) {
+    const k = String(e.zadanie), p = me[k] || (me[k] = { a: '', ok: null, n: 0, h: 0, done: false, help: false });
+    if (e.rodzaj === 'odp') { p.a = e.dane.a; p.ok = e.dane.ok; p.n++; p.t = e.przyjeto; }
+    if (e.rodzaj === 'wsk') p.h = Math.max(p.h, int(e.dane.n));
+    if (e.rodzaj === 'gotowe') p.done = true;
+    if (e.rodzaj === 'pomoc') p.help = !!e.dane.on;
+  }
+  // wskazówki odsłonięte przez ucznia; ocena odpowiedzi na otwarte pytanie z tablicy czeka na jego zamknięcie
+  for (const [k, p] of Object.entries(me) as [string, O][]) {
+    const z = byId[k]; p.hints = z ? z.wskazowki.slice(0, p.h) : [];
+    const asked = stan.tryb === 'pytanie' && Number(stan.zadanie) === Number(k) && p.t && stan.od && new Date(p.t) >= new Date(stan.od);
+    if (asked && stan.otwarte) p.ok = p.a ? 'czeka' : null;
+    delete p.t;
+  }
+  return { ok: 1, v: wersja, name: u.imie, group: u.grupa, gname: u.gnazwa, koniec: u.koniec || '',
+    live: { tryb: stan.tryb || 'brak', zadanie: stan.zadanie || null, otwarte: !!stan.otwarte, spotkanie: stan.spotkanie || null },
+    meetings: sp.map((s: O) => ({ id: Number(s.id), nr: s.nr, dzien: s.dzien, temat: s.temat, opis: s.opis,
+      tasks: zs.filter((z: O) => Number(z.spotkanie) === Number(s.id)).map(pub),
+      materials: mat.filter((m: O) => Number(m.spotkanie) === Number(s.id)).map((m: O) => ({ id: Number(m.id), nazwa: m.nazwa, rozmiar: m.rozmiar })) })),
+    liveTask: lz ? pub(lz) : null, me };
+}
+
+async function taskFor(sql: Sql, u: O, id: unknown): Promise<O | null> {
+  const [z] = await sql`select z.*, s.otwarte, s.grupa from qkolo.zadania z join qkolo.spotkania s on s.id = z.spotkanie where z.id = ${int(id)}`;
+  if (!z || z.grupa !== u.grupa) return null;
+  if (z.otwarte) return z;
+  const { stan } = await live(sql, u.grupa);
+  return Number(stan.zadanie) === Number(z.id) ? z : null;
+}
+
+async function student(sql: Sql, d: O): Promise<O> {
+  const u = await auth(sql, d); if (u.error) return { ok: 0, error: u.error, relogin: 1 };
+  const t = String(d.type);
+  if (t === 'login') {
+    await sql`update qkolo.uczniowie set ostatnio = now() where kod = ${u.kod}`;
+    cleanup(sql).catch(() => {});
+    return await studentView(sql, u);
+  }
+  if (t === 'stan') {
+    if (d.v !== undefined) { const { wersja } = await live(sql, u.grupa); if (int(d.v) === wersja && !d.full) return { ok: 1, same: 1, v: wersja }; }
+    return await studentView(sql, u);
+  }
+  if (t === 'plik') {
+    const [m] = await sql`select m.id from qkolo.materialy m join qkolo.spotkania s on s.id = m.spotkanie where m.id = ${int(d.id)} and s.grupa = ${u.grupa} and s.otwarte`;
+    if (!m) return { ok: 0, error: 'Ten materiał nie jest dostępny.' };
+    return { ok: 1, t: await fileToken(sql, m.id) };
+  }
+  const z = await taskFor(sql, u, d.task); if (!z) return { ok: 0, error: 'To zadanie nie jest teraz dostępne.' };
+  const uid = uidOk(d.uid); if (!uid) return { ok: 0, error: 'uid' };
+  const put = async (rodzaj: string, dane: O) => {
+    await sql`insert into qkolo.zdarzenia (uid, kod, zadanie, rodzaj, dane) values (${uid}, ${u.kod}, ${z.id}, ${rodzaj}, ${sql.json(dane)})
+      on conflict (kod, uid) do nothing`;
+    await sql`update qkolo.uczniowie set ostatnio = now() where kod = ${u.kod}`;
+  };
+  if (t === 'odp') {
+    if (z.typ === 'otwarte') return { ok: 0, error: 'To zadanie nie ma pola odpowiedzi.' };
+    const a = clean(d.a, 200); if (!a) return { ok: 0, error: 'Wpisz odpowiedź.' };
+    if (z.typ === 'wybor' && (!/^[A-H]$/.test(a) || LIT.indexOf(a) >= z.opcje.length)) return { ok: 0, error: 'Wybierz jedną z odpowiedzi.' };
+    const { stan } = await live(sql, u.grupa);
+    const isLive = stan.tryb === 'pytanie' && Number(stan.zadanie) === Number(z.id);
+    if (isLive && !stan.otwarte) return { ok: 0, error: 'Prowadzący zamknął już to pytanie.' };
+    if (await bump(sql, `qk_odp|${u.kod}|${Math.floor(Date.now() / 60000)}`, 120) > 30) return { ok: 0, error: 'Za dużo odpowiedzi w ciągu minuty. Chwila przerwy.' };
+    const ok = check(z, a);
+    await put('odp', { a, ok });
+    return { ok: 1, wynik: isLive ? 'czeka' : ok };
+  }
+  if (t === 'wsk') {
+    const [r] = await sql`select coalesce(max((dane->>'n')::int), 0) as n from qkolo.zdarzenia where kod = ${u.kod} and zadanie = ${z.id} and rodzaj = 'wsk'`;
+    const n = Number(r.n) + 1;
+    if (n > z.wskazowki.length) return { ok: 0, error: 'To już wszystkie wskazówki.' };
+    await put('wsk', { n });
+    return { ok: 1, n, hint: z.wskazowki[n - 1] };
+  }
+  if (t === 'gotowe') { await put('gotowe', {}); return { ok: 1 }; }
+  if (t === 'pomoc') { await put('pomoc', { on: !!d.on }); return { ok: 1 }; }
+  return { ok: 0, error: 'unknown type' };
+}
+
+// ---------- materiały ----------
+async function fileToken(sql: Sql, id: number): Promise<string> {
+  const t = token();
+  await sql`insert into qkolo.odnosniki (token, material, do_kiedy) values (${t}, ${id}, now() + interval '10 minutes')`;
+  return t;
+}
+async function fileGet(sql: Sql, t: string): Promise<Response> {
+  const [m] = /^[0-9a-f]{48}$/.test(t) ? await sql`select m.nazwa, m.typ, m.dane from qkolo.odnosniki o join qkolo.materialy m on m.id = o.material
+    where o.token = ${t} and o.do_kiedy > now()` : [];
+  if (!m) return new Response('Odnośnik wygasł. Wróć do aplikacji i otwórz materiał jeszcze raz.', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Access-Control-Allow-Origin': '*' } });
+  const name = String(m.nazwa).replace(/[^\p{L}\p{N} ._-]/gu, '_');
+  return new Response(m.dane, { headers: { 'Content-Type': m.typ, 'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(name)}`,
+    'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', 'Access-Control-Allow-Origin': '*' } });
+}
+
+// ---------- tablica (publiczna, bez imion) ----------
+async function board(sql: Sql, g: string): Promise<O> {
+  const [gr] = await sql`select id, nazwa from qkolo.grupy where id = ${g}`;
+  if (!gr) return { ok: 0, error: 'Nie ma takiej grupy.' };
+  const { stan, wersja } = await live(sql, g);
+  const [act] = await sql`select count(*)::int as n from qkolo.uczniowie where grupa = ${g} and aktywny and ostatnio > now() - interval '3 hours'`;
+  const out: O = { ok: 1, v: wersja, grupa: gr.id, nazwa: gr.nazwa, tryb: stan.tryb || 'brak', otwarte: !!stan.otwarte, wyniki: !!stan.wyniki, aktywni: act.n };
+  if (stan.tryb === 'pytanie' && stan.zadanie) {
+    const [z] = await sql`select z.* from qkolo.zadania z join qkolo.spotkania s on s.id = z.spotkanie where z.id = ${stan.zadanie} and s.grupa = ${g}`;
+    if (z) {
+      out.zadanie = pub(z);
+      // ostatnia odpowiedź każdego ucznia od chwili zadania pytania
+      const rows = await sql`select distinct on (kod) kod, dane from qkolo.zdarzenia where zadanie = ${z.id} and rodzaj = 'odp' and przyjeto >= ${stan.od || '1970-01-01'}
+        order by kod, id desc`;
+      const st: O = { n: rows.length };
+      if (stan.wyniki && !stan.otwarte) {
+        st.dobrze = rows.filter((r: O) => r.dane.ok === true).length;
+        if (z.typ === 'wybor') { st.rozklad = z.opcje.map((_: string, i: number) => rows.filter((r: O) => r.dane.a === LIT[i]).length); st.klucz = z.klucz; }
+      }
+      out.stat = st;
+    }
+  }
+  if (stan.tryb === 'praca' && stan.spotkanie) {
+    const [s] = await sql`select id, nr, temat from qkolo.spotkania where id = ${stan.spotkanie} and grupa = ${g}`;
+    if (s) {
+      const zs = await sql`select id, tytul, poziom from qkolo.zadania where spotkanie = ${s.id} order by poz, id`;
+      const ev = zs.length ? await sql`select zadanie, kod, rodzaj, dane from qkolo.zdarzenia where zadanie in ${sql(zs.map((z: O) => z.id))} order by id` : [];
+      const done: O = {}, help: O = {};
+      for (const e of ev) {
+        const k = e.zadanie + '|' + e.kod;
+        if (e.rodzaj === 'gotowe') done[k] = 1;
+        if (e.rodzaj === 'pomoc') help[k] = e.dane.on ? 1 : 0;
+      }
+      out.spotkanie = { nr: s.nr, temat: s.temat };
+      out.zadania = zs.map((z: O) => ({ tytul: z.tytul, poziom: z.poziom,
+        gotowe: Object.keys(done).filter((k) => k.startsWith(z.id + '|')).length,
+        pomoc: Object.keys(help).filter((k) => k.startsWith(z.id + '|') && help[k]).length }));
+    }
+  }
+  return out;
+}
+
+// ---------- panel (właściciel) ----------
+async function owner(sql: Sql, d: O): Promise<string | null> {
+  if (await peek(sql, 'qk_pin_blad') >= 10) return 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.';
+  const [t] = await sql`select pin_hash from wspolne.prowadzacy where login = '' and rola = 'owner'`;
+  if (!t || !t.pin_hash) return 'Nie ustawiono PIN-u właściciela (panel Q Matury).';
+  if (await checkPin(String(d.pin ?? '').trim(), t.pin_hash)) return null;
+  await bump(sql, 'qk_pin_blad', 600); return 'pin';
+}
+
+async function adminLoad(sql: Sql): Promise<O> {
+  await cleanup(sql);
+  const groups = await sql`select id, nazwa, wygasa::text as wygasa from qkolo.grupy order by poz, id`;
+  const st = await sql.unsafe(`select ${UCOLS} from qkolo.uczniowie u join qkolo.grupy g on g.id = u.grupa order by u.grupa, u.utworzono, u.kod`);
+  const sp = await sql`select id, grupa, nr, dzien::text as dzien, temat, opis, otwarte from qkolo.spotkania order by grupa, nr, id`;
+  const zs = await sql`select id, spotkanie, poz, tytul, tresc, typ, opcje, klucz, wskazowki, rozwiazanie, rozw_widoczne, poziom from qkolo.zadania order by poz, id`;
+  const mat = await sql`select id, spotkanie, nazwa, rozmiar, dodano from qkolo.materialy order by id`;
+  const lv = await sql`select grupa, stan, wersja from qkolo.zajecia`;
+  return { ok: 1, today: today(), przechowywanie: await retention(sql),
+    groups: groups.map((g: O) => ({ ...g, live: (lv.find((l: O) => l.grupa === g.id) || { stan: {} }).stan })),
+    students: st.map((u: O) => ({ code: u.kod, name: u.imie, group: u.grupa, wygasa: u.wygasa || '', koniec: u.koniec || '', on: u.aktywny, last: stamp(u.ostatnio) })),
+    meetings: sp.map((s: O) => ({ id: Number(s.id), grupa: s.grupa, nr: s.nr, dzien: s.dzien || '', temat: s.temat, opis: s.opis, otwarte: s.otwarte,
+      tasks: zs.filter((z: O) => Number(z.spotkanie) === Number(s.id)).map((z: O) => ({ id: Number(z.id), tytul: z.tytul, tresc: z.tresc, typ: z.typ, opcje: z.opcje,
+        klucz: z.klucz, wskazowki: z.wskazowki, rozwiazanie: z.rozwiazanie, rozw: z.rozw_widoczne, poziom: z.poziom })),
+      materials: mat.filter((m: O) => Number(m.spotkanie) === Number(s.id)).map((m: O) => ({ id: Number(m.id), nazwa: m.nazwa, rozmiar: m.rozmiar, dodano: stamp(m.dodano) })) })) };
+}
+
+async function meetingGroup(sql: Sql, id: unknown): Promise<string | null> {
+  const [s] = await sql`select grupa from qkolo.spotkania where id = ${int(id)}`; return s ? s.grupa : null;
+}
+async function taskGroup(sql: Sql, id: unknown): Promise<O | null> {
+  const [z] = await sql`select z.id, z.spotkanie, s.grupa from qkolo.zadania z join qkolo.spotkania s on s.id = z.spotkanie where z.id = ${int(id)}`; return z || null;
+}
+function taskFields(d: O): O | string {
+  const typ = TYPY.includes(d.typ) ? d.typ : 'otwarte';
+  const opcje = (Array.isArray(d.opcje) ? d.opcje : []).map((o: unknown) => text(o, 2000).trim()).filter(Boolean).slice(0, 8);
+  const wsk = (Array.isArray(d.wskazowki) ? d.wskazowki : []).map((o: unknown) => text(o, 5000).trim()).filter(Boolean).slice(0, 10);
+  let klucz = clean(d.klucz, 200);
+  if (!text(d.tresc, 1).trim() && !String(d.tresc ?? '').trim()) return 'Zadanie musi mieć treść.';
+  if (typ === 'wybor') {
+    if (opcje.length < 2) return 'Zadanie wyboru potrzebuje co najmniej dwóch odpowiedzi.';
+    klucz = klucz.toUpperCase();
+    if (!/^[A-H]$/.test(klucz) || LIT.indexOf(klucz) >= opcje.length) return 'Wskaż poprawną odpowiedź literą jednej z opcji.';
+  }
+  if (typ === 'liczba' && !klucz) return 'Podaj poprawną odpowiedź (kilka możliwych oddziel średnikiem).';
+  return { typ, opcje: typ === 'wybor' ? opcje : [], klucz: typ === 'otwarte' ? '' : klucz, wskazowki: wsk, tytul: clean(d.tytul, 200), tresc: text(d.tresc, 20000),
+    rozwiazanie: text(d.rozwiazanie, 40000), poziom: Math.min(3, Math.max(1, int(d.poziom) || 1)) };
+}
+
+async function admin(sql: Sql, d: O): Promise<O> {
+  const e = await owner(sql, d); if (e) return { ok: 0, error: e };
+  const op = String(d.op || '');
+  if (op === 'load') return await adminLoad(sql);
+
+  if (op === 'group') {
+    const id = ckey(d.id).slice(0, 8); if (!id) return { ok: 0, error: 'Podaj skrót grupy (litery i cyfry, np. SP).' };
+    await sql`insert into qkolo.grupy (id, nazwa, wygasa, poz) values (${id}, ${clean(d.nazwa, 120)}, ${dateOr(d.wygasa)}, ${int(d.poz)})
+      on conflict (id) do update set nazwa = excluded.nazwa, wygasa = excluded.wygasa`;
+    return { ok: 1 };
+  }
+  if (op === 'delGroup') {
+    const [n] = await sql`select count(*)::int as n from qkolo.uczniowie where grupa = ${String(d.id)}`;
+    if (n.n) return { ok: 0, error: 'Grupa ma uczniów. Najpierw usuń albo przenieś uczniów.' };
+    await sql`delete from qkolo.grupy where id = ${String(d.id)}`; return { ok: 1 };
+  }
+  if (op === 'settings') {
+    const n = int(d.przechowywanie); if (n < 0 || n > 730) return { ok: 0, error: 'Okres przechowywania: od 0 do 730 dni.' };
+    await sql`insert into wspolne.ustawienia (modul, klucz, wartosc) values (${M}, 'przechowywanie', ${sql.json(n)})
+      on conflict (modul, klucz) do update set wartosc = excluded.wartosc`;
+    return { ok: 1 };
+  }
+
+  // uczniowie
+  if (op === 'addStudents') {
+    const [g] = await sql`select id from qkolo.grupy where id = ${String(d.grupa)}`; if (!g) return { ok: 0, error: 'Wybierz grupę.' };
+    const names = (Array.isArray(d.names) ? d.names : []).map((n: unknown) => clean(n, 80)).filter(Boolean);
+    if (!names.length) return { ok: 0, error: 'Wpisz co najmniej jedno imię.' };
+    if (names.length > 100) return { ok: 0, error: 'Najwyżej 100 osób naraz.' };
+    const out: O[] = [];
+    await sql.begin(async (tx: Sql) => {
+      for (const nm of names) {
+        for (let i = 0; i < 20; i++) {
+          const kod = newCode();
+          const r = await tx`insert into qkolo.uczniowie (kod, klucz, imie, grupa, wygasa) values (${kod}, ${ckey(kod)}, ${nm}, ${g.id}, ${dateOr(d.wygasa)})
+            on conflict do nothing returning kod`;
+          if (r.length) { out.push({ code: kod, name: nm }); break; }
+        }
+      }
+      await log(tx, M, '', 'dodanie uczniów', `${g.id}: ${out.length}`);
+    });
+    return { ok: 1, added: out };
+  }
+  if (op === 'setStudent') {
+    const [u] = await sql`select kod from qkolo.uczniowie where klucz = ${ckey(d.code)}`; if (!u) return { ok: 0, error: 'Nie ma takiego ucznia.' };
+    if (d.name !== undefined) { const nm = clean(d.name, 80); if (!nm) return { ok: 0, error: 'Imię nie może być puste.' }; await sql`update qkolo.uczniowie set imie = ${nm} where kod = ${u.kod}`; }
+    if (d.group !== undefined) {
+      const [g] = await sql`select id from qkolo.grupy where id = ${String(d.group)}`; if (!g) return { ok: 0, error: 'Nie ma takiej grupy.' };
+      await sql`update qkolo.uczniowie set grupa = ${g.id} where kod = ${u.kod}`;
+    }
+    if (d.wygasa !== undefined) await sql`update qkolo.uczniowie set wygasa = ${dateOr(d.wygasa)} where kod = ${u.kod}`;
+    if (d.on !== undefined) await sql`update qkolo.uczniowie set aktywny = ${!!d.on} where kod = ${u.kod}`;
+    await log(sql, M, '', 'zmiana ucznia', u.kod);
+    return { ok: 1 };
+  }
+  if (op === 'delStudent') {
+    const r = await sql`delete from qkolo.uczniowie where klucz = ${ckey(d.code)} returning kod`;
+    if (!r.length) return { ok: 0, error: 'Nie ma takiego ucznia.' };
+    await log(sql, M, '', 'usunięcie ucznia', r[0].kod); return { ok: 1 };
+  }
+  if (op === 'exportStudent') {
+    const [u] = await sql.unsafe(`select ${UCOLS} from qkolo.uczniowie u join qkolo.grupy g on g.id = u.grupa where u.klucz = $1`, [ckey(d.code)]);
+    if (!u) return { ok: 0, error: 'Nie ma takiego ucznia.' };
+    const ev = await sql`select e.przyjeto, e.rodzaj, e.dane, z.tytul from qkolo.zdarzenia e join qkolo.zadania z on z.id = e.zadanie where e.kod = ${u.kod} order by e.id`;
+    await log(sql, M, '', 'eksport danych ucznia', u.kod);
+    return { ok: 1, data: { kod: u.kod, imie: u.imie, grupa: u.grupa, wygasa: u.koniec || '', utworzono: stamp(u.utworzono), ostatnio: stamp(u.ostatnio),
+      zdarzenia: ev.map((x: O) => ({ kiedy: stamp(x.przyjeto), rodzaj: x.rodzaj, zadanie: x.tytul, dane: x.dane })) } };
+  }
+
+  // spotkania i zadania
+  if (op === 'meeting') {
+    const f = { nr: int(d.nr), dzien: dateOr(d.dzien), temat: clean(d.temat, 200), opis: text(d.opis, 4000), otwarte: !!d.otwarte };
+    let grupa: string | null;
+    if (d.id) {
+      grupa = await meetingGroup(sql, d.id); if (!grupa) return { ok: 0, error: 'Nie ma takiego spotkania.' };
+      await sql`update qkolo.spotkania set ${sql(f)} where id = ${int(d.id)}`;
+    } else {
+      const [g] = await sql`select id from qkolo.grupy where id = ${String(d.grupa)}`; if (!g) return { ok: 0, error: 'Wybierz grupę.' };
+      grupa = g.id;
+      const [r] = await sql`insert into qkolo.spotkania ${sql({ ...f, grupa })} returning id`; d.id = r.id;
+    }
+    await bumpV(sql, grupa!); return { ok: 1, id: Number(d.id) };
+  }
+  if (op === 'delMeeting') {
+    const grupa = await meetingGroup(sql, d.id); if (!grupa) return { ok: 0, error: 'Nie ma takiego spotkania.' };
+    await sql`delete from qkolo.spotkania where id = ${int(d.id)}`; await bumpV(sql, grupa); return { ok: 1 };
+  }
+  if (op === 'task') {
+    const f = taskFields(d); if (typeof f === 'string') return { ok: 0, error: f };
+    if (d.id) {
+      const z = await taskGroup(sql, d.id); if (!z) return { ok: 0, error: 'Nie ma takiego zadania.' };
+      await sql`update qkolo.zadania set ${sql({ ...f, zmiana: new Date() })} where id = ${z.id}`;
+      await bumpV(sql, z.grupa); return { ok: 1, id: Number(z.id) };
+    }
+    const grupa = await meetingGroup(sql, d.spotkanie); if (!grupa) return { ok: 0, error: 'Wybierz spotkanie.' };
+    const [p] = await sql`select coalesce(max(poz), 0) + 1 as p from qkolo.zadania where spotkanie = ${int(d.spotkanie)}`;
+    const [r] = await sql`insert into qkolo.zadania ${sql({ ...f, spotkanie: int(d.spotkanie), poz: Number(p.p) })} returning id`;
+    await bumpV(sql, grupa); return { ok: 1, id: Number(r.id) };
+  }
+  if (op === 'delTask') {
+    const z = await taskGroup(sql, d.id); if (!z) return { ok: 0, error: 'Nie ma takiego zadania.' };
+    await sql`delete from qkolo.zadania where id = ${z.id}`; await bumpV(sql, z.grupa); return { ok: 1 };
+  }
+  if (op === 'moveTask') {
+    const z = await taskGroup(sql, d.id); if (!z) return { ok: 0, error: 'Nie ma takiego zadania.' };
+    const list = await sql`select id from qkolo.zadania where spotkanie = ${z.spotkanie} order by poz, id`;
+    const ids = list.map((r: O) => Number(r.id)), i = ids.indexOf(Number(z.id)), j = i + (int(d.dir) < 0 ? -1 : 1);
+    if (j < 0 || j >= ids.length) return { ok: 1 };
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+    await sql.begin(async (tx: Sql) => { for (let k = 0; k < ids.length; k++) await tx`update qkolo.zadania set poz = ${k + 1} where id = ${ids[k]}`; });
+    await bumpV(sql, z.grupa); return { ok: 1 };
+  }
+  if (op === 'import') {
+    const grupa = await meetingGroup(sql, d.spotkanie); if (!grupa) return { ok: 0, error: 'Wybierz spotkanie.' };
+    const { tasks, errors } = parseTasks(String(d.text ?? ''));
+    if (errors.length) return { ok: 0, error: 'Plik ma błędy – nic nie zapisałem.', errors: errors.slice(0, 30) };
+    const sid = int(d.spotkanie);
+    await sql.begin(async (tx: Sql) => {
+      if (d.mode === 'replace') await tx`delete from qkolo.zadania where spotkanie = ${sid}`;
+      const [p] = await tx`select coalesce(max(poz), 0) as p from qkolo.zadania where spotkanie = ${sid}`;
+      let poz = Number(p.p);
+      for (const t of tasks) {
+        await tx`insert into qkolo.zadania (spotkanie, poz, tytul, tresc, typ, opcje, klucz, wskazowki, rozwiazanie, poziom)
+          values (${sid}, ${++poz}, ${t.tytul}, ${t.tresc}, ${t.typ}, ${tx.array(t.opcje)}::text[], ${t.klucz}, ${tx.array(t.wskazowki)}::text[], ${t.rozwiazanie}, ${t.poziom})`;
+      }
+    });
+    await bumpV(sql, grupa); return { ok: 1, n: tasks.length };
+  }
+  if (op === 'reveal') {
+    if (d.spotkanie) {
+      const grupa = await meetingGroup(sql, d.spotkanie); if (!grupa) return { ok: 0, error: 'Nie ma takiego spotkania.' };
+      await sql`update qkolo.zadania set rozw_widoczne = ${!!d.on} where spotkanie = ${int(d.spotkanie)} and rozwiazanie <> ''`;
+      await bumpV(sql, grupa); return { ok: 1 };
+    }
+    const z = await taskGroup(sql, d.id); if (!z) return { ok: 0, error: 'Nie ma takiego zadania.' };
+    await sql`update qkolo.zadania set rozw_widoczne = ${!!d.on} where id = ${z.id}`; await bumpV(sql, z.grupa); return { ok: 1 };
+  }
+
+  // zajęcia na żywo
+  if (op === 'live') {
+    const [g] = await sql`select id from qkolo.grupy where id = ${String(d.grupa)}`; if (!g) return { ok: 0, error: 'Wybierz grupę.' };
+    const { stan } = await live(sql, g.id);
+    const tryb = ['brak', 'pytanie', 'praca'].includes(d.tryb) ? d.tryb : 'brak';
+    const n: O = { tryb };
+    if (tryb === 'pytanie') {
+      const z = await taskGroup(sql, d.zadanie); if (!z || z.grupa !== g.id) return { ok: 0, error: 'Wybierz zadanie tej grupy.' };
+      const same = Number(stan.zadanie) === Number(z.id) && stan.tryb === 'pytanie';
+      n.zadanie = Number(z.id); n.spotkanie = Number(z.spotkanie);
+      n.otwarte = d.otwarte === undefined ? true : !!d.otwarte;
+      n.wyniki = !!d.wyniki;
+      n.od = same && !d.odNowa ? stan.od : new Date().toISOString();
+    }
+    if (tryb === 'praca') {
+      const grupa = await meetingGroup(sql, d.spotkanie); if (grupa !== g.id) return { ok: 0, error: 'Wybierz spotkanie tej grupy.' };
+      n.spotkanie = int(d.spotkanie);
+      await sql`update qkolo.spotkania set otwarte = true where id = ${n.spotkanie}`;
+    }
+    await sql`insert into qkolo.zajecia (grupa, stan, wersja) values (${g.id}, ${sql.json(n)}, 1)
+      on conflict (grupa) do update set stan = excluded.stan, wersja = qkolo.zajecia.wersja + 1, zmiana = now()`;
+    return { ok: 1, live: n };
+  }
+  if (op === 'postepy') {
+    const [g] = await sql`select id from qkolo.grupy where id = ${String(d.grupa)}`; if (!g) return { ok: 0, error: 'Wybierz grupę.' };
+    const sid = int(d.spotkanie);
+    const zs = await sql`select z.id, z.tytul, z.typ, z.wskazowki, z.klucz from qkolo.zadania z join qkolo.spotkania s on s.id = z.spotkanie
+      where s.id = ${sid} and s.grupa = ${g.id} order by z.poz, z.id`;
+    const us = await sql`select kod, imie, ostatnio from qkolo.uczniowie where grupa = ${g.id} and aktywny order by imie, kod`;
+    const ev = zs.length ? await sql`select kod, zadanie, rodzaj, dane, przyjeto from qkolo.zdarzenia where zadanie in ${sql(zs.map((z: O) => z.id))} order by id` : [];
+    const cell: O = {};
+    for (const e of ev) {
+      const k = e.kod + '|' + e.zadanie, c = cell[k] || (cell[k] = { a: '', ok: null, n: 0, h: 0, done: false, help: false });
+      if (e.rodzaj === 'odp') { c.a = e.dane.a; c.ok = e.dane.ok; c.n++; }
+      if (e.rodzaj === 'wsk') c.h = Math.max(c.h, int(e.dane.n));
+      if (e.rodzaj === 'gotowe') c.done = true;
+      if (e.rodzaj === 'pomoc') c.help = !!e.dane.on;
+      c.t = stamp(e.przyjeto);
+    }
+    await log(sql, M, '', 'podgląd postępów', `${g.id} / ${sid}`);
+    return { ok: 1, tasks: zs.map((z: O) => ({ id: Number(z.id), tytul: z.tytul, typ: z.typ, nw: z.wskazowki.length, klucz: z.klucz })),
+      students: us.map((u: O) => ({ code: u.kod, name: u.imie, last: stamp(u.ostatnio), cells: zs.map((z: O) => cell[u.kod + '|' + z.id] || null) })) };
+  }
+
+  // materiały
+  if (op === 'upload') {
+    const grupa = await meetingGroup(sql, d.spotkanie); if (!grupa) return { ok: 0, error: 'Wybierz spotkanie.' };
+    const nazwa = clean(d.nazwa, 160); if (!nazwa) return { ok: 0, error: 'Podaj nazwę pliku.' };
+    let bytes: Uint8Array;
+    try { bytes = Uint8Array.from(atob(String(d.b64 || '')), (c) => c.charCodeAt(0)); } catch { return { ok: 0, error: 'Nie udało się odczytać pliku.' }; }
+    if (!bytes.length) return { ok: 0, error: 'Plik jest pusty.' };
+    if (bytes.length > MAXPLIK) return { ok: 0, error: 'Plik jest większy niż 15 MB.' };
+    const pdf = bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46;   // %PDF
+    if (!pdf) return { ok: 0, error: 'Przyjmuję tylko pliki PDF.' };
+    const [r] = await sql`insert into qkolo.materialy (spotkanie, nazwa, typ, rozmiar, dane) values (${int(d.spotkanie)}, ${nazwa}, 'application/pdf', ${bytes.length}, ${bytes})
+      returning id`;
+    await bumpV(sql, grupa); return { ok: 1, id: Number(r.id) };
+  }
+  if (op === 'delMaterial') {
+    const [m] = await sql`delete from qkolo.materialy where id = ${int(d.id)} returning spotkanie`;
+    if (!m) return { ok: 0, error: 'Nie ma takiego materiału.' };
+    const grupa = await meetingGroup(sql, m.spotkanie); if (grupa) await bumpV(sql, grupa);
+    return { ok: 1 };
+  }
+  if (op === 'plik') {
+    const [m] = await sql`select id from qkolo.materialy where id = ${int(d.id)}`; if (!m) return { ok: 0, error: 'Nie ma takiego materiału.' };
+    return { ok: 1, t: await fileToken(sql, m.id) };
+  }
+  return { ok: 0, error: 'unknown op' };
+}
+
+// ---------- wejście ----------
+export async function handle(req: Request, sql: Sql, _env: Env): Promise<Response> {
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'content-type' } });
+  try {
+    if (req.method === 'GET') {
+      const p = new URL(req.url).searchParams, a = p.get('action');
+      if (a === 'config') {
+        const gs = await sql`select id, nazwa from qkolo.grupy order by poz, id`;
+        return json({ ok: 1, title: 'Q Koło', groups: gs });
+      }
+      if (a === 'board') return json(await board(sql, ckey(p.get('g')).slice(0, 8)));
+      if (a === 'plik') return await fileGet(sql, String(p.get('t') || ''));
+      return json({ ok: 0, error: 'unknown action' });
+    }
+    const body = await req.text();
+    if (body.length > 25e6) return json({ ok: 0, error: 'Żądanie jest zbyt duże.' });
+    let d: O; try { d = JSON.parse(body); } catch { return json({ ok: 0, error: 'json' }); }
+    if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
+    const big = d.type === 'admin' && d.op === 'upload';   // plik PDF może być większy niż zwykłe żądanie
+    const g = await gate(sql, req, big ? '' : body, M); if (g) return json(g);
+    if (d.type === 'admin') return json(await admin(sql, d));
+    if (['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'plik'].includes(String(d.type))) return json(await student(sql, d));
+    return json({ ok: 0, error: 'unknown type' });
+  } catch (err) {
+    console.error(err);
+    return json({ ok: 0, error: 'Błąd serwera. Spróbuj ponownie za chwilę.' });
+  }
+}

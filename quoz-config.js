@@ -14,7 +14,8 @@
     pytania: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qpytania',   // Q Pytania
     fiszki: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qfiszki',    // Q Fiszki
     test: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qtest/ariz',      // Q Test (test domyślny ARiZ na Supabase od 2026-12-09; pozostałe testy: test/testy.js)
-    matura: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qmatura'     // Q Matura (Supabase od 2026-12-09)
+    matura: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qmatura',    // Q Matura (Supabase od 2026-12-09)
+    kolo: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qkolo'        // Q Koło – kółko olimpijskie (od 2026-12-11)
   };
   // Strony z opisem modułów (link „Poleć Q Maturę” w aplikacji). Po przejściu na własną domenę wystarczy zmienić adres tutaj.
   window.QUOZ_STRONY = window.QUOZ_STRONY || {
@@ -32,7 +33,7 @@
   //    żeby serwer mógł policzyć urządzenia dziennie. Pomijane: localhost, przeglądarki sterowane automatycznie i boty.
   var sent = {};
   function hitKey() {
-    var seg = location.pathname.replace(/\/index\.html$/, '/').split('/').filter(Boolean), mods = ['profil', 'v2', 'impo', 'pytania', 'fiszki', 'test', 'matura'];
+    var seg = location.pathname.replace(/\/index\.html$/, '/').split('/').filter(Boolean), mods = ['profil', 'v2', 'impo', 'pytania', 'fiszki', 'test', 'matura', 'kolo'];
     var m = 'start'; for (var i = seg.length - 1; i >= 0; i--) if (mods.indexOf(seg[i]) >= 0) { m = seg[i]; break; }
     if (m === 'v2' && /[?&]glosowanie/.test(location.search)) m = 'glos';
     var h = location.hash;
