@@ -1,0 +1,55 @@
+# Q Koło – strona kółka olimpijskiego w QUOZ
+
+Kółko olimpijskie z matematyki w programie „Zdolni z Pomorza” (PG), dwie grupy: SP (klasy 7–8) i SPP (szkoła
+ponadpodstawowa), po 10 spotkań do czerwca 2027. Projekt zaakceptowany przez właściciela 2026-12-11.
+
+## Zasada
+
+Każdy uczeń ma konto na czas programu. Wchodzi tak (prośba właściciela, 2026-12-11): wybiera grupę, wpisuje kod grupy
+podany przez prowadzącego na sali, wybiera siebie z listy (imię i inicjał nazwiska; bez kodu grupy lista jest niedostępna)
+i przy pierwszym wejściu ustawia własny PIN (4–8 cyfr). Prowadzący widzi w panelu, kto i kiedy ustawił PIN, może go wyzerować
+i zmienić kod grupy. Zapasowo działa osobisty kod `XXX-XXX` z kartki. Spotkanie widzi jako stronę www: slajdy (obrazy,
+bez pliku do pobrania) i zadania z wzorami w KaTeX-u. Prowadzący odsłania stopniowo spotkania, kolejne slajdy
+i poszczególne zadania, a rozwiązania włącza ręcznie (decyzja właściciela, 2026-12-11). Treść zadania jest jednocześnie
+na tablicy i w telefonie. W pracy własnej uczeń przechodzi do kolejnego zadania we własnym tempie, a prowadzący widzi
+w panelu, kto na jakim etapie jest (imię i nazwisko). Tablica pokazuje wyłącznie liczby.
+
+## Adresy
+
+- `kolo/` – uczeń (logowanie kodem, spotkania, slajdy, zadania, wskazówki, „Potrzebuję pomocy”).
+- `kolo/#tablica/SP` – tablica grupy (bez PIN-u, publiczne odczyty bez imion): ekran powitalny z kodem QR, zadanie
+  z licznikiem odpowiedzi i rozkładem po zamknięciu, w pracy własnej paski „skończone” i liczba próśb o pomoc.
+- `kolo/#panel` – panel (PIN właściciela, ten sam co w Q Maturze): Na żywo (zadanie na tablicę, zamknięcie pytania,
+  rozwiązania, slajdy, praca własna, macierz postępów), Spotkania i zadania (edytor z podglądem, import z tekstu,
+  wgrywanie PDF slajdów), Uczniowie (dodawanie listą, kartki z kodami do wydruku, eksport i usunięcie danych osoby),
+  Grupy i ustawienia (data końca programu, okres przechowywania).
+
+## Serwer i dane
+
+Serwer `supabase/functions/qkolo/app.ts`, adres `QUOZ_API.kolo`, schemat `qkolo` (migracja `20261211210000_qkolo.sql`):
+`grupy` (data końca programu), `uczniowie` (kod, imię, grupa, własna data wygaśnięcia), `spotkania` (`otwarte`),
+`zadania` (`typ`: otwarte, liczba, wybor; `klucz` nigdy nie wychodzi poza panel; `ukryte`, `rozw_widoczne`),
+`prezentacje` (`widoczne_do` – liczba odsłoniętych slajdów) i `slajdy` (obrazy WebP/JPEG/PNG), `odnosniki`
+(przepustki do obrazów slajdów na 3 godziny), `zdarzenia` (dziennik ucznia: odp, wsk, gotowe, pomoc; tylko dopisywany),
+`zajecia` (stan tablicy grupy i wersja do taniego odpytywania).
+
+Slajdy: prowadzący wgrywa PDF w panelu, przeglądarka zamienia strony na obrazy (pdf.js z `vendor/pdfjs`,
+`isEvalSupported: false`) i wysyła je po jednym. Uczeń dostaje obraz tylko odsłoniętego slajdu (sprawdza serwer przy
+każdym pobraniu). Zrzutu ekranu nie da się zablokować; pliku PDF uczeń nie dostaje.
+
+Zadania z plików LaTeX: `python3 kolo/narzedzia/tex2kolo.py plik.tex > zadania.txt` (środowiska `zadanie`,
+`rozwiazanie`, `\podpowiedz`, opcjonalnie `\odpowiedz{…}` i `\opcje{…}{…}`; TikZ jako SVG, gdy jest pdflatex),
+potem w panelu „Wczytaj zadania z tekstu”. Ten sam format można pisać ręcznie (`## Tytuł`, `Odpowiedź:`,
+`Wskazówka:`, `Poziom:`, `Rozwiązanie:`).
+
+## Dane osobowe
+
+Tylko imię (imię i nazwisko albo pseudonim, jak wpisze prowadzący), kod i skrót PIN-u ustawionego przez ucznia. Imię widzi prowadzący i sam uczeń, nigdy
+tablica. Po dacie końca programu logowanie jest zablokowane, a po 30 dniach (decyzja właściciela, 2026-12-11; ustawienie
+w panelu) serwer usuwa ucznia kaskadowo z dziennikiem. Eksport i usunięcie danych osoby w panelu, wpisy w
+`wspolne.dziennik_dostepu`. Wymagania formalne dla niepełnoletnich jak w CLAUDE.md („Dane osobowe”).
+
+## Testy
+
+`bash tests/supabase/uruchom.sh qkolo` – test API (`tests/supabase/qkolo_test.js`) i e2e ucznia, tablicy i panelu
+(`tests/e2e_kolo.py`, także wgranie PDF i oglądanie slajdów). `python3 kolo/narzedzia/tex2kolo.py --test`.

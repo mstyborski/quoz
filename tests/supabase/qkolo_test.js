@@ -1,0 +1,192 @@
+// Q Koło: test kontraktu API na lokalnym serwerze (tests/supabase/serwer_qkolo.ts).
+// Sprawdza: konta i logowanie kodem, wygaśnięcie i usunięcie po okresie przechowywania, zadania i import z tekstu,
+// sprawdzanie odpowiedzi, pytanie na tablicy (ocena dopiero po zamknięciu), wskazówki, rozwiązania odsłaniane przez
+// prowadzącego, tablicę bez imion i kluczy, slajdy jako obrazy odsłaniane stopniowo, zadania ukryte do odsłonięcia, eksport i usunięcie danych ucznia.
+// Użycie: node tests/supabase/qkolo_test.js http://localhost:8800
+const BASE = process.argv[2] || 'http://localhost:8800';
+const PIN = '1213';
+let fails = 0, n = 0;
+function ok(c, m) { n++; if (!c) { fails++; console.log('  BŁĄD: ' + m); } }
+async function post(o) { const r = await fetch(BASE + '/exec', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }); return r.json(); }
+async function get(q) { const r = await fetch(BASE + '/exec?' + q); return r.json(); }
+const adm = (op, o = {}) => post({ type: 'admin', pin: PIN, op, ...o });
+let uidN = 0; const uid = () => 'u' + Date.now().toString(36) + (uidN++);
+const day = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
+
+(async () => {
+  await fetch(BASE + '/__reset');
+  ok((await adm('load', { pin: '0000' })).error === 'pin', 'błędny PIN odrzucony');
+  ok((await adm('group', { id: 'sp', nazwa: 'Szkoła podstawowa', wygasa: day(100) })).ok, 'grupa SP');
+  ok((await adm('group', { id: 'SPP', nazwa: 'Szkoła ponadpodstawowa' })).ok, 'grupa SPP');
+  const cfg = await get('action=config');
+  ok(cfg.groups.map((g) => g.id).join() === 'SP,SPP', 'config: grupy ' + JSON.stringify(cfg.groups));
+
+  const add = await adm('addStudents', { grupa: 'SP', names: ['Ala Kowalska', 'Bartek Nowak', 'Celina'] });
+  ok(add.ok && add.added.length === 3 && /^[A-Z2-9]{3}-[A-Z2-9]{3}$/.test(add.added[0].code), 'dodanie uczniów');
+  const [A, B, C] = add.added.map((x) => x.code);
+  const addP = await adm('addStudents', { grupa: 'SPP', names: ['Dawid'] });
+  const D = addP.added[0].code;
+
+  // wejście z listy: kod grupy, wybór z listy, PIN ustawiany przy pierwszym wejściu
+  let G = (await adm('load')).groups.find((g) => g.id === 'SP');
+  ok(/^[A-Z2-9]{6}$/.test(G.wejscie), 'grupa dostaje kod wejścia');
+  ok((await post({ type: 'lista', grupa: 'SP', wejscie: 'ZZZZZZ' })).ok === 0, 'lista bez kodu grupy niedostępna');
+  ok((await post({ type: 'lista', grupa: 'SPP', wejscie: G.wejscie })).ok === 0, 'kod innej grupy nie działa');
+  let li = await post({ type: 'lista', grupa: 'sp', wejscie: G.wejscie.slice(0, 3) + '-' + G.wejscie.slice(3) });
+  ok(li.ok && li.students.map((x) => x.n).join() === 'Ala K.,Bartek N.,Celina' && li.students.every((x) => !x.pin), 'lista: imię i inicjał ' + JSON.stringify(li.students));
+  ok(!JSON.stringify(li).includes(A) && !JSON.stringify(li).includes('Kowalska'), 'lista bez kodów i nazwisk');
+  const ia = li.students[0].id;
+  ok((await post({ type: 'wejdz', grupa: 'SP', wejscie: G.wejscie, id: ia, pin: '12' })).ok === 0, 'za krótki PIN');
+  const w1 = await post({ type: 'wejdz', grupa: 'SP', wejscie: G.wejscie, id: ia, pin: '4821' });
+  ok(w1.ok && w1.nowy && w1.code === A, 'pierwsze wejście ustawia PIN i daje kod');
+  ok((await post({ type: 'lista', grupa: 'SP', wejscie: G.wejscie })).students[0].pin, 'lista wie, że PIN jest ustawiony');
+  ok((await post({ type: 'wejdz', grupa: 'SP', wejscie: G.wejscie, id: ia, pin: '1111' })).error === 'Błędny PIN.', 'zły PIN');
+  ok((await post({ type: 'wejdz', grupa: 'SP', wejscie: G.wejscie, id: ia, pin: '4821' })).code === A, 'ponowne wejście PIN-em');
+  ok((await post({ type: 'wejdz', grupa: 'SPP', wejscie: (await adm('load')).groups.find((g) => g.id === 'SPP').wejscie, id: ia, pin: '4821' })).ok === 0, 'uczeń spoza grupy');
+  let Lp = await adm('load');
+  ok(Lp.students.find((x) => x.code === A).pin && !Lp.students.find((x) => x.code === B).pin, 'panel widzi, kto ustawił PIN');
+  await adm('setStudent', { code: A, resetPin: 1 });
+  ok(!(await post({ type: 'lista', grupa: 'SP', wejscie: G.wejscie })).students[0].pin, 'zerowanie PIN-u');
+  ok((await post({ type: 'wejdz', grupa: 'SP', wejscie: G.wejscie, id: ia, pin: '7777' })).nowy, 'nowy PIN po wyzerowaniu');
+  await adm('group', { id: 'SP', nazwa: 'Szkoła podstawowa', wygasa: day(100), wejscie: 'nowy' });
+  ok((await post({ type: 'lista', grupa: 'SP', wejscie: G.wejscie })).ok === 0, 'stary kod grupy po zmianie nie działa');
+  G = (await adm('load')).groups.find((g) => g.id === 'SP');
+
+  // spotkanie i zadania
+  const m = await adm('meeting', { grupa: 'SP', nr: 2, dzien: day(1), temat: 'Podzielność' });
+  ok(m.ok && m.id, 'spotkanie');
+  const t1 = await adm('task', { spotkanie: m.id, tytul: 'Suma cyfr', tresc: 'Ile cyfr ma najmniejsza liczba o sumie cyfr $2026$?', typ: 'liczba', klucz: '226',
+    wskazowki: ['Ile wnosi jedna cyfra?', 'Podziel przez 9.'], rozwiazanie: 'Potrzeba $226$ cyfr.' });
+  const t2 = await adm('task', { spotkanie: m.id, tytul: 'Reszta', tresc: 'Jaką resztę daje $2026$ przy dzieleniu przez $9$?', typ: 'wybor', opcje: ['0', '1', '2'], klucz: 'b' });
+  ok(t1.ok && t2.ok, 'zadania ' + JSON.stringify([t1, t2]));
+  ok((await adm('task', { spotkanie: m.id, tresc: 'x', typ: 'wybor', opcje: ['a', 'b'], klucz: 'C' })).ok === 0, 'klucz spoza opcji odrzucony');
+  const imp = await adm('import', { spotkanie: m.id, text: '## Kwadraty\nCzy liczba z $300$ jedynek i zer może być kwadratem?\nWskazówka: Policz sumę cyfr.\nciąg dalszy wskazówki\nPoziom: 3\nRozwiązanie: Nie, bo $3\\mid m^2$, ale $9\\nmid m^2$.\n\n## Ułamek\nIle to $\\frac{1}{2}+\\frac14$?\nOdpowiedź: 3/4; 0,75\n' });
+  ok(imp.ok && imp.n === 2, 'import z tekstu ' + JSON.stringify(imp));
+  const bad = await adm('import', { spotkanie: m.id, text: 'wstęp\n## A\nA) x\nB) y\nOdpowiedź: D\n' });
+  ok(bad.ok === 0 && bad.errors.length === 3, 'import z błędami odrzucony ' + JSON.stringify(bad.errors));
+
+  let L = await adm('load');
+  const tasks = L.meetings[0].tasks;
+  ok(tasks.length === 4 && tasks[2].tytul === 'Kwadraty' && tasks[2].poziom === 3 && tasks[2].wskazowki[0] === 'Policz sumę cyfr.\nciąg dalszy wskazówki' && tasks[3].typ === 'liczba', 'zadania po imporcie');
+  ok(tasks[1].klucz === 'B', 'klucz wyboru wielkimi literami');
+
+  // logowanie ucznia
+  ok((await post({ type: 'login', code: 'ZZZ-ZZZ' })).ok === 0, 'nieznany kod');
+  let s = await post({ type: 'login', code: A.toLowerCase().replace('-', '') });
+  ok(s.ok && s.name === 'Ala Kowalska' && s.meetings.length === 0, 'logowanie; zamknięte spotkanie niewidoczne');
+  ok(!JSON.stringify(s).includes('226'), 'uczeń nie widzi klucza');
+
+  // praca własna: otwiera spotkanie
+  ok((await adm('live', { grupa: 'SP', tryb: 'praca', spotkanie: m.id })).ok, 'praca własna');
+  s = await post({ type: 'stan', code: A, v: 0 });
+  ok(s.meetings.length === 1 && s.meetings[0].tasks.length === 4 && s.live.tryb === 'praca', 'spotkanie widoczne w pracy własnej');
+  const txt = JSON.stringify(s);
+  ok(!txt.includes('"klucz"') && !txt.includes('Potrzeba'), 'bez klucza i nieodsłoniętego rozwiązania');
+  ok((await post({ type: 'stan', code: A, v: s.v })).same === 1, 'odpytywanie bez zmian jest tanie');
+  const sD = await post({ type: 'login', code: D });
+  ok(sD.meetings.length === 0, 'uczeń innej grupy nie widzi spotkania');
+  ok((await post({ type: 'odp', code: D, task: t1.id, a: '226', uid: uid() })).ok === 0, 'uczeń innej grupy nie odpowie');
+
+  let r = await post({ type: 'odp', code: A, task: t1.id, a: ' 226 ', uid: uid() });
+  ok(r.ok && r.wynik === true, 'odpowiedź poprawna w pracy własnej');
+  r = await post({ type: 'odp', code: B, task: t1.id, a: '225', uid: uid() });
+  ok(r.ok && r.wynik === false, 'odpowiedź błędna');
+  r = await post({ type: 'odp', code: B, task: tasks[3].id, a: '0,75', uid: uid() });
+  ok(r.wynik === true, 'ułamek dziesiętny z przecinkiem');
+  r = await post({ type: 'odp', code: C, task: tasks[3].id, a: '6/8', uid: uid() });
+  ok(r.wynik === true, 'ułamek zwykły');
+  ok((await post({ type: 'odp', code: A, task: t2.id, a: 'D', uid: uid() })).ok === 0, 'litera spoza opcji');
+  const u1 = uid();
+  r = await post({ type: 'wsk', code: B, task: t1.id, uid: u1 });
+  ok(r.ok && r.n === 1 && r.hint === 'Ile wnosi jedna cyfra?', 'pierwsza wskazówka');
+  await post({ type: 'wsk', code: B, task: t1.id, uid: u1 });   // ponowne wysłanie niczego nie dubluje
+  r = await post({ type: 'wsk', code: B, task: t1.id, uid: uid() });
+  ok(r.n === 2, 'druga wskazówka');
+  ok((await post({ type: 'wsk', code: B, task: t1.id, uid: uid() })).ok === 0, 'nie ma trzeciej wskazówki');
+  await post({ type: 'gotowe', code: A, task: t1.id, uid: uid() });
+  await post({ type: 'pomoc', code: B, task: t1.id, on: true, uid: uid() });
+  s = await post({ type: 'stan', code: B, full: 1 });
+  ok(s.me[t1.id].h === 2 && s.me[t1.id].hints.length === 2 && s.me[t1.id].help === true && s.me[t1.id].ok === false, 'postęp ucznia ' + JSON.stringify(s.me[t1.id]));
+
+  // tablica w pracy własnej: liczby bez imion
+  let b = await get('action=board&g=SP');
+  ok(b.ok && b.tryb === 'praca' && b.zadania[0].gotowe === 1 && b.zadania[0].pomoc === 1, 'tablica: postęp pracy własnej ' + JSON.stringify(b.zadania));
+  ok(!JSON.stringify(b).match(/Ala|Bartek|Celina|226|"kod"/), 'tablica bez imion, kodów i kluczy');
+
+  // panel: postępy z imionami
+  const P = await adm('postepy', { grupa: 'SP', spotkanie: m.id });
+  const pa = P.students.find((x) => x.code === A), pb = P.students.find((x) => x.code === B);
+  ok(P.ok && pa.name === 'Ala Kowalska' && pa.cells[0].done && pa.cells[0].ok === true && pb.cells[0].h === 2 && pb.cells[0].help, 'postępy w panelu');
+
+  // pytanie na tablicy: ocena po zamknięciu
+  ok((await adm('live', { grupa: 'SP', tryb: 'pytanie', zadanie: t2.id })).ok, 'pytanie na tablicy');
+  r = await post({ type: 'odp', code: A, task: t2.id, a: 'B', uid: uid() });
+  ok(r.wynik === 'czeka', 'ocena czeka na zamknięcie');
+  await post({ type: 'odp', code: B, task: t2.id, a: 'A', uid: uid() });
+  await post({ type: 'odp', code: C, task: t2.id, a: 'B', uid: uid() });
+  s = await post({ type: 'stan', code: A, full: 1 });
+  ok(s.me[t2.id].ok === 'czeka' && s.liveTask && s.liveTask.id === t2.id, 'stan: ocena ukryta');
+  b = await get('action=board&g=SP');
+  ok(b.zadanie && b.stat.n === 3 && b.stat.rozklad === undefined && !('klucz' in b.zadanie), 'tablica: tylko liczba odpowiedzi przed zamknięciem');
+  await adm('live', { grupa: 'SP', tryb: 'pytanie', zadanie: t2.id, otwarte: false, wyniki: true });
+  ok((await post({ type: 'odp', code: A, task: t2.id, a: 'A', uid: uid() })).ok === 0, 'zamknięte pytanie nie przyjmuje odpowiedzi');
+  b = await get('action=board&g=SP');
+  ok(b.stat.dobrze === 2 && b.stat.rozklad.join() === '1,2,0' && b.stat.klucz === 'B', 'tablica: rozkład po zamknięciu ' + JSON.stringify(b.stat));
+  s = await post({ type: 'stan', code: A, full: 1 });
+  ok(s.me[t2.id].ok === true, 'uczeń widzi ocenę po zamknięciu');
+
+  // rozwiązania odsłania prowadzący
+  await adm('reveal', { id: t1.id, on: true });
+  s = await post({ type: 'stan', code: A, full: 1 });
+  ok(s.meetings[0].tasks[0].rozw === 'Potrzeba $226$ cyfr.', 'odsłonięte rozwiązanie');
+  await adm('reveal', { spotkanie: m.id, on: false });
+  s = await post({ type: 'stan', code: A, full: 1 });
+  ok(s.meetings[0].tasks.every((t) => !t.rozw), 'rozwiązania znów ukryte');
+
+  // slajdy: obrazy, odsłaniane stopniowo; bez pliku do pobrania
+  const png = Buffer.from('89504e470d0a1a0a0000000d4948445200000001000000010806000000', 'hex');
+  const pz = await adm('prez', { spotkanie: m.id, nazwa: 'Podzielność – slajdy' });
+  ok(pz.ok, 'prezentacja');
+  ok((await adm('slajd', { prezentacja: pz.id, nr: 1, b64: Buffer.from('nie obraz').toString('base64') })).ok === 0, 'tylko obrazy');
+  for (const nr of [1, 2, 3]) ok((await adm('slajd', { prezentacja: pz.id, nr, b64: png.toString('base64'), szer: 1600, wys: 900 })).ok, 'slajd ' + nr);
+  s = await post({ type: 'stan', code: A, full: 1 });
+  ok(s.meetings[0].slides.length === 0, 'nieodsłonięta prezentacja niewidoczna');
+  ok((await post({ type: 'slajdy', code: A, id: pz.id })).ok === 0, 'brak przepustki do nieodsłoniętych slajdów');
+  await adm('prezSet', { id: pz.id, widoczne: 2 });
+  s = await post({ type: 'stan', code: A, full: 1 });
+  ok(s.meetings[0].slides[0].n === 2 && s.meetings[0].slides[0].z === 3, 'odsłonięte 2 z 3 slajdów');
+  ok((await post({ type: 'slajdy', code: D, id: pz.id })).ok === 0, 'uczeń innej grupy nie dostanie slajdów');
+  const st = await post({ type: 'slajdy', code: A, id: pz.id });
+  let fr = await fetch(BASE + '/exec?action=slajd&t=' + st.t + '&n=2');
+  ok(fr.status === 200 && fr.headers.get('content-type') === 'image/png' && Buffer.from(await fr.arrayBuffer()).equals(png), 'obraz slajdu 2');
+  ok((await fetch(BASE + '/exec?action=slajd&t=' + st.t + '&n=3')).status === 404, 'slajd 3 jeszcze ukryty');
+  const at = await adm('prezToken', { id: pz.id });
+  ok((await fetch(BASE + '/exec?action=slajd&t=' + at.t + '&n=3')).status === 200, 'prowadzący widzi wszystkie slajdy');
+  ok((await fetch(BASE + '/exec?action=slajd&t=' + 'a'.repeat(48) + '&n=1')).status === 404, 'zła przepustka');
+  await adm('prezSet', { id: pz.id, widoczne: 99 });
+  ok((await fetch(BASE + '/exec?action=slajd&t=' + st.t + '&n=3')).status === 200, 'odsłonięcie wszystkich (najwyżej liczba slajdów)');
+  // zadanie ukryte do odsłonięcia
+  await adm('hide', { id: tasks[3].id, on: true });
+  s = await post({ type: 'stan', code: A, full: 1 });
+  ok(s.meetings[0].tasks.length === 3 && !s.meetings[0].tasks.some((t) => t.id === tasks[3].id), 'ukryte zadanie niewidoczne');
+  ok((await post({ type: 'odp', code: A, task: tasks[3].id, a: '3/4', uid: uid() })).ok === 0, 'ukryte zadanie nie przyjmuje odpowiedzi');
+  await adm('hide', { id: tasks[3].id, on: false });
+
+  // eksport, wygaśnięcie i usunięcie
+  const ex = await adm('exportStudent', { code: B });
+  ok(ex.ok && ex.data.imie === 'Bartek Nowak' && ex.data.zdarzenia.length >= 5, 'eksport danych ucznia');
+  await adm('setStudent', { code: C, wygasa: day(-1) });
+  ok(/wygasło/.test((await post({ type: 'login', code: C })).error), 'wygasłe konto nie loguje się');
+  await adm('setStudent', { code: C, wygasa: day(-31) });
+  ok((await (await fetch(BASE + '/__cleanup')).json()).n === 1, 'usunięcie po 30 dniach');
+  L = await adm('load');
+  ok(L.students.length === 3 && !L.students.find((x) => x.code === C), 'uczeń usunięty');
+  await adm('setStudent', { code: B, on: false });
+  ok((await post({ type: 'login', code: B })).ok === 0, 'wyłączony uczeń');
+  ok((await adm('delStudent', { code: B })).ok && (await adm('load')).students.length === 2, 'usunięcie ucznia');
+  ok((await adm('delGroup', { id: 'SPP' })).ok === 0, 'grupa z uczniami zostaje');
+  ok((await adm('moveTask', { id: t2.id, dir: -1 })).ok && (await adm('load')).meetings[0].tasks[0].id === t2.id, 'przestawienie zadania');
+
+  console.log(`Q Koło API: ${n - fails}/${n} sprawdzeń`);
+  process.exit(fails ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

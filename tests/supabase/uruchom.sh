@@ -5,6 +5,7 @@
 #         bash tests/supabase/uruchom.sh qtest      (Q Test: e2e_test.py i 65 osób naraz; „qtest serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh moduly     (Q Impo, Q Pytania, Q Fiszki: e2e, arkusz ↔ baza, obciążenie; „moduly serwer” – same serwery)
 #         bash tests/supabase/uruchom.sh qquiz      (Q Quiz: testy e2e Quizu i Głosowań, 65 graczy, arkusz; „qquiz serwer” – sam serwer)
+#         bash tests/supabase/uruchom.sh qkolo      (Q Koło: test API i e2e ucznia, tablicy i panelu; „qkolo serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh logowanie  (Q Matura: tylko logowanie przez Google, Apple i e-mail na atrapie Supabase Auth)
 #         bash tests/supabase/uruchom.sh serwer     (tylko baza i serwer na porcie 8794, do ręcznego oglądania)
 # Wymagania: Postgres 16 (initdb, pg_ctl), Deno (np. npm i -g deno), Python 3 z Playwright.
@@ -69,6 +70,17 @@ if [[ "${1:-}" == moduly ]]; then   # Q Impo, Q Pytania, Q Fiszki: serwery na po
   echo "== e2e_fiszki"; KATEX=vendor/katex python3 tests/e2e_fiszki.py http://localhost:8799 || FAIL=1
   node tests/supabase/moduly_arkusz_test.js || FAIL=1
   node tests/supabase/obciazenie_moduly.js || FAIL=1
+  exit $FAIL
+fi
+if [[ "${1:-}" == qkolo ]]; then   # Q Koło: serwer na porcie 8800, test API i test e2e
+  "$DENO" run --allow-net --allow-read --allow-env tests/supabase/serwer_qkolo.ts 8800 > /tmp/quoz_qkolo.log 2>&1 &
+  SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT
+  for i in $(seq 1 60); do curl -sf "http://localhost:8800/exec?action=config" >/dev/null && break; sleep 1; done
+  curl -sf "http://localhost:8800/exec?action=config" >/dev/null || { cat /tmp/quoz_qkolo.log; exit 1; }
+  if [[ "${2:-}" == serwer ]]; then echo "Serwer: http://localhost:8800/kolo/  (Ctrl+C kończy)"; wait $SRV; exit; fi
+  FAIL=0
+  node tests/supabase/qkolo_test.js http://localhost:8800 || FAIL=1
+  KATEX=vendor/katex python3 tests/e2e_kolo.py http://localhost:8800 || FAIL=1
   exit $FAIL
 fi
 if [[ "${1:-}" == qtest ]]; then   # Q Test: serwer na porcie 8795, e2e_test.py i symulacja 65 osób naraz
