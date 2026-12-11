@@ -20,7 +20,7 @@
     </details>
   </section>
 
-  <div class="ukl">
+  <div class="ukl nagr">
     <div class="lewa">
       <div class="kartka-ramka">
         <canvas id="kartka" class="kartka" aria-label="Kartka do pisania"></canvas>
@@ -32,7 +32,7 @@
         <button class="chip" id="cofnij" disabled>Cofnij kreskę</button>
         <label class="przel"><input type="checkbox" id="rysik"> Pisz tylko rysikiem</label>
       </div>
-      <div class="narzedzia">
+      <div class="narzedzia ster">
         <button class="btn rec" id="nagraj">Nagraj krok 1</button>
         <button class="btn sec" id="odsluchaj">Odsłuchaj</button>
         <span class="licznik" id="licznik" hidden>0:00</span>
@@ -42,6 +42,7 @@
     </div>
 
     <div class="prawa">
+      <section class="card scen" id="scen" aria-live="polite"></section>
       <section class="card">
         <h2>Kroki</h2>
         <div class="zakladki" id="zakladki"></div>
@@ -214,7 +215,10 @@
     $('nagraj').textContent = 'Zakończ ' + (S.cel === 'krok' ? 'krok' : 'odgałęzienie');
     $('licznik').hidden = false; $('poziomRamka').hidden = !analizator; $('odsluchaj').disabled = true;
     $('znacznik').hidden = false; $('znacznik').textContent = '● Nagrywanie: ' + (S.cel === 'krok' ? 'krok ' + (S.k + 1) : 'odgałęzienie do kroku ' + (S.k + 1));
-    blokujPola(true);
+    blokujPola(true); pokazScenariusz();
+    document.body.classList.add('nagrywanie');
+    if (matchMedia('(min-width:900px)').matches) document.querySelector('.ukl').scrollIntoView({ block: 'start' });
+    else $('scen').scrollIntoView({ block: 'start' });
     rysuj();
     const buf = analizator ? new Uint8Array(analizator.fftSize) : null;
     const tik = () => {
@@ -245,7 +249,8 @@
     S.rec = null;
     $('nagraj').textContent = tekstNagraj(); $('licznik').hidden = true; $('poziomRamka').hidden = true;
     $('odsluchaj').disabled = false; $('cofnij').disabled = true; $('znacznik').hidden = true;
-    blokujPola(false);
+    blokujPola(false); pokazScenariusz();
+    document.body.classList.remove('nagrywanie');
     kom('Nagrano ' + mmss(czas) + (audio ? ' z głosem.' : ' bez głosu.') + ' Możesz odsłuchać albo przejść do następnego kroku.');
     zapisz(); kopia('po nagraniu ' + (S.cel === 'krok' ? 'kroku ' : 'odgałęzienia do kroku ') + (S.k + 1)); pokazZakladki(); rysuj();
   }
@@ -304,14 +309,14 @@
     $('fZap').value = (k.zapis || []).join('\n');
     $('fNap').value = k.napis || '';
     podglad($('fZapP'), k.zapis || []);
-    $('fPyt').oninput = e => { k.pytanie = e.target.value; zapisz(); };
-    $('fZap').oninput = e => { k.zapis = e.target.value.split('\n').map(s => s.trim()).filter(Boolean); podglad($('fZapP'), k.zapis); zapisz(); };
-    $('fNap').oninput = e => { k.napis = e.target.value; zapisz(); };
+    $('fPyt').oninput = e => { k.pytanie = e.target.value; zapisz(); pokazScenariusz(); };
+    $('fZap').oninput = e => { k.zapis = e.target.value.split('\n').map(s => s.trim()).filter(Boolean); podglad($('fZapP'), k.zapis); zapisz(); pokazScenariusz(); };
+    $('fNap').oninput = e => { k.napis = e.target.value; zapisz(); pokazScenariusz(); };
     const odgN = () => (k.odgalezienie = k.odgalezienie || { tytul: '', napis: '', nagranie: pusty() });
     if ($('fOT')) {
       $('fOT').value = o ? o.tytul || '' : ''; $('fON').value = o ? o.napis || '' : '';
-      $('fOT').oninput = e => { odgN().tytul = e.target.value; zapisz(); };
-      $('fON').oninput = e => { odgN().napis = e.target.value; zapisz(); };
+      $('fOT').oninput = e => { odgN().tytul = e.target.value; zapisz(); pokazScenariusz(); };
+      $('fON').oninput = e => { odgN().napis = e.target.value; zapisz(); pokazScenariusz(); };
     }
     $('celK').onclick = () => { if (S.rec) return; odtw.stop(); S.cel = 'krok'; pokazWszystko(); };
     $('celO').onclick = () => { if (S.rec) return; odtw.stop(); S.cel = 'odg'; pokazWszystko(); };
@@ -365,7 +370,21 @@
     $('zamknij').onclick = () => d.close();
     d.showModal();
   };
+  /* scenariusz kroku: duży, czytelny tekst po lewej stronie, z dala od ręki piszącej */
+  function pokazScenariusz() {
+    const k = D.kroki[S.k], o = k.odgalezienie;
+    const odg = S.cel === 'odg';
+    const tekst = odg ? (o && o.napis) : k.napis;
+    $('scen').classList.toggle('nagrywa', !!S.rec);
+    $('scen').innerHTML =
+      '<div class="ktory">' + (odg ? 'Odgałęzienie do kroku ' + (S.k + 1) : 'Krok ' + (S.k + 1) + ' z ' + D.kroki.length) + (S.rec ? ' · nagrywanie' : '') + '</div>' +
+      (odg ? '<h2>' + QM.esc((o && o.tytul) || 'Typowy błąd') + '</h2>' : '<p class="pyt">' + QM.esc(k.pytanie || '') + '</p>') +
+      (tekst ? '<p class="plan">' + QM.esc(tekst) + '</p>' : '<p class="mut">Brak planu wypowiedzi. Możesz go wpisać niżej, w polu „Co mówisz”.</p>') +
+      (!odg && (k.zapis || []).length ? '<div class="zap">' + k.zapis.map(z => '<div>' + QM.tex(z, false) + '</div>').join('') + '</div>' : '');
+  }
+
   function pokazWszystko() {
+    pokazScenariusz();
     pokazZakladki(); pokazPola();
     $('nagraj').textContent = tekstNagraj();
     $('nagraj').classList.toggle('rec', true);

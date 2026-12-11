@@ -71,3 +71,25 @@ dialog.okno .przyciski{justify-content:space-between;margin-top:16px}
 .wersje{list-style:none;margin:8px 0;padding:0;max-height:50vh;overflow:auto}
 .wersje li{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:.92em}
 .wersje small{color:var(--mut);display:block}
+/* nagrywanie: scenariusz po lewej, kartka po prawej (ręka pisząca nie zasłania tekstu) */
+@media (min-width:900px){.nagr{grid-template-columns:minmax(300px,1fr) minmax(0,1.35fr)}.nagr .scen{position:sticky;top:52px;z-index:2;max-height:calc(100vh - 70px);overflow:auto}.nagr>.lewa{position:sticky;top:52px;align-self:start;padding-top:12px}
+.nagr .kartka-ramka,.nagr .narzedzia{width:min(100%,calc((100vh - 200px) * var(--prop,.9)))}}
+.nagr>.prawa{order:1}.nagr>.lewa{order:2}
+body.nagrywanie .nagr>.prawa>:not(.scen){display:none}
+.scen{border-left:4px solid var(--acc);scroll-margin-top:52px}
+.scen.nagrywa{border-left-color:var(--no);background:#fffaf5}
+.scen .pyt{color:var(--mut);margin:2px 0 6px}
+.scen .plan{font-size:1.22em;line-height:1.6;margin:6px 0}
+.scen .zap{background:var(--acc2);border-radius:10px;padding:8px 10px;margin-top:8px;overflow-x:auto;font-size:1.1em}
+.nagr .narzedzia.ster{position:sticky;bottom:0;z-index:3;background:var(--bg);padding:8px 0;margin-top:0;box-shadow:0 -6px 8px -6px rgba(0,0,0,.12)}
+.ukl{scroll-margin-top:52px}
+/* scenariusz dominuje w lewej kolumnie: duże pismo do czytania w trakcie pisania */
+.scen .plan{font-size:1.4em;line-height:1.55}
+.scen .ktory{font-size:.85em}
+@media (min-width:900px){
+  .nagr .scen{min-height:min(60vh,520px)}
+  body.nagrywanie .nagr .scen{min-height:calc(100vh - 76px);display:flex;flex-direction:column}
+  body.nagrywanie .scen .plan{font-size:1.75em;line-height:1.5;flex:1}
+  body.nagrywanie .scen .zap{font-size:1.3em}
+}
+@media (max-width:899px){body.nagrywanie .scen .plan{font-size:1.5em}}
