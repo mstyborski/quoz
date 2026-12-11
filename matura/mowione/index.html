@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<title>Rozwiązanie mówione · Q Matura</title>
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="mowione.css">
+</head>
+<body>
+<header class="pasek"><a href="../" class="wroc" aria-label="Q Matura">Q Matura</a><span>Rozwiązanie mówione</span><span class="proto">prototyp</span></header>
+<main>
+  <section class="card" id="zad"></section>
+  <div class="zastepcze" id="zast" hidden></div>
+
+  <div class="tryby" role="tablist" aria-label="Sposób odtwarzania">
+    <button class="chip on" data-tryb="kroki">Krok po kroku</button>
+    <button class="chip" data-tryb="calosc">Całe rozwiązanie</button>
+  </div>
+
+  <div class="ukl gracz">
+    <section class="card krok" id="krok"></section>
+    <div class="lewa">
+      <div class="kartka-ramka" id="ramka">
+        <canvas id="kartka" class="kartka" aria-label="Kartka z pismem autora"></canvas>
+        <div class="znacznik" id="znacznik" hidden></div>
+      </div>
+      <div class="postep"><i id="postep"></i></div>
+      <p class="napisy" id="napisy" aria-live="polite" hidden></p>
+      <div class="sterowanie">
+        <button class="btn sec" id="pauza" disabled>Pauza</button>
+        <span class="tempo" role="group" aria-label="Tempo">
+          <button class="chip on" data-tempo="1">1×</button><button class="chip" data-tempo="1.25">1,25×</button><button class="chip" data-tempo="1.5">1,5×</button>
+        </span>
+        <label class="przel"><input type="checkbox" id="pokazNapisy" checked> Napisy</label>
+      </div>
+    </div>
+
+      <section class="card" id="rozw">
+        <h2>Rozwiązanie</h2>
+        <p class="mut" id="rozwInfo">Tu pojawią się kolejne linijki. Kliknij linijkę, aby usłyszeć komentarz tylko do niej.</p>
+        <ol class="linie" id="linie"></ol>
+      </section>
+  </div>
+</main>
+<footer class="stopka">© 2026 QUOZ · MSt</footer>
+
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="mowione.js"></script>
+<script>
+(async function () {
+  const $ = id => document.getElementById(id);
+  const par = new URLSearchParams(location.search);
+  const ID = par.get('n') || 'PP-2025-05-15';
+  let D, lokalne = false;
+  if (par.get('lokalne')) { D = await QM.wczytajLokalnie(ID); lokalne = !!D; }
+  if (!D) {
+    try { D = await QM.wczytajPlik(ID); }
+    catch (e) { $('zad').innerHTML = '<p>' + QM.esc(e.message) + '</p>'; return; }
+  }
+  const K = D.kroki;
+  const N = K.length;
+
+  /* treść zadania */
+  $('zad').innerHTML = '<div class="zrodlo">' + QM.esc(D.zadanie.zrodlo || D.id) + '</div><div class="tresc">' + QM.md(D.zadanie.tresc) + '</div>';
+
+  /* oznaczenie nagrania zastępczego */
+  const zastKroki = K.filter(QM.czyZastepczy).length;
+  if (lokalne) {
+    $('zast').hidden = false; $('zast').className = 'zastepcze lok';
+    $('zast').innerHTML = '<b>Nagranie z tego urządzenia.</b> Odtwarzasz wersję zapisaną w narzędziu do nagrywania; uczniowie jej jeszcze nie widzą.';
+  } else if (D.zastepcze || zastKroki) {
+    $('zast').hidden = false;
+    $('zast').innerHTML = '<b>Nagranie zastępcze.</b> Pismo wygenerował komputer, a tekst czyta syntezator mowy' +
+      (QM.maGlosPolski() || !window.speechSynthesis ? '' : ' (jeśli przeglądarka ma polski głos; w przeciwnym razie zostają napisy)') +
+      '. Docelowo usłyszysz tu głos autora i zobaczysz jego pismo.';
+  }
+
+  /* kartka i odtwarzacz */
+  const strona = new QM.Strona($('kartka'), D.strona.w, D.strona.h);
+  const odtw = new QM.Odtwarzacz(strona);
+  const stan = { tryb: 'kroki', k: 0, faza: 'pytanie', odkryte: 0, gra: null, notatki: [], napisy: true };
+  // faza: 'pytanie' (uczeń próbuje), 'gra', 'po' (krok obejrzany), 'koniec'
+
+  const bazaDo = (k, bezNotatek) => {
+    const b = [];
+    for (let i = 0; i < k; i++) b.push({ slady: K[i].nagranie.slady });
+    if (!bezNotatek && stan.notatki[k] && stan.notatki[k].length) b.push({ slady: stan.notatki[k], kolor: QM.UCZEN, alfa: stan.faza === 'pytanie' ? 1 : 0.45 });
+    return b;
+  };
+  const narysujStan = () => {
+    if (odtw.stan !== 'stop') return;
+    strona.wyczysc();
+    const ile = stan.faza === 'pytanie' ? stan.k : stan.odkryte;
+    for (const b of bazaDo(ile, true)) QM.rysuj(strona, b.slady, Infinity);
+    if (stan.tryb === 'kroki') {
+      const nk = stan.faza === 'pytanie' ? stan.k : stan.k;
+      if (stan.notatki[nk]) QM.rysuj(strona, stan.notatki[nk], Infinity, { kolor: QM.UCZEN, alfa: stan.faza === 'pytanie' ? 1 : 0.45 });
+    }
+  };
+  strona.narysuj = narysujStan;
+
+  /* notatki ucznia: może pisać na wolnym miejscu kartki, zanim zobaczy krok autora */
+  QM.pioro(strona, {
+    aktywne: () => stan.tryb === 'kroki' && stan.faza === 'pytanie' && odtw.stan === 'stop',
+    czas: () => 0, kolor: () => 0,
+    rysujNaBiezaco: sl => { narysujStan(); QM.rysuj(strona, [sl], Infinity, { kolor: QM.UCZEN }); },
+    gotowy: sl => { (stan.notatki[stan.k] = stan.notatki[stan.k] || []).push(sl); narysujStan(); pokazKrok(); },
+  });
+
+  /* napisy i postęp */
+  const napis = t => { $('napisy').textContent = t || ''; $('napisy').hidden = !(stan.napisy && t); };
+  $('pokazNapisy').onchange = e => { stan.napisy = e.target.checked; if (!stan.napisy) $('napisy').hidden = true; };
+  const postep = v => { $('postep').style.width = (v * 100).toFixed(1) + '%'; };
+
+  /* odtworzenie jednego kroku albo odgałęzienia */
+  async function zagraj(nagr, baza, tekst, znacznik) {
+    $('pauza').disabled = false; $('pauza').textContent = 'Pauza';
+    $('znacznik').hidden = !znacznik; $('znacznik').textContent = znacznik || '';
+    napis(tekst);
+    const r = $('ramka').getBoundingClientRect();
+    if (r.top < 40 || r.top > innerHeight * 0.5) $('ramka').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    const ok = await odtw.graj(nagr, baza, { napis: tekst, postep, syntezator: !nagr.audio });
+    $('pauza').disabled = true; $('znacznik').hidden = true;
+    return ok;
+  }
+  $('pauza').onclick = () => {
+    if (odtw.stan === 'gra') { odtw.pauza(); $('pauza').textContent = 'Dalej'; }
+    else if (odtw.stan === 'pauza') { odtw.wznow(); $('pauza').textContent = 'Pauza'; }
+  };
+  document.querySelectorAll('[data-tempo]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('[data-tempo]').forEach(x => x.classList.toggle('on', x === b));
+    odtw.ustawTempo(+b.dataset.tempo);
+  });
+
+  /* linijki gotowego rozwiązania */
+  function pokazLinie(gra) {
+    const ol = $('linie');
+    ol.innerHTML = '';
+    for (let i = 0; i < stan.odkryte; i++) {
+      const li = document.createElement('li');
+      li.className = 'linia' + (gra === i ? ' gra' : '');
+      li.tabIndex = 0; li.setAttribute('role', 'button');
+      li.setAttribute('aria-label', 'Krok ' + (i + 1) + ': odtwórz komentarz');
+      li.innerHTML = '<span class="nr">' + (i + 1) + '</span><span class="wz">' + K[i].zapis.map(z => '<div>' + QM.tex(z, false) + '</div>').join('') + '</span><span class="gl" aria-hidden="true">▶</span>';
+      li.onclick = () => zagrajLinie(i);
+      li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zagrajLinie(i); } };
+      ol.appendChild(li);
+    }
+    $('rozwInfo').hidden = stan.odkryte > 0;
+  }
+  async function zagrajLinie(i) {
+    odtw.stop();
+    const faza = stan.faza; stan.faza = 'linia';
+    pokazLinie(i);
+    await zagraj(K[i].nagranie, bazaDo(i, true), K[i].napis, 'Komentarz do kroku ' + (i + 1));
+    stan.faza = faza === 'linia' ? 'po' : faza;
+    pokazLinie(); napis(''); postep(0); narysujStan();
+  }
+
+  /* karta bieżącego kroku */
+  function pokazKrok() {
+    const el = $('krok');
+    if (stan.tryb === 'calosc') {
+      el.innerHTML = '<h2>Całe rozwiązanie</h2><p>Autor rozwiązuje zadanie od początku do końca. Możesz zatrzymać nagranie w dowolnej chwili.</p>' +
+        '<button class="btn" id="graj">' + (stan.faza === 'gra' ? 'Trwa odtwarzanie…' : 'Odtwórz od początku') + '</button>';
+      $('graj').disabled = stan.faza === 'gra';
+      $('graj').onclick = grajCalosc;
+      return;
+    }
+    if (stan.faza === 'koniec') {
+      el.innerHTML = '<h2>To już całe rozwiązanie</h2><p>Kliknij dowolną linijkę obok, aby jeszcze raz usłyszeć komentarz tylko do niej.</p>' +
+        '<button class="btn sec" id="odNowa">Zacznij od początku</button>';
+      $('odNowa').onclick = () => { stan.k = 0; stan.odkryte = 0; stan.faza = 'pytanie'; stan.notatki = []; pokazLinie(); pokazKrok(); narysujStan(); };
+      return;
+    }
+    const k = K[stan.k];
+    const odg = k.odgalezienie && QM.maNagranie(k.odgalezienie.nagranie) ? k.odgalezienie : null;
+    let h = '<div class="ktory">Krok ' + (stan.k + 1) + ' z ' + N + '</div>';
+    if (stan.faza === 'pytanie') {
+      const ma = stan.notatki[stan.k] && stan.notatki[stan.k].length;
+      h += '<h2>' + QM.esc(k.pytanie) + '</h2>' +
+        '<p class="mut">Zastanów się albo zapisz swój pomysł na wolnym miejscu kartki. Potem zobacz, jak zrobił to autor.</p>' +
+        '<label class="pomysl">Twój pomysł (nieobowiązkowo)<textarea id="pomysl" rows="2" placeholder="Na przykład: zacznę od…">' + QM.esc(stan['p' + stan.k] || '') + '</textarea></label>' +
+        '<div class="przyciski"><button class="btn" id="pokaz">Pokaż krok autora</button>' +
+        (ma ? '<button class="btn sec" id="czysc">Wyczyść moje notatki</button>' : '') + '</div>';
+    } else if (stan.faza === 'gra') {
+      h += '<h2>' + QM.esc(k.pytanie) + '</h2><p class="mut">Mówi autor…</p>';
+    } else {
+      const moj = stan['p' + stan.k];
+      h += '<h2>' + QM.esc(k.pytanie) + '</h2>' +
+        (moj ? '<p class="moj"><b>Twój pomysł:</b> ' + QM.esc(moj) + '</p>' : '') +
+        '<div class="przyciski">' +
+        (stan.k + 1 < N ? '<button class="btn" id="dalej">Dalej: krok ' + (stan.k + 2) + '</button>' : '<button class="btn" id="dalej">Zakończ</button>') +
+        '<button class="btn sec" id="jeszcze">Posłuchaj jeszcze raz</button></div>' +
+        (odg ? '<button class="odg" id="odg"><span>Częsty błąd</span>' + QM.esc(odg.tytul) + '</button>' : '');
+    }
+    el.innerHTML = h;
+    const p = $('pomysl'); if (p) p.oninput = () => { stan['p' + stan.k] = p.value.trim(); };
+    if ($('pokaz')) $('pokaz').onclick = grajKrok;
+    if ($('czysc')) $('czysc').onclick = () => { stan.notatki[stan.k] = []; narysujStan(); pokazKrok(); };
+    if ($('jeszcze')) $('jeszcze').onclick = grajKrok;
+    if ($('dalej')) $('dalej').onclick = () => {
+      if (stan.k + 1 < N) { stan.k++; stan.faza = 'pytanie'; } else stan.faza = 'koniec';
+      postep(0); napis(''); pokazKrok(); narysujStan();
+    };
+    if ($('odg')) $('odg').onclick = async () => {
+      stan.faza = 'gra'; pokazKrok();
+      await zagraj(odg.nagranie, bazaDo(stan.k, true), odg.napis, 'Częsty błąd: ' + odg.tytul);
+      stan.faza = 'po'; napis(''); postep(0); pokazKrok(); narysujStan();
+    };
+  }
+
+  async function grajKrok() {
+    const k = stan.k;
+    stan.faza = 'gra'; pokazKrok();
+    const baza = bazaDo(k);
+    await zagraj(K[k].nagranie, baza, K[k].napis);
+    if (stan.k !== k || stan.tryb !== 'kroki') return;
+    stan.odkryte = Math.max(stan.odkryte, k + 1);
+    stan.faza = 'po'; pokazLinie(); pokazKrok(); narysujStan();
+  }
+
+  async function grajCalosc() {
+    stan.faza = 'gra'; stan.odkryte = 0; pokazLinie(); pokazKrok();
+    for (let i = 0; i < N; i++) {
+      const ok = await zagraj(K[i].nagranie, bazaDo(i, true), K[i].napis);
+      if (!ok || stan.tryb !== 'calosc') return;
+      stan.odkryte = i + 1; pokazLinie();
+    }
+    stan.faza = 'po'; napis(''); postep(0); pokazKrok();
+  }
+
+  document.querySelectorAll('[data-tryb]').forEach(b => b.onclick = () => {
+    odtw.stop();
+    document.querySelectorAll('[data-tryb]').forEach(x => x.classList.toggle('on', x === b));
+    stan.tryb = b.dataset.tryb;
+    if (stan.tryb === 'calosc') { stan.faza = 'po'; stan.odkryte = N; }
+    else { stan.k = 0; stan.odkryte = 0; stan.faza = 'pytanie'; }
+    napis(''); postep(0); pokazLinie(); pokazKrok(); narysujStan();
+  });
+
+  pokazLinie(); pokazKrok(); narysujStan();
+})();
+</script>
+</body></html>

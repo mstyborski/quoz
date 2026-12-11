@@ -1,0 +1,16 @@
+# Rozwiązanie mówione (prototyp)
+
+Nagranie rozwiązania, które nie jest filmem: wektorowe ślady pióra autora i jego głos, podzielone na kroki.
+Uczeń przed każdym krokiem najpierw próbuje sam (może pisać na wolnym miejscu kartki), potem ogląda krok autora.
+Kliknięcie linijki gotowego rozwiązania odtwarza komentarz tylko do niej. Przy krokach z typowym błędem jest
+odgałęzienie, które pokazuje się na żądanie i znika po odtworzeniu. Wzory gotowego rozwiązania są tekstem (KaTeX).
+
+- `index.html?n=<ID>` – odtwarzacz dla ucznia; `&lokalne=1` odtwarza wersję zapisaną na urządzeniu w narzędziu do nagrywania.
+- `nagraj.html?n=<ID>` – narzędzie do nagrywania (mysz, palec albo rysik i mikrofon); zapis w IndexedDB, eksport do pliku JSON.
+- `mowione.js`, `mowione.css` – wspólny silnik i wygląd; opis formatu `qm-mowione/1` na początku `mowione.js`.
+- `dane/<ID>.json` – opublikowane nagrania. `PP-2025-05-15.json` to na razie **nagranie zastępcze**
+  (`"zastepcze": true`): pismo wygenerowane z glifów skryptem `matura/narzedzia/mowione_zastepcze.py`,
+  głos z syntezatora mowy przeglądarki na podstawie pola `napis`. Odtwarzacz wyraźnie to oznacza.
+
+Publikacja nagrania autora: „Pobierz plik” w `nagraj.html`, plik zapisać jako `dane/<ID>.json` (pole `zastepcze` ma wartość `false`).
+Prototyp nie jest połączony z aplikacją Q Matura ani z serwerem; strony mają `noindex`.

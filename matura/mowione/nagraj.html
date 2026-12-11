@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<title>Nagrywanie rozwiązania mówionego · Q Matura</title>
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="mowione.css">
+</head>
+<body>
+<header class="pasek"><span><b>Q Matura</b></span><span>Nagrywanie rozwiązania mówionego</span><span class="proto">prototyp</span></header>
+<main>
+  <section class="card">
+    <div class="zrodlo" id="zrodlo"></div>
+    <div class="tresc" id="tresc"></div>
+    <details class="sekcja"><summary>Jak nagrywać</summary>
+      <p class="mut">Każdy krok nagrywa się osobno: naciśnij „Nagraj krok”, pisz na kartce i mów, a na koniec naciśnij „Zakończ krok”. Kartka zachowuje wszystko, co powstało we wcześniejszych krokach. Nagranie kroku można powtórzyć dowolnie wiele razy; zastępuje ono wtedy poprzednie.</p>
+      <p class="mut">Pole „Zapis” to wzory, które uczeń zobaczy jako tekst w gotowym rozwiązaniu (LaTeX, jedna linijka na wiersz). Pole „Co mówisz” jest planem wypowiedzi i zarazem napisami dla ucznia; nie trzeba go wypełniać. Odgałęzienie to krótkie nagranie o typowym błędzie w danym kroku: uczeń zobaczy je na żądanie, a pismo z odgałęzienia zniknie po jego zakończeniu.</p>
+      <p class="mut">Wszystko zapisuje się na tym urządzeniu. Aby udostępnić nagranie uczniom, pobierz plik i prześlij go w projekcie; trafi do katalogu <code>matura/mowione/dane/</code>.</p>
+    </details>
+  </section>
+
+  <div class="ukl">
+    <div class="lewa">
+      <div class="kartka-ramka">
+        <canvas id="kartka" class="kartka" aria-label="Kartka do pisania"></canvas>
+        <div class="znacznik" id="znacznik" hidden></div>
+      </div>
+      <div class="narzedzia">
+        <span id="kolory"></span>
+        <button class="chip" id="grubosc">Linia: średnia</button>
+        <button class="chip" id="cofnij" disabled>Cofnij kreskę</button>
+        <label class="przel"><input type="checkbox" id="rysik"> Pisz tylko rysikiem</label>
+      </div>
+      <div class="narzedzia">
+        <button class="btn rec" id="nagraj">Nagraj krok 1</button>
+        <button class="btn sec" id="odsluchaj">Odsłuchaj</button>
+        <span class="licznik" id="licznik" hidden>0:00</span>
+        <span class="poziom" id="poziomRamka" hidden title="Poziom dźwięku z mikrofonu"><i id="poziom"></i></span>
+      </div>
+      <p class="komunikat" id="kom" aria-live="polite"></p>
+    </div>
+
+    <div class="prawa">
+      <section class="card">
+        <h2>Kroki</h2>
+        <div class="zakladki" id="zakladki"></div>
+        <div id="pola"></div>
+      </section>
+      <section class="card">
+        <h2>Plik nagrania</h2>
+        <p class="mut" id="stanZapisu">Zapisano na tym urządzeniu.</p>
+        <div class="przyciski">
+          <button class="btn" id="pobierz">Pobierz plik</button>
+          <a class="btn sec" id="otworz" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Otwórz w odtwarzaczu</a>
+        </div>
+        <div class="przyciski">
+          <label class="btn sec" style="display:inline-flex;align-items:center">Wczytaj plik<input type="file" id="plik" accept=".json,application/json" hidden></label>
+          <button class="btn sec" id="wysokosc">Wysokość kartki</button>
+          <button class="btn sec" id="odNowa">Zacznij od nowa</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="stopka">© 2026 QUOZ · MSt</footer>
+
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="mowione.js"></script>
+<script>
+(async function () {
+  const $ = id => document.getElementById(id);
+  const par = new URLSearchParams(location.search);
+  const ID = par.get('n') || 'PP-2025-05-15';
+  const kom = t => { $('kom').textContent = t || ''; };
+  const pusty = () => ({ czas: 0, audio: null, slady: [] });
+
+  /* szkielet: pytania, zapis i plan wypowiedzi z pliku zadania, bez nagrania zastępczego */
+  async function szkielet() {
+    const d = await QM.wczytajPlik(ID);
+    d.zastepcze = false; d.autor = 'MSt';
+    for (const k of d.kroki) {
+      k.nagranie = pusty();
+      if (k.odgalezienie) k.odgalezienie.nagranie = pusty();
+    }
+    return d;
+  }
+  let D = await QM.wczytajLokalnie(ID);
+  if (!D) { try { D = await szkielet(); } catch (e) { kom(e.message); return; } }
+
+  $('zrodlo').textContent = D.zadanie.zrodlo || D.id;
+  $('tresc').innerHTML = QM.md(D.zadanie.tresc);
+  $('otworz').href = 'index.html?n=' + encodeURIComponent(ID) + '&lokalne=1';
+
+  const strona = new QM.Strona($('kartka'), D.strona.w, D.strona.h);
+  const odtw = new QM.Odtwarzacz(strona);
+  const S = { k: 0, cel: 'krok', kolor: 0, grubosc: 3.4, rec: null, uzbrojone: null };
+
+  /* ---------- zapis na urządzeniu ---------- */
+  let zt;
+  const zapisz = () => {
+    $('stanZapisu').textContent = 'Zapisywanie…';
+    clearTimeout(zt);
+    zt = setTimeout(async () => {
+      try { await QM.zapiszLokalnie(ID, D); $('stanZapisu').textContent = 'Zapisano na tym urządzeniu.'; }
+      catch (e) { $('stanZapisu').textContent = 'Nie udało się zapisać na urządzeniu. Pobierz plik, aby nie stracić nagrania.'; }
+    }, 400);
+  };
+
+  /* ---------- kartka ---------- */
+  const nagrBiez = () => S.cel === 'krok' ? D.kroki[S.k].nagranie : (D.kroki[S.k].odgalezienie || {}).nagranie;
+  const baza = () => {
+    const b = [];
+    for (let i = 0; i < S.k; i++) b.push(D.kroki[i].nagranie.slady);
+    return b;
+  };
+  function rysuj(dodatkowy) {
+    strona.wyczysc();
+    for (const sl of baza()) QM.rysuj(strona, sl, Infinity);
+    if (S.rec) QM.rysuj(strona, S.rec.slady, Infinity);
+    else { const n = nagrBiez(); if (n) QM.rysuj(strona, n.slady, Infinity); }
+    if (dodatkowy) QM.rysuj(strona, [dodatkowy], Infinity);
+  }
+  strona.narysuj = () => { if (odtw.stan === 'stop') rysuj(); };
+
+  QM.pioro(strona, {
+    aktywne: () => !!S.rec,
+    nieaktywne: () => kom('Aby pisać, naciśnij „' + $('nagraj').textContent + '”.'),
+    czas: () => performance.now() - S.rec.t0,
+    kolor: () => S.kolor,
+    grubosc: () => S.grubosc,
+    tylkoRysik: () => $('rysik').checked,
+    wykrytoRysik: () => { if (!$('rysik').checked && !S.rysikZnany) { S.rysikZnany = true; $('rysik').checked = true; kom('Wykryto rysik. Dotyk dłoni nie będzie już zostawiał śladów.'); } },
+    rysujNaBiezaco: sl => rysuj(sl),
+    gotowy: sl => { S.rec.slady.push(sl); $('cofnij').disabled = false; rysuj(); },
+  });
+
+  /* ---------- narzędzia pisania ---------- */
+  QM.KOLORY.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.className = 'kol' + (i === 0 ? ' on' : ''); b.style.background = c; b.title = QM.NAZWY_KOLOROW[i]; b.setAttribute('aria-label', QM.NAZWY_KOLOROW[i]);
+    b.onclick = () => { S.kolor = i; document.querySelectorAll('.kol').forEach(x => x.classList.toggle('on', x === b)); };
+    $('kolory').appendChild(b);
+  });
+  const GR = [[2.4, 'cienka'], [3.4, 'średnia'], [5, 'gruba']];
+  $('grubosc').onclick = () => {
+    const i = (GR.findIndex(g => g[0] === S.grubosc) + 1) % GR.length;
+    S.grubosc = GR[i][0]; $('grubosc').textContent = 'Linia: ' + GR[i][1];
+  };
+  $('cofnij').onclick = () => {
+    if (!S.rec) return;
+    const ost = [...S.rec.slady].reverse().find(s => s.u == null);
+    if (ost) ost.u = Math.round(performance.now() - S.rec.t0);   // w odtwarzaczu kreska zniknie w tej chwili
+    rysuj();
+  };
+  const WYS = [1100, 1400, 1800];
+  $('wysokosc').onclick = () => {
+    const i = (WYS.findIndex(h => h >= D.strona.h) + 1) % WYS.length;
+    D.strona.h = WYS[i]; strona.ustawWysokosc(WYS[i]); zapisz();
+    kom('Wysokość kartki: ' + WYS[i] + ' (szerokość 1000).');
+  };
+
+  /* ---------- mikrofon ---------- */
+  let strumien = null, analizator = null;
+  async function mikrofon() {
+    if (strumien) return strumien;
+    try {
+      strumien = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      try {
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        analizator = ac.createAnalyser(); analizator.fftSize = 512;
+        ac.createMediaStreamSource(strumien).connect(analizator);
+      } catch (e) { analizator = null; }
+    } catch (e) { strumien = null; }
+    return strumien;
+  }
+  const typAudio = () => ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/ogg;codecs=opus'].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+  const naDataURL = blob => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(blob); });
+  const mmss = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+  /* ---------- nagrywanie ---------- */
+  async function start() {
+    odtw.stop();
+    const st = await mikrofon();
+    const rec = { slady: [], chunks: [], mr: null };
+    if (st && window.MediaRecorder) {
+      const typ = typAudio();
+      rec.mr = new MediaRecorder(st, typ ? { mimeType: typ, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 });
+      rec.mr.ondataavailable = e => { if (e.data && e.data.size) rec.chunks.push(e.data); };
+      rec.mr.start(1000);
+    } else kom('Brak dostępu do mikrofonu. Nagrywam samo pismo; uczeń zobaczy wtedy napisy z pola „Co mówisz”.');
+    rec.t0 = performance.now();
+    S.rec = rec;
+    if (st) kom('Nagrywanie trwa. Pisz i mów; na koniec naciśnij „Zakończ”.');
+    $('nagraj').textContent = 'Zakończ ' + (S.cel === 'krok' ? 'krok' : 'odgałęzienie');
+    $('licznik').hidden = false; $('poziomRamka').hidden = !analizator; $('odsluchaj').disabled = true;
+    $('znacznik').hidden = false; $('znacznik').textContent = '● Nagrywanie: ' + (S.cel === 'krok' ? 'krok ' + (S.k + 1) : 'odgałęzienie do kroku ' + (S.k + 1));
+    blokujPola(true);
+    rysuj();
+    const buf = analizator ? new Uint8Array(analizator.fftSize) : null;
+    const tik = () => {
+      if (S.rec !== rec) return;
+      $('licznik').textContent = mmss(performance.now() - rec.t0);
+      if (buf) {
+        analizator.getByteTimeDomainData(buf);
+        let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128));
+        $('poziom').style.width = Math.min(100, m / 64 * 100) + '%';
+      }
+      requestAnimationFrame(tik);
+    };
+    tik();
+  }
+  async function stop() {
+    const rec = S.rec;
+    const czas = Math.round(performance.now() - rec.t0);
+    let audio = null;
+    if (rec.mr) {
+      await new Promise(ok => { rec.mr.onstop = ok; rec.mr.stop(); });
+      if (rec.chunks.length) audio = await naDataURL(new Blob(rec.chunks, { type: rec.mr.mimeType || 'audio/webm' }));
+    }
+    const slady = rec.slady.filter(s => s.p.length);
+    const n = { czas, audio, slady };
+    const k = D.kroki[S.k];
+    if (S.cel === 'krok') k.nagranie = n;
+    else { k.odgalezienie = k.odgalezienie || { tytul: '', napis: '' }; k.odgalezienie.nagranie = n; }
+    S.rec = null;
+    $('nagraj').textContent = tekstNagraj(); $('licznik').hidden = true; $('poziomRamka').hidden = true;
+    $('odsluchaj').disabled = false; $('cofnij').disabled = true; $('znacznik').hidden = true;
+    blokujPola(false);
+    kom('Nagrano ' + mmss(czas) + (audio ? ' z głosem.' : ' bez głosu.') + ' Możesz odsłuchać albo przejść do następnego kroku.');
+    zapisz(); pokazZakladki(); rysuj();
+  }
+  const tekstNagraj = () => {
+    const ma = QM.maNagranie(nagrBiez());
+    const co = S.cel === 'krok' ? 'krok ' + (S.k + 1) : 'odgałęzienie';
+    return (ma ? 'Nagraj ponownie ' : 'Nagraj ') + co;
+  };
+  $('nagraj').onclick = async () => {
+    if (S.rec) return stop();
+    if (QM.maNagranie(nagrBiez()) && S.uzbrojone !== 'nagraj') {
+      S.uzbrojone = 'nagraj'; setTimeout(() => { if (S.uzbrojone === 'nagraj') S.uzbrojone = null; }, 5000);
+      kom('Nowe nagranie zastąpi obecne. Naciśnij przycisk jeszcze raz, aby zacząć.');
+      return;
+    }
+    S.uzbrojone = null;
+    start();
+  };
+  $('odsluchaj').onclick = async () => {
+    if (odtw.stan !== 'stop') { odtw.stop(); $('odsluchaj').textContent = 'Odsłuchaj'; rysuj(); return; }
+    const n = nagrBiez();
+    if (!QM.maNagranie(n)) { kom('Ten ' + (S.cel === 'krok' ? 'krok' : 'fragment') + ' nie ma jeszcze nagrania.'); return; }
+    $('odsluchaj').textContent = 'Zatrzymaj';
+    await odtw.graj(n, baza().map(s => ({ slady: s })), { syntezator: false });
+    $('odsluchaj').textContent = 'Odsłuchaj'; rysuj();
+  };
+
+  /* ---------- kroki i pola ---------- */
+  function pokazZakladki() {
+    const z = $('zakladki'); z.innerHTML = '';
+    D.kroki.forEach((k, i) => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (i === S.k ? ' on' : '') + (QM.maNagranie(k.nagranie) ? ' ma' : '');
+      b.textContent = 'Krok ' + (i + 1);
+      b.onclick = () => { if (S.rec) return; odtw.stop(); S.k = i; S.cel = 'krok'; pokazWszystko(); };
+      z.appendChild(b);
+    });
+    const plus = document.createElement('button');
+    plus.className = 'chip'; plus.textContent = '+ Dodaj krok';
+    plus.onclick = () => { if (S.rec) return; D.kroki.push({ pytanie: '', zapis: [], napis: '', nagranie: pusty(), odgalezienie: null }); S.k = D.kroki.length - 1; S.cel = 'krok'; zapisz(); pokazWszystko(); };
+    z.appendChild(plus);
+  }
+  function podglad(el, linie) { el.innerHTML = linie.filter(Boolean).map(z => '<div>' + QM.tex(z, false) + '</div>').join('') || '<span class="mut">brak</span>'; }
+  function pokazPola() {
+    const k = D.kroki[S.k];
+    const o = k.odgalezienie;
+    $('pola').innerHTML =
+      '<label class="pole">Pytanie do ucznia przed tym krokiem<textarea id="fPyt" rows="2"></textarea></label>' +
+      '<label class="pole">Zapis (LaTeX, jedna linijka na wiersz)<textarea id="fZap" rows="2" spellcheck="false"></textarea><div class="podglad" id="fZapP"></div></label>' +
+      '<label class="pole">Co mówisz (plan wypowiedzi i napisy, nieobowiązkowo)<textarea id="fNap" rows="3"></textarea></label>' +
+      '<div class="przyciski"><button class="chip' + (S.cel === 'krok' ? ' on' : '') + '" id="celK">Nagranie kroku' + (QM.maNagranie(k.nagranie) ? ' ●' : '') + '</button>' +
+      '<button class="chip' + (S.cel === 'odg' ? ' on' : '') + '" id="celO">Odgałęzienie: typowy błąd' + (o && QM.maNagranie(o.nagranie) ? ' ●' : '') + '</button></div>' +
+      (S.cel === 'odg' ? '<div class="sekcja"><label class="pole">Tytuł odgałęzienia (uczeń zobaczy go na przycisku)<input id="fOT" placeholder="Na przykład: Obie wartości w odpowiedzi"></label>' +
+        '<label class="pole">Co mówisz w odgałęzieniu (nieobowiązkowo)<textarea id="fON" rows="3"></textarea></label>' +
+        (o ? '<button class="chip" id="usunO">Usuń odgałęzienie</button>' : '') + '</div>' : '') +
+      '<div class="przyciski"><button class="chip" id="usunK">Usuń krok</button></div>';
+    $('fPyt').value = k.pytanie || '';
+    $('fZap').value = (k.zapis || []).join('\n');
+    $('fNap').value = k.napis || '';
+    podglad($('fZapP'), k.zapis || []);
+    $('fPyt').oninput = e => { k.pytanie = e.target.value; zapisz(); };
+    $('fZap').oninput = e => { k.zapis = e.target.value.split('\n').map(s => s.trim()).filter(Boolean); podglad($('fZapP'), k.zapis); zapisz(); };
+    $('fNap').oninput = e => { k.napis = e.target.value; zapisz(); };
+    const odgN = () => (k.odgalezienie = k.odgalezienie || { tytul: '', napis: '', nagranie: pusty() });
+    if ($('fOT')) {
+      $('fOT').value = o ? o.tytul || '' : ''; $('fON').value = o ? o.napis || '' : '';
+      $('fOT').oninput = e => { odgN().tytul = e.target.value; zapisz(); };
+      $('fON').oninput = e => { odgN().napis = e.target.value; zapisz(); };
+    }
+    $('celK').onclick = () => { if (S.rec) return; odtw.stop(); S.cel = 'krok'; pokazWszystko(); };
+    $('celO').onclick = () => { if (S.rec) return; odtw.stop(); S.cel = 'odg'; pokazWszystko(); };
+    if ($('usunO')) $('usunO').onclick = () => {
+      if (S.uzbrojone !== 'usunO') { S.uzbrojone = 'usunO'; kom('Naciśnij jeszcze raz, aby usunąć odgałęzienie razem z nagraniem.'); return; }
+      S.uzbrojone = null; k.odgalezienie = null; S.cel = 'krok'; zapisz(); pokazWszystko(); kom('Usunięto odgałęzienie.');
+    };
+    $('usunK').onclick = () => {
+      if (D.kroki.length < 2) { kom('Rozwiązanie musi mieć co najmniej jeden krok.'); return; }
+      if (S.uzbrojone !== 'usunK') { S.uzbrojone = 'usunK'; kom('Naciśnij jeszcze raz, aby usunąć krok ' + (S.k + 1) + ' razem z nagraniem.'); return; }
+      S.uzbrojone = null; D.kroki.splice(S.k, 1); S.k = Math.max(0, S.k - 1); S.cel = 'krok'; zapisz(); pokazWszystko(); kom('Usunięto krok.');
+    };
+  }
+  function blokujPola(b) { document.querySelectorAll('#pola textarea, #pola input, #pola button, #zakladki button, #pobierz, #plik, #odNowa, #wysokosc').forEach(x => x.disabled = b); }
+  function pokazWszystko() {
+    pokazZakladki(); pokazPola();
+    $('nagraj').textContent = tekstNagraj();
+    $('nagraj').classList.toggle('rec', true);
+    rysuj();
+  }
+
+  /* ---------- plik ---------- */
+  $('pobierz').onclick = () => {
+    const blob = new Blob([JSON.stringify(D)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'mowione-' + ID + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    kom('Pobrano plik ' + a.download + ' (' + Math.round(blob.size / 1024) + ' kB).');
+  };
+  $('plik').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (d.format !== 'qm-mowione/1' || !Array.isArray(d.kroki)) throw new Error();
+      if (d.id !== ID) { kom('Ten plik dotyczy zadania ' + d.id + ', a nie ' + ID + '.'); return; }
+      D = d; strona.ustawWysokosc(D.strona.h); S.k = 0; S.cel = 'krok'; zapisz(); pokazWszystko(); kom('Wczytano plik ' + f.name + '.');
+    } catch (err) { kom('To nie jest plik rozwiązania mówionego.'); }
+    e.target.value = '';
+  };
+  $('odNowa').onclick = async () => {
+    if (S.uzbrojone !== 'odNowa') { S.uzbrojone = 'odNowa'; kom('Naciśnij jeszcze raz, aby usunąć wszystkie nagrania z tego urządzenia i zacząć od szkieletu zadania.'); return; }
+    S.uzbrojone = null;
+    D = await szkielet(); strona.ustawWysokosc(D.strona.h); S.k = 0; S.cel = 'krok'; zapisz(); pokazWszystko(); kom('Zaczynamy od nowa.');
+  };
+
+  pokazWszystko();
+})();
+</script>
+</body></html>
