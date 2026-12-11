@@ -83,8 +83,9 @@
   let wyg = 1;
   QM.ustawWygladzanie = v => { wyg = Math.max(0, Math.min(2, v == null ? 1 : v)); pelne = new WeakMap(); };
   QM.wygladzanie = () => wyg;
-  const opcjePF = (sl, ostatni) => ({
-    size: (sl.w || 3.4) * (sl.q ? 1.75 : 1.4), thinning: sl.q ? 0.62 : 0.3, smoothing: WYG[wyg].smoothing, streamline: WYG[wyg].streamline,
+  // w trakcie pisania kreska idzie tuż za rysikiem (małe streamline); pełne wygładzanie dostaje po podniesieniu pióra
+  const opcjePF = (sl, ostatni, naZywo) => ({
+    size: (sl.w || 3.4) * (sl.q ? 1.75 : 1.4), thinning: sl.q ? 0.62 : 0.3, smoothing: WYG[wyg].smoothing, streamline: naZywo ? Math.min(0.08, WYG[wyg].streamline) : WYG[wyg].streamline,
     simulatePressure: !sl.q, last: ostatni,
     start: { cap: true, taper: 0 }, end: { cap: true, taper: 0 },
   });
@@ -107,12 +108,12 @@
     return pa;
   };
   let pelne = new WeakMap();   // gotowe obrysy całych kresek (w jednostkach strony)
-  const obrysKreski = (sl, n, ostatni, dodatkowe) => {
+  const obrysKreski = (sl, n, ostatni, dodatkowe, naZywo) => {
     const caly = n === sl.p.length / 3 && !dodatkowe;
     if (caly && ostatni) { const c = pelne.get(sl); if (c && c.n === n) return c.pa; }
     let pa;
     const g = PF();
-    if (g) pa = sciezka(g(punktyPF(sl, n, dodatkowe), opcjePF(sl, ostatni)));
+    if (g) pa = sciezka(g(punktyPF(sl, n, dodatkowe), opcjePF(sl, ostatni, naZywo)));
     else {                       // awaryjnie, gdyby biblioteka się nie wczytała: zwykła łamana
       pa = new Path2D(); const p = sl.p; pa.moveTo(p[0], p[1]);
       for (let i = 1; i < n; i++) pa.lineTo(p[3 * i], p[3 * i + 1]);
@@ -121,7 +122,7 @@
     if (caly && ostatni) pelne.set(sl, { n, pa });
     return pa;
   };
-  const wypelnij = (ctx, s, sl, n, opcje, ostatni, dodatkowe) => {
+  const wypelnij = (ctx, s, sl, n, opcje, ostatni, dodatkowe, naZywo) => {
     if (n < 1) return;
     const kol = opcje.kolor || QM.KOLORY[sl.k] || QM.KOLORY[0];
     ctx.save();
@@ -130,7 +131,7 @@
     if (n === 1 && !(dodatkowe && dodatkowe.length)) {
       ctx.fillStyle = kol; ctx.beginPath(); ctx.arc(sl.p[0], sl.p[1], (sl.w || 3.4) * 0.8, 0, 7); ctx.fill();
     } else {
-      const pa = obrysKreski(sl, n, ostatni, dodatkowe);
+      const pa = obrysKreski(sl, n, ostatni, dodatkowe, naZywo);
       if (pa.zwykla) { ctx.strokeStyle = kol; ctx.lineWidth = sl.w || 3.4; ctx.lineCap = ctx.lineJoin = 'round'; ctx.stroke(pa); }
       else { ctx.fillStyle = kol; ctx.fill(pa); }
     }
@@ -156,7 +157,21 @@
   QM.dorysuj = (strona, sl, opcje, przewidywane) => {
     const w = strona.warstwa, ctx = strona.wctx;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w.width, w.height);
-    wypelnij(ctx, strona.s, sl, sl.p.length / 3, opcje || {}, false, przewidywane);
+    wypelnij(ctx, strona.s, sl, sl.p.length / 3, opcje || {}, false, przewidywane, true);
+  };
+  /* haczyki: iPad bywa, że pierwszy (i ostatni) punkt kreski leży obok, pod ostrym kątem do reszty;
+     usuwamy krótki odcinek na końcu kreski, który zawraca względem dalszego kierunku */
+  QM.przytnij = sl => {
+    const p = sl.p;
+    const usun = (od) => { p.splice(od * 3, 3); if (sl.q) sl.q.splice(od, 1); };
+    const haczyk = (a, b, c) => {          // a–b krótki odcinek, b–c dalszy kierunek
+      const ux = p[3 * b] - p[3 * a], uy = p[3 * b + 1] - p[3 * a + 1];
+      const vx = p[3 * c] - p[3 * b], vy = p[3 * c + 1] - p[3 * b + 1];
+      const du = Math.hypot(ux, uy), dv = Math.hypot(vx, vy);
+      return du > 0 && du < 7 && dv > du && (ux * vx + uy * vy) / (du * dv) < 0.2;
+    };
+    for (let k = 0; k < 2 && p.length / 3 >= 6; k++) if (haczyk(0, 1, Math.min(4, p.length / 3 - 1))) usun(0); else break;
+    for (let k = 0; k < 2 && p.length / 3 >= 6; k++) { const n = p.length / 3; if (haczyk(n - 1, n - 2, Math.max(0, n - 5))) usun(n - 1); else break; }
   };
   QM.domknij = (strona, sl, opcje) => {   // po podniesieniu pióra: kreska przechodzi na kartkę, warstwa się czyści
     const w = strona.warstwa;
@@ -214,6 +229,7 @@
       if (e.type === 'pointerup') dodaj(e);
       if (klatka) { cancelAnimationFrame(klatka); klatka = 0; }
       const gotowy = sl; sl = null; id = null; przew = null;
+      QM.przytnij(gotowy);
       QM.domknij(strona, gotowy, opc());
       cfg.gotowy(gotowy);
     };
