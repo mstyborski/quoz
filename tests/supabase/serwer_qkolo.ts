@@ -11,7 +11,7 @@ const PORT = Number(Deno.args[0]) || 8800;
 const sql = postgres(Deno.env.get('DATABASE_URL')!, { prepare: false, max: 6, onnotice: () => {} });
 
 async function reset() {
-  await sql`truncate qkolo.grupy, qkolo.uczniowie, qkolo.spotkania, qkolo.zadania, qkolo.materialy, qkolo.odnosniki, qkolo.zdarzenia, qkolo.zajecia cascade`;
+  await sql`truncate qkolo.grupy, qkolo.uczniowie, qkolo.spotkania, qkolo.zadania, qkolo.prezentacje, qkolo.slajdy, qkolo.odnosniki, qkolo.zdarzenia, qkolo.zajecia cascade`;
   await sql`delete from wspolne.limity where klucz like 'qk_%' or klucz like 'ip|qkolo|%'`;
   await sql`delete from wspolne.ustawienia where modul = 'qkolo'`;
   await sql`insert into wspolne.prowadzacy (login, rola, imie, pin_hash) values ('', 'owner', 'właściciel', ${await hashPin('1213')})
@@ -21,7 +21,7 @@ async function reset() {
 await reset();
 
 const CT: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
-  '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.webmanifest': 'application/manifest+json' };
+  '.css': 'text/css', '.mjs': 'text/javascript', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.webmanifest': 'application/manifest+json' };
 Deno.serve({ port: PORT, onListen: () => console.log(`Q Koło na Postgresie: http://localhost:${PORT}/kolo/`) }, async (req) => {
   const u = new URL(req.url);
   if (u.pathname === '/exec') {

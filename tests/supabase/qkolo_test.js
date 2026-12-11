@@ -1,7 +1,7 @@
 // Q Koło: test kontraktu API na lokalnym serwerze (tests/supabase/serwer_qkolo.ts).
 // Sprawdza: konta i logowanie kodem, wygaśnięcie i usunięcie po okresie przechowywania, zadania i import z tekstu,
 // sprawdzanie odpowiedzi, pytanie na tablicy (ocena dopiero po zamknięciu), wskazówki, rozwiązania odsłaniane przez
-// prowadzącego, tablicę bez imion i kluczy, materiały PDF tylko po zalogowaniu, eksport i usunięcie danych ucznia.
+// prowadzącego, tablicę bez imion i kluczy, slajdy jako obrazy odsłaniane stopniowo, zadania ukryte do odsłonięcia, eksport i usunięcie danych ucznia.
 // Użycie: node tests/supabase/qkolo_test.js http://localhost:8800
 const BASE = process.argv[2] || 'http://localhost:8800';
 const PIN = '1213';
@@ -118,19 +118,34 @@ const day = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
   s = await post({ type: 'stan', code: A, full: 1 });
   ok(s.meetings[0].tasks.every((t) => !t.rozw), 'rozwiązania znów ukryte');
 
-  // materiały PDF
-  const pdf = Buffer.from('%PDF-1.4\n% test\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n');
-  ok((await adm('upload', { spotkanie: m.id, nazwa: 'zly.pdf', b64: Buffer.from('nie pdf').toString('base64') })).ok === 0, 'tylko PDF');
-  const up = await adm('upload', { spotkanie: m.id, nazwa: 'Slajdy spotkania 2.pdf', b64: pdf.toString('base64') });
-  ok(up.ok, 'wgranie PDF');
+  // slajdy: obrazy, odsłaniane stopniowo; bez pliku do pobrania
+  const png = Buffer.from('89504e470d0a1a0a0000000d4948445200000001000000010806000000', 'hex');
+  const pz = await adm('prez', { spotkanie: m.id, nazwa: 'Podzielność – slajdy' });
+  ok(pz.ok, 'prezentacja');
+  ok((await adm('slajd', { prezentacja: pz.id, nr: 1, b64: Buffer.from('nie obraz').toString('base64') })).ok === 0, 'tylko obrazy');
+  for (const nr of [1, 2, 3]) ok((await adm('slajd', { prezentacja: pz.id, nr, b64: png.toString('base64'), szer: 1600, wys: 900 })).ok, 'slajd ' + nr);
   s = await post({ type: 'stan', code: A, full: 1 });
-  ok(s.meetings[0].materials.length === 1 && s.meetings[0].materials[0].nazwa === 'Slajdy spotkania 2.pdf', 'materiał na liście ucznia');
-  ok((await post({ type: 'plik', code: D, id: up.id })).ok === 0, 'uczeń innej grupy nie pobierze');
-  const ft = await post({ type: 'plik', code: A, id: up.id });
-  const fr = await fetch(BASE + '/exec?action=plik&t=' + ft.t);
-  const fb = Buffer.from(await fr.arrayBuffer());
-  ok(fr.status === 200 && fr.headers.get('content-type') === 'application/pdf' && fb.equals(pdf), 'pobranie PDF');
-  ok((await fetch(BASE + '/exec?action=plik&t=' + 'a'.repeat(48))).status === 404, 'zły odnośnik');
+  ok(s.meetings[0].slides.length === 0, 'nieodsłonięta prezentacja niewidoczna');
+  ok((await post({ type: 'slajdy', code: A, id: pz.id })).ok === 0, 'brak przepustki do nieodsłoniętych slajdów');
+  await adm('prezSet', { id: pz.id, widoczne: 2 });
+  s = await post({ type: 'stan', code: A, full: 1 });
+  ok(s.meetings[0].slides[0].n === 2 && s.meetings[0].slides[0].z === 3, 'odsłonięte 2 z 3 slajdów');
+  ok((await post({ type: 'slajdy', code: D, id: pz.id })).ok === 0, 'uczeń innej grupy nie dostanie slajdów');
+  const st = await post({ type: 'slajdy', code: A, id: pz.id });
+  let fr = await fetch(BASE + '/exec?action=slajd&t=' + st.t + '&n=2');
+  ok(fr.status === 200 && fr.headers.get('content-type') === 'image/png' && Buffer.from(await fr.arrayBuffer()).equals(png), 'obraz slajdu 2');
+  ok((await fetch(BASE + '/exec?action=slajd&t=' + st.t + '&n=3')).status === 404, 'slajd 3 jeszcze ukryty');
+  const at = await adm('prezToken', { id: pz.id });
+  ok((await fetch(BASE + '/exec?action=slajd&t=' + at.t + '&n=3')).status === 200, 'prowadzący widzi wszystkie slajdy');
+  ok((await fetch(BASE + '/exec?action=slajd&t=' + 'a'.repeat(48) + '&n=1')).status === 404, 'zła przepustka');
+  await adm('prezSet', { id: pz.id, widoczne: 99 });
+  ok((await fetch(BASE + '/exec?action=slajd&t=' + st.t + '&n=3')).status === 200, 'odsłonięcie wszystkich (najwyżej liczba slajdów)');
+  // zadanie ukryte do odsłonięcia
+  await adm('hide', { id: tasks[3].id, on: true });
+  s = await post({ type: 'stan', code: A, full: 1 });
+  ok(s.meetings[0].tasks.length === 3 && !s.meetings[0].tasks.some((t) => t.id === tasks[3].id), 'ukryte zadanie niewidoczne');
+  ok((await post({ type: 'odp', code: A, task: tasks[3].id, a: '3/4', uid: uid() })).ok === 0, 'ukryte zadanie nie przyjmuje odpowiedzi');
+  await adm('hide', { id: tasks[3].id, on: false });
 
   // eksport, wygaśnięcie i usunięcie
   const ex = await adm('exportStudent', { code: B });

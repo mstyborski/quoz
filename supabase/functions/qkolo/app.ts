@@ -1,5 +1,5 @@
 // Q Koło: serwer strony kółka olimpijskiego (docs/Q_KOLO.md). Kontrakt jak w pozostałych modułach (docs/ARCHITEKTURA.md):
-// GET ?action=… (tablica, pobranie materiału), POST z JSON jako text/plain, odpowiedź { ok: 1, … } albo { ok: 0, error }.
+// GET ?action=… (tablica, obraz slajdu), POST z JSON jako text/plain, odpowiedź { ok: 1, … } albo { ok: 0, error }.
 // Uczeń loguje się kodem i widzi tylko siebie. Tablica dostaje wyłącznie liczby, bez imion. Panel tylko dla właściciela
 // (PIN z wspolne.prowadzacy). Klucz odpowiedzi nigdy nie wychodzi poza panel, rozwiązanie dopiero po odsłonięciu.
 import { bump, checkPin, clean, gate, json, log, peek, type Sql, stamp, today } from '../_shared/wspolne.ts';
@@ -11,7 +11,8 @@ type Env = (k: string) => string | undefined;
 
 const TYPY = ['otwarte', 'liczba', 'wybor'];
 const LIT = 'ABCDEFGH';
-const MAXPLIK = 15 * 1024 * 1024;
+const MAXSLAJD = 4 * 1024 * 1024;
+const MAXSLAJDOW = 300;
 const DEF_PRZECH = 30;   // dni przechowywania danych ucznia po wygaśnięciu konta (decyzja właściciela, 2026-12-11)
 
 export const ckey = (s: unknown) => String(s ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -144,8 +145,9 @@ async function studentView(sql: Sql, u: O): Promise<O> {
   const { stan, wersja } = await live(sql, u.grupa);
   const sp = await sql`select id, nr, dzien::text as dzien, temat, opis from qkolo.spotkania where grupa = ${u.grupa} and otwarte order by nr, id`;
   const ids = sp.map((s: O) => s.id);
-  const zs = ids.length ? await sql`select * from qkolo.zadania where spotkanie in ${sql(ids)} order by poz, id` : [];
-  const mat = ids.length ? await sql`select id, spotkanie, nazwa, rozmiar from qkolo.materialy where spotkanie in ${sql(ids)} order by id` : [];
+  const zs = ids.length ? await sql`select * from qkolo.zadania where spotkanie in ${sql(ids)} and not ukryte order by poz, id` : [];
+  const pr = ids.length ? await sql`select p.id, p.spotkanie, p.nazwa, p.widoczne_do, (select count(*)::int from qkolo.slajdy s where s.prezentacja = p.id) as n
+    from qkolo.prezentacje p where p.spotkanie in ${sql(ids)} and p.widoczne_do > 0 order by p.poz, p.id` : [];
   // zadanie z tablicy jest widoczne, nawet gdy jego spotkanie nie jest jeszcze otwarte
   let lz: O | null = null;
   if (stan.zadanie) {
@@ -175,14 +177,14 @@ async function studentView(sql: Sql, u: O): Promise<O> {
     live: { tryb: stan.tryb || 'brak', zadanie: stan.zadanie || null, otwarte: !!stan.otwarte, spotkanie: stan.spotkanie || null },
     meetings: sp.map((s: O) => ({ id: Number(s.id), nr: s.nr, dzien: s.dzien, temat: s.temat, opis: s.opis,
       tasks: zs.filter((z: O) => Number(z.spotkanie) === Number(s.id)).map(pub),
-      materials: mat.filter((m: O) => Number(m.spotkanie) === Number(s.id)).map((m: O) => ({ id: Number(m.id), nazwa: m.nazwa, rozmiar: m.rozmiar })) })),
+      slides: pr.filter((p: O) => Number(p.spotkanie) === Number(s.id) && p.n).map((p: O) => ({ id: Number(p.id), nazwa: p.nazwa, n: Math.min(p.n, p.widoczne_do), z: p.n })) })),
     liveTask: lz ? pub(lz) : null, me };
 }
 
 async function taskFor(sql: Sql, u: O, id: unknown): Promise<O | null> {
   const [z] = await sql`select z.*, s.otwarte, s.grupa from qkolo.zadania z join qkolo.spotkania s on s.id = z.spotkanie where z.id = ${int(id)}`;
   if (!z || z.grupa !== u.grupa) return null;
-  if (z.otwarte) return z;
+  if (z.otwarte && !z.ukryte) return z;
   const { stan } = await live(sql, u.grupa);
   return Number(stan.zadanie) === Number(z.id) ? z : null;
 }
@@ -199,10 +201,11 @@ async function student(sql: Sql, d: O): Promise<O> {
     if (d.v !== undefined) { const { wersja } = await live(sql, u.grupa); if (int(d.v) === wersja && !d.full) return { ok: 1, same: 1, v: wersja }; }
     return await studentView(sql, u);
   }
-  if (t === 'plik') {
-    const [m] = await sql`select m.id from qkolo.materialy m join qkolo.spotkania s on s.id = m.spotkanie where m.id = ${int(d.id)} and s.grupa = ${u.grupa} and s.otwarte`;
-    if (!m) return { ok: 0, error: 'Ten materiał nie jest dostępny.' };
-    return { ok: 1, t: await fileToken(sql, m.id) };
+  if (t === 'slajdy') {
+    const [p] = await sql`select p.id, p.widoczne_do, (select count(*)::int from qkolo.slajdy x where x.prezentacja = p.id) as n
+      from qkolo.prezentacje p join qkolo.spotkania s on s.id = p.spotkanie where p.id = ${int(d.id)} and s.grupa = ${u.grupa} and s.otwarte and p.widoczne_do > 0`;
+    if (!p) return { ok: 0, error: 'Te slajdy nie są jeszcze dostępne.' };
+    return { ok: 1, t: await slideToken(sql, p.id, false), n: Math.min(p.n, p.widoczne_do), z: p.n };
   }
   const z = await taskFor(sql, u, d.task); if (!z) return { ok: 0, error: 'To zadanie nie jest teraz dostępne.' };
   const uid = uidOk(d.uid); if (!uid) return { ok: 0, error: 'uid' };
@@ -235,19 +238,25 @@ async function student(sql: Sql, d: O): Promise<O> {
   return { ok: 0, error: 'unknown type' };
 }
 
-// ---------- materiały ----------
-async function fileToken(sql: Sql, id: number): Promise<string> {
+// ---------- slajdy ----------
+// Obraz slajdu pobiera znacznik <img>, więc zamiast kodu ucznia nosi krótkotrwałą przepustkę do jednej prezentacji.
+async function slideToken(sql: Sql, id: number, pelny: boolean): Promise<string> {
   const t = token();
-  await sql`insert into qkolo.odnosniki (token, material, do_kiedy) values (${t}, ${id}, now() + interval '10 minutes')`;
+  await sql`insert into qkolo.odnosniki (token, prezentacja, pelny, do_kiedy) values (${t}, ${id}, ${pelny}, now() + interval '3 hours')`;
   return t;
 }
-async function fileGet(sql: Sql, t: string): Promise<Response> {
-  const [m] = /^[0-9a-f]{48}$/.test(t) ? await sql`select m.nazwa, m.typ, m.dane from qkolo.odnosniki o join qkolo.materialy m on m.id = o.material
-    where o.token = ${t} and o.do_kiedy > now()` : [];
-  if (!m) return new Response('Odnośnik wygasł. Wróć do aplikacji i otwórz materiał jeszcze raz.', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Access-Control-Allow-Origin': '*' } });
-  const name = String(m.nazwa).replace(/[^\p{L}\p{N} ._-]/gu, '_');
-  return new Response(m.dane, { headers: { 'Content-Type': m.typ, 'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(name)}`,
-    'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', 'Access-Control-Allow-Origin': '*' } });
+async function slideGet(sql: Sql, t: string, n: number): Promise<Response> {
+  const [s] = /^[0-9a-f]{48}$/.test(t) && n >= 1 ? await sql`select x.typ, x.obraz from qkolo.odnosniki o join qkolo.prezentacje p on p.id = o.prezentacja
+    join qkolo.slajdy x on x.prezentacja = p.id and x.nr = ${n} where o.token = ${t} and o.do_kiedy > now() and (o.pelny or ${n} <= p.widoczne_do)` : [];
+  if (!s) return new Response('Slajd jest niedostępny.', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Access-Control-Allow-Origin': '*' } });
+  return new Response(s.obraz, { headers: { 'Content-Type': s.typ, 'Cache-Control': 'private, max-age=3600', 'X-Content-Type-Options': 'nosniff',
+    'Content-Disposition': 'inline', 'Access-Control-Allow-Origin': '*' } });
+}
+function imgType(b: Uint8Array): string {
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return 'image/png';
+  if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return 'image/webp';
+  return '';
 }
 
 // ---------- tablica (publiczna, bez imion) ----------
@@ -275,7 +284,7 @@ async function board(sql: Sql, g: string): Promise<O> {
   if (stan.tryb === 'praca' && stan.spotkanie) {
     const [s] = await sql`select id, nr, temat from qkolo.spotkania where id = ${stan.spotkanie} and grupa = ${g}`;
     if (s) {
-      const zs = await sql`select id, tytul, poziom from qkolo.zadania where spotkanie = ${s.id} order by poz, id`;
+      const zs = await sql`select id, tytul, poziom from qkolo.zadania where spotkanie = ${s.id} and not ukryte order by poz, id`;
       const ev = zs.length ? await sql`select zadanie, kod, rodzaj, dane from qkolo.zdarzenia where zadanie in ${sql(zs.map((z: O) => z.id))} order by id` : [];
       const done: O = {}, help: O = {};
       for (const e of ev) {
@@ -306,16 +315,17 @@ async function adminLoad(sql: Sql): Promise<O> {
   const groups = await sql`select id, nazwa, wygasa::text as wygasa from qkolo.grupy order by poz, id`;
   const st = await sql.unsafe(`select ${UCOLS} from qkolo.uczniowie u join qkolo.grupy g on g.id = u.grupa order by u.grupa, u.utworzono, u.kod`);
   const sp = await sql`select id, grupa, nr, dzien::text as dzien, temat, opis, otwarte from qkolo.spotkania order by grupa, nr, id`;
-  const zs = await sql`select id, spotkanie, poz, tytul, tresc, typ, opcje, klucz, wskazowki, rozwiazanie, rozw_widoczne, poziom from qkolo.zadania order by poz, id`;
-  const mat = await sql`select id, spotkanie, nazwa, rozmiar, dodano from qkolo.materialy order by id`;
+  const zs = await sql`select id, spotkanie, poz, tytul, tresc, typ, opcje, klucz, wskazowki, rozwiazanie, rozw_widoczne, ukryte, poziom from qkolo.zadania order by poz, id`;
+  const pr = await sql`select p.id, p.spotkanie, p.nazwa, p.widoczne_do, p.dodano, (select count(*)::int from qkolo.slajdy x where x.prezentacja = p.id) as n
+    from qkolo.prezentacje p order by p.poz, p.id`;
   const lv = await sql`select grupa, stan, wersja from qkolo.zajecia`;
   return { ok: 1, today: today(), przechowywanie: await retention(sql),
     groups: groups.map((g: O) => ({ ...g, live: (lv.find((l: O) => l.grupa === g.id) || { stan: {} }).stan })),
     students: st.map((u: O) => ({ code: u.kod, name: u.imie, group: u.grupa, wygasa: u.wygasa || '', koniec: u.koniec || '', on: u.aktywny, last: stamp(u.ostatnio) })),
     meetings: sp.map((s: O) => ({ id: Number(s.id), grupa: s.grupa, nr: s.nr, dzien: s.dzien || '', temat: s.temat, opis: s.opis, otwarte: s.otwarte,
       tasks: zs.filter((z: O) => Number(z.spotkanie) === Number(s.id)).map((z: O) => ({ id: Number(z.id), tytul: z.tytul, tresc: z.tresc, typ: z.typ, opcje: z.opcje,
-        klucz: z.klucz, wskazowki: z.wskazowki, rozwiazanie: z.rozwiazanie, rozw: z.rozw_widoczne, poziom: z.poziom })),
-      materials: mat.filter((m: O) => Number(m.spotkanie) === Number(s.id)).map((m: O) => ({ id: Number(m.id), nazwa: m.nazwa, rozmiar: m.rozmiar, dodano: stamp(m.dodano) })) })) };
+        klucz: z.klucz, wskazowki: z.wskazowki, rozwiazanie: z.rozwiazanie, rozw: z.rozw_widoczne, ukryte: z.ukryte, poziom: z.poziom })),
+      slides: pr.filter((p: O) => Number(p.spotkanie) === Number(s.id)).map((p: O) => ({ id: Number(p.id), nazwa: p.nazwa, n: p.n, widoczne: p.widoczne_do, dodano: stamp(p.dodano) })) })) };
 }
 
 async function meetingGroup(sql: Sql, id: unknown): Promise<string | null> {
@@ -478,6 +488,15 @@ async function admin(sql: Sql, d: O): Promise<O> {
     await sql`update qkolo.zadania set rozw_widoczne = ${!!d.on} where id = ${z.id}`; await bumpV(sql, z.grupa); return { ok: 1 };
   }
 
+  if (op === 'hide') {
+    if (d.spotkanie) {
+      const grupa = await meetingGroup(sql, d.spotkanie); if (!grupa) return { ok: 0, error: 'Nie ma takiego spotkania.' };
+      await sql`update qkolo.zadania set ukryte = ${!!d.on} where spotkanie = ${int(d.spotkanie)}`; await bumpV(sql, grupa); return { ok: 1 };
+    }
+    const z = await taskGroup(sql, d.id); if (!z) return { ok: 0, error: 'Nie ma takiego zadania.' };
+    await sql`update qkolo.zadania set ukryte = ${!!d.on} where id = ${z.id}`; await bumpV(sql, z.grupa); return { ok: 1 };
+  }
+
   // zajęcia na żywo
   if (op === 'live') {
     const [g] = await sql`select id from qkolo.grupy where id = ${String(d.grupa)}`; if (!g) return { ok: 0, error: 'Wybierz grupę.' };
@@ -522,29 +541,44 @@ async function admin(sql: Sql, d: O): Promise<O> {
       students: us.map((u: O) => ({ code: u.kod, name: u.imie, last: stamp(u.ostatnio), cells: zs.map((z: O) => cell[u.kod + '|' + z.id] || null) })) };
   }
 
-  // materiały
-  if (op === 'upload') {
+  // slajdy: PDF zamienia na obrazy przeglądarka prowadzącego; serwer przyjmuje po jednym obrazie
+  if (op === 'prez') {
     const grupa = await meetingGroup(sql, d.spotkanie); if (!grupa) return { ok: 0, error: 'Wybierz spotkanie.' };
-    const nazwa = clean(d.nazwa, 160); if (!nazwa) return { ok: 0, error: 'Podaj nazwę pliku.' };
-    let bytes: Uint8Array;
-    try { bytes = Uint8Array.from(atob(String(d.b64 || '')), (c) => c.charCodeAt(0)); } catch { return { ok: 0, error: 'Nie udało się odczytać pliku.' }; }
-    if (!bytes.length) return { ok: 0, error: 'Plik jest pusty.' };
-    if (bytes.length > MAXPLIK) return { ok: 0, error: 'Plik jest większy niż 15 MB.' };
-    const pdf = bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46;   // %PDF
-    if (!pdf) return { ok: 0, error: 'Przyjmuję tylko pliki PDF.' };
-    const [r] = await sql`insert into qkolo.materialy (spotkanie, nazwa, typ, rozmiar, dane) values (${int(d.spotkanie)}, ${nazwa}, 'application/pdf', ${bytes.length}, ${bytes})
-      returning id`;
-    await bumpV(sql, grupa); return { ok: 1, id: Number(r.id) };
+    const nazwa = clean(d.nazwa, 160) || 'Slajdy';
+    const [p] = await sql`select coalesce(max(poz), 0) + 1 as p from qkolo.prezentacje where spotkanie = ${int(d.spotkanie)}`;
+    const [r] = await sql`insert into qkolo.prezentacje (spotkanie, nazwa, poz) values (${int(d.spotkanie)}, ${nazwa}, ${Number(p.p)}) returning id`;
+    return { ok: 1, id: Number(r.id) };
   }
-  if (op === 'delMaterial') {
-    const [m] = await sql`delete from qkolo.materialy where id = ${int(d.id)} returning spotkanie`;
-    if (!m) return { ok: 0, error: 'Nie ma takiego materiału.' };
-    const grupa = await meetingGroup(sql, m.spotkanie); if (grupa) await bumpV(sql, grupa);
+  if (op === 'slajd') {
+    const [p] = await sql`select p.id, s.grupa from qkolo.prezentacje p join qkolo.spotkania s on s.id = p.spotkanie where p.id = ${int(d.prezentacja)}`;
+    if (!p) return { ok: 0, error: 'Nie ma takiej prezentacji.' };
+    const nr = int(d.nr); if (nr < 1 || nr > MAXSLAJDOW) return { ok: 0, error: `Najwyżej ${MAXSLAJDOW} slajdów.` };
+    let b: Uint8Array;
+    try { b = Uint8Array.from(atob(String(d.b64 || '')), (c) => c.charCodeAt(0)); } catch { return { ok: 0, error: 'Nie udało się odczytać obrazu.' }; }
+    if (!b.length || b.length > MAXSLAJD) return { ok: 0, error: 'Obraz slajdu jest pusty albo większy niż 4 MB.' };
+    const typ = imgType(b); if (!typ) return { ok: 0, error: 'Slajd musi być obrazem WebP, JPEG albo PNG.' };
+    await sql`insert into qkolo.slajdy (prezentacja, nr, typ, szer, wys, obraz) values (${p.id}, ${nr}, ${typ}, ${int(d.szer)}, ${int(d.wys)}, ${b})
+      on conflict (prezentacja, nr) do update set typ = excluded.typ, szer = excluded.szer, wys = excluded.wys, obraz = excluded.obraz`;
+    await bumpV(sql, p.grupa); return { ok: 1 };
+  }
+  if (op === 'prezSet') {
+    const [p] = await sql`select p.id, s.grupa, (select count(*)::int from qkolo.slajdy x where x.prezentacja = p.id) as n
+      from qkolo.prezentacje p join qkolo.spotkania s on s.id = p.spotkanie where p.id = ${int(d.id)}`;
+    if (!p) return { ok: 0, error: 'Nie ma takiej prezentacji.' };
+    if (d.nazwa !== undefined) await sql`update qkolo.prezentacje set nazwa = ${clean(d.nazwa, 160) || 'Slajdy'} where id = ${p.id}`;
+    if (d.widoczne !== undefined) await sql`update qkolo.prezentacje set widoczne_do = ${Math.max(0, Math.min(p.n, int(d.widoczne)))} where id = ${p.id}`;
+    await bumpV(sql, p.grupa); return { ok: 1 };
+  }
+  if (op === 'delPrez') {
+    const [p] = await sql`delete from qkolo.prezentacje where id = ${int(d.id)} returning spotkanie`;
+    if (!p) return { ok: 0, error: 'Nie ma takiej prezentacji.' };
+    const grupa = await meetingGroup(sql, p.spotkanie); if (grupa) await bumpV(sql, grupa);
     return { ok: 1 };
   }
-  if (op === 'plik') {
-    const [m] = await sql`select id from qkolo.materialy where id = ${int(d.id)}`; if (!m) return { ok: 0, error: 'Nie ma takiego materiału.' };
-    return { ok: 1, t: await fileToken(sql, m.id) };
+  if (op === 'prezToken') {
+    const [p] = await sql`select id, (select count(*)::int from qkolo.slajdy x where x.prezentacja = ${int(d.id)}) as n from qkolo.prezentacje where id = ${int(d.id)}`;
+    if (!p) return { ok: 0, error: 'Nie ma takiej prezentacji.' };
+    return { ok: 1, t: await slideToken(sql, p.id, true), n: p.n, z: p.n };
   }
   return { ok: 0, error: 'unknown op' };
 }
@@ -560,17 +594,17 @@ export async function handle(req: Request, sql: Sql, _env: Env): Promise<Respons
         return json({ ok: 1, title: 'Q Koło', groups: gs });
       }
       if (a === 'board') return json(await board(sql, ckey(p.get('g')).slice(0, 8)));
-      if (a === 'plik') return await fileGet(sql, String(p.get('t') || ''));
+      if (a === 'slajd') return await slideGet(sql, String(p.get('t') || ''), int(p.get('n')));
       return json({ ok: 0, error: 'unknown action' });
     }
     const body = await req.text();
     if (body.length > 25e6) return json({ ok: 0, error: 'Żądanie jest zbyt duże.' });
     let d: O; try { d = JSON.parse(body); } catch { return json({ ok: 0, error: 'json' }); }
     if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
-    const big = d.type === 'admin' && d.op === 'upload';   // plik PDF może być większy niż zwykłe żądanie
+    const big = d.type === 'admin' && d.op === 'slajd';   // obraz slajdu może być większy niż zwykłe żądanie
     const g = await gate(sql, req, big ? '' : body, M); if (g) return json(g);
     if (d.type === 'admin') return json(await admin(sql, d));
-    if (['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'plik'].includes(String(d.type))) return json(await student(sql, d));
+    if (['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'slajdy'].includes(String(d.type))) return json(await student(sql, d));
     return json({ ok: 0, error: 'unknown type' });
   } catch (err) {
     console.error(err);

@@ -1,5 +1,5 @@
 -- Q Koło: strona kółka olimpijskiego z matematyki (program „Zdolni z Pomorza”, PG), 2026-12-11. Projekt: docs/Q_KOLO.md.
--- Grupy (SP, SPP), uczniowie z datą wygaśnięcia kont, spotkania z zadaniami i materiałami PDF, dziennik postępów,
+-- Grupy (SP, SPP), uczniowie z datą wygaśnięcia kont, spotkania z zadaniami i slajdami (obrazy, bez plików do pobrania), dziennik postępów,
 -- stan zajęć na żywo (zadanie na tablicy). Treść zadań i rozwiązań leży w bazie, bo repozytorium jest publiczne.
 --
 -- Dane osobowe i uzasadnienie (minimalizacja): imię ucznia (imię i nazwisko albo pseudonim, jak wpisze prowadzący;
@@ -36,7 +36,7 @@ create table qkolo.spotkania (
   dzien   date,
   temat   text not null default '',
   opis    text not null default '',
-  otwarte boolean not null default false           -- uczniowie widzą zadania i materiały dopiero po otwarciu
+  otwarte boolean not null default false           -- uczniowie widzą spotkanie dopiero po otwarciu
 );
 create index spotkania_grupa on qkolo.spotkania (grupa, nr);
 
@@ -52,28 +52,42 @@ create table qkolo.zadania (
   wskazowki   text[] not null default '{}',
   rozwiazanie text not null default '',
   rozw_widoczne boolean not null default false,    -- rozwiązanie odsłania ręcznie prowadzący
+  ukryte      boolean not null default false,      -- zadanie czeka na odsłonięcie (fragmenty kursu odsłaniane stopniowo)
   poziom      smallint not null default 1 check (poziom between 1 and 3),
   zmiana      timestamptz not null default now()
 );
 create index zadania_spotkanie on qkolo.zadania (spotkanie, poz, id);
 
--- Materiały (PDF slajdów i kart zadań) w bazie: małe pliki, kopie zapasowe razem z danymi, dostęp tylko przez serwer.
-create table qkolo.materialy (
-  id        bigint generated always as identity primary key,
-  spotkanie bigint not null references qkolo.spotkania (id) on delete cascade,
-  nazwa     text not null,
-  typ       text not null default 'application/pdf',
-  rozmiar   integer not null default 0,
-  dane      bytea not null,
-  dodano    timestamptz not null default now()
+-- Prezentacje (slajdy spotkania): prowadzący wgrywa PDF, przeglądarka w panelu zamienia każdą stronę na obraz.
+-- Uczeń ogląda slajdy w aplikacji, bez pliku do pobrania. Prowadzący odsłania je stopniowo: widoczne_do = liczba
+-- pierwszych slajdów widocznych dla uczniów (0 = żaden).
+create table qkolo.prezentacje (
+  id          bigint generated always as identity primary key,
+  spotkanie   bigint not null references qkolo.spotkania (id) on delete cascade,
+  nazwa       text not null,
+  poz         integer not null default 0,
+  widoczne_do integer not null default 0,
+  dodano      timestamptz not null default now()
 );
-create index materialy_spotkanie on qkolo.materialy (spotkanie);
+create index prezentacje_spotkanie on qkolo.prezentacje (spotkanie, poz, id);
 
--- Jednorazowe odnośniki do pobrania materiału (ważne kilka minut), wystawiane zalogowanemu uczniowi albo prowadzącemu.
+create table qkolo.slajdy (
+  prezentacja bigint not null references qkolo.prezentacje (id) on delete cascade,
+  nr          integer not null check (nr >= 1),
+  typ         text not null check (typ in ('image/webp', 'image/jpeg', 'image/png')),
+  szer        integer not null default 0,
+  wys         integer not null default 0,
+  obraz       bytea not null,
+  primary key (prezentacja, nr)
+);
+
+-- Krótkotrwałe przepustki do obrazów slajdów (obrazek w <img> nie wysyła kodu ucznia). pelny = przepustka prowadzącego
+-- (widzi też slajdy jeszcze nieodsłonięte); uczeń widzi tylko slajdy odsłonięte w chwili pobrania obrazu.
 create table qkolo.odnosniki (
-  token    text primary key,
-  material bigint not null references qkolo.materialy (id) on delete cascade,
-  do_kiedy timestamptz not null
+  token       text primary key,
+  prezentacja bigint not null references qkolo.prezentacje (id) on delete cascade,
+  pelny       boolean not null default false,
+  do_kiedy    timestamptz not null
 );
 
 -- Dziennik postępów ucznia: tylko dopisywany; uid nadaje przeglądarka, ponowne wysłanie niczego nie dubluje.

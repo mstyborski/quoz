@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin-when-cross-origin"><script src="../quoz-config.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#003767">
+<title>Q Koło – kółko olimpijskie z matematyki</title>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<style>
+/* Barwy zgodne z materiałami kółka (księga znaku PG): granat 540 C, szary Cool Gray 9 C, czerwień 1797 C tylko jako akcent. */
+:root{--navy:#003767;--navy2:#0B4A86;--gray:#737577;--red:#E31B23;--bg:#F4F6F9;--card:#fff;--text:#14202E;--muted:#5D6670;--line:#D9DFE6;
+  --ok:#1D7A46;--okbg:#E6F4EC;--bad:#B3261E;--badbg:#FBEAEA;--wait:#8A5A00;--waitbg:#FFF4DC;--btn:#003767;--btntext:#fff;--accent:#003767;--border:#D9DFE6;
+  --serif:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--navy2)}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
+.top{background:var(--navy);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.top .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.top .nm{font-weight:700;font-size:17px;letter-spacing:.01em}.top small{display:block;font-weight:400;opacity:.8;font-size:13px}
+.top .sp{flex:1}
+.top button{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer}
+.logo{width:38px;height:38px;flex:none}
+.redbar{height:4px;background:var(--red);width:56px;margin:8px 0 14px}
+h1{font-size:26px;line-height:1.2;margin:18px 0 0;color:var(--navy)}
+h2{font-size:19px;margin:0;color:var(--navy)}
+.card{background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(0,30,60,.06),0 0 0 1px var(--line);padding:16px;margin-top:14px}
+.btn{background:var(--btn);color:var(--btntext);border:0;border-radius:12px;padding:13px 18px;font-weight:700;font-size:17px;cursor:pointer;min-height:48px;touch-action:manipulation;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.sm{font-size:15px;padding:8px 12px;min-height:40px;border-radius:10px}
+.btn.red{background:var(--red)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.inp{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:17px}
+.inp:focus{outline:none;border-color:var(--navy2)}
+textarea.inp{min-height:110px;line-height:1.4;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+input.code{text-transform:uppercase;letter-spacing:.25em;font-weight:700;font-size:28px;text-align:center}
+.muted{color:var(--muted)}.small{font-size:14px}
+.err{color:var(--bad);font-weight:700;margin-top:10px}
+.hidden{display:none!important}
+/* zadanie */
+.task .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.task h2{margin-top:4px}
+.lv{color:var(--red);letter-spacing:.1em;font-size:15px}
+.tex{font-family:var(--serif);font-size:19px;line-height:1.55;margin-top:10px;overflow-wrap:anywhere}
+.tex p{margin:.5em 0}.tex img{max-width:100%;height:auto;display:block;margin:.6em auto}
+.tex .katex{font-size:1.08em}.tex .katex-display{margin:.6em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:52px;font-family:var(--serif);font-size:18px}
+.opt b{font-family:var(--sans);color:var(--navy);min-width:22px}
+.opt.sel{border-color:var(--navy);background:#EEF3F9}
+.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.ans{display:flex;gap:8px;margin-top:12px}.ans .inp{font-size:19px}
+.fb{border-radius:12px;padding:12px 14px;margin-top:12px;font-weight:700;font-size:16px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}.fb.wait{background:var(--waitbg);color:var(--wait)}
+.hint{background:#F2F5F9;border-left:4px solid var(--navy2);border-radius:8px;padding:8px 12px;margin-top:10px}
+.hint .tex{font-size:17px;margin-top:2px}
+.hint small{font-weight:700;color:var(--navy2);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+details.sol{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+details.sol summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acts .btn{flex:1 1 auto}
+.help.on{background:var(--waitbg);color:var(--wait);box-shadow:inset 0 0 0 2px #E2B04A}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:700;font-size:14px;cursor:pointer;color:var(--navy)}
+.dot.done{background:var(--navy);color:#fff;border-color:var(--navy)}.dot.cur{box-shadow:0 0 0 3px var(--red)}
+.live{border-left:6px solid var(--red)}
+.livelbl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.mt{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
+.nr{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;background:var(--navy);color:#fff;font-weight:700;border-radius:4px;flex:none}
+.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.li:first-child{border-top:0}
+.li .x{flex:1;min-width:0}
+.tag{font-size:12px;font-weight:700;border-radius:20px;padding:3px 8px;background:#EEF1F5;color:var(--muted);white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.red{background:var(--badbg);color:var(--red)}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:50;max-width:90vw;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}.toast.bad{background:var(--bad)}
+/* tablica */
+body.board{background:#fff}
+.bd{min-height:100vh;display:flex;flex-direction:column}
+.bd .bhead{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:18px 3vw}
+.bd .bhead .t{font-size:clamp(20px,2.4vw,34px);font-weight:700}.bd .bhead .s{opacity:.85;font-size:clamp(14px,1.4vw,20px)}
+.bd .bhead .sp{flex:1}.bd .bhead .cnt{font-size:clamp(16px,1.6vw,24px);font-weight:700;text-align:right}
+.bd .rb{height:6px;background:var(--red);width:120px;margin:0 3vw}
+.bd .bmain{flex:1;padding:2.5vh 3vw;display:flex;gap:3vw}
+.bd .bq{flex:1;min-width:0}
+.bd .bq h2{font-size:clamp(22px,2.4vw,40px)}
+.bd .tex{font-size:clamp(24px,2.7vw,48px);line-height:1.45}
+.bd .opts{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2vw}
+.bd .opt{font-size:clamp(20px,2.2vw,38px);cursor:default;padding:1vw 1.4vw}
+.bd .side{width:min(30vw,420px);display:flex;flex-direction:column;gap:2vh;align-items:stretch}
+.bd .qrbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.bd .qrbox .u{font-weight:700;color:var(--navy);margin-top:8px;font-size:clamp(14px,1.2vw,20px);word-break:break-all}
+.bd .big{font-size:clamp(40px,6vw,110px);font-weight:700;color:var(--navy);line-height:1}
+.bars{display:grid;gap:1.4vh;margin-top:2vh}
+.bar{display:grid;grid-template-columns:3ch 1fr 5ch;align-items:center;gap:1vw;font-size:clamp(18px,1.8vw,30px);font-weight:700}
+.bar .tr{height:clamp(22px,3vh,40px);background:#EEF1F5;border-radius:8px;overflow:hidden}
+.bar .fl{height:100%;background:var(--navy2);border-radius:8px;transition:width .5s}
+.bar.k .fl{background:var(--ok)}.bar.k{color:var(--ok)}
+.wk{display:grid;gap:1.6vh;margin-top:2vh}
+.wk .r{display:grid;grid-template-columns:minmax(0,1fr) 40% auto;gap:1.2vw;align-items:center;font-size:clamp(18px,1.9vw,32px)}
+.wk .hl{color:var(--wait);font-weight:700;white-space:nowrap}
+/* panel */
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-top:14px;overflow-x:auto}
+.tab{background:none;border:0;padding:10px 14px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;white-space:nowrap;font-size:16px}
+.tab.on{color:var(--navy);border-bottom-color:var(--red)}
+.panel .wrap{max-width:1100px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.mx{overflow-x:auto;margin-top:10px}
+.mx table{border-collapse:collapse;font-size:15px;min-width:100%}
+.mx th,.mx td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left;position:sticky;left:0;background:#fff}
+.mx th{font-size:13px;color:var(--muted);font-weight:700}
+.cell{display:inline-flex;align-items:center;gap:3px;min-width:44px;justify-content:center;border-radius:8px;padding:3px 6px;font-weight:700}
+.cell.ok{background:var(--okbg);color:var(--ok)}.cell.bad{background:var(--badbg);color:var(--bad)}.cell.done{background:#E8EEF6;color:var(--navy)}
+.cell.help{box-shadow:inset 0 0 0 2px #E2B04A;background:var(--waitbg);color:var(--wait)}
+.tk{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:#fff}
+.tk.cur{border-color:var(--red);box-shadow:0 0 0 2px rgba(227,27,35,.15)}
+.tk .tt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tk .tt .x{flex:1;min-width:140px;font-weight:700}
+.preview{border:1px dashed var(--line);border-radius:10px;padding:4px 12px;margin-top:8px;background:#FBFCFD}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.kc{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center;background:#fff;break-inside:avoid}
+.kc .c{font-weight:700;font-size:22px;letter-spacing:.12em;color:var(--navy)}
+@media print{.top,.tabs,.noprint{display:none!important}body{background:#fff}.card{box-shadow:none}.codes{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/marked.min.js"></script>
+<script src="../vendor/qrcode.min.js"></script>
+<script src="../quoz-okno.js"></script>
+<script>
+// Q Koło – strona kółka olimpijskiego (docs/Q_KOLO.md). Trzy widoki pod jednym adresem:
+//   kolo/            uczeń (logowanie kodem, zadania, materiały)
+//   kolo/#tablica/SP tablica dla sali (tylko liczby, bez imion)
+//   kolo/#panel      panel prowadzącego (PIN właściciela)
+var API = (window.QUOZ_API && QUOZ_API.kolo) || '/exec';
+var PAGE = location.origin + location.pathname.replace(/index\.html$/, '');
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function post(o) {
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) })
+    .then(function (r) { return r.json(); }).catch(function () { return { ok: 0, error: 'Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.', net: 1 }; });
+}
+function get(q) { return fetch(API + (API.indexOf('?') >= 0 ? '&' : '?') + q).then(function (r) { return r.json(); }).catch(function () { return { ok: 0, net: 1 }; }); }
+function toast(t, bad) { var e = $('toast'); e.textContent = t; e.className = 'toast on' + (bad ? ' bad' : ''); clearTimeout(e._t); e._t = setTimeout(function () { e.className = 'toast' + (bad ? ' bad' : ''); }, 2600); }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
+var LOGO = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#fff"/><circle cx="31" cy="30" r="16" fill="none" stroke="#003767" stroke-width="7"/><circle cx="31" cy="30" r="5" fill="#E31B23"/><path d="M38 38 L49 49" stroke="#003767" stroke-width="8" stroke-linecap="round"/></svg>';
+var LV = { 1: '●', 2: '◆', 3: '★' }, LVN = { 1: 'podstawowe', 2: 'rozszerzone', 3: 'z gwiazdką' };
+
+// ---------- treść: markdown z LaTeX-em ----------
+// Wzory wyjmujemy przed markdownem (żeby nie zjadł ukośników i podkreśleń) i wstawiamy po nim jako KaTeX.
+function md(src) {
+  var keep = [];
+  var s = String(src || '').replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$((?:\\\$|[^$\n])+?)\$/g, function (m, a, b, c, d) {
+    var tex = a || b || c || d, disp = !!(a || b), h;
+    try { h = katex.renderToString(tex, { displayMode: disp, throwOnError: false, strict: false }); } catch (e) { h = esc(m); }
+    keep.push(h); return '@@K' + (keep.length - 1) + '@@';
+  });
+  var html = window.marked ? (marked.parse ? marked.parse(s) : marked(s)) : '<p>' + esc(s).replace(/\n/g, '<br>') + '</p>';
+  html = html.replace(/@@K(\d+)@@/g, function (m, i) { return keep[+i]; });
+  var t = document.createElement('template'); t.innerHTML = html;
+  t.content.querySelectorAll('script,iframe,object,embed,style,link,meta,form').forEach(function (e) { e.remove(); });
+  t.content.querySelectorAll('*').forEach(function (e) {
+    [].slice.call(e.attributes).forEach(function (a) {
+      if (/^on/i.test(a.name) || (/^(href|src|xlink:href)$/i.test(a.name) && /^\s*javascript:/i.test(a.value))) e.removeAttribute(a.name);
+      if (a.name === 'src' && /^\s*data:/i.test(a.value) && !/^\s*data:image\/(svg\+xml|png|jpeg|webp);base64,/i.test(a.value)) e.removeAttribute('src');
+    });
+    if (e.tagName === 'A') { e.setAttribute('target', '_blank'); e.setAttribute('rel', 'noopener'); }
+  });
+  var d = document.createElement('div'); d.appendChild(t.content); return d.innerHTML;
+}
+function qr(el, text, size) { if (el && window.QRCode) { el.innerHTML = ''; new QRCode(el, { text: text, width: size, height: size, correctLevel: QRCode.CorrectLevel.M }); } }
+
+// =====================================================================
+// UCZEŃ
+// =====================================================================
+var U = { code: store('qk_kod') || '', d: null, open: {}, view: null, drafts: {}, busy: false, timer: 0 };
+function stuLogin(err) {
+  document.body.className = '';
+  $('app').innerHTML = '<div class="top"><div class="in">' + LOGO + '<div class="nm">Q Koło<small>Kółko olimpijskie z matematyki</small></div></div></div>' +
+    '<div class="wrap"><h1>Zaloguj się</h1><div class="redbar"></div>' +
+    '<div class="card"><p style="margin-top:0">Wpisz kod, który dostajesz od prowadzącego.</p>' +
+    '<form id="lf"><input class="inp code" id="lc" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-123" aria-label="Kod ucznia">' +
+    '<button class="btn wide" style="margin-top:12px" type="submit">Wejdź</button></form>' +
+    '<div class="err" id="le">' + esc(err || '') + '</div></div>' +
+    '<p class="foot">Twoje imię widzi tylko prowadzący. Na tablicy pojawiają się wyłącznie liczby, bez imion.<br>© 2026 QUOZ · MSt</p></div>';
+  $('lc').value = U.code;
+  $('lf').onsubmit = function (e) {
+    e.preventDefault();
+    var c = $('lc').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (c.length !== 6) { $('le').textContent = 'Kod ma 6 znaków, np. ABC-123.'; return; }
+    U.code = c.slice(0, 3) + '-' + c.slice(3);
+    post({ type: 'login', code: U.code }).then(function (r) {
+      if (!r.ok) { $('le').textContent = r.error || 'Nie udało się zalogować.'; return; }
+      store('qk_kod', U.code); U.d = r; stuRender(); stuPoll();
+    });
+  };
+}
+function stuStart() {
+  if (!U.code) return stuLogin();
+  $('app').innerHTML = '<div class="wrap"><p class="muted">Wczytuję…</p></div>';
+  post({ type: 'login', code: U.code }).then(function (r) {
+    if (!r.ok) { if (r.relogin) { store('qk_kod', null); U.code = ''; } return stuLogin(r.error); }
+    U.d = r; stuRender(); stuPoll();
+  });
+}
+function stuPoll() {
+  clearTimeout(U.timer);
+  U.timer = setTimeout(function () {
+    if (document.hidden || U.busy) return stuPoll();
+    post({ type: 'stan', code: U.code, v: U.d ? U.d.v : 0 }).then(function (r) {
+      if (r.ok && !r.same) { var was = liveKey(U.d); U.d = r; if (liveKey(r) !== was) U.view = null; if (!activeTyping()) stuRender(); }
+      if (!r.ok && r.relogin) { store('qk_kod', null); U.code = ''; return stuLogin(r.error); }
+      stuPoll();
+    });
+  }, 3500);
+}
+document.addEventListener('visibilitychange', function () { if (!document.hidden && U.d && location.hash.indexOf('#') < 0) stuPoll(); });
+function liveKey(d) { return d ? d.live.tryb + '|' + d.live.zadanie + '|' + d.live.spotkanie : ''; }
+function activeTyping() { var a = document.activeElement; return a && a.id && a.id.indexOf('ans-') === 0 && a.value; }
+function refresh() { return post({ type: 'stan', code: U.code, full: 1 }).then(function (r) { if (r.ok) { U.d = r; stuRender(); } }); }
+function allTasks() { var a = []; U.d.meetings.forEach(function (m) { a = a.concat(m.tasks); }); if (U.d.liveTask && !a.some(function (t) { return t.id === U.d.liveTask.id; })) a.push(U.d.liveTask); return a; }
+function taskById(id) { return allTasks().filter(function (t) { return t.id === id; })[0]; }
+function meetingById(id) { return U.d.meetings.filter(function (m) { return m.id === id; })[0]; }
+function me(id) { return U.d.me[id] || { a: '', ok: null, n: 0, h: 0, hints: [], done: false, help: false }; }
+
+function stuRender() {
+  document.body.className = '';
+  var d = U.d, L = d.live, h = '';
+  h += '<div class="top"><div class="in">' + LOGO + '<div class="nm">' + esc(d.name) + '<small>' + esc(d.gname || ('Grupa ' + d.group)) + '</small></div><div class="sp"></div>' +
+    '<button id="out" type="button">Wyloguj</button></div></div><div class="wrap">';
+  if (U.view) {
+    var tv = taskById(U.view);
+    if (tv) h += '<p style="margin:14px 0 0"><a href="#" id="back">← Wróć</a></p>' + taskCard(tv, { list: true });
+    else U.view = null;
+  }
+  if (!U.view) {
+    if (L.tryb === 'pytanie' && d.liveTask) {
+      h += taskCard(d.liveTask, { live: true });
+    } else if (L.tryb === 'praca' && meetingById(L.spotkanie)) {
+      var m = meetingById(L.spotkanie), cur = U.cur && m.tasks.some(function (t) { return t.id === U.cur; }) ? U.cur : null;
+      if (!cur) { var nd = m.tasks.filter(function (t) { return !me(t.id).done; })[0]; cur = nd ? nd.id : null; }
+      h += '<div class="card live"><div class="livelbl">Praca własna</div><h2 style="margin-top:4px">Spotkanie ' + m.nr + (m.temat ? ': ' + esc(m.temat) : '') + '</h2>' +
+        '<div class="dots">' + m.tasks.map(function (t, i) { return '<button class="dot' + (me(t.id).done ? ' done' : '') + (t.id === cur ? ' cur' : '') + '" data-go="' + t.id + '" aria-label="Zadanie ' + (i + 1) + '">' + (i + 1) + '</button>'; }).join('') + '</div>' +
+        '<p class="small muted" style="margin:8px 0 0">' + m.tasks.filter(function (t) { return me(t.id).done; }).length + ' z ' + m.tasks.length + ' zadań za Tobą. Pracujesz we własnym tempie.</p></div>';
+      if (cur) h += taskCard(taskById(cur), { praca: true, meeting: m });
+      else h += '<div class="card"><h2>Wszystkie zadania zrobione</h2><p class="muted">Świetna robota. Możesz wrócić do dowolnego zadania albo poczekać na omówienie.</p></div>';
+    } else {
+      h += '<h1>Dzień dobry, ' + esc(d.name.split(' ')[0]) + '</h1><div class="redbar"></div>' +
+        '<div class="card"><p style="margin:0">Gdy prowadzący pokaże zadanie na tablicy albo rozpocznie pracę własną, pojawi się ono tutaj samo.</p></div>';
+    }
+    h += '<h2 style="margin-top:26px">Spotkania</h2>';
+    if (!d.meetings.length) h += '<p class="muted">Materiały pojawią się tu po pierwszych zajęciach.</p>';
+    d.meetings.slice().reverse().forEach(function (m) {
+      var on = U.open[m.id] !== undefined ? U.open[m.id] : m.id === L.spotkanie || m === d.meetings[d.meetings.length - 1];
+      var done = m.tasks.filter(function (t) { return me(t.id).done; }).length;
+      h += '<div class="card"><div class="mt" data-tog="' + m.id + '"><span class="nr">' + m.nr + '</span><div style="flex:1"><b>' + esc(m.temat || 'Spotkanie ' + m.nr) + '</b>' +
+        '<div class="small muted">' + (m.dzien ? fmtDay(m.dzien) + ' · ' : '') + m.tasks.length + ' zadań' + (m.tasks.length ? ', zrobione: ' + done : '') + (m.materials.length ? ' · materiały: ' + m.materials.length : '') + '</div></div><span>' + (on ? '▴' : '▾') + '</span></div>';
+      if (on) {
+        if (m.opis) h += '<div class="tex small" style="font-size:16px">' + md(m.opis) + '</div>';
+        m.materials.forEach(function (f) { h += '<div class="li"><span>📄</span><div class="x">' + esc(f.nazwa) + ' <span class="small muted">' + kb(f.rozmiar) + '</span></div><button class="btn sm ghost" data-file="' + f.id + '">Otwórz</button></div>'; });
+        m.tasks.forEach(function (t, i) {
+          var p = me(t.id);
+          h += '<div class="li"><span class="lv" title="Poziom ' + LVN[t.poziom] + '">' + LV[t.poziom] + '</span><div class="x"><a href="#" data-view="' + t.id + '">' + esc(t.tytul || 'Zadanie ' + (i + 1)) + '</a></div>' +
+            (p.ok === true ? '<span class="tag ok">dobrze</span>' : p.ok === false ? '<span class="tag bad">do poprawy</span>' : p.done ? '<span class="tag ok">zrobione</span>' : '') +
+            (t.rozw ? '<span class="tag">rozwiązanie</span>' : '') + '</div>';
+        });
+      }
+      h += '</div>';
+    });
+  }
+  h += '<p class="foot">Kółko olimpijskie z matematyki · Politechnika Gdańska<br>© 2026 QUOZ · MSt</p></div>';
+  var y = window.scrollY;
+  $('app').innerHTML = h; window.scrollTo(0, y);
+  bindTask();
+  $('out').onclick = function () { QOkno.pytaj({ tytul: 'Wylogować?', tekst: 'Do ponownego wejścia potrzebny będzie Twój kod.', ok: 'Wyloguj' }).then(function (y) { if (y) { store('qk_kod', null); U.code = ''; U.d = null; clearTimeout(U.timer); stuLogin(); } }); };
+  if ($('back')) $('back').onclick = function (e) { e.preventDefault(); U.view = null; stuRender(); window.scrollTo(0, 0); };
+  document.querySelectorAll('[data-tog]').forEach(function (e) { e.onclick = function () { var id = +e.dataset.tog, m = meetingById(id); var on = U.open[id] !== undefined ? U.open[id] : id === L.spotkanie || m === d.meetings[d.meetings.length - 1]; U.open[id] = !on; stuRender(); }; });
+  document.querySelectorAll('[data-view]').forEach(function (e) { e.onclick = function (ev) { ev.preventDefault(); U.view = +e.dataset.view; stuRender(); window.scrollTo(0, 0); }; });
+  document.querySelectorAll('[data-go]').forEach(function (e) { e.onclick = function () { U.cur = +e.dataset.go; stuRender(); }; });
+  document.querySelectorAll('[data-file]').forEach(function (e) { e.onclick = function () { openFile({ type: 'plik', code: U.code, id: +e.dataset.file }); }; });
+}
+function fmtDay(s) { var p = s.split('-'); return +p[2] + '.' + p[1] + '.' + p[0]; }
+function kb(n) { return n > 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' kB'; }
+// Odnośnik do pliku jest jednorazowy i krótkotrwały; okno otwieramy od razu (blokada wyskakujących okien w Safari).
+function openFile(o) {
+  var w = window.open('', '_blank');
+  post(o).then(function (r) {
+    if (!r.ok) { if (w) w.close(); toast(r.error || 'Nie udało się otworzyć pliku.', 1); return; }
+    var url = API + (API.indexOf('?') >= 0 ? '&' : '?') + 'action=plik&t=' + r.t;
+    if (w) w.location = url; else location.href = url;
+  });
+}
+
+function taskCard(t, o) {
+  var p = me(t.id), h = '', L = U.d.live, isLive = L.tryb === 'pytanie' && L.zadanie === t.id;
+  h += '<div class="card task' + (o.live ? ' live' : '') + '" data-task="' + t.id + '">';
+  h += '<div class="meta">' + (o.live ? '<span class="livelbl">Zadanie na tablicy</span>' : '<span>' + esc(o.meeting ? 'Spotkanie ' + o.meeting.nr : '') + '</span>') +
+    '<span class="lv" title="Poziom ' + LVN[t.poziom] + '">' + LV[t.poziom] + ' <span class="small muted">' + LVN[t.poziom] + '</span></span></div>';
+  h += '<h2>' + esc(t.tytul || 'Zadanie') + '</h2><div class="tex">' + md(t.tresc) + '</div>';
+  var closed = isLive && !L.otwarte;
+  if (t.typ === 'wybor') {
+    h += '<div class="opts">' + t.opcje.map(function (op, i) {
+      var l = 'ABCDEFGH'[i], cls = p.a === l ? (p.ok === true ? ' good' : p.ok === false ? ' wrong' : ' sel') : '';
+      return '<button class="opt' + cls + '" data-opt="' + l + '"' + (closed ? ' disabled' : '') + '><b>' + l + '</b><span>' + md(op).replace(/^<p>|<\/p>\s*$/g, '') + '</span></button>';
+    }).join('') + '</div>';
+  } else if (t.typ === 'liczba') {
+    var dv = U.drafts[t.id] !== undefined ? U.drafts[t.id] : (p.ok === false ? '' : p.a || '');
+    h += '<form class="ans" data-ansf="' + t.id + '"><input class="inp" id="ans-' + t.id + '" inputmode="decimal" autocomplete="off" placeholder="Twoja odpowiedź" value="' + esc(dv) + '"' + (closed ? ' disabled' : '') + '>' +
+      '<button class="btn" type="submit"' + (closed ? ' disabled' : '') + '>' + (isLive ? 'Wyślij' : 'Sprawdź') + '</button></form>' +
+      '<div class="small muted" style="margin-top:6px">Ułamek wpisz jako 3/4, liczbę dziesiętną z przecinkiem lub kropką.</div>';
+  }
+  if (p.a && t.typ !== 'otwarte') {
+    if (p.ok === 'czeka') h += '<div class="fb wait">Odpowiedź ' + esc(p.a) + ' zapisana. Wynik zobaczysz, gdy prowadzący zamknie pytanie.</div>';
+    else if (p.ok === true) h += '<div class="fb ok">Dobrze! Odpowiedź ' + esc(p.a) + ' jest poprawna.</div>';
+    else if (p.ok === false) h += '<div class="fb bad">Odpowiedź ' + esc(p.a) + ' nie jest poprawna.' + (closed ? '' : ' Spróbuj jeszcze raz' + (t.nw > p.h ? ' albo weź wskazówkę.' : '.')) + '</div>';
+  }
+  p.hints.forEach(function (w, i) { h += '<div class="hint"><small>Wskazówka ' + (i + 1) + '</small><div class="tex">' + md(w) + '</div></div>'; });
+  if (t.rozw) h += '<details class="sol"><summary>Rozwiązanie</summary><div class="tex">' + md(t.rozw) + '</div></details>';
+  h += '<div class="acts">';
+  if (t.nw > p.h) h += '<button class="btn ghost" data-hint="' + t.id + '">Wskazówka (' + (p.h + 1) + ' z ' + t.nw + ')</button>';
+  h += '<button class="btn ghost help' + (p.help ? ' on' : '') + '" data-help="' + t.id + '">' + (p.help ? '✋ Czekam na pomoc' : 'Potrzebuję pomocy') + '</button>';
+  if (o.praca) h += '<button class="btn" data-next="' + t.id + '">' + (p.done ? 'Następne zadanie →' : t.typ === 'otwarte' ? 'Mam rozwiązanie, dalej →' : 'Gotowe, dalej →') + '</button>';
+  else if (!o.live && t.typ === 'otwarte' && !p.done) h += '<button class="btn" data-next="' + t.id + '">Mam rozwiązanie</button>';
+  h += '</div></div>';
+  return h;
+}
+function send(o, after) {
+  if (U.busy) return; U.busy = true;
+  o.code = U.code; o.uid = uid();
+  post(o).then(function (r) {
+    U.busy = false;
+    if (!r.ok) { toast(r.error || 'Nie udało się zapisać.', 1); return; }
+    if (after) after(r);
+    refresh();
+  });
+}
+function bindTask() {
+  document.querySelectorAll('[data-opt]').forEach(function (b) { b.onclick = function () { var id = +b.closest('[data-task]').dataset.task; send({ type: 'odp', task: id, a: b.dataset.opt }); }; });
+  document.querySelectorAll('[data-ansf]').forEach(function (f) {
+    var id = +f.dataset.ansf, i = $('ans-' + id);
+    i.oninput = function () { U.drafts[id] = i.value; };
+    f.onsubmit = function (e) { e.preventDefault(); var a = i.value.trim(); if (!a) return toast('Wpisz odpowiedź.', 1); i.blur(); send({ type: 'odp', task: id, a: a }, function () { delete U.drafts[id]; }); };
+  });
+  document.querySelectorAll('[data-hint]').forEach(function (b) { b.onclick = function () { send({ type: 'wsk', task: +b.dataset.hint }); }; });
+  document.querySelectorAll('[data-help]').forEach(function (b) { b.onclick = function () { var id = +b.dataset.help; send({ type: 'pomoc', task: id, on: !me(id).help }, function () { toast(me(id).help ? 'Prośba odwołana.' : 'Prowadzący widzi, że potrzebujesz pomocy.'); }); }; });
+  document.querySelectorAll('[data-next]').forEach(function (b) {
+    b.onclick = function () {
+      var id = +b.dataset.next, go = function () {
+        var m = meetingById(U.d.live.spotkanie);
+        if (m && U.d.live.tryb === 'praca') { var ids = m.tasks.map(function (t) { return t.id; }), k = ids.indexOf(id); U.cur = ids[k + 1] || null; if (!U.cur) U.cur = (m.tasks.filter(function (t) { return !me(t.id).done && t.id !== id; })[0] || {}).id || null; }
+        window.scrollTo(0, 0);
+      };
+      if (me(id).done) { go(); stuRender(); } else send({ type: 'gotowe', task: id }, go);
+    };
+  });
+}
+
+// =====================================================================
+// TABLICA (bez imion)
+// =====================================================================
+var B = { g: '', v: -1, timer: 0, key: '' };
+function boardStart(g) {
+  B.g = g.toUpperCase(); document.body.className = 'board';
+  $('app').innerHTML = '<div class="bd"><div class="bhead">' + LOGO + '<div><div class="t" id="bt">Q Koło</div><div class="s" id="bs">Kółko olimpijskie z matematyki</div></div><div class="sp"></div><div class="cnt" id="bc"></div></div><div class="rb"></div><div class="bmain" id="bm"></div></div>';
+  boardTick();
+}
+function boardTick() {
+  clearTimeout(B.timer);
+  get('action=board&g=' + encodeURIComponent(B.g)).then(function (r) {
+    B.timer = setTimeout(boardTick, 2500);
+    if (!r.ok) { $('bm').innerHTML = '<div class="bq"><p class="big" style="font-size:40px">' + esc(r.error || 'Brak połączenia z serwerem…') + '</p></div>'; B.key = ''; return; }
+    $('bt').textContent = 'Q Koło · ' + (r.nazwa || r.grupa);
+    $('bc').innerHTML = r.aktywni ? 'Zalogowani dziś: ' + r.aktywni : '';
+    var key = JSON.stringify([r.tryb, r.zadanie, r.spotkanie, r.otwarte, r.wyniki]);
+    var side = '<div class="side"><div class="qrbox"><div id="qr"></div><div class="u">' + esc(PAGE.replace(/^https?:\/\//, '')) + '</div><div class="small muted" style="margin-top:4px">Zaloguj się swoim kodem</div></div><div id="bstat"></div></div>';
+    if (key !== B.key) {
+      B.key = key;
+      var h = '';
+      if (r.tryb === 'pytanie' && r.zadanie) {
+        var z = r.zadanie;
+        h = '<div class="bq"><div class="livelbl">' + LV[z.poziom] + ' ' + LVN[z.poziom] + '</div><h2>' + esc(z.tytul) + '</h2><div class="tex">' + md(z.tresc) + '</div>' +
+          (z.typ === 'wybor' ? '<div class="opts" id="bopts">' + z.opcje.map(function (o, i) { return '<div class="opt" data-l="' + 'ABCDEFGH'[i] + '"><b>' + 'ABCDEFGH'[i] + '</b><span>' + md(o).replace(/^<p>|<\/p>\s*$/g, '') + '</span></div>'; }).join('') + '</div>' : '') +
+          (z.rozw ? '<div class="card" style="margin-top:2vh"><div class="livelbl">Rozwiązanie</div><div class="tex">' + md(z.rozw) + '</div></div>' : '') + '</div>' + side;
+      } else if (r.tryb === 'praca' && r.zadania) {
+        h = '<div class="bq"><div class="livelbl">Praca własna</div><h2>Spotkanie ' + r.spotkanie.nr + (r.spotkanie.temat ? ': ' + esc(r.spotkanie.temat) : '') + '</h2><div class="wk" id="bwk"></div>' +
+          '<p class="muted" style="font-size:clamp(16px,1.4vw,22px);margin-top:3vh">Każdy pracuje we własnym tempie. Gdy skończysz zadanie, przejdź do następnego w aplikacji.</p></div>' + side;
+      } else {
+        h = '<div class="bq" style="display:flex;flex-direction:column;justify-content:center"><div class="big">Kółko olimpijskie<br>z matematyki</div><div class="redbar" style="width:120px;height:6px;margin:3vh 0"></div>' +
+          '<p style="font-size:clamp(20px,2vw,32px);color:var(--muted);margin:0">Otwórz stronę z kodu QR i zaloguj się swoim kodem.</p></div>' + side;
+      }
+      $('bm').innerHTML = h;
+      qr($('qr'), PAGE, Math.min(320, Math.round(window.innerWidth * 0.2)));
+    }
+    var st = '';
+    if (r.tryb === 'pytanie' && r.stat) {
+      st = '<div class="qrbox"><div class="big">' + r.stat.n + '</div><div class="muted" style="font-size:clamp(16px,1.4vw,22px)">' + (r.otwarte ? 'odpowiedzi' : 'odpowiedzi · pytanie zamknięte') + '</div></div>';
+      if (r.stat.dobrze !== undefined && r.zadanie.typ !== 'otwarte') st += '<div class="qrbox"><div class="big" style="color:var(--ok)">' + r.stat.dobrze + '</div><div class="muted">poprawnych</div></div>';
+      if (r.stat.rozklad) {
+        var mx = Math.max.apply(null, r.stat.rozklad.concat([1]));
+        st += '<div class="bars">' + r.stat.rozklad.map(function (n, i) { var l = 'ABCDEFGH'[i]; return '<div class="bar' + (l === r.stat.klucz ? ' k' : '') + '"><span>' + l + '</span><div class="tr"><div class="fl" style="width:' + (100 * n / mx) + '%"></div></div><span>' + n + '</span></div>'; }).join('') + '</div>';
+        document.querySelectorAll('#bopts .opt').forEach(function (e) { e.classList.toggle('good', e.dataset.l === r.stat.klucz); });
+      }
+    }
+    if ($('bstat')) $('bstat').innerHTML = st;
+    if (r.tryb === 'praca' && $('bwk')) {
+      var mx2 = Math.max(1, r.aktywni);
+      $('bwk').innerHTML = r.zadania.map(function (z, i) {
+        return '<div class="r"><span><span class="lv">' + LV[z.poziom] + '</span> ' + (i + 1) + '. ' + esc(z.tytul) + '</span><div class="bar"><div class="tr"><div class="fl" style="width:' + Math.min(100, 100 * z.gotowe / mx2) + '%"></div></div></div>' +
+          '<span><b>' + z.gotowe + '</b> gotowe' + (z.pomoc ? ' · <span class="hl">✋ ' + z.pomoc + '</span>' : '') + '</span></div>';
+      }).join('');
+    }
+  });
+}
+
+// =====================================================================
+// PANEL PROWADZĄCEGO
+// =====================================================================
+var P = { pin: store('qk_pin') || '', d: null, tab: store('qk_tab') || 'live', g: store('qk_g') || '', sp: {}, edit: null, open: {}, timer: 0, prog: null };
+function adm(op, o) { o = o || {}; o.type = 'admin'; o.pin = P.pin; o.op = op; return post(o).then(function (r) { if (r.error === 'pin') { store('qk_pin', null); P.pin = ''; panelLogin('Błędny PIN.'); } return r; }); }
+function panelLogin(err) {
+  document.body.className = 'panel';
+  $('app').innerHTML = '<div class="top"><div class="in">' + LOGO + '<div class="nm">Q Koło · panel prowadzącego</div></div></div><div class="wrap" style="max-width:480px"><h1>Panel prowadzącego</h1><div class="redbar"></div>' +
+    '<div class="card"><form id="pf"><label class="f" for="pp">PIN właściciela (ten sam co w panelu Q Matury)</label><input class="inp" id="pp" type="password" inputmode="numeric" autocomplete="current-password">' +
+    '<button class="btn wide" style="margin-top:12px">Wejdź</button></form><div class="err">' + esc(err || '') + '</div></div><p class="small"><a href="./">Widok ucznia</a></p></div>';
+  $('pf').onsubmit = function (e) { e.preventDefault(); P.pin = $('pp').value.trim(); panelLoad(true); };
+}
+function panelLoad(first) {
+  return adm('load').then(function (r) {
+    if (!r.ok) { if (r.error !== 'pin') { if (first) panelLogin(r.error); else toast(r.error, 1); } return; }
+    store('qk_pin', P.pin); try { localStorage.setItem('quoz_prow', '1'); } catch (e) {}
+    P.d = r;
+    if (!P.g || !r.groups.some(function (g) { return g.id === P.g; })) P.g = r.groups.length ? r.groups[0].id : '';
+    panelRender();
+  });
+}
+function gMeetings() { return P.d.meetings.filter(function (m) { return m.grupa === P.g; }); }
+function gLive() { var g = P.d.groups.filter(function (x) { return x.id === P.g; })[0]; return (g && g.live) || {}; }
+function curMeeting() {
+  var ms = gMeetings(), id = P.sp[P.g], L = gLive();
+  if (!ms.some(function (m) { return m.id === id; })) id = L.spotkanie && ms.some(function (m) { return m.id === L.spotkanie; }) ? L.spotkanie : (ms.length ? ms[ms.length - 1].id : null);
+  P.sp[P.g] = id; return ms.filter(function (m) { return m.id === id; })[0] || null;
+}
+function panelRender() {
+  document.body.className = 'panel';
+  clearTimeout(P.timer);
+  var d = P.d, h = '<div class="top"><div class="in">' + LOGO + '<div class="nm">Q Koło · panel<small>Kółko olimpijskie z matematyki</small></div><div class="sp"></div>' +
+    '<select id="pg" class="inp" style="width:auto;padding:7px 10px;font-size:15px;background:#fff;color:var(--text)">' + d.groups.map(function (g) { return '<option value="' + esc(g.id) + '"' + (g.id === P.g ? ' selected' : '') + '>' + esc(g.id) + (g.nazwa ? ' – ' + esc(g.nazwa) : '') + '</option>'; }).join('') + '</select>' +
+    '<button id="plo" type="button">Wyloguj</button></div></div><div class="wrap">';
+  h += '<div class="tabs">' + [['live', 'Na żywo'], ['sp', 'Spotkania i zadania'], ['ucz', 'Uczniowie'], ['ust', 'Grupy i ustawienia']].map(function (t) { return '<button class="tab' + (P.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>';
+  if (!d.groups.length && P.tab !== 'ust') { P.tab = 'ust'; }
+  h += '<div id="pbody">' + ({ live: tabLive, sp: tabMeetings, ucz: tabStudents, ust: tabSettings }[P.tab])() + '</div>';
+  h += '<p class="foot">© 2026 QUOZ · MSt</p></div>';
+  $('app').innerHTML = h;
+  if ($('pg')) $('pg').onchange = function () { P.g = this.value; store('qk_g', P.g); P.prog = null; panelRender(); };
+  $('plo').onclick = function () { store('qk_pin', null); P.pin = ''; panelLogin(); };
+  document.querySelectorAll('[data-tab]').forEach(function (b) { b.onclick = function () { P.tab = b.dataset.tab; store('qk_tab', P.tab); panelRender(); }; });
+  ({ live: bindLive, sp: bindMeetings, ucz: bindStudents, ust: bindSettings }[P.tab])();
+}
+function act(p, msg) { return p.then(function (r) { if (!r.ok) { if (r.error !== 'pin') toast(r.error || 'Nie udało się.', 1); return r; } if (msg) toast(msg); return panelLoad().then(function () { return r; }); }); }
+
+// ----- Na żywo -----
+function tabLive() {
+  if (!P.g) return '<p class="muted">Najpierw dodaj grupę.</p>';
+  var ms = gMeetings(), m = curMeeting(), L = gLive(), h = '';
+  var board = PAGE + '#tablica/' + P.g;
+  h += '<div class="card"><div class="row"><div style="flex:1;min-width:220px"><b>Tablica grupy ' + esc(P.g) + ':</b> ' +
+    (L.tryb === 'pytanie' ? 'zadanie na tablicy' + (L.otwarte ? ', przyjmuje odpowiedzi' : ', pytanie zamknięte') : L.tryb === 'praca' ? 'praca własna' : 'ekran powitalny') + '</div>' +
+    '<a class="btn sm" href="' + esc(board) + '" target="_blank" rel="noopener">Otwórz tablicę ↗</a>' + (L.tryb && L.tryb !== 'brak' ? '<button class="btn sm ghost" id="lclear">Wyczyść tablicę</button>' : '') + '</div></div>';
+  if (!ms.length) return h + '<p class="muted" style="margin-top:14px">Grupa nie ma jeszcze spotkań. Dodaj je w zakładce „Spotkania i zadania”.</p>';
+  h += '<div class="card"><div class="row"><label class="f" style="margin:0">Spotkanie</label><select class="inp" id="lsp" style="width:auto;flex:1">' + ms.map(function (x) { return '<option value="' + x.id + '"' + (m && x.id === m.id ? ' selected' : '') + '>' + x.nr + '. ' + esc(x.temat || '') + (x.dzien ? ' (' + fmtDay(x.dzien) + ')' : '') + '</option>'; }).join('') + '</select>' +
+    (L.tryb === 'praca' && L.spotkanie === m.id ? '<span class="tag red">praca własna trwa</span>' : '<button class="btn sm" id="lpraca"' + (m.tasks.length ? '' : ' disabled') + '>Rozpocznij pracę własną</button>') + '</div>';
+  h += m.tasks.length ? '' : '<p class="muted">To spotkanie nie ma zadań.</p>';
+  m.tasks.forEach(function (t, i) {
+    var cur = L.tryb === 'pytanie' && L.zadanie === t.id;
+    h += '<div class="tk' + (cur ? ' cur' : '') + '"><div class="tt"><span class="lv">' + LV[t.poziom] + '</span><span class="x">' + (i + 1) + '. ' + esc(t.tytul || 'Zadanie') + ' <span class="small muted">' + ({ otwarte: 'otwarte', liczba: 'odp. ' + esc(t.klucz), wybor: 'ABCD, odp. ' + esc(t.klucz) }[t.typ]) + '</span></span>';
+    if (!cur) h += '<button class="btn sm" data-ask="' + t.id + '">Na tablicę</button>';
+    else h += L.otwarte ? '<button class="btn sm red" data-close="' + t.id + '">Zamknij i pokaż wyniki</button>' : '<button class="btn sm ghost" data-reopen="' + t.id + '">Otwórz ponownie</button>';
+    if (t.rozwiazanie) h += '<button class="btn sm ghost" data-rev="' + t.id + '" data-on="' + (t.rozw ? 0 : 1) + '">' + (t.rozw ? 'Ukryj rozwiązanie' : 'Pokaż rozwiązanie') + '</button>';
+    h += '</div></div>';
+  });
+  h += '</div><div class="card"><div class="row"><h2 style="flex:1">Postępy uczniów</h2><span class="small muted" id="pupd"></span></div><div class="mx" id="pmx"><p class="muted">Wczytuję…</p></div>' +
+    '<p class="small muted">✓ dobrze · ✗ błędna odpowiedź · ● zrobione · 💡 liczba wskazówek · ✋ prośba o pomoc. Dotknij komórki, żeby zobaczyć odpowiedź.</p></div>';
+  return h;
+}
+function bindLive() {
+  if (!P.g) return;
+  var m = curMeeting(); if (!m) { if ($('lclear')) $('lclear').onclick = clearBoard; return; }
+  $('lsp').onchange = function () { P.sp[P.g] = +this.value; P.prog = null; panelRender(); };
+  if ($('lclear')) $('lclear').onclick = clearBoard;
+  if ($('lpraca')) $('lpraca').onclick = function () { act(adm('live', { grupa: P.g, tryb: 'praca', spotkanie: m.id }), 'Praca własna rozpoczęta. Uczniowie widzą zadania spotkania.'); };
+  document.querySelectorAll('[data-ask]').forEach(function (b) { b.onclick = function () { act(adm('live', { grupa: P.g, tryb: 'pytanie', zadanie: +b.dataset.ask }), 'Zadanie na tablicy.'); }; });
+  document.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = function () { act(adm('live', { grupa: P.g, tryb: 'pytanie', zadanie: +b.dataset.close, otwarte: false, wyniki: true }), 'Pytanie zamknięte.'); }; });
+  document.querySelectorAll('[data-reopen]').forEach(function (b) { b.onclick = function () { act(adm('live', { grupa: P.g, tryb: 'pytanie', zadanie: +b.dataset.reopen, otwarte: true })); }; });
+  document.querySelectorAll('[data-rev]').forEach(function (b) { b.onclick = function () { act(adm('reveal', { id: +b.dataset.rev, on: b.dataset.on === '1' }), b.dataset.on === '1' ? 'Rozwiązanie widoczne dla uczniów.' : 'Rozwiązanie ukryte.'); }; });
+  progTick(m.id);
+}
+function clearBoard() { act(adm('live', { grupa: P.g, tryb: 'brak' }), 'Tablica wyczyszczona.'); }
+function progTick(sid) {
+  clearTimeout(P.timer);
+  adm('postepy', { grupa: P.g, spotkanie: sid }).then(function (r) {
+    if (!$('pmx') || P.tab !== 'live') return;
+    if (r.ok) { P.prog = r; drawProg(); var t = new Date(); $('pupd').textContent = 'odświeżone ' + t.toTimeString().slice(0, 8); }
+    P.timer = setTimeout(function () { if (P.tab === 'live' && $('pmx')) progTick(sid); }, 5000);
+  });
+}
+function drawProg() {
+  var r = P.prog;
+  if (!r.students.length) { $('pmx').innerHTML = '<p class="muted">Grupa nie ma jeszcze uczniów.</p>'; return; }
+  if (!r.tasks.length) { $('pmx').innerHTML = '<p class="muted">To spotkanie nie ma zadań.</p>'; return; }
+  var h = '<table><tr><th>Uczeń</th>' + r.tasks.map(function (t, i) { return '<th title="' + esc(t.tytul) + '">' + (i + 1) + '</th>'; }).join('') + '<th>Razem</th></tr>';
+  r.students.forEach(function (s) {
+    var n = 0;
+    h += '<tr><td><b>' + esc(s.name) + '</b><div class="small muted">' + esc(s.last ? s.last.slice(5) : 'jeszcze nie był(a) w aplikacji') + '</div></td>';
+    s.cells.forEach(function (c, i) {
+      if (!c) { h += '<td><span class="muted">·</span></td>'; return; }
+      if (c.done || c.ok === true) n++;
+      var cls = c.help ? 'help' : c.ok === true ? 'ok' : c.ok === false ? 'bad' : c.done ? 'done' : '', sym = c.ok === true ? '✓' : c.ok === false ? '✗' : c.done ? '●' : '…';
+      h += '<td><span class="cell ' + cls + '" data-cell="' + esc(s.name) + '|' + (i + 1) + '|' + esc(c.a || '') + '|' + c.n + '|' + c.h + '|' + (c.t || '') + '">' + sym + (c.h ? ' 💡' + c.h : '') + (c.help ? ' ✋' : '') + '</span></td>';
+    });
+    h += '<td><b>' + n + '/' + r.tasks.length + '</b></td></tr>';
+  });
+  $('pmx').innerHTML = h + '</table>';
+  document.querySelectorAll('[data-cell]').forEach(function (e) {
+    e.onclick = function () { var p = e.dataset.cell.split('|'); QOkno.pytaj({ tytul: p[0] + ' · zadanie ' + p[1], tekst: (p[2] ? 'Ostatnia odpowiedź: ' + p[2] + ' (prób: ' + p[3] + ').' : 'Bez odpowiedzi w aplikacji.') + ' Wskazówki: ' + p[4] + '. Ostatnio: ' + (p[5] || '–') + '.', ok: 'Zamknij' }); };
+  });
+}
+
+// ----- Spotkania i zadania -----
+function tabMeetings() {
+  if (!P.g) return '<p class="muted">Najpierw dodaj grupę.</p>';
+  var ms = gMeetings(), h = '';
+  h += '<div class="card"><h2>Nowe spotkanie</h2><form id="mnew" class="grid2" style="align-items:end"><div><label class="f">Numer</label><input class="inp" name="nr" type="number" min="0" value="' + ((ms.length ? ms[ms.length - 1].nr : 0) + 1) + '"></div>' +
+    '<div><label class="f">Data</label><input class="inp" name="dzien" type="date"></div><div style="grid-column:1/-1"><label class="f">Temat</label><input class="inp" name="temat" placeholder="np. Podzielność i reszty"></div>' +
+    '<div><button class="btn">Dodaj spotkanie</button></div></form></div>';
+  ms.slice().reverse().forEach(function (m) {
+    var on = !!P.open[m.id];
+    h += '<div class="card"><div class="mt" data-mo="' + m.id + '"><span class="nr">' + m.nr + '</span><div style="flex:1"><b>' + esc(m.temat || 'Spotkanie ' + m.nr) + '</b><div class="small muted">' + (m.dzien ? fmtDay(m.dzien) + ' · ' : '') + m.tasks.length + ' zadań · materiały: ' + m.materials.length + '</div></div>' +
+      '<span class="tag' + (m.otwarte ? ' ok' : '') + '">' + (m.otwarte ? 'widoczne dla uczniów' : 'ukryte') + '</span><span>' + (on ? '▴' : '▾') + '</span></div>';
+    if (on) h += meetingBody(m);
+    h += '</div>';
+  });
+  return h;
+}
+function meetingBody(m) {
+  var h = '<form data-mf="' + m.id + '" class="grid2" style="margin-top:10px;align-items:end"><div><label class="f">Numer</label><input class="inp" name="nr" type="number" value="' + m.nr + '"></div><div><label class="f">Data</label><input class="inp" name="dzien" type="date" value="' + esc(m.dzien) + '"></div>' +
+    '<div style="grid-column:1/-1"><label class="f">Temat</label><input class="inp" name="temat" value="' + esc(m.temat) + '"></div><div style="grid-column:1/-1"><label class="f">Opis dla uczniów (markdown, LaTeX)</label><textarea class="inp" name="opis" style="min-height:60px">' + esc(m.opis) + '</textarea></div>' +
+    '<label class="row" style="gap:8px"><input type="checkbox" name="otwarte"' + (m.otwarte ? ' checked' : '') + '> Uczniowie widzą zadania i materiały</label><div class="row" style="justify-content:flex-end"><button class="btn sm">Zapisz spotkanie</button><button class="btn sm ghost" type="button" data-mdel="' + m.id + '">Usuń</button></div></form>';
+  h += '<h2 style="margin-top:18px;font-size:17px">Materiały (PDF)</h2>';
+  m.materials.forEach(function (f) { h += '<div class="li"><span>📄</span><div class="x">' + esc(f.nazwa) + ' <span class="small muted">' + kb(f.rozmiar) + ' · ' + esc(f.dodano) + '</span></div><button class="btn sm ghost" data-fopen="' + f.id + '">Otwórz</button><button class="btn sm ghost" data-fdel="' + f.id + '">Usuń</button></div>'; });
+  h += '<div class="row" style="margin-top:8px"><input type="file" accept="application/pdf,.pdf" data-up="' + m.id + '" multiple><span class="small muted">do 15 MB na plik</span></div>';
+  h += '<div class="row" style="margin-top:18px"><h2 style="flex:1;font-size:17px">Zadania</h2><button class="btn sm ghost" data-revall="' + m.id + '" data-on="1">Pokaż wszystkie rozwiązania</button><button class="btn sm ghost" data-revall="' + m.id + '" data-on="0">Ukryj wszystkie</button></div>';
+  m.tasks.forEach(function (t, i) {
+    if (P.edit === t.id) { h += taskForm(t, m); return; }
+    h += '<div class="tk"><div class="tt"><span class="lv">' + LV[t.poziom] + '</span><span class="x">' + (i + 1) + '. ' + esc(t.tytul || 'Zadanie') + ' <span class="small muted">' + ({ otwarte: 'otwarte', liczba: 'odp. ' + esc(t.klucz), wybor: 'ABCD, odp. ' + esc(t.klucz) }[t.typ]) + ' · wskazówki: ' + t.wskazowki.length + (t.rozwiazanie ? ' · rozwiązanie ' + (t.rozw ? 'widoczne' : 'ukryte') : '') + '</span></span>' +
+      '<button class="btn sm ghost" data-mv="' + t.id + '" data-dir="-1" aria-label="W górę">↑</button><button class="btn sm ghost" data-mv="' + t.id + '" data-dir="1" aria-label="W dół">↓</button><button class="btn sm ghost" data-ed="' + t.id + '">Edytuj</button><button class="btn sm ghost" data-tdel="' + t.id + '">Usuń</button></div>' +
+      '<div class="tex" style="font-size:16px">' + md(t.tresc) + '</div></div>';
+  });
+  h += P.edit === 'new' + m.id ? taskForm(null, m) : '<div class="row" style="margin-top:10px"><button class="btn sm" data-tnew="' + m.id + '">Dodaj zadanie</button></div>';
+  h += '<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700;color:var(--navy)">Wczytaj zadania z tekstu</summary>' +
+    '<p class="small muted">Plik z narzędzia <code>kolo/narzedzia/tex2kolo.py</code> (zamienia zadania z plików LaTeX) albo tekst w tym samym układzie: zadanie zaczyna się od „## Tytuł”, dalej treść, opcje „A) …”, „Odpowiedź: …”, „Poziom: 1–3”, „Wskazówka: …”, „Rozwiązanie: …”.</p>' +
+    '<input type="file" accept=".txt,.md,text/plain" data-impf="' + m.id + '"><textarea class="inp" data-impt="' + m.id + '" placeholder="## Zadanie 2.1&#10;Treść z wzorami $…$&#10;Odpowiedź: 226&#10;Wskazówka: …&#10;Rozwiązanie: …" style="margin-top:8px"></textarea>' +
+    '<div class="row" style="margin-top:8px"><button class="btn sm" data-imp="' + m.id + '" data-mode="append">Dopisz zadania</button><button class="btn sm ghost" data-imp="' + m.id + '" data-mode="replace">Zastąp wszystkie zadania spotkania</button></div><div class="err" data-impe="' + m.id + '"></div></details>';
+  return h;
+}
+function taskForm(t, m) {
+  t = t || { id: 0, tytul: '', tresc: '', typ: 'otwarte', opcje: [], klucz: '', wskazowki: [], rozwiazanie: '', poziom: 1 };
+  return '<form class="tk cur" data-tf="' + (t.id || '') + '" data-sp="' + m.id + '"><div class="grid2"><div><label class="f">Tytuł</label><input class="inp" name="tytul" value="' + esc(t.tytul) + '"></div>' +
+    '<div class="grid2"><div><label class="f">Rodzaj</label><select class="inp" name="typ"><option value="otwarte">otwarte</option><option value="liczba">odpowiedź liczbowa</option><option value="wybor">wybór ABCD</option></select></div>' +
+    '<div><label class="f">Poziom</label><select class="inp" name="poziom"><option value="1">● podstawowe</option><option value="2">◆ rozszerzone</option><option value="3">★ z gwiazdką</option></select></div></div></div>' +
+    '<label class="f">Treść (markdown, wzory w $…$ i $$…$$)</label><textarea class="inp" name="tresc" data-prev="pv-t">' + esc(t.tresc) + '</textarea><div class="preview tex" id="pv-t"></div>' +
+    '<div data-opts><label class="f">Odpowiedzi do wyboru (każda w osobnym wierszu: A, B, C…)</label><textarea class="inp" name="opcje" style="min-height:80px">' + esc(t.opcje.join('\n')) + '</textarea></div>' +
+    '<div data-key><label class="f">Poprawna odpowiedź <span class="muted">(liczba: kilka wersji po średniku, np. 3/4; 0,75; wybór: litera)</span></label><input class="inp" name="klucz" value="' + esc(t.klucz) + '"></div>' +
+    '<label class="f">Wskazówki (oddzielone wierszem z trzema kreskami ---)</label><textarea class="inp" name="wsk" style="min-height:80px">' + esc(t.wskazowki.join('\n---\n')) + '</textarea>' +
+    '<label class="f">Rozwiązanie (uczniowie zobaczą je dopiero po odsłonięciu)</label><textarea class="inp" name="rozw" data-prev="pv-r">' + esc(t.rozwiazanie) + '</textarea><div class="preview tex" id="pv-r"></div>' +
+    '<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn sm ghost" type="button" data-tcancel>Anuluj</button><button class="btn sm">Zapisz zadanie</button></div>' +
+    '<script type="text/plain" data-init>' + esc(JSON.stringify({ typ: t.typ, poziom: t.poziom })) + '<\/script></form>';
+}
+function bindMeetings() {
+  if (!P.g) return;
+  $('mnew').onsubmit = function (e) { e.preventDefault(); var f = e.target; act(adm('meeting', { grupa: P.g, nr: +f.nr.value, dzien: f.dzien.value, temat: f.temat.value }), 'Spotkanie dodane.').then(function (r) { if (r.ok) { P.open[r.id] = true; panelRender(); } }); };
+  document.querySelectorAll('[data-mo]').forEach(function (e) { e.onclick = function () { var id = +e.dataset.mo; P.open[id] = !P.open[id]; panelRender(); }; });
+  document.querySelectorAll('[data-mf]').forEach(function (f) { f.onsubmit = function (e) { e.preventDefault(); act(adm('meeting', { id: +f.dataset.mf, nr: +f.nr.value, dzien: f.dzien.value, temat: f.temat.value, opis: f.opis.value, otwarte: f.otwarte.checked }), 'Zapisane.'); }; });
+  document.querySelectorAll('[data-mdel]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć spotkanie?', tekst: 'Znikną jego zadania, materiały i odpowiedzi uczniów do tych zadań.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delMeeting', { id: +b.dataset.mdel }), 'Spotkanie usunięte.'); }); }; });
+  document.querySelectorAll('[data-fopen]').forEach(function (b) { b.onclick = function () { openFile({ type: 'admin', pin: P.pin, op: 'plik', id: +b.dataset.fopen }); }; });
+  document.querySelectorAll('[data-fdel]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć plik?', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delMaterial', { id: +b.dataset.fdel }), 'Plik usunięty.'); }); }; });
+  document.querySelectorAll('[data-up]').forEach(function (inp) {
+    inp.onchange = function () {
+      var files = [].slice.call(inp.files), sid = +inp.dataset.up, i = 0;
+      (function next() {
+        if (i >= files.length) { panelLoad(); return; }
+        var f = files[i++];
+        if (f.size > 15 * 1048576) { toast(f.name + ': plik większy niż 15 MB.', 1); return next(); }
+        var rd = new FileReader();
+        rd.onload = function () { toast('Wysyłam ' + f.name + '…'); adm('upload', { spotkanie: sid, nazwa: f.name, b64: String(rd.result).split(',')[1] }).then(function (r) { if (!r.ok) toast(f.name + ': ' + r.error, 1); else toast('Wgrano ' + f.name + '.'); next(); }); };
+        rd.readAsDataURL(f);
+      })();
+    };
+  });
+  document.querySelectorAll('[data-revall]').forEach(function (b) { b.onclick = function () { act(adm('reveal', { spotkanie: +b.dataset.revall, on: b.dataset.on === '1' }), b.dataset.on === '1' ? 'Rozwiązania widoczne dla uczniów.' : 'Rozwiązania ukryte.'); }; });
+  document.querySelectorAll('[data-mv]').forEach(function (b) { b.onclick = function () { act(adm('moveTask', { id: +b.dataset.mv, dir: +b.dataset.dir })); }; });
+  document.querySelectorAll('[data-ed]').forEach(function (b) { b.onclick = function () { P.edit = +b.dataset.ed; panelRender(); }; });
+  document.querySelectorAll('[data-tnew]').forEach(function (b) { b.onclick = function () { P.edit = 'new' + b.dataset.tnew; panelRender(); }; });
+  document.querySelectorAll('[data-tdel]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć zadanie?', tekst: 'Odpowiedzi uczniów do tego zadania też znikną.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delTask', { id: +b.dataset.tdel }), 'Zadanie usunięte.'); }); }; });
+  document.querySelectorAll('[data-tf]').forEach(function (f) {
+    var ini = JSON.parse(f.querySelector('[data-init]').textContent); f.typ.value = ini.typ; f.poziom.value = ini.poziom;
+    var sync = function () { f.querySelector('[data-opts]').classList.toggle('hidden', f.typ.value !== 'wybor'); f.querySelector('[data-key]').classList.toggle('hidden', f.typ.value === 'otwarte'); };
+    f.typ.onchange = sync; sync();
+    f.querySelectorAll('[data-prev]').forEach(function (ta) { var pv = $(ta.dataset.prev), up = function () { pv.innerHTML = ta.value.trim() ? md(ta.value) : '<p class="muted small">Podgląd</p>'; }; ta.oninput = up; up(); });
+    f.querySelector('[data-tcancel]').onclick = function () { P.edit = null; panelRender(); };
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var o = { tytul: f.tytul.value, tresc: f.tresc.value, typ: f.typ.value, poziom: +f.poziom.value, klucz: f.klucz.value, rozwiazanie: f.rozw.value,
+        opcje: f.opcje.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean), wskazowki: f.wsk.value.split(/\n\s*---\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean) };
+      if (f.dataset.tf) o.id = +f.dataset.tf; else o.spotkanie = +f.dataset.sp;
+      adm('task', o).then(function (r) { if (!r.ok) return toast(r.error, 1); P.edit = null; toast('Zadanie zapisane.'); panelLoad(); });
+    };
+  });
+  document.querySelectorAll('[data-impf]').forEach(function (inp) { inp.onchange = function () { var f = inp.files[0]; if (!f) return; f.text().then(function (t) { document.querySelector('[data-impt="' + inp.dataset.impf + '"]').value = t; }); }; });
+  document.querySelectorAll('[data-imp]').forEach(function (b) {
+    b.onclick = function () {
+      var sid = b.dataset.imp, t = document.querySelector('[data-impt="' + sid + '"]').value, e = document.querySelector('[data-impe="' + sid + '"]');
+      if (!t.trim()) return toast('Wklej tekst albo wybierz plik.', 1);
+      var go = function () { adm('import', { spotkanie: +sid, text: t, mode: b.dataset.mode }).then(function (r) { if (!r.ok) { e.innerHTML = esc(r.error) + (r.errors ? '<br>' + r.errors.map(esc).join('<br>') : ''); return; } e.textContent = ''; toast('Wczytano zadań: ' + r.n + '.'); panelLoad(); }); };
+      if (b.dataset.mode === 'replace') QOkno.pytaj({ tytul: 'Zastąpić zadania?', tekst: 'Obecne zadania spotkania i odpowiedzi uczniów do nich znikną.', ok: 'Zastąp', grozne: true }).then(function (y) { if (y) go(); }); else go();
+    };
+  });
+}
+
+// ----- Uczniowie -----
+function tabStudents() {
+  if (!P.g) return '<p class="muted">Najpierw dodaj grupę.</p>';
+  var us = P.d.students.filter(function (s) { return s.group === P.g; }), g = P.d.groups.filter(function (x) { return x.id === P.g; })[0], h = '';
+  h += '<div class="card noprint"><h2>Dodaj uczniów do grupy ' + esc(P.g) + '</h2><p class="small muted">Jedna osoba w wierszu: imię i nazwisko albo pseudonim. Imię widzi tylko prowadzący i sam uczeń. Konta wygasają ' + (g.wygasa ? fmtDay(g.wygasa) : 'w dniu ustawionym dla grupy (zakładka „Grupy i ustawienia”)') + '; dane usuwamy ' + P.d.przechowywanie + ' dni później.</p>' +
+    '<form id="sadd"><textarea class="inp" name="names" style="font-family:var(--sans);font-size:16px" placeholder="Ala Kowalska&#10;Bartek Nowak"></textarea><button class="btn" style="margin-top:8px">Dodaj i nadaj kody</button></form></div>';
+  h += '<div class="card"><div class="row noprint"><h2 style="flex:1">Uczniowie (' + us.length + ')</h2><button class="btn sm ghost" id="sprint">Drukuj kartki z kodami</button></div>';
+  if (!us.length) h += '<p class="muted">Brak uczniów.</p>';
+  us.forEach(function (s) {
+    h += '<div class="li noprint"><div class="x"><b>' + esc(s.name) + '</b> <span class="tag">' + esc(s.code) + '</span>' + (s.on ? '' : ' <span class="tag bad">wyłączony</span>') +
+      '<div class="small muted">ostatnio: ' + esc(s.last || '–') + ' · konto do ' + esc(s.koniec ? fmtDay(s.koniec) : 'bez daty') + (s.wygasa ? ' (własna data)' : '') + '</div></div>' +
+      '<button class="btn sm ghost" data-sed="' + esc(s.code) + '">Zmień</button><button class="btn sm ghost" data-son="' + esc(s.code) + '" data-v="' + (s.on ? 0 : 1) + '">' + (s.on ? 'Wyłącz' : 'Włącz') + '</button>' +
+      '<button class="btn sm ghost" data-sexp="' + esc(s.code) + '">Eksport</button><button class="btn sm ghost" data-sdel="' + esc(s.code) + '">Usuń</button></div>';
+  });
+  h += '<div class="codes" id="kcodes">' + us.filter(function (s) { return s.on; }).map(function (s) { return '<div class="kc"><div class="qrk" data-qr="' + esc(s.code) + '"></div><div><div>' + esc(s.name) + '</div><div class="c">' + esc(s.code) + '</div><div class="small muted">' + esc(PAGE.replace(/^https?:\/\//, '')) + '</div></div></div>'; }).join('') + '</div>';
+  return h + '</div>';
+}
+function bindStudents() {
+  if (!P.g) return;
+  document.querySelectorAll('[data-qr]').forEach(function (e) { qr(e, PAGE, 72); });
+  $('sadd').onsubmit = function (e) {
+    e.preventDefault();
+    var names = e.target.names.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!names.length) return toast('Wpisz co najmniej jedno imię.', 1);
+    act(adm('addStudents', { grupa: P.g, names: names }), 'Dodano uczniów: ' + names.length + '.');
+  };
+  $('sprint').onclick = function () { window.print(); };
+  document.querySelectorAll('[data-sed]').forEach(function (b) {
+    b.onclick = function () {
+      var s = P.d.students.filter(function (x) { return x.code === b.dataset.sed; })[0];
+      QOkno.wpisz({ tytul: 'Imię ucznia', tekst: 'Kod ' + s.code, wartosc: s.name, ok: 'Dalej' }).then(function (nm) {
+        if (nm === null) return;
+        QOkno.wpisz({ tytul: 'Konto ważne do', tekst: 'Data RRRR-MM-DD. Puste = data grupy.', wartosc: s.wygasa, ok: 'Zapisz' }).then(function (w) {
+          if (w === null) return;
+          if (w && !/^\d{4}-\d{2}-\d{2}$/.test(w.trim())) return toast('Data w układzie RRRR-MM-DD.', 1);
+          act(adm('setStudent', { code: s.code, name: nm, wygasa: w.trim() }), 'Zapisane.');
+        });
+      });
+    };
+  });
+  document.querySelectorAll('[data-son]').forEach(function (b) { b.onclick = function () { act(adm('setStudent', { code: b.dataset.son, on: b.dataset.v === '1' })); }; });
+  document.querySelectorAll('[data-sexp]').forEach(function (b) {
+    b.onclick = function () { adm('exportStudent', { code: b.dataset.sexp }).then(function (r) { if (!r.ok) return toast(r.error, 1); var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(r.data, null, 2)], { type: 'application/json' })); a.download = 'q-kolo-' + r.data.kod + '.json'; a.click(); }); };
+  });
+  document.querySelectorAll('[data-sdel]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć ucznia?', tekst: 'Usuniemy imię, kod i wszystkie odpowiedzi tej osoby. Tego nie da się cofnąć.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delStudent', { code: b.dataset.sdel }), 'Uczeń usunięty.'); }); }; });
+}
+
+// ----- Grupy i ustawienia -----
+function tabSettings() {
+  var h = '<div class="card"><h2>Grupy</h2><p class="small muted">Po dacie końca programu konta grupy przestają się logować, a po ' + P.d.przechowywanie + ' dniach serwer usuwa dane uczniów. Zostają tylko zadania i materiały.</p>';
+  P.d.groups.forEach(function (g) {
+    h += '<form class="grid2" data-gf="' + esc(g.id) + '" style="align-items:end;border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><div><label class="f">Grupa ' + esc(g.id) + ' – nazwa</label><input class="inp" name="nazwa" value="' + esc(g.nazwa) + '"></div>' +
+      '<div class="row" style="align-items:end"><div style="flex:1"><label class="f">Koniec programu</label><input class="inp" type="date" name="wygasa" value="' + esc(g.wygasa || '') + '"></div><button class="btn sm">Zapisz</button><button class="btn sm ghost" type="button" data-gdel="' + esc(g.id) + '">Usuń</button></div></form>';
+  });
+  h += '<form id="gnew" class="grid2" style="align-items:end;border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><div><label class="f">Nowa grupa – skrót</label><input class="inp" name="id" placeholder="SP" maxlength="8"></div>' +
+    '<div><label class="f">Nazwa</label><input class="inp" name="nazwa" placeholder="Szkoła podstawowa (klasy 7–8)"></div><div><label class="f">Koniec programu</label><input class="inp" type="date" name="wygasa"></div><div><button class="btn sm">Dodaj grupę</button></div></form></div>';
+  h += '<div class="card"><h2>Przechowywanie danych</h2><form id="sset" class="row" style="margin-top:8px"><label>Dane ucznia usuwamy po <input class="inp" name="d" type="number" min="0" max="730" value="' + P.d.przechowywanie + '" style="width:90px;display:inline-block"> dniach od wygaśnięcia konta.</label><button class="btn sm">Zapisz</button></form></div>';
+  return h;
+}
+function bindSettings() {
+  $('gnew').onsubmit = function (e) { e.preventDefault(); var f = e.target; act(adm('group', { id: f.id.value, nazwa: f.nazwa.value, wygasa: f.wygasa.value, poz: P.d.groups.length }), 'Grupa dodana.'); };
+  document.querySelectorAll('[data-gf]').forEach(function (f) { f.onsubmit = function (e) { e.preventDefault(); act(adm('group', { id: f.dataset.gf, nazwa: f.nazwa.value, wygasa: f.wygasa.value }), 'Zapisane.'); }; });
+  document.querySelectorAll('[data-gdel]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć grupę ' + b.dataset.gdel + '?', tekst: 'Usuniemy też jej spotkania, zadania i materiały. Grupa musi być bez uczniów.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delGroup', { id: b.dataset.gdel }), 'Grupa usunięta.'); }); }; });
+  $('sset').onsubmit = function (e) { e.preventDefault(); act(adm('settings', { przechowywanie: +e.target.d.value }), 'Zapisane.'); };
+}
+
+// ---------- start ----------
+function route() {
+  clearTimeout(U.timer); clearTimeout(B.timer); clearTimeout(P.timer);
+  var h = location.hash, m = h.match(/^#tablica\/([A-Za-z0-9]{1,8})/);
+  if (m) return boardStart(m[1]);
+  if (/^#panel/.test(h)) return P.pin ? panelLoad(true) : panelLogin();
+  stuStart();
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
