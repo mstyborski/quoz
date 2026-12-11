@@ -151,6 +151,9 @@ var SCRIPT_URL="https://script.google.com/macros/s/AKfycbyzAQQ5sCuSw2VOP6SqP694p
 // Wiele testów (skoroszytów): ?t=SKRÓT wybiera serwer z rejestru test/testy.js; bez ?t= test domyślny (powyżej).
 var TK=(new URLSearchParams(location.search).get("t")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20),TREG=window.QTESTY||{},TBAD=false;
 if(TK){if(TREG[TK]&&TREG[TK].url)SCRIPT_URL=TREG[TK].url;else TBAD=true}
+// bezAlbumu w test/testy.js (np. kółko dla uczniów): bez pola „Numer albumu”, identyfikatorem jest imię i nazwisko
+var NOALB=!!(TK&&TREG[TK]&&TREG[TK].bezAlbumu);
+function albZImienia(n){var m={"ą":"a","ć":"c","ę":"e","ł":"l","ń":"n","ó":"o","ś":"s","ź":"z","ż":"z"};return n.toLowerCase().replace(/[ąćęłńóśźż]/g,function(x){return m[x]}).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,20)}
 function tlink(k,host){return location.origin+location.pathname+(k?"?t="+k:"")+(host?"#host":"")}
 var PAL={"Morska":{},"Jasna":{bg:"#F6F4EF",card:"#FFFFFF",text:"#1B2A3A",muted:"#4A5B6C",accent:"#C2571A",btn:"#C2571A",btntext:"#FFFFFF",border:"#B8C2CC",bar:"#F3D9C6",ok:"#1E7B46",bad:"#B3261E",mid:"#B7860B"},
 "Grafit i limonka":{bg:"#1C1F22",card:"#2A2E33",text:"#F2F4F5",muted:"#B9C0C6",accent:"#C6F135",btn:"#C6F135",btntext:"#1C1F22",border:"#555C63",bar:"#4A5A2A",ok:"#7BE08F",bad:"#FF9A8A"},
@@ -197,7 +200,7 @@ function startScreen(err){
  if(w.status!=="open"){show(brand(null,"Q Test")+head+'<div class="msg">'+winText(w)+'</div><p class="sub">Strona sprawdza to sama co kilka sekund.</p>'+skinLink()+'<p><button class="btn ghost" id="rf">Odśwież</button></p>');$("rf").onclick=boot;clearTimeout(tmr);tmr=setTimeout(boot,8000);return}
  var h=brand(null,"Q Test")+head+
   '<div class="facts"><div><b>'+c.n+'</b>pytań</div><div><b>'+minTxt(c.time)+'</b>na cały test</div><div><b>'+c.max+'</b>pkt</div></div>'+
-  '<label class="lab" for="alb">Numer albumu</label><input class="in" id="alb" inputmode="numeric" autocomplete="off" maxlength="20" value="'+esc(ls("alb"))+'">'+
+  (NOALB&&!c.roster?'':'<label class="lab" for="alb">Numer albumu</label><input class="in" id="alb" inputmode="numeric" autocomplete="off" maxlength="20" value="'+esc(ls("alb"))+'">')+
   (c.roster?'':'<label class="lab" for="nm">Imię i nazwisko</label><input class="in" id="nm" autocomplete="name" maxlength="60" value="'+esc(ls("nm"))+'">')+
   (c.needCode?'<label class="lab" for="cd">Kod dostępu (widać go na ekranie w sali)</label><input class="in" id="cd" autocomplete="off" maxlength="8" style="text-transform:uppercase;letter-spacing:.2em" value="'+esc(ls("kq"))+'">':'')+
   '<div class="msg" style="margin-top:6px"><b>Zasady</b><ul><li>Odpowiedzi zapisują się na bieżąco. Do końca czasu można wracać do pytań i zmieniać odpowiedzi.</li><li>Zegar biegnie od startu, także przy zamkniętej stronie. Po upływie czasu test kończy się sam z zapisanymi odpowiedziami.</li><li>Wyjście ze strony (inna karta, inny program, wygaszony ekran) widzi prowadzący.</li>'+(c.paper===false?'':'<li>Obliczenia rób na kartce; podpisz ją i oddaj po teście.</li>')+'</ul></div>'+
@@ -205,12 +208,12 @@ function startScreen(err){
   '<button class="btn wide" id="go" disabled>Rozpocznij test</button><div class="err" id="er">'+(err||"")+'</div>'+skinLink();
  show(h);
  $("ag").onchange=function(){$("go").disabled=!this.checked};
- $("go").onclick=function(){var alb=$("alb").value.trim(),nm=c.roster?"":$("nm").value.replace(/\s+/g," ").trim(),cd=c.needCode?$("cd").value.trim():"";
-  if(!alb){$("er").textContent="Podaj numer albumu.";return}if(!c.roster&&(nm.length<3||nm.indexOf(" ")<0)){$("er").textContent="Podaj imię i nazwisko.";return}if(c.needCode&&!cd){$("er").textContent="Podaj kod dostępu.";return}
+ $("go").onclick=function(){var nm=c.roster?"":$("nm").value.replace(/\s+/g," ").trim(),alb=$("alb")?$("alb").value.trim():albZImienia(nm),cd=c.needCode?$("cd").value.trim():"";
+  if(!c.roster&&(nm.length<3||nm.indexOf(" ")<0)){$("er").textContent="Podaj imię i nazwisko.";return}if(c.needCode&&!cd){$("er").textContent="Podaj kod dostępu.";return}if(!alb){$("er").textContent="Podaj numer albumu.";return}
   ls("alb",alb);if(nm)ls("nm",nm);var b=this;b.disabled=true;$("er").textContent="";
   postJ({type:"start",alb:alb,name:nm,code:cd,tok:TOK}).then(function(r){
    if(r.ok){ATT=r.att;ls("att",ATT);ls("kq",null);LV=0;LMS=0;ls("lv",0);ls("lms",0);ls("pend",null);ls("flag",null);if(r.fin)finish(r.fin);else run(r.run);return}
-   b.disabled=false;var m={code:"Kod dostępu się nie zgadza. Sprawdź go na ekranie w sali.",roster:"Tego numeru albumu nie ma na liście uczestników.",name:"Podaj imię i nazwisko.",alb:"Podaj numer albumu.",taken:"Test na ten numer albumu został już rozpoczęty na innym urządzeniu. Zgłoś się do prowadzącego.",done:"Test na ten numer albumu został już zakończony.",noq:"Test nie ma jeszcze pytań."}[r.error];if(r.busy)m="Serwer jest chwilowo zajęty. Spróbuj ponownie za kilka sekund.";
+   b.disabled=false;var m={code:"Kod dostępu się nie zgadza. Sprawdź go na ekranie w sali.",roster:"Tego numeru albumu nie ma na liście uczestników.",name:"Podaj imię i nazwisko.",alb:"Podaj numer albumu.",taken:"Test na ten numer albumu został już rozpoczęty na innym urządzeniu. Zgłoś się do prowadzącego.",done:"Test na ten numer albumu został już zakończony.",noq:"Test nie ma jeszcze pytań."}[r.error];if(NOALB&&m)m=m.replace("na ten numer albumu","z tym imieniem i nazwiskiem");if(r.busy)m="Serwer jest chwilowo zajęty. Spróbuj ponownie za kilka sekund.";
    if(r.win){CFG.win=r.win;startScreen(winText(r.win));return}$("er").textContent=m||"Nie udało się rozpocząć testu.";
   }).catch(function(){b.disabled=false;$("er").textContent="Brak połączenia z serwerem. Spróbuj ponownie."})};
 }
