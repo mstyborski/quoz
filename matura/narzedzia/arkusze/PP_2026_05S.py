@@ -83,7 +83,7 @@ t('1', 'wybor', 1, 'I', 'I.3 I.4', 'Liczba $\\sqrt{\\dfrac{25}{8}}\\cdot\\sqrt2+
 t('2', 'wybor', 1, 'II', 'I.8', 'Klient wpłacił do banku $10\\,000$ zł na lokatę dwuletnią. Po każdym rocznym okresie oszczędzania bank dolicza odsetki w wysokości $6\\%$ od kwoty bieżącego kapitału znajdującego się na lokacie – zgodnie z procentem składanym.\n\nPo dwóch latach oszczędzania łączna wartość doliczonych odsetek na tej lokacie (bez uwzględniania podatków) jest równa',
   opcje={'A': '$1200$ zł', 'B': '$1236$ zł', 'C': '$1836$ zł', 'D': '$3600$ zł'}, poprawna='B',
   bledy={'A': 'To procent prosty ($2\\cdot600$); w drugim roku odsetki liczy się też od odsetek z pierwszego roku.', 'C': 'Błąd rachunku: $10\\,000\\cdot1{,}06^2=11\\,236$.', 'D': 'To odsetki po sześciu latach procentu prostego.'},
-  hint=['Po roku kapitał wynosi $10\\,000\\cdot1{,}06$.', 'Po dwóch latach: $10\\,000\\cdot1{,}06^2$; odsetki to nadwyżka ponad wpłatę.'],
+  hint=['Uwaga na pytanie: chodzi o same odsetki, więc kwota na lokacie po dwóch latach to jeszcze nie odpowiedź. Po roku kapitał wynosi $10\\,000\\cdot1{,}06$.', 'Po dwóch latach: $10\\,000\\cdot1{,}06^2$; odsetki to nadwyżka ponad wpłatę.'],
   rozwiazanie='$10\\,000\\cdot1{,}06^2=11\\,236$ zł, więc odsetki to $1236$ zł.')
 
 t('3', 'wybor', 1, 'I', 'I.3 I.4', 'Liczba $\\sqrt{5\\sqrt5}$ jest równa',
