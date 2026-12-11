@@ -16,20 +16,22 @@
     { k: 'test', n: 'Sprawdzian', u: 'test/', ic: 'test', h: [['Panel', 'test/#host']] },
     { k: 'fiszki', n: 'Fiszki', u: 'fiszki/', ic: 'fisz', h: [['Postępy uczestników', 'fiszki/#admin']] },
     { k: 'pytania', n: 'Pytania z sali', u: 'pytania/', ic: 'pyt', h: [['Panel', 'pytania/#host']] },
-    { k: 'matura', n: 'Matura z matematyki', u: 'matura/', ic: 'mat', h: [['Panel', 'matura/#admin']] }
+    { k: 'matura', n: 'Matura z matematyki', u: 'matura/', ic: 'mat', h: [['Panel', 'matura/#admin']] },
+    { k: 'kolo', n: 'Kółko olimpijskie', u: 'kolo/', ic: 'kolo', h: [['Panel', 'kolo/#panel'], ['Tablica SP', 'kolo/#tablica/SP'], ['Tablica SPP', 'kolo/#tablica/SPP']] }
   ];
   var I = {
     home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>', quiz: '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',
     glos: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', impo: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/><path d="M9 8h6"/>',
     test: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 12l2 2 4-4"/>', fisz: '<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/>',
     pyt: '<path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.3"/>', mat: '<path d="M5 19L19 5"/><path d="M5 7h4M7 5v4M15 17h4"/>',
+    kolo: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
     look: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h2"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', out: '<path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/>'
   };
   var FLAG = 'quoz_prow';
   // PIN-y paneli prowadzącego (każdy moduł trzyma własny). Nie liczą się dane uczestnika: kod ucznia Q Matury (qm_login)
   // ani PIN uczestnika fiszek (qf_pin) – PIN prowadzącego fiszek to qf_apin.
-  function pinKeys() { var out = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^(pin|qt_pin|qt_.+_pin|qp_pin|qf_apin|impo_pin|qm_pin)$/.test(k) && localStorage.getItem(k)) out.push(k); } } catch (e) {} return out; }
+  function pinKeys() { var out = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^(pin|qt_pin|qt_.+_pin|qp_pin|qf_apin|impo_pin|qm_pin|qk_pin)$/.test(k) && localStorage.getItem(k)) out.push(k); } } catch (e) {} return out; }
   function isHost() { try { if (localStorage.getItem(FLAG)) return true; } catch (e) {} return pinKeys().length > 0; }
   function enterHost() { try { localStorage.setItem(FLAG, '1'); } catch (e) {} refresh(); open(); }
   function logoutAll() { pinKeys().forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); try { localStorage.removeItem(FLAG); } catch (e) {} location.href = ROOT; }

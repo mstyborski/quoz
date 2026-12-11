@@ -77,8 +77,21 @@ details.sol summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px
 .tag{font-size:12px;font-weight:700;border-radius:20px;padding:3px 8px;background:#EEF1F5;color:var(--muted);white-space:nowrap}
 .tag.ok{background:var(--okbg);color:var(--ok)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.red{background:var(--badbg);color:var(--red)}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+.qcopy{display:none!important} /* własna stopka strony */
+.panel .top .in{max-width:1100px}
+.lvn{color:var(--muted);font-size:13px;margin-left:4px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:50;max-width:90vw;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}.toast.bad{background:var(--bad)}
+/* przeglądarka slajdów */
+.vw{position:fixed;inset:0;z-index:60;background:#0B1622;display:flex;flex-direction:column;color:#fff}
+.vt{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.vt b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vt button,.vb button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:12px;min-width:48px;min-height:48px;font-size:22px;cursor:pointer}
+.vb button:disabled{opacity:.3}
+.vs{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;touch-action:pan-y pinch-zoom;min-height:0}
+.vs img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.vb{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+.vb span{flex:1;text-align:center;opacity:.8}
 /* tablica */
 body.board{background:#fff}
 .bd{min-height:100vh;display:flex;flex-direction:column}
@@ -98,9 +111,15 @@ body.board{background:#fff}
 .bd .big{font-size:clamp(40px,6vw,110px);font-weight:700;color:var(--navy);line-height:1}
 .bars{display:grid;gap:1.4vh;margin-top:2vh}
 .bar{display:grid;grid-template-columns:3ch 1fr 5ch;align-items:center;gap:1vw;font-size:clamp(18px,1.8vw,30px);font-weight:700}
-.bar .tr{height:clamp(22px,3vh,40px);background:#EEF1F5;border-radius:8px;overflow:hidden}
-.bar .fl{height:100%;background:var(--navy2);border-radius:8px;transition:width .5s}
+.tr{height:clamp(22px,3vh,40px);background:#EEF1F5;border-radius:8px;overflow:hidden}
+.fl{height:100%;background:var(--navy2);border-radius:8px;transition:width .5s}
 .bar.k .fl{background:var(--ok)}.bar.k{color:var(--ok)}
+.bd .opt{position:relative;overflow:hidden}
+.bd .opt .fill{position:absolute;left:0;top:0;bottom:0;background:rgba(11,74,134,.10);transition:width .6s;z-index:0}
+.bd .opt.good .fill{background:rgba(29,122,70,.18)}
+.bd .opt>b,.bd .opt>span{position:relative;z-index:1}
+.bd .opt .cnt{margin-left:auto;font-family:var(--sans);font-weight:700;color:var(--navy)}
+.bd .opt.good .cnt{color:var(--ok)}
 .wk{display:grid;gap:1.6vh;margin-top:2vh}
 .wk .r{display:grid;grid-template-columns:minmax(0,1fr) 40% auto;gap:1.2vw;align-items:center;font-size:clamp(18px,1.9vw,32px)}
 .wk .hl{color:var(--wait);font-weight:700;white-space:nowrap}
@@ -253,7 +272,7 @@ function stuRender() {
       if (!cur) { var nd = m.tasks.filter(function (t) { return !me(t.id).done; })[0]; cur = nd ? nd.id : null; }
       h += '<div class="card live"><div class="livelbl">Praca własna</div><h2 style="margin-top:4px">Spotkanie ' + m.nr + (m.temat ? ': ' + esc(m.temat) : '') + '</h2>' +
         '<div class="dots">' + m.tasks.map(function (t, i) { return '<button class="dot' + (me(t.id).done ? ' done' : '') + (t.id === cur ? ' cur' : '') + '" data-go="' + t.id + '" aria-label="Zadanie ' + (i + 1) + '">' + (i + 1) + '</button>'; }).join('') + '</div>' +
-        '<p class="small muted" style="margin:8px 0 0">' + m.tasks.filter(function (t) { return me(t.id).done; }).length + ' z ' + m.tasks.length + ' zadań za Tobą. Pracujesz we własnym tempie.</p></div>';
+        '<p class="small muted" style="margin:8px 0 0">' + m.tasks.filter(function (t) { return me(t.id).done; }).length + ' z ' + pl(m.tasks.length, 'zadania', 'zadań', 'zadań') + ' za Tobą. Pracujesz we własnym tempie.</p></div>';
       if (cur) h += taskCard(taskById(cur), { praca: true, meeting: m });
       else h += '<div class="card"><h2>Wszystkie zadania zrobione</h2><p class="muted">Świetna robota. Możesz wrócić do dowolnego zadania albo poczekać na omówienie.</p></div>';
     } else {
@@ -266,10 +285,10 @@ function stuRender() {
       var on = U.open[m.id] !== undefined ? U.open[m.id] : m.id === L.spotkanie || m === d.meetings[d.meetings.length - 1];
       var done = m.tasks.filter(function (t) { return me(t.id).done; }).length;
       h += '<div class="card"><div class="mt" data-tog="' + m.id + '"><span class="nr">' + m.nr + '</span><div style="flex:1"><b>' + esc(m.temat || 'Spotkanie ' + m.nr) + '</b>' +
-        '<div class="small muted">' + (m.dzien ? fmtDay(m.dzien) + ' · ' : '') + m.tasks.length + ' zadań' + (m.tasks.length ? ', zrobione: ' + done : '') + (m.materials.length ? ' · materiały: ' + m.materials.length : '') + '</div></div><span>' + (on ? '▴' : '▾') + '</span></div>';
+        '<div class="small muted">' + (m.dzien ? fmtDay(m.dzien) + ' · ' : '') + pl(m.tasks.length, 'zadanie', 'zadania', 'zadań') + (m.tasks.length ? ', zrobione: ' + done : '') + (m.slides.length ? ' · slajdy: ' + m.slides.length : '') + '</div></div><span>' + (on ? '▴' : '▾') + '</span></div>';
       if (on) {
         if (m.opis) h += '<div class="tex small" style="font-size:16px">' + md(m.opis) + '</div>';
-        m.materials.forEach(function (f) { h += '<div class="li"><span>📄</span><div class="x">' + esc(f.nazwa) + ' <span class="small muted">' + kb(f.rozmiar) + '</span></div><button class="btn sm ghost" data-file="' + f.id + '">Otwórz</button></div>'; });
+        m.slides.forEach(function (f) { h += '<div class="li"><span class="nr" style="background:var(--red);width:28px;height:28px;font-size:13px">▶</span><div class="x"><a href="#" data-slides="' + f.id + '">' + esc(f.nazwa) + '</a> <span class="small muted">' + (f.n < f.z ? f.n + ' z ' + pl(f.z, 'slajdu', 'slajdów', 'slajdów') : pl(f.n, 'slajd', 'slajdy', 'slajdów')) + '</span></div></div>'; });
         m.tasks.forEach(function (t, i) {
           var p = me(t.id);
           h += '<div class="li"><span class="lv" title="Poziom ' + LVN[t.poziom] + '">' + LV[t.poziom] + '</span><div class="x"><a href="#" data-view="' + t.id + '">' + esc(t.tytul || 'Zadanie ' + (i + 1)) + '</a></div>' +
@@ -289,17 +308,44 @@ function stuRender() {
   document.querySelectorAll('[data-tog]').forEach(function (e) { e.onclick = function () { var id = +e.dataset.tog, m = meetingById(id); var on = U.open[id] !== undefined ? U.open[id] : id === L.spotkanie || m === d.meetings[d.meetings.length - 1]; U.open[id] = !on; stuRender(); }; });
   document.querySelectorAll('[data-view]').forEach(function (e) { e.onclick = function (ev) { ev.preventDefault(); U.view = +e.dataset.view; stuRender(); window.scrollTo(0, 0); }; });
   document.querySelectorAll('[data-go]').forEach(function (e) { e.onclick = function () { U.cur = +e.dataset.go; stuRender(); }; });
-  document.querySelectorAll('[data-file]').forEach(function (e) { e.onclick = function () { openFile({ type: 'plik', code: U.code, id: +e.dataset.file }); }; });
+  document.querySelectorAll('[data-slides]').forEach(function (e) { e.onclick = function (ev) { ev.preventDefault(); viewer({ type: 'slajdy', code: U.code, id: +e.dataset.slides }, e.textContent); }; });
 }
+function pl(n, a, b, c) { var d = n % 10, t = n % 100; return n + ' ' + (n === 1 ? a : d >= 2 && d <= 4 && (t < 12 || t > 14) ? b : c); }
 function fmtDay(s) { var p = s.split('-'); return +p[2] + '.' + p[1] + '.' + p[0]; }
 function kb(n) { return n > 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' kB'; }
-// Odnośnik do pliku jest jednorazowy i krótkotrwały; okno otwieramy od razu (blokada wyskakujących okien w Safari).
-function openFile(o) {
-  var w = window.open('', '_blank');
-  post(o).then(function (r) {
-    if (!r.ok) { if (w) w.close(); toast(r.error || 'Nie udało się otworzyć pliku.', 1); return; }
-    var url = API + (API.indexOf('?') >= 0 ? '&' : '?') + 'action=plik&t=' + r.t;
-    if (w) w.location = url; else location.href = url;
+// Przeglądarka slajdów: obrazy z krótkotrwałą przepustką, bez pliku do pobrania. Przesuwanie palcem, strzałki, Esc.
+var V = { i: 1, n: 0, z: 0, t: '' };
+function slideUrl(n) { return API + (API.indexOf('?') >= 0 ? '&' : '?') + 'action=slajd&t=' + V.t + '&n=' + n; }
+function viewer(req, title) {
+  post(req).then(function (r) {
+    if (!r.ok) return toast(r.error || 'Nie udało się otworzyć slajdów.', 1);
+    V = { i: 1, n: r.n, z: r.z, t: r.t };
+    var o = document.createElement('div'); o.className = 'vw'; o.id = 'vw';
+    o.innerHTML = '<div class="vt"><b>' + esc(title || 'Slajdy') + '</b><span id="vc"></span><button id="vx" aria-label="Zamknij">✕</button></div>' +
+      '<div class="vs" id="vs"><img id="vi" alt="Slajd" draggable="false"></div>' +
+      '<div class="vb"><button id="vp" aria-label="Poprzedni slajd">‹</button><span id="vm" class="small"></span><button id="vn" aria-label="Następny slajd">›</button></div>';
+    document.body.appendChild(o); document.body.style.overflow = 'hidden';
+    var img = $('vi');
+    img.oncontextmenu = function (e) { e.preventDefault(); };
+    function show() {
+      img.src = slideUrl(V.i); $('vc').textContent = V.i + ' / ' + V.n;
+      $('vm').textContent = V.n < V.z ? 'Kolejne slajdy pojawią się, gdy prowadzący je odsłoni.' : '';
+      $('vp').disabled = V.i <= 1; $('vn').disabled = V.i >= V.n;
+      if (V.i < V.n) { var pre = new Image(); pre.src = slideUrl(V.i + 1); }
+    }
+    function go(d) { var j = V.i + d; if (j >= 1 && j <= V.n) { V.i = j; show(); } }
+    function close() { o.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key); }
+    function key(e) { if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); } else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', key);
+    $('vp').onclick = function () { go(-1); }; $('vn').onclick = function () { go(1); }; $('vx').onclick = close;
+    var x0 = null, y0 = 0;
+    $('vs').addEventListener('touchstart', function (e) { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } else x0 = null; }, { passive: true });
+    $('vs').addEventListener('touchend', function (e) {
+      if (x0 === null || (window.visualViewport && visualViewport.scale > 1.05)) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
+    });
+    show();
   });
 }
 
@@ -307,7 +353,7 @@ function taskCard(t, o) {
   var p = me(t.id), h = '', L = U.d.live, isLive = L.tryb === 'pytanie' && L.zadanie === t.id;
   h += '<div class="card task' + (o.live ? ' live' : '') + '" data-task="' + t.id + '">';
   h += '<div class="meta">' + (o.live ? '<span class="livelbl">Zadanie na tablicy</span>' : '<span>' + esc(o.meeting ? 'Spotkanie ' + o.meeting.nr : '') + '</span>') +
-    '<span class="lv" title="Poziom ' + LVN[t.poziom] + '">' + LV[t.poziom] + ' <span class="small muted">' + LVN[t.poziom] + '</span></span></div>';
+    '<span><span class="lv" title="Poziom ' + LVN[t.poziom] + '">' + LV[t.poziom] + '</span><span class="lvn">' + LVN[t.poziom] + '</span></span></div>';
   h += '<h2>' + esc(t.tytul || 'Zadanie') + '</h2><div class="tex">' + md(t.tresc) + '</div>';
   var closed = isLive && !L.otwarte;
   if (t.typ === 'wybor') {
@@ -408,17 +454,21 @@ function boardTick() {
       st = '<div class="qrbox"><div class="big">' + r.stat.n + '</div><div class="muted" style="font-size:clamp(16px,1.4vw,22px)">' + (r.otwarte ? 'odpowiedzi' : 'odpowiedzi · pytanie zamknięte') + '</div></div>';
       if (r.stat.dobrze !== undefined && r.zadanie.typ !== 'otwarte') st += '<div class="qrbox"><div class="big" style="color:var(--ok)">' + r.stat.dobrze + '</div><div class="muted">poprawnych</div></div>';
       if (r.stat.rozklad) {
-        var mx = Math.max.apply(null, r.stat.rozklad.concat([1]));
-        st += '<div class="bars">' + r.stat.rozklad.map(function (n, i) { var l = 'ABCDEFGH'[i]; return '<div class="bar' + (l === r.stat.klucz ? ' k' : '') + '"><span>' + l + '</span><div class="tr"><div class="fl" style="width:' + (100 * n / mx) + '%"></div></div><span>' + n + '</span></div>'; }).join('') + '</div>';
-        document.querySelectorAll('#bopts .opt').forEach(function (e) { e.classList.toggle('good', e.dataset.l === r.stat.klucz); });
+        var tot = Math.max(1, r.stat.n);
+        document.querySelectorAll('#bopts .opt').forEach(function (e, i) {
+          var n = r.stat.rozklad[i] || 0;
+          e.classList.toggle('good', e.dataset.l === r.stat.klucz);
+          var f = e.querySelector('.fill'); if (!f) { f = document.createElement('i'); f.className = 'fill'; e.insertBefore(f, e.firstChild); var c = document.createElement('span'); c.className = 'cnt'; e.appendChild(c); }
+          f.style.width = (100 * n / tot) + '%'; e.querySelector('.cnt').textContent = n;
+        });
       }
     }
     if ($('bstat')) $('bstat').innerHTML = st;
     if (r.tryb === 'praca' && $('bwk')) {
       var mx2 = Math.max(1, r.aktywni);
       $('bwk').innerHTML = r.zadania.map(function (z, i) {
-        return '<div class="r"><span><span class="lv">' + LV[z.poziom] + '</span> ' + (i + 1) + '. ' + esc(z.tytul) + '</span><div class="bar"><div class="tr"><div class="fl" style="width:' + Math.min(100, 100 * z.gotowe / mx2) + '%"></div></div></div>' +
-          '<span><b>' + z.gotowe + '</b> gotowe' + (z.pomoc ? ' · <span class="hl">✋ ' + z.pomoc + '</span>' : '') + '</span></div>';
+        return '<div class="r"><span><span class="lv">' + LV[z.poziom] + '</span> ' + (i + 1) + '. ' + esc(z.tytul) + '</span><div class="tr"><div class="fl" style="width:' + Math.min(100, 100 * z.gotowe / mx2) + '%"></div></div>' +
+          '<span>skończone: <b>' + z.gotowe + '</b>' + (z.pomoc ? ' · <span class="hl">✋ ' + z.pomoc + '</span>' : '') + '</span></div>';
       }).join('');
     }
   });
@@ -490,6 +540,7 @@ function tabLive() {
     if (t.rozwiazanie) h += '<button class="btn sm ghost" data-rev="' + t.id + '" data-on="' + (t.rozw ? 0 : 1) + '">' + (t.rozw ? 'Ukryj rozwiązanie' : 'Pokaż rozwiązanie') + '</button>';
     h += '</div></div>';
   });
+  if (m.slides.length) h += '<h2 style="margin-top:16px;font-size:17px">Slajdy</h2>' + m.slides.map(slideRow).join('');
   h += '</div><div class="card"><div class="row"><h2 style="flex:1">Postępy uczniów</h2><span class="small muted" id="pupd"></span></div><div class="mx" id="pmx"><p class="muted">Wczytuję…</p></div>' +
     '<p class="small muted">✓ dobrze · ✗ błędna odpowiedź · ● zrobione · 💡 liczba wskazówek · ✋ prośba o pomoc. Dotknij komórki, żeby zobaczyć odpowiedź.</p></div>';
   return h;
@@ -500,6 +551,7 @@ function bindLive() {
   $('lsp').onchange = function () { P.sp[P.g] = +this.value; P.prog = null; panelRender(); };
   if ($('lclear')) $('lclear').onclick = clearBoard;
   if ($('lpraca')) $('lpraca').onclick = function () { act(adm('live', { grupa: P.g, tryb: 'praca', spotkanie: m.id }), 'Praca własna rozpoczęta. Uczniowie widzą zadania spotkania.'); };
+  bindSlides();
   document.querySelectorAll('[data-ask]').forEach(function (b) { b.onclick = function () { act(adm('live', { grupa: P.g, tryb: 'pytanie', zadanie: +b.dataset.ask }), 'Zadanie na tablicy.'); }; });
   document.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = function () { act(adm('live', { grupa: P.g, tryb: 'pytanie', zadanie: +b.dataset.close, otwarte: false, wyniki: true }), 'Pytanie zamknięte.'); }; });
   document.querySelectorAll('[data-reopen]').forEach(function (b) { b.onclick = function () { act(adm('live', { grupa: P.g, tryb: 'pytanie', zadanie: +b.dataset.reopen, otwarte: true })); }; });
@@ -546,8 +598,8 @@ function tabMeetings() {
     '<div><button class="btn">Dodaj spotkanie</button></div></form></div>';
   ms.slice().reverse().forEach(function (m) {
     var on = !!P.open[m.id];
-    h += '<div class="card"><div class="mt" data-mo="' + m.id + '"><span class="nr">' + m.nr + '</span><div style="flex:1"><b>' + esc(m.temat || 'Spotkanie ' + m.nr) + '</b><div class="small muted">' + (m.dzien ? fmtDay(m.dzien) + ' · ' : '') + m.tasks.length + ' zadań · materiały: ' + m.materials.length + '</div></div>' +
-      '<span class="tag' + (m.otwarte ? ' ok' : '') + '">' + (m.otwarte ? 'widoczne dla uczniów' : 'ukryte') + '</span><span>' + (on ? '▴' : '▾') + '</span></div>';
+    h += '<div class="card"><div class="mt" data-mo="' + m.id + '"><span class="nr">' + m.nr + '</span><div style="flex:1"><b>' + esc(m.temat || 'Spotkanie ' + m.nr) + '</b><div class="small muted">' + (m.dzien ? fmtDay(m.dzien) + ' · ' : '') + pl(m.tasks.length, 'zadanie', 'zadania', 'zadań') + ' · prezentacje: ' + m.slides.length + '</div></div>' +
+      '<span class="tag' + (m.otwarte ? ' ok' : '') + '">' + (m.otwarte ? 'odsłonięte' : 'ukryte') + '</span><span>' + (on ? '▴' : '▾') + '</span></div>';
     if (on) h += meetingBody(m);
     h += '</div>';
   });
@@ -556,15 +608,16 @@ function tabMeetings() {
 function meetingBody(m) {
   var h = '<form data-mf="' + m.id + '" class="grid2" style="margin-top:10px;align-items:end"><div><label class="f">Numer</label><input class="inp" name="nr" type="number" value="' + m.nr + '"></div><div><label class="f">Data</label><input class="inp" name="dzien" type="date" value="' + esc(m.dzien) + '"></div>' +
     '<div style="grid-column:1/-1"><label class="f">Temat</label><input class="inp" name="temat" value="' + esc(m.temat) + '"></div><div style="grid-column:1/-1"><label class="f">Opis dla uczniów (markdown, LaTeX)</label><textarea class="inp" name="opis" style="min-height:60px">' + esc(m.opis) + '</textarea></div>' +
-    '<label class="row" style="gap:8px"><input type="checkbox" name="otwarte"' + (m.otwarte ? ' checked' : '') + '> Uczniowie widzą zadania i materiały</label><div class="row" style="justify-content:flex-end"><button class="btn sm">Zapisz spotkanie</button><button class="btn sm ghost" type="button" data-mdel="' + m.id + '">Usuń</button></div></form>';
-  h += '<h2 style="margin-top:18px;font-size:17px">Materiały (PDF)</h2>';
-  m.materials.forEach(function (f) { h += '<div class="li"><span>📄</span><div class="x">' + esc(f.nazwa) + ' <span class="small muted">' + kb(f.rozmiar) + ' · ' + esc(f.dodano) + '</span></div><button class="btn sm ghost" data-fopen="' + f.id + '">Otwórz</button><button class="btn sm ghost" data-fdel="' + f.id + '">Usuń</button></div>'; });
-  h += '<div class="row" style="margin-top:8px"><input type="file" accept="application/pdf,.pdf" data-up="' + m.id + '" multiple><span class="small muted">do 15 MB na plik</span></div>';
-  h += '<div class="row" style="margin-top:18px"><h2 style="flex:1;font-size:17px">Zadania</h2><button class="btn sm ghost" data-revall="' + m.id + '" data-on="1">Pokaż wszystkie rozwiązania</button><button class="btn sm ghost" data-revall="' + m.id + '" data-on="0">Ukryj wszystkie</button></div>';
+    '<label class="row" style="gap:8px"><input type="checkbox" name="otwarte"' + (m.otwarte ? ' checked' : '') + '> Spotkanie odsłonięte dla uczniów</label><div class="row" style="justify-content:flex-end"><button class="btn sm">Zapisz spotkanie</button><button class="btn sm ghost" type="button" data-mdel="' + m.id + '">Usuń</button></div></form>';
+  h += '<h2 style="margin-top:18px;font-size:17px">Slajdy</h2><p class="small muted" style="margin:4px 0">Wgraj PDF prezentacji: przeglądarka zamieni każdą stronę na obraz. Uczniowie oglądają slajdy w aplikacji, bez pliku do pobrania, i tylko te, które Pan odsłoni.</p>';
+  m.slides.forEach(function (f) { h += slideRow(f); });
+  h += '<div class="row" style="margin-top:8px"><input type="file" accept="application/pdf,.pdf" data-up="' + m.id + '"><span class="small muted" id="upst-' + m.id + '"></span></div>';
+  h += '<div class="row" style="margin-top:18px"><h2 style="flex:1;font-size:17px">Zadania</h2><button class="btn sm ghost" data-hideall="' + m.id + '" data-on="0">Odsłoń wszystkie zadania</button><button class="btn sm ghost" data-hideall="' + m.id + '" data-on="1">Ukryj wszystkie zadania</button></div>' +
+    '<div class="row" style="margin-top:6px"><span class="small muted" style="flex:1">Rozwiązania:</span><button class="btn sm ghost" data-revall="' + m.id + '" data-on="1">Pokaż wszystkie rozwiązania</button><button class="btn sm ghost" data-revall="' + m.id + '" data-on="0">Ukryj wszystkie</button></div>';
   m.tasks.forEach(function (t, i) {
     if (P.edit === t.id) { h += taskForm(t, m); return; }
-    h += '<div class="tk"><div class="tt"><span class="lv">' + LV[t.poziom] + '</span><span class="x">' + (i + 1) + '. ' + esc(t.tytul || 'Zadanie') + ' <span class="small muted">' + ({ otwarte: 'otwarte', liczba: 'odp. ' + esc(t.klucz), wybor: 'ABCD, odp. ' + esc(t.klucz) }[t.typ]) + ' · wskazówki: ' + t.wskazowki.length + (t.rozwiazanie ? ' · rozwiązanie ' + (t.rozw ? 'widoczne' : 'ukryte') : '') + '</span></span>' +
-      '<button class="btn sm ghost" data-mv="' + t.id + '" data-dir="-1" aria-label="W górę">↑</button><button class="btn sm ghost" data-mv="' + t.id + '" data-dir="1" aria-label="W dół">↓</button><button class="btn sm ghost" data-ed="' + t.id + '">Edytuj</button><button class="btn sm ghost" data-tdel="' + t.id + '">Usuń</button></div>' +
+    h += '<div class="tk"' + (t.ukryte ? ' style="opacity:.7"' : '') + '><div class="tt"><span class="lv">' + LV[t.poziom] + '</span><span class="x">' + (i + 1) + '. ' + esc(t.tytul || 'Zadanie') + (t.ukryte ? ' <span class="tag">ukryte</span>' : '') + ' <span class="small muted">' + ({ otwarte: 'otwarte', liczba: 'odp. ' + esc(t.klucz), wybor: 'ABCD, odp. ' + esc(t.klucz) }[t.typ]) + ' · wskazówki: ' + t.wskazowki.length + (t.rozwiazanie ? ' · rozwiązanie ' + (t.rozw ? 'widoczne' : 'ukryte') : '') + '</span></span>' +
+      '<button class="btn sm ghost" data-hide="' + t.id + '" data-on="' + (t.ukryte ? 0 : 1) + '">' + (t.ukryte ? 'Odsłoń' : 'Ukryj') + '</button><button class="btn sm ghost" data-mv="' + t.id + '" data-dir="-1" aria-label="W górę">↑</button><button class="btn sm ghost" data-mv="' + t.id + '" data-dir="1" aria-label="W dół">↓</button><button class="btn sm ghost" data-ed="' + t.id + '">Edytuj</button><button class="btn sm ghost" data-tdel="' + t.id + '">Usuń</button></div>' +
       '<div class="tex" style="font-size:16px">' + md(t.tresc) + '</div></div>';
   });
   h += P.edit === 'new' + m.id ? taskForm(null, m) : '<div class="row" style="margin-top:10px"><button class="btn sm" data-tnew="' + m.id + '">Dodaj zadanie</button></div>';
@@ -585,7 +638,7 @@ function taskForm(t, m) {
     '<label class="f">Wskazówki (oddzielone wierszem z trzema kreskami ---)</label><textarea class="inp" name="wsk" style="min-height:80px">' + esc(t.wskazowki.join('\n---\n')) + '</textarea>' +
     '<label class="f">Rozwiązanie (uczniowie zobaczą je dopiero po odsłonięciu)</label><textarea class="inp" name="rozw" data-prev="pv-r">' + esc(t.rozwiazanie) + '</textarea><div class="preview tex" id="pv-r"></div>' +
     '<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn sm ghost" type="button" data-tcancel>Anuluj</button><button class="btn sm">Zapisz zadanie</button></div>' +
-    '<script type="text/plain" data-init>' + esc(JSON.stringify({ typ: t.typ, poziom: t.poziom })) + '<\/script></form>';
+    '<input type="hidden" data-init data-typ="' + esc(t.typ) + '" data-poziom="' + t.poziom + '"></form>';
 }
 function bindMeetings() {
   if (!P.g) return;
@@ -593,28 +646,19 @@ function bindMeetings() {
   document.querySelectorAll('[data-mo]').forEach(function (e) { e.onclick = function () { var id = +e.dataset.mo; P.open[id] = !P.open[id]; panelRender(); }; });
   document.querySelectorAll('[data-mf]').forEach(function (f) { f.onsubmit = function (e) { e.preventDefault(); act(adm('meeting', { id: +f.dataset.mf, nr: +f.nr.value, dzien: f.dzien.value, temat: f.temat.value, opis: f.opis.value, otwarte: f.otwarte.checked }), 'Zapisane.'); }; });
   document.querySelectorAll('[data-mdel]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć spotkanie?', tekst: 'Znikną jego zadania, materiały i odpowiedzi uczniów do tych zadań.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delMeeting', { id: +b.dataset.mdel }), 'Spotkanie usunięte.'); }); }; });
-  document.querySelectorAll('[data-fopen]').forEach(function (b) { b.onclick = function () { openFile({ type: 'admin', pin: P.pin, op: 'plik', id: +b.dataset.fopen }); }; });
-  document.querySelectorAll('[data-fdel]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć plik?', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delMaterial', { id: +b.dataset.fdel }), 'Plik usunięty.'); }); }; });
+  bindSlides();
   document.querySelectorAll('[data-up]').forEach(function (inp) {
-    inp.onchange = function () {
-      var files = [].slice.call(inp.files), sid = +inp.dataset.up, i = 0;
-      (function next() {
-        if (i >= files.length) { panelLoad(); return; }
-        var f = files[i++];
-        if (f.size > 15 * 1048576) { toast(f.name + ': plik większy niż 15 MB.', 1); return next(); }
-        var rd = new FileReader();
-        rd.onload = function () { toast('Wysyłam ' + f.name + '…'); adm('upload', { spotkanie: sid, nazwa: f.name, b64: String(rd.result).split(',')[1] }).then(function (r) { if (!r.ok) toast(f.name + ': ' + r.error, 1); else toast('Wgrano ' + f.name + '.'); next(); }); };
-        rd.readAsDataURL(f);
-      })();
-    };
+    inp.onchange = function () { var f = inp.files[0]; if (f) uploadPdf(f, +inp.dataset.up, $('upst-' + inp.dataset.up)); };
   });
+  document.querySelectorAll('[data-hide]').forEach(function (b) { b.onclick = function () { act(adm('hide', { id: +b.dataset.hide, on: b.dataset.on === '1' }), b.dataset.on === '1' ? 'Zadanie ukryte.' : 'Zadanie odsłonięte.'); }; });
+  document.querySelectorAll('[data-hideall]').forEach(function (b) { b.onclick = function () { act(adm('hide', { spotkanie: +b.dataset.hideall, on: b.dataset.on === '1' }), b.dataset.on === '1' ? 'Zadania ukryte.' : 'Zadania odsłonięte.'); }; });
   document.querySelectorAll('[data-revall]').forEach(function (b) { b.onclick = function () { act(adm('reveal', { spotkanie: +b.dataset.revall, on: b.dataset.on === '1' }), b.dataset.on === '1' ? 'Rozwiązania widoczne dla uczniów.' : 'Rozwiązania ukryte.'); }; });
   document.querySelectorAll('[data-mv]').forEach(function (b) { b.onclick = function () { act(adm('moveTask', { id: +b.dataset.mv, dir: +b.dataset.dir })); }; });
   document.querySelectorAll('[data-ed]').forEach(function (b) { b.onclick = function () { P.edit = +b.dataset.ed; panelRender(); }; });
   document.querySelectorAll('[data-tnew]').forEach(function (b) { b.onclick = function () { P.edit = 'new' + b.dataset.tnew; panelRender(); }; });
   document.querySelectorAll('[data-tdel]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć zadanie?', tekst: 'Odpowiedzi uczniów do tego zadania też znikną.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delTask', { id: +b.dataset.tdel }), 'Zadanie usunięte.'); }); }; });
   document.querySelectorAll('[data-tf]').forEach(function (f) {
-    var ini = JSON.parse(f.querySelector('[data-init]').textContent); f.typ.value = ini.typ; f.poziom.value = ini.poziom;
+    var ini = f.querySelector('[data-init]').dataset; f.typ.value = ini.typ; f.poziom.value = ini.poziom;
     var sync = function () { f.querySelector('[data-opts]').classList.toggle('hidden', f.typ.value !== 'wybor'); f.querySelector('[data-key]').classList.toggle('hidden', f.typ.value === 'otwarte'); };
     f.typ.onchange = sync; sync();
     f.querySelectorAll('[data-prev]').forEach(function (ta) { var pv = $(ta.dataset.prev), up = function () { pv.innerHTML = ta.value.trim() ? md(ta.value) : '<p class="muted small">Podgląd</p>'; }; ta.oninput = up; up(); });
@@ -635,6 +679,60 @@ function bindMeetings() {
       var go = function () { adm('import', { spotkanie: +sid, text: t, mode: b.dataset.mode }).then(function (r) { if (!r.ok) { e.innerHTML = esc(r.error) + (r.errors ? '<br>' + r.errors.map(esc).join('<br>') : ''); return; } e.textContent = ''; toast('Wczytano zadań: ' + r.n + '.'); panelLoad(); }); };
       if (b.dataset.mode === 'replace') QOkno.pytaj({ tytul: 'Zastąpić zadania?', tekst: 'Obecne zadania spotkania i odpowiedzi uczniów do nich znikną.', ok: 'Zastąp', grozne: true }).then(function (y) { if (y) go(); }); else go();
     };
+  });
+}
+
+// ----- slajdy w panelu -----
+function slideRow(f) {
+  return '<div class="li" style="flex-wrap:wrap"><span class="nr" style="background:var(--red);width:28px;height:28px;font-size:13px">▶</span><div class="x"><a href="#" data-pview="' + f.id + '">' + esc(f.nazwa) + '</a>' +
+    '<div class="small muted">' + pl(f.n, 'slajd', 'slajdy', 'slajdów') + ' · uczniowie widzą ' + (f.widoczne >= f.n ? 'wszystkie' : f.widoczne ? 'pierwsze ' + f.widoczne : 'żadnego') + '</div></div>' +
+    '<div class="row" style="gap:6px"><button class="btn sm ghost" data-ps="' + f.id + '" data-v="0">Ukryj</button><button class="btn sm ghost" data-ps="' + f.id + '" data-v="' + Math.max(0, f.widoczne - 1) + '" aria-label="Jeden slajd mniej">−1</button>' +
+    '<button class="btn sm" data-ps="' + f.id + '" data-v="' + Math.min(f.n, f.widoczne + 1) + '" aria-label="Odsłoń następny slajd">+1</button><button class="btn sm ghost" data-ps="' + f.id + '" data-v="' + f.n + '">Wszystkie</button>' +
+    '<button class="btn sm ghost" data-pto="' + f.id + '" data-max="' + f.n + '">Do slajdu…</button><button class="btn sm ghost" data-pdel="' + f.id + '">Usuń</button></div></div>';
+}
+function bindSlides() {
+  document.querySelectorAll('[data-pview]').forEach(function (e) { e.onclick = function (ev) { ev.preventDefault(); viewer({ type: 'admin', pin: P.pin, op: 'prezToken', id: +e.dataset.pview }, e.textContent); }; });
+  document.querySelectorAll('[data-ps]').forEach(function (b) { b.onclick = function () { act(adm('prezSet', { id: +b.dataset.ps, widoczne: +b.dataset.v })); }; });
+  document.querySelectorAll('[data-pto]').forEach(function (b) {
+    b.onclick = function () { QOkno.wpisz({ tytul: 'Odsłoń slajdy', tekst: 'Do którego slajdu (1–' + b.dataset.max + ')?', wartosc: '', ok: 'Odsłoń' }).then(function (v) { if (v !== null && v.trim() !== '' && +v >= 0) act(adm('prezSet', { id: +b.dataset.pto, widoczne: +v })); }); };
+  });
+  document.querySelectorAll('[data-pdel]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć slajdy?', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delPrez', { id: +b.dataset.pdel }), 'Slajdy usunięte.'); }); }; });
+}
+// PDF → obrazy slajdów w przeglądarce prowadzącego (pdf.js z vendor/, bez wykonywania skryptów z PDF-u).
+function uploadPdf(file, sid, st) {
+  var say = function (t) { if (st) st.textContent = t; };
+  say('Wczytuję PDF…');
+  import('../vendor/pdfjs/pdf.min.mjs').then(function (pdfjs) {
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
+    return file.arrayBuffer().then(function (buf) { return pdfjs.getDocument({ data: buf, isEvalSupported: false, enableXfa: false }).promise; });
+  }).then(function (doc) {
+    if (doc.numPages > 300) throw new Error('Najwyżej 300 slajdów.');
+    return adm('prez', { spotkanie: sid, nazwa: file.name.replace(/\.pdf$/i, '').replace(/_/g, ' ') }).then(function (r) {
+      if (!r.ok) throw new Error(r.error);
+      var k = 0;
+      function next() {
+        if (++k > doc.numPages) return Promise.resolve();
+        say('Slajd ' + k + ' z ' + doc.numPages + '…');
+        return doc.getPage(k).then(function (pg) {
+          var v1 = pg.getViewport({ scale: 1 }), sc = Math.min(4, 1600 / v1.width), vp = pg.getViewport({ scale: sc });
+          var c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+          var cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height);
+          return pg.render({ canvasContext: cx, viewport: vp }).promise.then(function () { return toB64(c); }).then(function (img) {
+            return adm('slajd', { prezentacja: r.id, nr: k, b64: img, szer: c.width, wys: c.height }).then(function (x) { if (!x.ok) throw new Error(x.error); return next(); });
+          });
+        });
+      }
+      return next();
+    });
+  }).then(function () { say(''); toast('Slajdy wgrane. Uczniowie zobaczą je po odsłonięciu.'); panelLoad(); })
+    .catch(function (e) { say(''); toast('Nie udało się wgrać slajdów: ' + (e && e.message || e), 1); panelLoad(); });
+}
+function toB64(c) {
+  return new Promise(function (res) {
+    c.toBlob(function (b) {
+      var go = function (bl) { var fr = new FileReader(); fr.onload = function () { res(String(fr.result).split(',')[1]); }; fr.readAsDataURL(bl); };
+      if (b && b.type === 'image/webp') go(b); else c.toBlob(go, 'image/jpeg', 0.88);
+    }, 'image/webp', 0.85);
   });
 }
 

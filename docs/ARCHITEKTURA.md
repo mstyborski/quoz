@@ -38,6 +38,7 @@ kontraktem i wpisania jego adresu w `quoz-config.js`.
 | pytania | `config`, `state` | `ask`, `vote`, `withdraw`, `host`, `pub`, `ans`, `hid`, `pend`, `del` | (polecenia prowadzącego jako `type`) |
 | fiszki | `config` | `login`, `load`, `sync`, `admin` | `load`, `access`, `uset`, `gadd`, `gset`, `import`, `quizcats`, `stats` |
 | test | `config` | `start`, `resume`, `save`, `ping`, `host` | (polecenia jako `cmd` w `host`) |
+| kolo | `config`, `board`, `slajd` | `login`, `stan`, `odp`, `wsk`, `gotowe`, `pomoc`, `slajdy`, `admin` | `load`, `group`, `delGroup`, `settings`, `addStudents`, `setStudent`, `delStudent`, `exportStudent`, `meeting`, `delMeeting`, `task`, `delTask`, `moveTask`, `import`, `reveal`, `hide`, `live`, `postepy`, `prez`, `slajd`, `prezSet`, `delPrez`, `prezToken` |
 | matura | `config` | `login`, `sync`, `admin`, `survey`, `meet`, `konta` | `load`, `student`, `add`, `set`, `defaults`, `discussed`, `delStudent`, `exportStudent`, `addTeacher`, `setTeacher`, `meetAdd`, `meetSet`, `stats`, `survey`, `logowanie`, `accounts` |
 
 \* `gpsubmit` i `claim` zapisują dane mimo metody GET (zgodność wsteczna). Na nowym serwerze warto przyjmować je
@@ -165,6 +166,13 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   zwraca `gexp: 0`). Q Fiszki: karty redaguje się w arkuszu, grupy i dostęp w panelu; dawne skróty PIN-ów uczestników
   działają do pierwszego logowania, potem zastępuje je PBKDF2; import z quizu czyta `qquiz.pytania`, a karty dodane
   importem dopisują się w arkuszu przy raporcie (publikacja z arkusza ich nie usuwa, bo arkusz ma je już u siebie).
+
+- **Q Koło** (`supabase/functions/qkolo/`, schemat `qkolo`, adres `…/functions/v1/qkolo` w `QUOZ_API.kolo`, od 2026-12-11).
+  Bez arkusza Google: treść zadań, rozwiązania i slajdy leżą w bazie, bo repozytorium jest publiczne. Panel sprawdza PIN
+  właściciela z `wspolne.prowadzacy`. Uczeń dostaje zadania bez klucza, rozwiązanie dopiero po odsłonięciu, obrazy slajdów
+  przez przepustkę z `qkolo.odnosniki` i tylko do granicy odsłonięcia (`prezentacje.widoczne_do`). Tablica (`GET board`)
+  zwraca same liczby. Odpytywanie ucznia co 3,5 s kosztuje jedno zapytanie, gdy wersja grupy (`qkolo.zajecia.wersja`) się
+  nie zmieniła. Konta wygasłe dawniej niż okres przechowywania (domyślnie 30 dni) serwer usuwa sam. Opis: `docs/Q_KOLO.md`.
 
 ## 5. Model bezpieczeństwa
 

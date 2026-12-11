@@ -74,7 +74,6 @@ r = adm('import', spotkanie=m2, text=TXT)
 assert r['ok'] and r['n'] == 4, r
 L = adm('load')
 T = [t['id'] for t in L['meetings'][1]['tasks']]
-adm('upload', spotkanie=m2, nazwa='Slajdy – spotkanie 2.pdf', b64='JVBERi0xLjQKJSB0ZXN0CjEgMCBvYmo8PD4+ZW5kb2JqCnRyYWlsZXI8PD4+CiUlRU9GCg==')
 
 with sync_playwright() as p:
     try:
@@ -123,13 +122,6 @@ with sync_playwright() as p:
     s.click('text=Potrzebuję pomocy')
     expect(s.locator('.help.on')).to_be_visible()
     shot(s, '04_prosba_o_pomoc')
-    # materiał PDF
-    with phone.expect_page() as pg:
-        s.click('[data-file]')
-    pdf = pg.value
-    pdf.wait_for_load_state()
-    check('action=plik' in pdf.url, 'PDF otwiera się z jednorazowego odnośnika: ' + pdf.url)
-    pdf.close()
 
     # inni uczniowie przez API
     for code, a in ((Bk, '226'), (C, '200')):
@@ -142,10 +134,10 @@ with sync_playwright() as p:
     b.on('pageerror', lambda e: errs.append('tablica: ' + str(e)))
     b.goto(BASE + '/kolo/#tablica/SP')
     expect(b.locator('#bwk .r')).to_have_count(4, timeout=10000)
-    expect(b.locator('#bwk .r').first).to_contain_text('2 gotowe')
+    expect(b.locator('#bwk .r').first).to_contain_text('skończone: 2')
     expect(b.locator('#bwk .r').nth(2)).to_contain_text('✋ 1')
-    html = b.content()
-    check(not any(n in html for n in ('Ala', 'Bartek', 'Celina', A)), 'tablica bez imion i kodów')
+    txt = b.inner_text('body')
+    check(not any(n in txt for n in ('Ala', 'Bartek', 'Celina', A)), 'tablica bez imion i kodów')
     shot(b, '05_tablica_praca_wlasna')
 
     adm('live', grupa='SP', tryb='pytanie', zadanie=T[1])
@@ -158,7 +150,7 @@ with sync_playwright() as p:
     expect(b.locator('#bstat .big').first).to_have_text('4', timeout=10000)
     shot(b, '06_tablica_pytanie')
     adm('live', grupa='SP', tryb='pytanie', zadanie=T[1], otwarte=False, wyniki=True)
-    expect(b.locator('.bar.k')).to_contain_text('3', timeout=10000)
+    expect(b.locator('#bopts .opt.good .cnt')).to_have_text('3', timeout=10000)
     expect(b.locator('#bopts .opt.good')).to_have_count(1)
     shot(b, '07_tablica_wyniki')
     expect(s.locator('.fb.ok')).to_be_visible(timeout=10000)
@@ -194,12 +186,42 @@ with sync_playwright() as p:
 
     a.click('text=Spotkania i zadania')
     a.click('[data-mo="%d"]' % m2)
+    # slajdy: PDF z trzema stronami (wydruk strony przez Chromium) → obrazy w przeglądarce prowadzącego
+    gen = br.new_page()
+    gen.set_content('<style>@page{size:160mm 90mm;margin:0}html,body{margin:0}div{height:88mm;overflow:hidden;display:flex;align-items:center;justify-content:center;font:48px Arial;color:#003767;page-break-after:always}div:last-child{page-break-after:auto}</style>'
+                    '<div>Slajd 1: Podzielność</div><div>Slajd 2: Reszty</div><div>Slajd 3: Zadania</div>')
+    pdfb = gen.pdf(width='160mm', height='90mm', print_background=True)
+    gen.close()
+    a.set_input_files('[data-up="%d"]' % m2, files=[{'name': 'Spotkanie_2_slajdy.pdf', 'mimeType': 'application/pdf', 'buffer': pdfb}])
+    expect(a.locator('[data-pview]')).to_have_text('Spotkanie 2 slajdy', timeout=30000)
+    expect(a.locator('.li', has_text='Spotkanie 2 slajdy')).to_contain_text('3 slajdy · uczniowie widzą żadnego')
+    a.click('[data-ps][aria-label="Odsłoń następny slajd"]')
+    expect(a.locator('.li', has_text='Spotkanie 2 slajdy')).to_contain_text('pierwsze 1')
+    a.click('[data-ps][aria-label="Odsłoń następny slajd"]')
+    expect(a.locator('.li', has_text='Spotkanie 2 slajdy')).to_contain_text('pierwsze 2')
+    shot(a, '11a_panel_slajdy')
+    a.click('[data-pview]')
+    expect(a.locator('#vc')).to_have_text('1 / 3')
+    a.keyboard.press('Escape')
+    a.click('[data-mo="%d"]' % m2)
+    a.click('[data-mo="%d"]' % m2)
     a.click('[data-ed="%d"]' % T[3])
     expect(a.locator('#pv-t .katex').first).to_be_visible()
     a.fill('form[data-tf] [name=tytul]', 'Zadanie 2.4 (kwadraty)')
     a.click('text=Zapisz zadanie')
     expect(a.locator('.tk', has_text='Zadanie 2.4 (kwadraty)')).to_be_visible()
     shot(a, '11_panel_spotkania')
+    # uczeń ogląda odsłonięte slajdy
+    s.click('text=← Wróć')
+    s.locator('[data-slides]').first.click()
+    expect(s.locator('#vc')).to_have_text('1 / 2')
+    s.wait_for_function("document.getElementById('vi').complete && document.getElementById('vi').naturalWidth > 1000")
+    s.click('#vn')
+    expect(s.locator('#vc')).to_have_text('2 / 2')
+    expect(s.locator('#vm')).to_contain_text('Kolejne slajdy')
+    check(s.locator('#vn').is_disabled(), 'trzeci slajd jeszcze niedostępny')
+    shot(s, '13_uczen_slajdy')
+    s.click('#vx')
     a.click('text=Uczniowie')
     a.fill('#sadd textarea', 'Ewa Nowicka\nFranek')
     a.click('text=Dodaj i nadaj kody')

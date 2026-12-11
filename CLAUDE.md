@@ -21,6 +21,7 @@ Rodzina narzędzi dla grup i do nauki pod `https://mstyborski.github.io/quoz/` (
 | `pytania/` | Q Pytania (pytania z sali) | `supabase/functions/qpytania` (arkusz `pytania/apps_script.gs`: Sterowanie, raport) |
 | `test/` | Q Test (sprawdzian na telefonie) | `test/apps_script.gs` |
 | `matura/` | Q Matura (kurs maturalny z matematyki) | `matura/apps_script.gs` |
+| `kolo/` | Q Koło (kółko olimpijskie: slajdy i zadania spotkań, tablica, panel; opis `docs/Q_KOLO.md`) | `supabase/functions/qkolo` (bez arkusza) |
 | `profil/` | profil i skórki użytkownika | – |
 | `strona-qmatura/` | strona sprzedażowa Q Matury (wersja robocza, samodzielna; strona główna celowo krótka, szczegóły w `jak-to-dziala.html` (przy każdej funkcji jedno zdanie i obraz, reszta rozwijana); ustawienia w `konfiguracja.js`, sześć skórek z podglądem `?skora=…`, nagrania z aplikacji w `animacje/`, `noindex`; `regulamin.html` i `prywatnosc.html` to projekty do opinii prawnej: dane sprzedawcy w polach `.uzup.pole`, uwagi dla prawnika w sekcji `.prawnik`, ukrytej po wyłączeniu trybu roboczego) | – |
 
@@ -35,6 +36,7 @@ Architektura, kontrakt API, model bezpieczeństwa i plan migracji: `docs/ARCHITE
 - Motto Q Matury (decyzja właściciela, 2026-12-07): **„Nie zadania, a wyzwania!”**. To świadomy wyjątek od zasady unikania sloganów. Widnieje na ekranie logowania, w karcie powitalnej na Starcie, w „Jak to działa” i na kafelku strony głównej QUOZ.
 - Quiz ABCD w Q Maturze jest celowo oddzielony od pomiaru i raportu nauczyciela. Ankieta uczniów jest schowana w Ustawieniach, aplikacja nigdy o nią nie prosi.
 - Q Fiszki: dostęp tylko dla osób dopuszczonych przez właściciela.
+- Q Koło (od 2026-12-11): kółko olimpijskie z matematyki („Zdolni z Pomorza”, grupy SP i SPP). Uczeń loguje się kodem, widzi slajdy jako obrazy (bez pliku do pobrania) i zadania; prowadzący odsłania spotkania, slajdy i zadania stopniowo, rozwiązania włącza ręcznie, tablica pokazuje tylko liczby, panel imiona. Konta wygasają z końcem programu, dane uczniów serwer usuwa po 30 dniach (decyzje właściciela, 2026-12-11). Panel na PIN właściciela. Zadania z LaTeX-a: `kolo/narzedzia/tex2kolo.py`. Testy: `bash tests/supabase/uruchom.sh qkolo`.
 - Plany: własna domena, instalowanie modułów jako aplikacji na telefonie (Q Matura ma już manifest i ikony), profil i skórki wspólne dla całego QUOZ.
 
 ## Zasady stałe
