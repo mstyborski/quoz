@@ -122,6 +122,16 @@ body.emb footer{display:none}
 .kdots{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px} .kdot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--mut);font:inherit;font-size:.9em;cursor:pointer}
 .kdot.done{border-color:var(--acc);color:var(--acc)} .kdot.on{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700}
 .kbt .btn:not(.sec),#kg .chip.on{color:var(--card)} #kc .katex-html{white-space:nowrap}
+/* reszty z dzielenia */
+.rzt{display:grid;gap:5px;align-items:center;margin-top:6px}
+.rzh{text-align:center;font-weight:700;font-size:1.05em;padding:2px 0}
+.rzk{text-align:center;color:var(--mut);font-size:.8em;font-variant-numeric:tabular-nums}
+.rzc{min-height:40px;border-radius:10px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--ink);font:inherit;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+.rzc.on{background:var(--c);color:var(--card);font-weight:700}
+.rzcase{border-left:4px solid var(--c);padding:4px 0 4px 12px;margin:10px 0}
+.rzlab{font-weight:700;color:var(--c)} .rzm{overflow-x:auto}
+.rzchk{margin-top:10px} .rzchk summary{cursor:pointer;color:var(--acc);font-weight:700;min-height:32px}
+.rztab{overflow-x:auto} .rztab table{border-collapse:collapse;font-variant-numeric:tabular-nums} .rztab th,.rztab td{border:1px solid var(--line);padding:4px 8px;text-align:center} .rztab th{text-align:left;font-weight:600;white-space:nowrap;background:var(--acc2)}
 </style></head>
 <body>
 <header id="tabs"></header>
@@ -137,7 +147,7 @@ const M=document.getElementById('M');
 // kategorie i nazwy jak w zakładce „Animacje” aplikacji (matura/index.html, POMG i POM)
 const GROUPS=[['Funkcje',[['kartezjusz','Układ współrzędnych'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['viete','Wzory Viète’a'],['wektor','Przesunięcie wykresu o wektor'],['kratkah','Funkcja homograficzna w kratce'],['kratkaw','Funkcja wykładnicza i logarytmiczna w kratce']]],
  ['Trygonometria',[['tryg','Funkcje trygonometryczne na okręgu'],['kratka','Wykresy trygonometryczne w kratce'],['redukcyjne','Wzory redukcyjne'],['sinusy','Twierdzenie sinusów'],['kosinusy','Twierdzenie cosinusów']]],
- ['Liczby i wielomiany',[['przedzialy','Przedziały na osi liczbowej'],['newton','Dwumian Newtona'],['horner','Schemat Hornera'],['bezout','Twierdzenie Bézouta']]],
+ ['Liczby i wielomiany',[['przedzialy','Przedziały na osi liczbowej'],['reszty','Reszty z dzielenia i przypadki'],['newton','Dwumian Newtona'],['horner','Schemat Hornera'],['bezout','Twierdzenie Bézouta']]],
  ['Ciągi i pochodne',[['ciagi','Ciąg arytmetyczny i geometryczny'],['granica','Granica funkcji'],['pochodna','Pochodna']]],
  ['Geometria',[['okrag','Równanie okręgu'],['okregi','Położenie dwóch okręgów'],['symetrie','Symetria osiowa i środkowa'],['bryly','Bryły: objętości i pola'],['przekroje','Z bryły na płaszczyznę'],['cavalieri','Zasada Cavalieriego']]],
  ['Prawdopodobieństwo',[['pascal','Trójkąt Pascala'],['kombi','Schematy kombinatoryczne'],['prawd','Prawdopodobieństwo klasyczne'],['calk','Prawdopodobieństwo całkowite'],['bernoulli','Schemat Bernoulliego'],['oczek','Wartość oczekiwana'],['srednie','Średnie']]],
@@ -1372,8 +1382,87 @@ function tBuffon(m){if(m==='igla'||m==='mc')BF.m=m;const S=BF,ig=S.m==='igla';on
  if(ig)bindCtl(M,S,()=>{stop();st.n=st.k=0;st.pts=[];st.hist=[];redraw();info()});
  onTheme=()=>{if(document.getElementById('cv')===cv)redraw()};redraw();info()}
 
+// =================== RESZTY Z DZIELENIA I PRZYPADKI ===================
+// Podział liczb na klasy reszt (2k, 2k + 1; 3k, 3k + 1, 3k + 2) i dowody „przez przypadki”.
+const RZC=['var(--acc)','var(--lv3)','var(--lv4)','var(--ok)','var(--mut)'];
+const RZ={d:2,mode:'n',sel:17,ex:'np1',show:1};
+// przykłady: d – na ile klas dzielimy, m – przez co dzielimy wynik w tabeli, odd – tylko liczby nieparzyste
+const RZX=[
+ {id:'np1',b:'n(n + 1) parzysta',d:2,m:2,f:n=>n*(n+1),fx:'n(n+1)',
+  t:'Iloczyn dwóch kolejnych liczb naturalnych \\(n(n+1)\\) jest liczbą parzystą.',
+  why:'Chodzi o parzystość, więc rozważamy osobno liczby parzyste i nieparzyste.',
+  cs:[['n=2k','n(n+1)=2k\\,(2k+1)','Czynnik \\(2k\\) jest parzysty, więc cały iloczyn jest parzysty.'],
+      ['n=2k+1','\\begin{aligned}n(n+1)&=(2k+1)(2k+2)\\\\&=2\\,(2k+1)(k+1)\\end{aligned}','Tym razem parzysty jest drugi czynnik, \\(2k+2=2(k+1)\\).']],
+  end:'Innych przypadków nie ma, bo każda liczba naturalna jest parzysta albo nieparzysta. Zatem \\(n(n+1)\\) jest parzysta dla każdego \\(n\\).'},
+ {id:'kw3',b:'n² i reszty z dzielenia przez 3',d:3,m:3,f:n=>n*n,fx:'n^2',
+  t:'Kwadrat liczby naturalnej przy dzieleniu przez \\(3\\) daje resztę \\(0\\) albo \\(1\\), nigdy \\(2\\).',
+  why:'Pytamy o resztę z dzielenia przez 3, więc dzielimy liczby na trzy klasy: \\(3k\\), \\(3k+1\\), \\(3k+2\\).',
+  cs:[['n=3k','n^2=9k^2=3\\cdot 3k^2','Reszta jest równa \\(0\\).'],
+      ['n=3k+1','\\begin{aligned}n^2&=9k^2+6k+1\\\\&=3\\,(3k^2+2k)+1\\end{aligned}','Reszta jest równa \\(1\\).'],
+      ['n=3k+2','\\begin{aligned}n^2&=9k^2+12k+4\\\\&=3\\,(3k^2+4k+1)+1\\end{aligned}','Reszta znów jest równa \\(1\\).']],
+  end:'W żadnej klasie nie wychodzi reszta \\(2\\). Stąd na przykład liczba \\(2027=3\\cdot 675+2\\) nie jest kwadratem żadnej liczby naturalnej.'},
+ {id:'n3',b:'n³ − n podzielna przez 3',d:3,m:3,f:n=>n**3-n,fx:'n^3-n',
+  t:'Dla każdej liczby naturalnej \\(n\\) liczba \\(n^3-n\\) jest podzielna przez \\(3\\).',
+  why:'Najpierw rozkładamy wyrażenie na czynniki: \\(n^3-n=n(n^2-1)=(n-1)\\,n\\,(n+1)\\). Potem sprawdzamy trzy klasy reszt z dzielenia przez 3.',
+  cs:[['n=3k','\\begin{aligned}&(n-1)\\,n\\,(n+1)\\\\&=(3k-1)\\cdot 3k\\cdot(3k+1)\\end{aligned}','Czynnik \\(n=3k\\) dzieli się przez \\(3\\).'],
+      ['n=3k+1','\\begin{aligned}&(n-1)\\,n\\,(n+1)\\\\&=3k\\cdot(3k+1)(3k+2)\\end{aligned}','Czynnik \\(n-1=3k\\) dzieli się przez \\(3\\).'],
+      ['n=3k+2','\\begin{aligned}&(n-1)\\,n\\,(n+1)\\\\&=(3k+1)(3k+2)\\cdot 3\\,(k+1)\\end{aligned}','Czynnik \\(n+1=3(k+1)\\) dzieli się przez \\(3\\).']],
+  end:'W każdej klasie jeden z trzech czynników dzieli się przez \\(3\\), więc cały iloczyn też. Krócej: wśród trzech kolejnych liczb całkowitych zawsze jest wielokrotność trójki. To jedno zdanie streszcza ten sam podział na trzy przypadki.'},
+ {id:'kw4',b:'n² i reszty z dzielenia przez 4',d:2,m:4,f:n=>n*n,fx:'n^2',
+  t:'Kwadrat liczby całkowitej przy dzieleniu przez \\(4\\) daje resztę \\(0\\) albo \\(1\\).',
+  why:'Choć dzielimy przez 4, wystarczą dwa przypadki: liczba parzysta i nieparzysta. Klas nie musi być tyle, ile wynosi dzielnik.',
+  cs:[['n=2k','n^2=4k^2','Reszta jest równa \\(0\\).'],
+      ['n=2k+1','\\begin{aligned}n^2&=4k^2+4k+1\\\\&=4\\,(k^2+k)+1\\end{aligned}','Reszta jest równa \\(1\\).']],
+  end:'Kwadrat liczby parzystej dzieli się przez \\(4\\), a kwadrat liczby nieparzystej daje resztę \\(1\\). Dlatego na przykład liczba \\(4m+3\\) nigdy nie jest kwadratem.'},
+ {id:'mat',b:'Matura PP, maj 2025',d:2,m:4,odd:1,f:n=>3*n*n+2*n+7,fx:'3n^2+2n+7',
+  t:'<b>Matura PP, maj 2025, zadanie 5.</b> Wykaż, że dla każdej nieparzystej liczby naturalnej \\(n\\) liczba \\(3n^2+2n+7\\) jest podzielna przez \\(4\\).',
+  why:'Treść mówi tylko o liczbach nieparzystych, więc jest jeden przypadek: \\(n=2k+1\\), gdzie \\(k\\) jest liczbą naturalną (dla \\(n=1\\) mamy \\(k=0\\)).',
+  cs:[['n=2k+1','\\begin{aligned}3n^2&+2n+7\\\\&=3\\,(4k^2+4k+1)+2\\,(2k+1)+7\\\\&=12k^2+16k+12\\\\&=4\\,(3k^2+4k+3)\\end{aligned}','Liczba \\(3k^2+4k+3\\) jest całkowita.']],
+  end:'Zatem \\(3n^2+2n+7\\) jest podzielna przez \\(4\\) dla każdej nieparzystej liczby naturalnej \\(n\\), co kończy dowód. Gdyby treść mówiła o każdej liczbie naturalnej, trzeba by osobno sprawdzić \\(n=2k\\); wtedy wychodzi \\(12k^2+4k+7\\), liczba nieparzysta, więc dla liczb parzystych teza nie zachodzi.'}];
+function tReszty(){const S=RZ;
+ M.innerHTML=`<div class="card"><h1>Reszty z dzielenia i przypadki</h1><p style="margin:4px 0">Każdą liczbę naturalną da się podzielić przez \\(2\\) z resztą \\(0\\) albo \\(1\\), a przez \\(3\\) z resztą \\(0\\), \\(1\\) albo \\(2\\). Reszta wskazuje <b>klasę</b>, do której liczba należy. Klasy nie mają wspólnych elementów, a razem tworzą cały zbiór \\(\\mathbb{N}\\). Dlatego twierdzenie „dla każdej liczby naturalnej” można udowodnić osobno w każdej klasie. Taki dowód nazywamy <b>dowodem przez przypadki</b>.</p></div>
+ <div class="lay"><div class="card"><div class="chips" id="rzd" style="align-items:center">Dzielimy przez: ${[2,3,4,5].map(d=>`<button class="chip" data-d="${d}">${d}</button>`).join('')}</div><div class="chips" id="rzm"></div><div id="rzg"></div></div>
+ <div class="card"><div id="rzi"></div><ul class="props"><li><b>Każda liczba trafia do jakiejś klasy.</b> Dzieląc \\(n\\) przez \\(d\\), dostajemy \\(n=d\\cdot k+r\\), gdzie reszta \\(r\\) jest jedną z liczb \\(0, 1, \\ldots, d-1\\).</li><li><b>Do dokładnie jednej.</b> Iloraz \\(k\\) i reszta \\(r\\) są wyznaczone jednoznacznie, więc liczba nie może leżeć w dwóch kolumnach naraz.</li><li><b>Zakres \\(k\\).</b> W szkole \\(0\\in\\mathbb{N}\\), więc dla liczb naturalnych piszemy \\(n=2k\\) albo \\(n=2k+1\\), gdzie \\(k\\in\\mathbb{N}\\). Dla liczb naturalnych dodatnich wygodny jest zapis \\(2n-1\\), \\(2n\\) z \\(n\\ge 1\\). Dla liczb całkowitych \\(k\\in\\mathbb{Z}\\).</li></ul></div></div>
+ <div class="card"><h2>Dowód przez przypadki</h2><div class="chips" id="rzx">${RZX.map(e=>`<button class="chip" data-x="${e.id}">${e.b}</button>`).join('')}</div><div id="rzp"></div></div>
+ <div class="card"><h2>Jak wybrać przypadki</h2><ul class="props">
+  <li><b>Patrz na dzielnik z tezy.</b> Gdy teza mówi o podzielności przez \\(2\\), dzielimy na parzyste i nieparzyste; gdy przez \\(3\\) – na trzy klasy \\(3k\\), \\(3k+1\\), \\(3k+2\\).</li>
+  <li><b>Czasem wystarczy mniej klas.</b> Przy dzieleniu kwadratu przez \\(4\\) wystarczą dwie: liczby parzyste i nieparzyste.</li>
+  <li><b>Zamiast \\(3k+2\\) można pisać \\(3k-1\\).</b> To ta sama klasa: \\(3k+2=3(k+1)-1\\). Wtedy dwa przypadki liczy się naraz: \\((3k\\pm 1)^2=9k^2\\pm 6k+1=3(3k^2\\pm 2k)+1\\).</li>
+  <li><b>Gdy treść już wybiera klasę</b> („dla każdej nieparzystej \\(n\\)”, „liczba, która przy dzieleniu przez \\(5\\) daje resztę \\(1\\)”), przypadek jest jeden: od razu piszemy \\(n=2k+1\\) albo \\(a=5k+1\\).</li>
+  <li><b>Najpierw rozłóż na czynniki.</b> Iloczyn kolejnych liczb, jak \\(n(n+1)\\) czy \\((n-1)n(n+1)\\), często rozstrzyga sprawę bez długich rachunków.</li>
+  <li><b>Sprawdzenie kilku liczb to jeszcze nie dowód.</b> Tabela poniżej pomaga zgadnąć wynik, ale dowód musi objąć wszystkie liczby, czyli każdą klasę.</li></ul></div>`;
+ function grid(){const d=S.d,pl=d===2&&S.mode==='p',neg=S.mode==='z';
+  // od jedynki: kolumny 2n − 1 i 2n, wiersze n = 1, 2, …; w pozostałych trybach kolumny d·k + r
+  const rows=Math.max(5,Math.ceil(24/d)),k0=neg?-2:pl?1:0,head=pl?['2n-1','2n']:[...Array(d)].map((_,r)=>r?`${d}k+${r}`:`${d}k`);
+  const val=(k,r)=>pl?2*k-1+r:d*k+r;let h=`<div class="rzt" style="grid-template-columns:auto repeat(${d},minmax(0,1fr))"><div class="rzk">${pl?'n':'k'}</div>${head.map((x,r)=>`<div class="rzh" style="color:${RZC[r]}">${KX(x)}</div>`).join('')}`;
+  for(let k=k0;k<k0+rows;k++){h+=`<div class="rzk">${F(k)}</div>`;for(let r=0;r<d;r++){const v=val(k,r);h+=`<button class="rzc${v===S.sel?' on':''}" data-v="${v}" style="--c:${RZC[r]}">${F(v)}</button>`}}
+  h+=`<div class="rzk"></div>${head.map(()=>'<div class="rzk">⋮</div>').join('')}</div>`;
+  document.getElementById('rzg').innerHTML=h;
+  document.getElementById('rzm').innerHTML=[['n','ℕ, od zera'],...(d===2?[['p','ℕ bez zera: 2n − 1, 2n']]:[]),['z','ℤ, także ujemne']].map(([m,t])=>`<button class="chip${S.mode===m?' on':''}" data-m="${m}" aria-pressed="${S.mode===m}">${t}</button>`).join('');
+  document.querySelectorAll('#rzd [data-d]').forEach(b=>{const on=+b.dataset.d===d;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  document.querySelectorAll('#rzm [data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;if(S.mode!=='z'&&S.sel<(S.mode==='p'?1:0))S.sel=7;grid()});
+  document.querySelectorAll('#rzg [data-v]').forEach(b=>b.onclick=()=>{S.sel=+b.dataset.v;grid()});info()}
+ function info(){const d=S.d,v=S.sel,pl=d===2&&S.mode==='p',r=((v%d)+d)%d,k=(v-r)/d,c=RZC[r];let s;
+  if(pl){const n=(v+r)/2;s=r?`${F(v)}=2\\cdot ${n}-1`:`${F(v)}=2\\cdot ${n}`;
+   s=`<div class="fx" style="color:${c}">${KX(s)}</div><div class="note" style="border-left-color:${c}">Liczba ${F(v)} jest ${r?'nieparzysta':'parzysta'}, więc leży w kolumnie ${KX(r?'2n-1':'2n')} dla ${KX('n='+n)}.</div>`}
+  else{const kk=k<0?`(${F(k)})`:F(k),eq=`${F(v)}=${d}\\cdot ${kk}${r?'+'+r:''}`,alt=r===d-1&&d>2?`, albo krócej ${KX(`${F(v)}=${d}\\cdot ${k+1<0?'('+F(k+1)+')':F(k+1)}-1`)}`:'';
+   s=`<div class="fx" style="color:${c}">${KX(eq)}</div><div class="note" style="border-left-color:${c}">Reszta z dzielenia ${F(v)} przez ${d} jest równa <b>${r}</b>, więc liczba leży w kolumnie ${KX(r?`${d}k+${r}`:`${d}k`)} dla ${KX('k='+F(k))}${alt}.${v<0?' Reszta jest zawsze nieujemna i mniejsza od dzielnika, dlatego iloraz liczby ujemnej jest mniejszy, niż podpowiada intuicja.':''}${d===2?` Liczba ${F(v)} jest ${r?'nieparzysta':'parzysta'}.`:''}</div>`}
+  document.getElementById('rzi').innerHTML=`<p class="mut" style="margin:0 0 4px">Dotknij liczby w tabeli. Każda kolumna to jedna klasa reszt.</p>${s}`}
+ function proof(){const e=RZX.find(x=>x.id===S.ex),n=CALM()?e.cs.length:Math.min(S.show,e.cs.length);
+  document.querySelectorAll('#rzx [data-x]').forEach(b=>{const on=b.dataset.x===S.ex;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const ns=[...Array(12)].map((_,i)=>e.odd?2*i+1:i).slice(0,e.odd?8:12);
+  let h=`<p style="margin:8px 0 4px">${e.t}</p><div class="note">${e.why}</div>`;
+  e.cs.slice(0,n).forEach(([a,b,w],i)=>{const r=e.odd?1:i;h+=`<div class="rzcase" style="--c:${RZC[r]}"><div class="rzlab">${e.cs.length>1?`Przypadek ${i+1}: `:''}${KX(a)}</div><div class="rzm">${KX(b,true)}</div><div>${w}</div></div>`});
+  h+=n<e.cs.length?`<div class="kbt"><button class="btn" id="rznx">Następny przypadek</button><button class="btn sec" id="rzall">Pokaż wszystkie</button></div>`:`<div class="okm">${e.end}</div>`;
+  h+=`<details class="rzchk"><summary>Sprawdź na kilku liczbach</summary><div class="rztab"><table><tr><th>${KX('n')}</th>${ns.map(v=>`<td style="color:${RZC[v%e.d]};font-weight:700">${v}</td>`).join('')}</tr><tr><th>${KX(e.fx)}</th>${ns.map(v=>`<td>${e.f(v)}</td>`).join('')}</tr><tr><th>reszta z dzielenia przez ${e.m}</th>${ns.map(v=>`<td><b>${e.f(v)%e.m}</b></td>`).join('')}</tr></table></div><p class="mut" style="margin:4px 0 0">Kolor liczby \\(n\\) to jej klasa z tabeli powyżej. Kilka przykładów podsuwa hipotezę, ale dowodem jest dopiero rachunek dla każdej klasy.</p></details>`;
+  document.getElementById('rzp').innerHTML=h;
+  const nx=document.getElementById('rznx');if(nx){nx.onclick=()=>{S.show++;proof()};document.getElementById('rzall').onclick=()=>{S.show=9;proof()}}}
+ document.querySelectorAll('#rzd [data-d]').forEach(b=>b.onclick=()=>{S.d=+b.dataset.d;if(S.mode==='p'&&S.d!==2)S.mode='n';grid()});
+ document.querySelectorAll('#rzx [data-x]').forEach(b=>b.onclick=()=>{S.ex=b.dataset.x;S.show=1;proof()});
+ grid();proof()}
+
 // ---------- nawigacja ----------
-const VIEWS={kratka:()=>tKratka('sin'),kratkah:()=>tKratka('h1'),kratkaw:()=>tKratka('e2'),viete:tViete,prawd:tPrawd,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,przekroje:tPrzekroje,cavalieri:tCavalieri,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi,fraktale:tFraktale,buffon:tBuffon};
+const VIEWS={kratka:()=>tKratka('sin'),kratkah:()=>tKratka('h1'),kratkaw:()=>tKratka('e2'),viete:tViete,prawd:tPrawd,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,reszty:tReszty,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,przekroje:tPrzekroje,cavalieri:tCavalieri,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi,fraktale:tFraktale,buffon:tBuffon};
 // skróty z ciekawostek: otwierają narzędzie od razu we właściwym trybie
 const ALIAS={cantor:['fraktale','cantor'],koch:['fraktale','koch'],sierpinski:['fraktale','sier'],igla:['buffon','igla'],montecarlo:['buffon','mc']};
 function route(){clearT();onTheme=null;let k=(location.hash||'#pascal').slice(1),md;if(ALIAS[k])[k,md]=ALIAS[k];const v=VIEWS[k]?k:'pascal';
