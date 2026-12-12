@@ -174,7 +174,7 @@ var API = (window.QUOZ_API && QUOZ_API.kolo) || '/exec';
 var PAGE = location.origin + location.pathname.replace(/index\.html$/, '');
 var $ = function (id) { return document.getElementById(id); };
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-var STU = ['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'slajdy'];
+var STU = ['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'rozw', 'slajdy'];
 function post(o) {
   if (U.pv && STU.indexOf(o.type) >= 0) return pvPost(o);
   return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) })
