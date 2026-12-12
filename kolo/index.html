@@ -396,10 +396,10 @@ function stuRender() {
       var on = U.open[m.id] !== undefined ? U.open[m.id] : m.id === L.spotkanie || m === d.meetings[d.meetings.length - 1];
       var done = m.tasks.filter(function (t) { return me(t.id).done; }).length;
       h += '<div class="card"><div class="mt" data-tog="' + m.id + '"><span class="nr">' + m.nr + '</span><div style="flex:1"><b>' + esc(m.temat || 'Spotkanie ' + m.nr) + '</b>' +
-        '<div class="small muted">' + (m.dzien ? fmtDay(m.dzien) + ' · ' : '') + pl(m.tasks.length, 'zadanie', 'zadania', 'zadań') + (m.tasks.length ? ', zrobione: ' + done : '') + (m.slides.length ? ' · slajdy: ' + m.slides.length : '') + '</div></div><span>' + (on ? '▴' : '▾') + '</span></div>';
+        '<div class="small muted">' + (m.dzien ? fmtDay(m.dzien) + ' · ' : '') + pl(m.tasks.length, 'zadanie', 'zadania', 'zadań') + (m.tasks.length ? ', zrobione: ' + done : '') + (m.slides.length ? ' · pliki: ' + m.slides.length : '') + '</div></div><span>' + (on ? '▴' : '▾') + '</span></div>';
       if (on) {
         if (m.opis) h += '<div class="tex small" style="font-size:16px">' + md(m.opis, true) + '</div>';
-        m.slides.forEach(function (f) { h += '<div class="li"><span class="nr" style="background:var(--red);width:28px;height:28px;font-size:13px">▶</span><div class="x"><a href="#" data-slides="' + f.id + '">' + esc(f.nazwa) + '</a> <span class="small muted">' + (f.n < f.z ? f.n + ' z ' + pl(f.z, 'slajdu', 'slajdów', 'slajdów') : pl(f.n, 'slajd', 'slajdy', 'slajdów')) + '</span></div></div>'; });
+        m.slides.forEach(function (f) { h += '<div class="li"><span class="nr" style="background:var(--red);width:28px;height:28px;font-size:13px">▶</span><div class="x"><a href="#" data-slides="' + f.id + '">' + esc(f.nazwa) + '</a> <span class="small muted">' + (f.n < f.z ? f.n + ' z ' + pl(f.z, 'strony', 'stron', 'stron') : pl(f.n, 'strona', 'strony', 'stron')) + '</span></div></div>'; });
         m.tasks.forEach(function (t, i) {
           var p = me(t.id);
           h += '<div class="li"><span class="lv" title="Poziom ' + LVN[t.poziom] + '">' + LV[t.poziom] + '</span><div class="x"><a href="#" data-view="' + t.id + '">' + esc(t.tytul || 'Zadanie ' + (i + 1)) + '</a></div>' +
@@ -440,7 +440,7 @@ function viewer(req, title) {
     img.oncontextmenu = function (e) { e.preventDefault(); };
     function show() {
       img.src = slideUrl(V.i); $('vc').textContent = V.i + ' / ' + V.n;
-      $('vm').textContent = V.n < V.z ? 'Kolejne slajdy pojawią się, gdy prowadzący je odsłoni.' : '';
+      $('vm').textContent = V.n < V.z ? 'Kolejne strony pojawią się, gdy prowadzący je odsłoni.' : '';
       $('vp').disabled = V.i <= 1; $('vn').disabled = V.i >= V.n;
       if (V.i < V.n) { var pre = new Image(); pre.src = slideUrl(V.i + 1); }
     }
@@ -761,7 +761,7 @@ function meetingBody(m) {
   h += '<details class="sec"><summary>Dane i opis spotkania</summary><form data-mf="' + m.id + '" class="grid2" style="margin-top:10px;align-items:end"><div><label class="f">Numer</label><input class="inp" name="nr" type="number" value="' + m.nr + '"></div><div><label class="f">Data</label><input class="inp" name="dzien" type="date" value="' + esc(m.dzien) + '"></div>' +
     '<div style="grid-column:1/-1"><label class="f">Temat</label><input class="inp" name="temat" value="' + esc(m.temat) + '"></div><div style="grid-column:1/-1"><label class="f">Opis dla uczniów (markdown, LaTeX; każda linia osobno)</label><textarea class="inp" name="opis" style="min-height:120px">' + esc(m.opis) + '</textarea></div>' +
     '<div class="row" style="grid-column:1/-1"><button class="btn sm">Zapisz spotkanie</button><span style="flex:1"></span><button class="btn sm ghost danger" type="button" data-mdel="' + m.id + '">Usuń spotkanie</button></div></form></details>';
-  h += '<details class="sec"' + (m.slides.length ? ' open' : '') + '><summary>Slajdy <span class="small muted">(' + m.slides.length + ')</span></summary><p class="small muted" style="margin:4px 0">Wgraj PDF prezentacji: przeglądarka zamieni każdą stronę na obraz. Uczniowie widzą tylko odsłonięte slajdy, bez pliku do pobrania.</p>';
+  h += '<details class="sec"' + (m.slides.length ? ' open' : '') + '><summary>Slajdy i pliki PDF <span class="small muted">(' + m.slides.length + ')</span></summary><p class="small muted" style="margin:4px 0">Wgraj dowolny PDF: slajdy, test wejścia, egzamin wstępny, rozwiązania. Przeglądarka zamieni każdą stronę na obraz. Uczniowie widzą tylko odsłonięte strony, bez pliku do pobrania.</p>';
   m.slides.forEach(function (f) { h += slideRow(f); });
   h += '<div class="row" style="margin-top:8px"><input type="file" accept="application/pdf,.pdf" data-up="' + m.id + '"><span class="small muted" id="upst-' + m.id + '"></span></div></details>';
   h += '<details class="sec" open><summary>Zadania <span class="small muted">(' + ts.length + ')</span></summary>';
@@ -804,7 +804,11 @@ function bindMeetings() {
   document.querySelectorAll('[data-mdel]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć spotkanie?', tekst: 'Znikną jego zadania, materiały i odpowiedzi uczniów do tych zadań.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delMeeting', { id: +b.dataset.mdel }), 'Spotkanie usunięte.'); }); }; });
   bindSlides();
   document.querySelectorAll('[data-up]').forEach(function (inp) {
-    inp.onchange = function () { var f = inp.files[0]; if (f) uploadPdf(f, +inp.dataset.up, $('upst-' + inp.dataset.up)); };
+    inp.onchange = function () {
+      var f = inp.files[0]; if (!f) return;
+      QOkno.wpisz({ tytul: 'Nazwa pliku dla uczniów', tekst: 'Np. „Slajdy”, „Test wejścia”, „Egzamin wstępny – rozwiązania”.', wartosc: f.name.replace(/\.pdf$/i, '').replace(/_/g, ' '), ok: 'Wgraj' })
+        .then(function (v) { if (v === null) { inp.value = ''; return; } uploadPdf(f, +inp.dataset.up, $('upst-' + inp.dataset.up), v.trim()); });
+    };
   });
   document.querySelectorAll('[data-hide]').forEach(function (b) { b.onclick = function () { act(adm('hide', { id: +b.dataset.hide, on: b.dataset.on === '1' }), b.dataset.on === '1' ? 'Zadanie ukryte.' : 'Zadanie odsłonięte.'); }; });
   document.querySelectorAll('[data-hideall]').forEach(function (b) { b.onclick = function () { if (b.classList.contains('on')) return; act(adm('hide', { spotkanie: +b.dataset.hideall, on: b.dataset.v === '1' }), b.dataset.v === '1' ? 'Zadania ukryte.' : 'Zadania widoczne dla uczniów.'); }; });
@@ -849,34 +853,34 @@ function bindMeetings() {
 // ----- slajdy w panelu -----
 function slideRow(f) {
   return '<div class="li" style="flex-wrap:wrap"><span class="nr" style="background:var(--red);width:28px;height:28px;font-size:13px">▶</span><div class="x"><a href="#" data-pview="' + f.id + '">' + esc(f.nazwa) + '</a>' +
-    '<div class="small muted">' + pl(f.n, 'slajd', 'slajdy', 'slajdów') + ' · uczniowie widzą ' + (f.widoczne >= f.n ? 'wszystkie' : f.widoczne ? 'pierwsze ' + f.widoczne : 'żadnego') + '</div></div>' +
-    '<div class="row" style="gap:6px"><button class="btn sm ghost" data-ps="' + f.id + '" data-v="0">Ukryj</button><button class="btn sm ghost" data-ps="' + f.id + '" data-v="' + Math.max(0, f.widoczne - 1) + '" aria-label="Jeden slajd mniej">−1</button>' +
-    '<button class="btn sm" data-ps="' + f.id + '" data-v="' + Math.min(f.n, f.widoczne + 1) + '" aria-label="Odsłoń następny slajd">+1</button><button class="btn sm ghost" data-ps="' + f.id + '" data-v="' + f.n + '">Wszystkie</button>' +
-    '<button class="btn sm ghost" data-pto="' + f.id + '" data-max="' + f.n + '">Do slajdu…</button><button class="btn sm ghost" data-pdel="' + f.id + '">Usuń</button></div></div>';
+    '<div class="small muted">' + pl(f.n, 'strona', 'strony', 'stron') + ' · uczniowie widzą ' + (f.widoczne >= f.n ? 'wszystkie' : f.widoczne ? 'pierwsze ' + f.widoczne : 'żadnej') + '</div></div>' +
+    '<div class="row" style="gap:6px"><button class="btn sm ghost" data-ps="' + f.id + '" data-v="0">Ukryj</button><button class="btn sm ghost" data-ps="' + f.id + '" data-v="' + Math.max(0, f.widoczne - 1) + '" aria-label="Jedna strona mniej">−1</button>' +
+    '<button class="btn sm" data-ps="' + f.id + '" data-v="' + Math.min(f.n, f.widoczne + 1) + '" aria-label="Odsłoń następną stronę">+1</button><button class="btn sm ghost" data-ps="' + f.id + '" data-v="' + f.n + '">Wszystkie</button>' +
+    '<button class="btn sm ghost" data-pto="' + f.id + '" data-max="' + f.n + '">Do strony…</button><button class="btn sm ghost" data-pdel="' + f.id + '">Usuń</button></div></div>';
 }
 function bindSlides() {
   document.querySelectorAll('[data-pview]').forEach(function (e) { e.onclick = function (ev) { ev.preventDefault(); viewer({ type: 'admin', pin: P.pin, op: 'prezToken', id: +e.dataset.pview }, e.textContent); }; });
   document.querySelectorAll('[data-ps]').forEach(function (b) { b.onclick = function () { act(adm('prezSet', { id: +b.dataset.ps, widoczne: +b.dataset.v })); }; });
   document.querySelectorAll('[data-pto]').forEach(function (b) {
-    b.onclick = function () { QOkno.wpisz({ tytul: 'Odsłoń slajdy', tekst: 'Do którego slajdu (1–' + b.dataset.max + ')?', wartosc: '', ok: 'Odsłoń' }).then(function (v) { if (v !== null && v.trim() !== '' && +v >= 0) act(adm('prezSet', { id: +b.dataset.pto, widoczne: +v })); }); };
+    b.onclick = function () { QOkno.wpisz({ tytul: 'Odsłoń strony', tekst: 'Do której strony (1–' + b.dataset.max + ')?', wartosc: '', ok: 'Odsłoń' }).then(function (v) { if (v !== null && v.trim() !== '' && +v >= 0) act(adm('prezSet', { id: +b.dataset.pto, widoczne: +v })); }); };
   });
   document.querySelectorAll('[data-pdel]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć slajdy?', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delPrez', { id: +b.dataset.pdel }), 'Slajdy usunięte.'); }); }; });
 }
 // PDF → obrazy slajdów w przeglądarce prowadzącego (pdf.js z vendor/, bez wykonywania skryptów z PDF-u).
-function uploadPdf(file, sid, st) {
+function uploadPdf(file, sid, st, nazwa) {
   var say = function (t) { if (st) st.textContent = t; };
   say('Wczytuję PDF…');
   import('../vendor/pdfjs/pdf.min.mjs').then(function (pdfjs) {
     pdfjs.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
     return file.arrayBuffer().then(function (buf) { return pdfjs.getDocument({ data: buf, isEvalSupported: false, enableXfa: false }).promise; });
   }).then(function (doc) {
-    if (doc.numPages > 300) throw new Error('Najwyżej 300 slajdów.');
-    return adm('prez', { spotkanie: sid, nazwa: file.name.replace(/\.pdf$/i, '').replace(/_/g, ' ') }).then(function (r) {
+    if (doc.numPages > 300) throw new Error('Najwyżej 300 stron.');
+    return adm('prez', { spotkanie: sid, nazwa: nazwa || file.name.replace(/\.pdf$/i, '').replace(/_/g, ' ') }).then(function (r) {
       if (!r.ok) throw new Error(r.error);
       var k = 0;
       function next() {
         if (++k > doc.numPages) return Promise.resolve();
-        say('Slajd ' + k + ' z ' + doc.numPages + '…');
+        say('Strona ' + k + ' z ' + doc.numPages + '…');
         return doc.getPage(k).then(function (pg) {
           var v1 = pg.getViewport({ scale: 1 }), sc = Math.min(4, 1600 / v1.width), vp = pg.getViewport({ scale: sc });
           var c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
