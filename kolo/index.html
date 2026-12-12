@@ -145,6 +145,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:1
 .mx th{font-size:13px;color:var(--muted);font-weight:700}
 .cell{display:inline-flex;align-items:center;gap:3px;min-width:44px;justify-content:center;border-radius:8px;padding:3px 6px;font-weight:700}
 .cell.ok{background:var(--okbg);color:var(--ok)}.cell.bad{background:var(--badbg);color:var(--bad)}.cell.done{background:#E8EEF6;color:var(--navy)}
+.revsel{width:auto;padding:6px 8px;font-size:14px}
 .cell.help{box-shadow:inset 0 0 0 2px #E2B04A;background:var(--waitbg);color:var(--wait)}
 .tk{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:#fff}
 .tk.cur{border-color:var(--red);box-shadow:0 0 0 2px rgba(227,27,35,.15)}
@@ -465,9 +466,11 @@ function taskCard(t, o) {
     else if (p.ok === false) h += '<div class="fb bad">Odpowiedź ' + esc(p.a) + ' nie jest poprawna.' + (closed ? '' : ' Spróbuj jeszcze raz' + (t.nw > p.h ? ' albo weź wskazówkę.' : '.')) + '</div>';
   }
   p.hints.forEach(function (w, i) { h += '<div class="hint"><small>Wskazówka ' + (i + 1) + '</small><div class="tex">' + md(w) + '</div></div>'; });
-  if (t.rozw) h += '<details class="sol"><summary>Rozwiązanie</summary><div class="tex">' + md(t.rozw) + '</div></details>';
+  var rozw = t.rozw || (U.rs && U.rs[t.id]);
+  if (rozw) h += '<details class="sol" open><summary>Rozwiązanie</summary><div class="tex">' + md(rozw) + '</div></details>';
   h += '<div class="acts">';
   if (t.nw > p.h) h += '<button class="btn ghost" data-hint="' + t.id + '">Wskazówka (' + (p.h + 1) + ' z ' + t.nw + ')</button>';
+  if (t.rz && !rozw) h += '<button class="btn ghost" data-sol="' + t.id + '">Zobacz rozwiązanie</button>';
   h += '<button class="btn ghost help' + (p.help ? ' on' : '') + '" data-help="' + t.id + '">' + (p.help ? '✋ Czekam na pomoc' : 'Potrzebuję pomocy') + '</button>';
   if (o.praca) h += '<button class="btn" data-next="' + t.id + '">' + (p.done ? 'Następne zadanie →' : t.typ === 'otwarte' ? 'Mam rozwiązanie, dalej →' : 'Gotowe, dalej →') + '</button>';
   else if (!o.live && t.typ === 'otwarte' && !p.done) h += '<button class="btn" data-next="' + t.id + '">Mam rozwiązanie</button>';
@@ -492,6 +495,13 @@ function bindTask() {
     f.onsubmit = function (e) { e.preventDefault(); var a = i.value.trim(); if (!a) return toast('Wpisz odpowiedź.', 1); i.blur(); send({ type: 'odp', task: id, a: a }, function () { delete U.drafts[id]; }); };
   });
   document.querySelectorAll('[data-hint]').forEach(function (b) { b.onclick = function () { send({ type: 'wsk', task: +b.dataset.hint }); }; });
+  document.querySelectorAll('[data-sol]').forEach(function (b) {
+    b.onclick = function () {
+      var id = +b.dataset.sol;
+      QOkno.pytaj({ tytul: 'Otworzyć rozwiązanie?', tekst: 'Prowadzący zobaczy, że rozwiązanie tego zadania zostało otwarte. Jeśli chcesz jeszcze spróbować samodzielnie, weź najpierw wskazówkę.', ok: 'Otwórz rozwiązanie' })
+        .then(function (y) { if (y) send({ type: 'rozw', task: id }, function (r) { (U.rs = U.rs || {})[id] = r.rozw; }); });
+    };
+  });
   document.querySelectorAll('[data-help]').forEach(function (b) { b.onclick = function () { var id = +b.dataset.help; send({ type: 'pomoc', task: id, on: !me(id).help }, function () { toast(me(id).help ? 'Prośba odwołana.' : 'Prowadzący widzi, że potrzebujesz pomocy.'); }); }; });
   document.querySelectorAll('[data-next]').forEach(function (b) {
     b.onclick = function () {
@@ -630,12 +640,13 @@ function tabLive() {
     h += '<div class="tk' + (cur ? ' cur' : '') + '"><div class="tt"><span class="lv">' + LV[t.poziom] + '</span><span class="x">' + (i + 1) + '. ' + esc(t.tytul || 'Zadanie') + ' <span class="small muted">' + ({ otwarte: 'otwarte', liczba: 'odp. ' + esc(t.klucz), wybor: 'ABCD, odp. ' + esc(t.klucz) }[t.typ]) + '</span></span>';
     if (!cur) h += '<button class="btn sm" data-ask="' + t.id + '">Na tablicę</button>';
     else h += L.otwarte ? '<button class="btn sm red" data-close="' + t.id + '">Zamknij i pokaż wyniki</button>' : '<button class="btn sm ghost" data-reopen="' + t.id + '">Otwórz ponownie</button>';
-    if (t.rozwiazanie) h += '<button class="btn sm ghost" data-rev="' + t.id + '" data-on="' + (t.rozw ? 0 : 1) + '">' + (t.rozw ? 'Ukryj rozwiązanie' : 'Pokaż rozwiązanie') + '</button>';
+    if (t.rozwiazanie) h += revSel(t);
     h += '</div></div>';
   });
   if (m.slides.length) h += '<h2 style="margin-top:16px;font-size:17px">Slajdy</h2>' + m.slides.map(slideRow).join('');
   h += '</div><div class="card"><div class="row"><h2 style="flex:1">Postępy uczniów</h2><span class="small muted" id="pupd"></span></div><div class="mx" id="pmx"><p class="muted">Wczytuję…</p></div>' +
-    '<p class="small muted">✓ dobrze · ✗ błędna odpowiedź · ● zrobione · 💡 liczba wskazówek · ✋ prośba o pomoc. Dotknij komórki, żeby zobaczyć odpowiedź.</p></div>';
+    '<p class="small muted">✓ dobrze · ✗ błędna odpowiedź · ● zrobione · 💡 liczba wskazówek przed rozwiązaniem · 📖 po otwarciu rozwiązania · ⌂ w domu · ✋ prośba o pomoc. Dotknij komórki, żeby zobaczyć szczegóły.</p>' +
+    '<div class="row"><button class="btn sm ghost" id="pcsv">Zestawienie postępów grupy (CSV)</button></div></div>';
   return h;
 }
 function bindLive() {
@@ -648,8 +659,19 @@ function bindLive() {
   document.querySelectorAll('[data-ask]').forEach(function (b) { b.onclick = function () { act(adm('live', { grupa: P.g, tryb: 'pytanie', zadanie: +b.dataset.ask }), 'Zadanie na tablicy.'); }; });
   document.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = function () { act(adm('live', { grupa: P.g, tryb: 'pytanie', zadanie: +b.dataset.close, otwarte: false, wyniki: true }), 'Pytanie zamknięte.'); }; });
   document.querySelectorAll('[data-reopen]').forEach(function (b) { b.onclick = function () { act(adm('live', { grupa: P.g, tryb: 'pytanie', zadanie: +b.dataset.reopen, otwarte: true })); }; });
-  document.querySelectorAll('[data-rev]').forEach(function (b) { b.onclick = function () { act(adm('reveal', { id: +b.dataset.rev, on: b.dataset.on === '1' }), b.dataset.on === '1' ? 'Rozwiązanie widoczne dla uczniów.' : 'Rozwiązanie ukryte.'); }; });
+  bindRevSel();
+  if ($('pcsv')) $('pcsv').onclick = zestawienie;
   progTick(m.id);
+}
+// rozwiązanie zadania: ukryte · na żądanie ucznia (otwarcie zapisuje się w postępach) · pokazane wszystkim (także na tablicy)
+var REVT = { '0': 'Rozwiązanie ukryte.', z: 'Uczniowie mogą otworzyć rozwiązanie; panel zapisze, kto to zrobił.', '1': 'Rozwiązanie dostępne dla wszystkich i na tablicy.' };
+function revSel(t) {
+  var v = t.rozw ? '1' : t.rz ? 'z' : '0';
+  return '<select class="inp revsel" data-revsel="' + t.id + '" title="Rozwiązanie">' + [['0', 'Rozwiązanie ukryte'], ['z', 'Rozwiązanie na żądanie'], ['1', 'Rozwiązanie dla wszystkich']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
+}
+function revOn(v) { return v === '1' ? true : v === 'z' ? 'z' : false; }
+function bindRevSel() {
+  document.querySelectorAll('[data-revsel]').forEach(function (b) { b.onchange = function () { act(adm('reveal', { id: +b.dataset.revsel, on: revOn(b.value) }), REVT[b.value]); }; });
 }
 function clearBoard() { act(adm('live', { grupa: P.g, tryb: 'brak' }), 'Tablica wyczyszczona.'); }
 function progTick(sid) {
@@ -658,6 +680,17 @@ function progTick(sid) {
     if (!$('pmx') || P.tab !== 'live') return;
     if (r.ok) { P.prog = r; drawProg(); var t = new Date(); $('pupd').textContent = 'odświeżone ' + t.toTimeString().slice(0, 8); }
     P.timer = setTimeout(function () { if (P.tab === 'live' && $('pmx')) progTick(sid); }, 5000);
+  });
+}
+function zestawienie() {
+  adm('zestawienie', { grupa: P.g }).then(function (r) {
+    if (!r.ok) { toast(r.error || 'Nie udało się pobrać zestawienia.', 1); return; }
+    var q = function (v) { v = String(v == null ? '' : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var rows = [['Uczeń', 'Spotkanie', 'Temat', 'Data', 'Zadań', 'Samodzielnie', 'Ze wskazówkami', 'Po otwarciu rozwiązania', 'Rozpoczęte, nierozwiązane', 'Rozwiązane w domu', 'Otwarte rozwiązania']];
+    r.rows.forEach(function (x) { rows.push([x.name, x.nr, x.temat, x.dzien, x.zadan, x.sam, x.wsk, x.rozw, x.nie, x.dom, x.otw]); });
+    var blob = new Blob(['\ufeff' + rows.map(function (w) { return w.map(q).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'q-kolo_postepy_' + P.g + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   });
 }
 function drawProg() {
@@ -671,14 +704,15 @@ function drawProg() {
     s.cells.forEach(function (c, i) {
       if (!c) { h += '<td><span class="muted">·</span></td>'; return; }
       if (c.done || c.ok === true) n++;
-      var cls = c.help ? 'help' : c.ok === true ? 'ok' : c.ok === false ? 'bad' : c.done ? 'done' : '', sym = c.ok === true ? '✓' : c.ok === false ? '✗' : c.done ? '●' : '…';
-      h += '<td><span class="cell ' + cls + '" data-cell="' + esc(s.name) + '|' + (i + 1) + '|' + esc(c.a || '') + '|' + c.n + '|' + c.h + '|' + (c.t || '') + '">' + sym + (c.h ? ' 💡' + c.h : '') + (c.help ? ' ✋' : '') + '</span></td>';
+      var j = c.j || {}, cls = c.help ? 'help' : c.ok === true ? 'ok' : c.ok === false ? 'bad' : c.done ? 'done' : '', sym = c.ok === true ? '✓' : c.ok === false ? '✗' : c.done ? '●' : '…';
+      var hs = j.s ? j.hs : c.h, opis = j.s ? 'Rozwiązane ' + ({ sam: 'samodzielnie', wsk: 'ze wskazówkami (' + j.hs + ')', rozw: 'po otwarciu rozwiązania' }[j.s]) + (j.w === 'dom' ? ', w domu (' + j.dz + ')' : j.w === 'zaj' ? ', na zajęciach' : '') + '.' : (j.r ? 'Rozwiązanie otwarte, zadanie jeszcze nierozwiązane.' : '');
+      h += '<td><span class="cell ' + cls + '" data-cell="' + esc(s.name) + '|' + (i + 1) + '|' + esc(c.a || '') + '|' + c.n + '|' + c.h + '|' + (c.t || '') + '|' + esc(opis) + '">' + sym + (hs ? ' 💡' + hs : '') + (j.r ? ' 📖' : '') + (j.w === 'dom' ? ' ⌂' : '') + (c.help ? ' ✋' : '') + '</span></td>';
     });
     h += '<td><b>' + n + '/' + r.tasks.length + '</b></td></tr>';
   });
   $('pmx').innerHTML = h + '</table>';
   document.querySelectorAll('[data-cell]').forEach(function (e) {
-    e.onclick = function () { var p = e.dataset.cell.split('|'); QOkno.pytaj({ tytul: p[0] + ' · zadanie ' + p[1], tekst: (p[2] ? 'Ostatnia odpowiedź: ' + p[2] + ' (prób: ' + p[3] + ').' : 'Bez odpowiedzi w aplikacji.') + ' Wskazówki: ' + p[4] + '. Ostatnio: ' + (p[5] || '–') + '.', ok: 'Zamknij' }); };
+    e.onclick = function () { var p = e.dataset.cell.split('|'); QOkno.pytaj({ tytul: p[0] + ' · zadanie ' + p[1], tekst: (p[6] ? p[6] + ' ' : '') + (p[2] ? 'Ostatnia odpowiedź: ' + p[2] + ' (prób: ' + p[3] + ').' : 'Bez odpowiedzi w aplikacji.') + ' Wskazówki: ' + p[4] + '. Ostatnio: ' + (p[5] || '–') + '.', ok: 'Zamknij', bezAnuluj: true }); };
   });
 }
 
@@ -706,10 +740,10 @@ function meetingBody(m) {
   m.slides.forEach(function (f) { h += slideRow(f); });
   h += '<div class="row" style="margin-top:8px"><input type="file" accept="application/pdf,.pdf" data-up="' + m.id + '"><span class="small muted" id="upst-' + m.id + '"></span></div>';
   h += '<div class="row" style="margin-top:18px"><h2 style="flex:1;font-size:17px">Zadania</h2><button class="btn sm ghost" data-hideall="' + m.id + '" data-on="0">Odsłoń wszystkie zadania</button><button class="btn sm ghost" data-hideall="' + m.id + '" data-on="1">Ukryj wszystkie zadania</button></div>' +
-    '<div class="row" style="margin-top:6px"><span class="small muted" style="flex:1">Rozwiązania:</span><button class="btn sm ghost" data-revall="' + m.id + '" data-on="1">Pokaż wszystkie rozwiązania</button><button class="btn sm ghost" data-revall="' + m.id + '" data-on="0">Ukryj wszystkie</button></div>';
+    '<div class="row" style="margin-top:6px"><span class="small muted" style="flex:1">Rozwiązania:</span><button class="btn sm ghost" data-revall="' + m.id + '" data-on="z">Wszystkie na żądanie</button><button class="btn sm ghost" data-revall="' + m.id + '" data-on="1">Pokaż wszystkie</button><button class="btn sm ghost" data-revall="' + m.id + '" data-on="0">Ukryj wszystkie</button></div>';
   m.tasks.forEach(function (t, i) {
     if (P.edit === t.id) { h += taskForm(t, m); return; }
-    h += '<div class="tk"' + (t.ukryte ? ' style="opacity:.7"' : '') + '><div class="tt"><span class="lv">' + LV[t.poziom] + '</span><span class="x">' + (i + 1) + '. ' + esc(t.tytul || 'Zadanie') + (t.ukryte ? ' <span class="tag">ukryte</span>' : '') + ' <span class="small muted">' + ({ otwarte: 'otwarte', liczba: 'odp. ' + esc(t.klucz), wybor: 'ABCD, odp. ' + esc(t.klucz) }[t.typ]) + ' · wskazówki: ' + t.wskazowki.length + (t.rozwiazanie ? ' · rozwiązanie ' + (t.rozw ? 'widoczne' : 'ukryte') : '') + '</span></span>' +
+    h += '<div class="tk"' + (t.ukryte ? ' style="opacity:.7"' : '') + '><div class="tt"><span class="lv">' + LV[t.poziom] + '</span><span class="x">' + (i + 1) + '. ' + esc(t.tytul || 'Zadanie') + (t.ukryte ? ' <span class="tag">ukryte</span>' : '') + ' <span class="small muted">' + ({ otwarte: 'otwarte', liczba: 'odp. ' + esc(t.klucz), wybor: 'ABCD, odp. ' + esc(t.klucz) }[t.typ]) + ' · wskazówki: ' + t.wskazowki.length + (t.rozwiazanie ? ' · rozwiązanie ' + (t.rozw ? 'widoczne' : t.rz ? 'na żądanie' : 'ukryte') : '') + '</span></span>' +
       '<button class="btn sm ghost" data-hide="' + t.id + '" data-on="' + (t.ukryte ? 0 : 1) + '">' + (t.ukryte ? 'Odsłoń' : 'Ukryj') + '</button><button class="btn sm ghost" data-mv="' + t.id + '" data-dir="-1" aria-label="W górę">↑</button><button class="btn sm ghost" data-mv="' + t.id + '" data-dir="1" aria-label="W dół">↓</button><button class="btn sm ghost" data-ed="' + t.id + '">Edytuj</button><button class="btn sm ghost" data-tdel="' + t.id + '">Usuń</button></div>' +
       '<div class="tex" style="font-size:16px">' + md(t.tresc) + '</div></div>';
   });
@@ -745,7 +779,7 @@ function bindMeetings() {
   });
   document.querySelectorAll('[data-hide]').forEach(function (b) { b.onclick = function () { act(adm('hide', { id: +b.dataset.hide, on: b.dataset.on === '1' }), b.dataset.on === '1' ? 'Zadanie ukryte.' : 'Zadanie odsłonięte.'); }; });
   document.querySelectorAll('[data-hideall]').forEach(function (b) { b.onclick = function () { act(adm('hide', { spotkanie: +b.dataset.hideall, on: b.dataset.on === '1' }), b.dataset.on === '1' ? 'Zadania ukryte.' : 'Zadania odsłonięte.'); }; });
-  document.querySelectorAll('[data-revall]').forEach(function (b) { b.onclick = function () { act(adm('reveal', { spotkanie: +b.dataset.revall, on: b.dataset.on === '1' }), b.dataset.on === '1' ? 'Rozwiązania widoczne dla uczniów.' : 'Rozwiązania ukryte.'); }; });
+  document.querySelectorAll('[data-revall]').forEach(function (b) { b.onclick = function () { act(adm('reveal', { spotkanie: +b.dataset.revall, on: revOn(b.dataset.on) }), { '1': 'Rozwiązania widoczne dla uczniów.', z: 'Uczniowie mogą otwierać rozwiązania; panel zapisze, kto to zrobił.', '0': 'Rozwiązania ukryte.' }[b.dataset.on]); }; });
   document.querySelectorAll('[data-mv]').forEach(function (b) { b.onclick = function () { act(adm('moveTask', { id: +b.dataset.mv, dir: +b.dataset.dir })); }; });
   document.querySelectorAll('[data-ed]').forEach(function (b) { b.onclick = function () { P.edit = +b.dataset.ed; panelRender(); }; });
   document.querySelectorAll('[data-tnew]').forEach(function (b) { b.onclick = function () { P.edit = 'new' + b.dataset.tnew; panelRender(); }; });

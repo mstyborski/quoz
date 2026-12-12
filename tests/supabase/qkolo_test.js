@@ -136,12 +136,32 @@ const day = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
   ok(s.me[t2.id].ok === true, 'uczeń widzi ocenę po zamknięciu');
 
   // rozwiązania odsłania prowadzący
+  ok((await post({ type: 'rozw', code: A, task: t1.id, uid: uid() })).ok === 0, 'ukryte rozwiązanie nie otwiera się');
   await adm('reveal', { id: t1.id, on: true });
   s = await post({ type: 'stan', code: A, full: 1 });
-  ok(s.meetings[0].tasks[0].rozw === 'Potrzeba $226$ cyfr.', 'odsłonięte rozwiązanie');
+  ok(s.meetings[0].tasks[0].rz === 1 && s.meetings[0].tasks[0].rozw === '', 'odsłonięte rozwiązanie czeka na otwarcie');
+  r = await post({ type: 'rozw', code: A, task: t1.id, uid: uid() });
+  ok(r.ok && r.rozw === 'Potrzeba $226$ cyfr.', 'uczeń otwiera rozwiązanie');
+  s = await post({ type: 'stan', code: A, full: 1 });
+  ok(s.meetings[0].tasks[0].rozw === 'Potrzeba $226$ cyfr.', 'otwarte rozwiązanie zostaje widoczne');
   await adm('reveal', { spotkanie: m.id, on: false });
   s = await post({ type: 'stan', code: A, full: 1 });
-  ok(s.meetings[0].tasks.every((t) => !t.rozw), 'rozwiązania znów ukryte');
+  ok(s.meetings[0].tasks.every((t) => !t.rozw && !t.rz), 'rozwiązania znów ukryte');
+
+  // rozwiązanie na żądanie i sposób rozwiązania w panelu (samodzielnie / ze wskazówkami / po rozwiązaniu)
+  await adm('reveal', { id: t1.id, on: 'z' });
+  b = await get('action=board&g=SP');
+  ok(!JSON.stringify(b).includes('Potrzeba'), 'rozwiązanie na żądanie nie trafia na tablicę');
+  ok((await post({ type: 'rozw', code: C, task: t1.id, uid: uid() })).ok, 'rozwiązanie na żądanie');
+  await post({ type: 'rozw', code: C, task: t1.id, uid: uid() });   // drugie otwarcie nie dubluje zapisu
+  await post({ type: 'odp', code: C, task: t1.id, a: '226', uid: uid() });
+  await post({ type: 'odp', code: B, task: t1.id, a: '226', uid: uid() });
+  const Q = await adm('postepy', { grupa: 'SP', spotkanie: m.id });
+  const j = (k) => Q.students.find((x) => x.code === k).cells[0].j;
+  ok(j(A).s === 'sam' && j(A).w === 'dom' && j(B).s === 'wsk' && j(B).hs === 2 && j(C).s === 'rozw' && j(C).r === true && j(A).r === true, 'sposób rozwiązania ' + JSON.stringify([j(A), j(B), j(C)]));
+  const Z = await adm('zestawienie', { grupa: 'SP' });
+  const zr = (n) => Z.rows.find((x) => x.name === n);
+  ok(Z.ok && zr('Ala Kowalska').sam >= 1 && zr('Celina').rozw === 1 && zr('Celina').otw === 1, 'zestawienie postępów ' + JSON.stringify(Z.rows.slice(0, 3)));
 
   // slajdy: obrazy, odsłaniane stopniowo; bez pliku do pobrania
   const png = Buffer.from('89504e470d0a1a0a0000000d4948445200000001000000010806000000', 'hex');

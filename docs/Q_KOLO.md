@@ -18,6 +18,13 @@ i poszczególne zadania, a rozwiązania włącza ręcznie (decyzja właściciela
 na tablicy i w telefonie. W pracy własnej uczeń przechodzi do kolejnego zadania we własnym tempie, a prowadzący widzi
 w panelu, kto na jakim etapie jest (imię i nazwisko). Tablica pokazuje wyłącznie liczby.
 
+Rozwiązanie zadania ma trzy stany (decyzja właściciela, 2026-12-12): ukryte, na żądanie ucznia i dla wszystkich (także na tablicy).
+Uczeń zawsze otwiera rozwiązanie przyciskiem „Zobacz rozwiązanie”, a otwarcie zapisuje się jako zdarzenie `rozw`. Panel przy każdej
+komórce postępów pokazuje sposób rozwiązania (`jak()` w `app.ts`): samodzielnie, ze wskazówkami (liczba przed rozwiązaniem),
+po otwarciu rozwiązania, oraz „w domu”, gdy rozwiązanie przyszło w innym dniu niż data spotkania (czas Europe/Warsaw).
+Zestawienie postępów grupy (uczeń × spotkanie) pobiera się jako CSV z zakładki „Na żywo” (op `zestawienie`).
+Porównanie testu wejścia i wyjścia jest w Q Teście (`kolosp`, `kolospp`, bez numeru albumu).
+
 ## Adresy
 
 - `kolo/` – uczeń (logowanie kodem, spotkania, slajdy, zadania, wskazówki, „Potrzebuję pomocy”).

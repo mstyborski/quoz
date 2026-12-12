@@ -186,8 +186,25 @@ async function entry(sql: Sql, d: O): Promise<O> {
 }
 
 // Zadanie w wersji dla ucznia i tablicy: bez klucza; rozwiązanie tylko po odsłonięciu.
-const pub = (z: O) => ({ id: Number(z.id), sp: Number(z.spotkanie), tytul: z.tytul, tresc: z.tresc, typ: z.typ, opcje: z.opcje, nw: z.wskazowki.length,
-  poziom: z.poziom, rozw: z.rozw_widoczne ? z.rozwiazanie : '' });
+// Uczeń (seen podane) dostaje treść rozwiązania dopiero po jego otwarciu (zdarzenie 'rozw'); rz = rozwiązanie jest dostępne.
+const pub = (z: O, seen?: O) => ({ id: Number(z.id), sp: Number(z.spotkanie), tytul: z.tytul, tresc: z.tresc, typ: z.typ, opcje: z.opcje, nw: z.wskazowki.length,
+  poziom: z.poziom, rz: rozwDost(z) ? 1 : 0,
+  rozw: seen ? (rozwDost(z) && seen[String(z.id)] ? z.rozwiazanie : '') : (z.rozw_widoczne ? z.rozwiazanie : '') });
+const rozwDost = (z: O) => !!z.rozwiazanie && (!!z.rozw_widoczne || !!z.rozw_na_zadanie);
+
+// Jak uczeń rozwiązał zadanie (ewaluacja): pierwsza poprawna odpowiedź albo „gotowe” przy zadaniu otwartym.
+// s: sam | wsk | rozw (co wykorzystał przed rozwiązaniem), hs: wskazówki przed rozwiązaniem, w: zaj | dom (data wobec dnia spotkania),
+// r: czy otworzył rozwiązanie, dz: dzień rozwiązania. ev: zdarzenia jednego ucznia przy jednym zadaniu, w kolejności id, z polem dz.
+function jak(ev: O[], typ: string, dzien: string): O {
+  let h = 0, r = false, out: O = { s: '', hs: 0, w: '', r: false, dz: '' };
+  for (const e of ev) {
+    if (e.rodzaj === 'rozw') { r = true; out.r = true; }
+    if (e.rodzaj === 'wsk') h = Math.max(h, int(e.dane.n));
+    const solved = typ === 'otwarte' ? e.rodzaj === 'gotowe' : e.rodzaj === 'odp' && e.dane.ok === true;
+    if (solved && !out.s) { out.s = r ? 'rozw' : h ? 'wsk' : 'sam'; out.hs = h; out.dz = e.dz || ''; out.w = dzien && e.dz ? (e.dz === dzien ? 'zaj' : 'dom') : ''; }
+  }
+  return out;
+}
 
 async function studentView(sql: Sql, u: O): Promise<O> {
   const { stan, wersja } = await live(sql, u.grupa);
@@ -205,7 +222,7 @@ async function studentView(sql: Sql, u: O): Promise<O> {
   const all = lz && !zs.some((z: O) => Number(z.id) === Number(lz!.id)) ? [...zs, lz] : zs;
   const tids = all.map((z: O) => z.id);
   const ev = tids.length ? await sql`select zadanie, rodzaj, dane, przyjeto from qkolo.zdarzenia where kod = ${u.kod} and zadanie in ${sql(tids)} order by id` : [];
-  const me: O = {};
+  const me: O = {}, seen: O = {};
   const byId: O = {}; all.forEach((z: O) => { byId[z.id] = z; });
   for (const e of ev) {
     const k = String(e.zadanie), p = me[k] || (me[k] = { a: '', ok: null, n: 0, h: 0, done: false, help: false });
@@ -213,6 +230,7 @@ async function studentView(sql: Sql, u: O): Promise<O> {
     if (e.rodzaj === 'wsk') p.h = Math.max(p.h, int(e.dane.n));
     if (e.rodzaj === 'gotowe') p.done = true;
     if (e.rodzaj === 'pomoc') p.help = !!e.dane.on;
+    if (e.rodzaj === 'rozw') seen[k] = 1;
   }
   // wskazówki odsłonięte przez ucznia; ocena odpowiedzi na otwarte pytanie z tablicy czeka na jego zamknięcie
   for (const [k, p] of Object.entries(me) as [string, O][]) {
@@ -224,9 +242,9 @@ async function studentView(sql: Sql, u: O): Promise<O> {
   return { ok: 1, v: wersja, name: u.imie, group: u.grupa, gname: u.gnazwa, koniec: u.koniec || '',
     live: { tryb: stan.tryb || 'brak', zadanie: stan.zadanie || null, otwarte: !!stan.otwarte, spotkanie: stan.spotkanie || null },
     meetings: sp.map((s: O) => ({ id: Number(s.id), nr: s.nr, dzien: s.dzien, temat: s.temat, opis: s.opis,
-      tasks: zs.filter((z: O) => Number(z.spotkanie) === Number(s.id)).map(pub),
+      tasks: zs.filter((z: O) => Number(z.spotkanie) === Number(s.id)).map((z: O) => pub(z, seen)),
       slides: pr.filter((p: O) => Number(p.spotkanie) === Number(s.id) && p.n).map((p: O) => ({ id: Number(p.id), nazwa: p.nazwa, n: Math.min(p.n, p.widoczne_do), z: p.n })) })),
-    liveTask: lz ? pub(lz) : null, me };
+    liveTask: lz ? pub(lz, seen) : null, me };
 }
 
 async function taskFor(sql: Sql, u: O, id: unknown): Promise<O | null> {
@@ -282,6 +300,12 @@ async function student(sql: Sql, d: O, pv?: O): Promise<O> {
     if (n > z.wskazowki.length) return { ok: 0, error: 'To już wszystkie wskazówki.' };
     await put('wsk', { n });
     return { ok: 1, n, hint: z.wskazowki[n - 1] };
+  }
+  if (t === 'rozw') {
+    if (!rozwDost(z)) return { ok: 0, error: 'Rozwiązanie nie jest jeszcze dostępne.' };
+    const [r] = pv ? [null] : await sql`select 1 from qkolo.zdarzenia where kod = ${u.kod} and zadanie = ${z.id} and rodzaj = 'rozw' limit 1`;
+    if (!r) await put('rozw', {});
+    return { ok: 1, rozw: z.rozwiazanie };
   }
   if (t === 'gotowe') { await put('gotowe', {}); return { ok: 1 }; }
   if (t === 'pomoc') { await put('pomoc', { on: !!d.on }); return { ok: 1 }; }
@@ -365,7 +389,7 @@ async function adminLoad(sql: Sql): Promise<O> {
   const groups = await sql`select id, nazwa, wygasa::text as wygasa, wejscie from qkolo.grupy order by poz, id`;
   const st = await sql.unsafe(`select ${UCOLS} from qkolo.uczniowie u join qkolo.grupy g on g.id = u.grupa order by u.grupa, u.utworzono, u.kod`);
   const sp = await sql`select id, grupa, nr, dzien::text as dzien, temat, opis, otwarte from qkolo.spotkania order by grupa, nr, id`;
-  const zs = await sql`select id, spotkanie, poz, tytul, tresc, typ, opcje, klucz, wskazowki, rozwiazanie, rozw_widoczne, ukryte, poziom from qkolo.zadania order by poz, id`;
+  const zs = await sql`select id, spotkanie, poz, tytul, tresc, typ, opcje, klucz, wskazowki, rozwiazanie, rozw_widoczne, rozw_na_zadanie, ukryte, poziom from qkolo.zadania order by poz, id`;
   const pr = await sql`select p.id, p.spotkanie, p.nazwa, p.widoczne_do, p.dodano, (select count(*)::int from qkolo.slajdy x where x.prezentacja = p.id) as n
     from qkolo.prezentacje p order by p.poz, p.id`;
   const lv = await sql`select grupa, stan, wersja from qkolo.zajecia`;
@@ -374,7 +398,7 @@ async function adminLoad(sql: Sql): Promise<O> {
     students: st.map((u: O) => ({ code: u.kod, name: u.imie, group: u.grupa, wygasa: u.wygasa || '', koniec: u.koniec || '', on: u.aktywny, last: stamp(u.ostatnio), pin: u.pin_od ? stamp(u.pin_od) : '' })),
     meetings: sp.map((s: O) => ({ id: Number(s.id), grupa: s.grupa, nr: s.nr, dzien: s.dzien || '', temat: s.temat, opis: s.opis, otwarte: s.otwarte,
       tasks: zs.filter((z: O) => Number(z.spotkanie) === Number(s.id)).map((z: O) => ({ id: Number(z.id), tytul: z.tytul, tresc: z.tresc, typ: z.typ, opcje: z.opcje,
-        klucz: z.klucz, wskazowki: z.wskazowki, rozwiazanie: z.rozwiazanie, rozw: z.rozw_widoczne, ukryte: z.ukryte, poziom: z.poziom })),
+        klucz: z.klucz, wskazowki: z.wskazowki, rozwiazanie: z.rozwiazanie, rozw: z.rozw_widoczne, rz: z.rozw_na_zadanie, ukryte: z.ukryte, poziom: z.poziom })),
       slides: pr.filter((p: O) => Number(p.spotkanie) === Number(s.id)).map((p: O) => ({ id: Number(p.id), nazwa: p.nazwa, n: p.n, widoczne: p.widoczne_do, dodano: stamp(p.dodano) })) })) };
 }
 
@@ -408,7 +432,7 @@ async function admin(sql: Sql, d: O): Promise<O> {
     const [g] = await sql`select id, nazwa, wygasa::text as wygasa from qkolo.grupy where id = ${ckey(d.grupa).slice(0, 8)}`;
     if (!g) return { ok: 0, error: 'Nie ma takiej grupy.' };
     const s = d.s && typeof d.s === 'object' ? d.s : {};
-    if (!['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'slajdy'].includes(String(s.type))) return { ok: 0, error: 'unknown type' };
+    if (!['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'rozw', 'slajdy'].includes(String(s.type))) return { ok: 0, error: 'unknown type' };
     const r = await student(sql, s, { kod: '', grupa: g.id, imie: 'Widok ucznia', gnazwa: g.nazwa, koniec: g.wygasa || '', aktywny: true });
     return s.type === 'login' || s.type === 'stan' ? { ...r, podglad: 1 } : r;
   }
@@ -542,11 +566,11 @@ async function admin(sql: Sql, d: O): Promise<O> {
   if (op === 'reveal') {
     if (d.spotkanie) {
       const grupa = await meetingGroup(sql, d.spotkanie); if (!grupa) return { ok: 0, error: 'Nie ma takiego spotkania.' };
-      await sql`update qkolo.zadania set rozw_widoczne = ${!!d.on} where spotkanie = ${int(d.spotkanie)} and rozwiazanie <> ''`;
+      await sql`update qkolo.zadania set rozw_widoczne = ${d.on === true}, rozw_na_zadanie = ${d.on === 'z'} where spotkanie = ${int(d.spotkanie)} and rozwiazanie <> ''`;
       await bumpV(sql, grupa); return { ok: 1 };
     }
     const z = await taskGroup(sql, d.id); if (!z) return { ok: 0, error: 'Nie ma takiego zadania.' };
-    await sql`update qkolo.zadania set rozw_widoczne = ${!!d.on} where id = ${z.id}`; await bumpV(sql, z.grupa); return { ok: 1 };
+    await sql`update qkolo.zadania set rozw_widoczne = ${d.on === true}, rozw_na_zadanie = ${d.on === 'z'} where id = ${z.id}`; await bumpV(sql, z.grupa); return { ok: 1 };
   }
 
   if (op === 'hide') {
@@ -584,22 +608,49 @@ async function admin(sql: Sql, d: O): Promise<O> {
   if (op === 'postepy') {
     const [g] = await sql`select id from qkolo.grupy where id = ${String(d.grupa)}`; if (!g) return { ok: 0, error: 'Wybierz grupę.' };
     const sid = int(d.spotkanie);
-    const zs = await sql`select z.id, z.tytul, z.typ, z.wskazowki, z.klucz from qkolo.zadania z join qkolo.spotkania s on s.id = z.spotkanie
+    const zs = await sql`select z.id, z.tytul, z.typ, z.wskazowki, z.klucz, coalesce(s.dzien::text, '') as dzien from qkolo.zadania z join qkolo.spotkania s on s.id = z.spotkanie
       where s.id = ${sid} and s.grupa = ${g.id} order by z.poz, z.id`;
     const us = await sql`select kod, imie, ostatnio from qkolo.uczniowie where grupa = ${g.id} and aktywny order by imie, kod`;
-    const ev = zs.length ? await sql`select kod, zadanie, rodzaj, dane, przyjeto from qkolo.zdarzenia where zadanie in ${sql(zs.map((z: O) => z.id))} order by id` : [];
-    const cell: O = {};
+    const ev = zs.length ? await sql`select kod, zadanie, rodzaj, dane, przyjeto, ((przyjeto at time zone 'Europe/Warsaw')::date)::text as dz
+      from qkolo.zdarzenia where zadanie in ${sql(zs.map((z: O) => z.id))} order by id` : [];
+    const cell: O = {}, evs: O = {};
     for (const e of ev) {
       const k = e.kod + '|' + e.zadanie, c = cell[k] || (cell[k] = { a: '', ok: null, n: 0, h: 0, done: false, help: false });
       if (e.rodzaj === 'odp') { c.a = e.dane.a; c.ok = e.dane.ok; c.n++; }
       if (e.rodzaj === 'wsk') c.h = Math.max(c.h, int(e.dane.n));
       if (e.rodzaj === 'gotowe') c.done = true;
       if (e.rodzaj === 'pomoc') c.help = !!e.dane.on;
-      c.t = stamp(e.przyjeto);
+      c.t = stamp(e.przyjeto); (evs[k] || (evs[k] = [])).push(e);
     }
+    for (const z of zs) for (const u of us) { const k = u.kod + '|' + z.id; if (cell[k]) cell[k].j = jak(evs[k], z.typ, z.dzien); }
     await log(sql, M, '', 'podgląd postępów', `${g.id} / ${sid}`);
     return { ok: 1, tasks: zs.map((z: O) => ({ id: Number(z.id), tytul: z.tytul, typ: z.typ, nw: z.wskazowki.length, klucz: z.klucz })),
       students: us.map((u: O) => ({ code: u.kod, name: u.imie, last: stamp(u.ostatnio), cells: zs.map((z: O) => cell[u.kod + '|' + z.id] || null) })) };
+  }
+
+  // zestawienie do ewaluacji: uczeń × spotkanie (liczby zadań według sposobu rozwiązania); eksport CSV robi przeglądarka
+  if (op === 'zestawienie') {
+    const [g] = await sql`select id from qkolo.grupy where id = ${String(d.grupa)}`; if (!g) return { ok: 0, error: 'Wybierz grupę.' };
+    const sp = await sql`select id, nr, temat, coalesce(dzien::text, '') as dzien from qkolo.spotkania where grupa = ${g.id} order by nr, id`;
+    const zs = sp.length ? await sql`select id, spotkanie, typ from qkolo.zadania where spotkanie in ${sql(sp.map((s: O) => s.id))} and not ukryte` : [];
+    const us = await sql`select kod, imie from qkolo.uczniowie where grupa = ${g.id} order by imie, kod`;
+    const ev = zs.length ? await sql`select kod, zadanie, rodzaj, dane, ((przyjeto at time zone 'Europe/Warsaw')::date)::text as dz
+      from qkolo.zdarzenia where zadanie in ${sql(zs.map((z: O) => z.id))} order by id` : [];
+    const evs: O = {}; for (const e of ev) (evs[e.kod + '|' + e.zadanie] || (evs[e.kod + '|' + e.zadanie] = [])).push(e);
+    const rows: O[] = [];
+    for (const u of us) for (const s of sp) {
+      const mz = zs.filter((z: O) => Number(z.spotkanie) === Number(s.id)); if (!mz.length) continue;
+      const r: O = { name: u.imie, nr: s.nr, temat: s.temat, dzien: s.dzien, zadan: mz.length, sam: 0, wsk: 0, rozw: 0, nie: 0, dom: 0, otw: 0 };
+      for (const z of mz) {
+        const e = evs[u.kod + '|' + z.id]; if (!e) continue;
+        const j = jak(e, z.typ, s.dzien);
+        if (j.s) { r[j.s]++; if (j.w === 'dom') r.dom++; } else r.nie++;
+        if (j.r) r.otw++;
+      }
+      rows.push(r);
+    }
+    await log(sql, M, '', 'zestawienie postępów', g.id);
+    return { ok: 1, rows };
   }
 
   // slajdy: PDF zamienia na obrazy przeglądarka prowadzącego; serwer przyjmuje po jednym obrazie
@@ -666,7 +717,7 @@ export async function handle(req: Request, sql: Sql, _env: Env): Promise<Respons
     const g = await gate(sql, req, big ? '' : body, M); if (g) return json(g);
     if (d.type === 'admin') return json(await admin(sql, d));
     if (d.type === 'lista' || d.type === 'wejdz') return json(await entry(sql, d));
-    if (['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'slajdy'].includes(String(d.type))) return json(await student(sql, d));
+    if (['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'rozw', 'slajdy'].includes(String(d.type))) return json(await student(sql, d));
     return json({ ok: 0, error: 'unknown type' });
   } catch (err) {
     console.error(err);
