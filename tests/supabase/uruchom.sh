@@ -103,3 +103,4 @@ if [[ "${1:-}" == logowanie ]]; then python3 tests/e2e_matura_logowanie.py http:
 python3 tests/e2e_matura.py http://localhost:$PORT "${@:2}"
 node tests/supabase/import_test.js http://localhost:$PORT
 python3 tests/e2e_matura_logowanie.py http://localhost:$PORT
+python3 tests/e2e_matura_poziomy.py http://localhost:$PORT

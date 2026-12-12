@@ -68,6 +68,7 @@ h2{font-size:1.15em;margin:0 0 8px} h3{font-size:1em;margin:12px 0 6px}
 .bar .tk{position:absolute;top:-3px;width:2px;height:18px;background:var(--ink);opacity:.35}
 .ank{padding:8px 0;border-bottom:1px solid var(--line)}.ankr{display:flex;gap:4px;margin-top:4px}.ankr .chip{flex:1;text-align:center;margin:0;padding:8px 0}.ankt{width:100%;box-sizing:border-box;padding:8px;border-radius:9px;border:1.5px solid var(--line);font:inherit;margin:4px 0 8px}
 .chip{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;margin:4px 4px 0 0;cursor:pointer;background:var(--card);font:inherit;font-size:.9em;color:var(--ink)}
+.cwsw{flex-wrap:nowrap;gap:5px;margin:2px 0 10px}.cwsw .chip{flex:1;margin:0;padding:6px 4px;text-align:center;white-space:nowrap;font-size:.85em}
 .chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .tag{font-size:.72em;background:var(--acc2);color:var(--acc);border-radius:10px;padding:2px 8px;margin-left:4px;white-space:nowrap}button.tag{border:0;font-family:inherit;cursor:pointer}.wymx{margin:6px 0 2px;padding:8px 10px;border-radius:10px;background:var(--acc2);font-size:.9em}
 .fig{text-align:center;margin:8px 0;overflow-x:auto;color:var(--fig)} .fig svg{max-width:100%;height:auto}
@@ -501,6 +502,11 @@ function lbl(t,cap){return (cap?'Zad. ':'zad. ')+t.nr+(t.blizniak_od?' ◇':'')+
 const CKE=t=>!t.blizniak_od;
 // poziom: uczeń PP widzi zadania PP (zadania PR tylko jako „wyzwanie”), uczeń PR – oba poziomy
 const LVL=()=>(S&&S.level)||'PP',MYT=()=>TASKS.filter(t=>t.poziom!=='PR'||LVL()==='PR');
+// uczeń PR: prognozę oglądamy dla jednego z dwóch poziomów (FVL), a ćwiczenia może zawęzić do jednego poziomu (CWL, MYC)
+const FVL=()=>LVL()==='PR'&&S.settings.fl==='PP'?'PP':LVL(),CWL=()=>LVL()==='PR'&&(S.settings.cw==='PP'||S.settings.cw==='PR')?S.settings.cw:'',MYC=()=>{const c=CWL();return c?MYT().filter(t=>(t.poziom||'PP')===c):MYT()};
+function cwHTML(){if(LVL()!=='PR')return '';const c=CWL();return `<div class="chips cwsw" role="group" aria-label="Poziom zadań do ćwiczenia">${[['','oba poziomy'],['PP','podstawowy'],['PR','rozszerzony']].map(([v,l])=>`<button class="chip${v===c?' on':''}" data-cw="${v}" aria-pressed="${v===c}">${l}</button>`).join('')}</div>`}
+function flHTML(l,cap){return LVL()==='PR'?`<button class="lnk" data-fl="${l==='PR'?'PP':'PR'}">${cap?'P':'p'}okaż prognozę z poziomu ${l==='PR'?'podstawowego':'rozszerzonego'}</button>`:''}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fl],[data-cw]');if(!b||!S||ADMIN&&!PREVIEW)return;if(b.dataset.fl)S.settings.fl=b.dataset.fl;else S.settings.cw=b.dataset.cw;syncSettings();rerender()});
 function lastScore(id){const a=S.attempts[id];return a&&a.length?a[a.length-1]:null}
 function reqMastery(code){let g=0,m=0;TASKS.forEach(t=>{if(t.wym_szczegolowe.includes(code)){const a=lastScore(t.id);if(a){g+=a.p;m+=t.pkt}}});return m?g/m:null}
 // ---------- opanowanie wymagań z grafem zależności (podręcznik, rozdz. 7.2) ----------
@@ -541,8 +547,8 @@ function kwList(codes){if(!S)return [];const R=reqStates(),td=today(),no=S.setti
   const f=weakRoot(c);if(!f||used.has(f))return;const y=R[f];if(y.n&&(y.lts||0)>x.lts)return;used.add(f);out.push({c,f,m:y.m,s:y.s})});
  return out.sort((a,b)=>(a.m===null?OPAN:a.m)-(b.m===null?OPAN:b.m))}
 // dwa krótkie zadania z fundamentu: najpierw zamknięte i z krótką odpowiedzią, sprawdzające głównie ten fundament, dawno lub wcale nierozwiązywane
-function kwTasks(f,excl){excl=excl||new Set();const C=MYT().filter(t=>t.wym_szczegolowe.includes(f)&&!excl.has(t.id)),R=rasch();
- const sc=t=>{const a=lastScore(t.id),b=bOf(t);return (t.typ==='otwarte'?3:0)+(t.pkt>1?.4:0)+(t.wym_szczegolowe.length-1)*.5+(a?(daysAgo(a.d)<7?2:.6):0)+(R.n>=5&&b!==null?Math.abs(sig(R.th-b)-.75):0)+Math.random()*.3};
+function kwTasks(f,excl){excl=excl||new Set();const C=MYT().filter(t=>t.wym_szczegolowe.includes(f)&&!excl.has(t.id)),RR={PP:rasch('PP'),PR:rasch('PR')};
+ const sc=t=>{const a=lastScore(t.id),b=bOf(t),R=RR[t.poziom||'PP'];return (t.typ==='otwarte'?3:0)+(t.pkt>1?.4:0)+(t.wym_szczegolowe.length-1)*.5+(a?(daysAgo(a.d)<7?2:.6):0)+(R.n>=5&&b!==null?Math.abs(sig(R.th-b)-.75):0)+Math.random()*.3};
  const out=[],fam=new Set();C.map(t=>[t,sc(t)]).sort((a,b)=>a[1]-b[1]).forEach(([t])=>{if(out.length<2&&!fam.has(FAM(t))){out.push(t);fam.add(FAM(t))}});return out}
 function kwStart(f,c){const T=kwTasks(f);if(!T.length)return;const kwi={};T.forEach(t=>kwi[t.id]={f,c});session(T,'Krok wstecz',{kwi})}
 function kwNote(t){const x=SES&&SES.kwi&&SES.kwi[t.id];return x?`<div class="rvn mut" style="font-size:.88em;margin-top:4px">↩︎ <b>Krok wstecz.</b> Ćwiczymy fundament „${esc(wymK(x.f))}”, z którego korzystają zadania na „${esc(wymK(x.c))}”.</div>`:''}
@@ -550,8 +556,8 @@ function kwWhy(x){const st=x.s==='nowe'?'której nie było jeszcze w Twoich zada
  return `W dwóch ostatnich zadaniach na „${esc(wymK(x.c))}” zabrakło punktów. Te zadania korzystają z umiejętności „${esc(wymK(x.f))}”, ${st}.`}
 function kwOff(c){(S.settings.kwNo=S.settings.kwNo||{})[c]=today();const td=today();Object.keys(S.settings.kwNo).forEach(k=>{if(dDiff(S.settings.kwNo[k],td)>=7)delete S.settings.kwNo[k]});syncSettings()}
 // prognoza: oczekiwany odsetek punktów na arkuszach referencyjnych (majowe arkusze CKE z poziomu ucznia) przy dzisiejszej umiejętności θ z filtru Wienera (podręcznik, rozdz. 5.4–5.5)
-function forecast(lvl,D){lvl=lvl||LVL();D=D||today();const s=fwState(D),ref=TASKS.filter(t=>CKE(t)&&t.latwosc_cke!=null&&(t.poziom||'PP')===lvl);
- const o={pct:ref.length?Math.round(expPct(s.th,ref)*100):0,n:s.n,ready:s.n>=3&&ref.length>0,conf:s.n<8?'wstępna':s.n<20?'umiarkowana':'dobra'};
+function forecast(lvl,D){lvl=lvl||LVL();D=D||today();const s=fwState(D,lvl),ref=TASKS.filter(t=>CKE(t)&&t.latwosc_cke!=null&&(t.poziom||'PP')===lvl);
+ const o={lvl,pct:ref.length?Math.round(expPct(s.th,ref)*100):0,n:s.n,ready:s.n>=3&&ref.length>0,conf:s.n<8?'wstępna':s.n<20?'umiarkowana':'dobra'};
 // zakres 80%: θ ± 1,2816·σ przeliczone na arkusz referencyjny; σ rośnie z każdym dniem bez zadań
  if(o.ready){const z=1.2816;o.lo=Math.round(expPct(s.th-z*s.se,ref)*100);o.hi=Math.round(expPct(s.th+z*s.se,ref)*100);o.th=s.th;o.se=s.se;o.pass=PHI((s.th-thetaAt(.3,ref))/s.se)}
  return o}
@@ -567,16 +573,16 @@ function bOf(t){const x=latOf(t);if(!x)return null;let L=x.L;L=Math.min(.97,Math
 // po każdej próbie rozkład a posteriori przybliżamy rozkładem normalnym w jego maksimum (krok Laplace'a, rozszerzony filtr Kalmana)
 // wszystkie próby w kolejności czasu; punkty po podpowiedziach ×(1−0,3h); waga: łatwość szacowana 0,5, tryb (TRW), ponowna próba tego samego zadania 0,5
 let FWQ=.0035;const FWT2=1.44;
-function fwObs(){const O=[];TASKS.forEach(t=>{const L=S.attempts[t.id],b=bOf(t);if(!L||!L.length||b===null)return;const ce=latOf(t).est?.5:1,ck=CKE(t);
+function fwObs(lvl){const O=[];TASKS.forEach(t=>{if((t.poziom||'PP')!==lvl)return;const L=S.attempts[t.id],b=bOf(t);if(!L||!L.length||b===null)return;const ce=latOf(t).est?.5:1,ck=CKE(t);
  L.forEach((a,i)=>{const w=ce*(TRW[a.tr]||1)*(i?.5:1);O.push({d:a.d||'',ts:a.ts||0,y:w*Math.min(t.pkt,a.p*(a.h?Math.max(.4,1-.3*a.h):1)),n:w*t.pkt,b,id:t.id,ck})})});
  return O.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.ts-y.ts)}
-function fwState(D){
+function fwState(D,lvl){
  let m=0,P=FWT2,last='';const cke=new Set(),all=new Set();
- fwObs().forEach(o=>{if(o.d&&o.d>D)return;if(o.d){if(last)P+=FWQ*Math.max(0,dDiff(last,o.d));last=o.d}
+ fwObs(lvl).forEach(o=>{if(o.d&&o.d>D)return;if(o.d){if(last)P+=FWQ*Math.max(0,dDiff(last,o.d));last=o.d}
   let th=m;for(let it=0;it<20;it++){const p=sig(th-o.b),st=Math.max(-1,Math.min(1,(o.y-o.n*p-(th-m)/P)/(o.n*p*(1-p)+1/P)));th+=st;if(Math.abs(st)<1e-7)break}
   const p=sig(th-o.b);P=1/(o.n*p*(1-p)+1/P);m=th;all.add(o.id);if(o.ck)cke.add(o.id)});
  return {th:m,se:Math.sqrt(P+(last?FWQ*Math.max(0,dDiff(last,D)):0)),n:cke.size,nt:all.size}}
-function rasch(){const s=fwState(today());return {th:s.th,se:s.se,n:s.nt}}
+function rasch(lvl){const s=fwState(today(),lvl||LVL());return {th:s.th,se:s.se,n:s.nt}}
 const REF=()=>TASKS.filter(t=>CKE(t)&&t.latwosc_cke!=null&&(t.poziom||'PP')===LVL());
 function expPct(th,ref){let e=0,m=0;ref.forEach(t=>{const b=bOf(t);e+=t.pkt*sig(th-b);m+=t.pkt});return m?e/m:0}
 function thetaAt(q,ref){let lo=-8,hi=8;for(let i=0;i<50;i++){const m=(lo+hi)/2;expPct(m,ref)<q?lo=m:hi=m}return (lo+hi)/2}
@@ -666,9 +672,9 @@ function weight(t){const a=lastScore(t.id);let w=a?(1.2-(a.p/t.pkt)):2;const ms=
 // bez powtórek: niedawno rozwiązane zadania schodzą na dalszy plan (najmocniej te zrobione bezbłędnie)
  if(a){const g=daysAgo(a.d);w*=g<7?(a.p===t.pkt?.08:.35):g<21?(a.p===t.pkt?.3:.7):1}
 // strefa najbliższego rozwoju: preferowane zadania z przewidywaną szansą sukcesu ok. 70% (rozdz. 6)
- const R=pick.R,b=bOf(t);if(R&&R.n>=5&&b!==null){const P=sig(R.th-b);w*=.5+Math.exp(-Math.pow((P-.7)/.2,2))}
+ const R=pick.R&&pick.R[t.poziom||'PP'],b=bOf(t);if(R&&R.n>=5&&b!==null){const P=sig(R.th-b);w*=.5+Math.exp(-Math.pow((P-.7)/.2,2))}
  return Math.max(.02,w)}
-function pick(n,opt={}){pick.R=S&&!opt.uniform?rasch():null;pick.G=pick.R&&pick.R.n>=10?reqStates():null;let pool=MYT().filter(t=>!opt.offline||OFFLINE.has(t.typ));if(opt.ids)pool=opt.ids.map(i=>byId[i]);const out=[],pen={};
+function pick(n,opt={}){pick.R=S&&!opt.uniform?{PP:rasch('PP'),PR:rasch('PR')}:null;pick.G=pick.R&&pick.R.PP.n+pick.R.PR.n>=10?reqStates():null;let pool=MYT().filter(t=>!opt.offline||OFFLINE.has(t.typ));if(opt.ids)pool=opt.ids.map(i=>byId[i]);const out=[],pen={};
 // w jednej serii nie losujemy dwóch zadań z tej samej rodziny (oryginał–bliźniak) ani z identycznym zestawem wymagań
  while(out.length<n&&pool.length){const ws=pool.map(t=>(opt.uniform?1:weight(t))*(pen[FAM(t)]?0:1)*(pen[SIG(t)]?.25:1)),sum=ws.reduce((a,b)=>a+b,0);if(!sum)break;let r=Math.random()*sum,i=0;while((r-=ws[i])>0)i++;const t=pool[i];out.push(t);pen[FAM(t)]=1;pen[SIG(t)]=1;pool.splice(i,1)}return out}
 // podobne zadanie z innego arkusza: wspólne wymagania, najlepiej jeszcze nierozwiązane i nie z bieżącej serii
@@ -845,7 +851,7 @@ function tlStudent(){const s=S.settings,t0=today(),d7=isoAdd(-7),A=[].concat(...
  later.sort((a,b)=>a[0]<b[0]?-1:1).forEach(x=>ev.push(x.slice(1)));
  const cd=n=>s.countdown?` · za ${n} ${pl(n,'dzień','dni','dni')}`:'';
  const gl=(l,p)=>goalOf(l)?`<br><span class="tc g">Twój cel: ${goalOf(l)}%</span>${p!=null?` <span class="mut">dziś prognoza ${p}%</span>`:''}`:'',fP=forecast('PP');
- const big=[['big','Środa 5 maja 2027, 9:00'+cd(days()),'<b>Matura z matematyki, poziom podstawowy</b>'+gl('PP',fP.ready&&LVL()==='PP'?fP.pct:null)]];
+ const big=[['big','Środa 5 maja 2027, 9:00'+cd(days()),'<b>Matura z matematyki, poziom podstawowy</b>'+gl('PP',fP.ready?fP.pct:null)]];
  if(LVL()==='PR'){const n=Math.max(0,Math.ceil((new Date('2027-05-11T09:00:00')-new Date())/864e5));const fR=forecast('PR');big.push(['big','Wtorek 11 maja 2027, 9:00'+cd(n),'<b>Poziom rozszerzony</b>'+gl('PR',fR.ready?fR.pct:null)])}
  const row=([c,w,t])=>c==='nowln'?nowLine():`<div class="ev ${c}"><div class="when">${esc(w)}</div>${t}</div>`;
  const tm=S.mv?(meets.length?'':'<div class="mut" style="margin-top:10px">Nie masz zaplanowanego spotkania z prowadzącym. Termin możesz zaproponować w karcie „Spotkania” poniżej.</div>'):'';
@@ -883,7 +889,7 @@ function goalState(l,f){const g=goalOf(l),s=S.settings;if(!g||!f.ready)return nu
 function chalIds(){const L=t=>t.latwosc_cke!=null?t.latwosc_cke:t.latwosc_est;
  return MYT().filter(t=>L(t)!=null&&L(t)<.45&&!(lastScore(t.id)&&lastScore(t.id).p>=t.pkt)).sort((a,b)=>L(a)-L(b)).slice(0,30).map(t=>t.id)}
 function chalStart(){const ids=chalIds();session(pick(3,ids.length?{ids}:{}),'Zadania-wyzwania')}
-function goalHTML(f){const l=LVL(),g=goalOf(l);
+function goalHTML(f){const l=f.lvl||LVL(),g=goalOf(l);
  if(!g)return `<div class="goal"><button class="lnk" data-goal="1">Ustal swój cel na maturze</button></div>`;
  if(!f.ready)return `<div class="goal">Twój cel: <b>${g}%</b>. Drogę do niego pokażę po pierwszych trzech zadaniach. <button class="lnk" data-goal="1">zmień</button></div>`;
  const G=goalState(l,f),zm=` <button class="lnk" data-goal="1">zmień cel</button>`,ch=`<button class="btn sec" data-chal="1">Zadania-wyzwania</button>`;
@@ -908,7 +914,7 @@ function goalSheet(){const s=S.settings,PR=LVL()==='PR',g=Object.assign({},s.goa
  draw()}
 function bindGoal(root){(root||document).querySelectorAll('[data-goal]').forEach(b=>b.onclick=goalSheet);
  (root||document).querySelectorAll('[data-chal]').forEach(b=>b.onclick=chalStart);
- (root||document).querySelectorAll('[data-gup],[data-gack]').forEach(b=>b.onclick=()=>{const s=S.settings,l=LVL();if(b.dataset.gup){s.goal=Object.assign({},s.goal,{[l]:+b.dataset.gup})}else{(s.goalAck=s.goalAck||{})[l]=goalOf(l)}syncSettings();rerender()});
+ (root||document).querySelectorAll('[data-gup],[data-gack]').forEach(b=>b.onclick=()=>{const s=S.settings,l=FVL();if(b.dataset.gup){s.goal=Object.assign({},s.goal,{[l]:+b.dataset.gup})}else{(s.goalAck=s.goalAck||{})[l]=goalOf(l)}syncSettings();rerender()});
  (root||document).querySelectorAll('[data-gdz]').forEach(b=>b.onclick=()=>{const k=b.dataset.gdz;session(pick(10,{ids:MYT().filter(t=>t.wym_szczegolowe.some(c=>dzOf(c).includes(k))).map(t=>t.id)}),DZ[k])})}
 // ---------- tryby pracy z arkuszem i ścieżka arkuszy (podręcznik, rozdz. 5.3a) ----------
 // waga próby w pomiarze: cały arkusz po kolei (a) – pełna; zadania wybrane samodzielnie (w) – połowa;
@@ -1063,12 +1069,12 @@ function heroMat(){const k=Math.floor((Date.now()-new Date().getTimezoneOffset()
  return `<svg class="hmat${anim?' anim':''}" viewBox="0 0 320 200" aria-hidden="true" focusable="false"><defs><pattern id="hmk" width="20" height="20" patternUnits="userSpaceOnUse" x="10" y="10"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".09"/></pattern></defs><rect width="320" height="200" fill="url(#hmk)"/><path d="M0 130H320M70 0V200" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><path d="M316 126l4 4-4 4M66 4l4-4 4 4" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/><path class="hc" pathLength="1" d="${d}"/>${F.pt.map((p,i)=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4" fill="var(${cs[i%4]})" fill-opacity=".75"/>`).join('')}<text class="hf" x="${Math.min(312,X(F.lx[0])).toFixed(1)}" y="${Y(F.lx[1]).toFixed(1)}" text-anchor="end">${F.f}</text></svg>`}
 // skórki z „Minutą oddechu” na Starcie (dźwięk i kolory dobiera ../quoz-misa.js)
 const ODD=['misa','alhambra','japonia'];
-function vStart(){ensurePool();const f=forecast(),st=streak(),s=S.settings;const lv=f.ready?LEVELS.filter(L=>f.pct>=L.p).length:0;const nxt=LEVELS[lv];
+function vStart(){ensurePool();const f=forecast(FVL()),st=streak(),s=S.settings;const lv=f.ready?LEVELS.filter(L=>f.pct>=L.p).length:0;const nxt=LEVELS[lv];
  const pd=poolDone(),pn=S.pool.ids.length;const due=new Date((S.pool?S.pool.lesson:S.lesson)+'T12:00');const left=Math.max(0,Math.ceil((due-new Date())/864e5));
- let h=nowHTML()+`<div class="card hero hm">${heroMat()}<div class="row"><div class="ring" style="color:#fff">${ringSVG(f.ready?f.pct:0,170,goalOf(LVL()))}<div class="c">${f.ready?`<span class="v">${f.pct}%</span><span style="font-size:.75em">prognoza ${LVL()}</span>${goalOf(LVL())?`<span style="font-size:.7em;opacity:.9">cel ${goalOf(LVL())}%</span>`:''}`:`<span class="v">?</span><span style="font-size:.75em;padding:0 22px">zrób jeszcze ${3-f.n} ${3-f.n===1?'zadanie':'zadania'}, a pokażę prognozę</span>`}</div></div>
+ let h=nowHTML()+`<div class="card hero hm">${heroMat()}<div class="row"><div class="ring" style="color:#fff">${ringSVG(f.ready?f.pct:0,170,goalOf(f.lvl))}<div class="c">${f.ready?`<span class="v">${f.pct}%</span><span style="font-size:.75em">prognoza ${f.lvl}</span>${goalOf(f.lvl)?`<span style="font-size:.7em;opacity:.9">cel ${goalOf(f.lvl)}%</span>`:''}`:`<span class="v">?</span><span style="font-size:.75em;padding:0 22px">zrób jeszcze ${3-f.n} ${3-f.n===1?'zadanie':'zadania'}, a pokażę prognozę</span>`}</div></div>
  <div style="flex:1;min-width:200px"><div class="motto">Nie zadania, a wyzwania!</div>${ODD.includes(s.theme)&&window.QMisa?'<button class="qm-start" onclick="QMisa.breathe()">◎ Minuta oddechu</button>':''}${s.countdown?`<div class="mut">Do matury z matematyki: <b>${days()} dni</b> (5 maja 2027, 9:00)</div>`:''}
  <div class="lvls">${LEVELS.map((L,i)=>`<span class="lvl ${i<lv?'got':''}" style="${i<lv?`background:var(--${L.k})`:''}">${L.p}% · ${L.n}</span>`).join('')}</div>
- <div class="mut" style="margin-top:8px">${!f.ready?'Prognoza pojawi się po trzech zadaniach.':nxt?`Do poziomu <b>„${nxt.n}”</b> brakuje ok. <b>${Math.max(1,Math.ceil((nxt.p-f.pct)/2))} pkt</b> na arkuszu.`:'Wszystkie poziomy zdobyte. Teraz najwięcej dadzą Ci spokojne powtórki.'} ${f.lo!=null?`Prawdopodobny zakres: <b>${f.lo}–${f.hi}%</b> <button class="lnk" data-met="prognoza">dlaczego zakres?</button> · <button class="lnk" onclick="go('mapa')">jak zmieniała się prognoza</button>`:`Pewność prognozy: ${f.conf}.`}${goalHTML(f)}${f.ready&&selShare()>=.25?`<br>Część wyników pochodzi z zadań wybranych samodzielnie. Liczą się one słabiej, dlatego zakres jest szerszy. Najpewniejszy obraz da próba generalna, czyli cały arkusz po kolei.`:''}</div></div></div></div>`;
+ <div class="mut" style="margin-top:8px">${!f.ready?(LVL()==='PR'?`Prognoza z poziomu ${f.lvl==='PR'?'rozszerzonego':'podstawowego'} pojawi się po trzech zadaniach z tego poziomu.`:'Prognoza pojawi się po trzech zadaniach.'):nxt?`Do poziomu <b>„${nxt.n}”</b> brakuje ok. <b>${Math.max(1,Math.ceil((nxt.p-f.pct)/2))} pkt</b> na arkuszu.`:'Wszystkie poziomy zdobyte. Teraz najwięcej dadzą Ci spokojne powtórki.'} ${f.lo!=null?`Prawdopodobny zakres: <b>${f.lo}–${f.hi}%</b> <button class="lnk" data-met="prognoza">dlaczego zakres?</button> · <button class="lnk" onclick="go('mapa')">jak zmieniała się prognoza</button>`:`Pewność prognozy: ${f.conf}.`}${LVL()==='PR'?'<br>'+flHTML(f.lvl,1):''}${goalHTML(f)}${f.ready&&selShare()>=.25?`<br>Część wyników pochodzi z zadań wybranych samodzielnie. Liczą się one słabiej, dlatego zakres jest szerszy. Najpewniejszy obraz da próba generalna, czyli cały arkusz po kolei.`:''}</div></div></div></div>`;
  if(!s.focus)h+=tlStudent();
  if(S.mv)h+=`<div class="card" id="smc" style="border-left:5px solid var(--acc)">${smeetHTML()}</div>`;
  if(!s.metAsk)h+=`<div class="card" style="border-left:5px solid var(--lv4)"><h2>Q Matura działa inaczej niż zbiór zadań</h2><p class="mut" style="margin:4px 0 8px">Aplikacja zapisuje nie tylko wynik, ale też czas, użyte podpowiedzi i to, jak pewnie oceniasz swoją odpowiedź. Na tej podstawie dobiera zadania, przypomina zadania z błędami i pokazuje prognozę wyniku z zakresem niepewności. Opis metod znajdziesz w zakładce „Jak to działa”.</p><div class="row"><button class="btn" id="metGo">Zobacz, jak to działa</button><button class="btn sec" id="metNo">Później</button></div></div>`;
@@ -1189,24 +1195,24 @@ function arkTL(ark){const ses={},rodz=n=>/diagnost/i.test(n)?'diagnostyczna':/pr
   h+=`<div class="as"><div class="am">${z.m==='P'?'arkusz<small>przykładowy</small>':MS[z.m]||z.m}${z.rodz?`<small>${z.rodz}</small>`:''}</div><div class="at">${z.a.map(a=>{const f=/S$/.test(a.id)?'formuła 2015':/X$/.test(a.id)?'arkusz II':'';
    return `<button class="ak ${a.poziom==='PR'?'pr':'pp'}" data-ark="${a.id}" title="${(a.nazwa||'')} · 180 minut">poziom ${a.poziom==='PR'?'rozszerzony':'podstawowy'}${f?`<small>${f}</small>`:''}</button>`}).join('')}</div></div>`});
  return h+'</div>'}
-function vCwicz(){const prOK=LVL()==='PR',ark=ARKS.filter(a=>a.poziom==='PP'||prOK);
- let h=`<div class="card"><h2>Ćwicz</h2><div class="row"><button class="btn" id="w">Dobrane dla Ciebie · 5 zadań</button></div><p class="mut" style="margin:6px 0 0">Z działów, które sprawiają Ci najwięcej trudności.</p></div>${metCard()}${ark.length?pathCard()+`<div class="card" id="arkc"><h2>Arkusze maturalne</h2><p class="mut" style="margin-top:0">Dotknij arkusza, aby rozwiązać go w całości jako próbę generalną albo wybrać pojedyncze zadania.</p>${arkTL(ark)}</div>`:''}
+function vCwicz(){const prOK=LVL()==='PR',cw=CWL(),ark=ARKS.filter(a=>(a.poziom==='PP'||prOK)&&(!cw||a.poziom===cw));
+ let h=`<div class="card"><h2>Ćwicz</h2>${cwHTML()}<div class="row"><button class="btn" id="w">Dobrane dla Ciebie · 5 zadań</button></div><p class="mut" style="margin:6px 0 0">Z działów, które sprawiają Ci najwięcej trudności.</p></div>${metCard()}${ark.length?pathCard()+`<div class="card" id="arkc"><h2>Arkusze maturalne</h2><p class="mut" style="margin-top:0">Dotknij arkusza, aby rozwiązać go w całości jako próbę generalną albo wybrać pojedyncze zadania.</p>${arkTL(ark)}</div>`:''}
  <div class="card"><h2>Czego chcesz poćwiczyć?</h2><input id="tq" placeholder="np. twierdzenie sinusów, logarytmy, ciąg geometryczny, okrąg…" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--ink)"><div id="tl" class="chips"></div><div id="tw" class="mut" style="margin-top:8px"></div></div>`;
  if(!prOK)h+=`<div class="card"><h2>Zmierz się z poziomem rozszerzonym</h2><p class="mut">Dla chętnych: zadanie z matury rozszerzonej. Nie wpływa na Twoją prognozę z poziomu podstawowego.</p><button class="btn sec" id="prc">Jedno zadanie z poziomu rozszerzonego</button></div>`;
  h+=`<div class="card"><h2>Wybierz dział</h2><div class="map">`;
- Object.entries(DZ).forEach(([k,v])=>{const ts=MYT().filter(t=>t.wym_szczegolowe.some(c=>dzOf(c).includes(k)));if(ts.length)h+=`<button class="tile" data-dz="${k}" style="cursor:pointer;text-align:left;font:inherit;color:inherit"><b>${v}</b><span class="mut">${ts.length} zad.</span></button>`});
- M.innerHTML=h+'</div></div>';document.getElementById('w').onclick=()=>session(pick(5),'Dobrane dla Ciebie');document.getElementById('rmgo').onclick=rmStart;M.querySelectorAll('[data-ark]').forEach(b=>b.onclick=()=>arkSheet(b.dataset.ark));bindPath(M);
- M.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>session(pick(10,{ids:MYT().filter(t=>t.wym_szczegolowe.some(c=>dzOf(c).includes(b.dataset.dz))).map(t=>t.id)}),DZ[b.dataset.dz]));
+ Object.entries(DZ).forEach(([k,v])=>{const ts=MYC().filter(t=>t.wym_szczegolowe.some(c=>dzOf(c).includes(k)));if(ts.length)h+=`<button class="tile" data-dz="${k}" style="cursor:pointer;text-align:left;font:inherit;color:inherit"><b>${v}</b><span class="mut">${ts.length} zad.</span></button>`});
+ M.innerHTML=h+'</div></div>';document.getElementById('w').onclick=()=>session(CWL()?pick(5,{ids:MYC().map(t=>t.id)}):pick(5),'Dobrane dla Ciebie');document.getElementById('rmgo').onclick=rmStart;M.querySelectorAll('[data-ark]').forEach(b=>b.onclick=()=>arkSheet(b.dataset.ark));bindPath(M);
+ M.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>session(pick(10,{ids:MYC().filter(t=>t.wym_szczegolowe.some(c=>dzOf(c).includes(b.dataset.dz))).map(t=>t.id)}),DZ[b.dataset.dz]));
  const pc=document.getElementById('prc');if(pc)pc.onclick=()=>session(pick(1,{ids:TASKS.filter(t=>t.poziom==='PR'&&CKE(t)).map(t=>t.id)}),'Zadanie z poziomu rozszerzonego');
  const q=document.getElementById('tq'),draw=()=>{const v=q.value.trim().toLowerCase();const L=topicList(v);document.getElementById('tl').innerHTML=L.slice(0,v?30:40).map(o=>`<button class="chip" data-tp="${o.id}">${o.n} <span class="mut">(${o.ids.length})</span></button>`).join('')||'<span class="mut">Nic nie znalazłem – spróbuj innego słowa albo wybierz dział poniżej.</span>';
   const w=v?WZ&&wzFind(v).slice(0,3):null;document.getElementById('tw').innerHTML=w&&w.length?`📘 We wzorach: ${w.map(x=>`<a href="#" data-wz="${x.id}">${x.t}</a>`).join(' · ')}`:'';
   M.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>startTopic(b.dataset.tp));M.querySelectorAll('[data-wz]').forEach(a=>a.onclick=e=>{e.preventDefault();wzory({id:a.dataset.wz})})};
  q.oninput=draw;draw()}
 // ---------- tematy: wąskie zestawy zadań ----------
-function topicTasks(tp){return MYT().filter(t=>t.wym_szczegolowe.some(c=>tp.c.includes(c))||(t.tp||[]).includes(tp.id))}   // t.tp: tematy dopasowane po treści przy budowie bazy
+function topicTasks(tp){return MYC().filter(t=>t.wym_szczegolowe.some(c=>tp.c.includes(c))||(t.tp||[]).includes(tp.id))}   // t.tp: tematy dopasowane po treści przy budowie bazy
 function topicList(v){const out=[];TOPICS.forEach(tp=>{const ids=topicTasks(tp).map(t=>t.id);if(!ids.length)return;if(v&&!(tp.n+' '+(tp.s||'')+' '+tp.c.map(wymTxt).join(' ')).toLowerCase().includes(v))return;out.push({id:tp.id,n:tp.n,ids})});
- if(v){Object.keys(WYM).forEach(c=>{if(!wymTxt(c).toLowerCase().includes(v)||out.some(o=>TOPICS.find(t=>t.id===o.id).c.includes(c)))return;const ids=MYT().filter(t=>t.wym_szczegolowe.includes(c)).map(t=>t.id);if(ids.length)out.push({id:'w:'+c,n:c+' '+esc(wymTxt(c).slice(0,60))+(wymTxt(c).length>60?'…':''),ids})})}return out}
-function startTopic(id){let ids,name;if(id.startsWith('w:')){const c=id.slice(2);ids=MYT().filter(t=>t.wym_szczegolowe.includes(c)).map(t=>t.id);name=c}else{const tp=TOPICS.find(t=>t.id===id);if(!tp)return go('cwicz');ids=topicTasks(tp).map(t=>t.id);name=tp.n}
+ if(v){Object.keys(WYM).forEach(c=>{if(!wymTxt(c).toLowerCase().includes(v)||out.some(o=>TOPICS.find(t=>t.id===o.id).c.includes(c)))return;const ids=MYC().filter(t=>t.wym_szczegolowe.includes(c)).map(t=>t.id);if(ids.length)out.push({id:'w:'+c,n:c+' '+esc(wymTxt(c).slice(0,60))+(wymTxt(c).length>60?'…':''),ids})})}return out}
+function startTopic(id){let ids,name;if(id.startsWith('w:')){const c=id.slice(2);ids=MYC().filter(t=>t.wym_szczegolowe.includes(c)).map(t=>t.id);name=c}else{const tp=TOPICS.find(t=>t.id===id);if(!tp)return go('cwicz');ids=topicTasks(tp).map(t=>t.id);name=tp.n}
  if(!ids.length)return go('cwicz');session(pick(Math.min(8,ids.length),{ids}),name)}
 // ---------- Wybrane wzory (broszura CKE) ----------
 function wzFind(v){v=v.toLowerCase();return WZ.hasla.filter(h=>(h.t+' '+(h.kw||'')+' '+WZ.dzialy.find(d=>d.nr===h.dz).nazwa).toLowerCase().includes(v))}
@@ -1269,17 +1275,17 @@ function vMapa(){const R=reqStates();let h=`<div class="card"><h2>Mapa umiejętn
  M.innerHTML=drogaHTML()+calHTML(false)+h+'</div>';rend(M);metLinks();
  M.querySelectorAll('.map [data-wy]').forEach(b=>b.onclick=()=>wymDet(b.dataset.wy))}
 // „Twoja droga do matury” (Postępy): prognoza z filtru Wienera na koniec każdego tygodnia (tylko z rozwiązań do tego dnia), z zakresem i celem; bez przewidywania przyszłości
-function fcHist(){const A=S.attempts||{},ds=[];Object.values(A).forEach(L=>L.forEach(a=>{if(a.d)ds.push(a.d)}));if(!ds.length)return [];
+function fcHist(l){const A=S.attempts||{},ds=[];Object.values(A).forEach(L=>L.forEach(a=>{if(a.d)ds.push(a.d)}));if(!ds.length)return [];
  ds.sort();const t0=today();let c=ds[0];const wd=(new Date(c+'T12:00:00').getDay()+6)%7;c=dAdd(c,6-wd);const P=[];
  for(let i=0;i<60&&c<t0;i++,c=dAdd(c,7))P.push(c);P.push(t0);
- return P.map(d=>[d,forecast(null,d)]).filter(x=>x[1].ready).map(([d,f])=>({d,pct:f.pct,lo:f.lo,hi:f.hi}))}
-function drogaHTML(){const H=fcHist();if(H.length<2)return `<div class="card"><h2>Twoja droga do matury</h2><p class="mut" style="margin:0">Tu pojawi się wykres prognozy tydzień po tygodniu. Potrzeba do tego co najmniej dwóch tygodni pracy, w których prognoza była już liczona.</p></div>`;
- const W=330,Hh=180,L=34,R=12,T=14,B=28,d0=new Date(H[0].d+'T12:00:00'),d1=EXAM,X=d=>L+(new Date(d+'T12:00:00')-d0)/(d1-d0)*(W-L-R),Y=p=>T+(100-p)/100*(Hh-T-B),g=goalOf(LVL());
+ return P.map(d=>[d,forecast(l,d)]).filter(x=>x[1].ready).map(([d,f])=>({d,pct:f.pct,lo:f.lo,hi:f.hi}))}
+function drogaHTML(){const l=FVL(),H=fcHist(l),pz=LVL()==='PR'?` z poziomu ${l==='PR'?'rozszerzonego':'podstawowego'}`:'';if(H.length<2)return `<div class="card"><h2>Twoja droga do matury</h2><p class="mut" style="margin:0">Tu pojawi się wykres prognozy${pz} tydzień po tygodniu. Potrzeba do tego co najmniej dwóch tygodni pracy, w których prognoza była już liczona.${LVL()==='PR'?' '+flHTML(l,1)+'.':''}</p></div>`;
+ const W=330,Hh=180,L=34,R=12,T=14,B=28,d0=new Date(H[0].d+'T12:00:00'),d1=EXAM,X=d=>L+(new Date(d+'T12:00:00')-d0)/(d1-d0)*(W-L-R),Y=p=>T+(100-p)/100*(Hh-T-B),g=goalOf(l);
  const ms=[];for(let m=new Date(d0.getFullYear(),d0.getMonth()+1,1);m<=d1;m.setMonth(m.getMonth()+1))ms.push(new Date(m));
  const RM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'],xd=dt=>L+(dt-d0)/(d1-d0)*(W-L-R);
  const band=H.filter(p=>p.lo!=null),poly=band.length>1?band.map(p=>`${X(p.d).toFixed(1)},${Y(p.hi).toFixed(1)}`).concat(band.slice().reverse().map(p=>`${X(p.d).toFixed(1)},${Y(p.lo).toFixed(1)}`)).join(' '):'';
  const last=H[H.length-1],first=H[0];
- return `<div class="card droga"><h2>Twoja droga do matury</h2><div class="mut">Prognoza ${LVL()} na koniec każdego tygodnia${g?` · cel: ${g}%`:''}</div>
+ return `<div class="card droga"><h2>Twoja droga do matury</h2><div class="mut">Prognoza ${l} na koniec każdego tygodnia${g?` · cel: ${g}%`:''}${LVL()==='PR'?' · '+flHTML(l):''}</div>
  <svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Prognoza wyniku od ${first.pct}% do ${last.pct}%${last.lo!=null?`, dziś prawdopodobny zakres ${last.lo}–${last.hi}%`:''}">
  ${[30,60,90].map(p=>`<line class="dg-s" x1="${L}" x2="${W-R}" y1="${Y(p)}" y2="${Y(p)}"/><text class="dg-t" x="4" y="${Y(p)+4}">${p}%</text>`).join('')}
  ${ms.map(m=>`<text class="dg-t" x="${xd(m)}" y="${Hh-8}" text-anchor="middle">${RM[m.getMonth()]}</text>`).join('')}
@@ -1369,9 +1375,9 @@ function vQuiz(){const q=qzLoad();nav();
  if(!q.seen){M.innerHTML=`<div class="card hero"><h2>Quiz ABCD</h2><p style="margin:0">Dziesięć pytań zamkniętych z prawdziwych matur. Za poprawną odpowiedź 100 pkt, za szybkość do 50 pkt premii, a seria poprawnych odpowiedzi to płomień 🔥.</p></div>
   <div class="card" style="border-left:5px solid var(--lv2)"><h2>🔒 To trening tylko dla Ciebie</h2><p>Wyniki quizu zostają na Twoim telefonie: nie wpływają na prognozę i nie trafiają do prowadzącego. Możesz więc śmiało strzelać i ryzykować. Pytania, na które odpowiesz źle, wrócą po dwóch dniach w powtórkach jako zwykłe zadania.</p><p class="mut" style="margin:0">Dlaczego tak? Quiz ma być ćwiczeniem bez stresu, a szybkie odpowiedzi na wyczucie zniekształciłyby pomiar. <button class="lnk" data-met="quiz">Więcej w zakładce „Jak to działa”</button></p><button class="btn" id="qzok" style="margin-top:10px">Rozumiem, gramy!</button></div>`;
   metLinks();document.getElementById('qzok').onclick=()=>{q.seen=true;qzSave(q);vQuiz()};return}
- M.innerHTML=`<div class="card"><h2>Quiz ABCD</h2><div class="mut">🔒 Wyniki zostają na tym telefonie. Rekord: <b>${q.best}</b> pkt · rozegrane: ${q.games} · błędy czekające na powtórkę: ${Object.keys(q.err).length}</div><button class="btn big" id="qzgo" style="margin-top:10px">Start: ${QZN} pytań</button></div>`;
+ M.innerHTML=`<div class="card"><h2>Quiz ABCD</h2><div class="mut">🔒 Wyniki zostają na tym telefonie. Rekord: <b>${q.best}</b> pkt · rozegrane: ${q.games} · błędy czekające na powtórkę: ${Object.keys(q.err).length}</div>${cwHTML()}<button class="btn big" id="qzgo" style="margin-top:10px">Start: ${QZN} pytań</button></div>`;
  document.getElementById('qzgo').onclick=qzStart}
-function qzStart(){const q=qzLoad(),td=today();let pool=MYT().filter(t=>t.typ==='wybor'&&t.pkt===1);
+function qzStart(){const q=qzLoad(),td=today();let pool=MYC().filter(t=>t.typ==='wybor'&&t.pkt===1);
  pool.sort((a,b)=>((q.last[a.id]||'')>(q.last[b.id]||'')?1:-1)||Math.random()-.5);   // najpierw dawno niewidziane
  const pick=pool.slice(0,Math.min(pool.length,60)).sort(()=>Math.random()-.5).slice(0,QZN);
  if(pick.some(t=>!t._full)){loadingCard('Losuję pytania…');need(pick.map(t=>t.id)).then(qzStart2.bind(null,pick)).catch(()=>loadErr(qzStart));return}qzStart2(pick)}
@@ -1395,7 +1401,7 @@ function qzEnd(){const q=qzLoad(),td=today(),rec=QZ.pts>q.best;QZ.list.forEach(t
 // Wybór trafia do dziennika zdarzeń (k:'metoda') i do raportu prowadzącego; nie wpływa na prognozę.
 let MET=null,RM=null;const RMN=10,RMP=5;
 function metLoad(){return MET?Promise.resolve(MET):fetch('data/metody.json?v=2026-12-09a').then(r=>r.json()).then(m=>{m.P=Object.fromEntries(m.pary.map(p=>[p.id,p]));MET=m;return m})}
-function metMine(){const PR=LVL()==='PR';return MET.zadania.filter(z=>byId[z.z]&&(PR||(MET.P[z.p].poziom==='PP'&&byId[z.z].poziom!=='PR')))}
+function metMine(){const c=LVL()==='PR'?CWL():'PP';return MET.zadania.filter(z=>byId[z.z]&&(c==='PP'?MET.P[z.p].poziom==='PP'&&byId[z.z].poziom!=='PR':c==='PR'?MET.P[z.p].poziom==='PR'||byId[z.z].poziom==='PR':true))}
 function metHist(){return (S&&S.met)||[]}
 function metCard(){const H=metHist(),ok=H.filter(x=>x.ok).length;
  return `<div class="card" id="rmc"><h2>Rozpoznaj metodę</h2><p class="mut" style="margin-top:0">Dziesięć zadań, które łatwo ze sobą pomylić. Przy każdym wybierasz tylko pierwszy krok rozwiązania, bez liczenia. Seria trwa około trzech minut.</p><button class="btn" id="rmgo">Zacznij serię · ${RMN} zadań</button>${H.length?`<p class="mut" style="margin:8px 0 0">Dotąd ${H.length} ${pl(H.length,'wybór','wybory','wyborów')}, w tym ${ok} ${pl(ok,'trafny','trafne','trafnych')}.</p>`:''}</div>`}
@@ -1580,13 +1586,13 @@ function vNaucz(){ensurePool();
  const reqs=Object.entries(byReq).sort((a,b)=>b[1].reduce((s,x)=>s+prio(x[1]),0)-a[1].reduce((s,x)=>s+prio(x[1]),0));
  const wrong=TASKS.filter(t=>{const a=lastScore(t.id);return a&&a.p<t.pkt});
  const RN=Object.fromEntries(REASONS);
- const F0=forecast(),RV0=reviews(),kt=(v,l,t)=>`<div${t?` title="${t}"`:''}><b>${v}</b>${l}</div>`;
- let h=`<div class="rap"><div class="card full rhd"><h2>Przed spotkaniem: ${esc(S.name)}</h2><div class="kpi rkpi">${kt(F0.pct+'%','prognoza',F0.lo!=null?'zakres 80%: '+F0.lo+'–'+F0.hi+'%':'')}${kt(fl.length,'zgłoszenia')}${S.mode==='kurs'&&S.pool?kt(pd+'/'+S.pool.ids.length,'zadania na tydzień'):''}${kt(RV0.length,'powtórki na dziś')}${kt(dni(streak()).replace(/ .*/,''),'seria (dni)')}${kt(wrong.length,'zadania z błędem')}</div>
+ const F0=forecast(),FP0=LVL()==='PR'?forecast('PP'):null,fpc=f=>f.ready?f.pct+'%':'–',RV0=reviews(),kt=(v,l,t)=>`<div${t?` title="${t}"`:''}><b>${v}</b>${l}</div>`;
+ let h=`<div class="rap"><div class="card full rhd"><h2>Przed spotkaniem: ${esc(S.name)}</h2><div class="kpi rkpi">${FP0?kt(fpc(F0)+' · '+fpc(FP0),'prognoza PR · PP',[F0,FP0].map(f=>f.lo!=null?f.lvl+': zakres 80% '+f.lo+'–'+f.hi+'%':'').filter(Boolean).join('; ')):kt(fpc(F0),'prognoza',F0.lo!=null?'zakres 80%: '+F0.lo+'–'+F0.hi+'%':'')}${kt(fl.length,'zgłoszenia')}${S.mode==='kurs'&&S.pool?kt(pd+'/'+S.pool.ids.length,'zadania na tydzień'):''}${kt(RV0.length,'powtórki na dziś')}${kt(dni(streak()).replace(/ .*/,''),'seria (dni)')}${kt(wrong.length,'zadania z błędem')}</div>
  <div class="mut" style="margin-top:6px">Tryb: ${S.mode==='kurs'?'kurs z zadaniami na tydzień':'tylko konsultacje'} · kod: ${esc(S.code)} · ostatnia aktywność: ${esc(S.last||'–')} · ◇ = zadanie bliźniacze Q Matura</div><div class="row rbt"><button class="btn sec" id="cp">Kopiuj agendę</button><button class="btn sec" id="disc">Oznacz zgłoszenia jako omówione</button><button class="btn sec" id="rl">Odśwież</button></div></div><div class="rcol">`;
  if(ADMIN&&S.pomUse){const g={};S.pomUse.forEach(r=>{const a=(g[r.t]=g[r.t]||{n:0,s:0,z:0,last:''});a.n++;a.s+=r.s;if(r.src==='zadanie')a.z++;if(r.d>a.last)a.last=r.d});const ks=Object.keys(g).sort((a,b)=>g[b].n-g[a].n);
   h+=`<div class="card" id="pomu"><h2>Animacje</h2>${ks.length?`<div class="chips">${ks.map(t=>{const o=POM.find(x=>x.id===t)||{e:'',n:t},a=g[t];return `<span class="chip" title="ostatnio ${a.last}; z zadania: ${a.z}">${o.e} ${o.n} ×${a.n} · ${a.s<60?a.s+' s':Math.round(a.s/60)+' min'}</span>`}).join('')}</div><p class="mut" style="margin:6px 0 0">Otwarcia przy zadaniach pokazują, gdzie uczeń sam szukał wsparcia – warto porównać je z agendą zgłoszeń.</p>`:'<div class="mut">Uczeń nie otwierał jeszcze animacji.</div>'}</div>`}
  if(ADMIN&&ROSTER){const su=(ROSTER.students||[]).find(u=>u.code===S.code)||{};h+=`<div class="card"><h2>Spotkania</h2><label class="sw rmv"><span><b>Uczeń widzi swoje spotkania</b><br><span class="mut">na stronie startowej zobaczy najbliższe spotkanie, może potwierdzić termin, napisać, że nie pasuje, zaproponować inny albo poprosić o spotkanie; nie widzi płatności ani Twoich notatek</span></span><input type="checkbox" id="mvis" ${su.mv?'checked':''}></label><div id="mc">${meetHTML(S.code,'all',1)}</div></div>`}
- {const f=forecast(),RV=reviews(),F=x=>x.toFixed(2).replace('.',',');h+=`<div class="card"><h2>Pomiar</h2>${f.th!=null?`<div class="sw"><span>Umiejętność θ dziś (model Rascha z filtrem Wienera, skala logitowa; 0 = przeciętny maturzysta 2026)</span><b>${F(f.th)} ± ${F(f.se)}</b></div><div class="sw"><span>Prognoza i zakres 80%</span><b>${f.pct}% (${f.lo}–${f.hi}%)</b></div>${LVL()==='PP'?`<div class="sw"><span>Szansa na wynik ≥ 30% (model)</span><b>${Math.round(f.pass*100)}%</b></div>`:''}`:'<div class="mut">Za mało prób do pomiaru (potrzebne 3 zadania z łatwością CKE).</div>'}<div class="sw"><span>Powtórki na dziś: po błędzie (2, 5, 12 dni) · podtrzymujące (15% dni do matury, 3–21 dni)</span><b>${RV.filter(x=>!x.m).length} · ${RV.filter(x=>x.m).length}</b></div><div class="mut">Metoda i ograniczenia: Podręcznik, rozdz. 4–7.</div></div>`+calHTML(true)}
+ {const RV=reviews(),F=x=>x.toFixed(2).replace('.',','),two=LVL()==='PR',pf=f=>two?(f.lvl==='PR'?' – poziom rozszerzony':' – poziom podstawowy'):'';h+=`<div class="card"><h2>Pomiar</h2>${two?'<div class="mut">Dwa niezależne pomiary: zadania z poziomu podstawowego zasilają tylko prognozę PP, a zadania z poziomu rozszerzonego tylko prognozę PR.</div>':''}${(two?['PR','PP']:[LVL()]).map(l=>{const f=forecast(l);return f.th!=null?`<div class="sw"><span>Umiejętność θ dziś${pf(f)} (model Rascha z filtrem Wienera, skala logitowa; 0 = przeciętny zdający ten poziom w 2026 r.)</span><b>${F(f.th)} ± ${F(f.se)}</b></div><div class="sw"><span>Prognoza i zakres 80%${pf(f)}</span><b>${f.pct}% (${f.lo}–${f.hi}%)</b></div>${l==='PP'?`<div class="sw"><span>Szansa na wynik ≥ 30% z poziomu podstawowego (model)</span><b>${Math.round(f.pass*100)}%</b></div>`:''}`:`<div class="mut">${two?'Poziom '+(l==='PR'?'rozszerzony':'podstawowy')+': z':'Z'}a mało prób do pomiaru (potrzebne 3 zadania z łatwością CKE).</div>`}).join('')}<div class="sw"><span>Powtórki na dziś: po błędzie (2, 5, 12 dni) · podtrzymujące (15% dni do matury, 3–21 dni)</span><b>${RV.filter(x=>!x.m).length} · ${RV.filter(x=>x.m).length}</b></div><div class="mut">Metoda i ograniczenia: Podręcznik, rozdz. 4–7.</div></div>`+calHTML(true)}
  {const RS=reqStates(),N={nowe:0,nauka:0,opan:0,utrw:0},my=Object.keys(RS).filter(c=>RAV&&RAV[c]);my.forEach(c=>N[RS[c].s]++);const K=kwList();
   h+=`<div class="card"><h2>Opanowanie wymagań</h2><div class="mut">Stan według grafu zależności: opanowane to co najmniej 70% punktów i samodzielne poprawne rozwiązania z trzech różnych dni (z dwóch zadań), utrwalone – potwierdzone co najmniej tydzień później.</div><div class="sw"><span>Utrwalone · opanowane · w nauce · jeszcze nie ćwiczone</span><b>${N.utrw} · ${N.opan} · ${N.nauka} · ${N.nowe}</b></div>${K.length?`<div style="margin-top:6px"><b>Krok wstecz</b> <span class="mut">(dwa ostatnie zadania z wymaganiem bez kompletu punktów i słaby fundament)</span><ul style="margin:4px 0 0">${K.map(x=>`<li>${x.c} ${esc(wymK(x.c))} → fundament ${x.f} ${esc(wymK(x.f))} <span class="mut">(${stTxt(reqSt(x.f))})</span></li>`).join('')}</ul></div>`:''}</div>`}
  const sg=signals();h+=`<div class="card"><h2>Sygnały diagnostyczne</h2><div class="mut">Wzorce odczytane z wyników, czasu, podpowiedzi, samooceny i pominięć. Każdy sygnał ma interpretację i propozycję interwencji.</div>${sg.length?sg.map(x=>`<details class="kb"><summary><b>${x.ico} ${x.n}</b> <span class="mut">(${x.it.length})</span></summary><div class="mut" style="margin:6px 0">${x.it.join(' · ')}</div><div><b>Co to może znaczyć:</b> ${x.i}</div><div style="margin-top:4px"><b>Co zrobić:</b> ${x.v}</div></details>`).join(''):'<div class="mut">Za mało danych – sygnały pojawią się po kilku zadaniach.</div>'}</div>`;

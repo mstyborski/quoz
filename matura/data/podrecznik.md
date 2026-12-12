@@ -215,6 +215,8 @@ Przykład: zadanie, w którym zdający zdobyli 27% punktów, ma trudność $b\ap
 
 To przybliżenie. Łatwość jest średnią po wszystkich zdających, a średnia funkcji logistycznej nie jest funkcją logistyczną średniej. Logit łatwości nie jest więc dokładnie trudnością w modelu Rascha i zależy od tego, jak rozłożone są umiejętności w populacji. Przy umiarkowanym rozrzucie umiejętności błąd jest mały, a w zamian trudności opierają się na wynikach wszystkich zdających. Skala jest ustawiona tak, że $\theta=0$ odpowiada przeciętnemu maturzyście z 2026 r.
 
+**Dwa poziomy, dwie skale.** Łatwości zadań z poziomu rozszerzonego CKE mierzy wśród zdających rozszerzenie, a ta grupa jest wyraźnie mocniejsza od ogółu maturzystów. Zadanie PR o łatwości 50% jest więc w rzeczywistości trudniejsze od zadania PP o tej samej łatwości, choć wzór daje obu trudność $b=0$. Dlatego każdy poziom ma osobną skalę i osobny pomiar: na skali PP $\theta=0$ to przeciętny zdający poziom podstawowy, a na skali PR – przeciętny zdający rozszerzenie. Uczeń rozszerzenia ma dwie umiejętności, $\theta_{\text{PP}}$ i $\theta_{\text{PR}}$, liczone tym samym filtrem (5.4) z prób na zadaniach z danego poziomu. Przykład: seria bezbłędnych rozwiązań zadań PP podnosi prognozę z poziomu podstawowego, ale nie zmienia prognozy z rozszerzenia. Wspólna skala z przesunięciem dla zadań PR wykorzystałaby więcej danych, wymaga jednak oszacowania tego przesunięcia; zostawiamy ją na później. Uczeń poziomu podstawowego, który rozwiąże zadanie z rozszerzenia jako wyzwanie, nie zmienia tym swojej prognozy.
+
 ### 5.2a. Łatwości szacowane
 
 CKE publikuje łatwości poszczególnych zadań tylko dla sesji majowych. W bazie ma je 98 zadań z arkuszy PP i PR z maja 2025 i maja 2026. Dla pozostałych zadań (sesje czerwcowe i sierpniowe, matury próbne, formuła 2015) łatwość szacujemy „przez podobieństwo”: zadanie dostaje łatwość zbliżoną do łatwości zadań CKE o tym samym poziomie, typie, liczbie punktów, dziale i wymaganiach. Robi to narzędzie `latwosc.py` za pomocą modelu liniowego na skali logitowej:
@@ -255,7 +257,7 @@ Uczeń, który pracuje, robi postępy, więc jego umiejętność $\theta$ zmieni
 $$\theta_{\text{po}}=\theta_{\text{przed}}+\varepsilon, \qquad \varepsilon\sim N(0;\ q\,\Delta t).$$
 Model nie zakłada z góry, czy umiejętność rośnie, czy maleje. Zakłada tylko, że po dłuższym czasie może się zmienić bardziej niż po krótkim. Parametr $q$ mówi, jak szybko to się dzieje. Przyjmujemy $q=0{,}0035$ logitu² na dzień (uzasadnienie w rozdz. 5.5a). Odchylenie standardowe zmiany w ciągu miesiąca wynosi wtedy $\sqrt{0{,}0035\cdot30}\approx0{,}32$ logitu, czyli mniej więcej 7 punktów procentowych wyniku na arkuszu.
 
-Wiedzę o $\theta$ opisujemy rozkładem normalnym o średniej $m$ i wariancji $V$. Na początku jest to rozkład a priori $N(0;\ \tau^2)$ z $\tau=1{,}2$, czyli przeciętny maturzysta z 2026 r. z dużą niepewnością. Potem aplikacja przechodzi przez wszystkie próby ucznia w kolejności czasu i dla każdej wykonuje dwa kroki. Taką procedurę nazywa się filtrem Kalmana; w wersji dla modelu nieliniowego – rozszerzonym filtrem Kalmana. W podręczniku i w aplikacji mówimy krótko: **filtr Wienera**.
+Wiedzę o $\theta$ opisujemy rozkładem normalnym o średniej $m$ i wariancji $V$. Na początku jest to rozkład a priori $N(0;\ \tau^2)$ z $\tau=1{,}2$, czyli przeciętny maturzysta z 2026 r. z dużą niepewnością. Potem aplikacja przechodzi przez wszystkie próby ucznia z danego poziomu (5.2) w kolejności czasu i dla każdej wykonuje dwa kroki. Taką procedurę nazywa się filtrem Kalmana; w wersji dla modelu nieliniowego – rozszerzonym filtrem Kalmana. W podręczniku i w aplikacji mówimy krótko: **filtr Wienera**.
 
 **Krok 1, upływ czasu.** Średnia się nie zmienia, a niepewność rośnie: $V\leftarrow V+q\,\Delta t$. Im dłuższa przerwa, tym mniej wiemy o dzisiejszej umiejętności.
 
@@ -280,9 +282,9 @@ Prognoza procentowa to oczekiwany odsetek punktów na arkuszach referencyjnych, 
 $$E(\theta)=\frac{\sum_j p_j\,\sigma(\theta-b_j)}{\sum_j p_j},$$
 gdzie $p_j$ to punkty za zadanie $j$. Zakres 80% to $E\big(\hat\theta-1{,}2816\cdot SE\big)$ – $E\big(\hat\theta+1{,}2816\cdot SE\big)$, bo 1,2816 to kwantyl rzędu 0,9 rozkładu normalnego. Przykład: $\hat\theta=0{,}4$ i $SE=0{,}3$ dają na arkuszu referencyjnym PP prognozę 69% i zakres 61–76%. Zakres nie jest symetryczny, bo funkcja $E$ spłaszcza się przy wysokich wynikach. Prognoza pojawia się, gdy uczeń rozwiązał co najmniej 3 zadania z arkuszy CKE.
 
-Prognoza jest jedną liczbą obliczaną z modelu, więc pierścień na Starcie, cel ucznia, „Twoja droga do matury” w Postępach i raport prowadzącego pokazują to samo. „Twoja droga do matury” to prognoza policzona na koniec każdego tygodnia tylko z prób, które były już wtedy zapisane.
+Prognoza jest jedną liczbą obliczaną z modelu, więc pierścień na Starcie, cel ucznia, „Twoja droga do matury” w Postępach i raport prowadzącego pokazują to samo. Uczeń rozszerzenia ma dwie prognozy, PR i PP, z dwóch osobnych pomiarów (5.2). Na Starcie i w „Twojej drodze do matury” widzi jedną z nich, domyślnie PR, i przełącza je odnośnikiem pod pierścieniem; przy dniu każdej z dwóch matur na osi czasu widzi prognozę obok celu. Prowadzący widzi w raporcie obie prognozy i oba pomiary. „Twoja droga do matury” to prognoza policzona na koniec każdego tygodnia tylko z prób, które były już wtedy zapisane.
 
-Prowadzący widzi dodatkowo **szansę na wynik co najmniej 30%**, czyli próg zdania na poziomie podstawowym:
+Prowadzący widzi dodatkowo **szansę na wynik co najmniej 30%** z poziomu podstawowego, czyli próg zdania (także u ucznia rozszerzenia):
 $$P(\text{zdanie})\approx\Phi\!\left(\frac{\hat\theta-\theta_{30}}{SE}\right), \qquad E(\theta_{30})=0{,}30 .$$
 Wartość $\theta_{30}$ wyznaczamy metodą bisekcji. Tej szansy **nie pokazujemy uczniowi**. Przy niskiej wartości mogłaby odebrać mu nadzieję, a informację o niepewności przekazuje już zakres prognozy. W rozmowie warto mówić o niej ostrożnie i zawsze razem z planem, co można poprawić.
 
@@ -332,7 +334,7 @@ Mniejsze $q$ daje węższy zakres, ale za bardzo przywiązuje się do dawnych wy
 - Model zakłada, że wyniki różnych zadań są od siebie niezależne, gdy znamy umiejętność ucznia. Powtórki tego samego zadania i zadania bliźniacze to założenie naruszają. Dlatego ponowna próba tego samego zadania liczy się z połową wagi.
 - Filtr nie zakłada, że uczeń robi postępy. Przy równym, stałym wzroście prognoza spóźnia się więc o kilka punktów procentowych za prawdziwym poziomem. Wersja z dryfem usunęłaby to opóźnienie, ale z góry zakładałaby, że każdy uczeń się rozwija.
 - Ta sama wartość $q$ obowiązuje wszystkich uczniów. Gdy zbierzemy dane, można ją oszacować, także osobno dla poziomów PP i PR.
-- Model zakłada jedną umiejętność: „matematyka na maturze”. Mocne i słabe działy pokazuje Mapa umiejętności.
+- Model zakłada jedną umiejętność na każdym poziomie: „matematyka na maturze” podstawowej albo rozszerzonej. Mocne i słabe działy pokazuje Mapa umiejętności.
 - Trudności CKE pochodzą z egzaminu, a uczeń pracuje w domu, bez presji czasu i z dostępem do wzorów. Zwykle zawyża to wyniki, dlatego prognozę warto sprawdzać pełną próbą generalną.
 - Filtr Wienera przypomina system Elo, znany z szachów: także poprawia ocenę po każdym zadaniu. W odróżnieniu od Elo podaje jednak niepewność oceny i zwiększa ją, gdy uczeń długo nie ćwiczy, tak jak system Glicko [czyt. glikko] w szachach internetowych (Glickman, 1999).
 
@@ -345,6 +347,8 @@ Pod prognozą widzisz **prawdopodobny zakres**, np. „52–66%”. Po kilku zad
 
 Najwięcej o Twoim przygotowaniu mówią arkusze rozwiązywane w całości i po kolei, bo wtedy, tak jak na maturze, nie wybierasz zadań. Zadania wybrane z arkusza samodzielnie liczą się do prognozy z połową wagi, bo wszyscy chętniej sięgamy po to, co już znamy. Zadanie rozwiązane po przeczytaniu opowieści liczy się w jednej czwartej. Takie ćwiczenie jest bardzo cenne dla nauki, tylko mniej mówi o wyniku w maju, dlatego zakres prognozy robi się wtedy szerszy.
 
+Jeśli zdajesz rozszerzenie, masz dwie prognozy: z poziomu rozszerzonego i z podstawowego. Każdą liczymy tylko z zadań z jej poziomu, bo dane CKE dla obu poziomów pochodzą z różnych grup zdających. Między prognozami przełączasz się odnośnikiem pod pierścieniem.
+
 Prognoza opisuje stan na dziś i zmienia się razem z Twoją pracą.
 :::
 
@@ -352,7 +356,9 @@ Prognoza opisuje stan na dziś i zmienia się razem z Twoją pracą.
 
 Zadania na ten tydzień i zadania do krótkich sesji aplikacja losuje, ale nie każde z tą samą szansą. Każde zadanie ma wagę. Waga rośnie, gdy zadanie jest nierozwiązane albo rozwiązane słabo, gdy dotyczy słabo opanowanego wymagania i gdy uczeń zgłosił przy nim wątpliwość. Maleje, gdy uczeń rozwiązał je niedawno, a najbardziej, gdy rozwiązał je bezbłędnie. W jednej serii nie ma dwóch zadań z tej samej rodziny (oryginał i bliźniak) ani dwóch zadań o identycznym zestawie wymagań.
 
-Gdy uczeń ma w pomiarze co najmniej 5 zadań, waga uwzględnia też **strefę najbliższego rozwoju** w ujęciu Wygotskiego. Należą do niej zadania, których uczeń jeszcze nie rozwiązuje swobodnie, ale rozwiąże z wysiłkiem albo z niewielką pomocą. Model podaje przewidywaną szansę sukcesu $P=\sigma(\hat\theta-b)$, a wagę zadania mnożymy przez
+**Uczeń rozszerzenia** ćwiczy domyślnie zadania z obu poziomów. Przełącznik „oba poziomy · podstawowy · rozszerzony” w zakładce Ćwicz (ten sam w Quizie ABCD) zawęża do jednego poziomu „Dobrane dla Ciebie”, działy, wyszukiwanie tematów, arkusze, Quiz ABCD i „Rozpoznaj metodę”. Nie zmienia zadań na ten tydzień, powtórek ani ścieżki arkuszy, bo te układa plan pracy, a nie bieżący wybór. Wybór zostaje w ustawieniach ucznia.
+
+Gdy uczeń ma w pomiarze co najmniej 5 zadań, waga uwzględnia też **strefę najbliższego rozwoju** w ujęciu Wygotskiego. Należą do niej zadania, których uczeń jeszcze nie rozwiązuje swobodnie, ale rozwiąże z wysiłkiem albo z niewielką pomocą. Model podaje przewidywaną szansę sukcesu $P=\sigma(\hat\theta-b)$, gdzie $\hat\theta$ pochodzi z pomiaru na poziomie zadania, a wagę zadania mnożymy przez
 $$w \leftarrow w\cdot\Big(0{,}5+\exp\!\big(-\big(\tfrac{P-0{,}7}{0{,}2}\big)^2\big)\Big).$$
 Mnożnik wynosi 1,5 przy $P=0{,}7$, około 0,87 przy $P=0{,}5$ i spada do 0,5 dla zadań bardzo łatwych i bardzo trudnych. Zadanie z szansą około 70% trafia się więc trzy razy częściej niż zadanie, które uczeń na pewno rozwiąże albo na pewno nie rozwiąże. Żadne zadanie nie jest jednak wykluczone.
 
