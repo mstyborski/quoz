@@ -205,14 +205,14 @@ var LV = { 1: '●', 2: '◆', 3: '★' }, LVN = { 1: 'podstawowe', 2: 'rozszerz
 
 // ---------- treść: markdown z LaTeX-em ----------
 // Wzory wyjmujemy przed markdownem (żeby nie zjadł ukośników i podkreśleń) i wstawiamy po nim jako KaTeX.
-function md(src) {
+function md(src, br) {
   var keep = [];
   var s = String(src || '').replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$((?:\\\$|[^$\n])+?)\$/g, function (m, a, b, c, d) {
     var tex = a || b || c || d, disp = !!(a || b), h;
     try { h = katex.renderToString(tex, { displayMode: disp, throwOnError: false, strict: false }); } catch (e) { h = esc(m); }
     keep.push(h); return '@@K' + (keep.length - 1) + '@@';
   });
-  var html = window.marked ? (marked.parse ? marked.parse(s) : marked(s)) : '<p>' + esc(s).replace(/\n/g, '<br>') + '</p>';
+  var html = window.marked ? (marked.parse ? marked.parse(s, br ? { breaks: true } : undefined) : marked(s)) : '<p>' + esc(s).replace(/\n/g, '<br>') + '</p>';
   html = html.replace(/@@K(\d+)@@/g, function (m, i) { return keep[+i]; });
   var t = document.createElement('template'); t.innerHTML = html;
   t.content.querySelectorAll('script,iframe,object,embed,style,link,meta,form').forEach(function (e) { e.remove(); });
@@ -380,7 +380,7 @@ function stuRender() {
       h += '<div class="card"><div class="mt" data-tog="' + m.id + '"><span class="nr">' + m.nr + '</span><div style="flex:1"><b>' + esc(m.temat || 'Spotkanie ' + m.nr) + '</b>' +
         '<div class="small muted">' + (m.dzien ? fmtDay(m.dzien) + ' · ' : '') + pl(m.tasks.length, 'zadanie', 'zadania', 'zadań') + (m.tasks.length ? ', zrobione: ' + done : '') + (m.slides.length ? ' · slajdy: ' + m.slides.length : '') + '</div></div><span>' + (on ? '▴' : '▾') + '</span></div>';
       if (on) {
-        if (m.opis) h += '<div class="tex small" style="font-size:16px">' + md(m.opis) + '</div>';
+        if (m.opis) h += '<div class="tex small" style="font-size:16px">' + md(m.opis, true) + '</div>';
         m.slides.forEach(function (f) { h += '<div class="li"><span class="nr" style="background:var(--red);width:28px;height:28px;font-size:13px">▶</span><div class="x"><a href="#" data-slides="' + f.id + '">' + esc(f.nazwa) + '</a> <span class="small muted">' + (f.n < f.z ? f.n + ' z ' + pl(f.z, 'slajdu', 'slajdów', 'slajdów') : pl(f.n, 'slajd', 'slajdy', 'slajdów')) + '</span></div></div>'; });
         m.tasks.forEach(function (t, i) {
           var p = me(t.id);
