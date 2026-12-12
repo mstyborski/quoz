@@ -531,7 +531,7 @@ async function admin(sql: Sql, d: O): Promise<O> {
     }
     const grupa = await meetingGroup(sql, d.spotkanie); if (!grupa) return { ok: 0, error: 'Wybierz spotkanie.' };
     const [p] = await sql`select coalesce(max(poz), 0) + 1 as p from qkolo.zadania where spotkanie = ${int(d.spotkanie)}`;
-    const [r] = await sql`insert into qkolo.zadania ${sql({ ...f, spotkanie: int(d.spotkanie), poz: Number(p.p) })} returning id`;
+    const [r] = await sql`insert into qkolo.zadania ${sql({ ...f, spotkanie: int(d.spotkanie), poz: Number(p.p), ukryte: true })} returning id`;
     await bumpV(sql, grupa); return { ok: 1, id: Number(r.id) };
   }
   if (op === 'delTask') {
@@ -557,8 +557,8 @@ async function admin(sql: Sql, d: O): Promise<O> {
       const [p] = await tx`select coalesce(max(poz), 0) as p from qkolo.zadania where spotkanie = ${sid}`;
       let poz = Number(p.p);
       for (const t of tasks) {
-        await tx`insert into qkolo.zadania (spotkanie, poz, tytul, tresc, typ, opcje, klucz, wskazowki, rozwiazanie, poziom)
-          values (${sid}, ${++poz}, ${t.tytul}, ${t.tresc}, ${t.typ}, ${tx.array(t.opcje)}::text[], ${t.klucz}, ${tx.array(t.wskazowki)}::text[], ${t.rozwiazanie}, ${t.poziom})`;
+        await tx`insert into qkolo.zadania (spotkanie, poz, tytul, tresc, typ, opcje, klucz, wskazowki, rozwiazanie, poziom, ukryte)
+          values (${sid}, ${++poz}, ${t.tytul}, ${t.tresc}, ${t.typ}, ${tx.array(t.opcje)}::text[], ${t.klucz}, ${tx.array(t.wskazowki)}::text[], ${t.rozwiazanie}, ${t.poziom}, true)`;
       }
     });
     await bumpV(sql, grupa); return { ok: 1, n: tasks.length };
@@ -600,6 +600,8 @@ async function admin(sql: Sql, d: O): Promise<O> {
       const grupa = await meetingGroup(sql, d.spotkanie); if (grupa !== g.id) return { ok: 0, error: 'Wybierz spotkanie tej grupy.' };
       n.spotkanie = int(d.spotkanie);
       await sql`update qkolo.spotkania set otwarte = true where id = ${n.spotkanie}`;
+      // praca własna odsłania zadania spotkania (nowe zadania są ukryte do tej chwili); zostają potem dostępne, np. w domu
+      if (!d.zostawUkryte) await sql`update qkolo.zadania set ukryte = false where spotkanie = ${n.spotkanie}`;
     }
     await sql`insert into qkolo.zajecia (grupa, stan, wersja) values (${g.id}, ${sql.json(n)}, 1)
       on conflict (grupa) do update set stan = excluded.stan, wersja = qkolo.zajecia.wersja + 1, zmiana = now()`;

@@ -76,7 +76,12 @@ const day = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
   ok(s.ok && s.name === 'Ala Kowalska' && s.meetings.length === 0, 'logowanie; zamknięte spotkanie niewidoczne');
   ok(!JSON.stringify(s).includes('226'), 'uczeń nie widzi klucza');
 
-  // praca własna: otwiera spotkanie
+  // odsłonięte spotkanie bez pracy własnej: nowe zadania są ukryte
+  ok(tasks.every((t) => t.ukryte), 'nowe zadania ukryte');
+  await adm('meeting', { id: m.id, nr: 2, dzien: day(1), temat: 'Podzielność', otwarte: true });
+  s = await post({ type: 'stan', code: A, full: 1 });
+  ok(s.meetings.length === 1 && s.meetings[0].tasks.length === 0 && !JSON.stringify(s).includes('Suma cyfr'), 'spotkanie widoczne, zadania jeszcze nie');
+  // praca własna: otwiera spotkanie i odsłania zadania
   ok((await adm('live', { grupa: 'SP', tryb: 'praca', spotkanie: m.id })).ok, 'praca własna');
   s = await post({ type: 'stan', code: A, v: 0 });
   ok(s.meetings.length === 1 && s.meetings[0].tasks.length === 4 && s.live.tryb === 'praca', 'spotkanie widoczne w pracy własnej');
