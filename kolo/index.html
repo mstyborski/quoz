@@ -163,6 +163,8 @@ details.more>summary::-webkit-details-marker{display:none}
 details.more .menu{position:absolute;right:0;top:110%;z-index:5;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:6px;display:flex;flex-direction:column;gap:4px;min-width:150px}
 details.tq>summary{cursor:pointer;color:var(--muted);font-size:14px;margin-top:6px}
 .danger{color:var(--bad)!important}
+.wyn{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.wpk{font-weight:800;color:var(--navy);font-size:18px}
+.wt{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}.wt th{text-align:left;color:var(--muted);font-weight:600;font-size:13px}.wt td,.wt th{padding:4px 6px;border-top:1px solid var(--line)}
 .revsel{width:auto;padding:6px 8px;font-size:14px}
 .cell.help{box-shadow:inset 0 0 0 2px #E2B04A;background:var(--waitbg);color:var(--wait)}
 .tk{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:#fff}
@@ -399,6 +401,7 @@ function stuRender() {
         '<div class="small muted">' + (m.dzien ? fmtDay(m.dzien) + ' · ' : '') + pl(m.tasks.length, 'zadanie', 'zadania', 'zadań') + (m.tasks.length ? ', zrobione: ' + done : '') + (m.slides.length ? ' · pliki: ' + m.slides.length : '') + '</div></div><span>' + (on ? '▴' : '▾') + '</span></div>';
       if (on) {
         if (m.opis) h += '<div class="tex small" style="font-size:16px">' + md(m.opis, true) + '</div>';
+        (m.wyniki || []).forEach(function (w) { h += wynikCard(w); });
         m.slides.forEach(function (f) { h += '<div class="li"><span class="nr" style="background:var(--red);width:28px;height:28px;font-size:13px">▶</span><div class="x"><a href="#" data-slides="' + f.id + '">' + esc(f.nazwa) + '</a> <span class="small muted">' + (f.n < f.z ? f.n + ' z ' + pl(f.z, 'strony', 'stron', 'stron') : pl(f.n, 'strona', 'strony', 'stron')) + '</span></div></div>'; });
         m.tasks.forEach(function (t, i) {
           var p = me(t.id);
@@ -460,6 +463,16 @@ function viewer(req, title) {
   });
 }
 
+// Wynik testu ucznia: punkty i to, które pozycje wymagają poprawy (bez poprawnych odpowiedzi).
+function wynikCard(w) {
+  var f = function (v) { return String(Math.round(v * 10) / 10).replace('.', ','); }, mk = function (v) { return v === null || v === undefined ? '<span class="tag">brak</span>' : v > 0 ? '<span class="tag ok">✓ dobrze</span>' : '<span class="tag bad">✗ do poprawy</span>'; };
+  var h = '<div class="wyn"><div class="row"><b style="flex:1">' + esc(w.nazwa) + '</b><span class="wpk">' + f(w.pkt) + ' / ' + f(w.maks) + ' pkt</span></div><table class="wt">';
+  if (w.pary) {
+    h += '<tr><th>Zadanie</th><th>Wynik</th><th>Uzasadnienie</th></tr>';
+    for (var i = 0; i < w.poz.length; i += 2) h += '<tr><td>' + (i / 2 + 1) + '</td><td>' + mk(w.poz[i]) + '</td><td>' + (i + 1 < w.poz.length ? mk(w.poz[i + 1]) : '') + '</td></tr>';
+  } else w.poz.forEach(function (v, i) { h += '<tr><td>Pytanie ' + (i + 1) + '</td><td>' + mk(v) + '</td></tr>'; });
+  return h + '</table></div>';
+}
 function taskCard(t, o) {
   var p = me(t.id), h = '', L = U.d.live, isLive = L.tryb === 'pytanie' && L.zadanie === t.id;
   h += '<div class="card task' + (o.live ? ' live' : '') + '" data-task="' + t.id + '">';
@@ -753,6 +766,56 @@ function tabMeetings() {
 function seg(attr, id, cur, opts) {   // przełącznik segmentowy: zaznaczony jest bieżący stan
   return '<div class="seg" role="group">' + opts.map(function (o) { return '<button type="button" class="' + (o[0] === cur ? 'on' : '') + '" aria-pressed="' + (o[0] === cur) + '" ' + attr + '="' + id + '" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
 }
+function testsSec(m) {
+  var ts = m.testy || [], f = function (v) { return String(v).replace('.', ','); };
+  var h = '<details class="sec"' + (ts.length || P.tmiss ? ' open' : '') + '><summary>Wyniki testów <span class="small muted">(' + ts.length + ')</span></summary>';
+  ts.forEach(function (t) {
+    h += '<div class="li" style="flex-wrap:wrap"><div class="x" style="flex:1 1 100%"><b>' + esc(t.nazwa) + '</b><div class="small muted">' + pl(t.ile, 'uczeń', 'uczniów', 'uczniów') + ' · średnio ' + f(t.sr) + ' / ' + f(t.maks) + ' pkt</div></div>' +
+      seg('data-tshow', t.id, t.widoczne ? '1' : '0', [['0', '🙈 Ukryte'], ['1', '👁 Widoczne']]) + '<button class="btn sm ghost danger" data-tdelx="' + t.id + '" aria-label="Usuń wyniki">🗑</button></div>';
+  });
+  if (P.tmiss && P.tmiss.sp === m.id) {
+    var us = P.d.students.filter(function (s) { return s.group === P.g; });
+    h += '<div class="msg" style="margin:8px 0"><b>Nie dopasowałem do uczniów:</b> wybierz osobę albo „pomiń”, potem zapisz.</div>' + P.tmiss.miss.map(function (r) {
+      return '<div class="row" style="margin:4px 0"><span style="flex:1">' + esc(r.name) + ' (' + f(r.pkt) + ' pkt)</span><select class="inp" style="width:auto" data-tmap="' + esc(r.k) + '"><option value="">–</option><option value="-">pomiń</option>' +
+        us.map(function (s) { return '<option value="' + esc(s.code) + '">' + esc(s.name) + '</option>'; }).join('') + '</select></div>';
+    }).join('') + '<button class="btn sm" data-tmapok="' + m.id + '">Zapisz przypisania</button>';
+  }
+  var sk = 'kolo' + String(P.g).toLowerCase();
+  h += '<form data-timp="' + m.id + '" class="grid2" style="margin-top:10px;align-items:end"><div><label class="f">Nazwa dla uczniów</label><input class="inp" name="nazwa" value="Test wejścia"></div>' +
+    '<div><label class="f">Skrót testu w Q Teście</label><input class="inp" name="skrot" value="' + esc(sk) + '"></div>' +
+    '<label class="row" style="gap:8px;grid-column:1/-1"><input type="checkbox" name="pary" checked> Pozycje parami: wynik, uzasadnienie</label>' +
+    '<div class="row" style="grid-column:1/-1"><button class="btn sm">Pobierz wyniki z Q Testu</button><label class="btn sm ghost" style="cursor:pointer">albo plik CSV z Q Testu<input type="file" accept=".csv,text/csv" data-tcsv="' + m.id + '" hidden></label></div></form>' +
+    '<p class="small muted">Uczeń zobaczy swój wynik i to, które pozycje są do poprawy, bez poprawnych odpowiedzi, dopiero po przełączeniu na „Widoczne”. Ponowne wczytanie tej samej nazwy aktualizuje wyniki.</p></details>';
+  return h;
+}
+function csvRows(txt) {   // eksport Q Testu: średniki, nagłówek „Nr albumu;Imię i nazwisko;…;Punkty;Maks.;…;P1;P2…”
+  var L = txt.replace(/^\ufeff/, '').split(/\r?\n/).filter(function (x) { return x.trim(); }).map(function (x) { return x.split(';').map(function (c) { return c.replace(/^"|"$/g, '').replace(/""/g, '"'); }); });
+  var hd = L.shift() || [], ix = function (n) { return hd.indexOf(n); }, ps = [];
+  hd.forEach(function (c, i) { if (/^P\d+$/.test(c)) ps.push(i); });
+  return L.filter(function (r) { return ix('Stan') < 0 || r[ix('Stan')] === 'done'; }).map(function (r) {
+    return { alb: r[ix('Nr albumu')], name: r[ix('Imię i nazwisko')], pkt: +String(r[ix('Punkty')]).replace(',', '.'), maks: +String(r[ix('Maks.')]).replace(',', '.'), p: ps.map(function (i) { return r[i] === '' ? null : +String(r[i]).replace(',', '.'); }) };
+  });
+}
+function bindTests() {
+  var run = function (sp, o) {
+    P.tlast = { sp: sp, o: o };
+    adm('testImport', o).then(function (r) {
+      if (!r.ok) return toast(r.error || 'Nie udało się wczytać wyników.', 1);
+      P.tmiss = r.miss.length ? { sp: sp, miss: r.miss } : null;
+      toast('Wczytano wyniki: ' + r.n + (r.miss.length ? ', do przypisania: ' + r.miss.length : '') + '.'); panelLoad();
+    });
+  };
+  document.querySelectorAll('[data-timp]').forEach(function (f) {
+    var sp = +f.dataset.timp, base = function () { return { spotkanie: sp, nazwa: f.nazwa.value, pary: f.pary.checked }; };
+    f.onsubmit = function (e) { e.preventDefault(); var o = base(); o.skrot = f.skrot.value; run(sp, o); };
+    f.querySelector('[data-tcsv]').onchange = function () { var fl = this.files[0]; if (!fl) return; fl.text().then(function (t) { var o = base(); o.rows = csvRows(t); run(sp, o); }); };
+  });
+  document.querySelectorAll('[data-tmapok]').forEach(function (b) {
+    b.onclick = function () { var m = {}; document.querySelectorAll('[data-tmap]').forEach(function (s) { if (s.value) m[s.dataset.tmap] = s.value; }); var o = Object.assign({}, P.tlast.o, { przypisz: m }); run(P.tlast.sp, o); };
+  });
+  document.querySelectorAll('[data-tshow]').forEach(function (b) { b.onclick = function () { if (b.classList.contains('on')) return; act(adm('testShow', { id: +b.dataset.tshow, on: b.dataset.v === '1' }), b.dataset.v === '1' ? 'Uczniowie widzą swoje wyniki.' : 'Wyniki ukryte.'); }; });
+  document.querySelectorAll('[data-tdelx]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć wyniki testu?', tekst: 'Wyniki znikną z aplikacji. Q Test ich nie traci.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('testDel', { id: +b.dataset.tdelx }), 'Wyniki usunięte.'); }); }; });
+}
 function meetingBody(m) {
   var ts = m.tasks, wr = ts.filter(function (t) { return t.rozwiazanie; });
   var vis = !ts.length ? '' : ts.every(function (t) { return t.ukryte; }) ? '1' : ts.every(function (t) { return !t.ukryte; }) ? '0' : '';
@@ -761,6 +824,7 @@ function meetingBody(m) {
   h += '<details class="sec"><summary>Dane i opis spotkania</summary><form data-mf="' + m.id + '" class="grid2" style="margin-top:10px;align-items:end"><div><label class="f">Numer</label><input class="inp" name="nr" type="number" value="' + m.nr + '"></div><div><label class="f">Data</label><input class="inp" name="dzien" type="date" value="' + esc(m.dzien) + '"></div>' +
     '<div style="grid-column:1/-1"><label class="f">Temat</label><input class="inp" name="temat" value="' + esc(m.temat) + '"></div><div style="grid-column:1/-1"><label class="f">Opis dla uczniów (markdown, LaTeX; każda linia osobno)</label><textarea class="inp" name="opis" style="min-height:120px">' + esc(m.opis) + '</textarea></div>' +
     '<div class="row" style="grid-column:1/-1"><button class="btn sm">Zapisz spotkanie</button><span style="flex:1"></span><button class="btn sm ghost danger" type="button" data-mdel="' + m.id + '">Usuń spotkanie</button></div></form></details>';
+  h += testsSec(m);
   h += '<details class="sec"' + (m.slides.length ? ' open' : '') + '><summary>Slajdy i pliki PDF <span class="small muted">(' + m.slides.length + ')</span></summary><p class="small muted" style="margin:4px 0">Wgraj dowolny PDF: slajdy, test wejścia, egzamin wstępny, rozwiązania. Przeglądarka zamieni każdą stronę na obraz. Uczniowie widzą tylko odsłonięte strony, bez pliku do pobrania.</p>';
   m.slides.forEach(function (f) { h += slideRow(f); });
   h += '<div class="row" style="margin-top:8px"><input type="file" accept="application/pdf,.pdf" data-up="' + m.id + '"><span class="small muted" id="upst-' + m.id + '"></span></div></details>';
@@ -813,6 +877,7 @@ function bindMeetings() {
   document.querySelectorAll('[data-hide]').forEach(function (b) { b.onclick = function () { act(adm('hide', { id: +b.dataset.hide, on: b.dataset.on === '1' }), b.dataset.on === '1' ? 'Zadanie ukryte.' : 'Zadanie odsłonięte.'); }; });
   document.querySelectorAll('[data-hideall]').forEach(function (b) { b.onclick = function () { if (b.classList.contains('on')) return; act(adm('hide', { spotkanie: +b.dataset.hideall, on: b.dataset.v === '1' }), b.dataset.v === '1' ? 'Zadania ukryte.' : 'Zadania widoczne dla uczniów.'); }; });
   document.querySelectorAll('[data-revall]').forEach(function (b) { b.onclick = function () { if (b.classList.contains('on')) return; act(adm('reveal', { spotkanie: +b.dataset.revall, on: revOn(b.dataset.v) }), REVT[b.dataset.v]); }; });
+  bindTests();
   document.querySelectorAll('[data-mvis]').forEach(function (b) {
     b.onclick = function () {
       if (b.classList.contains('on')) return;

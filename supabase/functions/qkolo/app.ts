@@ -211,6 +211,8 @@ async function studentView(sql: Sql, u: O): Promise<O> {
   const sp = await sql`select id, nr, dzien::text as dzien, temat, opis from qkolo.spotkania where grupa = ${u.grupa} and otwarte order by nr, id`;
   const ids = sp.map((s: O) => s.id);
   const zs = ids.length ? await sql`select * from qkolo.zadania where spotkanie in ${sql(ids)} and not ukryte order by poz, id` : [];
+  const wy = ids.length && u.kod ? await sql`select t.spotkanie, t.nazwa, t.maks, t.pary, w.pkt, w.poz from qkolo.testy t join qkolo.wyniki w on w.test = t.id
+    where t.spotkanie in ${sql(ids)} and t.widoczne and w.kod = ${u.kod} order by t.id` : [];
   const pr = ids.length ? await sql`select p.id, p.spotkanie, p.nazwa, p.widoczne_do, (select count(*)::int from qkolo.slajdy s where s.prezentacja = p.id) as n
     from qkolo.prezentacje p where p.spotkanie in ${sql(ids)} and p.widoczne_do > 0 order by p.poz, p.id` : [];
   // zadanie z tablicy jest widoczne, nawet gdy jego spotkanie nie jest jeszcze otwarte
@@ -243,7 +245,8 @@ async function studentView(sql: Sql, u: O): Promise<O> {
     live: { tryb: stan.tryb || 'brak', zadanie: stan.zadanie || null, otwarte: !!stan.otwarte, spotkanie: stan.spotkanie || null },
     meetings: sp.map((s: O) => ({ id: Number(s.id), nr: s.nr, dzien: s.dzien, temat: s.temat, opis: s.opis,
       tasks: zs.filter((z: O) => Number(z.spotkanie) === Number(s.id)).map((z: O) => pub(z, seen)),
-      slides: pr.filter((p: O) => Number(p.spotkanie) === Number(s.id) && p.n).map((p: O) => ({ id: Number(p.id), nazwa: p.nazwa, n: Math.min(p.n, p.widoczne_do), z: p.n })) })),
+      slides: pr.filter((p: O) => Number(p.spotkanie) === Number(s.id) && p.n).map((p: O) => ({ id: Number(p.id), nazwa: p.nazwa, n: Math.min(p.n, p.widoczne_do), z: p.n })),
+      wyniki: wy.filter((w: O) => Number(w.spotkanie) === Number(s.id)).map((w: O) => ({ nazwa: w.nazwa, pkt: Number(w.pkt), maks: Number(w.maks), pary: w.pary, poz: w.poz })) })),
     liveTask: lz ? pub(lz, seen) : null, me };
 }
 
@@ -393,13 +396,16 @@ async function adminLoad(sql: Sql): Promise<O> {
   const pr = await sql`select p.id, p.spotkanie, p.nazwa, p.widoczne_do, p.dodano, (select count(*)::int from qkolo.slajdy x where x.prezentacja = p.id) as n
     from qkolo.prezentacje p order by p.poz, p.id`;
   const lv = await sql`select grupa, stan, wersja from qkolo.zajecia`;
+  const te = await sql`select t.id, t.spotkanie, t.nazwa, t.maks, t.n, t.pary, t.widoczne, count(w.kod)::int as ile, coalesce(avg(w.pkt), 0)::float as sr
+    from qkolo.testy t left join qkolo.wyniki w on w.test = t.id group by t.id order by t.id`;
   return { ok: 1, today: today(), przechowywanie: await retention(sql),
     groups: groups.map((g: O) => ({ ...g, live: (lv.find((l: O) => l.grupa === g.id) || { stan: {} }).stan })),
     students: st.map((u: O) => ({ code: u.kod, name: u.imie, group: u.grupa, wygasa: u.wygasa || '', koniec: u.koniec || '', on: u.aktywny, last: stamp(u.ostatnio), pin: u.pin_od ? stamp(u.pin_od) : '' })),
     meetings: sp.map((s: O) => ({ id: Number(s.id), grupa: s.grupa, nr: s.nr, dzien: s.dzien || '', temat: s.temat, opis: s.opis, otwarte: s.otwarte,
       tasks: zs.filter((z: O) => Number(z.spotkanie) === Number(s.id)).map((z: O) => ({ id: Number(z.id), tytul: z.tytul, tresc: z.tresc, typ: z.typ, opcje: z.opcje,
         klucz: z.klucz, wskazowki: z.wskazowki, rozwiazanie: z.rozwiazanie, rozw: z.rozw_widoczne, rz: z.rozw_na_zadanie, ukryte: z.ukryte, poziom: z.poziom })),
-      slides: pr.filter((p: O) => Number(p.spotkanie) === Number(s.id)).map((p: O) => ({ id: Number(p.id), nazwa: p.nazwa, n: p.n, widoczne: p.widoczne_do, dodano: stamp(p.dodano) })) })) };
+      slides: pr.filter((p: O) => Number(p.spotkanie) === Number(s.id)).map((p: O) => ({ id: Number(p.id), nazwa: p.nazwa, n: p.n, widoczne: p.widoczne_do, dodano: stamp(p.dodano) })),
+      testy: te.filter((t: O) => Number(t.spotkanie) === Number(s.id)).map((t: O) => ({ id: Number(t.id), nazwa: t.nazwa, maks: Number(t.maks), n: t.n, pary: t.pary, widoczne: t.widoczne, ile: t.ile, sr: Math.round(t.sr * 10) / 10 })) })) };
 }
 
 async function meetingGroup(sql: Sql, id: unknown): Promise<string | null> {
@@ -422,6 +428,46 @@ function taskFields(d: O): O | string {
   if (typ === 'liczba' && !klucz) return 'Podaj poprawną odpowiedź (kilka możliwych oddziel średnikiem).';
   return { typ, opcje: typ === 'wybor' ? opcje : [], klucz: typ === 'otwarte' ? '' : klucz, wskazowki: wsk, tytul: clean(d.tytul, 200), tresc: text(d.tresc, 20000),
     rozwiazanie: text(d.rozwiazanie, 40000), poziom: Math.min(3, Math.max(1, int(d.poziom) || 1)) };
+}
+
+// ---------- wyniki testów ----------
+// Dopasowanie wiersza wyniku do ucznia grupy po imieniu i nazwisku (bez wielkości liter i polskich znaków);
+// Q Test w testach kółka tworzy „numer albumu” z imienia i nazwiska tak samo (albZImienia w test/index.html).
+const PLM: O = { 'ą': 'a', 'ć': 'c', 'ę': 'e', 'ł': 'l', 'ń': 'n', 'ó': 'o', 'ś': 's', 'ź': 'z', 'ż': 'z' };
+const nkey = (s: unknown) => String(s ?? '').toLowerCase().replace(/[ąćęłńóśźż]/g, (c) => PLM[c]).toUpperCase().replace(/[^A-Z0-9]/g, '');
+async function testImport(sql: Sql, d: O): Promise<O> {
+  const sid = int(d.spotkanie), grupa = await meetingGroup(sql, sid); if (!grupa) return { ok: 0, error: 'Wybierz spotkanie.' };
+  const nazwa = clean(d.nazwa, 120) || 'Test';
+  let rows: O[] = [];
+  if (d.skrot) {   // wprost z bazy Q Testu: zakończone próby bieżącego terminu
+    const sk = String(d.skrot).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
+    const [t] = await sql`select sesja from qtest.testy where skrot = ${sk}`; if (!t) return { ok: 0, error: 'W Q Teście nie ma testu „' + sk + '”.' };
+    const pr = await sql`select alb, imie, pts, max, pos from qtest.proby where test = ${sk} and sesja = ${t.sesja} and stan = 'done' order by imie`;
+    rows = pr.map((r: O) => ({ alb: r.alb, name: r.imie, pkt: Number(r.pts), maks: Number(r.max), p: (r.pos || []).map((x: O) => x.got === undefined || x.got === null ? null : Number(x.got)) }));
+  } else if (Array.isArray(d.rows)) {
+    rows = d.rows.slice(0, 500).map((r: O) => ({ alb: clean(r.alb, 40), name: clean(r.name, 80), pkt: Number(r.pkt) || 0, maks: Number(r.maks) || 0,
+      p: (Array.isArray(r.p) ? r.p : []).slice(0, 200).map((x: unknown) => x === null || x === '' || x === undefined ? null : Number(x)) }));
+  }
+  if (!rows.length) return { ok: 0, error: 'Brak wyników do wczytania.' };
+  const us = await sql`select kod, imie from qkolo.uczniowie where grupa = ${grupa}`;
+  const byName: O = {}; us.forEach((u: O) => { byName[nkey(u.imie)] = u.kod; });
+  const przyp: O = d.przypisz && typeof d.przypisz === 'object' ? d.przypisz : {};
+  const ok: O[] = [], miss: O[] = [];
+  for (const r of rows) {
+    const k = nkey(r.alb) || nkey(r.name), kod = przyp[k] && us.some((u: O) => u.kod === przyp[k]) ? przyp[k] : byName[nkey(r.name)] || byName[nkey(r.alb)];
+    if (przyp[k] === '-') continue;
+    (kod ? ok : miss).push({ ...r, k, kod });
+  }
+  const n = Math.max(0, ...rows.map((r: O) => r.p.length)), maks = Math.max(0, ...rows.map((r: O) => r.maks));
+  const id = await sql.begin(async (tx: Sql) => {
+    const [t] = await tx`insert into qkolo.testy (spotkanie, nazwa, maks, n, pary) values (${sid}, ${nazwa}, ${maks}, ${n}, ${d.pary !== false})
+      on conflict (spotkanie, nazwa) do update set maks = excluded.maks, n = excluded.n, pary = excluded.pary returning id`;
+    for (const r of ok) await tx`insert into qkolo.wyniki (test, kod, pkt, poz) values (${t.id}, ${r.kod}, ${r.pkt}, ${tx.json(r.p)})
+      on conflict (test, kod) do update set pkt = excluded.pkt, poz = excluded.poz`;
+    return Number(t.id);
+  });
+  await bumpV(sql, grupa);
+  return { ok: 1, id, n: ok.length, miss: miss.map((r: O) => ({ k: r.k, name: r.name, pkt: r.pkt })) };
 }
 
 async function admin(sql: Sql, d: O): Promise<O> {
@@ -499,9 +545,11 @@ async function admin(sql: Sql, d: O): Promise<O> {
     const [u] = await sql.unsafe(`select ${UCOLS} from qkolo.uczniowie u join qkolo.grupy g on g.id = u.grupa where u.klucz = $1`, [ckey(d.code)]);
     if (!u) return { ok: 0, error: 'Nie ma takiego ucznia.' };
     const ev = await sql`select e.przyjeto, e.rodzaj, e.dane, z.tytul from qkolo.zdarzenia e join qkolo.zadania z on z.id = e.zadanie where e.kod = ${u.kod} order by e.id`;
+    const wt = await sql`select t.nazwa, w.pkt, t.maks, w.poz from qkolo.wyniki w join qkolo.testy t on t.id = w.test where w.kod = ${u.kod}`;
     await log(sql, M, '', 'eksport danych ucznia', u.kod);
     return { ok: 1, data: { kod: u.kod, imie: u.imie, grupa: u.grupa, wygasa: u.koniec || '', utworzono: stamp(u.utworzono), ostatnio: stamp(u.ostatnio),
-      zdarzenia: ev.map((x: O) => ({ kiedy: stamp(x.przyjeto), rodzaj: x.rodzaj, zadanie: x.tytul, dane: x.dane })) } };
+      zdarzenia: ev.map((x: O) => ({ kiedy: stamp(x.przyjeto), rodzaj: x.rodzaj, zadanie: x.tytul, dane: x.dane })),
+      wyniki: wt.map((x: O) => ({ test: x.nazwa, pkt: Number(x.pkt), maks: Number(x.maks), pozycje: x.poz })) } };
   }
 
   // spotkania i zadania
@@ -517,6 +565,14 @@ async function admin(sql: Sql, d: O): Promise<O> {
       const [r] = await sql`insert into qkolo.spotkania ${sql({ ...f, grupa })} returning id`; d.id = r.id;
     }
     await bumpV(sql, grupa!); return { ok: 1, id: Number(d.id) };
+  }
+  if (op === 'testImport') return await testImport(sql, d);
+  if (op === 'testShow' || op === 'testDel') {
+    const [t] = await sql`select t.id, s.grupa from qkolo.testy t join qkolo.spotkania s on s.id = t.spotkanie where t.id = ${int(d.id)}`;
+    if (!t) return { ok: 0, error: 'Nie ma takiego testu.' };
+    if (op === 'testDel') await sql`delete from qkolo.testy where id = ${t.id}`;
+    else await sql`update qkolo.testy set widoczne = ${!!d.on} where id = ${t.id}`;
+    await bumpV(sql, t.grupa); return { ok: 1 };
   }
   if (op === 'delMeeting') {
     const grupa = await meetingGroup(sql, d.id); if (!grupa) return { ok: 0, error: 'Nie ma takiego spotkania.' };

@@ -211,6 +211,29 @@ const day = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
   ok((await adm('podglad', { grupa: 'SP', pin: '0000', s: { type: 'login' } })).error === 'pin', 'podgląd tylko z PIN-em');
   ok((await adm('podglad', { grupa: 'SP', s: { type: 'admin' } })).ok === 0, 'podgląd tylko dla żądań ucznia');
 
+  // wyniki testu: z pliku i wprost z Q Testu; uczeń widzi tylko swój wynik po odsłonięciu, bez poprawnych odpowiedzi
+  const q = (x) => fetch(BASE + '/__sql?q=' + encodeURIComponent(x)).then((r) => r.json());
+  let ti = await adm('testImport', { spotkanie: m.id, nazwa: 'Test wejścia', rows: [
+    { alb: 'ALAKOWALSKA', name: 'Ala Kowalska', pkt: 3, maks: 4, p: [1, 1, 0, 1] },
+    { alb: 'BARTN', name: 'Bartłomiej N.', pkt: 2, maks: 4, p: [1, 0, 1, null] }] });
+  ok(ti.ok && ti.n === 1 && ti.miss.length === 1 && ti.miss[0].name === 'Bartłomiej N.', 'wyniki z pliku, nieznane nazwisko do przypisania ' + JSON.stringify(ti));
+  ti = await adm('testImport', { spotkanie: m.id, nazwa: 'Test wejścia', rows: [{ alb: 'BARTN', name: 'Bartłomiej N.', pkt: 2, maks: 4, p: [1, 0, 1, null] }], przypisz: { BARTN: B } });
+  ok(ti.ok && ti.n === 1 && !ti.miss.length, 'ręczne przypisanie');
+  s = await post({ type: 'stan', code: A, full: 1 });
+  ok(!JSON.stringify(s).includes('Test wejścia'), 'wyniki ukryte do odsłonięcia');
+  await adm('testShow', { id: ti.id, on: true });
+  s = await post({ type: 'stan', code: A, full: 1 });
+  const wA = s.meetings[0].wyniki;
+  ok(wA.length === 1 && wA[0].pkt === 3 && wA[0].poz.join() === '1,1,0,1' && !JSON.stringify(s).includes('Bartłomiej'), 'uczeń widzi tylko swój wynik ' + JSON.stringify(wA));
+  L = await adm('load');
+  ok(L.meetings[0].testy[0].ile === 2 && L.meetings[0].testy[0].sr === 2.5, 'panel: liczba wyników i średnia ' + JSON.stringify(L.meetings[0].testy));
+  await q("insert into qtest.testy (skrot, sesja) values ('kolosp', 's1') on conflict do nothing");
+  await q("insert into qtest.proby (id, test, sesja, alb, imie, tok, start, total, pos, pts, max, stan) values ('x1', 'kolosp', 's1', 'ALAKOWALSKA', 'Ala Kowalska', 't', now(), 60, '[{\"got\":1},{\"got\":0}]', 1, 2, 'done')");
+  ti = await adm('testImport', { spotkanie: m.id, nazwa: 'Test z bazy', skrot: 'kolosp' });
+  ok(ti.ok && ti.n === 1, 'wyniki wprost z Q Testu ' + JSON.stringify(ti));
+  ok((await adm('testImport', { spotkanie: m.id, skrot: 'brak' })).ok === 0, 'nieznany test Q Testu');
+  ok((await adm('testDel', { id: ti.id })).ok, 'usunięcie wyników testu');
+
   // eksport, wygaśnięcie i usunięcie
   const ex = await adm('exportStudent', { code: B });
   ok(ex.ok && ex.data.imie === 'Bartek Nowak' && ex.data.zdarzenia.length >= 5, 'eksport danych ucznia');

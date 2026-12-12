@@ -24,6 +24,11 @@ komórce postępów pokazuje sposób rozwiązania (`jak()` w `app.ts`): samodzie
 po otwarciu rozwiązania, oraz „w domu”, gdy rozwiązanie przyszło w innym dniu niż data spotkania (czas Europe/Warsaw).
 Zestawienie postępów grupy (uczeń × spotkanie) pobiera się jako CSV z zakładki „Na żywo” (op `zestawienie`).
 Porównanie testu wejścia i wyjścia jest w Q Teście (`kolosp`, `kolospp`, bez numeru albumu).
+Wyniki testów (2026-12-12): w spotkaniu sekcja „Wyniki testów” wczytuje zakończone próby wprost z Q Testu (skrót, bieżący termin)
+albo z pliku CSV eksportu Q Testu (tabele `qkolo.testy`, `qkolo.wyniki`). Wiersze dopasowuje się do uczniów po imieniu i nazwisku,
+niedopasowane prowadzący przypisuje ręcznie. Po przełączeniu na „Widoczne” uczeń widzi swój wynik i pozycje do poprawy
+(parami: wynik, uzasadnienie), bez poprawnych odpowiedzi. Q Test w testach kółka (`pary: true` w `test/testy.js`) otwiera
+uzasadnienie dopiero po wpisaniu wyniku, a potem wynik blokuje.
 
 ## Adresy
 
