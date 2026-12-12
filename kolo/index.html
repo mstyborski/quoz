@@ -149,6 +149,20 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:1
 @media (max-width:640px){.tab .ti,.top button .ti{display:inline}.tab .tl,.top button .tl{display:none}.tab.on .tl{display:inline;margin-left:6px}
  .tabs{overflow:visible;flex-wrap:nowrap}.tab{flex:1 1 auto;padding:10px 6px;font-size:15px}.tab .ti{font-size:20px}
  .panel .top .in::after{display:none}#pvw{order:0}#pg{flex:1 1 100%}.panel .top button{padding:6px 10px;font-size:18px;line-height:1}}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:10px;overflow:hidden;flex:0 0 auto}
+.seg button{border:0;background:#fff;color:var(--navy);padding:7px 11px;font-weight:700;font-size:14px;cursor:pointer}.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--navy);color:#fff}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}.ctl .f{margin:0;min-width:150px}
+details.sec{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}details.sec>summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:17px;list-style-position:inside}
+details.card.sec{border-top:0;margin-top:14px}details.sec>summary h2{display:inline;font-size:19px}
+.tk2.off{background:#F6F7F9}.tk2 .tkc{margin-top:8px;gap:8px}
+.chip{border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;border:2px solid transparent;cursor:pointer}
+.chip.vis{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.chip.hid{background:#EEF0F3;color:var(--muted);border-color:var(--line)}
+details.more{position:relative;margin-left:auto}details.more>summary{list-style:none;cursor:pointer;font-size:22px;padding:2px 12px;border-radius:10px;border:2px solid var(--line);line-height:1.2}
+details.more>summary::-webkit-details-marker{display:none}
+details.more .menu{position:absolute;right:0;top:110%;z-index:5;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:6px;display:flex;flex-direction:column;gap:4px;min-width:150px}
+details.tq>summary{cursor:pointer;color:var(--muted);font-size:14px;margin-top:6px}
+.danger{color:var(--bad)!important}
 .revsel{width:auto;padding:6px 8px;font-size:14px}
 .cell.help{box-shadow:inset 0 0 0 2px #E2B04A;background:var(--waitbg);color:var(--wait)}
 .tk{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:#fff}
@@ -724,9 +738,9 @@ function drawProg() {
 function tabMeetings() {
   if (!P.g) return '<p class="muted">Najpierw dodaj grupę.</p>';
   var ms = gMeetings(), h = '';
-  h += '<div class="card"><h2>Nowe spotkanie</h2><form id="mnew" class="grid2" style="align-items:end"><div><label class="f">Numer</label><input class="inp" name="nr" type="number" min="0" value="' + ((ms.length ? ms[ms.length - 1].nr : 0) + 1) + '"></div>' +
+  h += '<details class="card sec"' + (ms.length ? '' : ' open') + '><summary><h2>＋ Nowe spotkanie</h2></summary><form id="mnew" class="grid2" style="align-items:end;margin-top:10px"><div><label class="f">Numer</label><input class="inp" name="nr" type="number" min="0" value="' + ((ms.length ? ms[ms.length - 1].nr : 0) + 1) + '"></div>' +
     '<div><label class="f">Data</label><input class="inp" name="dzien" type="date"></div><div style="grid-column:1/-1"><label class="f">Temat</label><input class="inp" name="temat" placeholder="np. Podzielność i reszty"></div>' +
-    '<div><button class="btn">Dodaj spotkanie</button></div></form></div>';
+    '<div><button class="btn">Dodaj spotkanie</button></div></form></details>';
   ms.slice().reverse().forEach(function (m) {
     var on = !!P.open[m.id];
     h += '<div class="card"><div class="mt" data-mo="' + m.id + '"><span class="nr">' + m.nr + '</span><div style="flex:1"><b>' + esc(m.temat || 'Spotkanie ' + m.nr) + '</b><div class="small muted">' + (m.dzien ? fmtDay(m.dzien) + ' · ' : '') + pl(m.tasks.length, 'zadanie', 'zadania', 'zadań') + ' · prezentacje: ' + m.slides.length + '</div></div>' +
@@ -736,24 +750,35 @@ function tabMeetings() {
   });
   return h;
 }
+function seg(attr, id, cur, opts) {   // przełącznik segmentowy: zaznaczony jest bieżący stan
+  return '<div class="seg" role="group">' + opts.map(function (o) { return '<button type="button" class="' + (o[0] === cur ? 'on' : '') + '" aria-pressed="' + (o[0] === cur) + '" ' + attr + '="' + id + '" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+}
 function meetingBody(m) {
-  var h = '<form data-mf="' + m.id + '" class="grid2" style="margin-top:10px;align-items:end"><div><label class="f">Numer</label><input class="inp" name="nr" type="number" value="' + m.nr + '"></div><div><label class="f">Data</label><input class="inp" name="dzien" type="date" value="' + esc(m.dzien) + '"></div>' +
-    '<div style="grid-column:1/-1"><label class="f">Temat</label><input class="inp" name="temat" value="' + esc(m.temat) + '"></div><div style="grid-column:1/-1"><label class="f">Opis dla uczniów (markdown, LaTeX)</label><textarea class="inp" name="opis" style="min-height:60px">' + esc(m.opis) + '</textarea></div>' +
-    '<label class="row" style="gap:8px"><input type="checkbox" name="otwarte"' + (m.otwarte ? ' checked' : '') + '> Spotkanie odsłonięte dla uczniów</label><div class="row" style="justify-content:flex-end"><button class="btn sm">Zapisz spotkanie</button><button class="btn sm ghost" type="button" data-mdel="' + m.id + '">Usuń</button></div></form>';
-  h += '<h2 style="margin-top:18px;font-size:17px">Slajdy</h2><p class="small muted" style="margin:4px 0">Wgraj PDF prezentacji: przeglądarka zamieni każdą stronę na obraz. Uczniowie oglądają slajdy w aplikacji, bez pliku do pobrania, i tylko te, które Pan odsłoni.</p>';
+  var ts = m.tasks, wr = ts.filter(function (t) { return t.rozwiazanie; });
+  var vis = !ts.length ? '' : ts.every(function (t) { return t.ukryte; }) ? '1' : ts.every(function (t) { return !t.ukryte; }) ? '0' : '';
+  var rv = function (t) { return t.rozw ? '1' : t.rz ? 'z' : '0'; }, rall = wr.length && wr.every(function (t) { return rv(t) === rv(wr[0]); }) ? rv(wr[0]) : '';
+  var h = '<div class="ctl"><span class="f">Spotkanie dla uczniów</span>' + seg('data-mvis', m.id, m.otwarte ? '1' : '0', [['0', '🙈 Ukryte'], ['1', '👁 Widoczne']]) + '</div>';
+  h += '<details class="sec"><summary>Dane i opis spotkania</summary><form data-mf="' + m.id + '" class="grid2" style="margin-top:10px;align-items:end"><div><label class="f">Numer</label><input class="inp" name="nr" type="number" value="' + m.nr + '"></div><div><label class="f">Data</label><input class="inp" name="dzien" type="date" value="' + esc(m.dzien) + '"></div>' +
+    '<div style="grid-column:1/-1"><label class="f">Temat</label><input class="inp" name="temat" value="' + esc(m.temat) + '"></div><div style="grid-column:1/-1"><label class="f">Opis dla uczniów (markdown, LaTeX; każda linia osobno)</label><textarea class="inp" name="opis" style="min-height:120px">' + esc(m.opis) + '</textarea></div>' +
+    '<div class="row" style="grid-column:1/-1"><button class="btn sm">Zapisz spotkanie</button><span style="flex:1"></span><button class="btn sm ghost danger" type="button" data-mdel="' + m.id + '">Usuń spotkanie</button></div></form></details>';
+  h += '<details class="sec"' + (m.slides.length ? ' open' : '') + '><summary>Slajdy <span class="small muted">(' + m.slides.length + ')</span></summary><p class="small muted" style="margin:4px 0">Wgraj PDF prezentacji: przeglądarka zamieni każdą stronę na obraz. Uczniowie widzą tylko odsłonięte slajdy, bez pliku do pobrania.</p>';
   m.slides.forEach(function (f) { h += slideRow(f); });
-  h += '<div class="row" style="margin-top:8px"><input type="file" accept="application/pdf,.pdf" data-up="' + m.id + '"><span class="small muted" id="upst-' + m.id + '"></span></div>';
-  h += '<div class="row" style="margin-top:18px"><h2 style="flex:1;font-size:17px">Zadania</h2><button class="btn sm ghost" data-hideall="' + m.id + '" data-on="0">Odsłoń wszystkie zadania</button><button class="btn sm ghost" data-hideall="' + m.id + '" data-on="1">Ukryj wszystkie zadania</button></div>' +
-    '<div class="row" style="margin-top:6px"><span class="small muted" style="flex:1">Rozwiązania:</span><button class="btn sm ghost" data-revall="' + m.id + '" data-on="z">Wszystkie na żądanie</button><button class="btn sm ghost" data-revall="' + m.id + '" data-on="1">Pokaż wszystkie</button><button class="btn sm ghost" data-revall="' + m.id + '" data-on="0">Ukryj wszystkie</button></div>';
-  m.tasks.forEach(function (t, i) {
+  h += '<div class="row" style="margin-top:8px"><input type="file" accept="application/pdf,.pdf" data-up="' + m.id + '"><span class="small muted" id="upst-' + m.id + '"></span></div></details>';
+  h += '<details class="sec" open><summary>Zadania <span class="small muted">(' + ts.length + ')</span></summary>';
+  if (ts.length) h += '<div class="ctl"><span class="f">Wszystkie zadania</span>' + seg('data-hideall', m.id, vis, [['1', '🙈 Ukryte'], ['0', '👁 Widoczne']]) + (vis ? '' : '<span class="small muted">część widoczna</span>') + '</div>';
+  if (wr.length) h += '<div class="ctl"><span class="f">Wszystkie rozwiązania</span>' + seg('data-revall', m.id, rall, [['0', 'Ukryte'], ['z', 'Na żądanie'], ['1', 'Dla wszystkich']]) + (rall ? '' : '<span class="small muted">różne</span>') + '</div>';
+  ts.forEach(function (t, i) {
     if (P.edit === t.id) { h += taskForm(t, m); return; }
-    h += '<div class="tk"' + (t.ukryte ? ' style="opacity:.7"' : '') + '><div class="tt"><span class="lv">' + LV[t.poziom] + '</span><span class="x">' + (i + 1) + '. ' + esc(t.tytul || 'Zadanie') + (t.ukryte ? ' <span class="tag">ukryte</span>' : '') + ' <span class="small muted">' + ({ otwarte: 'otwarte', liczba: 'odp. ' + esc(t.klucz), wybor: 'ABCD, odp. ' + esc(t.klucz) }[t.typ]) + ' · wskazówki: ' + t.wskazowki.length + (t.rozwiazanie ? ' · rozwiązanie ' + (t.rozw ? 'widoczne' : t.rz ? 'na żądanie' : 'ukryte') : '') + '</span></span>' +
-      '<button class="btn sm ghost" data-hide="' + t.id + '" data-on="' + (t.ukryte ? 0 : 1) + '">' + (t.ukryte ? 'Odsłoń' : 'Ukryj') + '</button><button class="btn sm ghost" data-mv="' + t.id + '" data-dir="-1" aria-label="W górę">↑</button><button class="btn sm ghost" data-mv="' + t.id + '" data-dir="1" aria-label="W dół">↓</button><button class="btn sm ghost" data-ed="' + t.id + '">Edytuj</button><button class="btn sm ghost" data-tdel="' + t.id + '">Usuń</button></div>' +
-      '<div class="tex" style="font-size:16px">' + md(t.tresc) + '</div></div>';
+    h += '<div class="tk tk2' + (t.ukryte ? ' off' : '') + '"><div class="tt"><span class="lv">' + LV[t.poziom] + '</span><span class="x">' + (i + 1) + '. ' + esc(t.tytul || 'Zadanie') + ' <span class="small muted">' + ({ otwarte: 'otwarte', liczba: 'odp. ' + esc(t.klucz), wybor: 'ABCD, odp. ' + esc(t.klucz) }[t.typ]) + (t.wskazowki.length ? ' · 💡' + t.wskazowki.length : '') + '</span></span></div>' +
+      '<div class="row tkc"><button type="button" class="chip ' + (t.ukryte ? 'hid' : 'vis') + '" data-hide="' + t.id + '" data-on="' + (t.ukryte ? 0 : 1) + '" title="Dotknij, żeby zmienić">' + (t.ukryte ? '🙈 ukryte' : '👁 widoczne') + '</button>' +
+      (t.rozwiazanie ? revSel(t) : '<span class="small muted">bez rozwiązania</span>') +
+      '<details class="more"><summary aria-label="Więcej">⋯</summary><div class="menu"><button class="btn sm ghost" data-ed="' + t.id + '">✏️ Edytuj</button><button class="btn sm ghost" data-mv="' + t.id + '" data-dir="-1">↑ Wyżej</button><button class="btn sm ghost" data-mv="' + t.id + '" data-dir="1">↓ Niżej</button><button class="btn sm ghost danger" data-tdel="' + t.id + '">🗑 Usuń</button></div></details></div>' +
+      '<details class="tq"><summary>Treść</summary><div class="tex" style="font-size:16px">' + md(t.tresc) + '</div></details></div>';
   });
-  h += P.edit === 'new' + m.id ? taskForm(null, m) : '<div class="row" style="margin-top:10px"><button class="btn sm" data-tnew="' + m.id + '">Dodaj zadanie</button></div>';
-  h += '<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700;color:var(--navy)">Wczytaj zadania z tekstu</summary>' +
-    '<p class="small muted">Plik z narzędzia <code>kolo/narzedzia/tex2kolo.py</code> (zamienia zadania z plików LaTeX) albo tekst w tym samym układzie: zadanie zaczyna się od „## Tytuł”, dalej treść, opcje „A) …”, „Odpowiedź: …”, „Poziom: 1–3”, „Wskazówka: …”, „Rozwiązanie: …”.</p>' +
+  h += P.edit === 'new' + m.id ? taskForm(null, m) : '<div class="row" style="margin-top:10px"><button class="btn sm" data-tnew="' + m.id + '">＋ Dodaj zadanie</button></div>';
+  h += '</details>';
+  h += '<details class="sec"><summary>Wczytaj zadania z tekstu</summary>' +
+    '<p class="small muted">Plik z narzędzia <code>kolo/narzedzia/tex2kolo.py</code> (zamienia zadania z plików LaTeX) albo tekst w tym samym układzie: zadanie zaczyna się od „## Tytuł”, dalej treść, opcje „A) …”, „Odpowiedź: …”, „Poziom: 1–3”, „Wskazówka: …”, „Rozwiązanie: …”. Nowe zadania są ukryte.</p>' +
     '<input type="file" accept=".txt,.md,text/plain" data-impf="' + m.id + '"><textarea class="inp" data-impt="' + m.id + '" placeholder="## Zadanie 2.1&#10;Treść z wzorami $…$&#10;Odpowiedź: 226&#10;Wskazówka: …&#10;Rozwiązanie: …" style="margin-top:8px"></textarea>' +
     '<div class="row" style="margin-top:8px"><button class="btn sm" data-imp="' + m.id + '" data-mode="append">Dopisz zadania</button><button class="btn sm ghost" data-imp="' + m.id + '" data-mode="replace">Zastąp wszystkie zadania spotkania</button></div><div class="err" data-impe="' + m.id + '"></div></details>';
   return h;
@@ -775,15 +800,23 @@ function bindMeetings() {
   if (!P.g) return;
   $('mnew').onsubmit = function (e) { e.preventDefault(); var f = e.target; act(adm('meeting', { grupa: P.g, nr: +f.nr.value, dzien: f.dzien.value, temat: f.temat.value }), 'Spotkanie dodane.').then(function (r) { if (r.ok) { P.open[r.id] = true; panelRender(); } }); };
   document.querySelectorAll('[data-mo]').forEach(function (e) { e.onclick = function () { var id = +e.dataset.mo; P.open[id] = !P.open[id]; panelRender(); }; });
-  document.querySelectorAll('[data-mf]').forEach(function (f) { f.onsubmit = function (e) { e.preventDefault(); act(adm('meeting', { id: +f.dataset.mf, nr: +f.nr.value, dzien: f.dzien.value, temat: f.temat.value, opis: f.opis.value, otwarte: f.otwarte.checked }), 'Zapisane.'); }; });
+  document.querySelectorAll('[data-mf]').forEach(function (f) { f.onsubmit = function (e) { e.preventDefault(); act(adm('meeting', { id: +f.dataset.mf, nr: +f.nr.value, dzien: f.dzien.value, temat: f.temat.value, opis: f.opis.value, otwarte: (gMeetings().filter(function (x) { return x.id === +f.dataset.mf; })[0] || {}).otwarte }), 'Zapisane.'); }; });
   document.querySelectorAll('[data-mdel]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć spotkanie?', tekst: 'Znikną jego zadania, materiały i odpowiedzi uczniów do tych zadań.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delMeeting', { id: +b.dataset.mdel }), 'Spotkanie usunięte.'); }); }; });
   bindSlides();
   document.querySelectorAll('[data-up]').forEach(function (inp) {
     inp.onchange = function () { var f = inp.files[0]; if (f) uploadPdf(f, +inp.dataset.up, $('upst-' + inp.dataset.up)); };
   });
   document.querySelectorAll('[data-hide]').forEach(function (b) { b.onclick = function () { act(adm('hide', { id: +b.dataset.hide, on: b.dataset.on === '1' }), b.dataset.on === '1' ? 'Zadanie ukryte.' : 'Zadanie odsłonięte.'); }; });
-  document.querySelectorAll('[data-hideall]').forEach(function (b) { b.onclick = function () { act(adm('hide', { spotkanie: +b.dataset.hideall, on: b.dataset.on === '1' }), b.dataset.on === '1' ? 'Zadania ukryte.' : 'Zadania odsłonięte.'); }; });
-  document.querySelectorAll('[data-revall]').forEach(function (b) { b.onclick = function () { act(adm('reveal', { spotkanie: +b.dataset.revall, on: revOn(b.dataset.on) }), { '1': 'Rozwiązania widoczne dla uczniów.', z: 'Uczniowie mogą otwierać rozwiązania; panel zapisze, kto to zrobił.', '0': 'Rozwiązania ukryte.' }[b.dataset.on]); }; });
+  document.querySelectorAll('[data-hideall]').forEach(function (b) { b.onclick = function () { if (b.classList.contains('on')) return; act(adm('hide', { spotkanie: +b.dataset.hideall, on: b.dataset.v === '1' }), b.dataset.v === '1' ? 'Zadania ukryte.' : 'Zadania widoczne dla uczniów.'); }; });
+  document.querySelectorAll('[data-revall]').forEach(function (b) { b.onclick = function () { if (b.classList.contains('on')) return; act(adm('reveal', { spotkanie: +b.dataset.revall, on: revOn(b.dataset.v) }), REVT[b.dataset.v]); }; });
+  document.querySelectorAll('[data-mvis]').forEach(function (b) {
+    b.onclick = function () {
+      if (b.classList.contains('on')) return;
+      var m = gMeetings().filter(function (x) { return x.id === +b.dataset.mvis; })[0];
+      act(adm('meeting', { id: m.id, nr: m.nr, dzien: m.dzien, temat: m.temat, opis: m.opis, otwarte: b.dataset.v === '1' }), b.dataset.v === '1' ? 'Spotkanie widoczne dla uczniów.' : 'Spotkanie ukryte.');
+    };
+  });
+  bindRevSel();
   document.querySelectorAll('[data-mv]').forEach(function (b) { b.onclick = function () { act(adm('moveTask', { id: +b.dataset.mv, dir: +b.dataset.dir })); }; });
   document.querySelectorAll('[data-ed]').forEach(function (b) { b.onclick = function () { P.edit = +b.dataset.ed; panelRender(); }; });
   document.querySelectorAll('[data-tnew]').forEach(function (b) { b.onclick = function () { P.edit = 'new' + b.dataset.tnew; panelRender(); }; });
