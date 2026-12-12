@@ -81,6 +81,11 @@ details.sol summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px
 .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
 .qcopy{display:none!important} /* własna stopka strony */
 .panel .top .in{max-width:1100px}
+.top .in{flex-wrap:wrap;min-width:0}.top .nm{min-width:0}
+#pg{max-width:100%;min-width:0;text-overflow:ellipsis}
+input[type=date].inp{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;min-height:50px;text-align:left}
+.row>div{min-width:0}
+@media (max-width:640px){.panel .top .nm small{display:none}.panel .top .in{gap:8px}.panel .top .sp{flex:1 1 0}#pg{order:9;flex:1 1 0;width:auto!important}#pvw{order:10}.panel .top .in::after{content:"";order:8;flex-basis:100%}.tabs{flex-wrap:wrap}.panel .top button{padding:7px 10px}}
 .lvn{color:var(--muted);font-size:13px;margin-left:4px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:50;max-width:90vw;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}.toast.bad{background:var(--bad)}
