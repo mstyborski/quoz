@@ -186,7 +186,7 @@ with sync_playwright() as p:
     expect(a.locator('.err')).to_contain_text('Błędny PIN')
     a.fill('#pp', PIN)
     a.click('text=Wejdź')
-    expect(a.locator('.tab.on')).to_have_text('Na żywo')
+    expect(a.locator('.tab.on .tl')).to_have_text('Na żywo')
     expect(a.locator('#pmx table')).to_be_visible(timeout=10000)
     row = a.locator('#pmx tr', has_text='Ala Kowalska')
     expect(row.locator('.cell.ok')).to_have_count(2)

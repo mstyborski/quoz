@@ -85,7 +85,7 @@ details.sol summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px
 #pg{max-width:100%;min-width:0;text-overflow:ellipsis}
 input[type=date].inp{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;min-height:50px;text-align:left}
 .row>div{min-width:0}
-@media (max-width:640px){.panel .top .nm small{display:none}.panel .top .in{gap:8px}.panel .top .sp{flex:1 1 0}#pg{order:9;flex:1 1 0;width:auto!important}#pvw{order:10}.panel .top .in::after{content:"";order:8;flex-basis:100%}.tabs{flex-wrap:wrap}.panel .top button{padding:7px 10px}}
+@media (max-width:640px){.panel .top .nm small{display:none}.panel .top .in{gap:8px}.panel .top .sp{flex:1 1 0}#pg{order:9;flex:1 1 0;width:auto!important}#pvw{order:10}.panel .top .in::after{content:"";order:8;flex-basis:100%}.panel .top button{padding:7px 10px}}
 .lvn{color:var(--muted);font-size:13px;margin-left:4px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:50;max-width:90vw;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}.toast.bad{background:var(--bad)}
@@ -145,6 +145,10 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:1
 .mx th{font-size:13px;color:var(--muted);font-weight:700}
 .cell{display:inline-flex;align-items:center;gap:3px;min-width:44px;justify-content:center;border-radius:8px;padding:3px 6px;font-weight:700}
 .cell.ok{background:var(--okbg);color:var(--ok)}.cell.bad{background:var(--badbg);color:var(--bad)}.cell.done{background:#E8EEF6;color:var(--navy)}
+.tab .ti,.top button .ti{display:none}
+@media (max-width:640px){.tab .ti,.top button .ti{display:inline}.tab .tl,.top button .tl{display:none}.tab.on .tl{display:inline;margin-left:6px}
+ .tabs{overflow:visible;flex-wrap:nowrap}.tab{flex:1 1 auto;padding:10px 6px;font-size:15px}.tab .ti{font-size:20px}
+ .panel .top .in::after{display:none}#pvw{order:0}#pg{flex:1 1 100%}.panel .top button{padding:6px 10px;font-size:18px;line-height:1}}
 .revsel{width:auto;padding:6px 8px;font-size:14px}
 .cell.help{box-shadow:inset 0 0 0 2px #E2B04A;background:var(--waitbg);color:var(--wait)}
 .tk{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:#fff}
@@ -609,8 +613,8 @@ function panelRender() {
   clearTimeout(P.timer);
   var d = P.d, h = '<div class="top"><div class="in">' + LOGO + '<div class="nm">Q Koło · panel<small>Kółko olimpijskie z matematyki</small></div><div class="sp"></div>' +
     '<select id="pg" class="inp" style="width:auto;padding:7px 10px;font-size:15px;background:#fff;color:var(--text)">' + d.groups.map(function (g) { return '<option value="' + esc(g.id) + '"' + (g.id === P.g ? ' selected' : '') + '>' + esc(g.id) + (g.nazwa ? ' – ' + esc(g.nazwa) : '') + '</option>'; }).join('') + '</select>' +
-    '<button id="pvw" type="button">Widok ucznia</button><button id="plo" type="button">Wyloguj</button></div></div><div class="wrap">';
-  h += '<div class="tabs">' + [['live', 'Na żywo'], ['sp', 'Spotkania i zadania'], ['ucz', 'Uczniowie'], ['ust', 'Grupy i ustawienia']].map(function (t) { return '<button class="tab' + (P.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>';
+    '<button id="pvw" type="button" title="Widok ucznia" aria-label="Widok ucznia"><span class="ti" aria-hidden="true">👁</span><span class="tl">Widok ucznia</span></button><button id="plo" type="button" title="Wyloguj" aria-label="Wyloguj"><span class="ti" aria-hidden="true">⏻</span><span class="tl">Wyloguj</span></button></div></div><div class="wrap">';
+  h += '<div class="tabs">' + [['live', 'Na żywo', '▶️'], ['sp', 'Spotkania i zadania', '📚'], ['ucz', 'Uczniowie', '👥'], ['ust', 'Grupy i ustawienia', '⚙️']].map(function (t) { return '<button class="tab' + (P.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '" title="' + t[1] + '" aria-label="' + t[1] + '"><span class="ti" aria-hidden="true">' + t[2] + '</span><span class="tl">' + t[1] + '</span></button>'; }).join('') + '</div>';
   if (!d.groups.length && P.tab !== 'ust') { P.tab = 'ust'; }
   h += '<div id="pbody">' + ({ live: tabLive, sp: tabMeetings, ucz: tabStudents, ust: tabSettings }[P.tab])() + '</div>';
   h += '<p class="foot">© 2026 QUOZ · MSt</p></div>';
