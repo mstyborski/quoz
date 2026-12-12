@@ -213,6 +213,7 @@ async function studentView(sql: Sql, u: O): Promise<O> {
   const zs = ids.length ? await sql`select * from qkolo.zadania where spotkanie in ${sql(ids)} and not ukryte order by poz, id` : [];
   const wy = ids.length && u.kod ? await sql`select t.spotkanie, t.nazwa, t.maks, t.pary, w.pkt, w.poz from qkolo.testy t join qkolo.wyniki w on w.test = t.id
     where t.spotkanie in ${sql(ids)} and t.widoczne and w.kod = ${u.kod} order by t.id` : [];
+  const tw = ids.length && !u.kod ? await sql`select spotkanie, count(*)::int as n from qkolo.testy where spotkanie in ${sql(ids)} and widoczne group by spotkanie` : [];
   const pr = ids.length ? await sql`select p.id, p.spotkanie, p.nazwa, p.widoczne_do, (select count(*)::int from qkolo.slajdy s where s.prezentacja = p.id) as n
     from qkolo.prezentacje p where p.spotkanie in ${sql(ids)} and p.widoczne_do > 0 order by p.poz, p.id` : [];
   // zadanie z tablicy jest widoczne, nawet gdy jego spotkanie nie jest jeszcze otwarte
@@ -246,6 +247,7 @@ async function studentView(sql: Sql, u: O): Promise<O> {
     meetings: sp.map((s: O) => ({ id: Number(s.id), nr: s.nr, dzien: s.dzien, temat: s.temat, opis: s.opis,
       tasks: zs.filter((z: O) => Number(z.spotkanie) === Number(s.id)).map((z: O) => pub(z, seen)),
       slides: pr.filter((p: O) => Number(p.spotkanie) === Number(s.id) && p.n).map((p: O) => ({ id: Number(p.id), nazwa: p.nazwa, n: Math.min(p.n, p.widoczne_do), z: p.n })),
+      tw: (tw.find((x: O) => Number(x.spotkanie) === Number(s.id)) || { n: 0 }).n,
       wyniki: wy.filter((w: O) => Number(w.spotkanie) === Number(s.id)).map((w: O) => ({ nazwa: w.nazwa, pkt: Number(w.pkt), maks: Number(w.maks), pary: w.pary, poz: w.poz })) })),
     liveTask: lz ? pub(lz, seen) : null, me };
 }
@@ -567,6 +569,11 @@ async function admin(sql: Sql, d: O): Promise<O> {
     await bumpV(sql, grupa!); return { ok: 1, id: Number(d.id) };
   }
   if (op === 'testImport') return await testImport(sql, d);
+  if (op === 'testRows') {   // karty wyników uczniów do podglądu w panelu
+    const rs = await sql`select u.imie, w.pkt, w.poz, t.maks, t.pary, t.nazwa from qkolo.wyniki w join qkolo.uczniowie u on u.kod = w.kod join qkolo.testy t on t.id = w.test
+      where w.test = ${int(d.id)} order by u.imie`;
+    return { ok: 1, rows: rs.map((r: O) => ({ name: r.imie, nazwa: r.nazwa, pkt: Number(r.pkt), maks: Number(r.maks), pary: r.pary, poz: r.poz })) };
+  }
   if (op === 'testShow' || op === 'testDel') {
     const [t] = await sql`select t.id, s.grupa from qkolo.testy t join qkolo.spotkania s on s.id = t.spotkanie where t.id = ${int(d.id)}`;
     if (!t) return { ok: 0, error: 'Nie ma takiego testu.' };

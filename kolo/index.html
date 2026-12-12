@@ -163,6 +163,7 @@ details.more>summary::-webkit-details-marker{display:none}
 details.more .menu{position:absolute;right:0;top:110%;z-index:5;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:6px;display:flex;flex-direction:column;gap:4px;min-width:150px}
 details.tq>summary{cursor:pointer;color:var(--muted);font-size:14px;margin-top:6px}
 .danger{color:var(--bad)!important}
+.trbox{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;overflow:auto;padding:16px}.trin{background:#fff;max-width:560px;margin:0 auto;border-radius:16px;padding:16px}
 .wyn{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.wpk{font-weight:800;color:var(--navy);font-size:18px}
 .wt{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}.wt th{text-align:left;color:var(--muted);font-weight:600;font-size:13px}.wt td,.wt th{padding:4px 6px;border-top:1px solid var(--line)}
 .revsel{width:auto;padding:6px 8px;font-size:14px}
@@ -402,6 +403,7 @@ function stuRender() {
       if (on) {
         if (m.opis) h += '<div class="tex small" style="font-size:16px">' + md(m.opis, true) + '</div>';
         (m.wyniki || []).forEach(function (w) { h += wynikCard(w); });
+        if (U.pv && m.tw) h += '<p class="small muted">Wyniki testów widzi tylko zalogowany uczeń (każdy swój). Podgląd kart: panel → Spotkania i zadania → Wyniki testów → „Karty uczniów”.</p>';
         m.slides.forEach(function (f) { h += '<div class="li"><span class="nr" style="background:var(--red);width:28px;height:28px;font-size:13px">▶</span><div class="x"><a href="#" data-slides="' + f.id + '">' + esc(f.nazwa) + '</a> <span class="small muted">' + (f.n < f.z ? f.n + ' z ' + pl(f.z, 'strony', 'stron', 'stron') : pl(f.n, 'strona', 'strony', 'stron')) + '</span></div></div>'; });
         m.tasks.forEach(function (t, i) {
           var p = me(t.id);
@@ -771,7 +773,7 @@ function testsSec(m) {
   var h = '<details class="sec"' + (ts.length || P.tmiss ? ' open' : '') + '><summary>Wyniki testów <span class="small muted">(' + ts.length + ')</span></summary>';
   ts.forEach(function (t) {
     h += '<div class="li" style="flex-wrap:wrap"><div class="x" style="flex:1 1 100%"><b>' + esc(t.nazwa) + '</b><div class="small muted">' + pl(t.ile, 'uczeń', 'uczniów', 'uczniów') + ' · średnio ' + f(t.sr) + ' / ' + f(t.maks) + ' pkt</div></div>' +
-      seg('data-tshow', t.id, t.widoczne ? '1' : '0', [['0', '🙈 Ukryte'], ['1', '👁 Widoczne']]) + '<button class="btn sm ghost danger" data-tdelx="' + t.id + '" aria-label="Usuń wyniki">🗑</button></div>';
+      seg('data-tshow', t.id, t.widoczne ? '1' : '0', [['0', '🙈 Ukryte'], ['1', '👁 Widoczne']]) + '<button class="btn sm ghost" data-trows="' + t.id + '">Karty uczniów</button><button class="btn sm ghost danger" data-tdelx="' + t.id + '" aria-label="Usuń wyniki">🗑</button></div>';
   });
   if (P.tmiss && P.tmiss.sp === m.id) {
     var us = P.d.students.filter(function (s) { return s.group === P.g; });
@@ -814,6 +816,17 @@ function bindTests() {
     b.onclick = function () { var m = {}; document.querySelectorAll('[data-tmap]').forEach(function (s) { if (s.value) m[s.dataset.tmap] = s.value; }); var o = Object.assign({}, P.tlast.o, { przypisz: m }); run(P.tlast.sp, o); };
   });
   document.querySelectorAll('[data-tshow]').forEach(function (b) { b.onclick = function () { if (b.classList.contains('on')) return; act(adm('testShow', { id: +b.dataset.tshow, on: b.dataset.v === '1' }), b.dataset.v === '1' ? 'Uczniowie widzą swoje wyniki.' : 'Wyniki ukryte.'); }; });
+  document.querySelectorAll('[data-trows]').forEach(function (b) {
+    b.onclick = function () {
+      adm('testRows', { id: +b.dataset.trows }).then(function (r) {
+        if (!r.ok) return toast(r.error, 1);
+        var box = document.createElement('div'); box.className = 'trbox';
+        box.innerHTML = '<div class="trin"><div class="row"><b style="flex:1">Tak uczniowie widzą swoje wyniki</b><button class="btn sm ghost" id="trx">Zamknij</button></div>' +
+          (r.rows.length ? r.rows.map(function (w) { return '<div class="small muted" style="margin-top:12px">' + esc(w.name) + '</div>' + wynikCard(w); }).join('') : '<p class="muted">Brak wyników.</p>') + '</div>';
+        document.body.appendChild(box); $('trx').onclick = function () { box.remove(); };
+      });
+    };
+  });
   document.querySelectorAll('[data-tdelx]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć wyniki testu?', tekst: 'Wyniki znikną z aplikacji. Q Test ich nie traci.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('testDel', { id: +b.dataset.tdelx }), 'Wyniki usunięte.'); }); }; });
 }
 function meetingBody(m) {
