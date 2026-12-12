@@ -234,6 +234,25 @@ const day = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
   ok((await adm('testImport', { spotkanie: m.id, skrot: 'brak' })).ok === 0, 'nieznany test Q Testu');
   ok((await adm('testDel', { id: ti.id })).ok, 'usunięcie wyników testu');
 
+  // ogłoszenia: dla jednej lub wszystkich grup, z datą ważności, usuwanie
+  ok((await adm('ogloszenie', { grupy: ['SP'], tresc: '  ' })).ok === 0, 'ogłoszenie bez treści');
+  ok((await adm('ogloszenie', { grupy: ['XX'], tresc: 'a' })).ok === 0, 'ogłoszenie dla nieznanej grupy');
+  ok((await adm('ogloszenie', { grupy: ['SP'], tresc: 'a', wygasa: day(-1) })).ok === 0, 'data ważności w przeszłości');
+  const v0 = (await post({ type: 'stan', code: A, full: 1 })).v;
+  let og = await adm('ogloszenie', { grupy: ['SP', 'SPP'], tresc: 'Jutro zaczynamy **15 minut** później.', wygasa: day(1) });
+  ok(og.ok && og.n === 2, 'ogłoszenie dla obu grup ' + JSON.stringify(og));
+  await adm('ogloszenie', { grupa: 'SPP', tresc: 'Tylko SPP' });
+  s = await post({ type: 'stan', code: A, v: v0 });
+  ok(s.ok && !s.same && s.ogloszenia.length === 1 && s.ogloszenia[0].tresc.includes('15 minut') && s.ogloszenia[0].wygasa === day(1), 'uczeń widzi ogłoszenie swojej grupy ' + JSON.stringify(s.ogloszenia));
+  L = await adm('load');
+  ok(L.ogloszenia.length === 3 && L.ogloszenia.every((o) => o.aktywne), 'panel: lista ogłoszeń');
+  await q("update qkolo.ogloszenia set wygasa = current_date - 1 where grupa = 'SP'");
+  ok((await post({ type: 'stan', code: A, full: 1 })).ogloszenia.length === 0, 'wygasłe ogłoszenie znika u ucznia');
+  ok((await adm('load')).ogloszenia.some((o) => !o.aktywne), 'panel: wygasłe oznaczone');
+  const osp = (await adm('load')).ogloszenia.find((o) => o.grupa === 'SP');
+  ok((await adm('delOgloszenie', { id: osp.id })).ok && (await adm('load')).ogloszenia.length === 2, 'usunięcie ogłoszenia');
+  ok((await adm('delOgloszenie', { id: osp.id })).ok === 0, 'ponowne usunięcie');
+
   // eksport, wygaśnięcie i usunięcie
   const ex = await adm('exportStudent', { code: B });
   ok(ex.ok && ex.data.imie === 'Bartek Nowak' && ex.data.zdarzenia.length >= 5, 'eksport danych ucznia');

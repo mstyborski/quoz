@@ -30,6 +30,11 @@ niedopasowane prowadzący przypisuje ręcznie. Po przełączeniu na „Widoczne�
 (parami: wynik, uzasadnienie), bez poprawnych odpowiedzi. Q Test w testach kółka (`pary: true` w `test/testy.js`) otwiera
 uzasadnienie dopiero po wpisaniu wyniku, a potem wynik blokuje.
 
+Ogłoszenia (2026-12-12): panel „Na żywo” → „📣 Ogłoszenia” wysyła krótki tekst (markdown) do bieżącej grupy albo wszystkich grup,
+z opcjonalną datą „widoczne do” (tabela `qkolo.ogloszenia`, operacje `ogloszenie`, `delOgloszenie`). Uczeń widzi nowe ogłoszenia
+na górze strony (z otwartą aplikacją od razu, przez zmianę wersji grupy), „Rozumiem” chowa je na urządzeniu do „Wcześniejszych
+ogłoszeń”. Bez powiadomień push. Ogłoszenia nie zawierają danych uczniów; serwer usuwa je 30 dni po dacie ważności.
+
 ## Adresy
 
 - `kolo/` – uczeń (logowanie kodem, spotkania, slajdy, zadania, wskazówki, „Potrzebuję pomocy”).

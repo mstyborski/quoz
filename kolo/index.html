@@ -70,6 +70,9 @@ details.sol summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px
 .dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:700;font-size:14px;cursor:pointer;color:var(--navy)}
 .dot.done{background:var(--navy);color:#fff;border-color:var(--navy)}.dot.cur{box-shadow:0 0 0 3px var(--red)}
 .live{border-left:6px solid var(--red)}
+.og{border-left:5px solid var(--red)}
+.og .ogd{font-size:13px;color:var(--muted);margin-top:6px}
+.oglist .li{align-items:flex-start}
 .livelbl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 .mt{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
 .nr{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;background:var(--navy);color:#fff;font-weight:700;border-radius:4px;flex:none}
@@ -379,6 +382,7 @@ function stuRender() {
     else U.view = null;
   }
   if (!U.view) {
+    h += ogHTML(d.ogloszenia || []);
     if (L.tryb === 'pytanie' && d.liveTask) {
       h += taskCard(d.liveTask, { live: true });
     } else if (L.tryb === 'praca' && meetingById(L.spotkanie)) {
@@ -421,10 +425,28 @@ function stuRender() {
   bindTask();
   $('out').onclick = U.pv ? function () { location.hash = '#panel'; } : function () { QOkno.pytaj({ tytul: 'Wylogować?', tekst: 'Do ponownego wejścia potrzebny będzie Twój PIN (albo kod od prowadzącego).', ok: 'Wyloguj' }).then(function (y) { if (y) { store('qk_kod', null); U.code = ''; U.d = null; clearTimeout(U.timer); stuLogin(); } }); };
   if ($('back')) $('back').onclick = function (e) { e.preventDefault(); U.view = null; stuRender(); window.scrollTo(0, 0); };
+  document.querySelectorAll('[data-ogok]').forEach(function (e) { e.onclick = function () { var s = ogSeen(); s.push(+e.dataset.ogok); store('qk_og', JSON.stringify(s.slice(-50))); stuRender(); }; });
+  if ($('ogold')) $('ogold').onclick = function () { U.ogOld = !U.ogOld; stuRender(); };
   document.querySelectorAll('[data-tog]').forEach(function (e) { e.onclick = function () { var id = +e.dataset.tog, m = meetingById(id); var on = U.open[id] !== undefined ? U.open[id] : id === L.spotkanie || m === d.meetings[d.meetings.length - 1]; U.open[id] = !on; stuRender(); }; });
   document.querySelectorAll('[data-view]').forEach(function (e) { e.onclick = function (ev) { ev.preventDefault(); U.view = +e.dataset.view; stuRender(); window.scrollTo(0, 0); }; });
   document.querySelectorAll('[data-go]').forEach(function (e) { e.onclick = function () { U.cur = +e.dataset.go; stuRender(); }; });
   document.querySelectorAll('[data-slides]').forEach(function (e) { e.onclick = function (ev) { ev.preventDefault(); viewer({ type: 'slajdy', code: U.code, id: +e.dataset.slides }, e.textContent); }; });
+}
+// Ogłoszenia prowadzącego: nowe na górze strony; po „Rozumiem” (zapamiętane na urządzeniu) chowają się do „Wcześniejszych ogłoszeń”.
+function ogSeen() { try { return JSON.parse(store('qk_og') || '[]') || []; } catch (e) { return []; } }
+function ogDate(o) { return o.dodano ? fmtDay(o.dodano.slice(0, 10)) + (o.dodano.length > 11 ? ', ' + o.dodano.slice(11, 16) : '') : ''; }
+function ogHTML(og) {
+  if (!og.length) return '';
+  var seen = ogSeen(), nowe = og.filter(function (o) { return seen.indexOf(o.id) < 0; }), stare = og.filter(function (o) { return seen.indexOf(o.id) >= 0; }), h = '';
+  nowe.forEach(function (o) {
+    h += '<div class="card og"><div class="livelbl">📣 Ogłoszenie</div><div class="tex" style="font-size:17px;margin-top:6px">' + md(o.tresc, true) + '</div>' +
+      '<div class="row" style="margin-top:8px"><span class="ogd" style="flex:1;margin:0">' + ogDate(o) + '</span><button class="btn sm" data-ogok="' + o.id + '">Rozumiem</button></div></div>';
+  });
+  if (stare.length) {
+    h += '<p class="small" style="margin:12px 0 0"><a href="#" id="ogold" onclick="return false">' + (U.ogOld ? '▴' : '▾') + ' Wcześniejsze ogłoszenia (' + stare.length + ')</a></p>';
+    if (U.ogOld) h += '<div class="card oglist">' + stare.map(function (o) { return '<div class="li"><div class="x"><div class="tex">' + md(o.tresc, true) + '</div><div class="ogd">' + ogDate(o) + '</div></div></div>'; }).join('') + '</div>';
+  }
+  return h;
 }
 function pl(n, a, b, c) { var d = n % 10, t = n % 100; return n + ' ' + (n === 1 ? a : d >= 2 && d <= 4 && (t < 12 || t > 14) ? b : c); }
 function fmtDay(s) { var p = s.split('-'); return +p[2] + '.' + p[1] + '.' + p[0]; }
@@ -664,6 +686,7 @@ function tabLive() {
   h += '<div class="card"><div class="row"><div style="flex:1;min-width:220px"><b>Tablica grupy ' + esc(P.g) + ':</b> ' +
     (L.tryb === 'pytanie' ? 'zadanie na tablicy' + (L.otwarte ? ', przyjmuje odpowiedzi' : ', pytanie zamknięte') : L.tryb === 'praca' ? 'praca własna' : 'ekran powitalny') + '</div>' +
     '<a class="btn sm" href="' + esc(board) + '" target="_blank" rel="noopener">Otwórz tablicę ↗</a>' + (L.tryb && L.tryb !== 'brak' ? '<button class="btn sm ghost" id="lclear">Wyczyść tablicę</button>' : '') + '</div></div>';
+  h += ogPanel();
   if (!ms.length) return h + '<p class="muted" style="margin-top:14px">Grupa nie ma jeszcze spotkań. Dodaj je w zakładce „Spotkania i zadania”.</p>';
   h += '<div class="card"><div class="row"><label class="f" style="margin:0">Spotkanie</label><select class="inp" id="lsp" style="width:auto;flex:1">' + ms.map(function (x) { return '<option value="' + x.id + '"' + (m && x.id === m.id ? ' selected' : '') + '>' + x.nr + '. ' + esc(x.temat || '') + (x.dzien ? ' (' + fmtDay(x.dzien) + ')' : '') + '</option>'; }).join('') + '</select>' +
     (L.tryb === 'praca' && L.spotkanie === m.id ? '<span class="tag red">praca własna trwa</span>' : '<button class="btn sm" id="lpraca"' + (m.tasks.length ? '' : ' disabled') + '>Rozpocznij pracę własną</button>') + '</div>';
@@ -684,6 +707,7 @@ function tabLive() {
 }
 function bindLive() {
   if (!P.g) return;
+  bindOg();
   var m = curMeeting(); if (!m) { if ($('lclear')) $('lclear').onclick = clearBoard; return; }
   $('lsp').onchange = function () { P.sp[P.g] = +this.value; P.prog = null; panelRender(); };
   if ($('lclear')) $('lclear').onclick = clearBoard;
@@ -695,6 +719,35 @@ function bindLive() {
   bindRevSel();
   if ($('pcsv')) $('pcsv').onclick = zestawienie;
   progTick(m.id);
+}
+// Ogłoszenia dla uczniów grupy (albo wszystkich grup). Uczeń widzi je na górze strony przy następnym otwarciu aplikacji lub odświeżeniu.
+function ogPanel() {
+  var og = (P.d.ogloszenia || []).filter(function (o) { return o.grupa === P.g; }), gs = P.d.groups || [];
+  var h = '<div class="card"><details' + (P.ogOpen ? ' open' : '') + ' id="ogdet"><summary><b>📣 Ogłoszenia</b> <span class="small muted">' + (og.filter(function (o) { return o.aktywne; }).length ? pl(og.filter(function (o) { return o.aktywne; }).length, 'aktywne', 'aktywne', 'aktywnych') : 'brak aktywnych') + '</span></summary>' +
+    '<textarea class="inp" id="ogt" rows="3" maxlength="2000" placeholder="Np. Jutro spotkanie zaczyna się wyjątkowo 15 minut później." style="margin-top:10px;font:inherit;font-size:16px"></textarea>' +
+    '<div class="row" style="margin-top:8px;align-items:center">' +
+    (gs.length > 1 ? '<label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ogall"> wszystkim grupom</label>' : '') +
+    '<label class="small" style="display:flex;gap:6px;align-items:center">widoczne do <input type="date" class="inp" id="ogw" style="width:auto;padding:6px 8px" min="' + P.d.today + '"></label>' +
+    '<span style="flex:1"></span><button class="btn sm" id="ogs">Wyślij</button></div>' +
+    '<p class="small muted" style="margin:6px 0 0">Bez daty ogłoszenie wisi, dopóki go nie usuniesz. Uczeń z otwartą aplikacją zobaczy je od razu, pozostali po jej otwarciu (bez powiadomień na telefon).</p>';
+  if (og.length) h += '<div style="margin-top:10px">' + og.map(function (o) {
+    return '<div class="li"><div class="x"><div class="tex small">' + md(o.tresc, true) + '</div><div class="small muted">' + ogDate(o) + (o.wygasa ? ' · do ' + fmtDay(o.wygasa) : '') + (o.aktywne ? '' : ' · wygasło') + '</div></div>' +
+      '<button class="btn sm ghost" data-ogdel="' + o.id + '" aria-label="Usuń ogłoszenie">🗑</button></div>';
+  }).join('') + '</div>';
+  return h + '</details></div>';
+}
+function bindOg() {
+  if (!$('ogs')) return;
+  $('ogdet').ontoggle = function () { P.ogOpen = this.open; };
+  $('ogs').onclick = function () {
+    var t = $('ogt').value.trim(); if (!t) { toast('Wpisz treść ogłoszenia.', 1); return; }
+    var all = $('ogall') && $('ogall').checked, gs = all ? P.d.groups.map(function (g) { return g.id; }) : [P.g];
+    P.ogOpen = true;
+    act(adm('ogloszenie', { grupy: gs, tresc: t, wygasa: $('ogw').value }), all ? 'Ogłoszenie wysłane wszystkim grupom.' : 'Ogłoszenie wysłane grupie ' + P.g + '.');
+  };
+  document.querySelectorAll('[data-ogdel]').forEach(function (b) { b.onclick = function () {
+    QOkno.pytaj({ tytul: 'Usunąć ogłoszenie?', tekst: 'Zniknie u wszystkich uczniów grupy.', ok: 'Usuń' }).then(function (y) { if (y) act(adm('delOgloszenie', { id: +b.dataset.ogdel }), 'Ogłoszenie usunięte.'); });
+  }; });
 }
 // rozwiązanie zadania: ukryte · na żądanie ucznia (otwarcie zapisuje się w postępach) · pokazane wszystkim (także na tablicy)
 var REVT = { '0': 'Rozwiązanie ukryte.', z: 'Uczniowie mogą otworzyć rozwiązanie; panel zapisze, kto to zrobił.', '1': 'Rozwiązanie dostępne dla wszystkich i na tablicy.' };

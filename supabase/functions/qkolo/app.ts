@@ -111,6 +111,7 @@ export async function cleanup(sql: Sql, force = false): Promise<number> {
   const del = await sql`delete from qkolo.uczniowie u using qkolo.grupy g
     where u.grupa = g.id and coalesce(u.wygasa, g.wygasa) is not null and coalesce(u.wygasa, g.wygasa) + ${days}::int < ${today()}::date returning u.kod`;
   await sql`delete from qkolo.odnosniki where do_kiedy < now()`;
+  await sql`delete from qkolo.ogloszenia where wygasa is not null and wygasa + 30 < ${today()}::date`;
   if (del.length) await log(sql, M, 'system', 'usunięcie po okresie przechowywania', String(del.length));
   return del.length;
 }
@@ -216,6 +217,8 @@ async function studentView(sql: Sql, u: O): Promise<O> {
   const tw = ids.length && !u.kod ? await sql`select spotkanie, count(*)::int as n from qkolo.testy where spotkanie in ${sql(ids)} and widoczne group by spotkanie` : [];
   const pr = ids.length ? await sql`select p.id, p.spotkanie, p.nazwa, p.widoczne_do, (select count(*)::int from qkolo.slajdy s where s.prezentacja = p.id) as n
     from qkolo.prezentacje p where p.spotkanie in ${sql(ids)} and p.widoczne_do > 0 order by p.poz, p.id` : [];
+  const og = await sql`select id, tresc, wygasa::text as wygasa, dodano from qkolo.ogloszenia
+    where grupa = ${u.grupa} and (wygasa is null or wygasa >= ${today()}::date) order by dodano desc, id desc limit 20`;
   // zadanie z tablicy jest widoczne, nawet gdy jego spotkanie nie jest jeszcze otwarte
   let lz: O | null = null;
   if (stan.zadanie) {
@@ -249,6 +252,7 @@ async function studentView(sql: Sql, u: O): Promise<O> {
       slides: pr.filter((p: O) => Number(p.spotkanie) === Number(s.id) && p.n).map((p: O) => ({ id: Number(p.id), nazwa: p.nazwa, n: Math.min(p.n, p.widoczne_do), z: p.n })),
       tw: (tw.find((x: O) => Number(x.spotkanie) === Number(s.id)) || { n: 0 }).n,
       wyniki: wy.filter((w: O) => Number(w.spotkanie) === Number(s.id)).map((w: O) => ({ nazwa: w.nazwa, pkt: Number(w.pkt), maks: Number(w.maks), pary: w.pary, poz: w.poz })) })),
+    ogloszenia: og.map((o: O) => ({ id: Number(o.id), tresc: o.tresc, wygasa: o.wygasa || '', dodano: stamp(o.dodano) })),
     liveTask: lz ? pub(lz, seen) : null, me };
 }
 
@@ -400,7 +404,10 @@ async function adminLoad(sql: Sql): Promise<O> {
   const lv = await sql`select grupa, stan, wersja from qkolo.zajecia`;
   const te = await sql`select t.id, t.spotkanie, t.nazwa, t.maks, t.n, t.pary, t.widoczne, count(w.kod)::int as ile, coalesce(avg(w.pkt), 0)::float as sr
     from qkolo.testy t left join qkolo.wyniki w on w.test = t.id group by t.id order by t.id`;
+  const og = await sql`select id, grupa, tresc, wygasa::text as wygasa, dodano from qkolo.ogloszenia order by dodano desc, id desc limit 200`;
   return { ok: 1, today: today(), przechowywanie: await retention(sql),
+    ogloszenia: og.map((o: O) => ({ id: Number(o.id), grupa: o.grupa, tresc: o.tresc, wygasa: o.wygasa || '', dodano: stamp(o.dodano),
+      aktywne: !o.wygasa || o.wygasa >= today() })),
     groups: groups.map((g: O) => ({ ...g, live: (lv.find((l: O) => l.grupa === g.id) || { stan: {} }).stan })),
     students: st.map((u: O) => ({ code: u.kod, name: u.imie, group: u.grupa, wygasa: u.wygasa || '', koniec: u.koniec || '', on: u.aktywny, last: stamp(u.ostatnio), pin: u.pin_od ? stamp(u.pin_od) : '' })),
     meetings: sp.map((s: O) => ({ id: Number(s.id), grupa: s.grupa, nr: s.nr, dzien: s.dzien || '', temat: s.temat, opis: s.opis, otwarte: s.otwarte,
@@ -567,6 +574,21 @@ async function admin(sql: Sql, d: O): Promise<O> {
       const [r] = await sql`insert into qkolo.spotkania ${sql({ ...f, grupa })} returning id`; d.id = r.id;
     }
     await bumpV(sql, grupa!); return { ok: 1, id: Number(d.id) };
+  }
+  if (op === 'ogloszenie') {   // ogłoszenie dla jednej lub kilku grup
+    const tresc = text(d.tresc, 2000).trim(); if (!tresc) return { ok: 0, error: 'Wpisz treść ogłoszenia.' };
+    const gs = (Array.isArray(d.grupy) ? d.grupy : [d.grupa]).map((g: unknown) => String(g ?? ''));
+    const ok = gs.length ? await sql`select id from qkolo.grupy where id in ${sql(gs)}` : [];
+    if (!ok.length) return { ok: 0, error: 'Wybierz grupę.' };
+    const wyg = dateOr(d.wygasa);
+    if (wyg && wyg < today()) return { ok: 0, error: 'Data „widoczne do” już minęła.' };
+    for (const g of ok) { await sql`insert into qkolo.ogloszenia (grupa, tresc, wygasa) values (${g.id}, ${tresc}, ${wyg})`; await bumpV(sql, g.id); }
+    return { ok: 1, n: ok.length };
+  }
+  if (op === 'delOgloszenie') {
+    const r = await sql`delete from qkolo.ogloszenia where id = ${int(d.id)} returning grupa`;
+    if (!r.length) return { ok: 0, error: 'Nie ma takiego ogłoszenia.' };
+    await bumpV(sql, r[0].grupa); return { ok: 1 };
   }
   if (op === 'testImport') return await testImport(sql, d);
   if (op === 'testRows') {   // karty wyników uczniów do podglądu w panelu
