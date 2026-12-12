@@ -79,5 +79,12 @@ with sync_playwright() as p:
     tx = pa.inner_text('main')
     ok('prognoza PR · PP' in tx and 'Dwa niezależne pomiary' in tx and 'poziom rozszerzony' in tx and 'Szansa na wynik ≥ 30% z poziomu podstawowego' in tx, 'raport prowadzącego: obie prognozy i oba pomiary')
     if SHOTS: pa.screenshot(path=os.path.join(SHOTS, 'poziomy_raport.png'))
+    # zmiana poziomu w karcie „Dane ucznia”
+    ok(pa.locator('#ulv [data-ulv="PR"].on').count() == 1, 'Dane ucznia: zaznaczony poziom rozszerzony')
+    pa.click('#ulv [data-ulv="PP"]'); pa.wait_for_selector('#ulv [data-ulv="PP"].on')
+    ok([u for u in api(dict(OW, op='load'))['students'] if u['code'] == code][0]['level'] == 'PP' and 'prognoza PR · PP' not in pa.inner_text('main'), 'prowadzący zmienia poziom ucznia na podstawowy, raport pokazuje jedną prognozę')
+    if SHOTS: pa.locator('#dane').screenshot(path=os.path.join(SHOTS, 'poziomy_dane.png'))
+    pa.click('#ulv [data-ulv="PR"]'); pa.wait_for_selector('#ulv [data-ulv="PR"].on')
+    ok([u for u in api(dict(OW, op='load'))['students'] if u['code'] == code][0]['level'] == 'PR', 'i z powrotem na rozszerzony')
     b.close()
 print('Poziomy PP i PR: wszystkie testy zaliczone')
