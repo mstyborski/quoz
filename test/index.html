@@ -80,7 +80,7 @@ body.demo .qn-bar,body.demo .qn-fab{display:none!important}
 .sub.tsub{margin-top:6px}
 /* Pytanie: zegar przy krawędzi ekranu, nawigator ze stanami, oznaczanie do powrotu */
 .qhead{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 2px;margin-top:-6px}
-.qnav button{position:relative}
+.qnav button{position:relative}.qnav button.lk,.rgrid button.lk{opacity:.45}
 .qnav button.a::after{content:"";position:absolute;right:4px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
 .qnav button.f{border-color:var(--mid);border-style:dashed}
 .qnav button.f::before{content:"↺";position:absolute;left:3px;top:0;font-size:11px;color:var(--mid)}
@@ -153,6 +153,13 @@ var TK=(new URLSearchParams(location.search).get("t")||"").toLowerCase().replace
 if(TK){if(TREG[TK]&&TREG[TK].url)SCRIPT_URL=TREG[TK].url;else TBAD=true}
 // bezAlbumu w test/testy.js (np. kółko dla uczniów): bez pola „Numer albumu”, identyfikatorem jest imię i nazwisko
 var NOALB=!!(TK&&TREG[TK]&&TREG[TK].bezAlbumu);
+// pary w test/testy.js (np. kółko: wynik, potem uzasadnienie z kafelków): pytanie parzyste otwiera się po odpowiedzi w poprzednim,
+// a po jego otwarciu wynik w poprzednim pytaniu jest zablokowany (kafelki nie podpowiadają rachunku).
+var PARY=!!(TK&&TREG[TK]&&TREG[TK].pary),PSK="",PSEEN={};   // otwarte uzasadnienia: osobno dla każdej próby (ATT)
+function pSeen(){var k="qt_pseen_"+TK+"_"+(DEMO?"demo":ATT);if(k!==PSK){PSK=k;try{PSEEN=JSON.parse(localStorage.getItem(k)||"{}")}catch(e){PSEEN={}}}return PSEEN}
+function pLocked(k){return PARY&&k%2===1&&!pSeen()[k]&&!isAns(R.ans[k])}
+function pFrozen(k){return PARY&&k%2===0&&k+1<R.qs.length&&(!!pSeen()[k+1]||isAns(R.ans[k+1]))}
+function pSee(k){pSeen()[k]=1;try{localStorage.setItem(PSK,JSON.stringify(PSEEN))}catch(e){}}
 function albZImienia(n){var m={"ą":"a","ć":"c","ę":"e","ł":"l","ń":"n","ó":"o","ś":"s","ź":"z","ż":"z"};return n.toLowerCase().replace(/[ąćęłńóśźż]/g,function(x){return m[x]}).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,20)}
 function tlink(k,host){return location.origin+location.pathname+(k?"?t="+k:"")+(host?"#host":"")}
 var PAL={"Morska":{},"Jasna":{bg:"#F6F4EF",card:"#FFFFFF",text:"#1B2A3A",muted:"#4A5B6C",accent:"#C2571A",btn:"#C2571A",btntext:"#FFFFFF",border:"#B8C2CC",bar:"#F3D9C6",ok:"#1E7B46",bad:"#B3261E",mid:"#B7860B"},
@@ -239,13 +246,15 @@ function numVal(v){var s=String(v||"").replace(/\s/g,"").replace(/,/g,".").repla
 function numTxt(x){var t=Math.abs(x)>=1e6||(x!==0&&Math.abs(x)<1e-4)?x.toExponential(4):String(Math.round(x*1e6)/1e6);return t.replace(".",",").replace("-","−")}
 function readout(v){if(!String(v||"").trim())return"";var x=numVal(v);return isFinite(x)?"Odczytano: "+numTxt(x):"Nie rozpoznano liczby."}
 function flagged(k){return !!FLAG[k]}
-function navCls(k){return(isAns(R.ans[k])?'a':'')+(flagged(k)?' f':'')}
+function navCls(k){return(isAns(R.ans[k])?'a':'')+(flagged(k)?' f':'')+(pLocked(k)?' lk':'')}
 function draw(){
  if(REV){review();return}
  var q=R.qs[CI],n=R.qs.length,a=R.ans[CI];ls("ci",CI);
+ if(pLocked(CI)){drawLocked();return}
+ var frz=pFrozen(CI);
  var cnt=R.ans.filter(isAns).length;
- var body=q.kind==="num"?q.labels.map(function(l,k){var v=Array.isArray(a)?a[k]||"":"",r=readout(v);return'<div class="nf"><label class="lab" for="f'+k+'">'+esc(l)+'</label><input class="in" id="f'+k+'" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" value="'+esc(v)+'"><div class="rd'+(r.indexOf("Nie")===0?' bad':'')+'" id="r'+k+'">'+esc(r)+'</div></div>'}).join("")+'<div class="hintn">Liczba całkowita, ułamek zwykły (3/8) lub dziesiętny (0,375).</div>'
-  :'<div class="opts">'+q.o.map(function(o,k){return'<button class="opt'+(a===k?' pick':'')+'" data-i="'+k+'"><span class="l">'+LET[k]+'</span><span class="tx">'+esc(o)+'</span></button>'}).join("")+'</div>'+(isAns(a)?'<p style="text-align:center;margin:8px 0 0"><button class="lnk" id="clr">Wyczyść odpowiedź</button></p>':'');
+ var body=q.kind==="num"?q.labels.map(function(l,k){var v=Array.isArray(a)?a[k]||"":"",r=readout(v);return'<div class="nf"><label class="lab" for="f'+k+'">'+esc(l)+'</label><input class="in" id="f'+k+'" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" value="'+esc(v)+'"'+(frz?' readonly':'')+'><div class="rd'+(r.indexOf("Nie")===0?' bad':'')+'" id="r'+k+'">'+esc(r)+'</div></div>'}).join("")+(frz?'<div class="hintn">Uzasadnienie zostało otwarte, więc wynik jest już zablokowany.</div>':'<div class="hintn">Liczba całkowita, ułamek zwykły (3/8) lub dziesiętny (0,375).</div>')
+  :'<div class="opts">'+q.o.map(function(o,k){return'<button class="opt'+(a===k?' pick':'')+'" data-i="'+k+'"><span class="l">'+LET[k]+'</span><span class="tx">'+esc(o)+'</span></button>'}).join("")+'</div>'+(isAns(a)&&!frz?'<p style="text-align:center;margin:8px 0 0"><button class="lnk" id="clr">Wyczyść odpowiedź</button></p>':'');
  var last=CI===n-1;
  show('<div class="qhead"><div class="qtop"><span>Pozostały czas</span><span class="timer" id="tm">'+mmss((END-Date.now())/1000)+'</span></div><div class="tbar"><i id="tb"></i></div></div>'+
   '<div class="tw" id="tw"'+(TW?'':' style="display:none"')+'>'+esc(TW)+'</div>'+
@@ -257,13 +266,27 @@ function draw(){
   '<div class="navb"><button class="btn ghost" id="pv"'+(CI===0?' disabled':'')+'>← Poprzednie</button>'+(last?'<button class="btn" id="nx">Przegląd →</button>':'<button class="btn ghost" id="nx">Następne →</button>')+'</div>'+
   '<button class="lnkb" id="fin">Przejrzyj odpowiedzi i zakończ test</button><div class="saved" id="sv"></div><div class="warn" id="lvw" style="display:none"></div>');
  tick();svInfo();
- Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){setAns(+b.getAttribute("data-i"));draw()}});
+ if(PARY&&CI%2===1)pSee(CI);
+ Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){if(frz)return;setAns(+b.getAttribute("data-i"));draw()}});
  if($("clr"))$("clr").onclick=function(){setAns(null);draw()};
- if(q.kind==="num")q.labels.forEach(function(l,k){$("f"+k).oninput=function(){setAns(q.labels.map(function(x,j){return $("f"+j).value.trim()}));var r=readout(this.value),re=$("r"+k);re.textContent=r;re.className="rd"+(r.indexOf("Nie")===0?" bad":"");var g=document.querySelector('[data-g="'+CI+'"]');if(g)g.classList.toggle("a",isAns(R.ans[CI]));$("cnt").textContent="Odpowiedzi: "+R.ans.filter(isAns).length+" z "+n}});
+ if(q.kind==="num"&&!frz)q.labels.forEach(function(l,k){$("f"+k).oninput=function(){setAns(q.labels.map(function(x,j){return $("f"+j).value.trim()}));var r=readout(this.value),re=$("r"+k);re.textContent=r;re.className="rd"+(r.indexOf("Nie")===0?" bad":"");var g=document.querySelector('[data-g="'+CI+'"]');if(g)g.classList.toggle("a",isAns(R.ans[CI]));$("cnt").textContent="Odpowiedzi: "+R.ans.filter(isAns).length+" z "+n}});
  Array.prototype.forEach.call(document.querySelectorAll("[data-g]"),function(b){b.onclick=function(){go(+b.getAttribute("data-g"))}});
  $("flg").onclick=function(){if(FLAG[CI])delete FLAG[CI];else FLAG[CI]=1;ls("flag",JSON.stringify(FLAG));draw()};
  $("pv").onclick=function(){go(CI-1)};$("nx").onclick=function(){if(last)openReview();else go(CI+1)};
  $("fin").onclick=openReview;
+}
+// Pytanie parzyste przed odpowiedzią w poprzednim: bez treści i kafelków, tylko droga powrotu.
+function drawLocked(){
+ var n=R.qs.length,p=CI-1,ok=isAns(R.ans[p]);
+ show('<div class="qhead"><div class="qtop"><span>Pozostały czas</span><span class="timer" id="tm">'+mmss((END-Date.now())/1000)+'</span></div><div class="tbar"><i id="tb"></i></div></div>'+
+  '<div class="qnav">'+R.qs.map(function(x,k){return'<button data-g="'+k+'" class="'+navCls(k)+(k===CI?' cur':'')+'" aria-label="Pytanie '+(k+1)+'">'+(k+1)+'</button>'}).join("")+'</div>'+
+  '<h2 style="margin-top:16px">Pytanie '+(CI+1)+' z '+n+': uzasadnienie</h2>'+
+  (ok?'<div class="msg">Po otwarciu uzasadnienia wyniku w pytaniu '+(p+1)+' nie będzie można już zmienić. Sprawdź go, zanim przejdziesz dalej.</div><div class="navb"><button class="btn ghost" id="bk">← Wróć do pytania '+(p+1)+'</button><button class="btn" id="op">Otwórz uzasadnienie</button></div>'
+     :'<div class="msg">To pytanie otworzy się, gdy wpiszesz wynik w pytaniu '+(p+1)+'.</div><div class="navb"><button class="btn" id="bk">← Przejdź do pytania '+(p+1)+'</button></div>')+
+  '<button class="lnkb" id="fin">Przejrzyj odpowiedzi i zakończ test</button><div class="saved" id="sv"></div><div class="warn" id="lvw" style="display:none"></div>');
+ tick();svInfo();
+ Array.prototype.forEach.call(document.querySelectorAll("[data-g]"),function(b){b.onclick=function(){go(+b.getAttribute("data-g"))}});
+ $("bk").onclick=function(){go(p)};if($("op"))$("op").onclick=function(){pSee(CI);draw()};$("fin").onclick=openReview;
 }
 function openReview(){REV=true;if(Object.keys(PEND).length){clearTimeout(flushT);flushT=setTimeout(flush,300)}draw()}
 // Przegląd przed oddaniem: siatka pytań (dotknięcie wraca do pytania) i jedno wyraźne „Oddaj test”.
