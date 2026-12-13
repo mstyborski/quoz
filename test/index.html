@@ -136,6 +136,29 @@ tr.det td{background:var(--card);border-radius:0 0 12px 12px}
 .ana div{background:var(--card);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted)}.ana b{color:var(--text);font-size:16px;font-family:'Space Grotesk',Arial,sans-serif}
 .ana .bar{height:6px;border-radius:3px;background:var(--bg);margin:6px 0 4px;overflow:hidden}.ana .bar i{display:block;height:100%;background:var(--accent)}
 .ana div.low .bar i{background:var(--bad)}
+.marks{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:14px 0 6px}
+.marks span{border-radius:12px;padding:8px 0;text-align:center;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:20px;border:2px solid var(--border);color:var(--muted)}
+.marks span small{display:block;font-size:13px;font-weight:600}
+.marks span.m1{background:var(--ok);border-color:var(--ok);color:var(--bg)}.marks span.m5{border-color:var(--mid,#B7860B);color:var(--text)}
+.kid{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:12px}
+.kid h3{font-size:18px;margin:0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.kid h3 small{font-size:14px;color:var(--muted);font-weight:500}
+.kid .tries{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kid .tries span{border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--muted)}.kid .tries span b{color:var(--text)}
+.kid .help{margin-top:10px;font-size:14px;color:var(--muted)}.kid .help b{color:var(--text)}
+.kid .help li{margin:3px 0}.kid .help .low{color:var(--bad);font-weight:600}
+.kid details{margin-top:8px}.kid summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:600}
+.kid table.mx{border-collapse:collapse;margin-top:8px;font-size:13px}.kid table.mx td,.kid table.mx th{border:1px solid var(--border);padding:3px 6px;text-align:center}
+.kid table.mx th{color:var(--muted);font-weight:600}.kid table.mx td.y{background:var(--ok);color:var(--bg);font-weight:700}.kid table.mx td.h{color:var(--text)}
+#printcards{display:none}
+@media print{
+ body>*:not(#printcards){display:none!important}
+ #printcards{display:grid!important;grid-template-columns:1fr 1fr;grid-auto-rows:13.6cm;gap:0;background:#fff;color:#111}
+ #printcards .pc{border:1px dashed #999;padding:.8cm .7cm;text-align:center;font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;gap:.25cm;break-inside:avoid}
+ #printcards .pc h2{font-size:17pt;margin:0;color:#111}#printcards .pc .ps{font-size:11pt;color:#444;margin:0}
+ #printcards .pc .pq{line-height:0}#printcards .pc .pq img,#printcards .pc .pq canvas{width:5.6cm!important;height:5.6cm!important}
+ #printcards .pc ol{text-align:left;font-size:10.5pt;margin:0;padding-left:1.2em;line-height:1.35}#printcards .pc .pu{font-size:9pt;color:#444;word-break:break-all}
+ @page{size:A4;margin:1cm}
+}
 .room{position:fixed;inset:0;z-index:100000;background:var(--bg);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;padding:4vh 4vw;text-align:center;overflow:auto}
 .room h2{font-size:clamp(24px,4vw,52px)}.room .rc{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:clamp(70px,16vw,220px);letter-spacing:.12em;color:var(--accent);line-height:1}
 .room .ru{font-size:clamp(18px,2.6vw,34px);font-weight:600;word-break:break-all}.room .rs{font-size:clamp(16px,2.2vw,28px);color:var(--muted)}
@@ -223,31 +246,38 @@ function startScreen(err){
  QT=c.title||"Q Test";document.title=QT;
  var head='<h1 class="big">'+esc(c.title)+'</h1>'+(c.sub?'<p class="sub tsub">'+esc(c.sub)+'</p>':'');
  if(w.status!=="open"){show(brand(null,"Q Test")+head+'<div class="msg">'+winText(w)+'</div><p class="sub">Strona sprawdza to sama co kilka sekund.</p>'+skinLink()+'<p><button class="btn ghost" id="rf">Odśwież</button></p>');$("rf").onclick=boot;clearTimeout(tmr);tmr=setTimeout(boot,8000);return}
+ var P=!!c.practice;
  var h=brand(null,"Q Test")+head+
-  '<div class="facts"><div><b>'+c.n+'</b>pytań</div><div><b>'+minTxt(c.time)+'</b>na cały test</div><div><b>'+c.max+'</b>pkt</div></div>'+
+  '<div class="facts"><div><b>'+c.n+'</b>'+(P?'zadań':'pytań')+'</div><div><b>'+minTxt(c.time)+'</b>'+(P?'na zestaw':'na cały test')+'</div><div><b>'+c.max+'</b>pkt</div></div>'+
   (NOALB&&!c.roster?'':'<label class="lab" for="alb">Numer albumu</label><input class="in" id="alb" inputmode="numeric" autocomplete="off" maxlength="20" value="'+esc(ls("alb"))+'">')+
   (c.roster?'':'<label class="lab" for="nm">Imię i nazwisko</label><input class="in" id="nm" autocomplete="name" maxlength="60" value="'+esc(ls("nm"))+'">')+
-  (c.needCode?'<label class="lab" for="cd">Kod dostępu (widać go na ekranie w sali)</label><input class="in" id="cd" autocomplete="off" maxlength="8" style="text-transform:uppercase;letter-spacing:.2em" value="'+esc(ls("kq"))+'">':'')+
-  '<div class="msg" style="margin-top:6px"><b>Zasady</b><ul><li>Odpowiedzi zapisują się na bieżąco. Do końca czasu można wracać do pytań i zmieniać odpowiedzi.</li><li>Zegar biegnie od startu, także przy zamkniętej stronie. Po upływie czasu test kończy się sam z zapisanymi odpowiedziami.</li><li>Wyjście ze strony (inna karta, inny program, wygaszony ekran) widzi prowadzący.</li>'+(c.paper===false?'':'<li>Obliczenia rób na kartce; podpisz ją i oddaj po teście.</li>')+'</ul></div>'+
-  '<label class="chk"><input type="checkbox" id="ag"><span>Znam zasady. Test można rozpocząć tylko raz.</span></label>'+
-  '<button class="btn wide" id="go" disabled>Rozpocznij test</button><div class="err" id="er">'+(err||"")+'</div>'+skinLink();
+  (c.needCode?'<label class="lab" for="cd">Kod dostępu'+(P?'':' (widać go na ekranie w sali)')+'</label><input class="in" id="cd" autocomplete="off" maxlength="8" style="text-transform:uppercase;letter-spacing:.2em" value="'+esc(ls("kq"))+'">':'')+
+  (P?'<div class="msg" style="margin-top:6px"><b>Ćwiczenia</b><ul><li>Za każdym razem losuje się nowy zestaw zadań.</li><li>Odpowiedzi zapisują się same. Do końca czasu można wracać do zadań i poprawiać odpowiedzi.</li><li>Po skończeniu zobaczysz, które zadania wyszły, i możesz od razu rozwiązać nowy zestaw.</li><li>Prowadzący widzi wyniki wszystkich zestawów.</li></ul></div>'+
+   '<button class="btn wide" id="go">Zacznij ćwiczenia</button>'
+  :'<div class="msg" style="margin-top:6px"><b>Zasady</b><ul><li>Odpowiedzi zapisują się na bieżąco. Do końca czasu można wracać do pytań i zmieniać odpowiedzi.</li><li>Zegar biegnie od startu, także przy zamkniętej stronie. Po upływie czasu test kończy się sam z zapisanymi odpowiedziami.</li><li>Wyjście ze strony (inna karta, inny program, wygaszony ekran) widzi prowadzący.</li>'+(c.paper===false?'':'<li>Obliczenia rób na kartce; podpisz ją i oddaj po teście.</li>')+'</ul></div>'+
+   '<label class="chk"><input type="checkbox" id="ag"><span>Znam zasady. Test można rozpocząć tylko raz.</span></label>'+
+   '<button class="btn wide" id="go" disabled>Rozpocznij test</button>')+'<div class="err" id="er">'+(err||"")+'</div>'+skinLink();
  show(h);
- $("ag").onchange=function(){$("go").disabled=!this.checked};
+ if($("ag"))$("ag").onchange=function(){$("go").disabled=!this.checked};
  $("go").onclick=function(){var nm=c.roster?"":$("nm").value.replace(/\s+/g," ").trim(),alb=$("alb")?$("alb").value.trim():albZImienia(nm),cd=c.needCode?$("cd").value.trim():"";
   if(!c.roster&&(nm.length<3||nm.indexOf(" ")<0)){$("er").textContent="Podaj imię i nazwisko.";return}if(c.needCode&&!cd){$("er").textContent="Podaj kod dostępu.";return}if(!alb){$("er").textContent="Podaj numer albumu.";return}
-  ls("alb",alb);if(nm)ls("nm",nm);var b=this;b.disabled=true;$("er").textContent="";
-  postJ({type:"start",alb:alb,name:nm,code:cd,tok:TOK}).then(function(r){
-   if(r.ok){ATT=r.att;ls("att",ATT);ls("kq",null);LV=0;LMS=0;ls("lv",0);ls("lms",0);ls("pend",null);ls("flag",null);if(r.fin)finish(r.fin);else run(r.run);return}
-   b.disabled=false;var m={code:"Kod dostępu się nie zgadza. Sprawdź go na ekranie w sali.",roster:"Tego numeru albumu nie ma na liście uczestników.",name:"Podaj imię i nazwisko.",alb:"Podaj numer albumu.",taken:"Test na ten numer albumu został już rozpoczęty na innym urządzeniu. Zgłoś się do prowadzącego.",done:"Test na ten numer albumu został już zakończony.",noq:"Test nie ma jeszcze pytań."}[r.error];if(NOALB&&m)m=m.replace("na ten numer albumu","z tym imieniem i nazwiskiem");if(r.busy)m="Serwer jest chwilowo zajęty. Spróbuj ponownie za kilka sekund.";
-   if(r.win){CFG.win=r.win;startScreen(winText(r.win));return}$("er").textContent=m||"Nie udało się rozpocząć testu.";
-  }).catch(function(){b.disabled=false;$("er").textContent="Brak połączenia z serwerem. Spróbuj ponownie."})};
+  ls("alb",alb);if(nm)ls("nm",nm);if(cd)ls("cd",cd);var b=this;b.disabled=true;$("er").textContent="";
+  begin(alb,nm,cd,function(m){b.disabled=false;$("er").textContent=m})};
 }
+// Start próby (formularz albo „Rozwiąż nowy zestaw” w trybie ćwiczeń). onErr dostaje komunikat do pokazania.
+function begin(alb,nm,cd,onErr){
+ postJ({type:"start",alb:alb,name:nm,code:cd,tok:TOK}).then(function(r){
+  if(r.ok){ATT=r.att;ls("att",ATT);ls("kq",null);LV=0;LMS=0;ls("lv",0);ls("lms",0);ls("pend",null);ls("flag",null);if(r.fin)finish(r.fin);else run(r.run);return}
+  var m={code:"Kod dostępu się nie zgadza. Sprawdź go na ekranie w sali.",roster:"Tego numeru albumu nie ma na liście uczestników.",name:"Podaj imię i nazwisko.",alb:"Podaj numer albumu.",taken:"Test na ten numer albumu został już rozpoczęty na innym urządzeniu. Zgłoś się do prowadzącego.",done:"Test na ten numer albumu został już zakończony.",noq:"Test nie ma jeszcze pytań."}[r.error];if(NOALB&&m)m=m.replace("na ten numer albumu","z tym imieniem i nazwiskiem");if(r.busy)m="Serwer jest chwilowo zajęty. Spróbuj ponownie za kilka sekund.";
+  if(CFG&&CFG.practice&&r.error==="code")m="Kod dostępu się nie zgadza. Zeskanuj kod QR jeszcze raz albo poproś prowadzącego o nowy.";
+  if(r.win){CFG.win=r.win;startScreen(winText(r.win));return}onErr(m||"Nie udało się rozpocząć testu.");
+ }).catch(function(){onErr("Brak połączenia z serwerem. Spróbuj ponownie.")})}
 
 // Test: wszystkie pytania naraz (bez kluczy), swobodna nawigacja, zapis każdej zmiany (paczki z ponawianiem).
 // REV: ekran przeglądu przed oddaniem. FLAG: pytania oznaczone „wrócę do tego” (tylko na tym telefonie).
 var R=null,CI=0,END=0,PEND={},flushT=null,flushing=false,finishing=false,tries=0,REV=false,FLAG={},TW="",twT=null,TWD={};
 function run(r){
- R=r;END=r.end||Date.now()+r.left*1000;leaveWatch(true);REV=false;
+ R=r;END=r.end||Date.now()+r.left*1000;leaveWatch(!(CFG&&CFG.practice));REV=false;
  try{ls("run",JSON.stringify({att:ATT,qs:r.qs,ans:r.ans,total:r.total,end:END}))}catch(e){}
  try{var pd=JSON.parse(ls("pend")||"{}");for(var k in pd){PEND[k]=1;R.ans[+k]=pd[k]}}catch(e){}
  try{FLAG=JSON.parse(ls("flag")||"{}")||{}}catch(e){FLAG={}}
@@ -255,9 +285,10 @@ function run(r){
  CI=Math.min(Number(ls("ci"))||0,R.qs.length-1);if(CI<0)CI=0;
  draw();clearInterval(tmr);tmr=setInterval(tick,250);if(Object.keys(PEND).length)flush();
 }
+function TX(a,b){return(CFG&&CFG.practice)||(DEMO&&HS&&HS.practice)?b:a}   // tekst testu albo trybu ćwiczeń
 function isAns(v){return v!==null&&v!==undefined&&!(Array.isArray(v)&&!v.some(function(x){return String(x).trim()}))}
 // Ostrzeżenia o czasie: 5 minut i 1 minuta przed końcem, przez kilka sekund nad pytaniem.
-function warnTime(l){[300,60].forEach(function(s){if(!TWD[s]&&l<=s&&l>0){TWD[s]=true;TW=s===300?"Zostało 5 minut do końca testu.":"Została 1 minuta do końca testu.";if(window.qHaptic)qHaptic("no");var e=$("tw");if(e){e.textContent=TW;e.style.display=""}clearTimeout(twT);twT=setTimeout(function(){TW="";var e=$("tw");if(e)e.style.display="none"},9000)}})}
+function warnTime(l){[300,60].forEach(function(s){if(!TWD[s]&&l<=s&&l>0){TWD[s]=true;TW=(s===300?"Zostało 5 minut":"Została 1 minuta")+TX(" do końca testu."," do końca zestawu.");if(window.qHaptic)qHaptic("no");var e=$("tw");if(e){e.textContent=TW;e.style.display=""}clearTimeout(twT);twT=setTimeout(function(){TW="";var e=$("tw");if(e)e.style.display="none"},9000)}})}
 function tick(){var l=(END-Date.now())/1000,e=$("tm"),b=$("tb");if(e){e.textContent=mmss(l);e.classList.toggle("low",l<=120)}if(b)b.style.width=Math.max(0,100*l/R.total)+"%";warnTime(l);if(l<=0&&!finishing){clearInterval(tmr);doFinish(true)}}
 // Odczyt liczby tak jak na serwerze (przecinek, ułamek a/b); telefon nie zna poprawnej odpowiedzi, pokazuje tylko, co odczytał.
 function numVal(v){var s=String(v||"").replace(/\s/g,"").replace(/,/g,".").replace(/−/g,"-");if(!s)return NaN;var m=s.match(/^([+-]?\d*\.?\d+)\/([+-]?\d*\.?\d+)$/);if(m){var d=Number(m[2]);return d===0?NaN:Number(m[1])/d}return/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s)?Number(s):NaN}
@@ -282,7 +313,7 @@ function draw(){
   '<div class="nocopy"><div class="qtext">'+rich(q.q)+'</div>'+body+'</div>'+
   '<button class="flag'+(flagged(CI)?' on':'')+'" id="flg" aria-pressed="'+flagged(CI)+'">'+(flagged(CI)?'↺ Oznaczone do powrotu':'↺ Wrócę do tego pytania')+'</button>'+
   '<div class="navb"><button class="btn ghost" id="pv"'+(CI===0?' disabled':'')+'>← Poprzednie</button>'+(last?'<button class="btn" id="nx">Przegląd →</button>':'<button class="btn ghost" id="nx">Następne →</button>')+'</div>'+
-  '<button class="lnkb" id="fin">Przejrzyj odpowiedzi i zakończ test</button><div class="saved" id="sv"></div><div class="warn" id="lvw" style="display:none"></div>');
+  '<button class="lnkb" id="fin">'+TX("Przejrzyj odpowiedzi i zakończ test","Przejrzyj odpowiedzi i zakończ zestaw")+'</button><div class="saved" id="sv"></div><div class="warn" id="lvw" style="display:none"></div>');
  tick();svInfo();
  if(PARY&&CI%2===1)pSee(CI);
  Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){if(frz)return;setAns(+b.getAttribute("data-i"));draw()}});
@@ -301,7 +332,7 @@ function drawLocked(){
   '<h2 style="margin-top:16px">Pytanie '+(CI+1)+' z '+n+': uzasadnienie</h2>'+
   (ok?'<div class="msg">Po otwarciu uzasadnienia wyniku w pytaniu '+(p+1)+' nie będzie można już zmienić. Sprawdź go, zanim przejdziesz dalej.</div><div class="navb"><button class="btn ghost" id="bk">← Wróć do pytania '+(p+1)+'</button><button class="btn" id="op">Otwórz uzasadnienie</button></div>'
      :'<div class="msg">To pytanie otworzy się, gdy wpiszesz wynik w pytaniu '+(p+1)+'.</div><div class="navb"><button class="btn" id="bk">← Przejdź do pytania '+(p+1)+'</button></div>')+
-  '<button class="lnkb" id="fin">Przejrzyj odpowiedzi i zakończ test</button><div class="saved" id="sv"></div><div class="warn" id="lvw" style="display:none"></div>');
+  '<button class="lnkb" id="fin">'+TX("Przejrzyj odpowiedzi i zakończ test","Przejrzyj odpowiedzi i zakończ zestaw")+'</button><div class="saved" id="sv"></div><div class="warn" id="lvw" style="display:none"></div>');
  tick();svInfo();
  Array.prototype.forEach.call(document.querySelectorAll("[data-g]"),function(b){b.onclick=function(){go(+b.getAttribute("data-g"))}});
  $("bk").onclick=function(){go(p)};if($("op"))$("op").onclick=function(){pSee(CI);draw()};$("fin").onclick=openReview;
@@ -316,8 +347,8 @@ function review(){
   '<h1 class="big" style="margin-top:14px">Przegląd przed oddaniem</h1><div class="msg" id="rinfo">'+info+'</div>'+
   '<div class="rgrid">'+R.qs.map(function(x,k){return'<button data-g="'+k+'" class="'+navCls(k)+'" aria-label="Pytanie '+(k+1)+'">'+(k+1)+'</button>'}).join("")+'</div>'+
   '<div class="leg"><span><i class="a"></i>z odpowiedzią</span><span><i></i>bez odpowiedzi</span><span><i class="f"></i>do powrotu</span></div>'+
-  '<p class="sub" style="font-size:15px">Dotknij numeru, aby wrócić do pytania. Po oddaniu testu odpowiedzi nie można już zmienić.</p>'+
-  '<p style="margin-top:16px"><button class="btn wide" id="hand">Oddaj test</button></p><p><button class="btn ghost wide" id="back">← Wróć do pytań</button></p><div class="saved" id="sv"></div><div class="warn" id="lvw" style="display:none"></div>');
+  '<p class="sub" style="font-size:15px">'+TX("Dotknij numeru, aby wrócić do pytania. Po oddaniu testu odpowiedzi nie można już zmienić.","Dotknij numeru, aby wrócić do zadania. Po zakończeniu zestawu odpowiedzi nie można już zmienić.")+'</p>'+
+  '<p style="margin-top:16px"><button class="btn wide" id="hand">'+TX("Oddaj test","Zakończ zestaw")+'</button></p><p><button class="btn ghost wide" id="back">← Wróć do pytań</button></p><div class="saved" id="sv"></div><div class="warn" id="lvw" style="display:none"></div>');
  tick();svInfo();
  Array.prototype.forEach.call(document.querySelectorAll("[data-g]"),function(b){b.onclick=function(){REV=false;go(+b.getAttribute("data-g"))}});
  $("back").onclick=function(){REV=false;draw()};
@@ -343,8 +374,25 @@ function doFinish(auto){if(DEMO){clearInterval(tmr);show(brand("Podgląd testu")
 function forget(){ATT="";ls("att",null);ls("pend",null);ls("ci",null);ls("run",null);ls("flag",null);PEND={};FLAG={};REV=false}
 function finish(f){
  leaveWatch(false);clearInterval(tmr);forget();
+ if(f.practice||(CFG&&CFG.practice)){practiceEnd(f);return}
  show(brand(CFG&&CFG.sub)+'<h1 class="big">Test zakończony</h1>'+(f.pts!==undefined?'<div class="facts" style="grid-template-columns:1fr"><div><b>'+String(f.pts).replace(".",",")+' / '+String(f.max).replace(".",",")+'</b>punktów</div></div>':'')+
   '<div class="msg">Zapisano odpowiedzi na '+f.answered+' z '+f.n+' pytań.'+(CFG&&CFG.paper===false?'':' Oddaj podpisaną kartkę z obliczeniami.')+' '+esc((CFG&&CFG.endMsg)||"Poprawne odpowiedzi omówimy po zakończeniu testu przez wszystkich.")+'</div>');
+}
+
+// Koniec zestawu w trybie ćwiczeń: wynik, które zadania wyszły, i od razu nowy zestaw z tym samym imieniem.
+function practiceEnd(f){
+ var mk=f.marks||[],ok=mk.filter(function(x){return x===1}).length;
+ show(brand(CFG&&CFG.sub)+'<h1 class="big">Zestaw skończony</h1>'+
+  (f.pts!==undefined?'<div class="facts" style="grid-template-columns:1fr"><div><b>'+String(f.pts).replace(".",",")+' / '+String(f.max).replace(".",",")+'</b>punktów</div></div>':'')+
+  (mk.length?'<p class="sub" style="margin-top:16px">Dobrze rozwiązane: <b>'+ok+' z '+mk.length+'</b> zadań.</p><div class="marks" aria-label="Wyniki zadań">'+mk.map(function(x,k){return'<span class="'+(x===1?'m1':x>0?'m5':'')+'">'+(k+1)+'<small>'+(x===1?'dobrze':x>0?'częściowo':'jeszcze nie')+'</small></span>'}).join("")+'</div>':
+   '<div class="msg">Zapisano odpowiedzi na '+f.answered+' z '+f.n+' zadań.</div>')+
+  (CFG&&CFG.endMsg?'<div class="msg">'+esc(CFG.endMsg)+'</div>':'')+
+  '<button class="btn wide" id="again">Rozwiąż nowy zestaw</button><div class="err" id="er"></div>'+
+  '<p class="sub" style="margin-top:14px"><button class="lnk" id="who">Teraz ćwiczy ktoś inny? Wpisz inne imię</button></p>');
+ $("again").onclick=function(){var b=this;b.disabled=true;$("er").textContent="";
+  if(!ls("alb")){startScreen();return}
+  begin(ls("alb"),ls("nm"),ls("cd"),function(m){b.disabled=false;$("er").textContent=m})};
+ $("who").onclick=function(){ls("nm",null);ls("alb",null);startScreen()};
 }
 
 /* ===================== PROWADZĄCY (#host) ===================== */
@@ -399,10 +447,11 @@ function stageHtml(s){
  return '<div class="stage"><div><div class="st">'+st+'</div><div class="ctl" style="margin-top:12px">'+ctl+'</div></div>'+cb+'</div>';
 }
 function hostDraw(keep){
+ if(HS.practice){practiceDraw(keep);return}
  var y=keep?window.scrollY:0;
  var s=HS,L=s.list,run=L.filter(function(a){return a.state==="run"}).length,done=L.filter(function(a){return a.state==="done"}).length,lv=L.filter(function(a){return a.lv>0}).length;
  var h=brand("Panel prowadzącego")+'<div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start"><div><h1 class="big">'+esc(s.title)+'</h1><p class="sub">'+esc(s.sub)+(s.sub?' · ':'')+s.sum.n+' pytań, '+minTxt(s.sum.time)+', '+s.sum.max+' pkt</p></div>'+
-  '<details class="more" id="hmore"><summary class="btn sm ghost">Więcej ▾</summary><div class="mbox"><button id="htst">'+(showT?'Ukryj instrukcję testów':'Testy i nowy przedmiot')+'</button><button id="hpv">Podgląd testu na telefonie</button><button class="dz" id="hnew">Nowy termin…</button></div></details></div>'+
+  '<details class="more" id="hmore"><summary class="btn sm ghost">Więcej ▾</summary><div class="mbox"><button id="htst">'+(showT?'Ukryj instrukcję testów':'Testy i nowy przedmiot')+'</button><button id="hpv">Podgląd testu na telefonie</button><button id="hprc">Włącz tryb ćwiczeń…</button><button class="dz" id="hnew">Nowy termin…</button></div></details></div>'+
   (showT?testsHelp():'')+stageHtml(s)+
   '<div class="cards"><div>Rozpoczęło<b>'+L.length+'</b></div><div>W trakcie<b>'+run+'</b></div><div>Zakończyło<b>'+done+'</b></div><div>Wyszło ze strony<b>'+lv+'</b></div></div>'+
   '<div class="toolbar"><h2 style="font-size:20px;margin-right:8px">Uczestnicy</h2>'+
@@ -421,12 +470,14 @@ function hostDraw(keep){
  $("hcsv").onclick=csv;
  $("hnew").onclick=function(){$("hmore").open=false;if(confirm("Nowy termin: panel zaczyna od pustej listy prób, a start testu zostaje zamknięty. Dotychczasowe próby i odpowiedzi zostają w arkuszu (karty Próby i Odpowiedzi). Kontynuować?"))hcmd("session")};
  $("hsp").onchange=function(){showP=this.checked;hostDraw(true)};
+ $("hprc").onclick=function(){$("hmore").open=false;if(confirm("Tryb ćwiczeń: start będzie otwarty bez przerwy, a każda osoba po zakończeniu zestawu może od razu rozwiązać nowy, wylosowany od początku. Ten tryb nie nadaje się na kolokwium ani sprawdzian. Włączyć?"))hcmd("practice",{on:1})};
  $("htst").onclick=function(){showT=!showT;hostDraw(true)};
  Array.prototype.forEach.call(document.querySelectorAll("[data-f]"),function(b){b.onclick=function(){FILT=b.getAttribute("data-f");hostDraw(true)}});
  $("hq").oninput=function(){HQ=this.value;drawTable()};
 }
 function stTxt(a){return a.state==="done"?'<span class="ok">zakończony</span>'+(a.why==="czas"?'<div class="why">czas minął</div>':''):({run:'w trakcie','void':'anulowany'}[a.state]||esc(a.state))}
 function drawTable(){
+ if(HS.practice)return;   // tryb ćwiczeń ma własny widok (practiceDraw)
  var L=HS.list,q=HQ.trim().toLowerCase(),cols=showP?7:6;
  var rows=L.filter(function(a){return(FILT==="all"||(FILT==="lv"?a.lv>0:a.state===FILT))&&(!q||String(a.name).toLowerCase().indexOf(q)>=0||String(a.alb).toLowerCase().indexOf(q)>=0)});
  var h='<table class="ppl"><thead><tr><th>Nr albumu</th><th>Imię i nazwisko</th><th title="Pytania z zapisaną odpowiedzią">Odpowiedzi</th>'+(showP?'<th class="n">Punkty</th>':'')+'<th class="n" title="Liczba wyjść ze strony">Wyjścia</th><th>Stan</th><th></th></tr></thead><tbody>'+
@@ -442,14 +493,81 @@ function drawTable(){
  Array.prototype.forEach.call(document.querySelectorAll("[data-o]"),function(r){function t(){var k=r.getAttribute("data-o");if(OPEN[k])delete OPEN[k];else OPEN[k]=1;drawTable()}r.onclick=t;r.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}}});
  Array.prototype.forEach.call(document.querySelectorAll("[data-r]"),function(b){b.onclick=function(e){e.stopPropagation();if(confirm("Zezwolić na ponowny start dla: "+b.getAttribute("data-n")+"? Bieżąca próba zostanie anulowana (zostaje w arkuszu), a uczestnik zacznie test od początku z nowym losowaniem."))hcmd("reset",{alb:b.getAttribute("data-r")})}});
 }
+/* ----- Tryb ćwiczeń: kolejne zestawy bez prowadzącego; zestawienie osób, prób i umiejętności ----- */
+var PRANGE=ls("prange")||"day";
+function dayKey(t){var d=new Date(t);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function inRange(a){if(PRANGE==="all")return true;var t=tsOf(a.start);if(PRANGE==="day")return dayKey(t)===dayKey(Date.now());return Date.now()-t<7*864e5}
+function skName(k){var n=HS.skills&&HS.skills[k];return n?n:'zadanie '+(k+1)}
+function full(a,k){var g=a.got[k],m=a.mx&&a.mx[k];return g!==null&&g!==undefined&&m&&g>=m-1e-9}
+// Umiejętności z zakończonych zestawów osoby: ile razy zadanie z danej pozycji wyszło w całości; „W czym pomóc” – poniżej 70%.
+function skillStats(D){var n=HS.sum.n,o=[];for(var k=0;k<n;k++){var v=D.filter(function(a){return a.got[k]!==null&&a.got[k]!==undefined});if(!v.length)continue;
+ var ok=v.filter(function(a){return full(a,k)}).length;o.push({k:k,ok:ok,n:v.length,p:ok/v.length})}return o}
+function pct(a){return a.max?Math.round(100*a.pts/a.max):0}
+function practiceStage(s){
+ var cb='<div class="cbox"><span class="pp">KOD DOSTĘPU</span><div class="code" style="font-size:44px">'+(s.code?esc(s.code):'—')+'</div><div style="margin-top:4px">'+
+  (s.code?'<button class="lnk" id="hcd">nowy kod</button> · <button class="lnk" id="hcx">bez kodu</button>':'<button class="lnk" id="hcd">włącz kod</button>')+'</div></div>';
+ return '<div class="stage"><div><div class="st"><span class="ok">Tryb ćwiczeń</span><small>Start jest otwarty bez przerwy. Po zakończeniu zestawu można od razu rozwiązać nowy, wylosowany od początku. Twój udział nie jest potrzebny.</small></div>'+
+  '<div class="ctl" style="margin-top:12px"><button class="btn sm" id="hprint">Wydrukuj kod QR</button><button class="btn sm ghost" id="hroom">Pokaż kod QR na ekranie</button><button class="btn sm ghost" id="hpv2">Podgląd zestawu</button></div></div>'+cb+'</div>';
+}
+function practiceDraw(keep){
+ var y=keep?window.scrollY:0,s=HS,L=s.list.filter(function(a){return a.state!=="void"}),R0=L.filter(inRange),D=R0.filter(function(a){return a.state==="done"});
+ var by={},order=[];R0.forEach(function(a){if(!by[a.alb]){by[a.alb]=[];order.push(a.alb)}by[a.alb].push(a)});
+ var avg=D.length?Math.round(D.reduce(function(x,a){return x+pct(a)},0)/D.length):0;
+ var h=brand("Panel prowadzącego")+'<div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start"><div><h1 class="big">'+esc(s.title)+'</h1><p class="sub">'+esc(s.sub)+(s.sub?' · ':'')+s.sum.n+' zadań w zestawie, '+minTxt(s.sum.time)+', '+s.sum.max+' pkt</p></div>'+
+  '<details class="more" id="hmore"><summary class="btn sm ghost">Więcej ▾</summary><div class="mbox"><button id="htst">'+(showT?'Ukryj instrukcję testów':'Testy i nowy przedmiot')+'</button><button id="hpv">Podgląd zestawu na telefonie</button><button id="hcsv2">Pobierz CSV</button><button class="dz" id="hprc">Wyłącz tryb ćwiczeń…</button><button class="dz" id="hnew">Zacznij nowe zestawienie…</button></div></details></div>'+
+  (showT?testsHelp():'')+practiceStage(s)+
+  '<div class="toolbar" style="margin-top:18px">'+[["day","Dziś"],["week","Ostatnie 7 dni"],["all","Wszystkie"]].map(function(f){return'<button class="chip'+(PRANGE===f[0]?' on':'')+'" data-rg="'+f[0]+'">'+f[1]+'</button>'}).join("")+'</div>'+
+  '<div class="cards"><div>Osoby<b>'+order.length+'</b></div><div>Zestawy<b>'+R0.length+'</b></div><div>Ukończone<b>'+D.length+'</b></div><div>Średni wynik<b>'+(D.length?avg+'%':'–')+'</b></div></div>'+
+  '<div class="toolbar"><h2 style="font-size:20px;margin-right:8px">Osoby</h2><input class="srch" id="hq" type="search" placeholder="Szukaj: imię lub nazwisko" value="'+esc(HQ)+'" aria-label="Szukaj osoby"></div>'+
+  '<div id="ptab"></div>'+(D.length?anaHtml(s,D):'')+'<div class="net" id="hnet"></div>';
+ show(h);if(keep&&y)window.scrollTo(0,y);
+ function kids(){var q=HQ.trim().toLowerCase(),out=order.filter(function(k){var a=by[k][0];return!q||String(a.name).toLowerCase().indexOf(q)>=0||String(a.alb).toLowerCase().indexOf(q)>=0}).sort(function(x,y){return String(by[x][0].name).localeCompare(String(by[y][0].name),"pl")});
+  $("ptab").innerHTML=out.length?out.map(function(k){return kidHtml(by[k])}).join(""):'<p class="pp" style="padding:14px 0">'+(order.length?'Nikt nie pasuje do wyszukiwania.':PRANGE==="day"?'Dziś nikt jeszcze nie ćwiczył.':'Nikt jeszcze nie ćwiczył w tym okresie.')+'</p>'}
+ kids();if(ROOM)roomDraw();
+ $("hq").oninput=function(){HQ=this.value;kids()};
+ Array.prototype.forEach.call(document.querySelectorAll("[data-rg]"),function(b){b.onclick=function(){PRANGE=b.getAttribute("data-rg");ls("prange",PRANGE);practiceDraw(true)}});
+ $("hcd").onclick=function(){hcmd("code")};if($("hcx"))$("hcx").onclick=function(){hcmd("code",{off:1})};
+ $("hroom").onclick=function(){roomOpen()};$("hprint").onclick=printCards;
+ $("hpv").onclick=function(){$("hmore").open=false;preview()};$("hpv2").onclick=preview;
+ $("hcsv2").onclick=function(){$("hmore").open=false;csv()};
+ $("htst").onclick=function(){showT=!showT;practiceDraw(true)};
+ $("hprc").onclick=function(){$("hmore").open=false;if(confirm("Wyłączyć tryb ćwiczeń? Start testu zostanie zamknięty, a wyniki dotychczasowych zestawów zostaną w panelu i w arkuszu."))hcmd("practice",{on:0})};
+ $("hnew").onclick=function(){$("hmore").open=false;if(confirm("Nowe zestawienie: panel zacznie od pustej listy zestawów, a tryb ćwiczeń zostanie włączony dalej. Dotychczasowe wyniki zostają w arkuszu (karty Próby i Odpowiedzi). Kontynuować?"))hcmd("session")};
+}
+function kidHtml(A){
+ A=A.slice().sort(function(x,y){return x.nr-y.nr});var a0=A[A.length-1],D=A.filter(function(a){return a.state==="done"}),run=A.length-D.length;
+ var st=skillStats(D),help=st.filter(function(x){return x.p<0.7}).sort(function(x,y){return x.p-y.p||y.n-x.n});
+ var best=D.length?Math.max.apply(null,D.map(pct)):0;
+ var h='<div class="kid"><h3>'+esc(a0.name)+'<small>'+(NOALB?'':esc(a0.alb)+' · ')+'zestawy: '+A.length+(run?' (w trakcie: '+run+')':'')+(D.length?' · najlepszy wynik: '+best+'%':'')+'</small></h3>'+
+  '<div class="tries">'+A.map(function(a){return'<span title="Zestaw '+a.nr+', start '+esc(a.start)+'">'+hm(a.start)+' · '+(a.state==="done"?'<b>'+pnum(a.pts)+'/'+pnum(a.max)+'</b>'+(a.why==="przerwana"?' (przerwany)':''):a.state==="run"?'w trakcie':'anulowany')+'</span>'}).join("")+'</div>';
+ if(!D.length)return h+'<div class="help">Wyniki pojawią się po zakończeniu pierwszego zestawu.</div></div>';
+ h+='<div class="help">'+(help.length?'<b>W czym pomóc:</b><ul>'+help.slice(0,5).map(function(x){return'<li><span class="'+(x.p<0.4?'low':'')+'">'+esc(skName(x.k))+'</span> – dobrze w '+x.ok+' z '+x.n+' '+(x.n===1?'zestawu':'zestawów')+'</li>'}).join("")+(help.length>5?'<li>i '+(help.length-5)+' '+(help.length-5===1?'inna umiejętność':help.length-5<5?'inne umiejętności':'innych umiejętności')+' (w tabeli poniżej)</li>':'')+'</ul>':'Wszystkie umiejętności wychodzą dobrze w co najmniej 70% zestawów.')+'</div>';
+ h+='<details><summary>Zadania w każdym zestawie</summary><div style="overflow-x:auto"><table class="mx"><tr><th>Zestaw</th>'+D[0].got.map(function(_,k){return'<th title="'+esc(skName(k))+'">'+(k+1)+'</th>'}).join("")+'<th>Wynik</th></tr>'+
+  D.map(function(a){return'<tr><td>'+hm(a.start)+'</td>'+a.got.map(function(g,k){return full(a,k)?'<td class="y">✓</td>':g>0?'<td class="h">½</td>':'<td>·</td>'}).join("")+'<td>'+pct(a)+'%</td></tr>'}).join("")+'</table></div>'+
+  '<p class="pp" style="margin:6px 0 0">✓ – zadanie rozwiązane w całości, ½ – część punktów, · – bez punktów. Numery kolumn to pozycje z karty Pytania'+(HS.skills&&HS.skills.some(String)?'; nazwa umiejętności pojawia się po wskazaniu numeru.':'.')+'</p></details></div>';
+ return h;
+}
+// Kartki z kodem QR do druku: cztery jednakowe na stronie A4, do rozcięcia wzdłuż przerywanych linii.
+function printCards(){
+ function go(){var old=$("printcards");if(old)old.remove();var d=document.createElement("div");d.id="printcards";var link=roomLink(true);
+  var one='<div class="pc"><h2>'+esc(HS.title)+'</h2>'+(HS.sub?'<p class="ps">'+esc(HS.sub)+'</p>':'')+'<div class="pq"></div>'+
+   '<ol><li>Zeskanuj kod aparatem telefonu lub tabletu.</li><li>Za pierwszym razem wpisz imię i nazwisko.</li><li>Rozwiąż zadania i wybierz „Zakończ zestaw”.</li><li>Możesz od razu rozwiązać nowy zestaw.</li></ol>'+
+   '<div class="pu">'+esc(link.replace(/^https?:\/\//,""))+'</div></div>';
+  d.innerHTML=one+one+one+one;document.body.appendChild(d);
+  Array.prototype.forEach.call(d.querySelectorAll(".pq"),function(q){new QRCode(q,{text:link,width:420,height:420,correctLevel:QRCode.CorrectLevel.M})});
+  setTimeout(function(){window.print()},300)}
+ if(window.QRCode){go();return}
+ var sc=$("qrjs");if(!sc){sc=document.createElement("script");sc.id="qrjs";sc.src="../vendor/qrcode.min.js";document.head.appendChild(sc)}
+ sc.addEventListener("load",go);
+}
 // Analiza pytań z zakończonych prób: średnia punktów i odsetek osób z punktami za każdą pozycję (numer jak w karcie Pytania).
-function anaHtml(s){
- var D=s.list.filter(function(a){return a.state==="done"});if(!D.length)return'<p class="pp" style="margin-top:18px">Analiza pytań pojawi się po pierwszej zakończonej próbie.</p>';
+function anaHtml(s,D0){
+ var D=D0||s.list.filter(function(a){return a.state==="done"});if(!D.length)return'<p class="pp" style="margin-top:18px">Analiza pytań pojawi się po pierwszej zakończonej próbie.</p>';
  var n=s.sum.n,h='';
  for(var k=0;k<n;k++){var v=D.map(function(a){return a.got[k]}).filter(function(g){return g!==null&&g!==undefined});
   var m=v.length?v.reduce(function(x,y){return x+y},0)/v.length:0,p=v.length?Math.round(100*v.filter(function(g){return g>0}).length/v.length):0;
-  h+='<div class="'+(p<40?'low':'')+'"><b>Pozycja '+(k+1)+'</b><div class="bar"><i style="width:'+p+'%"></i></div>z punktami: '+p+'%<br>średnio '+pnum(m)+' pkt</div>'}
- return'<h2 style="font-size:20px;margin-top:26px">Analiza pytań</h2><p class="pp" style="margin-top:4px">Zakończone próby: '+D.length+'. Numery pozycji odpowiadają kolumnie Nr w karcie Pytania; czerwony pasek oznacza pozycję, za którą punkty dostało mniej niż 40% osób.</p><div class="ana">'+h+'</div>';
+  h+='<div class="'+(p<40?'low':'')+'"><b>Pozycja '+(k+1)+'</b>'+(s.skills&&s.skills[k]?'<br>'+esc(s.skills[k]):'')+'<div class="bar"><i style="width:'+p+'%"></i></div>z punktami: '+p+'%<br>średnio '+pnum(m)+' pkt</div>'}
+ return'<h2 style="font-size:20px;margin-top:26px">'+(D0?'Umiejętności całej grupy':'Analiza pytań')+'</h2><p class="pp" style="margin-top:4px">'+(D0?'Ukończone zestawy':'Zakończone próby')+': '+D.length+'. Numery pozycji odpowiadają kolumnie Nr w karcie Pytania; czerwony pasek oznacza pozycję, za którą punkty dostało mniej niż 40% osób.</p><div class="ana">'+h+'</div>';
 }
 // Podgląd testu: losowanie jak dla uczestnika, w tym samym widoku, bez zapisu próby i bez rejestrowania wyjść.
 var DEMO=false;
@@ -469,7 +587,7 @@ function roomOpen(){ROOM=true;if(!window.QRCode&&!$("qrjs")){var sc=document.cre
 function roomClose(){ROOM=false;clearInterval(roomT);var r=$("room");if(r)r.remove();try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 function roomDraw(){
  if(!ROOM||!HS)return;var s=HS,w=s.win,r=$("room");if(!r){r=document.createElement("div");r.id="room";r.className="room";document.body.appendChild(r)}
- var link=roomLink(true),st=w.status==="open"?'Start otwarty'+(w.to?' do '+hm(w.to)+' (jeszcze ok. '+minsLeft(w)+' min)':''):w.status==="before"?'Start od '+esc(w.from):'Start zamknięty';
+ var link=roomLink(true),st=s.practice?'Ćwiczenia: można zaczynać w każdej chwili':w.status==="open"?'Start otwarty'+(w.to?' do '+hm(w.to)+' (jeszcze ok. '+minsLeft(w)+' min)':''):w.status==="before"?'Start od '+esc(w.from):'Start zamknięty';
  var key=link+"|"+st+"|"+s.list.length+"|"+s.code+"|"+!!window.QRCode;if(r.getAttribute("data-k")===key)return;r.setAttribute("data-k",key);
  r.innerHTML='<button class="btn sm ghost rx" id="rx">Zamknij ekran (Esc)</button><h2>'+esc(s.title)+'</h2>'+
   '<div class="rr"><div class="rq" id="rqr"></div><div><div class="rs">Wejdź na stronę</div><div class="ru">'+esc(roomLink(false).replace(/^https?:\/\//,""))+'</div>'+
@@ -482,8 +600,8 @@ function roomDraw(){
 }
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ROOM)roomClose()});
 document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement&&ROOM)roomClose()});
-function csv(){var s=HS,n=s.sum.n,rows=[["Nr albumu","Imię i nazwisko","Start","Punkty","Maks.","Wyjścia ze strony","Czas poza stroną (s)","Stan"]];for(var k=1;k<=n;k++)rows[0].push("P"+k);
- s.list.forEach(function(a){var r=[a.alb,a.name,a.start,String(a.pts).replace(".",","),String(a.max).replace(".",","),a.lv,a.lms,a.state];a.got.forEach(function(g){r.push(g===null?"":String(g).replace(".",","))});rows.push(r)});
+function csv(){var s=HS,n=s.sum.n,P=!!s.practice,rows=[["Nr albumu","Imię i nazwisko"].concat(P?["Zestaw"]:[],["Start","Punkty","Maks.","Wyjścia ze strony","Czas poza stroną (s)","Stan"])];for(var k=1;k<=n;k++)rows[0].push("P"+k+(P&&s.skills&&s.skills[k-1]?" "+s.skills[k-1]:""));
+ s.list.forEach(function(a){var r=[a.alb,a.name].concat(P?[a.nr]:[],[a.start]).concat([String(a.pts).replace(".",","),String(a.max).replace(".",","),a.lv,a.lms,a.state]);a.got.forEach(function(g){r.push(g===null?"":String(g).replace(".",","))});rows.push(r)});
  var t="﻿"+rows.map(function(r){return r.map(function(x){x=String(x);return/[";\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(";")}).join("\r\n");
  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv;charset=utf-8"}));a.download=(s.title||"test").replace(/[^\wąćęłńóśźżĄĆĘŁŃÓŚŹŻ -]/g,"")+" – wyniki.csv";document.body.appendChild(a);a.click();a.remove()}
 

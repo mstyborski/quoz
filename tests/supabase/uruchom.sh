@@ -2,7 +2,7 @@
 # Testy Q Matury na Postgresie (bez Supabase i bez Dockera): lokalny klaster Postgres 16, migracje z supabase/migrations,
 # serwer tests/supabase/serwer.ts (Deno) i ten sam test e2e co dla Apps Script.
 # Użycie: bash tests/supabase/uruchom.sh            (zakłada bazę, uruchamia serwer i tests/e2e_matura.py)
-#         bash tests/supabase/uruchom.sh qtest      (Q Test: e2e_test.py i 65 osób naraz; „qtest serwer” – sam serwer)
+#         bash tests/supabase/uruchom.sh qtest      (Q Test: e2e_test.py, 65 osób naraz, tryb ćwiczeń; „qtest serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh moduly     (Q Impo, Q Pytania, Q Fiszki: e2e, arkusz ↔ baza, obciążenie; „moduly serwer” – same serwery)
 #         bash tests/supabase/uruchom.sh qquiz      (Q Quiz: testy e2e Quizu i Głosowań, 65 graczy, arkusz; „qquiz serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh qkolo      (Q Koło: test API i e2e ucznia, tablicy i panelu; „qkolo serwer” – sam serwer)
@@ -94,6 +94,7 @@ if [[ "${1:-}" == qtest ]]; then   # Q Test: serwer na porcie 8795, e2e_test.py 
   QT_DENO="$DENO" python3 tests/e2e_test.py http://localhost:8795 ${QT_SHOTS:-}
   node tests/supabase/obciazenie_qtest.js http://localhost:8795
   node tests/supabase/qtest_arkusz_test.js http://localhost:8795
+  python3 tests/supabase/qtest_cwiczenia.py http://localhost:8795 ${QT_SHOTS:-}
   exit
 fi
 "$DENO" run --allow-net --allow-read --allow-env tests/supabase/serwer.ts $PORT > /tmp/quoz_supabase.log 2>&1 &

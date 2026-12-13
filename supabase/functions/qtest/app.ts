@@ -14,6 +14,7 @@ const LAB = {
   from: 'Test otwarty od', to: 'Test otwarty do', code: 'Kod dostępu (puste = bez kodu)', roster: 'Lista uczestników',
   score: 'Wynik po zakończeniu', shuffle: 'Losowa kolejność odpowiedzi A–D', tol: 'Tolerancja domyślna (odpowiedzi liczbowe)',
   sess: 'Sesja (nadaje panel prowadzącego)', paper: 'Kartka z obliczeniami', end: 'Komunikat na koniec',
+  practice: 'Tryb ćwiczeń (bez prowadzącego)',
 };
 export const PANEL = [LAB.from, LAB.to, LAB.code, LAB.sess];   // pola, które zmienia też panel prowadzącego
 const GRACE_MS = 8000;
@@ -67,10 +68,13 @@ function cfgOf(t: O) {
     roster: String(c[LAB.roster] || '').indexOf('Wymag') === 0, showScore: String(c[LAB.score] || '').indexOf('Nie') !== 0,
     shuffle: String(c[LAB.shuffle] || 'Tak') !== 'Nie', tol: isFinite(tol) && tol >= 0 ? tol : 0.0006, sess: String(t.sesja || 's1'),
     paper: String(c[LAB.paper] || 'Tak') !== 'Nie', endMsg: clean(c[LAB.end], 400),
+    // Tryb ćwiczeń: start zawsze otwarty, a po zakończeniu próby ta sama osoba może od razu rozwiązać nowy zestaw.
+    practice: /^tak/i.test(String(c[LAB.practice] ?? '').trim()),
   };
 }
 type C = ReturnType<typeof cfgOf>;
 function win(c: C) {
+  if (c.practice) return { status: 'open', to: '', practice: 1 };
   const now = Date.now();
   if (c.from && now < c.from.getTime()) return { status: 'before', from: stamp(c.from) };
   if (c.to && now > c.to.getTime()) return { status: 'after', to: stamp(c.to) };
@@ -88,7 +92,7 @@ export function parseQuestions(rows: unknown[][], tol: number): O[] {
     const n = Number(r[0]); if (!(n > 0)) return;
     const kind = String(r[2] ?? '').toLowerCase().indexOf('liczb') >= 0 ? 'num' : 'choice';
     const q: O = { row: k + 2, n, ver: clean(r[1], 20) || '1', kind, q: String(r[3]).replace(/\r/g, '').trim(),
-      pts: num(r[12]) > 0 ? num(r[12]) : 1, time: num(r[13]) > 0 ? Math.round(num(r[13])) : 60 };
+      pts: num(r[12]) > 0 ? num(r[12]) : 1, time: num(r[13]) > 0 ? Math.round(num(r[13])) : 60, src: clean(r[15], 60) };
     if (kind === 'num') {
       q.vals = splitList(r[10]).filter(String).map(num);
       if (!q.vals.length || q.vals.some((x: number) => !isFinite(x))) return;
@@ -107,6 +111,13 @@ function positions(qs: O[]): O[][] {
   const by: Record<number, O[]> = {}; qs.forEach((q) => { (by[q.n] = by[q.n] || []).push(q); });
   return Object.keys(by).map(Number).sort((a, b) => a - b).map((n) => by[n]);
 }
+// Nazwy umiejętności pozycji z kolumny Źródło (najczęstsza wśród wersji); pusta, gdy kolumna nie jest wypełniona.
+function skills(qs: O[]): string[] {
+  return positions(qs).map((vs) => {
+    const n: Record<string, number> = {}; vs.forEach((q) => { if (q.src) n[q.src] = (n[q.src] || 0) + 1; });
+    return Object.keys(n).sort((a, b) => n[b] - n[a])[0] || '';
+  });
+}
 function summary(qs: O[]) {
   const ps = positions(qs); let t = 0, p = 0;
   ps.forEach((vs) => { t += vs[0].time; p += vs[0].pts; });
@@ -116,8 +127,8 @@ function rng(seed: string) { let s = 0; for (let i = 0; i < seed.length; i++) s 
 function shuffled(n: number, rnd: () => number) { const a: number[] = []; for (let i = 0; i < n; i++) a.push(i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 // ---------- próby ----------
-type A = { id: string; sess: string; alb: string; name: string; tok: string; start: number; end: number; total: number; pos: O[]; pts: number; max: number; lv: number; lms: number; state: string; why: string };
-const toA = (r: O): A => ({ id: r.id, sess: r.sesja, alb: r.alb, name: r.imie, tok: r.tok, start: new Date(r.start).getTime(), end: r.koniec ? new Date(r.koniec).getTime() : 0,
+type A = { id: string; nr: number; sess: string; alb: string; name: string; tok: string; start: number; end: number; total: number; pos: O[]; pts: number; max: number; lv: number; lms: number; state: string; why: string };
+const toA = (r: O): A => ({ id: r.id, nr: Number(r.nr) || 1, sess: r.sesja, alb: r.alb, name: r.imie, tok: r.tok, start: new Date(r.start).getTime(), end: r.koniec ? new Date(r.koniec).getTime() : 0,
   total: r.total, pos: r.pos, pts: Number(r.pts), max: Number(r.max), lv: r.lv, lms: Number(r.lms), state: r.stan, why: r.why });
 async function putA(sql: Sql, a: A) {
   await sql`update qtest.proby set pos = ${sql.json(a.pos)}, pts = ${a.pts}, lv = ${a.lv}, lms = ${a.lms}, stan = ${a.state}, why = ${a.why},
@@ -163,6 +174,8 @@ function finish(a: A, why: string, qm: Record<number, O>) {
 function finishOut(a: A, c: C) {
   const o: O = { done: 1, n: a.pos.length, answered: a.pos.filter(answered).length };
   if (c.showScore) { o.pts = a.pts; o.max = a.max; }
+  // W trybie ćwiczeń (i gdy wynik jest pokazywany) uczestnik widzi, które zadania rozwiązał dobrze: 1 komplet, 0,5 część punktów, 0 brak.
+  if (c.practice) { o.practice = 1; o.nr = a.nr; if (c.showScore) o.marks = a.pos.map((p) => !p.mx ? 0 : p.got >= p.mx - 1e-9 ? 1 : p.got > 0 ? 0.5 : 0); }
   return o;
 }
 function leaves(a: A, d: O) {   // wartości narastające z telefonu; przyjmujemy większą
@@ -182,8 +195,9 @@ async function start(sql: Sql, t: O, d: O, c: C, again = true): Promise<O> {
   const tok = clean(d.tok, 40); if (tok.length < 8) return { ok: 0, error: 'tok' };
   const qs: O[] = t.pytania || [], qm = byRow(qs), ps = positions(qs);
   const out = await sql.begin(async (tx) => {
-    const [ex] = await tx`select * from qtest.proby where test = ${t.skrot} and sesja = ${c.sess} and alb = ${alb} and stan <> 'void' for update`;
-    if (ex) {
+    const [ex] = await tx`select * from qtest.proby where test = ${t.skrot} and sesja = ${c.sess} and alb = ${alb} and stan <> 'void' order by nr desc limit 1 for update`;
+    let nr = 1;
+    if (ex && !c.practice) {
       const a0 = toA(ex);
       if (a0.tok === tok) {                         // ten sam telefon: wznowienie
         if (expired(a0)) { finish(a0, 'czas', qm); await putA(tx, a0); }
@@ -191,16 +205,23 @@ async function start(sql: Sql, t: O, d: O, c: C, again = true): Promise<O> {
       }
       return { ok: 0, error: a0.state === 'done' ? 'done' : 'taken' };
     }
+    if (ex) {                                       // tryb ćwiczeń: trwający zestaw wznawiamy, zakończony otwiera drogę do nowego
+      const a0 = toA(ex);
+      if (a0.state === 'run' && expired(a0)) { finish(a0, 'czas', qm); await putA(tx, a0); }
+      else if (a0.state === 'run' && a0.tok === tok) return { ok: 1, att: a0.id, run: runOut(a0, qm) };
+      else if (a0.state === 'run') { finish(a0, 'przerwana', qm); await putA(tx, a0); }   // zestaw porzucony na innym urządzeniu
+      nr = a0.nr + 1;
+    }
     if (!ps.length) return { ok: 0, error: 'noq' };
     const id = newId(), rnd = rng(id + '|' + alb); let max = 0, total = 0;
     const pos = ps.map((vs) => {
       const q = vs[Math.floor(rnd() * vs.length)]; max += q.pts; total += q.time;
       return { row: q.row, perm: q.kind === 'choice' ? (c.shuffle ? shuffled(q.o.length, rnd) : q.o.map((_: unknown, k: number) => k)) : [] };
     });
-    const a: A = { id, sess: c.sess, alb, name, tok, start: Date.now(), end: 0, total, pos, pts: 0, max: round2(max), lv: 0, lms: 0, state: 'run', why: '' };
-    const ins = await tx`insert into qtest.proby (id, test, sesja, alb, imie, tok, start, total, pos, max)
-      values (${id}, ${t.skrot}, ${c.sess}, ${alb}, ${name}, ${tok}, ${new Date(a.start)}, ${total}, ${tx.json(pos)}, ${a.max})
-      on conflict (test, sesja, alb) where stan <> 'void' do nothing returning id`;
+    const a: A = { id, nr, sess: c.sess, alb, name, tok, start: Date.now(), end: 0, total, pos, pts: 0, max: round2(max), lv: 0, lms: 0, state: 'run', why: '' };
+    const ins = await tx`insert into qtest.proby (id, nr, test, sesja, alb, imie, tok, start, total, pos, max)
+      values (${id}, ${nr}, ${t.skrot}, ${c.sess}, ${alb}, ${name}, ${tok}, ${new Date(a.start)}, ${total}, ${tx.json(pos)}, ${a.max})
+      on conflict (test, sesja, alb, nr) where stan <> 'void' do nothing returning id`;
     if (!ins.length) return null;                     // ktoś wystartował równocześnie: sprawdzamy jeszcze raz
     return { ok: 1, att: id, run: runOut(a, qm) };
   });
@@ -250,7 +271,7 @@ function ping(sql: Sql, t: O, d: O) {   // zgłoszenie wyjścia z aplikacji
 // ---------- panel prowadzącego ----------
 async function attempts(sql: Sql, key: string, sess: string): Promise<A[]> {
   const rows = await sql`select * from qtest.proby where test = ${key} and sesja = ${sess} and stan <> 'void'`;
-  return rows.map(toA).sort((x, y) => String(x.name).localeCompare(String(y.name), 'pl'));
+  return rows.map(toA).sort((x, y) => String(x.name).localeCompare(String(y.name), 'pl') || x.nr - y.nr);
 }
 async function hostState(sql: Sql, key: string) {
   const t = (await loadTest(sql, key))!, c = cfgOf(t), qs: O[] = t.pytania || [], qm = byRow(qs);
@@ -263,9 +284,10 @@ async function hostState(sql: Sql, key: string) {
   }
   if (list.some(expired)) list = await attempts(sql, key, c.sess);
   return { ok: 1, title: c.title, sub: c.sub, win: win(c), code: c.code, sess: c.sess, roster: c.roster, sum: summary(qs),
-    list: list.map((a) => ({ alb: a.alb, name: a.name, i: a.pos.filter(answered).length, n: a.pos.length, pts: a.pts, max: a.max, lv: a.lv || 0,
+    practice: c.practice ? 1 : 0, skills: skills(qs),
+    list: list.map((a) => ({ id: a.id, nr: a.nr, alb: a.alb, name: a.name, i: a.pos.filter(answered).length, n: a.pos.length, pts: a.pts, max: a.max, lv: a.lv || 0,
       lms: Math.round((a.lms || 0) / 1000), state: a.state, why: a.why || '', left: a.state === 'run' ? leftS(a) : 0, start: stamp(new Date(a.start)),
-      got: a.pos.map((p) => p.got === undefined ? null : p.got) })),
+      end: a.end ? stamp(new Date(a.end)) : '', got: a.pos.map((p) => p.got === undefined ? null : p.got), mx: a.pos.map((p) => p.mx ?? null) })),
     from: c.from ? stamp(c.from) : '', to: c.to ? stamp(c.to) : '' };
 }
 async function host(sql: Sql, t: O, d: O, c: C) {
@@ -284,6 +306,8 @@ async function host(sql: Sql, t: O, d: O, c: C) {
   } else if (cmd === 'session') {           // nowy termin: nowe próby, poprzednie zostają w bazie i w raporcie
     const s = 's' + sec(now).slice(0, 16).replace(/-/g, '').replace(' ', '-').replace(':', '');
     await sql`update qtest.testy set sesja = ${s}, od = null, "do" = null, zmiana = now() where skrot = ${key}`;
+  } else if (cmd === 'practice') {          // tryb ćwiczeń: włączenie i wyłączenie z panelu (wartość wraca też do karty Sterowanie)
+    await sql`update qtest.testy set cfg = cfg || ${sql.json({ [LAB.practice]: d.on ? 'Tak' : 'Nie' })}, zmiana = now() where skrot = ${key}`;
   } else if (cmd === 'reset') {             // zezwól na ponowny start (bieżąca próba zostaje w raporcie jako anulowana)
     await sql`update qtest.proby set stan = 'void', koniec = coalesce(koniec, now()), zmiana = now()
       where test = ${key} and sesja = ${c.sess} and alb = ${akey(d.alb)} and stan <> 'void'`;
@@ -294,7 +318,7 @@ async function host(sql: Sql, t: O, d: O, c: C) {
       const q = vs[Math.floor(rnd() * vs.length)]; total += q.time;
       return { row: q.row, perm: q.kind === 'choice' ? (c.shuffle ? shuffled(q.o.length, rnd) : q.o.map((_: unknown, k: number) => k)) : [] };
     });
-    const a = { id, sess: '', alb: '', name: '', tok: '', start: now, end: 0, total, pos, pts: 0, max: 0, lv: 0, lms: 0, state: 'run', why: '' } as A;
+    const a = { id, nr: 1, sess: '', alb: '', name: '', tok: '', start: now, end: 0, total, pos, pts: 0, max: 0, lv: 0, lms: 0, state: 'run', why: '' } as A;
     return { ok: 1, preview: runOut(a, byRow(qs)) };
   } else if (cmd !== 'state' && cmd !== 'results') return { ok: 0, error: 'cmd' };   // 'results': raport pobiera arkusz
   const st: O = await hostState(sql, key);
@@ -346,6 +370,7 @@ export async function publish(sql: Sql, key: string, d: O): Promise<O> {
   });
 }
 const STAN: O = { run: 'w trakcie', done: 'zakończony', void: 'anulowany' };
+const WHY: O = { czas: 'koniec czasu', uczestnik: 'przez uczestnika', przerwana: 'przerwana (nowy zestaw na innym urządzeniu)' };
 // Raport do arkusza: karty Próby, Odpowiedzi (archiwum + baza) i Wyniki (bieżący termin), pola panelu do karty Sterowanie.
 export async function report(sql: Sql, key: string, since = ''): Promise<O> {
   const t = await loadTest(sql, key); if (!t) return { ok: 0, error: 'Nie ma takiego testu w bazie.' };
@@ -359,19 +384,22 @@ export async function report(sql: Sql, key: string, since = ''): Promise<O> {
   const N = [NHEAD, ...arch.filter((r) => r.karta === 'Odpowiedzi').map((r) => r.wiersz)];
   for (const a of rows) {
     P.push([a.sess, a.id, a.alb, a.name, sec(a.start), sec(a.end), round2(a.pts), a.max, a.lv || 0, Math.round((a.lms || 0) / 1000), a.state,
-      a.pos.filter(answered).length + '/' + a.pos.length, a.why === 'czas' ? 'koniec czasu' : (a.why ? 'przez uczestnika' : '')]);
+      a.pos.filter(answered).length + '/' + a.pos.length, WHY[a.why] ?? (a.why ? 'przez uczestnika' : '')]);
     if (a.pos.length && a.pos[0].txt !== undefined) a.pos.forEach((p, i) => N.push([sec(a.end), a.sess, a.id, a.alb, a.name, i + 1, p.row, p.ver ?? '', p.txt ?? '(brak)',
       p.got || 0, p.mx || 0, p.at ? round2((p.at - a.start) / 1000) : '', a.lv || 0]));
   }
-  const head = ['Nr albumu', 'Imię i nazwisko', 'Start', 'Koniec', 'Punkty', 'Maks.', '%', 'Wyjścia z aplikacji', 'Czas poza aplikacją (s)', 'Stan'];
-  for (let k = 1; k <= sm.n; k++) head.push('P' + k);
+  // W trybie ćwiczeń karta Wyniki ma wiersz na każdą próbę (kolumna „Próba”), a nagłówki P1, P2, … niosą nazwę umiejętności.
+  const sk = skills(qs);
+  const head = ['Nr albumu', 'Imię i nazwisko', ...(c.practice ? ['Próba'] : []), 'Start', 'Koniec', 'Punkty', 'Maks.', '%', 'Wyjścia z aplikacji', 'Czas poza aplikacją (s)', 'Stan'];
+  for (let k = 1; k <= sm.n; k++) head.push('P' + k + (c.practice && sk[k - 1] ? ' ' + sk[k - 1] : ''));
   const W = [head];
-  rows.filter((a) => a.sess === c.sess && a.state !== 'void').sort((x, y) => String(x.name).localeCompare(String(y.name), 'pl')).forEach((a) => {
-    const r: unknown[] = [a.alb, a.name, sec(a.start), sec(a.end), a.pts, a.max, a.max ? Math.round(100 * a.pts / a.max) : 0, a.lv || 0, Math.round((a.lms || 0) / 1000), STAN[a.state] || a.state];
+  rows.filter((a) => a.sess === c.sess && a.state !== 'void').sort((x, y) => String(x.name).localeCompare(String(y.name), 'pl') || x.nr - y.nr).forEach((a) => {
+    const r: unknown[] = [a.alb, a.name, ...(c.practice ? [a.nr] : []), sec(a.start), sec(a.end), a.pts, a.max, a.max ? Math.round(100 * a.pts / a.max) : 0, a.lv || 0, Math.round((a.lms || 0) / 1000), STAN[a.state] || a.state];
     for (let j = 0; j < sm.n; j++) r.push(a.pos[j] && a.pos[j].got !== undefined ? a.pos[j].got : '');
     W.push(r as string[]);
   });
   const panel: O = { [LAB.from]: c.from ? stamp(c.from) : '', [LAB.to]: c.to ? stamp(c.to) : '', [LAB.code]: c.code, [LAB.sess]: c.sess };
+  if (t.cfg && LAB.practice in t.cfg) panel[LAB.practice] = c.practice ? 'Tak' : 'Nie';   // zmiana z panelu wraca do Sterowania
   return { ok: 1, at: atS, panel, sheets: { 'Próby': P, 'Odpowiedzi': N, 'Wyniki': W } };
 }
 
@@ -400,7 +428,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
       if (p.get('action') !== 'config') return json({ ok: 0, error: 'action' });
       const t = await loadTest(sql, key); if (!t) return json({ ok: 0, error: 'Nie ma takiego testu.' });
       const c = cfgOf(t), sm = summary(t.pytania || []);
-      return json({ ok: 1, title: c.title, sub: c.sub, palette: c.palette, win: win(c), needCode: !!c.code, roster: c.roster, n: sm.n, time: sm.time, max: sm.max, paper: c.paper, endMsg: c.endMsg });
+      return json({ ok: 1, title: c.title, sub: c.sub, palette: c.palette, win: win(c), needCode: !!c.code, roster: c.roster, n: sm.n, time: sm.time, max: sm.max, paper: c.paper, endMsg: c.endMsg, practice: c.practice ? 1 : 0 });
     }
     const body = await req.text();
     const big = body.startsWith('{"type":"publish"') && body.length <= 20e6;   // przeniesienie całego arkusza może być duże

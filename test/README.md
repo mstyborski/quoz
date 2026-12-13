@@ -53,6 +53,19 @@ Uczestnik może oznaczyć pytanie „Wrócę do tego pytania” (tylko na swoim 
 
 Zmiany wysłane później niż 8 s po terminie nie są przyjmowane. Próbę porzuconą po terminie (zamknięty telefon) kończy panel prowadzącego przy najbliższym odświeżeniu, z odpowiedziami zapisanymi wcześniej. Karta Próby pokazuje, czy test zakończył uczestnik, czy upływ czasu.
 
+## Tryb ćwiczeń (bez prowadzącego)
+
+Ustawienie testu „Tryb ćwiczeń (bez prowadzącego)” (Tak / Nie) w karcie Sterowanie albo w panelu („Więcej → Włącz tryb ćwiczeń”). Służy do samodzielnych ćwiczeń, np. przed sprawdzianem w szkole; kolokwia i sprawdziany zostają w zwykłym trybie.
+
+- Start jest otwarty bez przerwy (pola „Test otwarty od/do” nie mają znaczenia). Kod dostępu działa jak zwykle; kod QR wpisuje go sam.
+- Po zakończeniu zestawu uczestnik widzi wynik i kafelki zadań (dobrze, częściowo, jeszcze nie), a przyciskiem „Rozwiąż nowy zestaw” od razu zaczyna kolejny, wylosowany od początku. Imię zostaje w przeglądarce. Przy „Wynik po zakończeniu: Nie pokazuj” kafelków i punktów nie ma.
+- Zestaw porzucony na jednym urządzeniu kończy się z zapisanymi odpowiedziami, gdy ta sama osoba zacznie na innym („przerwana”). Wyjścia ze strony nie są rejestrowane.
+- Panel pokazuje osoby (dziś, ostatnie 7 dni, wszystkie): liczbę zestawów, wynik każdego, najlepszy wynik, „W czym pomóc” (umiejętności rozwiązane w całości w mniej niż 70% zestawów, najsłabsze najpierw) i tabelę zadań w każdym zestawie, a pod spodem umiejętności całej grupy. Nazwą umiejętności jest kolumna Źródło karty Pytania (najczęstsza wśród wersji pozycji).
+- „Wydrukuj kod QR” drukuje stronę A4 z czterema kartkami do rozcięcia: nazwa testu, kod QR, krótka instrukcja i adres.
+- Karta Wyniki ma wtedy wiersz na każdy zestaw (kolumna „Próba”), a nagłówki P1, P2, … zawierają nazwy umiejętności. Wartość ustawienia zmieniona w panelu wraca do karty Sterowanie (bez nowej wersji Apps Script).
+
+Test: `python3 tests/supabase/qtest_cwiczenia.py` (uruchamia go `bash tests/supabase/uruchom.sh qtest`).
+
 ## Wiele testów i przedmiotów
 
 Kolejne kolokwium z tego samego przedmiotu: ten sam skoroszyt (zabezpieczyć kartę Wyniki, stare pytania Aktywne = NIE, „Nowy termin”). Nowy przedmiot: kopia skoroszytu, w niej „Połączenie z bazą” z adresem `…/functions/v1/qtest/<nowy skrót>` (arkusz zapyta, czy to nowy test, i przeniesie go do bazy) oraz wpis w `test/testy.js` (skrót, nazwa, adres); link dla uczestników `test/?t=SKRÓT`, panel `test/?t=SKRÓT#host`. Link bez `?t=` prowadzi do testu domyślnego. Pełna instrukcja krok po kroku jest w panelu prowadzącego w menu „Więcej → Testy i nowy przedmiot”. Dane w przeglądarce (próba, PIN) są zapisywane osobno dla każdego testu.
