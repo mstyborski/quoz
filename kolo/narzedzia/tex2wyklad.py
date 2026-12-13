@@ -9,7 +9,7 @@ zadaniach (tam liczą się do postępów), więc w wykładzie ich nie ma.
 Struktura wyniku (czyta ją kolo/index.html, funkcja wkHTML):
   # Tytuł rozdziału
   ## Sekcja {#kotwica}                      nagłówki z kotwicami (spis treści, odsyłacze [tekst](#kotwica))
-  :::tw Zasada 2.1 (nazwa)  …  :::           ramki: tw, df, stw, wn, lem, prz, uw, dowod
+  :::tw Zasada 2.1 (nazwa)  …  :::           ramki: tw, df, stw, wn, lem, prz, uw, dowod (numeracja 2.a, 2.b … jak w książce)
   :::zad Zadanie 2.3 ● {#zad-2-3}  …  :::    zadanie; aplikacja dodaje przycisk do zadania o tym samym tytule
   :::zwin Rozwiązanie  …  :::               blok zwinięty
 Rysunki TikZ stają się obrazkami SVG wpisanymi w tekst (pdflatex + pdftocairo, style z katalogu styl/ repozytorium).
@@ -187,7 +187,7 @@ def convert(src, repo='.', rozdzial=None):
         name, rest = m.group(1), m.group(2)
         arg, body = opt_arg(rest)
         cnt[0] += 1
-        head = '%s %s.%d' % (TW[name], rozdzial, cnt[0]) + (' (' + arg.strip() + ')' if arg else '')
+        head = '%s %s.%s' % (TW[name], rozdzial, 'abcdefghijklmnopqrstuvwxyz'[(cnt[0] - 1) % 26]) + (' (' + arg.strip() + ')' if arg else '')   # numeracja jak \\thetw w kolo.sty
         return '\n\n:::%s %s\n%s\n:::\n\n' % (name, head, body)
     s = re.sub(r'\\begin\{(' + '|'.join(TW) + r')\}(.*?)\\end\{\1\}', thm, s, flags=re.S)
     s = re.sub(r'\\begin\{proof\}(.*?)\\end\{proof\}', lambda m: '\n\n:::dowod Dowód\n%s\n:::\n\n' % m.group(1), s, flags=re.S)
@@ -243,12 +243,13 @@ def convert(src, repo='.', rozdzial=None):
     # drobne polecenia
     s = re.sub(r'\\krok\{([^{}]*)\}\s*', lambda m: '\n\n**%s.** ' % m.group(1).rstrip('.'), s)
     s = re.sub(r'\\(idxp|idxn|needspace|label|index)\{(?:[^{}]|\{[^{}]*\})*\}', '', s)
-    s = re.sub(r'\\(small|footnotesize|normalsize|qquad|quad|bigskip|medskip|smallskip|centering|raggedright)(?![A-Za-z])', ' ', s)
+    s = re.sub(r'\\(small|footnotesize|normalsize|bigskip|medskip|smallskip|centering|raggedright)(?![A-Za-z])', ' ', s)
+    s = re.sub(r'\\hfill\s*\\qedsymbol|\\qedsymbol', lambda m: ' $\\square$', s)
     s = re.sub(r'\\begin\{center\}|\\end\{center\}', '\n', s)
     # „\ ” i „\,” poza wzorami
     ps = re.split(r'(\$\$.*?\$\$|\$[^$]*\$|\\\[.*?\\\])', s, flags=re.S)
     for k in range(0, len(ps), 2):
-        ps[k] = re.sub(r'\\ ', ' ', ps[k]).replace('\\,', '\u2009').replace('\\@', '')
+        ps[k] = re.sub(r'\\q?quad(?![A-Za-z])', ' ', re.sub(r'\\ ', ' ', ps[k])).replace('\\,', '\u2009').replace('\\@', '')
     s = ''.join(ps)
     s = to_md(s, {})
     s = re.sub(r'@@W(\d+)@@', lambda m: keep[int(m.group(1))].strip(), s)
@@ -319,7 +320,7 @@ if __name__ == '__main__':
         assert md.startswith('# Test wejścia. Kongruencje\n'), md[:80]
         assert '## Temat i cele {#temat-i-cele}' in md and '### Akt 1. Abstrakcja {#akt-1}' in md, md
         assert 'Tylko dla prowadzącego' not in md and 'Tajne' not in md and 'Jedna.' not in md, md
-        assert ':::df Definicja 2.1 (kongruencja)\n$a\\equiv b\\pmod m$, gdy $m\\mid a-b$.\n:::' in md, md
+        assert ':::df Definicja 2.a (kongruencja)\n$a\\equiv b\\pmod m$, gdy $m\\mid a-b$.\n:::' in md, md
         assert ':::dowod Dowód\nOczywiste z\u00a0definicji.\n:::' in md, md
         assert '[zadanie ilustrujące\u00a01](#zad-2-1)' in md and '[akcie 1](#akt-1)' in md and '[zadanie 2.2](#zad-2-2)' in md, md
         assert '| **moduł** | reszty |\n|:--|:--|\n| $3$ | $\\{0,1\\}$ |' in md, md

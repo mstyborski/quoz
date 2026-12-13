@@ -51,7 +51,7 @@ Wstęp. Zobacz [zadanie ilustrujące 1](#zad-2-1) i [akt 3](#akt-3).
 
 ### Akt 1. Abstrakcja {#akt-1}
 
-:::df Definicja 2.1 (kongruencja)
+:::df Definicja 2.a (kongruencja)
 Piszemy $a\equiv b\pmod m$, gdy $m\mid a-b$.
 :::
 
@@ -69,7 +69,7 @@ Wprost z definicji.
 
 ![rysunek](data:image/svg+xml;base64,""" + SVG + r""")
 
-:::tw Zasada 2.2 (małe twierdzenie Fermata)
+:::tw Zasada 2.b (małe twierdzenie Fermata)
 Jeśli $p$ jest liczbą pierwszą i $p\nmid a$, to $a^{p-1}\equiv1\pmod p$.
 :::
 
@@ -146,7 +146,7 @@ with sync_playwright() as p:
     expect(rd.locator('h1')).to_be_visible()
     check(rd.locator('.katex').count() > 3, 'wzory KaTeX w wykładzie')
     if not PLIK:
-        check(rd.locator('.wb-df .wbh').inner_text().startswith('Definicja 2.1'), 'ramka definicji')
+        check(rd.locator('.wb-df .wbh').inner_text().startswith('Definicja 2.a'), 'ramka definicji')
         check(rd.locator('h3#akt-1').count() == 1 and '{#' not in rd.locator('h3#akt-1').inner_text(), 'kotwica nagłówka bez znacznika')
         check(rd.locator('table td').count() == 2, 'tabela')
         check(rd.locator('details.wbz:not([open])').count() == 1, 'rozwiązanie zadania ilustrującego zwinięte')
