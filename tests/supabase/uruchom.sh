@@ -91,7 +91,7 @@ if [[ "${1:-}" == qtest ]]; then   # Q Test: serwer na porcie 8795, e2e_test.py 
   for i in $(seq 1 60); do curl -sf http://localhost:8795/exec?action=config >/dev/null && break; sleep 1; done
   curl -sf http://localhost:8795/exec?action=config >/dev/null || { cat /tmp/quoz_qtest.log; exit 1; }
   if [[ "${2:-}" == serwer ]]; then echo "Serwer: http://localhost:8795/test/  (Ctrl+C kończy)"; wait $SRV; exit; fi
-  QT_DENO="$DENO" python3 tests/e2e_test.py http://localhost:8795
+  QT_DENO="$DENO" python3 tests/e2e_test.py http://localhost:8795 ${QT_SHOTS:-}
   node tests/supabase/obciazenie_qtest.js http://localhost:8795
   node tests/supabase/qtest_arkusz_test.js http://localhost:8795
   exit

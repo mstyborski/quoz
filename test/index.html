@@ -88,6 +88,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .tlist .tp{font-size:14px;color:var(--muted);white-space:nowrap}
 @media(max-width:600px){.tlist .tr{grid-template-columns:1fr auto}.tlist .tu{grid-column:1/-1;grid-row:2}}
 body.demo .qn-bar,body.demo .qn-fab{display:none!important}
+/* Podgląd testu: stały pasek z powrotem do panelu nad zegarem */
+.pvbar{position:sticky;top:0;z-index:6;height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border-bottom:1px solid var(--border);margin:-6px 0 6px}
+.pvbar span{font-size:14px;color:var(--muted);font-weight:600}.pvbar .btn.sm{padding:8px 14px}
+body.demo .qhead{top:48px}
 .btn:disabled{opacity:1;background:var(--card);color:var(--muted);box-shadow:inset 0 0 0 1px var(--border)}
 .sub.tsub{margin-top:6px}
 /* Pytanie: zegar przy krawędzi ekranu, nawigator ze stanami, oznaczanie do powrotu */
@@ -190,7 +194,7 @@ function esc(s){return String(s===undefined||s===null?"":s).replace(/[&<>"']/g,f
 // Rysunek w treści lub odpowiedzi: [rys:nazwa] → test/rysunki/nazwa.svg (tylko litery, cyfry i łącznik w nazwie).
 function rich(s){return esc(s).replace(/\[rys:([a-z0-9-]{1,40})\]/g,'<img class="rys" src="rysunki/$1.svg" alt="Rysunek do zadania">')}
 function math(el){if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}
-function show(h){app.innerHTML='<div class="wrap">'+h+'</div>';math(app);window.scrollTo(0,0)}
+function show(h){app.innerHTML='<div class="wrap">'+(DEMO?'<div class="pvbar"><span>Podgląd testu</span><button class="btn sm" id="pvtop">← Wróć do panelu</button></div>':'')+h+'</div>';if(DEMO)$("pvtop").onclick=previewEnd;math(app);window.scrollTo(0,0)}
 function ls(k,v){if(DEMO&&/^(run|pend|ci|flag)$/.test(k))return "";k="qt_"+(TK?TK+"_":"")+k;try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return ""}}
 function get(q){return fetch(SCRIPT_URL+"?"+q+"&t="+Date.now()).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
 function postJ(o){return fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
@@ -451,8 +455,12 @@ function anaHtml(s){
 var DEMO=false;
 function preview(){postJ({type:"host",pin:PIN,cmd:"preview"}).then(function(r){var e=$("hnet");if(!r.ok||!r.preview){if(e)e.textContent=r.error==="noq"?"Test nie ma jeszcze pytań.":"Nie udało się przygotować podglądu.";return}
  DEMO=true;clearInterval(htm);document.body.className="demo";PEND={};tries=0;finishing=false;FLAG={};TW="";
+ try{history.pushState({qtpv:1},"",location.href)}catch(e){}
  var p=r.preview;p.end=Date.now()+p.total*1000;run(p);leaveWatch(false)}).catch(function(){var e=$("hnet");if(e)e.textContent="Brak połączenia z serwerem."})}
-function previewEnd(){DEMO=false;clearInterval(tmr);R=null;REV=false;FLAG={};PEND={};document.body.className="host";hcmd("state");hostPoll()}
+// Powrót przyciskiem albo gestem „wstecz” w przeglądarce telefonu: adres (ze skrótem testu i #host) zostaje ten sam.
+function previewEnd(){if(DEMO&&history.state&&history.state.qtpv){history.back();return}previewStop()}
+window.addEventListener("popstate",function(){if(DEMO)previewStop()});
+function previewStop(){if(!DEMO)return;DEMO=false;clearInterval(tmr);R=null;REV=false;FLAG={};PEND={};document.body.className="host";hcmd("state");hostPoll()}
 // Ekran dla sali: kod, krótki adres, kod QR z kodem w linku, stan startu i liczba osób. Bez nazwisk i numerów albumów.
 function roomLink(full){var c=HS&&HS.code,b=location.origin+location.pathname+(TK?"?t="+TK:"");return full&&c?b+(TK?"&":"?")+"k="+c:b}
 function roomOpen(){ROOM=true;if(!window.QRCode&&!$("qrjs")){var sc=document.createElement("script");sc.id="qrjs";sc.src="../vendor/qrcode.min.js";sc.onload=roomDraw;document.head.appendChild(sc)}
