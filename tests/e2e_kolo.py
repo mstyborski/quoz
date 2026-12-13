@@ -43,6 +43,9 @@ A, Bk, C, D = [c['code'] for c in codes]
 m1 = adm('meeting', grupa='SP', nr=1, dzien='2026-11-28', temat='Zasada szufladkowa', otwarte=True)['id']
 adm('task', spotkanie=m1, tytul='Skarpetki', tresc='W szufladzie jest $10$ czarnych i $10$ białych skarpetek. Ile trzeba wyjąć, by mieć parę?', typ='liczba', klucz='3')
 m2 = adm('meeting', grupa='SP', nr=2, dzien='2026-12-12', temat='Podzielność i reszty')['id']
+import datetime
+DZ3 = (datetime.date.today() + datetime.timedelta(days=7)).isoformat()
+m3 = adm('meeting', grupa='SP', nr=3, dzien=DZ3, temat='Kombinatoryka', od='10:00', do='12:30', miejsce='sala 209', uwagi='Wyjątkowo zaczynamy w sali 209')['id']
 TXT = r"""## Zadanie 2.1
 Ile cyfr ma najmniejsza liczba naturalna, której suma cyfr jest równa $2026$?
 Odpowiedź: 226
@@ -116,6 +119,15 @@ with sync_playwright() as p:
     expect(s.locator('h1')).to_contain_text('Dzień dobry, Ala')
     check(s.locator('text=Zasada szufladkowa').count() == 1 and s.locator('text=Podzielność i reszty').count() == 0, 'uczeń widzi tylko otwarte spotkanie')
     shot(s, '02_start_ucznia')
+    expect(s.locator('.kal.big')).to_contain_text('10:00–12:30')
+    expect(s.locator('.kal.big .kuw')).to_contain_text('sali 209')
+    check(s.locator('text=Kombinatoryka').count() == 0, 'kalendarz bez tematu ukrytego spotkania')
+    s.locator('.kal.big').scroll_into_view_if_needed()
+    shot(s, '02b_kalendarz')
+    with s.expect_download() as dl:
+        s.click('#kalics')
+    ics = open(dl.value.path(), encoding='utf-8').read()
+    check('DTSTART:' + DZ3.replace('-', '') + 'T100000' in ics and 'LOCATION:sala 209' in ics, 'plik kalendarza')
 
     # prowadzący zaczyna pracę własną: uczeń dostaje pierwsze zadanie sam (odpytywanie)
     adm('live', grupa='SP', tryb='praca', spotkanie=m2)

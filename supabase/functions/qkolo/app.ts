@@ -19,6 +19,7 @@ const DEF_PRZECH = 30;   // dni przechowywania danych ucznia po wygaśnięciu ko
 export const ckey = (s: unknown) => String(s ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 const num = (v: unknown, d = 0) => { const x = Number(v); return isFinite(x) ? x : d; };
 const int = (v: unknown) => { const x = Math.round(Number(v)); return isFinite(x) ? x : 0; };
+const timeOr = (v: unknown) => { const m = /^(\d{1,2}):(\d{2})/.exec(String(v ?? '')); return m && +m[1] < 24 && +m[2] < 60 ? m[1].padStart(2, '0') + ':' + m[2] : null; };
 const dateOr = (v: unknown) => /^\d{4}-\d{2}-\d{2}$/.test(String(v ?? '')) ? String(v) : null;
 const text = (s: unknown, n: number) => String(s ?? '').replace(/\r\n?/g, '\n').slice(0, n);
 function rnd(n: number) { return crypto.getRandomValues(new Uint32Array(1))[0] % n; }
@@ -219,6 +220,8 @@ async function studentView(sql: Sql, u: O): Promise<O> {
   const pr = ids.length ? await sql`select p.id, p.spotkanie, p.nazwa, p.widoczne_do, (select count(*)::int from qkolo.slajdy s where s.prezentacja = p.id) as n
     from qkolo.prezentacje p where p.spotkanie in ${sql(ids)} and p.widoczne_do > 0 order by p.poz, p.id` : [];
   const wk = ids.length ? await sql`select id, spotkanie, tytul, zmiana from qkolo.wyklady where spotkanie in ${sql(ids)} and widoczny order by poz, id` : [];
+  const kal = await sql`select nr, dzien::text as dzien, to_char(godz_od, 'HH24:MI') as od, to_char(godz_do, 'HH24:MI') as "do", miejsce, uwagi, temat, otwarte
+    from qkolo.spotkania where grupa = ${u.grupa} and dzien is not null order by dzien, godz_od nulls last, nr`;
   const og = await sql`select id, tresc, wygasa::text as wygasa, dodano from qkolo.ogloszenia
     where grupa = ${u.grupa} and (wygasa is null or wygasa >= ${today()}::date) order by dodano desc, id desc limit 20`;
   // zadanie z tablicy jest widoczne, nawet gdy jego spotkanie nie jest jeszcze otwarte
@@ -255,6 +258,7 @@ async function studentView(sql: Sql, u: O): Promise<O> {
       wyklady: wk.filter((w: O) => Number(w.spotkanie) === Number(s.id)).map((w: O) => ({ id: Number(w.id), tytul: w.tytul, z: new Date(w.zmiana).getTime() })),
       tw: (tw.find((x: O) => Number(x.spotkanie) === Number(s.id)) || { n: 0 }).n,
       wyniki: wy.filter((w: O) => Number(w.spotkanie) === Number(s.id)).map((w: O) => ({ nazwa: w.nazwa, pkt: Number(w.pkt), maks: Number(w.maks), pary: w.pary, poz: w.poz })) })),
+    kalendarz: kal.map((k: O) => ({ nr: k.nr, dzien: k.dzien, od: k.od || '', do: k.do || '', miejsce: k.miejsce, uwagi: k.uwagi, temat: k.otwarte ? k.temat : '' })),
     ogloszenia: og.map((o: O) => ({ id: Number(o.id), tresc: o.tresc, wygasa: o.wygasa || '', dodano: stamp(o.dodano) })),
     liveTask: lz ? pub(lz, seen) : null, me };
 }
@@ -408,7 +412,8 @@ async function adminLoad(sql: Sql): Promise<O> {
   await cleanup(sql);
   const groups = await sql`select id, nazwa, wygasa::text as wygasa, wejscie from qkolo.grupy order by poz, id`;
   const st = await sql.unsafe(`select ${UCOLS} from qkolo.uczniowie u join qkolo.grupy g on g.id = u.grupa order by u.grupa, u.utworzono, u.kod`);
-  const sp = await sql`select id, grupa, nr, dzien::text as dzien, temat, opis, otwarte from qkolo.spotkania order by grupa, nr, id`;
+  const sp = await sql`select id, grupa, nr, dzien::text as dzien, temat, opis, otwarte, to_char(godz_od, 'HH24:MI') as od, to_char(godz_do, 'HH24:MI') as "do", miejsce, uwagi
+    from qkolo.spotkania order by grupa, nr, id`;
   const zs = await sql`select id, spotkanie, poz, tytul, tresc, typ, opcje, klucz, wskazowki, rozwiazanie, rozw_widoczne, rozw_na_zadanie, ukryte, poziom from qkolo.zadania order by poz, id`;
   const pr = await sql`select p.id, p.spotkanie, p.nazwa, p.widoczne_do, p.dodano, (select count(*)::int from qkolo.slajdy x where x.prezentacja = p.id) as n
     from qkolo.prezentacje p order by p.poz, p.id`;
@@ -423,6 +428,7 @@ async function adminLoad(sql: Sql): Promise<O> {
     groups: groups.map((g: O) => ({ ...g, live: (lv.find((l: O) => l.grupa === g.id) || { stan: {} }).stan })),
     students: st.map((u: O) => ({ code: u.kod, name: u.imie, group: u.grupa, wygasa: u.wygasa || '', koniec: u.koniec || '', on: u.aktywny, last: stamp(u.ostatnio), pin: u.pin_od ? stamp(u.pin_od) : '' })),
     meetings: sp.map((s: O) => ({ id: Number(s.id), grupa: s.grupa, nr: s.nr, dzien: s.dzien || '', temat: s.temat, opis: s.opis, otwarte: s.otwarte,
+      od: s.od || '', do: s.do || '', miejsce: s.miejsce, uwagi: s.uwagi,
       tasks: zs.filter((z: O) => Number(z.spotkanie) === Number(s.id)).map((z: O) => ({ id: Number(z.id), tytul: z.tytul, tresc: z.tresc, typ: z.typ, opcje: z.opcje,
         klucz: z.klucz, wskazowki: z.wskazowki, rozwiazanie: z.rozwiazanie, rozw: z.rozw_widoczne, rz: z.rozw_na_zadanie, ukryte: z.ukryte, poziom: z.poziom })),
       slides: pr.filter((p: O) => Number(p.spotkanie) === Number(s.id)).map((p: O) => ({ id: Number(p.id), nazwa: p.nazwa, n: p.n, widoczne: p.widoczne_do, dodano: stamp(p.dodano) })),
@@ -576,7 +582,13 @@ async function admin(sql: Sql, d: O): Promise<O> {
 
   // spotkania i zadania
   if (op === 'meeting') {
-    const f = { nr: int(d.nr), dzien: dateOr(d.dzien), temat: clean(d.temat, 200), opis: text(d.opis, 4000), otwarte: !!d.otwarte };
+    const f: O = { nr: int(d.nr), dzien: dateOr(d.dzien), temat: clean(d.temat, 200), opis: text(d.opis, 4000), otwarte: !!d.otwarte };
+    // pola kalendarza zmieniają się tylko wtedy, gdy przyszły w żądaniu (przełącznik widoczności ich nie wysyła)
+    if (d.od !== undefined) f.godz_od = timeOr(d.od);
+    if (d.do !== undefined) f.godz_do = timeOr(d.do);
+    if (d.miejsce !== undefined) f.miejsce = clean(d.miejsce, 200);
+    if (d.uwagi !== undefined) f.uwagi = text(d.uwagi, 1000).trim();
+    if (f.godz_od && f.godz_do && f.godz_do <= f.godz_od) return { ok: 0, error: 'Godzina końca musi być późniejsza niż początku.' };
     let grupa: string | null;
     if (d.id) {
       grupa = await meetingGroup(sql, d.id); if (!grupa) return { ok: 0, error: 'Nie ma takiego spotkania.' };

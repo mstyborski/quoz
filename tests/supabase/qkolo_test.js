@@ -81,6 +81,17 @@ const day = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
   await adm('meeting', { id: m.id, nr: 2, dzien: day(1), temat: 'Podzielność', otwarte: true });
   s = await post({ type: 'stan', code: A, full: 1 });
   ok(s.meetings.length === 1 && s.meetings[0].tasks.length === 0 && !JSON.stringify(s).includes('Suma cyfr'), 'spotkanie widoczne, zadania jeszcze nie');
+  // kalendarz: godziny, miejsce i uwagi; przełącznik widoczności ich nie kasuje; ukryte spotkanie bez tematu
+  ok((await adm('meeting', { id: m.id, nr: 2, dzien: day(1), temat: 'Podzielność', otwarte: true, od: '12:00', do: '10:00' })).ok === 0, 'koniec przed początkiem');
+  await adm('meeting', { id: m.id, nr: 2, dzien: day(1), temat: 'Podzielność', otwarte: true, od: '10:00', do: '12:30', miejsce: 'sala 209', uwagi: 'Wyjątkowo w sali 209' });
+  await adm('meeting', { id: m.id, nr: 2, dzien: day(1), temat: 'Podzielność', otwarte: true });
+  const m3 = await adm('meeting', { grupa: 'SP', nr: 3, dzien: day(8), temat: 'Tajny temat', od: '9:30', do: '12:00' });
+  s = await post({ type: 'stan', code: A, full: 1 });
+  const k2 = s.kalendarz.find((k) => k.nr === 2), k3 = s.kalendarz.find((k) => k.nr === 3);
+  ok(k2 && k2.od === '10:00' && k2.do === '12:30' && k2.miejsce === 'sala 209' && k2.uwagi.includes('209') && k2.temat === 'Podzielność', 'kalendarz: spotkanie z godzinami ' + JSON.stringify(s.kalendarz));
+  ok(k3 && k3.od === '09:30' && k3.temat === '' && !JSON.stringify(s).includes('Tajny'), 'kalendarz: ukryte spotkanie bez tematu');
+  ok((await adm('load')).meetings.find((x) => x.id === m.id).miejsce === 'sala 209', 'panel: pola kalendarza');
+  await adm('delMeeting', { id: m3.id });
   // praca własna: otwiera spotkanie i odsłania zadania
   ok((await adm('live', { grupa: 'SP', tryb: 'praca', spotkanie: m.id })).ok, 'praca własna');
   s = await post({ type: 'stan', code: A, v: 0 });

@@ -76,6 +76,12 @@ details.sol summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px
 .dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:700;font-size:14px;cursor:pointer;color:var(--navy)}
 .dot.done{background:var(--navy);color:#fff;border-color:var(--navy)}.dot.cur{box-shadow:0 0 0 3px var(--red)}
 .live{border-left:6px solid var(--red)}
+.kal{padding:10px 0;border-top:1px solid var(--line)}
+.kal:first-of-type,.livelbl+.kal{border-top:0}
+.kal .kd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.kal .kh{font-weight:700;color:var(--navy)}
+.kal.big .kd{font-size:19px}
+.kal .kuw{margin-top:4px;color:var(--red);font-weight:600}
 .og{border-left:5px solid var(--red)}
 .og .ogd{font-size:13px;color:var(--muted);margin-top:6px}
 .oglist .li{align-items:flex-start}
@@ -449,6 +455,7 @@ function stuRender() {
       h += '<h1>Dzień dobry, ' + esc(d.name.split(' ')[0]) + '</h1><div class="redbar"></div>' +
         '<div class="card"><p style="margin:0">Gdy prowadzący pokaże zadanie na tablicy albo rozpocznie pracę własną, pojawi się ono tutaj samo.</p></div>';
     }
+    h += kalHTML(d.kalendarz || []);
     h += '<h2 style="margin-top:26px">Spotkania</h2>';
     if (!d.meetings.length) h += '<p class="muted">Materiały pojawią się tu po pierwszych zajęciach.</p>';
     d.meetings.slice().reverse().forEach(function (m) {
@@ -480,11 +487,49 @@ function stuRender() {
   if ($('back')) $('back').onclick = function (e) { e.preventDefault(); U.view = null; stuRender(); window.scrollTo(0, 0); if (U.wkBack) { var b = U.wkBack; U.wkBack = null; wkOpen(b); } };
   document.querySelectorAll('[data-wk]').forEach(function (e) { e.onclick = function (ev) { ev.preventDefault(); wkOpen(+e.dataset.wk); }; });
   document.querySelectorAll('[data-ogok]').forEach(function (e) { e.onclick = function () { var s = ogSeen(); s.push(+e.dataset.ogok); store('qk_og', JSON.stringify(s.slice(-50))); stuRender(); }; });
+  if ($('kalold')) $('kalold').onclick = function () { U.kalOld = !U.kalOld; stuRender(); };
+  if ($('kalics')) $('kalics').onclick = function () { kalIcs(d); };
   if ($('ogold')) $('ogold').onclick = function () { U.ogOld = !U.ogOld; stuRender(); };
   document.querySelectorAll('[data-tog]').forEach(function (e) { e.onclick = function () { var id = +e.dataset.tog, m = meetingById(id); var on = U.open[id] !== undefined ? U.open[id] : id === L.spotkanie || m === d.meetings[d.meetings.length - 1]; U.open[id] = !on; stuRender(); }; });
   document.querySelectorAll('[data-view]').forEach(function (e) { e.onclick = function (ev) { ev.preventDefault(); U.view = +e.dataset.view; stuRender(); window.scrollTo(0, 0); }; });
   document.querySelectorAll('[data-go]').forEach(function (e) { e.onclick = function () { U.cur = +e.dataset.go; stuRender(); }; });
   document.querySelectorAll('[data-slides]').forEach(function (e) { e.onclick = function (ev) { ev.preventDefault(); viewer({ type: 'slajdy', code: U.code, id: +e.dataset.slides }, e.textContent); }; });
+}
+// Kalendarz grupy: najbliższe spotkanie wyróżnione, dalsze w liście, minione po rozwinięciu; plik .ics do kalendarza telefonu.
+var DNI = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
+function dzisiaj() { var t = new Date(); return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); }
+function kalDay(k) { var p = k.dzien.split('-'); return DNI[new Date(+p[0], p[1] - 1, +p[2]).getDay()] + ', ' + fmtDay(k.dzien); }
+function kalRow(k, big) {
+  return '<div class="kal' + (big ? ' big' : '') + '"><div class="kd"><b>' + kalDay(k) + '</b>' + (k.od ? '<span class="kh">' + k.od + (k.do ? '–' + k.do : '') + '</span>' : '') + '</div>' +
+    '<div class="small muted">Spotkanie ' + k.nr + (k.temat ? ': ' + esc(k.temat) : '') + (k.miejsce ? ' · ' + esc(k.miejsce) : '') + '</div>' +
+    (k.uwagi ? '<div class="kuw">⚠ ' + esc(k.uwagi) + '</div>' : '') + '</div>';
+}
+function kalHTML(kal) {
+  if (!kal.length) return '';
+  var t = dzisiaj(), next = kal.filter(function (k) { return k.dzien >= t; }), past = kal.filter(function (k) { return k.dzien < t; });
+  var h = '<h2 style="margin-top:26px">🗓️ Kalendarz</h2><div class="card">';
+  if (next.length) {
+    h += '<div class="livelbl">' + (next[0].dzien === t ? 'Dzisiaj' : 'Najbliższe spotkanie') + '</div>' + kalRow(next[0], true);
+    if (next.length > 1) h += '<div class="livelbl" style="margin-top:14px;color:var(--gray)">Kolejne</div>' + next.slice(1).map(function (k) { return kalRow(k); }).join('');
+  } else h += '<p class="muted" style="margin:0">Nie ma zaplanowanych spotkań.</p>';
+  if (past.length) {
+    h += '<p class="small" style="margin:12px 0 0"><a href="#" id="kalold" onclick="return false">' + (U.kalOld ? '▴' : '▾') + ' Minione (' + past.length + ')</a></p>';
+    if (U.kalOld) h += past.slice().reverse().map(function (k) { return kalRow(k); }).join('');
+  }
+  if (next.some(function (k) { return k.od; })) h += '<div class="row" style="margin-top:12px"><button class="btn sm ghost" id="kalics">Dodaj spotkania do kalendarza telefonu</button></div>';
+  return h + '</div>';
+}
+function kalIcs(d) {
+  var t = dzisiaj(), esc2 = function (x) { return String(x || '').replace(/([\\;,])/g, '\\$1').replace(/\n/g, '\\n'); };
+  var dt = function (k, g) { return k.dzien.replace(/-/g, '') + 'T' + g.replace(':', '') + '00'; };
+  var ev = (d.kalendarz || []).filter(function (k) { return k.dzien >= t && k.od; }).map(function (k) {
+    return ['BEGIN:VEVENT', 'UID:kolo-' + d.group + '-' + k.nr + '-' + k.dzien + '@quoz', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
+      'DTSTART:' + dt(k, k.od), 'DTEND:' + dt(k, k.do || k.od), 'SUMMARY:' + esc2('Kółko z matematyki – spotkanie ' + k.nr),
+      k.miejsce ? 'LOCATION:' + esc2(k.miejsce) : '', k.uwagi ? 'DESCRIPTION:' + esc2(k.uwagi) : '', 'END:VEVENT'].filter(Boolean).join('\r\n');
+  });
+  var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//QUOZ//Q Kolo//PL', 'CALSCALE:GREGORIAN'].concat(ev, ['END:VCALENDAR']).join('\r\n');
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })); a.download = 'kolko-' + d.group + '.ics';
+  document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 // Ogłoszenia prowadzącego: nowe na górze strony; po „Rozumiem” (zapamiętane na urządzeniu) chowają się do „Wcześniejszych ogłoszeń”.
 function ogSeen() { try { return JSON.parse(store('qk_og') || '[]') || []; } catch (e) { return []; } }
@@ -963,11 +1008,12 @@ function tabMeetings() {
   if (!P.g) return '<p class="muted">Najpierw dodaj grupę.</p>';
   var ms = gMeetings(), h = '';
   h += '<details class="card sec"' + (ms.length ? '' : ' open') + '><summary><h2>＋ Nowe spotkanie</h2></summary><form id="mnew" class="grid2" style="align-items:end;margin-top:10px"><div><label class="f">Numer</label><input class="inp" name="nr" type="number" min="0" value="' + ((ms.length ? ms[ms.length - 1].nr : 0) + 1) + '"></div>' +
-    '<div><label class="f">Data</label><input class="inp" name="dzien" type="date"></div><div style="grid-column:1/-1"><label class="f">Temat</label><input class="inp" name="temat" placeholder="np. Podzielność i reszty"></div>' +
+    '<div><label class="f">Data</label><input class="inp" name="dzien" type="date"></div>' + kalFields(ms.length ? { od: ms[ms.length - 1].od, do: ms[ms.length - 1].do, miejsce: ms[ms.length - 1].miejsce, uwagi: '' } : {}, true) +
+    '<div style="grid-column:1/-1"><label class="f">Temat</label><input class="inp" name="temat" placeholder="np. Podzielność i reszty"></div>' +
     '<div><button class="btn">Dodaj spotkanie</button></div></form></details>';
   ms.slice().reverse().forEach(function (m) {
     var on = !!P.open[m.id];
-    h += '<div class="card"><div class="mt" data-mo="' + m.id + '"><span class="nr">' + m.nr + '</span><div style="flex:1"><b>' + esc(m.temat || 'Spotkanie ' + m.nr) + '</b><div class="small muted">' + (m.dzien ? fmtDay(m.dzien) + ' · ' : '') + pl(m.tasks.length, 'zadanie', 'zadania', 'zadań') + ' · prezentacje: ' + m.slides.length + '</div></div>' +
+    h += '<div class="card"><div class="mt" data-mo="' + m.id + '"><span class="nr">' + m.nr + '</span><div style="flex:1"><b>' + esc(m.temat || 'Spotkanie ' + m.nr) + '</b><div class="small muted">' + (m.dzien ? fmtDay(m.dzien) + (m.od ? ', ' + m.od + (m.do ? '–' + m.do : '') : '') + ' · ' : '') + (m.uwagi ? '⚠ ' : '') + pl(m.tasks.length, 'zadanie', 'zadania', 'zadań') + ' · prezentacje: ' + m.slides.length + '</div></div>' +
       '<span class="tag' + (m.otwarte ? ' ok' : '') + '">' + (m.otwarte ? 'odsłonięte' : 'ukryte') + '</span><span>' + (on ? '▴' : '▾') + '</span></div>';
     if (on) h += meetingBody(m);
     h += '</div>';
@@ -1038,12 +1084,19 @@ function bindTests() {
   });
   document.querySelectorAll('[data-tdelx]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć wyniki testu?', tekst: 'Wyniki znikną z aplikacji. Q Test ich nie traci.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('testDel', { id: +b.dataset.tdelx }), 'Wyniki usunięte.'); }); }; });
 }
+// Pola kalendarza spotkania: godziny, miejsce, uwagi (np. zmiana sali). Uczeń widzi je w „Kalendarzu”, opis spotkania zostaje bez godzin.
+function kalFields(m, nowe) {
+  return '<div class="row" style="gap:10px"><div style="flex:1"><label class="f">Od</label><input class="inp" name="od" type="time" value="' + esc(m.od || '') + '"></div>' +
+    '<div style="flex:1"><label class="f">Do</label><input class="inp" name="do" type="time" value="' + esc(m.do || '') + '"></div></div>' +
+    '<div><label class="f">Miejsce</label><input class="inp" name="miejsce" maxlength="200" placeholder="np. sala 209, Gmach Główny PG" value="' + esc(m.miejsce || '') + '"></div>' +
+    (nowe ? '' : '<div style="grid-column:1/-1"><label class="f">Uwagi w kalendarzu (np. zmiana sali, co zabrać)</label><input class="inp" name="uwagi" maxlength="1000" value="' + esc(m.uwagi || '') + '"></div>');
+}
 function meetingBody(m) {
   var ts = m.tasks, wr = ts.filter(function (t) { return t.rozwiazanie; });
   var vis = !ts.length ? '' : ts.every(function (t) { return t.ukryte; }) ? '1' : ts.every(function (t) { return !t.ukryte; }) ? '0' : '';
   var rv = function (t) { return t.rozw ? '1' : t.rz ? 'z' : '0'; }, rall = wr.length && wr.every(function (t) { return rv(t) === rv(wr[0]); }) ? rv(wr[0]) : '';
   var h = '<div class="ctl"><span class="f">Spotkanie dla uczniów</span>' + seg('data-mvis', m.id, m.otwarte ? '1' : '0', [['0', '🙈 Ukryte'], ['1', '👁 Widoczne']]) + '</div>';
-  h += '<details class="sec"><summary>Dane i opis spotkania</summary><form data-mf="' + m.id + '" class="grid2" style="margin-top:10px;align-items:end"><div><label class="f">Numer</label><input class="inp" name="nr" type="number" value="' + m.nr + '"></div><div><label class="f">Data</label><input class="inp" name="dzien" type="date" value="' + esc(m.dzien) + '"></div>' +
+  h += '<details class="sec"><summary>Dane i opis spotkania</summary><form data-mf="' + m.id + '" class="grid2" style="margin-top:10px;align-items:end"><div><label class="f">Numer</label><input class="inp" name="nr" type="number" value="' + m.nr + '"></div><div><label class="f">Data</label><input class="inp" name="dzien" type="date" value="' + esc(m.dzien) + '"></div>' + kalFields(m) +
     '<div style="grid-column:1/-1"><label class="f">Temat</label><input class="inp" name="temat" value="' + esc(m.temat) + '"></div><div style="grid-column:1/-1"><label class="f">Opis dla uczniów (markdown, LaTeX; każda linia osobno)</label><textarea class="inp" name="opis" style="min-height:120px">' + esc(m.opis) + '</textarea></div>' +
     '<div class="row" style="grid-column:1/-1"><button class="btn sm">Zapisz spotkanie</button><span style="flex:1"></span><button class="btn sm ghost danger" type="button" data-mdel="' + m.id + '">Usuń spotkanie</button></div></form></details>';
   h += testsSec(m);
@@ -1093,9 +1146,9 @@ function taskForm(t, m) {
 }
 function bindMeetings() {
   if (!P.g) return;
-  $('mnew').onsubmit = function (e) { e.preventDefault(); var f = e.target; act(adm('meeting', { grupa: P.g, nr: +f.nr.value, dzien: f.dzien.value, temat: f.temat.value }), 'Spotkanie dodane.').then(function (r) { if (r.ok) { P.open[r.id] = true; panelRender(); } }); };
+  $('mnew').onsubmit = function (e) { e.preventDefault(); var f = e.target; act(adm('meeting', { grupa: P.g, nr: +f.nr.value, dzien: f.dzien.value, temat: f.temat.value, od: f.od.value, do: f.do.value, miejsce: f.miejsce.value }), 'Spotkanie dodane.').then(function (r) { if (r.ok) { P.open[r.id] = true; panelRender(); } }); };
   document.querySelectorAll('[data-mo]').forEach(function (e) { e.onclick = function () { var id = +e.dataset.mo; P.open[id] = !P.open[id]; panelRender(); }; });
-  document.querySelectorAll('[data-mf]').forEach(function (f) { f.onsubmit = function (e) { e.preventDefault(); act(adm('meeting', { id: +f.dataset.mf, nr: +f.nr.value, dzien: f.dzien.value, temat: f.temat.value, opis: f.opis.value, otwarte: (gMeetings().filter(function (x) { return x.id === +f.dataset.mf; })[0] || {}).otwarte }), 'Zapisane.'); }; });
+  document.querySelectorAll('[data-mf]').forEach(function (f) { f.onsubmit = function (e) { e.preventDefault(); act(adm('meeting', { id: +f.dataset.mf, nr: +f.nr.value, dzien: f.dzien.value, temat: f.temat.value, opis: f.opis.value, od: f.od.value, do: f.do.value, miejsce: f.miejsce.value, uwagi: f.uwagi.value, otwarte: (gMeetings().filter(function (x) { return x.id === +f.dataset.mf; })[0] || {}).otwarte }), 'Zapisane.'); }; });
   document.querySelectorAll('[data-mdel]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć spotkanie?', tekst: 'Znikną jego zadania, materiały i odpowiedzi uczniów do tych zadań.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delMeeting', { id: +b.dataset.mdel }), 'Spotkanie usunięte.'); }); }; });
   bindSlides();
   document.querySelectorAll('[data-up]').forEach(function (inp) {

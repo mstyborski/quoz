@@ -35,6 +35,12 @@ z opcjonalną datą „widoczne do” (tabela `qkolo.ogloszenia`, operacje `oglo
 na górze strony (z otwartą aplikacją od razu, przez zmianę wersji grupy), „Rozumiem” chowa je na urządzeniu do „Wcześniejszych
 ogłoszeń”. Bez powiadomień push. Ogłoszenia nie zawierają danych uczniów; serwer usuwa je 30 dni po dacie ważności.
 
+Kalendarz (2026-12-13): spotkanie ma godziny `godz_od`, `godz_do`, `miejsce` i `uwagi` (migracja `20261213230000_qkolo_kalendarz.sql`,
+pola Od/Do/Miejsce/Uwagi w „Dane i opis spotkania”; nowe spotkanie przejmuje godziny i miejsce poprzedniego). Uczeń widzi
+„Kalendarz” nad listą spotkań: najbliższe wyróżnione, kolejne, minione po rozwinięciu, uwagi na czerwono; w kalendarzu są wszystkie
+spotkania grupy z datą, ukryte bez tematu. Przycisk pobiera plik `.ics` z przyszłymi spotkaniami do kalendarza telefonu.
+Opis spotkania zostaje bez godzin (zasada właściciela); godziny są tylko w kalendarzu.
+
 ## Adresy
 
 - `kolo/` – uczeń (logowanie kodem, spotkania, slajdy, zadania, wskazówki, „Potrzebuję pomocy”).
