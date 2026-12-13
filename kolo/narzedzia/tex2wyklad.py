@@ -197,7 +197,8 @@ def convert(src, repo='.', rozdzial=None):
     def head(level, t):
         t = re.sub(r'\\texorpdfstring\{((?:[^{}]|\{[^{}]*\})*)\}\{[^{}]*\}', r'\1', t).strip()
         a = re.match(r'Akt\s+(\d+)', t)
-        k = 'akt-' + a.group(1) if a else slug(t)
+        n = re.match(r'(\d+)\.\s', t) if level == 3 else None
+        k = 'akt-' + a.group(1) if a else ('punkt-' + n.group(1) if n else slug(t))
         if k in seen:
             seen[k] += 1
             k += '-%d' % seen[k]
@@ -240,6 +241,7 @@ def convert(src, repo='.', rozdzial=None):
     s = re.sub(r'(?<![\w.])([Zz]adani(?:e|u|a|em))~(%s\.\d+)(?![\d-])' % rozdzial,
                lambda m: '[%s %s](%s)' % (m.group(1), m.group(2), num(m.group(2))) if int(m.group(2).split('.')[1]) <= nz else m.group(0), s)
     s = re.sub(r'\b(akt|aktu|akcie)~(\d)', lambda m: '[%s %s](#akt-%s)' % (m.group(1), m.group(2), m.group(2)), s)
+    s = re.sub(r'\b(punkt|punktu|punkcie)~(\d)', lambda m: '[%s %s](#punkt-%s)' % (m.group(1), m.group(2), m.group(2)), s)
     # drobne polecenia
     s = re.sub(r'\\krok\{([^{}]*)\}\s*', lambda m: '\n\n**%s.** ' % m.group(1).rstrip('.'), s)
     s = re.sub(r'\\(idxp|idxn|needspace|label|index)\{(?:[^{}]|\{[^{}]*\})*\}', '', s)
@@ -271,14 +273,14 @@ Tekst dla ucznia, np.\ ,,cudzysłów'' i~zadanie ilustrujące~1.
 \begin{dlaprow}[Plan minutowy]
 Tylko dla prowadzącego.
 \end{dlaprow}
-\subsection*{Akt 1. Abstrakcja}
+\subsection*{1. Abstrakcja}
 \begin{df}[kongruencja]
 $a\equiv b\pmod m$, gdy $m\mid a-b$.
 \end{df}
 \begin{proof}
 Oczywiste z~definicji.
 \end{proof}
-Jak w~akcie~1.
+Jak w~punkcie~1.
 \begin{center}\small
 \begin{tabular}{@{}lll@{}}\toprule
 \textsf{\textbf{moduł}} & reszty\\\midrule
@@ -318,11 +320,11 @@ if __name__ == '__main__':
         md, t = convert(TEST, '.', '2')
         assert t == 'Test wejścia. Kongruencje', t
         assert md.startswith('# Test wejścia. Kongruencje\n'), md[:80]
-        assert '## Temat i cele {#temat-i-cele}' in md and '### Akt 1. Abstrakcja {#akt-1}' in md, md
+        assert '## Temat i cele {#temat-i-cele}' in md and '### 1. Abstrakcja {#punkt-1}' in md, md
         assert 'Tylko dla prowadzącego' not in md and 'Tajne' not in md and 'Jedna.' not in md, md
         assert ':::df Definicja 2.a (kongruencja)\n$a\\equiv b\\pmod m$, gdy $m\\mid a-b$.\n:::' in md, md
         assert ':::dowod Dowód\nOczywiste z\u00a0definicji.\n:::' in md, md
-        assert '[zadanie ilustrujące\u00a01](#zad-2-1)' in md and '[akcie 1](#akt-1)' in md and '[zadanie 2.2](#zad-2-2)' in md, md
+        assert '[zadanie ilustrujące\u00a01](#zad-2-1)' in md and '[punkcie 1](#punkt-1)' in md and '[zadanie 2.2](#zad-2-2)' in md, md
         assert '| **moduł** | reszty |\n|:--|:--|\n| $3$ | $\\{0,1\\}$ |' in md, md
         assert '- **(a)** *Pierwsza.* Tekst.\n- **(b)** Druga.' in md, md
         assert ':::zad Zadanie 2.1 {#zad-2-1}\nWyznacz dwie ostatnie cyfry.\n:::' in md, md

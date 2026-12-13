@@ -45,11 +45,11 @@ WYKLAD = r"""# Test wejścia. Kongruencje
 
 ## Temat i cele {#temat-i-cele}
 
-Wstęp. Zobacz [zadanie ilustrujące 1](#zad-2-1) i [akt 3](#akt-3).
+Wstęp. Zobacz [zadanie ilustrujące 1](#zad-2-1) i [punkt 3](#punkt-3).
 
 ## Wykład {#wyklad}
 
-### Akt 1. Abstrakcja {#akt-1}
+### 1. Abstrakcja {#punkt-1}
 
 :::df Definicja 2.a (kongruencja)
 Piszemy $a\equiv b\pmod m$, gdy $m\mid a-b$.
@@ -65,7 +65,7 @@ Wprost z definicji.
 
 """ + '\n\n'.join('Akapit %d o resztach $%d^2$ modulo $7$, żeby tekst był długi.' % (k, k) for k in range(40)) + r"""
 
-### Akt 3. Potęgi chodzą w kółko {#akt-3}
+### 3. Potęgi chodzą w kółko {#punkt-3}
 
 ![rysunek](data:image/svg+xml;base64,""" + SVG + r""")
 
@@ -147,17 +147,17 @@ with sync_playwright() as p:
     check(rd.locator('.katex').count() > 3, 'wzory KaTeX w wykładzie')
     if not PLIK:
         check(rd.locator('.wb-df .wbh').inner_text().startswith('Definicja 2.a'), 'ramka definicji')
-        check(rd.locator('h3#akt-1').count() == 1 and '{#' not in rd.locator('h3#akt-1').inner_text(), 'kotwica nagłówka bez znacznika')
+        check(rd.locator('h3#punkt-1').count() == 1 and '{#' not in rd.locator('h3#punkt-1').inner_text(), 'kotwica nagłówka bez znacznika')
         check(rd.locator('table td').count() == 2, 'tabela')
         check(rd.locator('details.wbz:not([open])').count() == 1, 'rozwiązanie zadania ilustrującego zwinięte')
         check(rd.locator('img[src^="data:image/svg+xml"]').count() == 1, 'rysunek SVG')
     shot(s, 'w3_wyklad_poczatek')
     # odsyłacz w tekście przewija do kotwicy (bez nowej karty)
-    cel = 'akt-3' if not PLIK else rd.locator('a[href^="#"]').first.get_attribute('href')[1:]
+    cel = 'punkt-3' if not PLIK else rd.locator('a[href^="#"]').first.get_attribute('href')[1:]
     rd.locator('a[href="#%s"]' % cel).first.click()
     s.wait_for_timeout(700)
     top = s.evaluate("document.getElementById('%s').getBoundingClientRect().top" % cel)
-    check(0 <= top < 500 and s.evaluate("document.getElementById('rdb').scrollTop") > 300, 'odsyłacz do aktu 3 przewija tekst (top=%s)' % top)
+    check(0 <= top < 500 and s.evaluate("document.getElementById('rdb').scrollTop") > 300, 'odsyłacz do punktu 3 przewija tekst (top=%s)' % top)
     check(len(phone.pages) == 1, 'odsyłacz wewnętrzny nie otwiera karty')
     # spis treści
     s.click('#rds')
