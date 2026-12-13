@@ -33,6 +33,7 @@ Po przeniesieniu do bazy menu „Q Test” zaczyna się od poleceń codziennych 
 
 **Pytania**: Nr | Wersja | Rodzaj (A–D / Liczba) | Treść | A | B | C | D | Poprawna (A–D) | Pola liczbowe | Wartości | Tolerancja | Punkty | Czas (s) | Aktywne | Źródło.
 - Wzory: `$…$` w tekście, `$$…$$` jako wzór wyświetlany (KaTeX), także w odpowiedziach i etykietach pól.
+- Rysunek: `[rys:nazwa]` w treści lub odpowiedzi wstawia plik `test/rysunki/nazwa.svg` (nazwa z małych liter, cyfr i łączników).
 - Wiersze z tym samym Nr to wersje jednej pozycji; powinny mieć ten sam czas i punkty („Sprawdź pytania” ostrzega).
 - Liczba: do kilku pól w jednym pytaniu (etykiety i wartości oddzielone średnikiem); punkty dzielą się po równo między pola. Wartość może być ułamkiem (`27/256`). Uczestnik wpisuje liczbę całkowitą, ułamek zwykły albo dziesiętny (kropka lub przecinek); odpowiedź jest poprawna, gdy błąd ≤ tolerancja (domyślnie 0,0006, czyli trzy miejsca po przecinku).
 

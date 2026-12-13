@@ -10,4 +10,5 @@ window.QTESTY = {
   // rr2: { n: 'Równania różniczkowe 2', url: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qtest/rr2' },
   kolosp: { n: 'Kółko olimpijskie SP – test wejścia', url: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qtest/kolosp', bezAlbumu: true, pary: true },
   kolospp: { n: 'Kółko olimpijskie SPP – test wejścia', url: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qtest/kolospp', bezAlbumu: true, pary: true },
+  klasa2: { n: 'Matematyka – klasa 2', url: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qtest/klasa2', bezAlbumu: true },
 };

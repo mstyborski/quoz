@@ -42,6 +42,7 @@ button,input,select{font:inherit}
 .timer.low{color:var(--bad)}
 .tbar{height:6px;background:var(--card);border-radius:4px;overflow:hidden;margin:6px 0 4px}.tbar i{display:block;height:100%;background:var(--accent);transition:width .25s linear}
 .qtext{font-size:clamp(19px,4.6vw,24px);line-height:1.5;margin:18px 0 6px;white-space:pre-line;overflow-x:auto}
+.rys{display:block;width:100%;max-width:420px;height:auto;margin:10px auto 0;border-radius:14px;box-shadow:0 0 0 1px var(--border)}
 .nocopy{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .opts{display:grid;gap:10px;margin-top:14px}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--border);background:var(--card);color:var(--text);border-radius:14px;padding:14px 16px;font-size:18px;line-height:1.45;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -175,6 +176,8 @@ var TMARK='<svg class="amark" role="img" aria-label="Logo Q Test" xmlns="http://
 var app=document.getElementById("app"),QT="Q Test",CFG=null,LET="ABCD";
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s===undefined||s===null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+// Rysunek w treści lub odpowiedzi: [rys:nazwa] → test/rysunki/nazwa.svg (tylko litery, cyfry i łącznik w nazwie).
+function rich(s){return esc(s).replace(/\[rys:([a-z0-9-]{1,40})\]/g,'<img class="rys" src="rysunki/$1.svg" alt="Rysunek do zadania">')}
 function math(el){if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}
 function show(h){app.innerHTML='<div class="wrap">'+h+'</div>';math(app);window.scrollTo(0,0)}
 function ls(k,v){if(DEMO&&/^(run|pend|ci|flag)$/.test(k))return "";k="qt_"+(TK?TK+"_":"")+k;try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return ""}}
@@ -254,14 +257,14 @@ function draw(){
  var frz=pFrozen(CI);
  var cnt=R.ans.filter(isAns).length;
  var body=q.kind==="num"?q.labels.map(function(l,k){var v=Array.isArray(a)?a[k]||"":"",r=readout(v);return'<div class="nf"><label class="lab" for="f'+k+'">'+esc(l)+'</label><input class="in" id="f'+k+'" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" value="'+esc(v)+'"'+(frz?' readonly':'')+'><div class="rd'+(r.indexOf("Nie")===0?' bad':'')+'" id="r'+k+'">'+esc(r)+'</div></div>'}).join("")+(frz?'<div class="hintn">Uzasadnienie zostało otwarte, więc wynik jest już zablokowany.</div>':'<div class="hintn">Liczba całkowita, ułamek zwykły (3/8) lub dziesiętny (0,375).</div>')
-  :'<div class="opts">'+q.o.map(function(o,k){return'<button class="opt'+(a===k?' pick':'')+'" data-i="'+k+'"><span class="l">'+LET[k]+'</span><span class="tx">'+esc(o)+'</span></button>'}).join("")+'</div>'+(isAns(a)&&!frz?'<p style="text-align:center;margin:8px 0 0"><button class="lnk" id="clr">Wyczyść odpowiedź</button></p>':'');
+  :'<div class="opts">'+q.o.map(function(o,k){return'<button class="opt'+(a===k?' pick':'')+'" data-i="'+k+'"><span class="l">'+LET[k]+'</span><span class="tx">'+rich(o)+'</span></button>'}).join("")+'</div>'+(isAns(a)&&!frz?'<p style="text-align:center;margin:8px 0 0"><button class="lnk" id="clr">Wyczyść odpowiedź</button></p>':'');
  var last=CI===n-1;
  show('<div class="qhead"><div class="qtop"><span>Pozostały czas</span><span class="timer" id="tm">'+mmss((END-Date.now())/1000)+'</span></div><div class="tbar"><i id="tb"></i></div></div>'+
   '<div class="tw" id="tw"'+(TW?'':' style="display:none"')+'>'+esc(TW)+'</div>'+
   '<div class="qnav">'+R.qs.map(function(x,k){return'<button data-g="'+k+'" class="'+navCls(k)+(k===CI?' cur':'')+'" aria-label="Pytanie '+(k+1)+(isAns(R.ans[k])?', z odpowiedzią':'')+(flagged(k)?', do powrotu':'')+'">'+(k+1)+'</button>'}).join("")+'</div>'+
   '<div class="leg"><span id="cnt">Odpowiedzi: '+cnt+' z '+n+'</span><span><i class="a"></i>z odpowiedzią</span><span><i class="f"></i>do powrotu</span></div>'+
   '<div class="qtop" style="margin-top:14px"><span>Pytanie <b>'+(CI+1)+'</b> z '+n+' · '+String(q.pts).replace(".",",")+' pkt</span>'+(q.time?'<span class="sugg">sugerowany czas ok. '+String(Math.round(q.time/30)/2).replace(".",",")+' min</span>':'')+'</div>'+
-  '<div class="nocopy"><div class="qtext">'+esc(q.q)+'</div>'+body+'</div>'+
+  '<div class="nocopy"><div class="qtext">'+rich(q.q)+'</div>'+body+'</div>'+
   '<button class="flag'+(flagged(CI)?' on':'')+'" id="flg" aria-pressed="'+flagged(CI)+'">'+(flagged(CI)?'↺ Oznaczone do powrotu':'↺ Wrócę do tego pytania')+'</button>'+
   '<div class="navb"><button class="btn ghost" id="pv"'+(CI===0?' disabled':'')+'>← Poprzednie</button>'+(last?'<button class="btn" id="nx">Przegląd →</button>':'<button class="btn ghost" id="nx">Następne →</button>')+'</div>'+
   '<button class="lnkb" id="fin">Przejrzyj odpowiedzi i zakończ test</button><div class="saved" id="sv"></div><div class="warn" id="lvw" style="display:none"></div>');
