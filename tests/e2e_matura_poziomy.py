@@ -86,5 +86,16 @@ with sync_playwright() as p:
     if SHOTS: pa.locator('#dane').screenshot(path=os.path.join(SHOTS, 'poziomy_dane.png'))
     pa.click('#ulv [data-ulv="PR"]'); pa.wait_for_selector('#ulv [data-ulv="PR"].on')
     ok([u for u in api(dict(OW, op='load'))['students'] if u['code'] == code][0]['level'] == 'PR', 'i z powrotem na rozszerzony')
+    # zmiana imienia i nazwiska w tej samej karcie
+    stu = lambda: [u for u in api(dict(OW, op='load'))['students'] if u['code'] == code][0]
+    ok(pa.input_value('#unm') == 'Ewa Rozszerzona', 'Dane ucznia: pole z obecnym imieniem i nazwiskiem')
+    pa.fill('#unm', '  Ewa   Nowakowska '); pa.click('#unms'); pa.wait_for_selector('#unms:has-text("Zapisano")')
+    ok(stu()['name'] == 'Ewa Nowakowska' and 'Przed spotkaniem: Ewa Nowakowska' in pa.inner_text('.rhd h2') and pa.input_value('#unm') == 'Ewa Nowakowska', 'prowadzący zmienia imię i nazwisko (spacje uporządkowane), nagłówek raportu od razu aktualny')
+    r = api(dict(OW, op='set', code=code, name=' '))
+    ok(not r['ok'] and stu()['name'] == 'Ewa Nowakowska', 'serwer odrzuca puste imię')
+    pa.on('dialog', lambda dl: dl.accept()); pa.fill('#unm', 'E'); pa.click('#unms'); pa.wait_for_timeout(300)
+    ok(stu()['name'] == 'Ewa Nowakowska', 'zbyt krótkie imię nie zostaje wysłane')
+    ok(api({'type': 'login', 'code': code}).get('ok'), 'uczeń nadal loguje się tym samym kodem')
+    if SHOTS: pa.fill('#unm', 'Ewa Nowakowska'); pa.locator('#dane').screenshot(path=os.path.join(SHOTS, 'imie_dane.png'))
     b.close()
 print('Poziomy PP i PR: wszystkie testy zaliczone')

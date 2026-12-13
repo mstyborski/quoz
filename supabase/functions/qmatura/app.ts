@@ -467,7 +467,9 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
   if (op === 'set') {
     const u = await myUser(sql, me, d.code); if (!u) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
     const s: O = {};
-    if (d.name !== undefined) s.imie = clean(d.name, 60);
+    if (d.name !== undefined) {   // zmiana imienia i nazwiska; dziennik zapisuje tylko fakt zmiany, bez dawnego i nowego brzmienia
+      s.imie = clean(d.name, 60); if (s.imie.length < 2) return { ok: 0, error: 'Podaj imię ucznia (co najmniej 2 znaki).' };
+    }
     if (d.level !== undefined) s.poziom = d.level === 'PR' ? 'PR' : 'PP';
     if (d.mode !== undefined) s.tryb = d.mode === 'konsultacje' ? 'konsultacje' : 'kurs';
     if (d.on !== undefined) s.aktywny = !!d.on;
