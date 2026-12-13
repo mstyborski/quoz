@@ -63,6 +63,20 @@ Zadania z plików LaTeX: `python3 kolo/narzedzia/tex2kolo.py plik.tex > zadania.
 potem w panelu „Wczytaj zadania z tekstu”. Ten sam format można pisać ręcznie (`## Tytuł`, `Odpowiedź:`,
 `Wskazówka:`, `Poziom:`, `Rozwiązanie:`).
 
+Wykład do czytania (2026-12-13, prośba właściciela): rozdział spotkania z LaTeX-a (wykład i zadania, w zakresie wersji
+dla ucznia, bez ramek dla prowadzącego) jako strona w aplikacji. `python3 kolo/narzedzia/tex2wyklad.py --repo <repo kółka>
+tematy/<temat>.tex > wyklad.md` (numer spotkania z `plan_spotkan.tex`, rysunki TikZ jako SVG ze stylami z `styl/`),
+potem w panelu przy spotkaniu „Wykład do czytania” → wybór pliku. Tabela `qkolo.wyklady` (migracja
+`20261213120000_qkolo_wyklady.sql`: `tresc` – markdown do 4 MB, `widoczny`, `zmiana`). Nowy wykład jest ukryty; uczeń
+widzi go tylko w otwartym spotkaniu swojej grupy, a treść pobiera na żądanie (`type: 'wyklad'`, z wersją `z`, więc
+ponowne otwarcie nie pobiera treści, gdy się nie zmieniła) i trzyma w pamięci telefonu (czytanie bez sieci). Czytnik:
+spis treści, odsyłacze wewnętrzne (`[tekst](#kotwica)`), ramki `:::rodzaj Nagłówek … :::` (definicje, zasady, dowody,
+przykłady, zadania, zwinięte rozwiązania), wielkość liter, tło jasne, ciepłe lub ciemne, powiększanie rysunków, druk
+(także do PDF). Przy zadaniu, które jest też zadaniem spotkania w Q Kole (ten sam numer w tytule), jest przycisk do
+niego; po odpowiedzi „Wróć” prowadzi z powrotem do tego samego miejsca wykładu. Podpowiedzi zostają tylko przy
+zadaniach w Q Kole, bo tam liczą się do postępów. Rozwiązania zadań ilustrujących są w wykładzie zwinięte, rozwiązań
+zadań do pracy w nim nie ma.
+
 ## Dane osobowe
 
 Tylko imię (imię i nazwisko albo pseudonim, jak wpisze prowadzący), kod i skrót PIN-u ustawionego przez ucznia. Imię widzi prowadzący i sam uczeń, nigdy
@@ -73,4 +87,6 @@ w panelu) serwer usuwa ucznia kaskadowo z dziennikiem. Eksport i usunięcie dany
 ## Testy
 
 `bash tests/supabase/uruchom.sh qkolo` – test API (`tests/supabase/qkolo_test.js`) i e2e ucznia, tablicy i panelu
-(`tests/e2e_kolo.py`, także wgranie PDF i oglądanie slajdów). `python3 kolo/narzedzia/tex2kolo.py --test`.
+(`tests/e2e_kolo.py`, także wgranie PDF i oglądanie slajdów), wykład do czytania (`tests/e2e_kolo_wyklad.py`; z trzecim
+argumentem – plikiem z `tex2wyklad.py` – zrzuty prawdziwego wykładu). `python3 kolo/narzedzia/tex2kolo.py --test`,
+`python3 kolo/narzedzia/tex2wyklad.py --test`.

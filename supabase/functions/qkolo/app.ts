@@ -13,6 +13,7 @@ const TYPY = ['otwarte', 'liczba', 'wybor'];
 const LIT = 'ABCDEFGH';
 const MAXSLAJD = 4 * 1024 * 1024;
 const MAXSLAJDOW = 300;
+const MAXWYKLAD = 4 * 1024 * 1024;   // wykład: markdown z rysunkami SVG
 const DEF_PRZECH = 30;   // dni przechowywania danych ucznia po wygaśnięciu konta (decyzja właściciela, 2026-12-11)
 
 export const ckey = (s: unknown) => String(s ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -217,6 +218,7 @@ async function studentView(sql: Sql, u: O): Promise<O> {
   const tw = ids.length && !u.kod ? await sql`select spotkanie, count(*)::int as n from qkolo.testy where spotkanie in ${sql(ids)} and widoczne group by spotkanie` : [];
   const pr = ids.length ? await sql`select p.id, p.spotkanie, p.nazwa, p.widoczne_do, (select count(*)::int from qkolo.slajdy s where s.prezentacja = p.id) as n
     from qkolo.prezentacje p where p.spotkanie in ${sql(ids)} and p.widoczne_do > 0 order by p.poz, p.id` : [];
+  const wk = ids.length ? await sql`select id, spotkanie, tytul, zmiana from qkolo.wyklady where spotkanie in ${sql(ids)} and widoczny order by poz, id` : [];
   const og = await sql`select id, tresc, wygasa::text as wygasa, dodano from qkolo.ogloszenia
     where grupa = ${u.grupa} and (wygasa is null or wygasa >= ${today()}::date) order by dodano desc, id desc limit 20`;
   // zadanie z tablicy jest widoczne, nawet gdy jego spotkanie nie jest jeszcze otwarte
@@ -250,6 +252,7 @@ async function studentView(sql: Sql, u: O): Promise<O> {
     meetings: sp.map((s: O) => ({ id: Number(s.id), nr: s.nr, dzien: s.dzien, temat: s.temat, opis: s.opis,
       tasks: zs.filter((z: O) => Number(z.spotkanie) === Number(s.id)).map((z: O) => pub(z, seen)),
       slides: pr.filter((p: O) => Number(p.spotkanie) === Number(s.id) && p.n).map((p: O) => ({ id: Number(p.id), nazwa: p.nazwa, n: Math.min(p.n, p.widoczne_do), z: p.n })),
+      wyklady: wk.filter((w: O) => Number(w.spotkanie) === Number(s.id)).map((w: O) => ({ id: Number(w.id), tytul: w.tytul, z: new Date(w.zmiana).getTime() })),
       tw: (tw.find((x: O) => Number(x.spotkanie) === Number(s.id)) || { n: 0 }).n,
       wyniki: wy.filter((w: O) => Number(w.spotkanie) === Number(s.id)).map((w: O) => ({ nazwa: w.nazwa, pkt: Number(w.pkt), maks: Number(w.maks), pary: w.pary, poz: w.poz })) })),
     ogloszenia: og.map((o: O) => ({ id: Number(o.id), tresc: o.tresc, wygasa: o.wygasa || '', dodano: stamp(o.dodano) })),
@@ -282,6 +285,14 @@ async function student(sql: Sql, d: O, pv?: O): Promise<O> {
       from qkolo.prezentacje p join qkolo.spotkania s on s.id = p.spotkanie where p.id = ${int(d.id)} and s.grupa = ${u.grupa} and s.otwarte and p.widoczne_do > 0`;
     if (!p) return { ok: 0, error: 'Te slajdy nie są jeszcze dostępne.' };
     return { ok: 1, t: await slideToken(sql, p.id, false), n: Math.min(p.n, p.widoczne_do), z: p.n };
+  }
+  if (t === 'wyklad') {
+    const [w] = await sql`select w.id, w.tytul, w.tresc, w.zmiana from qkolo.wyklady w join qkolo.spotkania s on s.id = w.spotkanie
+      where w.id = ${int(d.id)} and s.grupa = ${u.grupa} and s.otwarte and w.widoczny`;
+    if (!w) return { ok: 0, error: 'Ten wykład nie jest teraz dostępny.' };
+    const z = new Date(w.zmiana).getTime();
+    if (int(d.z) === z) return { ok: 1, same: 1, z };   // uczeń ma tę wersję w pamięci telefonu
+    return { ok: 1, id: Number(w.id), tytul: w.tytul, tresc: w.tresc, z };
   }
   const z = await taskFor(sql, u, d.task); if (!z) return { ok: 0, error: 'To zadanie nie jest teraz dostępne.' };
   const uid = uidOk(d.uid); if (!uid) return { ok: 0, error: 'uid' };
@@ -401,6 +412,7 @@ async function adminLoad(sql: Sql): Promise<O> {
   const zs = await sql`select id, spotkanie, poz, tytul, tresc, typ, opcje, klucz, wskazowki, rozwiazanie, rozw_widoczne, rozw_na_zadanie, ukryte, poziom from qkolo.zadania order by poz, id`;
   const pr = await sql`select p.id, p.spotkanie, p.nazwa, p.widoczne_do, p.dodano, (select count(*)::int from qkolo.slajdy x where x.prezentacja = p.id) as n
     from qkolo.prezentacje p order by p.poz, p.id`;
+  const wk = await sql`select id, spotkanie, tytul, widoczny, zmiana, length(tresc)::int as dl from qkolo.wyklady order by poz, id`;
   const lv = await sql`select grupa, stan, wersja from qkolo.zajecia`;
   const te = await sql`select t.id, t.spotkanie, t.nazwa, t.maks, t.n, t.pary, t.widoczne, count(w.kod)::int as ile, coalesce(avg(w.pkt), 0)::float as sr
     from qkolo.testy t left join qkolo.wyniki w on w.test = t.id group by t.id order by t.id`;
@@ -414,6 +426,7 @@ async function adminLoad(sql: Sql): Promise<O> {
       tasks: zs.filter((z: O) => Number(z.spotkanie) === Number(s.id)).map((z: O) => ({ id: Number(z.id), tytul: z.tytul, tresc: z.tresc, typ: z.typ, opcje: z.opcje,
         klucz: z.klucz, wskazowki: z.wskazowki, rozwiazanie: z.rozwiazanie, rozw: z.rozw_widoczne, rz: z.rozw_na_zadanie, ukryte: z.ukryte, poziom: z.poziom })),
       slides: pr.filter((p: O) => Number(p.spotkanie) === Number(s.id)).map((p: O) => ({ id: Number(p.id), nazwa: p.nazwa, n: p.n, widoczne: p.widoczne_do, dodano: stamp(p.dodano) })),
+      wyklady: wk.filter((w: O) => Number(w.spotkanie) === Number(s.id)).map((w: O) => ({ id: Number(w.id), tytul: w.tytul, widoczny: w.widoczny, dl: w.dl, zmiana: stamp(w.zmiana) })),
       testy: te.filter((t: O) => Number(t.spotkanie) === Number(s.id)).map((t: O) => ({ id: Number(t.id), nazwa: t.nazwa, maks: Number(t.maks), n: t.n, pary: t.pary, widoczne: t.widoczne, ile: t.ile, sr: Math.round(t.sr * 10) / 10 })) })) };
 }
 
@@ -487,7 +500,7 @@ async function admin(sql: Sql, d: O): Promise<O> {
     const [g] = await sql`select id, nazwa, wygasa::text as wygasa from qkolo.grupy where id = ${ckey(d.grupa).slice(0, 8)}`;
     if (!g) return { ok: 0, error: 'Nie ma takiej grupy.' };
     const s = d.s && typeof d.s === 'object' ? d.s : {};
-    if (!['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'rozw', 'slajdy'].includes(String(s.type))) return { ok: 0, error: 'unknown type' };
+    if (!['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'rozw', 'slajdy', 'wyklad'].includes(String(s.type))) return { ok: 0, error: 'unknown type' };
     const r = await student(sql, s, { kod: '', grupa: g.id, imie: 'Widok ucznia', gnazwa: g.nazwa, koniec: g.wygasa || '', aktywny: true });
     return s.type === 'login' || s.type === 'stan' ? { ...r, podglad: 1 } : r;
   }
@@ -774,6 +787,40 @@ async function admin(sql: Sql, d: O): Promise<O> {
     const grupa = await meetingGroup(sql, p.spotkanie); if (grupa) await bumpV(sql, grupa);
     return { ok: 1 };
   }
+  // wykład do czytania (markdown z tex2wyklad.py); nowy wykład jest ukryty
+  if (op === 'wyklad') {
+    const f: O = {};
+    if (d.tytul !== undefined) f.tytul = clean(d.tytul, 200) || 'Wykład';
+    if (d.tresc !== undefined) {
+      const t = String(d.tresc ?? '').replace(/\r\n?/g, '\n');
+      if (!t.trim()) return { ok: 0, error: 'Plik wykładu jest pusty.' };
+      if (t.length > MAXWYKLAD) return { ok: 0, error: 'Wykład jest większy niż 4 MB.' };
+      f.tresc = t; f.zmiana = new Date();
+    }
+    if (d.widoczny !== undefined) f.widoczny = !!d.widoczny;
+    if (d.id) {
+      const [w] = await sql`select w.id, s.grupa from qkolo.wyklady w join qkolo.spotkania s on s.id = w.spotkanie where w.id = ${int(d.id)}`;
+      if (!w) return { ok: 0, error: 'Nie ma takiego wykładu.' };
+      if (Object.keys(f).length) await sql`update qkolo.wyklady set ${sql(f)} where id = ${w.id}`;
+      await bumpV(sql, w.grupa); return { ok: 1, id: Number(w.id) };
+    }
+    const grupa = await meetingGroup(sql, d.spotkanie); if (!grupa) return { ok: 0, error: 'Wybierz spotkanie.' };
+    if (f.tresc === undefined) return { ok: 0, error: 'Wybierz plik wykładu.' };
+    const [p] = await sql`select coalesce(max(poz), 0) + 1 as p from qkolo.wyklady where spotkanie = ${int(d.spotkanie)}`;
+    const [r] = await sql`insert into qkolo.wyklady ${sql({ tytul: 'Wykład', ...f, widoczny: !!f.widoczny, spotkanie: int(d.spotkanie), poz: Number(p.p) })} returning id`;
+    await bumpV(sql, grupa); return { ok: 1, id: Number(r.id) };
+  }
+  if (op === 'wykladGet') {
+    const [w] = await sql`select id, tytul, tresc, zmiana from qkolo.wyklady where id = ${int(d.id)}`;
+    if (!w) return { ok: 0, error: 'Nie ma takiego wykładu.' };
+    return { ok: 1, id: Number(w.id), tytul: w.tytul, tresc: w.tresc, z: new Date(w.zmiana).getTime() };
+  }
+  if (op === 'delWyklad') {
+    const [w] = await sql`delete from qkolo.wyklady where id = ${int(d.id)} returning spotkanie`;
+    if (!w) return { ok: 0, error: 'Nie ma takiego wykładu.' };
+    const grupa = await meetingGroup(sql, w.spotkanie); if (grupa) await bumpV(sql, grupa);
+    return { ok: 1 };
+  }
   if (op === 'prezToken') {
     const [p] = await sql`select id, (select count(*)::int from qkolo.slajdy x where x.prezentacja = ${int(d.id)}) as n from qkolo.prezentacje where id = ${int(d.id)}`;
     if (!p) return { ok: 0, error: 'Nie ma takiej prezentacji.' };
@@ -800,11 +847,11 @@ export async function handle(req: Request, sql: Sql, _env: Env): Promise<Respons
     if (body.length > 25e6) return json({ ok: 0, error: 'Żądanie jest zbyt duże.' });
     let d: O; try { d = JSON.parse(body); } catch { return json({ ok: 0, error: 'json' }); }
     if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
-    const big = d.type === 'admin' && d.op === 'slajd';   // obraz slajdu może być większy niż zwykłe żądanie
+    const big = d.type === 'admin' && (d.op === 'slajd' || d.op === 'wyklad');   // obraz slajdu i wykład z rysunkami mogą być większe niż zwykłe żądanie
     const g = await gate(sql, req, big ? '' : body, M); if (g) return json(g);
     if (d.type === 'admin') return json(await admin(sql, d));
     if (d.type === 'lista' || d.type === 'wejdz') return json(await entry(sql, d));
-    if (['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'rozw', 'slajdy'].includes(String(d.type))) return json(await student(sql, d));
+    if (['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'rozw', 'slajdy', 'wyklad'].includes(String(d.type))) return json(await student(sql, d));
     return json({ ok: 0, error: 'unknown type' });
   } catch (err) {
     console.error(err);

@@ -1,7 +1,7 @@
 // Q Koło: test kontraktu API na lokalnym serwerze (tests/supabase/serwer_qkolo.ts).
 // Sprawdza: konta i logowanie kodem, wygaśnięcie i usunięcie po okresie przechowywania, zadania i import z tekstu,
 // sprawdzanie odpowiedzi, pytanie na tablicy (ocena dopiero po zamknięciu), wskazówki, rozwiązania odsłaniane przez
-// prowadzącego, tablicę bez imion i kluczy, slajdy jako obrazy odsłaniane stopniowo, zadania ukryte do odsłonięcia, eksport i usunięcie danych ucznia.
+// prowadzącego, tablicę bez imion i kluczy, slajdy jako obrazy odsłaniane stopniowo, wykład do czytania, zadania ukryte do odsłonięcia, eksport i usunięcie danych ucznia.
 // Użycie: node tests/supabase/qkolo_test.js http://localhost:8800
 const BASE = process.argv[2] || 'http://localhost:8800';
 const PIN = '1213';
@@ -190,6 +190,38 @@ const day = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
   ok((await fetch(BASE + '/exec?action=slajd&t=' + 'a'.repeat(48) + '&n=1')).status === 404, 'zła przepustka');
   await adm('prezSet', { id: pz.id, widoczne: 99 });
   ok((await fetch(BASE + '/exec?action=slajd&t=' + st.t + '&n=3')).status === 200, 'odsłonięcie wszystkich (najwyżej liczba slajdów)');
+  // wykład do czytania: ukryty po wgraniu, odsłaniany przez prowadzącego, treść tylko na żądanie i tylko po zmianie
+  const big = '# Wykład\n\n## Akt 1 {#akt-1}\n\n' + 'Tekst $a\\equiv b\\pmod m$. '.repeat(12000);   // ok. 350 kB, więcej niż zwykłe żądanie
+  ok((await adm('wyklad', { spotkanie: m.id, tytul: 'Wykład', tresc: '  ' })).ok === 0, 'pusty wykład odrzucony');
+  const wk = await adm('wyklad', { spotkanie: m.id, tytul: 'Wykład i zadania', tresc: big });
+  ok(wk.ok, 'wgranie dużego wykładu ' + JSON.stringify(wk).slice(0, 120));
+  ok((await adm('wyklad', { spotkanie: m.id, tytul: 'x', tresc: 'y'.repeat(4 * 1024 * 1024 + 1) })).ok === 0, 'wykład ponad 4 MB odrzucony');
+  L = await adm('load');
+  const lw = L.meetings.find((x) => x.id === m.id).wyklady;
+  ok(lw.length === 1 && lw[0].widoczny === false && lw[0].dl === big.length && !('tresc' in lw[0]), 'panel: lista wykładów bez treści ' + JSON.stringify(lw));
+  s = await post({ type: 'stan', code: A, full: 1 });
+  ok(s.meetings[0].wyklady.length === 0, 'ukryty wykład niewidoczny');
+  ok((await post({ type: 'wyklad', code: A, id: wk.id })).ok === 0, 'ukryty wykład niedostępny');
+  ok((await adm('wyklad', { id: wk.id, widoczny: true })).ok, 'odsłonięcie wykładu');
+  s = await post({ type: 'stan', code: A, full: 1 });
+  const sw = s.meetings[0].wyklady;
+  ok(sw.length === 1 && sw[0].tytul === 'Wykład i zadania' && sw[0].z > 0 && !('tresc' in sw[0]), 'uczeń widzi wykład na liście ' + JSON.stringify(sw));
+  let rw = await post({ type: 'wyklad', code: A, id: wk.id });
+  ok(rw.ok && rw.tresc === big && rw.z === sw[0].z, 'uczeń pobiera treść');
+  rw = await post({ type: 'wyklad', code: A, id: wk.id, z: sw[0].z });
+  ok(rw.ok && rw.same && !rw.tresc, 'ta sama wersja: bez treści');
+  ok((await post({ type: 'wyklad', code: D, id: wk.id })).ok === 0, 'uczeń innej grupy nie dostanie wykładu');
+  ok((await adm('wyklad', { id: wk.id, tresc: '# Nowa wersja' })).ok, 'zamiana treści');
+  rw = await post({ type: 'wyklad', code: A, id: wk.id, z: sw[0].z });
+  ok(rw.ok && rw.tresc === '# Nowa wersja' && rw.z !== sw[0].z, 'nowa wersja po zmianie');
+  ok((await adm('wykladGet', { id: wk.id })).tresc === '# Nowa wersja', 'podgląd prowadzącego');
+  const pvw = await adm('podglad', { grupa: 'SP', s: { type: 'wyklad', id: wk.id } });
+  ok(pvw.ok && pvw.tresc === '# Nowa wersja', 'widok ucznia w panelu: wykład');
+  ok((await adm('wyklad', { id: wk.id, widoczny: false })).ok && (await post({ type: 'wyklad', code: A, id: wk.id })).ok === 0, 'ponowne ukrycie');
+  ok((await adm('delWyklad', { id: wk.id })).ok && (await adm('delWyklad', { id: wk.id })).ok === 0, 'usunięcie wykładu');
+  ok((await post({ type: 'wyklad', code: A, id: 0 })).ok === 0, 'nieistniejący wykład');
+  ok((await adm('wyklad', { pin: '0000', spotkanie: m.id, tresc: 'x' })).error === 'pin', 'wykład tylko z PIN-em');
+
   // zadanie ukryte do odsłonięcia
   await adm('hide', { id: tasks[3].id, on: true });
   s = await post({ type: 'stan', code: A, full: 1 });

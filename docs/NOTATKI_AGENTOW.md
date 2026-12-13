@@ -31,3 +31,11 @@ na jakiej gałęzi i których wspólnych plików dotyka. Dopisuj wpisy na końcu
 ## 2026-12-11, wątek „Q Koło” (gałąź claude/project-thread-otkz9i)
 
 Logowanie w Q Koło: kod grupy, wybór z listy i PIN ucznia (prośba właściciela). Migracja `20261211210000_qkolo.sql` nie była jeszcze wdrożona, więc rozszerzyłem ją w miejscu (kolumny `grupy.wejscie`, `uczniowie.nr`, `pin_hash`, `pin_od`). Poza `kolo/`, `supabase/functions/qkolo` i testami nic nie zmieniam.
+
+## 2026-12-13 – Q Koło: wykład do czytania (wątek projektu kółka, commit bezpośrednio na `main`)
+
+- Nowe: migracja `20261213120000_qkolo_wyklady.sql` (tabela `qkolo.wyklady`), `kolo/narzedzia/tex2wyklad.py`,
+  `tests/e2e_kolo_wyklad.py`. Zmienione: `supabase/functions/qkolo/app.ts` (op `wyklad`, `wykladGet`, `delWyklad`,
+  typ ucznia `wyklad`, większe żądanie dla `wyklad`), `kolo/index.html` (czytnik i sekcja w panelu),
+  `tests/supabase/qkolo_test.js`, `tests/supabase/uruchom.sh` (tryb `qkolo`), `docs/Q_KOLO.md`, `CLAUDE.md` (wiersz Q Koła).
+- Wspólnych plików `_shared/*` nie ruszałem.
