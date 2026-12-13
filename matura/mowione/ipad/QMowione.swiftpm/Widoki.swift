@@ -22,6 +22,8 @@ struct Plotno: UIViewRepresentable {
 struct Kratka: View {
     var body: some View {
         Canvas { ctx, size in
+            // przy pierwszym układzie rozmiar bywa zerowy; bez tej ochrony pętle poniżej nigdy by się nie skończyły
+            guard size.width > 40, size.height > 0 else { return }
             let krok = size.width / 40
             var p = Path()
             var x: CGFloat = 0
@@ -150,7 +152,7 @@ struct Glowny: View {
         VStack(spacing: 10) {
             GeometryReader { g in
                 let h = CGFloat(s.projekt?.wysokosc ?? 1100)
-                let w = min(g.size.width, g.size.height * 1000 / h)
+                let w = max(0, min(g.size.width, g.size.height * 1000 / h))
                 ZStack {
                     Kratka()
                     Plotno(canvas: s.canvas)

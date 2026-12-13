@@ -45,7 +45,7 @@ final class Studio: ObservableObject {
     // MARK: płótno
 
     func ustawSzerokosc(_ w: CGFloat) {
-        guard !nagrywa, abs(w - szerokosc) > 0.5 else { return }
+        guard !nagrywa, w > 10, w.isFinite, abs(w - szerokosc) > 0.5 else { return }
         szerokosc = w
         ustawNarzedzie()
         odswiezKartke()
