@@ -76,6 +76,17 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .lnk{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px 0}
 @media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.host .wrap{padding:20px 12px 80px}.code{font-size:48px}table{font-size:13px}}
 .skl{color:var(--accent);font-weight:600}
+/* Lista testów i instrukcja (karta „Testy”): długie adresy łamią się, na telefonie wiersze układają się w dwóch liniach */
+.thelp{overflow-wrap:anywhere}.thelp ol{margin:6px 0 0;padding-left:22px}.thelp li{margin:6px 0}
+.thelp code{font-size:.86em;overflow-wrap:anywhere;word-break:break-word;background:var(--bg);border-radius:6px;padding:1px 5px}
+.thelp code.blk{display:block;margin:6px 0;padding:6px 8px;line-height:1.4}
+.thelp .uw{font-size:13px;color:var(--muted);margin:16px 0 0;line-height:1.45}
+.tlist{margin-top:8px;border-top:1px solid var(--border)}
+.tlist .tr{display:grid;grid-template-columns:minmax(160px,1fr) 2fr auto;gap:4px 14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--border);font-size:15px}
+.tlist .tn{font-weight:600}.tlist .tn small{font-weight:400;color:var(--muted);font-size:12px}
+.tlist .tu{font-size:13px;color:var(--muted);overflow-wrap:anywhere;word-break:break-all}
+.tlist .tp{font-size:14px;color:var(--muted);white-space:nowrap}
+@media(max-width:600px){.tlist .tr{grid-template-columns:1fr auto}.tlist .tu{grid-column:1/-1;grid-row:2}}
 body.demo .qn-bar,body.demo .qn-fab{display:none!important}
 .btn:disabled{opacity:1;background:var(--card);color:var(--muted);box-shadow:inset 0 0 0 1px var(--border)}
 .sub.tsub{margin-top:6px}
@@ -337,22 +348,22 @@ var PIN=ls("pin"),HS=null,HJS="",showP=false,showT=false,htm=null,hbusy=false;
 // Lista testów z rejestru i instrukcja zakładania skoroszytu dla nowego przedmiotu (widoczne tylko po zalogowaniu PIN-em).
 function testsHelp(){
  var rows=[["",{n:"Test domyślny (link bez ?t=)"}]].concat(Object.keys(TREG).map(function(k){return[k,TREG[k]]}));
- var li=rows.map(function(r){var k=r[0];return'<tr><td><b>'+esc(r[1].n||k)+'</b>'+(k===TK?' <span class="pp">(ten panel)</span>':'')+'</td><td class="pp">'+esc(tlink(k))+'</td><td><a class="lnk" href="'+esc(tlink(k,1))+'">panel</a></td></tr>'}).join("");
+ var li=rows.map(function(r){var k=r[0];return'<div class="tr"><span class="tn">'+esc(r[1].n||k)+(k===TK?' <small>(ten panel)</small>':'')+'</span><span class="tu">'+esc(tlink(k))+'</span><a class="tp" href="'+esc(tlink(k,1))+'">panel</a></div>'}).join("");
  var base=/\/functions\/v1\/qtest\/[a-z0-9]+$/.test(SCRIPT_URL)?SCRIPT_URL.replace(/[a-z0-9]+$/,""):"https://…supabase.co/functions/v1/qtest/";
- return '<div class="msg" style="margin-top:14px"><b>Testy</b><table style="margin-top:6px"><thead><tr><th>Test</th><th>Link dla uczestników</th><th></th></tr></thead><tbody>'+li+'</tbody></table>'+
- '<p style="margin:16px 0 6px"><b>Kolejne kolokwium z tego samego przedmiotu</b> (ten sam skoroszyt)</p><ol>'+
- '<li>Zabezpiecz wyniki: „Pobierz CSV” albo w arkuszu skopiuj kartę Wyniki (np. „Wyniki – kolokwium 1”); po nowym terminie zostanie nadpisana.</li>'+
- '<li>W karcie Pytania przy starych pytaniach wpisz NIE w kolumnie Aktywne, nowe dopisz poniżej. Zmiany trafiają do testu same w ciągu minuty.</li>'+
- '<li>W panelu wybierz „Więcej → Nowy termin”, w Sterowaniu zmień nazwę i podtytuł testu, potem w menu arkusza „Sprawdź pytania” i tutaj „Podgląd testu”.</li></ol>'+
- '<p style="margin:16px 0 6px"><b>Nowy przedmiot</b> (osobny skoroszyt, osobny link)</p><ol>'+
- '<li>Otwórz skoroszyt tego testu w Google i wybierz Plik → Utwórz kopię (np. „Q Test – Równania różniczkowe 2”). Kopia ma w sobie skrypt.</li>'+
- '<li>W kopii usuń wiersze pod nagłówkami w kartach Próby, Odpowiedzi i Wyniki (oraz Uczestnicy, jeśli grupa jest inna). W karcie Pytania wpisz nowe pytania.</li>'+
- '<li>W Sterowaniu ustaw nazwę, podtytuł, PIN (co najmniej 8 cyfr, może być inny niż tu) i paletę; pola „Test otwarty od/do” i kod dostępu zostaw puste.</li>'+
- '<li>Wymyśl skrót testu z małych liter i cyfr, np. <code>rr2</code>. W menu Q Test kopii wybierz „Połączenie z bazą” (albo „QUOZ: połącz z bazą”) i wpisz adres <code>'+esc(base)+'rr2</code>. Arkusz zapyta, czy to nowy test, a potem przeniesie go do bazy.</li>'+
- '<li>W menu Q Test: „Uzupełnij Sterowanie i listy wyboru” oraz „Kopia zapasowa: włącz co tydzień” (harmonogram kopii nie przenosi się z kopią arkusza).</li>'+
- '<li>Dopisz test do rejestru: w repozytorium plik test/testy.js, wiersz <code>rr2: { n: \'Równania różniczkowe 2\', url: \''+esc(base)+'rr2\' },</code>. Możesz też przekazać skrót i nazwę Claude\'owi.</li>'+
- '<li>Po minucie działa link dla uczestników …/quoz/test/?t=rr2, a panel …/quoz/test/?t=rr2#host. Profil wyglądu studentów działa we wszystkich testach jednakowo.</li></ol>'+
- '<p class="pp">Każdy test ma swój PIN, swoje próby i swoje wyniki, więc kilka testów może trwać jednocześnie. Arkusz pobiera wyniki z bazy co 5 minut; od razu: menu Q Test → „Pobierz wyniki teraz”.</p></div>'}
+ return '<div class="msg thelp" style="margin-top:14px"><b>Testy</b><div class="tlist" aria-label="Lista testów: nazwa, link dla uczestników, panel">'+li+'</div>'+
+ '<p style="margin:18px 0 0"><b>Kolejne kolokwium z tego samego przedmiotu</b> (ten sam skoroszyt)</p><ol>'+
+ '<li>Zachowaj wyniki: wybierz „Pobierz CSV” albo skopiuj w arkuszu kartę Wyniki (np. jako „Wyniki – kolokwium 1”), bo przy nowym terminie zostanie ona nadpisana.</li>'+
+ '<li>W karcie Pytania wpisz NIE w kolumnie Aktywne przy dotychczasowych pytaniach, a nowe dopisz poniżej. Zmiany trafiają do testu same w ciągu minuty.</li>'+
+ '<li>W panelu wybierz „Więcej → Nowy termin”, w karcie Sterowanie zmień nazwę i podtytuł testu, a potem sprawdź całość: w menu arkusza „Sprawdź pytania”, tutaj „Podgląd testu”.</li></ol>'+
+ '<p style="margin:18px 0 0"><b>Nowy przedmiot</b> (osobny skoroszyt i osobny link)</p><ol>'+
+ '<li>Otwórz skoroszyt tego testu w Google i wybierz Plik → Utwórz kopię (np. „Q Test – Równania różniczkowe 2”). Kopia zawiera skrypt.</li>'+
+ '<li>W kopii usuń wiersze pod nagłówkami w kartach Próby, Odpowiedzi i Wyniki (a także Uczestnicy, jeśli grupa jest inna). W karcie Pytania wpisz nowe pytania.</li>'+
+ '<li>W karcie Sterowanie ustaw nazwę, podtytuł, PIN (co najmniej 8 cyfr, może być inny niż tutaj) i paletę. Pola „Test otwarty od/do” i kod dostępu zostaw puste.</li>'+
+ '<li>Wymyśl skrót testu z małych liter i cyfr, np. <code>rr2</code>. W menu Q Test w kopii wybierz „Połączenie z bazą” (albo „QUOZ: połącz z bazą”) i wpisz adres <code>'+esc(base)+'rr2</code>. Arkusz zapyta, czy to nowy test, i przeniesie go do bazy.</li>'+
+ '<li>W menu Q Test wybierz „Uzupełnij Sterowanie i listy wyboru” oraz „Kopia zapasowa: włącz co tydzień” (harmonogram kopii nie przechodzi na kopię arkusza).</li>'+
+ '<li>Dopisz test do rejestru, czyli do pliku <code>test/testy.js</code> w repozytorium, taki wiersz:<code class="blk">rr2: { n: \'Równania różniczkowe 2\', url: \''+esc(base)+'rr2\' },</code>Możesz też przekazać skrót i nazwę Claude\'owi.</li>'+
+ '<li>Po minucie działa link dla uczestników <code>…/quoz/test/?t=rr2</code> i panel <code>…/quoz/test/?t=rr2#host</code>. Profil wyglądu uczestników jest wspólny dla wszystkich testów.</li></ol>'+
+ '<p class="uw">Każdy test ma własny PIN, własne próby i własne wyniki, więc kilka testów może trwać jednocześnie. Arkusz pobiera wyniki z bazy co 5 minut; aby pobrać je od razu, wybierz w menu Q Test „Pobierz wyniki teraz”.</p></div>'}
 // odświeżanie panelu co 8 s (także po zalogowaniu PIN-em, bez przeładowania strony)
 function hostPoll(){clearInterval(htm);htm=setInterval(function(){if(!document.hidden)hcmd("state")},8000)}
 function hostLogin(err){document.body.className="host";show(brand("Panel prowadzącego")+'<h1 class="big">Panel prowadzącego</h1><label class="lab" for="pn">PIN</label><input class="in" id="pn" type="password" inputmode="numeric" style="max-width:240px"><br><button class="btn" id="pg">Wejdź</button><div class="err">'+(err||"")+'</div>');
