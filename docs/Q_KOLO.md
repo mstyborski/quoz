@@ -41,6 +41,12 @@ pola Od/Do/Miejsce/Uwagi w „Dane i opis spotkania”; nowe spotkanie przejmuje
 spotkania grupy z datą, ukryte bez tematu. Przycisk pobiera plik `.ics` z przyszłymi spotkaniami do kalendarza telefonu.
 Opis spotkania zostaje bez godzin (zasada właściciela); godziny są tylko w kalendarzu.
 
+Ergonomia panelu (2026-12-14, prośba właściciela): opcje włącz/wyłącz to przełączniki-pigułki (`sw()`, `bindSw()`; włączony
+granatowy z białą kulką, stan pośredni dla „Wszystkie zadania widoczne”): widoczność spotkania (w nagłówku karty), zadań, wyników
+testów, wykładu, konto ucznia. Dodawanie (spotkanie, uczniowie, grupa) przyciskiem ＋ w prawym dolnym rogu (`fab()`), formularz
+w arkuszu od dołu (`sheet()`). Rzadsze działania przy uczniu, wykładzie i zadaniu są w menu ⋯. Kartki z kodami tylko w druku
+albo po rozwinięciu podglądu. Wybór rozwiązań (ukryte / na żądanie / dla wszystkich) zostaje przełącznikiem segmentowym.
+
 ## Adresy
 
 - `kolo/` – uczeń (logowanie kodem, spotkania, slajdy, zadania, wskazówki, „Potrzebuję pomocy”).

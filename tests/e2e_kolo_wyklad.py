@@ -128,8 +128,8 @@ with sync_playwright() as p:
     check(a.locator('#rd .wb-zad .wbg').count() == 0, 'panel: podgląd bez przycisków do zadań')
     a.locator('#rdx').click()
     expect(a.locator('#rd')).to_have_count(0)
-    a.locator('[data-wkv="%d"][data-v="1"]' % L[0]['id']).click()
-    expect(a.locator('[data-wkv="%d"][data-v="1"].on' % L[0]['id'])).to_have_count(1)
+    a.locator('[data-wkv="%d"]' % L[0]['id']).locator('xpath=..').click()
+    expect(a.locator('[data-wkv="%d"]' % L[0]['id'])).to_be_checked()
     wid = L[0]['id']
 
     # ---- uczeń na telefonie ----

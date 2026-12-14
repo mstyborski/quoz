@@ -167,6 +167,25 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:1
 .seg{display:inline-flex;border:2px solid var(--navy);border-radius:10px;overflow:hidden;flex:0 0 auto}
 .seg button{border:0;background:#fff;color:var(--navy);padding:7px 11px;font-weight:700;font-size:14px;cursor:pointer}.seg button+button{border-left:1px solid var(--line)}
 .seg button.on{background:var(--navy);color:#fff}
+.sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;-webkit-user-select:none;flex:0 0 auto;min-height:36px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .tr{position:relative;width:52px;height:30px;border-radius:999px;background:#fff;border:2px solid #AEB7C2;transition:background .15s,border-color .15s;flex:0 0 auto}
+.sw .tr::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#AEB7C2;transition:left .15s,background .15s}
+.sw input:checked+.tr{background:var(--navy);border-color:var(--navy)}
+.sw input:checked+.tr::after{left:25px;background:#fff}
+.sw input:indeterminate+.tr::after{left:14px;background:var(--navy2)}
+.sw input:focus-visible+.tr{outline:3px solid var(--navy2);outline-offset:2px}
+.sw .sl{font-weight:600;font-size:15px}.sw.sm .tr{width:44px;height:26px}.sw.sm .tr::after{width:16px;height:16px}.sw.sm input:checked+.tr::after{left:21px}.sw.sm .sl{font-size:14px}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:34px;line-height:1;box-shadow:0 6px 18px rgba(0,30,60,.35);cursor:pointer;z-index:20;display:flex;align-items:center;justify-content:center}
+.fab:active{transform:scale(.95)}
+body.panel .wrap{padding-bottom:90px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet .sin{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+@media(min-width:700px){.sheet{align-items:center}.sheet .sin{border-radius:18px}}
+.sheet .sh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.sheet .sh h2{flex:1}
+.sheet .sx{border:0;background:#EEF0F3;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
+.mt .sw{margin-left:auto}
+.stu{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.stu .x{flex:1;min-width:0}
 .ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}.ctl .f{margin:0;min-width:150px}
 details.sec{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}details.sec>summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:17px;list-style-position:inside}
 details.card.sec{border-top:0;margin-top:14px}details.sec>summary h2{display:inline;font-size:19px}
@@ -188,6 +207,7 @@ details.tq>summary{cursor:pointer;color:var(--muted);font-size:14px;margin-top:6
 .tk .tt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tk .tt .x{flex:1;min-width:140px;font-weight:700}
 .preview{border:1px dashed var(--line);border-radius:10px;padding:4px 12px;margin-top:8px;background:#FBFCFD}
+@media screen{body:not(.kodyon) .codes{display:none}}
 .codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
 .kc{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center;background:#fff;break-inside:avoid}
 .kc .c{font-weight:700;font-size:22px;letter-spacing:.12em;color:var(--navy)}
@@ -237,7 +257,7 @@ details.wbz>summary{cursor:pointer;font-family:var(--sans);font-weight:700;color
 .zoom img{width:min(1400px,190vw);max-width:none;height:auto}
 .zoom button{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;min-width:48px;min-height:48px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-size:20px}
 @media print{body.rdon #app,body.rdon .toast{display:none!important}.rd{position:static;display:block;background:#fff;color:#000}.rdt,.rdp,.rdtoc,.wbg{display:none!important}.rdb{overflow:visible}.rda{font-size:11.5pt;max-width:none;padding:0}details.wbz{display:block}details.wbz>*{display:block}.wb{break-inside:avoid}}
-@media print{.top,.tabs,.noprint{display:none!important}body{background:#fff}.card{box-shadow:none}.codes{grid-template-columns:repeat(3,1fr)}}
+@media print{.top,.tabs,.noprint,.fab{display:none!important}body{background:#fff}.card{box-shadow:none}.codes{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -889,7 +909,7 @@ function tabLive() {
     '<a class="btn sm" href="' + esc(board) + '" target="_blank" rel="noopener">Otwórz tablicę ↗</a>' + (L.tryb && L.tryb !== 'brak' ? '<button class="btn sm ghost" id="lclear">Wyczyść tablicę</button>' : '') + '</div></div>';
   h += ogPanel();
   if (!ms.length) return h + '<p class="muted" style="margin-top:14px">Grupa nie ma jeszcze spotkań. Dodaj je w zakładce „Spotkania i zadania”.</p>';
-  h += '<div class="card"><div class="row"><label class="f" style="margin:0">Spotkanie</label><select class="inp" id="lsp" style="width:auto;flex:1">' + ms.map(function (x) { return '<option value="' + x.id + '"' + (m && x.id === m.id ? ' selected' : '') + '>' + x.nr + '. ' + esc(x.temat || '') + (x.dzien ? ' (' + fmtDay(x.dzien) + ')' : '') + '</option>'; }).join('') + '</select>' +
+  h += '<div class="card"><div class="row"><label class="f" style="margin:0">Spotkanie</label><select class="inp" id="lsp" style="flex:1 1 200px;min-width:0;width:100%">' + ms.map(function (x) { return '<option value="' + x.id + '"' + (m && x.id === m.id ? ' selected' : '') + '>' + x.nr + '. ' + esc(x.temat || '') + (x.dzien ? ' (' + fmtDay(x.dzien) + ')' : '') + '</option>'; }).join('') + '</select>' +
     (L.tryb === 'praca' && L.spotkanie === m.id ? '<span class="tag red">praca własna trwa</span>' : '<button class="btn sm" id="lpraca"' + (m.tasks.length ? '' : ' disabled') + '>Rozpocznij pracę własną</button>') + '</div>';
   h += m.tasks.length ? '' : '<p class="muted">To spotkanie nie ma zadań.</p>';
   m.tasks.forEach(function (t, i) {
@@ -1007,19 +1027,40 @@ function drawProg() {
 function tabMeetings() {
   if (!P.g) return '<p class="muted">Najpierw dodaj grupę.</p>';
   var ms = gMeetings(), h = '';
-  h += '<details class="card sec"' + (ms.length ? '' : ' open') + '><summary><h2>＋ Nowe spotkanie</h2></summary><form id="mnew" class="grid2" style="align-items:end;margin-top:10px"><div><label class="f">Numer</label><input class="inp" name="nr" type="number" min="0" value="' + ((ms.length ? ms[ms.length - 1].nr : 0) + 1) + '"></div>' +
-    '<div><label class="f">Data</label><input class="inp" name="dzien" type="date"></div>' + kalFields(ms.length ? { od: ms[ms.length - 1].od, do: ms[ms.length - 1].do, miejsce: ms[ms.length - 1].miejsce, uwagi: '' } : {}, true) +
-    '<div style="grid-column:1/-1"><label class="f">Temat</label><input class="inp" name="temat" placeholder="np. Podzielność i reszty"></div>' +
-    '<div><button class="btn">Dodaj spotkanie</button></div></form></details>';
+  h += fab('Nowe spotkanie');
+  if (!ms.length) h += '<div class="card"><p class="muted" style="margin:0">Grupa nie ma jeszcze spotkań. Dodaj pierwsze przyciskiem ＋ w prawym dolnym rogu.</p></div>';
   ms.slice().reverse().forEach(function (m) {
     var on = !!P.open[m.id];
     h += '<div class="card"><div class="mt" data-mo="' + m.id + '"><span class="nr">' + m.nr + '</span><div style="flex:1"><b>' + esc(m.temat || 'Spotkanie ' + m.nr) + '</b><div class="small muted">' + (m.dzien ? fmtDay(m.dzien) + (m.od ? ', ' + m.od + (m.do ? '–' + m.do : '') : '') + ' · ' : '') + (m.uwagi ? '⚠ ' : '') + pl(m.tasks.length, 'zadanie', 'zadania', 'zadań') + ' · prezentacje: ' + m.slides.length + '</div></div>' +
-      '<span class="tag' + (m.otwarte ? ' ok' : '') + '">' + (m.otwarte ? 'odsłonięte' : 'ukryte') + '</span><span>' + (on ? '▴' : '▾') + '</span></div>';
+      sw('data-mvis', m.id, m.otwarte, '', { title: 'Spotkanie widoczne dla uczniów' }) + '<span>' + (on ? '▴' : '▾') + '</span></div>';
     if (on) h += meetingBody(m);
     h += '</div>';
   });
   return h;
 }
+// Przełącznik w kształcie pigułki (włączony: granatowy z białą kulką). mixed = stan pośredni (część włączona).
+function sw(attr, id, on, label, o) {
+  o = o || {};
+  return '<label class="sw' + (o.sm ? ' sm' : '') + '"' + (o.title ? ' title="' + esc(o.title) + '"' : '') + '><input type="checkbox" role="switch" ' + attr + '="' + id + '"' + (on ? ' checked' : '') + (o.mixed ? ' data-mixed="1"' : '') + '><span class="tr"></span>' + (label ? '<span class="sl">' + label + '</span>' : '') + '</label>';
+}
+function bindSw(attr, fn) {
+  document.querySelectorAll('[' + attr + ']').forEach(function (i) {
+    if (i.dataset.mixed) i.indeterminate = true;
+    i.closest('label').onclick = function (e) { e.stopPropagation(); };
+    i.onchange = function () { fn(i, i.checked); };
+  });
+}
+// Arkusz od dołu ekranu (na telefonie) z formularzem dodawania; otwiera go przycisk ＋.
+function sheet(title, html, bind) {
+  var o = document.createElement('div'); o.className = 'sheet'; o.id = 'sheet';
+  o.innerHTML = '<div class="sin" role="dialog" aria-modal="true"><div class="sh"><h2>' + title + '</h2><button class="sx" type="button" aria-label="Zamknij">✕</button></div>' + html + '</div>';
+  var close = function () { o.remove(); document.removeEventListener('keydown', esc1); }, esc1 = function (e) { if (e.key === 'Escape') close(); };
+  o.onclick = function (e) { if (e.target === o) close(); }; o.querySelector('.sx').onclick = close;
+  document.addEventListener('keydown', esc1); document.body.appendChild(o);
+  var f = o.querySelector('input,textarea'); if (f && matchMedia('(pointer:fine)').matches) setTimeout(function () { f.focus(); }, 50);   // na telefonie bez otwierania klawiatury
+  bind(o, close);
+}
+function fab(label) { return '<button class="fab noprint" id="fab" type="button" aria-label="' + label + '" title="' + label + '">＋</button>'; }
 function seg(attr, id, cur, opts) {   // przełącznik segmentowy: zaznaczony jest bieżący stan
   return '<div class="seg" role="group">' + opts.map(function (o) { return '<button type="button" class="' + (o[0] === cur ? 'on' : '') + '" aria-pressed="' + (o[0] === cur) + '" ' + attr + '="' + id + '" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
 }
@@ -1028,7 +1069,7 @@ function testsSec(m) {
   var h = '<details class="sec"' + (ts.length || P.tmiss ? ' open' : '') + '><summary>Wyniki testów <span class="small muted">(' + ts.length + ')</span></summary>';
   ts.forEach(function (t) {
     h += '<div class="li" style="flex-wrap:wrap"><div class="x" style="flex:1 1 100%"><b>' + esc(t.nazwa) + '</b><div class="small muted">' + pl(t.ile, 'uczeń', 'uczniów', 'uczniów') + ' · średnio ' + f(t.sr) + ' / ' + f(t.maks) + ' pkt</div></div>' +
-      seg('data-tshow', t.id, t.widoczne ? '1' : '0', [['0', '🙈 Ukryte'], ['1', '👁 Widoczne']]) + '<button class="btn sm ghost" data-trows="' + t.id + '">Karty uczniów</button><button class="btn sm ghost danger" data-tdelx="' + t.id + '" aria-label="Usuń wyniki">🗑</button></div>';
+      '<div class="row" style="gap:6px;flex:1 1 100%">' + sw('data-tshow', t.id, t.widoczne, 'Widoczne dla uczniów', { sm: 1 }) + '<button class="btn sm ghost" data-trows="' + t.id + '">Karty uczniów</button><button class="btn sm ghost danger" data-tdelx="' + t.id + '" aria-label="Usuń wyniki">🗑</button></div></div>';
   });
   if (P.tmiss && P.tmiss.sp === m.id) {
     var us = P.d.students.filter(function (s) { return s.group === P.g; });
@@ -1070,7 +1111,7 @@ function bindTests() {
   document.querySelectorAll('[data-tmapok]').forEach(function (b) {
     b.onclick = function () { var m = {}; document.querySelectorAll('[data-tmap]').forEach(function (s) { if (s.value) m[s.dataset.tmap] = s.value; }); var o = Object.assign({}, P.tlast.o, { przypisz: m }); run(P.tlast.sp, o); };
   });
-  document.querySelectorAll('[data-tshow]').forEach(function (b) { b.onclick = function () { if (b.classList.contains('on')) return; act(adm('testShow', { id: +b.dataset.tshow, on: b.dataset.v === '1' }), b.dataset.v === '1' ? 'Uczniowie widzą swoje wyniki.' : 'Wyniki ukryte.'); }; });
+  bindSw('data-tshow', function (i, on) { act(adm('testShow', { id: +i.dataset.tshow, on: on }), on ? 'Uczniowie widzą swoje wyniki.' : 'Wyniki ukryte.'); });
   document.querySelectorAll('[data-trows]').forEach(function (b) {
     b.onclick = function () {
       adm('testRows', { id: +b.dataset.trows }).then(function (r) {
@@ -1095,7 +1136,7 @@ function meetingBody(m) {
   var ts = m.tasks, wr = ts.filter(function (t) { return t.rozwiazanie; });
   var vis = !ts.length ? '' : ts.every(function (t) { return t.ukryte; }) ? '1' : ts.every(function (t) { return !t.ukryte; }) ? '0' : '';
   var rv = function (t) { return t.rozw ? '1' : t.rz ? 'z' : '0'; }, rall = wr.length && wr.every(function (t) { return rv(t) === rv(wr[0]); }) ? rv(wr[0]) : '';
-  var h = '<div class="ctl"><span class="f">Spotkanie dla uczniów</span>' + seg('data-mvis', m.id, m.otwarte ? '1' : '0', [['0', '🙈 Ukryte'], ['1', '👁 Widoczne']]) + '</div>';
+  var h = '<p class="small muted" style="margin:6px 0 0">' + (m.otwarte ? '👁 Uczniowie widzą to spotkanie.' : '🙈 Spotkanie ukryte przed uczniami. Przełącznik obok tytułu je odsłania.') + '</p>';
   h += '<details class="sec"><summary>Dane i opis spotkania</summary><form data-mf="' + m.id + '" class="grid2" style="margin-top:10px;align-items:end"><div><label class="f">Numer</label><input class="inp" name="nr" type="number" value="' + m.nr + '"></div><div><label class="f">Data</label><input class="inp" name="dzien" type="date" value="' + esc(m.dzien) + '"></div>' + kalFields(m) +
     '<div style="grid-column:1/-1"><label class="f">Temat</label><input class="inp" name="temat" value="' + esc(m.temat) + '"></div><div style="grid-column:1/-1"><label class="f">Opis dla uczniów (markdown, LaTeX; każda linia osobno)</label><textarea class="inp" name="opis" style="min-height:120px">' + esc(m.opis) + '</textarea></div>' +
     '<div class="row" style="grid-column:1/-1"><button class="btn sm">Zapisz spotkanie</button><span style="flex:1"></span><button class="btn sm ghost danger" type="button" data-mdel="' + m.id + '">Usuń spotkanie</button></div></form></details>';
@@ -1104,21 +1145,21 @@ function meetingBody(m) {
   h += '<details class="sec"' + (wk.length ? ' open' : '') + '><summary>Wykład do czytania <span class="small muted">(' + wk.length + ')</span></summary><p class="small muted" style="margin:4px 0">Plik .md z narzędzia <code>kolo/narzedzia/tex2wyklad.py</code> (rozdział z LaTeX-a: wykład i zadania, bez uwag dla prowadzącego). Uczeń czyta go w aplikacji: spis treści, odsyłacze, wielkość liter, druk. Nowy wykład jest ukryty.</p>';
   wk.forEach(function (w) {
     h += '<div class="li" style="flex-wrap:wrap"><span class="nr" style="width:28px;height:28px;font-size:14px">📖</span><div class="x"><a href="#" data-wkp="' + w.id + '">' + esc(w.tytul) + '</a><div class="small muted">' + kb(w.dl) + ' · zmiana ' + esc(w.zmiana) + '</div></div>' +
-      '<div class="row" style="gap:6px">' + seg('data-wkv', w.id, w.widoczny ? '1' : '0', [['0', '🙈 Ukryty'], ['1', '👁 Widoczny']]) +
-      '<label class="btn sm ghost" style="cursor:pointer">Zamień plik<input type="file" accept=".md,.txt,text/plain,text/markdown" data-wkr="' + w.id + '" hidden></label>' +
-      '<button class="btn sm ghost" data-wkn="' + w.id + '">Nazwa</button><button class="btn sm ghost danger" data-wkd="' + w.id + '">Usuń</button></div></div>';
+      '<div class="row" style="gap:6px;flex:1 1 100%">' + sw('data-wkv', w.id, w.widoczny, 'Widoczny dla uczniów', { sm: 1 }) +
+      '<details class="more"><summary aria-label="Więcej">⋯</summary><div class="menu"><label class="btn sm ghost" style="cursor:pointer">📄 Zamień plik<input type="file" accept=".md,.txt,text/plain,text/markdown" data-wkr="' + w.id + '" hidden></label>' +
+      '<button class="btn sm ghost" data-wkn="' + w.id + '">✏️ Nazwa</button><button class="btn sm ghost danger" data-wkd="' + w.id + '">🗑 Usuń</button></div></details></div></div>';
   });
   h += '<div class="row" style="margin-top:8px"><input type="file" accept=".md,.txt,text/plain,text/markdown" data-wkup="' + m.id + '"></div></details>';
   h += '<details class="sec"' + (m.slides.length ? ' open' : '') + '><summary>Slajdy i pliki PDF <span class="small muted">(' + m.slides.length + ')</span></summary><p class="small muted" style="margin:4px 0">Wgraj dowolny PDF: slajdy, test wejścia, egzamin wstępny, rozwiązania. Przeglądarka zamieni każdą stronę na obraz. Uczniowie widzą tylko odsłonięte strony, bez pliku do pobrania.</p>';
   m.slides.forEach(function (f) { h += slideRow(f); });
   h += '<div class="row" style="margin-top:8px"><input type="file" accept="application/pdf,.pdf" data-up="' + m.id + '"><span class="small muted" id="upst-' + m.id + '"></span></div></details>';
   h += '<details class="sec" open><summary>Zadania <span class="small muted">(' + ts.length + ')</span></summary>';
-  if (ts.length) h += '<div class="ctl"><span class="f">Wszystkie zadania</span>' + seg('data-hideall', m.id, vis, [['1', '🙈 Ukryte'], ['0', '👁 Widoczne']]) + (vis ? '' : '<span class="small muted">część widoczna</span>') + '</div>';
+  if (ts.length) h += '<div class="ctl">' + sw('data-hideall', m.id, vis === '0', 'Wszystkie zadania widoczne', { mixed: !vis }) + (vis ? '' : '<span class="small muted">część widoczna</span>') + '</div>';
   if (wr.length) h += '<div class="ctl"><span class="f">Wszystkie rozwiązania</span>' + seg('data-revall', m.id, rall, [['0', 'Ukryte'], ['z', 'Na żądanie'], ['1', 'Dla wszystkich']]) + (rall ? '' : '<span class="small muted">różne</span>') + '</div>';
   ts.forEach(function (t, i) {
     if (P.edit === t.id) { h += taskForm(t, m); return; }
     h += '<div class="tk tk2' + (t.ukryte ? ' off' : '') + '"><div class="tt"><span class="lv">' + LV[t.poziom] + '</span><span class="x">' + (i + 1) + '. ' + esc(t.tytul || 'Zadanie') + ' <span class="small muted">' + ({ otwarte: 'otwarte', liczba: 'odp. ' + esc(t.klucz), wybor: 'ABCD, odp. ' + esc(t.klucz) }[t.typ]) + (t.wskazowki.length ? ' · 💡' + t.wskazowki.length : '') + '</span></span></div>' +
-      '<div class="row tkc"><button type="button" class="chip ' + (t.ukryte ? 'hid' : 'vis') + '" data-hide="' + t.id + '" data-on="' + (t.ukryte ? 0 : 1) + '" title="Dotknij, żeby zmienić">' + (t.ukryte ? '🙈 ukryte' : '👁 widoczne') + '</button>' +
+      '<div class="row tkc">' + sw('data-hide', t.id, !t.ukryte, 'Widoczne', { sm: 1, title: 'Zadanie widoczne dla uczniów' }) +
       (t.rozwiazanie ? revSel(t) : '<span class="small muted">bez rozwiązania</span>') +
       '<details class="more"><summary aria-label="Więcej">⋯</summary><div class="menu"><button class="btn sm ghost" data-ed="' + t.id + '">✏️ Edytuj</button><button class="btn sm ghost" data-mv="' + t.id + '" data-dir="-1">↑ Wyżej</button><button class="btn sm ghost" data-mv="' + t.id + '" data-dir="1">↓ Niżej</button><button class="btn sm ghost danger" data-tdel="' + t.id + '">🗑 Usuń</button></div></details></div>' +
       '<details class="tq"><summary>Treść</summary><div class="tex" style="font-size:16px">' + md(t.tresc) + '</div></details></div>';
@@ -1144,9 +1185,22 @@ function taskForm(t, m) {
     '<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn sm ghost" type="button" data-tcancel>Anuluj</button><button class="btn sm">Zapisz zadanie</button></div>' +
     '<input type="hidden" data-init data-typ="' + esc(t.typ) + '" data-poziom="' + t.poziom + '"></form>';
 }
+function newMeeting() {
+  var ms = gMeetings(), last = ms[ms.length - 1];
+  sheet('Nowe spotkanie grupy ' + esc(P.g), '<form id="mnew" class="grid2" style="align-items:end"><div><label class="f">Numer</label><input class="inp" name="nr" type="number" min="0" value="' + ((last ? last.nr : 0) + 1) + '"></div>' +
+    '<div><label class="f">Data</label><input class="inp" name="dzien" type="date"></div>' + kalFields(last ? { od: last.od, do: last.do, miejsce: last.miejsce } : {}, true) +
+    '<div style="grid-column:1/-1"><label class="f">Temat</label><input class="inp" name="temat" placeholder="np. Podzielność i reszty"></div>' +
+    '<p class="small muted" style="grid-column:1/-1;margin:0">Nowe spotkanie jest ukryte przed uczniami, dopóki go nie odsłonisz.</p>' +
+    '<div style="grid-column:1/-1"><button class="btn">Dodaj spotkanie</button></div></form>', function (o, close) {
+    o.querySelector('#mnew').onsubmit = function (e) {
+      e.preventDefault(); var f = e.target;
+      act(adm('meeting', { grupa: P.g, nr: +f.nr.value, dzien: f.dzien.value, temat: f.temat.value, od: f.od.value, do: f.do.value, miejsce: f.miejsce.value }), 'Spotkanie dodane.').then(function (r) { if (r.ok) { close(); P.open[r.id] = true; panelRender(); } });
+    };
+  });
+}
 function bindMeetings() {
   if (!P.g) return;
-  $('mnew').onsubmit = function (e) { e.preventDefault(); var f = e.target; act(adm('meeting', { grupa: P.g, nr: +f.nr.value, dzien: f.dzien.value, temat: f.temat.value, od: f.od.value, do: f.do.value, miejsce: f.miejsce.value }), 'Spotkanie dodane.').then(function (r) { if (r.ok) { P.open[r.id] = true; panelRender(); } }); };
+  $('fab').onclick = newMeeting;
   document.querySelectorAll('[data-mo]').forEach(function (e) { e.onclick = function () { var id = +e.dataset.mo; P.open[id] = !P.open[id]; panelRender(); }; });
   document.querySelectorAll('[data-mf]').forEach(function (f) { f.onsubmit = function (e) { e.preventDefault(); act(adm('meeting', { id: +f.dataset.mf, nr: +f.nr.value, dzien: f.dzien.value, temat: f.temat.value, opis: f.opis.value, od: f.od.value, do: f.do.value, miejsce: f.miejsce.value, uwagi: f.uwagi.value, otwarte: (gMeetings().filter(function (x) { return x.id === +f.dataset.mf; })[0] || {}).otwarte }), 'Zapisane.'); }; });
   document.querySelectorAll('[data-mdel]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć spotkanie?', tekst: 'Znikną jego zadania, materiały i odpowiedzi uczniów do tych zadań.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delMeeting', { id: +b.dataset.mdel }), 'Spotkanie usunięte.'); }); }; });
@@ -1158,17 +1212,14 @@ function bindMeetings() {
         .then(function (v) { if (v === null) { inp.value = ''; return; } uploadPdf(f, +inp.dataset.up, $('upst-' + inp.dataset.up), v.trim()); });
     };
   });
-  document.querySelectorAll('[data-hide]').forEach(function (b) { b.onclick = function () { act(adm('hide', { id: +b.dataset.hide, on: b.dataset.on === '1' }), b.dataset.on === '1' ? 'Zadanie ukryte.' : 'Zadanie odsłonięte.'); }; });
-  document.querySelectorAll('[data-hideall]').forEach(function (b) { b.onclick = function () { if (b.classList.contains('on')) return; act(adm('hide', { spotkanie: +b.dataset.hideall, on: b.dataset.v === '1' }), b.dataset.v === '1' ? 'Zadania ukryte.' : 'Zadania widoczne dla uczniów.'); }; });
+  bindSw('data-hide', function (i, on) { act(adm('hide', { id: +i.dataset.hide, on: !on }), on ? 'Zadanie odsłonięte.' : 'Zadanie ukryte.'); });
+  bindSw('data-hideall', function (i, on) { act(adm('hide', { spotkanie: +i.dataset.hideall, on: !on }), on ? 'Zadania widoczne dla uczniów.' : 'Zadania ukryte.'); });
   document.querySelectorAll('[data-revall]').forEach(function (b) { b.onclick = function () { if (b.classList.contains('on')) return; act(adm('reveal', { spotkanie: +b.dataset.revall, on: revOn(b.dataset.v) }), REVT[b.dataset.v]); }; });
   bindTests();
   bindWyklady();
-  document.querySelectorAll('[data-mvis]').forEach(function (b) {
-    b.onclick = function () {
-      if (b.classList.contains('on')) return;
-      var m = gMeetings().filter(function (x) { return x.id === +b.dataset.mvis; })[0];
-      act(adm('meeting', { id: m.id, nr: m.nr, dzien: m.dzien, temat: m.temat, opis: m.opis, otwarte: b.dataset.v === '1' }), b.dataset.v === '1' ? 'Spotkanie widoczne dla uczniów.' : 'Spotkanie ukryte.');
-    };
+  bindSw('data-mvis', function (i, on) {
+    var m = gMeetings().filter(function (x) { return x.id === +i.dataset.mvis; })[0];
+    act(adm('meeting', { id: m.id, nr: m.nr, dzien: m.dzien, temat: m.temat, opis: m.opis, otwarte: on }), on ? 'Spotkanie widoczne dla uczniów.' : 'Spotkanie ukryte.');
   });
   bindRevSel();
   document.querySelectorAll('[data-mv]').forEach(function (b) { b.onclick = function () { act(adm('moveTask', { id: +b.dataset.mv, dir: +b.dataset.dir })); }; });
@@ -1204,7 +1255,7 @@ function bindMeetings() {
 function wkTitle(t) { var m = String(t).match(/^#\s+(.+)$/m); return m ? m[1].trim() : ''; }
 function bindWyklady() {
   document.querySelectorAll('[data-wkp]').forEach(function (e) { e.onclick = function (ev) { ev.preventDefault(); wkOpen(+e.dataset.wkp, true); }; });
-  document.querySelectorAll('[data-wkv]').forEach(function (b) { b.onclick = function () { if (b.classList.contains('on')) return; act(adm('wyklad', { id: +b.dataset.wkv, widoczny: b.dataset.v === '1' }), b.dataset.v === '1' ? 'Uczniowie widzą wykład (w otwartym spotkaniu).' : 'Wykład ukryty.'); }; });
+  bindSw('data-wkv', function (i, on) { act(adm('wyklad', { id: +i.dataset.wkv, widoczny: on }), on ? 'Uczniowie widzą wykład (w otwartym spotkaniu).' : 'Wykład ukryty.'); });
   document.querySelectorAll('[data-wkd]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć wykład?', tekst: 'Uczniowie przestaną go widzieć. Plik źródłowy zostaje u Ciebie.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delWyklad', { id: +b.dataset.wkd }), 'Wykład usunięty.'); }); }; });
   document.querySelectorAll('[data-wkn]').forEach(function (b) {
     b.onclick = function () {
@@ -1286,32 +1337,43 @@ function toB64(c) {
 function tabStudents() {
   if (!P.g) return '<p class="muted">Najpierw dodaj grupę.</p>';
   var us = P.d.students.filter(function (s) { return s.group === P.g; }), g = P.d.groups.filter(function (x) { return x.id === P.g; })[0], h = '';
-  h += '<div class="card noprint"><h2>Dodaj uczniów do grupy ' + esc(P.g) + '</h2><p class="small muted">Jedna osoba w wierszu: imię i nazwisko albo pseudonim. Imię widzi tylko prowadzący i sam uczeń. Konta wygasają ' + (g.wygasa ? fmtDay(g.wygasa) : 'w dniu ustawionym dla grupy (zakładka „Grupy i ustawienia”)') + '; dane usuwamy ' + P.d.przechowywanie + ' dni później.</p>' +
-    '<form id="sadd"><textarea class="inp" name="names" style="font-family:var(--sans);font-size:16px" placeholder="Ala Kowalska&#10;Bartek Nowak"></textarea><button class="btn" style="margin-top:8px">Dodaj i nadaj kody</button></form></div>';
+  h += fab('Dodaj uczniów');
   var npin = us.filter(function (s) { return s.pin; }).length;
-  h += '<div class="card noprint"><h2>Wejście do grupy ' + esc(P.g) + '</h2><p class="small muted">Uczeń wybiera grupę, wpisuje kod grupy, wybiera siebie z listy (imię i inicjał nazwiska) i przy pierwszym wejściu ustawia własny PIN. Kod grupy podawaj tylko na sali; zmień go, gdy wyjdzie poza grupę. PIN ustawiło: ' + npin + ' z ' + us.length + '.</p>' +
+  var wej = '<div class="card noprint"><h2>Wejście do grupy ' + esc(P.g) + '</h2><p class="small muted">Uczeń wybiera grupę, wpisuje kod grupy, wybiera siebie z listy (imię i inicjał nazwiska) i przy pierwszym wejściu ustawia własny PIN. Kod grupy podawaj tylko na sali; zmień go, gdy wyjdzie poza grupę. PIN ustawiło: ' + npin + ' z ' + us.length + '.</p>' +
     '<div class="row"><div class="tag" style="font-size:26px;letter-spacing:3px;padding:6px 14px">' + esc(fmtCode(g.wejscie)) + '</div><button class="btn sm ghost" id="wshow">Pokaż na ekranie</button><button class="btn sm ghost" id="wnew">Nowy kod grupy</button></div></div>';
   h += '<div class="card"><div class="row noprint"><h2 style="flex:1">Uczniowie (' + us.length + ')</h2><button class="btn sm ghost" id="sprint">Drukuj kartki z kodami</button></div>';
-  if (!us.length) h += '<p class="muted">Brak uczniów.</p>';
+  if (!us.length) h += '<p class="muted">Brak uczniów. Dodaj ich przyciskiem ＋ w prawym dolnym rogu.</p>';
   us.forEach(function (s) {
-    h += '<div class="li noprint"><div class="x"><b>' + esc(s.name) + '</b> <span class="tag">' + esc(s.code) + '</span>' + (s.on ? '' : ' <span class="tag bad">wyłączony</span>') + (s.pin ? ' <span class="tag">PIN od ' + esc(s.pin) + '</span>' : ' <span class="tag bad">bez PIN-u</span>') +
-      '<div class="small muted">ostatnio: ' + esc(s.last || '–') + ' · konto do ' + esc(s.koniec ? fmtDay(s.koniec) : 'bez daty') + (s.wygasa ? ' (własna data)' : '') + '</div></div>' +
-      '<button class="btn sm ghost" data-sed="' + esc(s.code) + '">Zmień</button><button class="btn sm ghost" data-son="' + esc(s.code) + '" data-v="' + (s.on ? 0 : 1) + '">' + (s.on ? 'Wyłącz' : 'Włącz') + '</button>' +
-      (s.pin ? '<button class="btn sm ghost" data-spin="' + esc(s.code) + '">Zeruj PIN</button>' : '') + '<button class="btn sm ghost" data-sexp="' + esc(s.code) + '">Eksport</button><button class="btn sm ghost" data-sdel="' + esc(s.code) + '">Usuń</button></div>';
+    h += '<div class="stu noprint"><div class="x"><b>' + esc(s.name) + '</b><div style="margin-top:3px"><span class="tag">' + esc(s.code) + '</span>' + (s.pin ? ' <span class="tag">PIN od ' + esc(s.pin) + '</span>' : ' <span class="tag bad">bez PIN-u</span>') + '</div>' +
+      '<div class="small muted">ostatnio: ' + esc(s.last || '–') + ' · ' + (s.koniec ? 'konto do ' + fmtDay(s.koniec) : 'konto bez daty końca') + (s.wygasa ? ' (własna data)' : '') + '</div></div>' +
+      sw('data-son', esc(s.code), s.on, '', { title: s.on ? 'Konto aktywne (wyłącz, żeby zablokować wejście)' : 'Konto wyłączone' }) +
+      '<details class="more"><summary aria-label="Więcej">⋯</summary><div class="menu"><button class="btn sm ghost" data-sed="' + esc(s.code) + '">✏️ Zmień</button>' +
+      (s.pin ? '<button class="btn sm ghost" data-spin="' + esc(s.code) + '">🔑 Zeruj PIN</button>' : '') + '<button class="btn sm ghost" data-sexp="' + esc(s.code) + '">⬇️ Eksport danych</button><button class="btn sm ghost danger" data-sdel="' + esc(s.code) + '">🗑 Usuń</button></div></details></div>';
   });
+  h += '<p class="small muted noprint" style="margin:8px 0 0">Przełącznik przy uczniu: konto aktywne albo wyłączone.</p>';
+  h += '<details class="sec noprint" id="kdet" style="margin-top:10px"><summary>Kartki z kodami (podgląd)</summary></details>';
   h += '<div class="codes" id="kcodes">' + us.filter(function (s) { return s.on; }).map(function (s) { return '<div class="kc"><div class="qrk" data-qr="' + esc(s.code) + '"></div><div><div>' + esc(s.name) + '</div><div class="c">' + esc(s.code) + '</div><div class="small muted">' + esc(PAGE.replace(/^https?:\/\//, '')) + '</div></div></div>'; }).join('') + '</div>';
-  return h + '</div>';
+  return h + '</div>' + wej;
+}
+function addStudents() {
+  var g = P.d.groups.filter(function (x) { return x.id === P.g; })[0];
+  sheet('Dodaj uczniów do grupy ' + esc(P.g), '<p class="small muted" style="margin-top:0">Jedna osoba w wierszu: imię i nazwisko albo pseudonim. Imię widzi tylko prowadzący i sam uczeń. Konta wygasają ' + (g.wygasa ? fmtDay(g.wygasa) : 'w dniu ustawionym dla grupy (zakładka „Grupy i ustawienia”)') + '; dane usuwamy ' + P.d.przechowywanie + ' dni później.</p>' +
+    '<form id="sadd"><textarea class="inp" name="names" style="font-family:var(--sans);font-size:16px;min-height:140px" placeholder="Ala Kowalska&#10;Bartek Nowak"></textarea><button class="btn" style="margin-top:8px">Dodaj i nadaj kody</button></form>', function (o, close) {
+    o.querySelector('#sadd').onsubmit = function (e) {
+      e.preventDefault();
+      var names = e.target.names.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+      if (!names.length) return toast('Wpisz co najmniej jedno imię.', 1);
+      act(adm('addStudents', { grupa: P.g, names: names }), 'Dodano uczniów: ' + names.length + '.').then(function (r) { if (r.ok) close(); });
+    };
+  });
 }
 function bindStudents() {
   if (!P.g) return;
   document.querySelectorAll('[data-qr]').forEach(function (e) { qr(e, PAGE, 72); });
-  $('sadd').onsubmit = function (e) {
-    e.preventDefault();
-    var names = e.target.names.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
-    if (!names.length) return toast('Wpisz co najmniej jedno imię.', 1);
-    act(adm('addStudents', { grupa: P.g, names: names }), 'Dodano uczniów: ' + names.length + '.');
-  };
+  $('fab').onclick = addStudents;
+  if (!P.d.students.some(function (s) { return s.group === P.g; })) setTimeout(addStudents, 0);
   $('sprint').onclick = function () { window.print(); };
+  $('kdet').ontoggle = function () { document.body.classList.toggle('kodyon', this.open); };
   var g = P.d.groups.filter(function (x) { return x.id === P.g; })[0];
   $('wnew').onclick = function () { QOkno.pytaj({ tytul: 'Nowy kod grupy?', tekst: 'Dotychczasowy kod przestanie działać. Uczniowie, którzy są już zalogowani, pozostaną zalogowani.', ok: 'Zmień kod' }).then(function (y) { if (y) act(adm('group', { id: g.id, nazwa: g.nazwa, wygasa: g.wygasa, wejscie: 'nowy' }), 'Nowy kod grupy gotowy.'); }); };
   $('wshow').onclick = function () {
@@ -1333,7 +1395,7 @@ function bindStudents() {
       });
     };
   });
-  document.querySelectorAll('[data-son]').forEach(function (b) { b.onclick = function () { act(adm('setStudent', { code: b.dataset.son, on: b.dataset.v === '1' })); }; });
+  bindSw('data-son', function (i, on) { act(adm('setStudent', { code: i.dataset.son, on: on }), on ? 'Konto włączone.' : 'Konto wyłączone: uczeń nie wejdzie do aplikacji.'); });
   document.querySelectorAll('[data-sexp]').forEach(function (b) {
     b.onclick = function () { adm('exportStudent', { code: b.dataset.sexp }).then(function (r) { if (!r.ok) return toast(r.error, 1); var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(r.data, null, 2)], { type: 'application/json' })); a.download = 'q-kolo-' + r.data.kod + '.json'; a.click(); }); };
   });
@@ -1347,13 +1409,19 @@ function tabSettings() {
     h += '<form class="grid2" data-gf="' + esc(g.id) + '" style="align-items:end;border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><div><label class="f">Grupa ' + esc(g.id) + ' – nazwa</label><input class="inp" name="nazwa" value="' + esc(g.nazwa) + '"></div>' +
       '<div class="row" style="align-items:end"><div style="flex:1"><label class="f">Koniec programu</label><input class="inp" type="date" name="wygasa" value="' + esc(g.wygasa || '') + '"></div><button class="btn sm">Zapisz</button><button class="btn sm ghost" type="button" data-gdel="' + esc(g.id) + '">Usuń</button></div></form>';
   });
-  h += '<form id="gnew" class="grid2" style="align-items:end;border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><div><label class="f">Nowa grupa – skrót</label><input class="inp" name="id" placeholder="SP" maxlength="8"></div>' +
-    '<div><label class="f">Nazwa</label><input class="inp" name="nazwa" placeholder="Szkoła podstawowa (klasy 7–8)"></div><div><label class="f">Koniec programu</label><input class="inp" type="date" name="wygasa"></div><div><button class="btn sm">Dodaj grupę</button></div></form></div>';
+  h += (P.d.groups.length ? '' : '<p class="muted">Nie ma jeszcze grup. Dodaj pierwszą przyciskiem ＋.</p>') + '</div>' + fab('Nowa grupa');
   h += '<div class="card"><h2>Przechowywanie danych</h2><form id="sset" class="row" style="margin-top:8px"><label>Dane ucznia usuwamy po <input class="inp" name="d" type="number" min="0" max="730" value="' + P.d.przechowywanie + '" style="width:90px;display:inline-block"> dniach od wygaśnięcia konta.</label><button class="btn sm">Zapisz</button></form></div>';
   return h;
 }
+function newGroup() {
+  sheet('Nowa grupa', '<form id="gnew" class="grid2" style="align-items:end"><div><label class="f">Skrót</label><input class="inp" name="id" placeholder="SP" maxlength="8"></div>' +
+    '<div><label class="f">Nazwa</label><input class="inp" name="nazwa" placeholder="Szkoła podstawowa (klasy 7–8)"></div><div><label class="f">Koniec programu</label><input class="inp" type="date" name="wygasa"></div><div><button class="btn">Dodaj grupę</button></div></form>', function (o, close) {
+    o.querySelector('#gnew').onsubmit = function (e) { e.preventDefault(); var f = e.target; act(adm('group', { id: f.id.value, nazwa: f.nazwa.value, wygasa: f.wygasa.value, poz: P.d.groups.length }), 'Grupa dodana.').then(function (r) { if (r.ok) close(); }); };
+  });
+}
 function bindSettings() {
-  $('gnew').onsubmit = function (e) { e.preventDefault(); var f = e.target; act(adm('group', { id: f.id.value, nazwa: f.nazwa.value, wygasa: f.wygasa.value, poz: P.d.groups.length }), 'Grupa dodana.'); };
+  $('fab').onclick = newGroup;
+  if (!P.d.groups.length) setTimeout(newGroup, 0);
   document.querySelectorAll('[data-gf]').forEach(function (f) { f.onsubmit = function (e) { e.preventDefault(); act(adm('group', { id: f.dataset.gf, nazwa: f.nazwa.value, wygasa: f.wygasa.value }), 'Zapisane.'); }; });
   document.querySelectorAll('[data-gdel]').forEach(function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć grupę ' + b.dataset.gdel + '?', tekst: 'Usuniemy też jej spotkania, zadania i materiały. Grupa musi być bez uczniów.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) act(adm('delGroup', { id: b.dataset.gdel }), 'Grupa usunięta.'); }); }; });
   $('sset').onsubmit = function (e) { e.preventDefault(); act(adm('settings', { przechowywanie: +e.target.d.value }), 'Zapisane.'); };
