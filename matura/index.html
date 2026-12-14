@@ -331,6 +331,7 @@ body.calm .drawer .pane,body.calm .drawer .scrim{animation:none}
 .chip.sm{padding:3px 9px;margin:0;font-size:.8em}
 @media (max-width:700px){.ulr{grid-template-columns:minmax(0,1fr);gap:3px}.ul3{justify-content:flex-start}}
 .tlink .tlm{font-size:.85em;color:var(--mut)}
+.cpy2{display:inline-flex;gap:6px}.shrv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 0 2px}.shrv a.cpy{text-decoration:none}.shrv[hidden]{display:none}
 @media (max-width:600px){.tlink{grid-template-columns:minmax(0,1fr) auto}.tlink :is(code,.tlm){grid-column:1/-1;grid-row:2}}
 .tpick{display:inline-flex;align-items:center;gap:2px}
 .pomL{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;font-size:.92em}
@@ -1703,16 +1704,28 @@ function vLista(){S=null;setTheme(adminTheme());nav();if(!ROSTER){M.innerHTML='<
  nn.onkeydown=e=>{if(e.key==='Enter')ab.click()};
  document.getElementById('dsv').onclick=()=>adm({op:'defaults',lesson:document.getElementById('dl').value,poolN:document.getElementById('dn').value}).then(d=>{if(d.ok){Object.assign(R,d);vLista()}});
  document.getElementById('out').onclick=adminOut}
-// okno z kodem i linkiem logowania ucznia (po dodaniu i z listy); kopiowanie jak w linkach do tematów
-function credBox(u,fresh){const link=location.href.split('#')[0].split('?')[0]+'?k='+String(u.code).replace(/[^A-Z0-9]/gi,''),
-  msg=`Link do Q Matury: ${link}\nTwój kod: ${u.code}\nLink sam wpisze kod, wystarczy nacisnąć „Zaczynam”. Kod wpisujesz tylko raz na każdym urządzeniu.`;
- const el=document.createElement('div');el.className='modal';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Kod i link logowania');document.body.appendChild(el);
+// okno z danymi logowania (uczeń: kod i link; nauczyciel: login, PIN i link); kopiowanie jak w linkach do tematów, „Prześlij” przez menu udostępniania systemu
+function loginBox(o){const el=document.createElement('div');el.className='modal';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',o.title);document.body.appendChild(el);
  const close=()=>{el.remove();document.removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc_);el.onclick=e=>{if(e.target===el)close()};
- const row=(lbl,shown,val,al)=>`<div class="tlink"><span class="tl1">${lbl}</span><code title="${esc(val)}">${esc(shown)}</code><button class="cpy" data-cpy="${esc(val)}" aria-label="${al}">${CPY}</button></div>`;
- el.innerHTML=`<div class="box" style="max-width:520px"><h2 style="margin-top:0">${fresh?'Dodano ucznia':'Kod i link logowania'}</h2><p class="mut" style="margin-top:0"><b>${esc(u.name||'')}</b>${u.level?' · '+esc(u.level):''}${fresh?'. Wyślij uczniowi link albo kod. Oba prowadzą do tego samego konta.':'. Kod i link możesz wysłać ponownie w każdej chwili.'}</p>
-  <div class="tlink kod"><span class="tl1">Kod ucznia</span><code>${esc(u.code)}</code><button class="cpy" data-cpy="${esc(u.code)}" aria-label="Kopiuj kod">${CPY}</button></div>${row('Link logowania',link,link,'Kopiuj link')}<div class="tlink"><span class="tl1">Wiadomość do wysłania</span><span class="tlm">link, kod i krótka instrukcja</span><button class="cpy" data-cpy="${esc(msg)}" aria-label="Kopiuj wiadomość">${CPY}</button></div>
+ const row=r=>`<div class="tlink${r.big?' kod':''}"><span class="tl1">${r.l}</span><code title="${esc(r.v)}">${esc(r.s||r.v)}</code><button class="cpy" data-cpy="${esc(r.v)}" aria-label="${r.a}">${CPY}</button></div>`;
+ el.innerHTML=`<div class="box" style="max-width:520px"><h2 style="margin-top:0">${o.title}</h2><p class="mut" style="margin-top:0">${o.intro}</p>
+  ${o.rows.map(row).join('')}<div class="tlink"><span class="tl1">Wiadomość do wysłania</span><span class="tlm">${o.what}</span><span class="cpy2"><button class="cpy" data-cpy="${esc(o.msg)}" aria-label="Kopiuj wiadomość">${CPY}</button><button class="cpy shr" data-shr aria-label="Prześlij wiadomość">${SHR} Prześlij</button></span></div>
+  <div class="shrv" data-shrv hidden><span class="mut">Prześlij przez:</span><a class="cpy" href="mailto:${encodeURIComponent(o.email||'')}?subject=${encodeURIComponent(o.subject)}&body=${encodeURIComponent(o.msg)}">E-mail</a><a class="cpy" href="https://wa.me/?text=${encodeURIComponent(o.msg)}" target="_blank" rel="noopener">WhatsApp</a><a class="cpy" href="sms:?&body=${encodeURIComponent(o.msg)}">SMS</a></div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-x>Gotowe</button></div></div>`;
+ el.querySelector('[data-shr]').onclick=()=>{const alt=()=>{const v=el.querySelector('[data-shrv]');v.hidden=!v.hidden};
+  if(navigator.share)navigator.share({title:o.subject,text:o.msg}).catch(e=>{if(e&&e.name!=='AbortError')alt()});else alt()};
  el.querySelector('[data-x]').onclick=close;el.querySelector('[data-x]').focus()}
+function credBox(u,fresh){const link=location.href.split('#')[0].split('?')[0]+'?k='+String(u.code).replace(/[^A-Z0-9]/gi,'');
+ loginBox({title:fresh?'Dodano ucznia':'Kod i link logowania',subject:'Q Matura – link i kod',email:u.email,what:'link, kod i krótka instrukcja',
+  intro:`<b>${esc(u.name||'')}</b>${u.level?' · '+esc(u.level):''}${fresh?'. Wyślij uczniowi link albo kod. Oba prowadzą do tego samego konta.':'. Kod i link możesz wysłać ponownie w każdej chwili.'}`,
+  rows:[{l:'Kod ucznia',v:u.code,a:'Kopiuj kod',big:1},{l:'Link logowania',v:link,a:'Kopiuj link'}],
+  msg:`Link do Q Matury: ${link}\nTwój kod: ${u.code}\nLink sam wpisze kod, wystarczy nacisnąć „Zaczynam”. Kod wpisujesz tylko raz na każdym urządzeniu.`})}
+// dane logowania nauczyciela po założeniu konta albo nadaniu nowego PIN-u; PIN serwer zwraca tylko raz
+function teacherBox(t,fresh){const link=location.href.split('#')[0].split('?')[0]+'#admin';
+ loginBox({title:fresh?'Założono konto nauczyciela':'Nowy PIN nauczyciela',subject:'Q Matura – konto nauczyciela',email:t.email,what:'link, login, PIN i krótka instrukcja',
+  intro:`${t.name?`<b>${esc(t.name)}</b>. `:''}PIN jest widoczny tylko teraz. Przekaż go nauczycielowi razem z loginem.`,
+  rows:[{l:'Login',v:t.login,a:'Kopiuj login',big:1},{l:'PIN',v:String(t.pin),a:'Kopiuj PIN',big:1},{l:'Strona logowania',v:link,a:'Kopiuj link'}],
+  msg:`Panel nauczyciela w Q Maturze: ${link}\nLogin: ${t.login}\nPIN: ${t.pin}\nNa stronie wpisz login i PIN. Po pierwszym logowaniu urządzenie zapamięta dane.`})}
 // eksport danych ucznia (plik JSON) i usunięcie ucznia z potwierdzeniem kodem; uprawnienia sprawdza serwer
 function bindDane(){const code=S.code,ck=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
  document.getElementById('exp').onclick=()=>Promise.all([adm({op:'student',code}),adm({op:'accounts',code})]).then(([d,ac])=>{if(!d.ok)return;const su=(ROSTER.students||[]).find(u=>u.code===code)||{};
@@ -1734,6 +1747,7 @@ function openStudent(code){setTheme(adminTheme());M.innerHTML='<div class="card"
 function adminLogin(msg){ADMIN=null;ME=null;setTheme(adminTheme());document.getElementById('nav').innerHTML='';const tbx=document.getElementById('tabbar');if(tbx)tbx.innerHTML='';document.body.classList.remove('hasTabs');const inp='width:100%;box-sizing:border-box;padding:10px;border-radius:9px;border:1.5px solid var(--line);font:inherit;margin:6px 0';
  M.innerHTML=`<div class="card" style="max-width:380px;margin:40px auto"><h2>Q Matura · prowadzący</h2>${msg?`<div class="fb r">${msg}</div>`:''}<input id="lg" value="${ALOGIN}" autocapitalize="none" autocomplete="username" placeholder="Login (właściciel: zostaw puste)" style="${inp}"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" style="${inp}"><button class="btn" id="go" style="margin-top:6px">Wejdź</button><p class="mut">Login i PIN dostajesz od właściciela Q Matura.</p><p class="mut" style="text-align:right;margin:0"><a href="./" id="tost">← Strona ucznia</a></p></div>`;
  const f=()=>{ADMIN=document.getElementById('pin').value.trim();ALOGIN=document.getElementById('lg').value.trim().toLowerCase();adm({op:'load'}).then(d=>{if(d.ok){ls('pin',ADMIN);ls('login',ALOGIN);ROSTER=d;go('pulpit')}})};document.getElementById('go').onclick=f;document.getElementById('pin').onkeydown=e=>{if(e.key==='Enter')f()}}
+const SHR='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 const CPY='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 // przycisk kopiowania (jak w blokach kodu): kopiuje data-cpy i na chwilę pokazuje ✓
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cpy]');if(!b)return;e.preventDefault();const t=b.dataset.cpy,ok=()=>{b.classList.add('done');b.innerHTML='✓ skopiowano';setTimeout(()=>{b.classList.remove('done');b.innerHTML=CPY},1600)};
@@ -1872,12 +1886,12 @@ function vTeachers(){S=null;nav();if(!ROSTER)return go('lista');const T=ROSTER.t
  let h=`<div class="card"><h2>Nauczyciele</h2><p class="mut">Każdy nauczyciel loguje się na stronie z dopiskiem <code>#admin</code> swoim loginem i PIN-em i widzi tylko swoich uczniów. Ty widzisz wszystkich i statystyki zbiorcze.</p><p class="mut">Limit uczniów określa, ilu uczniów może mieć nauczyciel. Po jego wykorzystaniu nauczyciel nie doda kolejnego ucznia. Puste pole oznacza brak limitu. Obniżenie limitu nie usuwa żadnego ucznia.</p>`;
  h+=T.length?`<div style="overflow-x:auto"><table style="width:100%;font-size:.92em"><tr><th>Nauczyciel</th><th>Login</th><th>Uczniowie / limit</th><th>Ostatnie logowanie</th><th>Konto</th><th></th></tr>${T.map(t=>`<tr><td>${esc(t.name)}</td><td><code>${esc(t.login)}</code></td><td style="white-space:nowrap">${(ROSTER.students||[]).filter(u=>u.teacher===t.login).length} / <input type="number" min="1" max="10000" step="1" inputmode="numeric" data-lim="${esc(t.login)}" value="${t.limit||''}" placeholder="brak" aria-label="Limit uczniów: ${esc(t.name)}" style="width:5.2em;padding:6px;border-radius:8px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--ink)"></td><td>${esc(t.last||'–')}</td><td><button class="chip ${t.on?'on':''}" data-ton="${esc(t.login)}">${t.on?'aktywne':'wyłączone'}</button></td><td><button class="chip" data-pin="${esc(t.login)}">Nowy PIN</button></td></tr>`).join('')}</table></div>`:'<p class="mut">Nie ma jeszcze kont nauczycieli.</p>';
  h+=`</div><div class="card"><h2>Załóż konto nauczyciela</h2><div class="row"><input id="tn" placeholder="Imię i nazwisko" style="${inp};flex:1;min-width:180px"><input id="te" placeholder="E-mail (opcjonalnie)" style="${inp};flex:1;min-width:160px"><button class="btn" id="tadd">Załóż konto</button></div><div id="tres"></div></div>`;
- M.innerHTML=h;const link=location.href.split('#')[0].split('?')[0]+'#admin';
- const show=d=>{document.getElementById('tres').innerHTML=`<div class="fb g">Login: <b>${esc(d.login)}</b> · PIN: <b>${d.pin}</b><br>Strona: <code>${link}</code><br><span class="mut">PIN pokazuję tylko teraz – przekaż go nauczycielowi.</span></div>`};
- document.getElementById('tadd').onclick=()=>adm({op:'addTeacher',name:document.getElementById('tn').value,email:document.getElementById('te').value}).then(d=>{if(d.ok){ROSTER.teachers=d.teachers;vTeachers();show(d)}});
+ M.innerHTML=h;
+ 
+ document.getElementById('tadd').onclick=()=>{const name=document.getElementById('tn').value,email=document.getElementById('te').value;adm({op:'addTeacher',name,email}).then(d=>{if(d.ok){ROSTER.teachers=d.teachers;vTeachers();teacherBox({name:name.trim(),email:email.trim(),login:d.login,pin:d.pin},true)}})};
  M.querySelectorAll('[data-ton]').forEach(b=>b.onclick=()=>{const t=T.find(x=>x.login===b.dataset.ton);adm({op:'setTeacher',tlogin:t.login,on:!t.on}).then(d=>{if(d.ok){ROSTER.teachers=d.teachers;vTeachers()}})});
  M.querySelectorAll('[data-lim]').forEach(x=>x.onchange=()=>adm({op:'setTeacher',tlogin:x.dataset.lim,limit:x.value.trim()}).then(d=>{if(d.ok)ROSTER.teachers=d.teachers;vTeachers()}));
- M.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>adm({op:'setTeacher',tlogin:b.dataset.pin,newPin:1}).then(d=>{if(d.ok){ROSTER.teachers=d.teachers;vTeachers();show({login:b.dataset.pin,pin:d.pin})}}))}
+ M.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>adm({op:'setTeacher',tlogin:b.dataset.pin,newPin:1}).then(d=>{if(d.ok){ROSTER.teachers=d.teachers;vTeachers();const t=T.find(x=>x.login===b.dataset.pin)||{};teacherBox({name:t.name,email:t.email,login:b.dataset.pin,pin:d.pin})}}))}
 // ---------- statystyki zbiorcze (właściciel) ----------
 function bars(rows,opt={}){// rows: [{l, v:[..], tip}] – słupki poziome, skumulowane
  const max=Math.max(1,...rows.map(r=>r.v.reduce((a,b)=>a+b,0))),W=opt.w||520,bh=18,gap=8,lw=opt.lw||150,H=rows.length*(bh+gap)+10;const pal=opt.pal||['var(--acc)','var(--lv2)','var(--lv3)','var(--lv4)','var(--lv1)','var(--warn)'];
