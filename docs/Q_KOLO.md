@@ -47,6 +47,14 @@ testów, wykładu, konto ucznia. Dodawanie (spotkanie, uczniowie, grupa) przycis
 w arkuszu od dołu (`sheet()`). Rzadsze działania przy uczniu, wykładzie i zadaniu są w menu ⋯. Kartki z kodami tylko w druku
 albo po rozwinięciu podglądu. Wybór rozwiązań (ukryte / na żądanie / dla wszystkich) zostaje przełącznikiem segmentowym.
 
+Frekwencja i ruch (2026-12-14, prośba właściciela), zakładka panelu 📊. Ruch: anonimowy licznik wejść `qkolo.ruch` (grupa, dzień,
+godzina; wejście = typ `login`, czyli otwarcie aplikacji, także powrót po ≥ 15 min; podgląd prowadzącego się nie liczy), wykres
+na dzień i według pory dnia (op `ruch`). Obecność (op `obecnosc`, `obecnoscSet`, `frekwencja`): uczeń jest obecny, gdy w czasie
+spotkania (godziny ± 30 min, bez godzin cały dzień) miał otwartą aplikację (`qkolo.aktywnosc`: kod, dzień, godzina; zapis najwyżej
+raz na godzinę), działał przy zadaniu (`zdarzenia`) albo ma wynik testu spotkania; ręczna poprawka (`qkolo.obecnosc`) ma
+pierwszeństwo. Lista obecności z drukiem i CSV. Aktywność i poprawki znikają z kontem ucznia, są w eksporcie danych; ruch
+i aktywność serwer usuwa po 400 dniach.
+
 ## Adresy
 
 - `kolo/` – uczeń (logowanie kodem, spotkania, slajdy, zadania, wskazówki, „Potrzebuję pomocy”).

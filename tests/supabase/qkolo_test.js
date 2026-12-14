@@ -296,6 +296,31 @@ const day = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
   ok((await adm('delOgloszenie', { id: osp.id })).ok && (await adm('load')).ogloszenia.length === 2, 'usunięcie ogłoszenia');
   ok((await adm('delOgloszenie', { id: osp.id })).ok === 0, 'ponowne usunięcie');
 
+  // ruch (anonimowo) i obecność z danych aplikacji
+  const T0 = (await adm('load')).today;
+  let R = await adm('ruch', { grupa: 'SP' });
+  const wej = R.rows.reduce((a, r) => a + r.n, 0);
+  ok(R.ok && wej >= 1 && R.rows.every((r) => !('kod' in r) && !('imie' in r)), 'ruch: wejścia bez danych uczniów ' + JSON.stringify(R.rows));
+  await adm('podglad', { grupa: 'SP', s: { type: 'login' } });
+  await post({ type: 'login', code: A });
+  R = await adm('ruch', { grupa: 'SP' });
+  ok(R.rows.reduce((a, r) => a + r.n, 0) === wej + 1, 'ruch: podgląd prowadzącego się nie liczy');
+  const mo = await adm('meeting', { grupa: 'SP', nr: 9, dzien: T0, temat: 'Dziś' });
+  let O = await adm('obecnosc', { spotkanie: mo.id });
+  const oA = O.rows.find((x) => x.code === A);
+  ok(O.ok && oA.obecny && oA.auto && oA.wej && oA.reczne === null, 'obecność z aplikacji ' + JSON.stringify(oA));
+  ok((await adm('obecnoscSet', { spotkanie: mo.id, code: A, obecny: false })).ok, 'poprawka ręczna');
+  O = await adm('obecnosc', { spotkanie: mo.id });
+  ok(O.rows.find((x) => x.code === A).obecny === false && O.rows.find((x) => x.code === A).reczne === false, 'poprawka ma pierwszeństwo');
+  let F = await adm('frekwencja', { grupa: 'SP' });
+  const fo = F.meetings.find((x) => x.id === mo.id);
+  ok(F.ok && fo && fo.wszyscy === O.rows.length && fo.obecni === O.rows.filter((x) => x.obecny).length, 'frekwencja ' + JSON.stringify(F.meetings));
+  await adm('obecnoscSet', { spotkanie: mo.id, code: A, obecny: null });
+  ok((await adm('obecnosc', { spotkanie: mo.id })).rows.find((x) => x.code === A).obecny === true, 'przywrócenie z aplikacji');
+  ok((await adm('obecnoscSet', { spotkanie: mo.id, code: 'XXX-999', obecny: true })).ok === 0, 'obecność: obcy kod');
+  ok((await adm('ruch', { grupa: 'SP', pin: '0000' })).error === 'pin', 'ruch tylko z PIN-em');
+  await adm('delMeeting', { id: mo.id });
+
   // eksport, wygaśnięcie i usunięcie
   const ex = await adm('exportStudent', { code: B });
   ok(ex.ok && ex.data.imie === 'Bartek Nowak' && ex.data.zdarzenia.length >= 5, 'eksport danych ucznia');

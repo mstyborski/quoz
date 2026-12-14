@@ -20,6 +20,48 @@ export const ckey = (s: unknown) => String(s ?? '').toUpperCase().replace(/[^A-Z
 const num = (v: unknown, d = 0) => { const x = Number(v); return isFinite(x) ? x : d; };
 const int = (v: unknown) => { const x = Math.round(Number(v)); return isFinite(x) ? x : 0; };
 const timeOr = (v: unknown) => { const m = /^(\d{1,2}):(\d{2})/.exec(String(v ?? '')); return m && +m[1] < 24 && +m[2] < 60 ? m[1].padStart(2, '0') + ':' + m[2] : null; };
+const HOUR = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Warsaw', hour: '2-digit', hourCycle: 'h23' });
+const hourNow = () => int(HOUR.format(new Date()));
+const toMin = (t: string) => { const [h, m] = String(t || '').split(':').map(Number); return h * 60 + (m || 0); };
+// godzina z otwartą aplikacją: zapis najwyżej raz na godzinę na ucznia (pamięć instancji), tylko do listy obecności
+const aktSeen = new Map<string, string>();
+async function aktywny(sql: Sql, kod: string) {
+  const k = today() + '|' + hourNow(); if (aktSeen.get(kod) === k) return;
+  aktSeen.set(kod, k); if (aktSeen.size > 5000) aktSeen.clear();
+  await sql`insert into qkolo.aktywnosc (kod, dzien, godz) values (${kod}, ${today()}, ${hourNow()}) on conflict do nothing`;
+}
+// anonimowy licznik wejść: tylko grupa, dzień i godzina
+async function wejscie(sql: Sql, grupa: string) {
+  await sql`insert into qkolo.ruch (grupa, dzien, godz, wejscia) values (${grupa}, ${today()}, ${hourNow()}, 1)
+    on conflict (grupa, dzien, godz) do update set wejscia = qkolo.ruch.wejscia + 1`;
+}
+// Obecność na spotkaniu z danych aplikacji: odpowiedź lub inne działanie przy zadaniu w czasie spotkania, aplikacja otwarta
+// w godzinach spotkania albo wynik testu tego spotkania. Bez godzin liczy się cały dzień spotkania. Ręczna poprawka ma pierwszeństwo.
+async function obecnosc(sql: Sql, s: O): Promise<O[]> {
+  const us = await sql`select kod, imie from qkolo.uczniowie where grupa = ${s.grupa} order by imie, kod`;
+  if (!us.length) return [];
+  const kody = us.map((u: O) => u.kod);
+  const od = s.od ? Math.max(0, toMin(s.od) - 30) : 0, dd = s.do ? Math.min(24 * 60, toMin(s.do) + 30) : 24 * 60;
+  const ev = s.dzien ? await sql`select kod, count(*)::int as n from qkolo.zdarzenia
+    where kod in ${sql(kody)} and (przyjeto at time zone 'Europe/Warsaw')::date = ${s.dzien}::date
+      and extract(hour from przyjeto at time zone 'Europe/Warsaw') * 60 + extract(minute from przyjeto at time zone 'Europe/Warsaw') between ${od} and ${dd}
+    group by kod` : [];
+  const ak = s.dzien ? await sql`select kod, count(*)::int as n from qkolo.aktywnosc
+    where kod in ${sql(kody)} and dzien = ${s.dzien}::date and godz * 60 + 59 >= ${od} and godz * 60 <= ${dd} group by kod` : [];
+  const te = await sql`select w.kod from qkolo.wyniki w join qkolo.testy t on t.id = w.test where t.spotkanie = ${s.id}`;
+  const re = await sql`select kod, obecny from qkolo.obecnosc where spotkanie = ${s.id}`;
+  const f = (rs: O[], k: string) => rs.find((r: O) => r.kod === k);
+  return us.map((u: O) => {
+    const zad = (f(ev, u.kod) || { n: 0 }).n, wej = !!f(ak, u.kod), test = !!f(te, u.kod), r = f(re, u.kod);
+    const auto = zad > 0 || wej || test;
+    return { code: u.kod, name: u.imie, zad, wej, test, auto, reczne: r ? r.obecny : null, obecny: r ? r.obecny : auto };
+  });
+}
+async function meetingRow(sql: Sql, id: unknown): Promise<O | null> {
+  const [s] = await sql`select id, grupa, nr, temat, dzien::text as dzien, to_char(godz_od, 'HH24:MI') as od, to_char(godz_do, 'HH24:MI') as "do"
+    from qkolo.spotkania where id = ${int(id)}`;
+  return s || null;
+}
 const dateOr = (v: unknown) => /^\d{4}-\d{2}-\d{2}$/.test(String(v ?? '')) ? String(v) : null;
 const text = (s: unknown, n: number) => String(s ?? '').replace(/\r\n?/g, '\n').slice(0, n);
 function rnd(n: number) { return crypto.getRandomValues(new Uint32Array(1))[0] % n; }
@@ -114,6 +156,8 @@ export async function cleanup(sql: Sql, force = false): Promise<number> {
     where u.grupa = g.id and coalesce(u.wygasa, g.wygasa) is not null and coalesce(u.wygasa, g.wygasa) + ${days}::int < ${today()}::date returning u.kod`;
   await sql`delete from qkolo.odnosniki where do_kiedy < now()`;
   await sql`delete from qkolo.ogloszenia where wygasa is not null and wygasa + 30 < ${today()}::date`;
+  await sql`delete from qkolo.ruch where dzien + 400 < ${today()}::date`;
+  await sql`delete from qkolo.aktywnosc where dzien + 400 < ${today()}::date`;
   if (del.length) await log(sql, M, 'system', 'usunięcie po okresie przechowywania', String(del.length));
   return del.length;
 }
@@ -277,10 +321,12 @@ async function student(sql: Sql, d: O, pv?: O): Promise<O> {
   const t = String(d.type);
   if (t === 'login') {
     await sql`update qkolo.uczniowie set ostatnio = now() where kod = ${u.kod}`;
+    if (!pv) { await wejscie(sql, u.grupa); await aktywny(sql, u.kod); }
     cleanup(sql).catch(() => {});
     return await studentView(sql, u);
   }
   if (t === 'stan') {
+    if (!pv) await aktywny(sql, u.kod);
     if (d.v !== undefined) { const { wersja } = await live(sql, u.grupa); if (int(d.v) === wersja && !d.full) return { ok: 1, same: 1, v: wersja }; }
     return await studentView(sql, u);
   }
@@ -574,10 +620,13 @@ async function admin(sql: Sql, d: O): Promise<O> {
     if (!u) return { ok: 0, error: 'Nie ma takiego ucznia.' };
     const ev = await sql`select e.przyjeto, e.rodzaj, e.dane, z.tytul from qkolo.zdarzenia e join qkolo.zadania z on z.id = e.zadanie where e.kod = ${u.kod} order by e.id`;
     const wt = await sql`select t.nazwa, w.pkt, t.maks, w.poz from qkolo.wyniki w join qkolo.testy t on t.id = w.test where w.kod = ${u.kod}`;
+    const ak = await sql`select dzien::text as dzien, godz from qkolo.aktywnosc where kod = ${u.kod} order by dzien, godz`;
+    const ob = await sql`select s.nr, o.obecny from qkolo.obecnosc o join qkolo.spotkania s on s.id = o.spotkanie where o.kod = ${u.kod} order by s.nr`;
     await log(sql, M, '', 'eksport danych ucznia', u.kod);
     return { ok: 1, data: { kod: u.kod, imie: u.imie, grupa: u.grupa, wygasa: u.koniec || '', utworzono: stamp(u.utworzono), ostatnio: stamp(u.ostatnio),
       zdarzenia: ev.map((x: O) => ({ kiedy: stamp(x.przyjeto), rodzaj: x.rodzaj, zadanie: x.tytul, dane: x.dane })),
-      wyniki: wt.map((x: O) => ({ test: x.nazwa, pkt: Number(x.pkt), maks: Number(x.maks), pozycje: x.poz })) } };
+      wyniki: wt.map((x: O) => ({ test: x.nazwa, pkt: Number(x.pkt), maks: Number(x.maks), pozycje: x.poz })),
+      aktywnosc: ak.map((x: O) => ({ dzien: x.dzien, godzina: x.godz })), obecnosc: ob.map((x: O) => ({ spotkanie: x.nr, obecny: x.obecny })) } };
   }
 
   // spotkania i zadania
@@ -741,6 +790,34 @@ async function admin(sql: Sql, d: O): Promise<O> {
   }
 
   // zestawienie do ewaluacji: uczeń × spotkanie (liczby zadań według sposobu rozwiązania); eksport CSV robi przeglądarka
+  if (op === 'ruch') {   // anonimowy ruch: wejścia na dzień i godzinę, bez uczniów
+    const dni = Math.min(400, Math.max(1, int(d.dni) || 28));
+    const rs = await sql`select grupa, dzien::text as dzien, godz, wejscia from qkolo.ruch
+      where dzien > ${today()}::date - ${dni}::int ${d.grupa ? sql`and grupa = ${String(d.grupa)}` : sql``} order by dzien, godz`;
+    return { ok: 1, today: today(), dni, rows: rs.map((r: O) => ({ grupa: r.grupa, dzien: r.dzien, godz: r.godz, n: r.wejscia })) };
+  }
+  if (op === 'obecnosc') {
+    const s = await meetingRow(sql, d.spotkanie); if (!s) return { ok: 0, error: 'Nie ma takiego spotkania.' };
+    const rows = await obecnosc(sql, s);
+    await log(sql, M, '', 'lista obecności', s.grupa + ' ' + s.nr);
+    return { ok: 1, spotkanie: { id: Number(s.id), nr: s.nr, temat: s.temat, dzien: s.dzien || '', od: s.od || '', do: s.do || '' }, rows };
+  }
+  if (op === 'obecnoscSet') {
+    const s = await meetingRow(sql, d.spotkanie); if (!s) return { ok: 0, error: 'Nie ma takiego spotkania.' };
+    const [u] = await sql`select kod from qkolo.uczniowie where kod = ${String(d.code)} and grupa = ${s.grupa}`; if (!u) return { ok: 0, error: 'Nie ma takiego ucznia w grupie.' };
+    if (d.obecny === null || d.obecny === undefined) await sql`delete from qkolo.obecnosc where spotkanie = ${s.id} and kod = ${u.kod}`;
+    else await sql`insert into qkolo.obecnosc (spotkanie, kod, obecny) values (${s.id}, ${u.kod}, ${!!d.obecny}) on conflict (spotkanie, kod) do update set obecny = excluded.obecny`;
+    return { ok: 1 };
+  }
+  if (op === 'frekwencja') {   // obecni na kolejnych spotkaniach grupy (do dziś)
+    const sp = await sql`select id from qkolo.spotkania where grupa = ${String(d.grupa)} and dzien is not null and dzien <= ${today()}::date order by dzien, nr`;
+    const out: O[] = [];
+    for (const x of sp) {
+      const s = (await meetingRow(sql, x.id))!; const rows = await obecnosc(sql, s);
+      out.push({ id: Number(s.id), nr: s.nr, temat: s.temat, dzien: s.dzien, obecni: rows.filter((r: O) => r.obecny).length, wszyscy: rows.length });
+    }
+    return { ok: 1, meetings: out };
+  }
   if (op === 'zestawienie') {
     const [g] = await sql`select id from qkolo.grupy where id = ${String(d.grupa)}`; if (!g) return { ok: 0, error: 'Wybierz grupę.' };
     const sp = await sql`select id, nr, temat, coalesce(dzien::text, '') as dzien from qkolo.spotkania where grupa = ${g.id} order by nr, id`;

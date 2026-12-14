@@ -186,6 +186,11 @@ body.panel .wrap{padding-bottom:90px}
 .sheet .sx{border:0;background:#EEF0F3;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
 .mt .sw{margin-left:auto}
 .stu{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.stu .x{flex:1;min-width:0}
+.chart{width:100%;height:auto;display:block;margin-top:8px}.chart text{font:12px var(--sans);fill:var(--muted)}.chart .v{fill:var(--text);font-weight:700}
+.chart .b{fill:var(--navy)}.chart .b.lo{fill:#8FA6BF}.chart .ax{stroke:var(--line);stroke-width:1}
+.hero{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.hero b{font-size:40px;color:var(--navy);line-height:1}
+.ob{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.ob .x{flex:1;min-width:0}
+@media print{body.drob .card:not(.obk),body.drob .foot{display:none!important}body.drob .obk .noprint,body.drob .obk .sw .tr{display:none!important}}
 .ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}.ctl .f{margin:0;min-width:150px}
 details.sec{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}details.sec>summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:17px;list-style-position:inside}
 details.card.sec{border-top:0;margin-top:14px}details.sec>summary h2{display:inline;font-size:19px}
@@ -439,7 +444,13 @@ function stuPoll() {
     });
   }, 3500);
 }
-document.addEventListener('visibilitychange', function () { if (!document.hidden && U.d && location.hash.indexOf('#') < 0) stuPoll(); });
+// powrót do aplikacji po co najmniej 15 minutach liczy się jako nowe wejście (anonimowy licznik ruchu)
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) { U.hidAt = Date.now(); return; }
+  if (!U.d || location.hash.indexOf('#') >= 0 || U.pv) return;
+  if (U.hidAt && Date.now() - U.hidAt > 15 * 60000 && U.code) { U.hidAt = 0; post({ type: 'login', code: U.code }).then(function (r) { if (r.ok && !activeTyping()) { U.d = r; stuRender(); } }); }
+  stuPoll();
+});
 function liveKey(d) { return d ? d.live.tryb + '|' + d.live.zadanie + '|' + d.live.spotkanie : ''; }
 function activeTyping() { var a = document.activeElement; return a && a.id && a.id.indexOf('ans-') === 0 && a.value; }
 function refresh() { return post({ type: 'stan', code: U.code, full: 1 }).then(function (r) { if (r.ok) { U.d = r; stuRender(); } }); }
@@ -886,16 +897,16 @@ function panelRender() {
   var d = P.d, h = '<div class="top"><div class="in">' + LOGO + '<div class="nm">Q Koło · panel<small>Kółko olimpijskie z matematyki</small></div><div class="sp"></div>' +
     '<select id="pg" class="inp" style="width:auto;padding:7px 10px;font-size:15px;background:#fff;color:var(--text)">' + d.groups.map(function (g) { return '<option value="' + esc(g.id) + '"' + (g.id === P.g ? ' selected' : '') + '>' + esc(g.id) + (g.nazwa ? ' – ' + esc(g.nazwa) : '') + '</option>'; }).join('') + '</select>' +
     '<button id="pvw" type="button" title="Widok ucznia" aria-label="Widok ucznia"><span class="ti" aria-hidden="true">👁</span><span class="tl">Widok ucznia</span></button><button id="plo" type="button" title="Wyloguj" aria-label="Wyloguj"><span class="ti" aria-hidden="true">⏻</span><span class="tl">Wyloguj</span></button></div></div><div class="wrap">';
-  h += '<div class="tabs">' + [['live', 'Na żywo', '▶️'], ['sp', 'Spotkania i zadania', '📚'], ['ucz', 'Uczniowie', '👥'], ['ust', 'Grupy i ustawienia', '⚙️']].map(function (t) { return '<button class="tab' + (P.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '" title="' + t[1] + '" aria-label="' + t[1] + '"><span class="ti" aria-hidden="true">' + t[2] + '</span><span class="tl">' + t[1] + '</span></button>'; }).join('') + '</div>';
+  h += '<div class="tabs">' + [['live', 'Na żywo', '▶️'], ['sp', 'Spotkania i zadania', '📚'], ['ucz', 'Uczniowie', '👥'], ['fr', 'Frekwencja i ruch', '📊'], ['ust', 'Grupy i ustawienia', '⚙️']].map(function (t) { return '<button class="tab' + (P.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '" title="' + t[1] + '" aria-label="' + t[1] + '"><span class="ti" aria-hidden="true">' + t[2] + '</span><span class="tl">' + t[1] + '</span></button>'; }).join('') + '</div>';
   if (!d.groups.length && P.tab !== 'ust') { P.tab = 'ust'; }
-  h += '<div id="pbody">' + ({ live: tabLive, sp: tabMeetings, ucz: tabStudents, ust: tabSettings }[P.tab])() + '</div>';
+  h += '<div id="pbody">' + ({ live: tabLive, sp: tabMeetings, ucz: tabStudents, fr: tabFrek, ust: tabSettings }[P.tab])() + '</div>';
   h += '<p class="foot">© 2026 QUOZ · MSt</p></div>';
   $('app').innerHTML = h;
   if ($('pg')) $('pg').onchange = function () { P.g = this.value; store('qk_g', P.g); P.prog = null; panelRender(); };
   $('plo').onclick = function () { store('qk_pin', null); P.pin = ''; panelLogin(); };
   $('pvw').onclick = function () { location.hash = '#podglad/' + P.g; };
   document.querySelectorAll('[data-tab]').forEach(function (b) { b.onclick = function () { P.tab = b.dataset.tab; store('qk_tab', P.tab); panelRender(); }; });
-  ({ live: bindLive, sp: bindMeetings, ucz: bindStudents, ust: bindSettings }[P.tab])();
+  ({ live: bindLive, sp: bindMeetings, ucz: bindStudents, fr: bindFrek, ust: bindSettings }[P.tab])();
 }
 function act(p, msg) { return p.then(function (r) { if (!r.ok) { if (r.error !== 'pin') toast(r.error || 'Nie udało się.', 1); return r; } if (msg) toast(msg); return panelLoad().then(function () { return r; }); }); }
 
@@ -1412,6 +1423,103 @@ function tabSettings() {
   h += (P.d.groups.length ? '' : '<p class="muted">Nie ma jeszcze grup. Dodaj pierwszą przyciskiem ＋.</p>') + '</div>' + fab('Nowa grupa');
   h += '<div class="card"><h2>Przechowywanie danych</h2><form id="sset" class="row" style="margin-top:8px"><label>Dane ucznia usuwamy po <input class="inp" name="d" type="number" min="0" max="730" value="' + P.d.przechowywanie + '" style="width:90px;display:inline-block"> dniach od wygaśnięcia konta.</label><button class="btn sm">Zapisz</button></form></div>';
   return h;
+}
+// ----- Frekwencja i ruch -----
+// Wykres słupkowy w SVG: jedna seria (granat), podpisy wartości nad słupkami, dymek z opisem po najechaniu lub dotknięciu.
+function barChart(data, o) {
+  o = o || {};
+  var W = 360, H = o.h || 150, top = 18, bot = 22, n = Math.max(1, data.length), gap = n > 12 ? 2 : 12, bw = Math.min(56, (W - gap * (n - 1)) / n), x0 = (W - n * bw - gap * (n - 1)) / 2;
+  var cx = function (x) { return Math.max(14, Math.min(W - 14, x)); };
+  var max = o.max || Math.max.apply(null, data.map(function (d) { return d.v; }).concat([1])), ph = H - top - bot;
+  var g = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.label || 'wykres') + '">';
+  g += '<line class="ax" x1="0" x2="' + W + '" y1="' + (H - bot) + '" y2="' + (H - bot) + '"/>';
+  data.forEach(function (d, i) {
+    var x = x0 + i * (bw + gap), h = d.v > 0 ? Math.max(3, d.v / max * ph) : 0, y = H - bot - h, r = Math.min(4, bw / 2, h);
+    if (h) g += '<path class="b' + (d.lo ? ' lo' : '') + '" d="M' + x + ',' + (H - bot) + 'V' + (y + r) + 'Q' + x + ',' + y + ' ' + (x + r) + ',' + y + 'H' + (x + bw - r) + 'Q' + (x + bw) + ',' + y + ' ' + (x + bw) + ',' + (y + r) + 'V' + (H - bot) + 'Z"><title>' + esc(d.tip || (d.label + ': ' + d.v)) + '</title></path>';
+    g += '<rect x="' + x + '" y="' + top + '" width="' + bw + '" height="' + ph + '" fill="transparent"><title>' + esc(d.tip || (d.label + ': ' + d.v)) + '</title></rect>';
+    if (d.val !== undefined && (o.allVals || d.v === max)) g += '<text class="v" x="' + (x + bw / 2) + '" y="' + (y - 4) + '" text-anchor="middle">' + esc(d.val) + '</text>';
+    if (d.label && (!o.every || i % o.every === 0)) g += '<text x="' + cx(x + bw / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(d.label) + '</text>';
+  });
+  return g + '</svg>';
+}
+function tabFrek() {
+  if (!P.g) return '<p class="muted">Najpierw dodaj grupę.</p>';
+  var ms = gMeetings().filter(function (m) { return m.dzien && m.dzien <= P.d.today; });
+  if (!P.fsp || !ms.some(function (m) { return m.id === P.fsp; })) P.fsp = ms.length ? ms[ms.length - 1].id : null;
+  var h = '<div class="card"><h2>Frekwencja grupy ' + esc(P.g) + '</h2><div id="frw"><p class="muted">Wczytuję…</p></div></div>';
+  h += '<div class="card obk"><div class="row noprint"><h2 style="flex:1">Lista obecności</h2>' + (ms.length ? '<select class="inp" id="fsp" style="flex:1 1 200px;min-width:0;width:100%">' + ms.slice().reverse().map(function (m) { return '<option value="' + m.id + '"' + (m.id === P.fsp ? ' selected' : '') + '>' + m.nr + '. ' + esc(m.temat || '') + ' (' + fmtDay(m.dzien) + ')</option>'; }).join('') + '</select>' : '') + '</div>' +
+    (ms.length ? '<div id="obl"><p class="muted">Wczytuję…</p></div>' : '<p class="muted">Nie ma jeszcze spotkań z datą, która minęła.</p>') + '</div>';
+  h += '<div class="card"><div class="row"><h2 style="flex:1">Ruch w aplikacji</h2>' + seg('data-rd', 'g', String(P.rd || 28), [['7', '7 dni'], ['28', '28 dni'], ['90', '90 dni']]) + '</div>' +
+    '<p class="small muted" style="margin:4px 0 0">Anonimowo: liczba wejść uczniów grupy (otwarcie aplikacji albo powrót po co najmniej 15 minutach), bez nazwisk i kodów.</p><div id="rch"><p class="muted">Wczytuję…</p></div></div>';
+  return h;
+}
+function bindFrek() {
+  if (!P.g) return;
+  frLoad();
+  if ($('fsp')) { $('fsp').onchange = function () { P.fsp = +this.value; obLoad(); }; obLoad(); }
+  document.querySelectorAll('[data-rd]').forEach(function (b) { b.onclick = function () { P.rd = +b.dataset.v; document.querySelectorAll('[data-rd]').forEach(function (x) { x.classList.toggle('on', x === b); }); ruchLoad(); }; });
+  ruchLoad();
+}
+function frLoad() {
+  adm('frekwencja', { grupa: P.g }).then(function (r) {
+    if (!$('frw')) return;
+    if (!r.ok) { $('frw').innerHTML = '<p class="msg">' + esc(r.error || 'Nie udało się.') + '</p>'; return; }
+    var ms = r.meetings;
+    if (!ms.length) { $('frw').innerHTML = '<p class="muted">Frekwencja pojawi się po pierwszym spotkaniu z datą.</p>'; return; }
+    var last = ms[ms.length - 1], pc = function (m) { return m.wszyscy ? Math.round(100 * m.obecni / m.wszyscy) : 0; };
+    var sumO = ms.reduce(function (a, m) { return a + m.obecni; }, 0), sumW = ms.reduce(function (a, m) { return a + m.wszyscy; }, 0);
+    $('frw').innerHTML = '<div class="hero"><b>' + pc(last) + '%</b><span>na ostatnim spotkaniu (' + last.nr + ', ' + fmtDay(last.dzien) + '): ' + last.obecni + ' z ' + last.wszyscy + '</span></div>' +
+      (ms.length > 1 ? '<p class="small muted" style="margin:6px 0 0">Średnio na ' + pl(ms.length, 'spotkaniu', 'spotkaniach', 'spotkaniach') + ': ' + (sumW ? Math.round(100 * sumO / sumW) : 0) + '%.</p>' : '') +
+      barChart(ms.map(function (m) { return { label: 'spotk. ' + m.nr, v: pc(m), val: pc(m) + '%', tip: 'Spotkanie ' + m.nr + ' (' + fmtDay(m.dzien) + '): ' + m.obecni + ' z ' + m.wszyscy + ', ' + pc(m) + '%' }; }), { max: 100, allVals: 1, label: 'Frekwencja na kolejnych spotkaniach w procentach' }) +
+      '<p class="small muted" style="margin:6px 0 0">Liczę uczniów, którzy w czasie spotkania mieli otwartą aplikację, pracowali przy zadaniu albo mają wynik testu tego spotkania; poprawki z listy obecności mają pierwszeństwo.</p>';
+  });
+}
+function obLoad() {
+  adm('obecnosc', { spotkanie: P.fsp }).then(function (r) {
+    if (!$('obl')) return;
+    if (!r.ok) { $('obl').innerHTML = '<p class="msg">' + esc(r.error || 'Nie udało się.') + '</p>'; return; }
+    P.ob = r; var s = r.spotkanie, rows = r.rows, n = rows.filter(function (x) { return x.obecny; }).length;
+    var h = '<p style="margin:8px 0"><b>Spotkanie ' + s.nr + (s.temat ? ': ' + esc(s.temat) : '') + '</b><br><span class="small muted">' + fmtDay(s.dzien) + (s.od ? ', ' + s.od + (s.do ? '–' + s.do : '') : ', godziny nieustawione: liczy się cały dzień') + ' · obecni: ' + n + ' z ' + rows.length + '</span></p>';
+    if (!rows.length) h += '<p class="muted">Grupa nie ma uczniów.</p>';
+    rows.forEach(function (x) {
+      var src = [x.zad ? '✍ zadania: ' + x.zad : '', x.wej ? '📱 aplikacja w czasie zajęć' : '', x.test ? '📝 test' : ''].filter(Boolean).join(' · ') || 'brak śladu w aplikacji';
+      h += '<div class="ob"><div class="x"><b>' + esc(x.name) + '</b> <span class="obp">' + (x.obecny ? '– obecny/a' : '– nieobecny/a') + '</span><div class="small muted noprint">' + src + (x.reczne !== null ? ' · <span class="tag">poprawka ręczna</span> <a href="#" data-obr="' + esc(x.code) + '" onclick="return false">przywróć z aplikacji</a>' : '') + '</div></div>' +
+        sw('data-ob', esc(x.code), x.obecny, '', { title: 'Obecny/a' }) + '</div>';
+    });
+    h += '<div class="row noprint" style="margin-top:10px"><button class="btn sm ghost" id="obpr">Drukuj listę</button><button class="btn sm ghost" id="obcsv">Lista obecności (CSV)</button></div>';
+    $('obl').innerHTML = h;
+    bindSw('data-ob', function (i, on) { adm('obecnoscSet', { spotkanie: P.fsp, code: i.dataset.ob, obecny: on }).then(function (r) { if (!r.ok) toast(r.error || 'Nie udało się.', 1); obLoad(); frLoad(); }); });
+    document.querySelectorAll('[data-obr]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); adm('obecnoscSet', { spotkanie: P.fsp, code: a.dataset.obr, obecny: null }).then(function () { obLoad(); frLoad(); }); }; });
+    $('obpr').onclick = function () { document.body.classList.add('drob'); window.print(); setTimeout(function () { document.body.classList.remove('drob'); }, 500); };
+    $('obcsv').onclick = function () {
+      var q = function (v) { v = String(v === undefined || v === null ? '' : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+      var out = [['Uczeń', 'Spotkanie', 'Data', 'Obecność', 'Zadania (działania)', 'Aplikacja w czasie zajęć', 'Test', 'Poprawka ręczna']].concat(rows.map(function (x) { return [x.name, s.nr, s.dzien, x.obecny ? 'obecny' : 'nieobecny', x.zad, x.wej ? 'tak' : '', x.test ? 'tak' : '', x.reczne === null ? '' : 'tak']; }));
+      var blob = new Blob(['\ufeff' + out.map(function (w) { return w.map(q).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'obecnosc_' + P.g + '_spotkanie_' + s.nr + '.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    };
+  });
+}
+function ruchLoad() {
+  var dni = P.rd || 28;
+  adm('ruch', { grupa: P.g, dni: dni }).then(function (r) {
+    if (!$('rch')) return;
+    if (!r.ok) { $('rch').innerHTML = '<p class="msg">' + esc(r.error || 'Nie udało się.') + '</p>'; return; }
+    var byDay = {}, byH = [], tot = 0, i;
+    for (i = 0; i < 24; i++) byH.push(0);
+    r.rows.forEach(function (x) { byDay[x.dzien] = (byDay[x.dzien] || 0) + x.n; byH[x.godz] += x.n; tot += x.n; });
+    var days = [], t = new Date(r.today + 'T12:00:00');
+    for (i = dni - 1; i >= 0; i--) { var d = new Date(t.getTime() - i * 864e5), k = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); days.push({ k: k, d: d }); }
+    var dm = Object.keys(byDay).sort(function (a, b) { return byDay[b] - byDay[a]; })[0];
+    var h = '<div class="hero" style="margin-top:10px"><b>' + tot + '</b><span>' + (tot === 1 ? 'wejście' : tot % 10 >= 2 && tot % 10 <= 4 && (tot % 100 < 12 || tot % 100 > 14) ? 'wejścia' : 'wejść') + ' w ostatnich ' + dni + ' dniach' + (dm ? '; najwięcej ' + fmtDay(dm) + ' (' + byDay[dm] + ')' : '') + '</span></div>';
+    if (!tot) h += '<p class="muted">Brak wejść w tym okresie. Licznik działa od 14.12.2026.</p>';
+    else {
+      var ev = dni <= 7 ? 1 : dni <= 28 ? 7 : 14;
+      h += '<h3 style="margin:14px 0 0;font-size:15px">Wejścia na dzień</h3>' + barChart(days.map(function (x, j) { var v = byDay[x.k] || 0; return { label: j % ev === 0 ? x.d.getDate() + '.' + (x.d.getMonth() + 1) : '', v: v, val: String(v), lo: [0, 6].indexOf(x.d.getDay()) < 0, tip: DNI[x.d.getDay()] + ', ' + fmtDay(x.k) + ': ' + pl(v, 'wejście', 'wejścia', 'wejść') }; }), { label: 'Wejścia na dzień' });
+      h += '<p class="small muted" style="margin:2px 0 0">Ciemne słupki: soboty i niedziele (dni spotkań), jasne: dni powszednie.</p>';
+      h += '<h3 style="margin:14px 0 0;font-size:15px">Pora dnia (suma z okresu)</h3>' + barChart(byH.map(function (v, g) { return { label: g % 3 === 0 ? g + '' : '', v: v, val: String(v), tip: 'godz. ' + g + ':00–' + g + ':59: ' + pl(v, 'wejście', 'wejścia', 'wejść') }; }), { label: 'Wejścia według godziny' });
+    }
+    $('rch').innerHTML = h;
+  });
 }
 function newGroup() {
   sheet('Nowa grupa', '<form id="gnew" class="grid2" style="align-items:end"><div><label class="f">Skrót</label><input class="inp" name="id" placeholder="SP" maxlength="8"></div>' +

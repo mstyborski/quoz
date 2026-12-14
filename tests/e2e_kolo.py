@@ -315,6 +315,27 @@ with sync_playwright() as p:
     shot(a, '12b_kod_grupy')
     a.click('.bigcode')
     shot(a, '12_panel_uczniowie')
+    # frekwencja i ruch: spotkanie dzisiaj, Ala była w aplikacji
+    import datetime as _dt
+    m9 = adm('meeting', grupa='SP', nr=9, dzien=adm('load')['today'], temat='Dzisiejsze')['id']
+    a.click('[data-tab="fr"]')
+    a.reload()
+    expect(a.locator('.tab.on[data-tab="fr"]')).to_be_visible(timeout=10000)
+    expect(a.locator('#frw .hero')).to_be_visible(timeout=10000)
+    expect(a.locator('#obl .ob', has_text='Ala Kowalska').locator('[data-ob]')).to_be_checked(timeout=10000)
+    expect(a.locator('#rch .hero')).to_be_visible()
+    check(a.locator('#rch svg.chart').count() == 2, 'wykresy ruchu')
+    shot(a, '15_panel_frekwencja')
+    row = a.locator('#obl .ob', has_text='Ala Kowalska')
+    row.locator('label.sw').click()
+    expect(a.locator('#obl .ob', has_text='Ala Kowalska').locator('.tag', has_text='poprawka ręczna')).to_be_visible(timeout=10000)
+    a.locator('#obl .ob', has_text='Ala Kowalska').locator('[data-obr]').click()
+    expect(a.locator('#obl .ob', has_text='Ala Kowalska').locator('[data-ob]')).to_be_checked(timeout=10000)
+    with a.expect_download() as dl:
+        a.click('#obcsv')
+    check('Ala Kowalska' in open(dl.value.path(), encoding='utf-8-sig').read(), 'lista obecności CSV')
+    adm('delMeeting', id=m9)
+    a.click('[data-tab="ucz"]')
     # podgląd: widok ucznia na koncie prowadzącego
     a.click('#pvw')
     expect(a.locator('.pvbar')).to_contain_text('uczeń grupy SP')
