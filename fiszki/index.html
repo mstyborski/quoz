@@ -80,10 +80,10 @@ td .mini i{display:block;height:100%}
 .btn.sm{font-size:14px;padding:9px 12px}.sel.sm{min-width:0;font-size:14px;padding:6px 8px}
 .albs{margin-top:12px}.albs summary{cursor:pointer;font-size:15px;font-weight:600}
 .gdk{margin-top:12px}.gdk>.lab2{font-size:15px;font-weight:600}.gdk .gsum{font-size:13px;color:var(--muted);margin:2px 0 8px}
-.gsubj{background:var(--card);border-radius:12px;margin-top:8px}.gsubj>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:15px}
-.gsubj>summary::-webkit-details-marker{display:none}.gsubj>summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .2s}.gsubj[open]>summary::after{transform:rotate(180deg)}
-.gsubj>summary input{width:20px;height:20px;flex:none}.gsubj .sn{font-weight:600;min-width:0;flex:1;line-height:1.3}.gsubj .sc{font-size:13px;color:var(--muted);white-space:nowrap}
-.gsubj .parts{display:flex;flex-wrap:wrap;gap:8px;padding:2px 12px 12px}.gsubj .parts .chk{background:var(--bg)}
+.gsubj{background:var(--card);border-radius:12px;margin-top:8px}.gsubj .gh{display:flex;align-items:stretch;gap:4px}
+.gsubj .gall{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:10px 4px 10px 12px;font-size:15px;cursor:pointer}.gsubj .gall input{width:22px;height:22px;flex:none;margin:0}
+.gsubj .sn{font-weight:600;min-width:0;line-height:1.3}.gsubj .gtog{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;white-space:nowrap;padding:10px 12px;cursor:pointer;display:flex;align-items:center;gap:6px;touch-action:manipulation}
+.gsubj .gtog::after{content:"▾";font-size:15px;transition:transform .2s}.gsubj.op .gtog::after{transform:rotate(180deg)}.gsubj .parts{display:none;flex-wrap:wrap;gap:8px;padding:2px 12px 12px}.gsubj.op .parts{display:flex}.gsubj .parts .chk{background:var(--bg)}
 .chk{display:inline-flex;gap:6px;align-items:center;font-size:15px;background:var(--card);border-radius:999px;padding:6px 12px}
 .bl{color:var(--bad);font-size:12px;font-weight:700}tr.offr td{opacity:.55}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ok);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:30;transition:opacity .3s;opacity:0;pointer-events:none;max-width:90vw}
@@ -426,16 +426,18 @@ function adminPage(){
  function deckTree(all){var S={},solo=[];all.forEach(function(k){var m=String(k).match(/^(.+?)\s+\/\s+(.+)$/);if(m&&m[2]!=="*")(S[m[1]]=S[m[1]]||[]).push({k:k,p:m[2]});else if(!m)solo.push(k)});
   var subs=Object.keys(S).sort(natCmp).map(function(n){return{name:n,parts:S[n].sort(function(a,b){return natCmp(a.p,b.p)})}});
   subs=subs.filter(function(x){if(x.parts.length<2){solo.push(x.parts[0].k);return false}return true});return{subs:subs,solo:solo.sort(natCmp)}}
- function deckPick(g,gi){var T=deckTree(D_decks),sel=g.decks||[],has=function(k){if(sel.indexOf(k)>=0)return true;var m=String(k).match(/^(.+?)\s+\/\s+/);return!!m&&sel.indexOf(m[1]+" / *")>=0},whole=function(n){return has(n+" / *")},opened=function(id){return accOpen[gi+"|"+id]?" open":""};
+ function deckPick(g,gi){var T=deckTree(D_decks),sel=g.decks||[],has=function(k){if(sel.indexOf(k)>=0)return true;var m=String(k).match(/^(.+?)\s+\/\s+/);return!!m&&sel.indexOf(m[1]+" / *")>=0},whole=function(n){return has(n+" / *")};
   var desc=[];T.subs.forEach(function(S){var w=whole(S.name),c=S.parts.filter(function(x){return w||has(x.k)}).length;if(c)desc.push(S.name+(w?" (cały przedmiot)":" ("+c+" z "+S.parts.length+")"))});
   T.solo.forEach(function(k){if(has(k))desc.push(k)});
   var h='<div class="gdk"><div class="lab2">Talie widoczne w grupie</div><div class="gsum">'+(desc.length?esc(desc.join(" · ")):"wszystkie talie (nic nie jest zaznaczone)")+'</div>';
+  function box(id,all,inp,name,cnt,chips){return'<div class="gsubj'+(id.op?' op':'')+'" data-gsd="'+id.k+'"><div class="gh"><label class="gall"'+(all?' title="Zaznacz lub odznacz wszystkie"':'')+'>'+inp+'<span class="sn">'+esc(name)+'</span></label><button type="button" class="gtog" data-gtog aria-expanded="'+(id.op?'true':'false')+'"><span class="sc">'+cnt+'</span></button></div><div class="parts">'+chips+'</div></div>'}
+  function cb(attr,on,part){return'<input type="checkbox" '+attr+(on?' checked':'')+(part?' data-ind="1"':'')+'>'}
   T.subs.forEach(function(S,si){var w=whole(S.name),c=S.parts.filter(function(x){return w||has(x.k)}).length;
-   h+='<details class="gsubj" data-gsd="'+gi+'|s'+si+'"'+opened("s"+si)+'><summary><input type="checkbox" data-gsubj="'+gi+'" data-s="'+si+'" aria-label="Cały przedmiot '+esc(S.name)+'"'+(c===S.parts.length?' checked':'')+(c&&c<S.parts.length?' data-ind="1"':'')+'><span class="sn">'+esc(S.name)+'</span><span class="sc">'+(w?'cały przedmiot':c+' z '+S.parts.length)+'</span></summary><div class="parts">'+
-    S.parts.map(function(x){return'<label class="chk"><input type="checkbox" data-gpart="'+gi+'" data-s="'+si+'" value="'+esc(x.k)+'"'+(w||has(x.k)?' checked':'')+'> '+esc(x.p)+'</label>'}).join("")+'</div></details>'});
-  if(T.solo.length){var c=T.solo.filter(has).length;
-   h+='<details class="gsubj" data-gsd="'+gi+'|solo"'+(T.subs.length?opened("solo"):" open")+'><summary><span class="sn">'+(T.subs.length?'Pozostałe talie':'Talie')+'</span><span class="sc">'+c+' z '+T.solo.length+'</span></summary><div class="parts">'+
-    T.solo.map(function(k){return'<label class="chk"><input type="checkbox" data-gsolo="'+gi+'" value="'+esc(k)+'"'+(has(k)?' checked':'')+'> '+esc(k)+'</label>'}).join("")+'</div></details>'}
+   h+=box({k:gi+'|s'+si,op:accOpen[gi+'|s'+si]},1,cb('data-gsubj="'+gi+'" data-s="'+si+'" aria-label="Cały przedmiot '+esc(S.name)+'"',c===S.parts.length,c&&c<S.parts.length),S.name,w?'cały przedmiot':c+' z '+S.parts.length,
+    S.parts.map(function(x){return'<label class="chk"><input type="checkbox" data-gpart="'+gi+'" data-s="'+si+'" value="'+esc(x.k)+'"'+(w||has(x.k)?' checked':'')+'> '+esc(x.p)+'</label>'}).join(""))});
+  if(T.solo.length){var c=T.solo.filter(has).length,ko=gi+'|solo';
+   h+=box({k:ko,op:T.subs.length?accOpen[ko]:accOpen[ko]!==false},1,cb('data-gsolall="'+gi+'" aria-label="Wszystkie pozostałe talie"',c===T.solo.length,c&&c<T.solo.length),T.subs.length?'Pozostałe talie':'Talie',c+' z '+T.solo.length,
+    T.solo.map(function(k){return'<label class="chk"><input type="checkbox" data-gsolo="'+gi+'" value="'+esc(k)+'"'+(has(k)?' checked':'')+'> '+esc(k)+'</label>'}).join(""))}
   return h+'</div>'}
  var D_decks=[];
  function drawAcc(d){var el=$("ac");if(!el)return;if(!d.ok){toast(d.error||"Błąd",1);return}if(d.msg)toast(d.msg);D_decks=d.decks||[];
@@ -470,9 +472,10 @@ function adminPage(){
    var p=QOkno.pytaj({tytul:"Usunąć grupę „"+g.name+"”?",tekst:"Kod zaproszenia i link przestaną działać, a lista numerów albumu zniknie."+(g.users?" Konta i postępy uczestników zostaną.":""),html:html,ok:"Usuń grupę",grozne:true});
    var s=$("qo-gto");if(s)s.onchange=function(){to=s.value};
    p.then(function(y){if(y)send(g.users?{op:"gdel",name:g.name,to:to,block:to?0:1}:{op:"gdel",name:g.name})})}});
-  q("[data-gsd]",function(b){b.ontoggle=function(){accOpen[b.getAttribute("data-gsd")]=b.open}});
+  q("[data-gtog]",function(b){b.onclick=function(){var box=b.closest(".gsubj"),op=!box.classList.contains("op");box.classList.toggle("op",op);b.setAttribute("aria-expanded",op?"true":"false");accOpen[box.getAttribute("data-gsd")]=op}});
   q("[data-ind]",function(b){b.indeterminate=true});
-  q("[data-gsubj]",function(b){b.onclick=function(e){e.stopPropagation()};b.onchange=function(){var gi=b.getAttribute("data-gsubj");q('[data-gpart="'+gi+'"][data-s="'+b.getAttribute("data-s")+'"]',function(x){x.checked=b.checked});saveDecks(+gi)}});
+  q("[data-gsubj]",function(b){b.onchange=function(){var gi=b.getAttribute("data-gsubj");q('[data-gpart="'+gi+'"][data-s="'+b.getAttribute("data-s")+'"]',function(x){x.checked=b.checked});saveDecks(+gi)}});
+  q("[data-gsolall]",function(b){b.onchange=function(){var gi=b.getAttribute("data-gsolall");q('[data-gsolo="'+gi+'"]',function(x){x.checked=b.checked});saveDecks(+gi)}});
   q("[data-gpart],[data-gsolo]",function(b){b.onchange=function(){saveDecks(+(b.getAttribute("data-gpart")||b.getAttribute("data-gsolo")))}});
   function saveDecks(gi){var T=deckTree(D_decks),v=[];
    T.subs.forEach(function(S,si){var on=[];q('[data-gpart="'+gi+'"][data-s="'+si+'"]',function(x){if(x.checked)on.push(x.value)});if(on.length===S.parts.length)v.push(S.name+" / *");else v=v.concat(on)});

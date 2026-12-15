@@ -257,12 +257,12 @@ with sync_playwright() as p:
         ok(pg3.locator('.subj .part[data-p="W9"][aria-pressed="false"]').count() == 1, 'wybór części zapamiętany na urządzeniu')
         # panel Dostęp: przedmiot w rozwijanej liście, „cały przedmiot” obejmuje też talie dodane później
         pg2.click('[data-t="stats"]'); pg2.click('[data-t="acc"]'); pg2.wait_for_selector('[data-gsubj="0"]')
-        ok(pg2.locator('details.gsubj[data-gsd="0|s0"] .sn').inner_text() == 'AM3' and pg2.locator('[data-gpart="0"]').count() == 2, 'Dostęp: przedmiot AM3 jako lista rozwijana z dwiema częściami')
-        pg2.click('details.gsubj[data-gsd="0|s0"] > summary .sc'); pg2.wait_for_selector('[data-gpart="0"][value="AM3 / W9"]', state='visible')
-        pg2.check('[data-gsubj="0"]'); pg2.wait_for_function("document.querySelector('details.gsubj[data-gsd=\"0|s0\"] .sc').textContent==='cały przedmiot'")
+        ok(pg2.locator('.gsubj[data-gsd="0|s0"] .sn').inner_text() == 'AM3' and pg2.locator('[data-gpart="0"]').count() == 2, 'Dostęp: przedmiot AM3 jako lista rozwijana z dwiema częściami')
+        pg2.click('.gsubj[data-gsd="0|s0"] [data-gtog]'); pg2.wait_for_selector('[data-gpart="0"][value="AM3 / W9"]', state='visible')
+        pg2.check('[data-gsubj="0"]'); pg2.wait_for_function("document.querySelector('div.gsubj[data-gsd=\"0|s0\"] .sc').textContent==='cały przedmiot'")
         gs = {g['name']: g['decks'] for g in api({'type': 'admin', 'pin': '1213', 'op': 'access'})['groups']}
         ok(gs['Studenci'] == ['AM3 / *', 'RR2'], 'Dostęp: zaznaczenie całego przedmiotu zapisane jako „AM3 / *”')
-        ok(pg2.locator('details.gsubj[data-gsd="0|s0"][open]').count() == 1, 'Dostęp: lista zostaje rozwinięta po zapisie')
+        ok(pg2.locator('.gsubj.op[data-gsd="0|s0"]').count() == 1, 'Dostęp: lista zostaje rozwinięta po zapisie')
         if SHOTS: pg2.set_viewport_size({'width': 390, 'height': 844}); pg2.screenshot(path=SHOTS + '/fiszki_dostep_przedmiot.png', full_page=True)
         api({'type': 'admin', 'pin': '1213', 'op': 'uset', 'key': 'ala', 'group': 'Studenci'})
         api({'type': 'admin', 'pin': '1213', 'op': 'csave', 'deck': 'AM3 / W10', 'f': 'Twierdzenie Greena?', 'b': 'Odpowiedź'})
@@ -271,12 +271,19 @@ with sync_playwright() as p:
         ok(api({'type': 'load', 'name': 'Ala', 'pin': '1234', 'deck': 'Inna'})['ok'] == 0, 'cały przedmiot: inne talie nadal niedostępne')
         pg2.click('[data-t="stats"]'); pg2.click('[data-t="acc"]'); pg2.wait_for_selector('[data-gsubj="0"]')
         ok(pg2.locator('[data-gpart="0"]').count() == 3 and pg2.locator('[data-gpart="0"]:checked').count() == 3, 'Dostęp: nowa część od razu zaznaczona w całym przedmiocie')
-        ok(pg2.locator('details.gsubj[data-gsd="0|s0"][open]').count() == 1, 'Dostęp: rozwinięta lista zapamiętana po przejściu między kartami')
+        ok(pg2.locator('.gsubj.op[data-gsd="0|s0"]').count() == 1, 'Dostęp: rozwinięta lista zapamiętana po przejściu między kartami')
         pg2.uncheck('[data-gpart="0"][value="AM3 / W10"]')
-        pg2.wait_for_function("document.querySelector('details.gsubj[data-gsd=\"0|s0\"] .sc').textContent==='2 z 3'")
+        pg2.wait_for_function("document.querySelector('div.gsubj[data-gsd=\"0|s0\"] .sc').textContent==='2 z 3'")
         gs = {g['name']: g['decks'] for g in api({'type': 'admin', 'pin': '1213', 'op': 'access'})['groups']}
         ok(gs['Studenci'] == ['AM3 / W8', 'AM3 / W9', 'RR2'], 'Dostęp: odznaczenie części zapisuje pozostałe talie przedmiotu')
         ok(pg2.locator('[data-gsubj="0"]').evaluate('e=>e.indeterminate'), 'Dostęp: pole przedmiotu częściowo zaznaczone')
+        ok(pg2.locator('.gsubj.op[data-gsd="1|s0"]').count() == 0, 'Dostęp: lista przedmiotu w drugiej grupie zwinięta')
+        pg2.click('.gsubj[data-gsd="1|s0"] .sn'); pg2.wait_for_function("document.querySelector('div.gsubj[data-gsd=\"1|s0\"] .sc').textContent==='cały przedmiot'")
+        gs = {g['name']: g['decks'] for g in api({'type': 'admin', 'pin': '1213', 'op': 'access'})['groups']}
+        ok(gs['Rodzina'] == ['AM3 / *', 'Inna'], 'Dostęp: dotknięcie nazwy zwiniętego przedmiotu zaznacza cały przedmiot')
+        pg2.click('.gsubj[data-gsd="1|solo"] .sn'); pg2.wait_for_function("document.querySelector('[data-gsolall=\"1\"]').checked")
+        gs = {g['name']: g['decks'] for g in api({'type': 'admin', 'pin': '1213', 'op': 'access'})['groups']}
+        ok(gs['Rodzina'][0] == 'AM3 / *' and set(gs['Rodzina'][1:]) == {'Inna', 'Inne', 'RR2', 'Żagle'}, 'Dostęp: zaznaczenie wszystkich pozostałych talii jednym polem')
         pg2.fill('#gn', 'Do usunięcia'); pg2.click('#ga button'); pg2.wait_for_function("document.getElementById('ac').innerText.includes('Do usunięcia')")
         n = pg2.locator('[data-gdel]').count()
         pg2.locator('[data-gdel="%d"]' % (n - 1)).click(); pg2.wait_for_selector('.qo-box')
