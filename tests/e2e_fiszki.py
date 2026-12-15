@@ -128,6 +128,8 @@ if QQ:
     api({'type': 'sync', 'name': '100102', 'pin': '2468', 'items': [{'id': c2[0], 'r': 'bad', 'sid': 'P', 'p': 2}, {'id': c2[1], 'r': 'ok', 'sid': 'P', 'p': 2, 'm': 'm'},
         {'id': c2[2], 'r': 'ok', 'sid': 'P', 'p': 0, 'm': 'm'}, {'id': c2[3], 'r': 'almost', 'sid': 'P', 'p': 7}]})
     r = api({'type': 'login', 'name': '100102', 'pin': '2468'})
+    P2 = {x['id']: x for x in api({'type': 'load', 'name': '100102', 'pin': '2468', 'deck': 'RR2'})['cards']}
+    ok(P2[c2[2]]['box'] == 1 and P2[c2[2]]['next'] == str(today + timedelta(1)) and P2[c2[1]]['box'] == 2, 'zgaduję, a potem wiem: pudełko 1 i powtórka jutro (na pewno i wiem: pudełko 2)')
     ok(r['cal'] == [[0, 0, 1], [0, 0, 0], [1, 0, 1]], 'logowanie: pewność a wynik z 30 dni (zła wartość pewności pominięta)')
     A = api({'type': 'admin', 'pin': '1213', 'op': 'stats', 'deck': 'RR2'})['stats']
     me = [x for x in A['people'] if x['name'] == '100102'][0]
@@ -204,14 +206,16 @@ with sync_playwright() as p:
     pg.click('[data-r="bad"]')
     # zerwane połączenie przy zapisie: odpowiedzi zostają w kolejce
     pg.route('**/exec', lambda rt: rt.abort() if rt.request.method == 'POST' else rt.continue_())
-    for _ in range(5):
+    for k in range(5):
         if pg.locator('.sum').count(): break
-        flip(pg, 0); pg.click('[data-r="ok"]')
+        flip(pg, 0 if k == 0 else 1)
+        if k == 0: ok(pg.inner_text('[data-r="ok"] small') == 'wróci jutro', 'zgaduję, a potem wiem: karta wraca jutro jak po „Prawie”')
+        pg.click('[data-r="ok"]')
     pg.wait_for_selector('.sum')
     t = pg.inner_text('body')
-    ok('Pewność a wynik' in t and pg.locator('.cal').count() == 2 and 'pewność była większa niż wynik' in t, 'podsumowanie: pewność a wynik i karta z pewnością bez pokrycia')
-    ok('Zgadywane, a trafne: 2' in t, 'podsumowanie: zgadywane, a trafne')
-    ok([x.get('p') for x in json.loads(pg.evaluate('localStorage.getItem("qf_pend")'))] == [2, 0, 0], 'pewność trafia do kolejki zapisu')
+    ok('Pewność a wynik' in t and pg.locator('.cal').count() == 3 and 'pewność była większa niż wynik' in t, 'podsumowanie: pewność a wynik i karta z pewnością bez pokrycia')
+    ok('Zgadywane, a trafne: 1' in t and 'ta karta wróci jutro' in t, 'podsumowanie: zgadywane, a trafne')
+    ok([x.get('p') for x in json.loads(pg.evaluate('localStorage.getItem("qf_pend")'))] == [2, 0, 1], 'pewność trafia do kolejki zapisu')
     ok(pg.inner_text('.sum').split()[0] == '2', 'podsumowanie: 2 × wiem (powtórzona karta liczona raz)')
     ok(len(json.loads(pg.evaluate('localStorage.getItem("qf_pend")'))) == 3, 'bez sieci: 3 odpowiedzi czekają w kolejce')
     ok('Kiedy wrócą' in pg.inner_text('body') and pg.locator('#again').count() == 1, 'podsumowanie: plan powtórek i powtórka trudnych kart')
@@ -220,7 +224,7 @@ with sync_playwright() as p:
     pg.click('#bk'); pg.wait_for_selector('.deck')
     pg.wait_for_function('JSON.parse(localStorage.getItem("qf_pend")||"[]").length===0')
     rows = [r for r in sheet('Postępy')[1:] if r[0] == 'bartek']
-    ok(len(rows) == 3 and sorted(r[3] for r in rows) == [1, 2, 2], 'po powrocie sieci kolejka zapisana (pudełka 1, 2, 2)')
+    ok(len(rows) == 3 and sorted(r[3] for r in rows) == ([1, 1, 2] if QQ else [1, 2, 2]), 'po powrocie sieci kolejka zapisana (pudełka 1, 2, 2; na serwerze w bazie zgadnięta karta w pudełku 1)')
     ok('do powtórki 0' in pg.inner_text('.deck') and 'nowe 1' in pg.inner_text('.deck'), 'ekran talii po sesji')
     # ocena pewności wyłączona: karta odsłania się dotknięciem
     pg.uncheck('#pwo')
@@ -235,7 +239,7 @@ with sync_playwright() as p:
     ok(pg.locator('.cal').count() == 0, 'bez oceny pewności: podsumowanie bez zestawienia pewności')
     pg.click('#bk'); pg.wait_for_selector('.deck'); pg.check('#pwo')
     pg.wait_for_function('JSON.parse(localStorage.getItem("qf_pend")||"[]").length===0')
-    ok(sorted(r[3] for r in sheet('Postępy')[1:] if r[0] == 'bartek') in ([1, 2, 2], [1, 1, 2, 2]), 'nauka dowolna: wiem nie przesuwa kart (nowa karta najwyżej do pudełka 1)')
+    ok(sorted(r[3] for r in sheet('Postępy')[1:] if r[0] == 'bartek') in ([1, 2, 2], [1, 1, 2, 2], [1, 1, 2], [1, 1, 1, 2]), 'nauka dowolna: wiem nie przesuwa kart (nowa karta najwyżej do pudełka 1)')
     # panel prowadzącego
     pg2 = b.new_page(viewport={'width': 1280, 'height': 900})
     pg2.route('https://cdn.jsdelivr.net/**', route); pg2.route('https://fonts.googleapis.com/**', lambda rt: rt.abort())

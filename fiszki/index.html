@@ -319,7 +319,7 @@ function run(deck,q,mode,iv,td){
   if(first[c.id])return r==="bad"?"jeszcze raz":"dalej";
   if(r==="bad")return"wróci za chwilę";
   if(fr(c))return c.box?"bez zmiany planu":"wróci "+days(iv[0]);
-  if(r==="almost")return"wróci jutro";
+  if(r==="almost"||(r==="ok"&&pv===0))return"wróci jutro";   // zgadnięte, a trafne: jak „Prawie”
   return"wróci "+days(iv[Math.min(5,Math.max(1,c.box)+1)-1]);
  }
  function draw(){
@@ -374,7 +374,7 @@ function run(deck,q,mode,iv,td){
   var ids=Object.keys(first),n=ids.length,hard=ids.filter(function(id){return first[id]!=="ok"}).map(function(id){return cardOf[id]});
   var plan="",kept=0;
   if(n&&!free){var by={};ids.forEach(function(id){var c=cardOf[id],r=first[id],dd;
-    if(fr(c)){if(r!=="bad"){kept++;return}dd=iv[0]}else dd=r==="ok"?iv[Math.min(5,Math.max(1,c.box)+1)-1]:1;by[dd]=(by[dd]||0)+1});
+    if(fr(c)){if(r!=="bad"){kept++;return}dd=iv[0]}else dd=r==="ok"&&pc[id]!==0?iv[Math.min(5,Math.max(1,c.box)+1)-1]:1;by[dd]=(by[dd]||0)+1});
    plan=Object.keys(by).length?'<div class="msg"><b>Kiedy wrócą te karty</b><div class="plan">'+Object.keys(by).map(Number).sort(function(a,b){return a-b}).map(function(dd){return'<span>'+days(dd).replace(/^./,function(x){return x.toUpperCase()})+': <b>'+by[dd]+'</b> '+plK(by[dd])+'</span>'}).join("")+'</div>'+(kept?'<p class="small" style="margin:8px 0 0">Pozostałe karty ('+kept+') nie czekały na powtórkę i zachowały swoje terminy.</p>':'')+'</div>':''}
   else if(n)plan='<p class="sub">W trybie „'+(mode==="again"?'Powtórka':'Cała talia')+'” plan powtórek zmieniła tylko odpowiedź „Nie wiem”.</p>';
   // Pewność a wynik w tej sesji
@@ -383,7 +383,7 @@ function run(deck,q,mode,iv,td){
   var calb=np?'<div class="msg"><b>Pewność a wynik</b>'+calHtml(cal)+
    (miss.length?'<p style="margin:14px 0 4px">Przy tych kartach pewność była większa niż wynik. Warto przejrzeć je jeszcze raz:</p><ul class="hardl">'+miss.slice(0,8).map(function(c){return'<li><span class="hb '+(first[c.id]==="bad"?'b1':'b3')+'"></span>'+esc(c.f)+'</li>'}).join("")+(miss.length>8?'<li class="small">i '+(miss.length-8)+' więcej</li>':'')+'</ul>':
     calN(cal,2)?'<p class="small" style="margin:10px 0 0">Każda odpowiedź „Wiem na pewno” się potwierdziła.</p>':'')+
-   (lucky?'<p class="small" style="margin:10px 0 0">Zgadywane, a trafne: '+lucky+'. Taka wiedza bywa jeszcze krucha, więc te karty dobrze jest powtórzyć.</p>':'')+'</div>':'';
+   (lucky?'<p class="small" style="margin:10px 0 0">Zgadywane, a trafne: '+lucky+'. Taka wiedza bywa jeszcze krucha, dlatego '+(lucky===1?'ta karta wróci':'te karty wrócą')+' jutro, tak jak po odpowiedzi „Prawie”.</p>':'')+'</div>':'';
   var hl=hard.length?'<div class="msg"><b>Do powtórzenia ('+hard.length+')</b><ul class="hardl">'+hard.slice(0,8).map(function(c){return'<li><span class="hb '+(first[c.id]==="bad"?'b1':'b3')+'"></span>'+esc(c.f)+'</li>'}).join("")+(hard.length>8?'<li class="small">i '+(hard.length-8)+' więcej</li>':'')+'</ul><button class="btn ghost wide" id="again">Powtórz te karty teraz</button><p class="small" style="margin:8px 0 0">Powtórka teraz nie przesuwa terminów; zmienia je tylko odpowiedź „Nie wiem”.</p></div>':'';
   show(brand(deck)+'<h1 class="big">'+(n?'Koniec sesji':'Sesja przerwana')+'</h1><p class="sub">Przejrzane karty: '+n+'. Postępy zapisują się automatycznie.</p>'+
    '<div class="sum"><div><b>'+cnt.ok+'</b>wiem</div><div><b>'+cnt.almost+'</b>prawie</div><div><b>'+cnt.bad+'</b>nie wiem</div></div>'+calb+plan+hl+

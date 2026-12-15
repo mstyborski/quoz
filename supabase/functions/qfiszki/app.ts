@@ -223,7 +223,9 @@ async function sync(sql: Sql, d: O, c: C) {
       if (!deckOf[id]) continue;
       let p = pm[id];
       if (p && sid && p.sid === sid) continue;
-      const nx = leitner(p ? p.box : 0, r, c.ivals, td, !!it.free, p ? p.next : '');
+      // „Zgaduję”, a potem „Wiem”: trafne zgadnięcie planujemy jak „Prawie” (karta wraca jutro), w dzienniku zostaje ocena „Wiem”
+      // (decyzja właściciela, 2026-12-15).
+      const nx = leitner(p ? p.box : 0, pw === 0 && r === 'ok' ? 'almost' : r, c.ivals, td, !!it.free, p ? p.next : '');
       if (p) { p.box = nx.box; p.next = nx.next; p.n++; if (r === 'bad') p.bad++; p.sid = sid; }
       else { p = { id, deck: deckOf[id], box: nx.box, next: nx.next, n: 1, bad: r === 'bad' ? 1 : 0, last: new Date(), sid }; pm[id] = p; }
       await tx`insert into qfiszki.postepy (klucz, karta, talia, pudelko, nastepna, odp, pomylki, ostatnio, sesja)
