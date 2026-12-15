@@ -144,6 +144,16 @@ body.emb footer{display:none}
 .kkg .nw{animation:kkfade .45s ease-out backwards;animation-delay:var(--d)} @keyframes kkfade{from{opacity:0;transform:translateX(-8px)}}
 .kkc.lit{animation:kklit .45s ease-out backwards;animation-delay:var(--d)} @keyframes kklit{from{background:var(--card);color:var(--ink);transform:scale(.75)}}
 .kkl{overflow-x:auto} .kk .kbt .btn:disabled{opacity:.4}
+/* podobieństwo: pola i objętości */
+.pd .pdt,.pd .pdr,.pd .pdl,.pd .pdf{stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+.pd .pdt{fill:color-mix(in srgb,var(--acc) 12%,var(--card))} .pd .pdl{fill:color-mix(in srgb,var(--acc) 26%,var(--card))} .pd .pdr{fill:color-mix(in srgb,var(--acc) 40%,var(--card))}
+.pd .pdf{fill:color-mix(in srgb,var(--lv3) 42%,var(--card))} .pd .pdb{stroke-width:1}
+.pd .pdg{stroke:var(--ink);stroke-width:1.1;opacity:.75}
+.pd .pde{stroke:var(--lv4);stroke-width:3.2;stroke-linecap:round} .pd .pdk{fill:var(--lv4);stroke:var(--card);stroke-width:1.5} .pd .pdel{fill:var(--lv4);font-weight:700;font-size:15px}
+.pd .pzc{fill:color-mix(in srgb,var(--lv3) 70%,var(--card));stroke:color-mix(in srgb,var(--lv3) 70%,var(--ink));stroke-width:1.5} .pd .pzs{fill:color-mix(in srgb,var(--lv3) 22%,var(--card))} .pd .pzm{fill:color-mix(in srgb,var(--no) 60%,var(--card))}
+.pd .pzw1,.pd .pzw2,.pd .pzw3{stroke:var(--card);stroke-width:2.5;fill-opacity:.36} .pd .pzw1{fill:var(--acc)} .pd .pzw2{fill:var(--ok)} .pd .pzw3{fill:var(--lv4);fill-opacity:.55}
+.pd .pzl{font-size:18px;font-weight:700}
+.pd .fi{animation:kfade .5s ease-out backwards}
 </style></head>
 <body>
 <header id="tabs"></header>
@@ -161,7 +171,7 @@ const GROUPS=[['Funkcje',[['kartezjusz','Układ współrzędnych'],['liniowa','F
  ['Trygonometria',[['tryg','Funkcje trygonometryczne na okręgu'],['kratka','Wykresy trygonometryczne w kratce'],['redukcyjne','Wzory redukcyjne'],['sinusy','Twierdzenie sinusów'],['kosinusy','Twierdzenie cosinusów']]],
  ['Liczby i wielomiany',[['przedzialy','Przedziały na osi liczbowej'],['reszty','Reszty z dzielenia i przypadki'],['newton','Dwumian Newtona'],['horner','Schemat Hornera'],['bezout','Twierdzenie Bézouta']]],
  ['Ciągi i pochodne',[['ciagi','Ciąg arytmetyczny i geometryczny'],['granica','Granica funkcji'],['pochodna','Pochodna']]],
- ['Geometria',[['okrag','Równanie okręgu'],['okregi','Położenie dwóch okręgów'],['symetrie','Symetria osiowa i środkowa'],['bryly','Bryły: objętości i pola'],['przekroje','Z bryły na płaszczyznę'],['cavalieri','Zasada Cavalieriego']]],
+ ['Geometria',[['okrag','Równanie okręgu'],['okregi','Położenie dwóch okręgów'],['symetrie','Symetria osiowa i środkowa'],['bryly','Bryły: objętości i pola'],['przekroje','Z bryły na płaszczyznę'],['cavalieri','Zasada Cavalieriego'],['podobne','Podobieństwo: pola i objętości']]],
  ['Prawdopodobieństwo',[['pascal','Trójkąt Pascala'],['kombi','Schematy kombinatoryczne'],['prawd','Prawdopodobieństwo klasyczne'],['kostki','Dwie kostki: tablica zdarzeń'],['calk','Prawdopodobieństwo całkowite'],['bernoulli','Schemat Bernoulliego'],['oczek','Wartość oczekiwana'],['srednie','Średnie']]],
  ['Dla dociekliwych',[['fraktale','Fraktale'],['buffon','Liczba π losowo'],['kulen','Kule w wyższych wymiarach']]]];
 const TOOLS=[].concat(...GROUPS.map(g=>g[1]));
@@ -1562,8 +1572,94 @@ function tKostki(){const S=KS,N=9;
  document.getElementById('kkb').onclick=()=>step(-1);document.getElementById('kkf').onclick=()=>step(1);document.getElementById('kkp').onclick=play;
  ctls();if(S.st<0&&!CALM())play();else{if(S.st<0)S.st=N;draw(0)}}
 
+// =================== PODOBIEŃSTWO: POLA I OBJĘTOŚCI ===================
+// Kostki: długości rosną k razy, pola k² razy, objętości k³ razy (kratki i warstwy kostek jednostkowych, także dla k niecałkowitego).
+// Pizza: zadanie z rysunkiem – promień 1,5 raza większy daje pole 2,25 raza większe, czyli więcej niż dwie małe pizze.
+const PD={m:'k',k:2,st:-1,d:45,ps:-1};
+const pdL=(x,d=2)=>F(x,d).replace(',','{,}').replace('−','-');
+const pdPl=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c;
+function pdCube(ox,base,k,u,st,an,calm){const C=0.866,oy=base-k*u,P=(x,y,z)=>`${(ox+(x-y)*C*u).toFixed(1)},${(oy+(x+y)*0.5*u-z*u).toFixed(1)}`;
+ const quad=(a,b,c,d,cl,ex='')=>`<polygon points="${P(...a)} ${P(...b)} ${P(...c)} ${P(...d)}" class="${cl}"${ex}/>`;
+ let s='';const n=Math.ceil(k-1e-9);
+ if(st<2){s+=quad([0,0,k],[k,0,k],[k,k,k],[0,k,k],'pdt')+quad([k,0,0],[k,k,0],[k,k,k],[k,0,k],'pdr')+quad([0,k,0],[k,k,0],[k,k,k],[0,k,k],st===1?'pdf':'pdl');
+  if(st===1){let g='';for(let i=1;i<n;i++){g+=`<line class="pdg" x1="${P(i,k,0).split(',')[0]}" y1="${P(i,k,0).split(',')[1]}" x2="${P(i,k,k).split(',')[0]}" y2="${P(i,k,k).split(',')[1]}"/>`;g+=`<line class="pdg" x1="${P(0,k,i).split(',')[0]}" y1="${P(0,k,i).split(',')[1]}" x2="${P(k,k,i).split(',')[0]}" y2="${P(k,k,i).split(',')[1]}"/>`}
+   s+=`<g class="${an&&!calm?'fi':''}">${g}</g>`}}
+ else{const bx=[];for(let z=0;z<n;z++)for(let x=0;x<n;x++)for(let y=0;y<n;y++)bx.push([x,y,z]);bx.sort((a,b)=>a[2]-b[2]||(a[0]+a[1])-(b[0]+b[1]));
+  bx.forEach(([x,y,z])=>{const a=Math.min(1,k-x),b=Math.min(1,k-y),c=Math.min(1,k-z),x1=x+a,y1=y+b,z1=z+c;
+   const ex=an&&!calm?` style="animation-delay:${z*500}ms"`:'';
+   s+=`<g class="${an&&!calm?'fi':''}"${ex}>${quad([x,y,z1],[x1,y,z1],[x1,y1,z1],[x,y1,z1],'pdt pdb')+quad([x1,y,z],[x1,y1,z],[x1,y1,z1],[x1,y,z1],'pdr pdb')+quad([x,y1,z],[x1,y1,z],[x1,y1,z1],[x,y1,z1],'pdl pdb')}</g>`})}
+ // krawędź z podziałką co 1
+ const [ax,ay]=P(0,k,0).split(',').map(Number),[bx2,by2]=P(k,k,0).split(',').map(Number);
+ s+=`<line class="pde" x1="${ax}" y1="${ay}" x2="${bx2}" y2="${by2}"/>`;
+ for(let i=0;i<=n;i++){const t=Math.min(i,k),[x,y]=P(t,k,0).split(',').map(Number);s+=`<circle class="pdk" cx="${x}" cy="${y}" r="3"/>`}
+ s+=`<text class="lbl pdel" x="${(ax+bx2)/2-14}" y="${(ay+by2)/2+20}" text-anchor="end">${k===1?'1':F(k)}</text>`;
+ return s}
+function pdPizza(cx,cy,r,cls=''){const SP=[[0,0,.16],[.5,.2,.13],[-.45,.32,.14],[.1,-.55,.13],[-.3,-.35,.12],[.42,-.38,.12],[.2,.58,.12],[-.62,-.05,.11]];
+ return `<g class="${cls}"><circle cx="${cx}" cy="${cy}" r="${r}" class="pzc"/><circle cx="${cx}" cy="${cy}" r="${r*0.86}" class="pzs"/>${SP.map(([x,y,q])=>`<circle cx="${(cx+x*r).toFixed(1)}" cy="${(cy+y*r).toFixed(1)}" r="${(q*r).toFixed(1)}" class="pzm"/>`).join('')}</g>`}
+function pdWedge(cx,cy,r,a0,a1,cl,ex=''){const p=a=>`${(cx+r*Math.sin(a)).toFixed(1)} ${(cy-r*Math.cos(a)).toFixed(1)}`;
+ return a1-a0>=2*Math.PI-1e-6?`<circle cx="${cx}" cy="${cy}" r="${r}" class="${cl}"${ex}/>`:`<path d="M${cx} ${cy}L${p(a0)}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${p(a1)}Z" class="${cl}"${ex}/>`}
+function tPodobne(){const S=PD;
+ M.innerHTML=`<div class="card"><h1>Podobieństwo: pola i objętości</h1><div class="fx" style="margin:4px 0">${KX('\\frac{a_2}{a_1}=k\\qquad\\frac{P_2}{P_1}=k^2\\qquad\\frac{V_2}{V_1}=k^3')}</div><p class="mut" style="margin:4px 0 0">Gdy figura albo bryła rośnie w skali \\(k\\), każdy odcinek wydłuża się \\(k\\) razy. Pole rośnie jednak \\(k^2\\) razy, a objętość \\(k^3\\) razy. Zobaczmy to na kostkach i na pizzy.</p>
+ <div class="chips" id="pdm">${[['k','Kostki'],['p','Zadanie z pizzą']].map(([m,t])=>`<button class="chip${S.m===m?' on':''}" data-m="${m}" aria-pressed="${S.m===m}">${t}</button>`).join('')}</div></div>
+ <div class="lay kk"><div class="card"><div id="pdpl"></div><div id="pdct"></div><div class="kbt"><button class="btn sec" id="pdb">‹ Wstecz</button><button class="btn" id="pdf">Dalej ›</button><button class="btn sec" id="pdp">▶ Od początku</button></div><p class="mut" id="pds" style="margin:6px 0 0;text-align:center"></p></div>
+ <div class="card"><div id="pdi"></div></div></div>
+ <div class="card"><h2>Jak z tego korzystać w zadaniu</h2><ul class="props">
+  <li><b>Skala to stosunek długości.</b> Wystarczy jedna para odpowiadających sobie odcinków: boków, wysokości, promieni, a nawet obwodów. Stosunek pól albo objętości nie jest skalą.</li>
+  <li><b>Od skali do pól i objętości:</b> podnosimy \\(k\\) do kwadratu albo do sześcianu. Dla \\(k=3\\) pola rosną \\(9\\) razy, a objętości \\(27\\) razy.</li>
+  <li><b>Od pól lub objętości do skali:</b> wyciągamy pierwiastek. Jeśli \\(\\frac{P_2}{P_1}=\\frac94\\), to \\(k=\\frac32\\), a wtedy \\(\\frac{V_2}{V_1}=\\frac{27}{8}\\).</li>
+  <li><b>Gdy \\(k<1\\), figura się zmniejsza.</b> Stożek podobny w skali \\(\\frac12\\) ma objętość \\(8\\) razy mniejszą.</li></ul></div>`;
+ const N=()=>S.m==='k'?3:4;
+ function ctls(){const el=document.getElementById('pdct');el.innerHTML=S.m==='k'?ctl('k','k',1,3,0.5,S.k,'ca'):ctl('d','d',30,60,1,S.d,'ca');bindCtl(el,S,()=>draw(0));
+  document.querySelectorAll('#pdm [data-m]').forEach(b=>{b.classList.toggle('on',b.dataset.m===S.m);b.setAttribute('aria-pressed',b.dataset.m===S.m)})}
+ function drawK(an){const k=S.k,st=S.st,calm=CALM(),u=38,k2=k*k,k3=k2*k,ki=Number.isInteger(k);
+  let s=pdCube(70,262,1,u,st,an,calm)+pdCube(282,262,k,u,st,an,calm);
+  s+=`<text class="lbl" x="70" y="290" text-anchor="middle">krawędź 1</text><text class="lbl" x="282" y="290" text-anchor="middle">krawędź ${F(k)}</text>`;
+  document.getElementById('pdpl').innerHTML=`<svg class="pl pd" viewBox="0 0 440 300" role="img" aria-label="Dwie kostki: krawędź 1 i krawędź ${F(k)}">${s}</svg>`;
+  let h='';const fx=t=>`<div class="fx">${KX(t)}</div>`;
+  if(st===0)h=`<div class="note"><b>Długości.</b> Mała kostka ma krawędź \\(1\\), duża – krawędź \\(k=${pdL(k)}\\). Każdy odcinek dużej kostki jest \\(${pdL(k)}\\) razy dłuższy: krawędź, przekątna ściany, przekątna kostki.</div>${fx(`\\frac{a_2}{a_1}=k=${pdL(k)}`)}`;
+  else if(st===1){h=`<div class="note"><b>Pola.</b> Ściana dużej kostki to kwadrat o boku \\(${pdL(k)}\\). Kratki to kwadraty jednostkowe, czyli ściany małej kostki.</div>${fx(`\\frac{P_2}{P_1}=k\\cdot k=k^2=${pdL(k2)}`)}`;
+   h+=ki?`<p>Na ścianie mieści się \\(${k}\\) rzędów po \\(${k}\\) kratek, razem \\(${k2}\\) ${pdPl(k2,'kratka','kratki','kratek')}.</p>`:`<p>Przy krawędziach kratki są niepełne. Na przykład dla \\(k=1{,}5\\) widzimy jedną pełną kratkę, dwie połówki i ćwiartkę: \\(1+2\\cdot\\frac12+\\frac14=2{,}25\\). Pola części zawsze sumują się do \\(k^2\\).</p>`;
+   h+=`<p class="mut">Całe pole powierzchni też rośnie \\(k^2\\) razy: \\(6k^2\\) zamiast \\(6\\).</p>`}
+  else if(st===2){h=`<div class="note"><b>Objętości.</b> Wypełnijmy dużą kostkę kostkami jednostkowymi warstwa po warstwie.</div>${fx(`\\frac{V_2}{V_1}=k\\cdot k\\cdot k=k^3=${pdL(k3,3)}`)}`;
+   h+=ki?`<p>Mamy \\(${k}\\) ${pdPl(k,'warstwę','warstwy','warstw')}, w każdej \\(${k2}\\) ${pdPl(k2,'kostka','kostki','kostek')}, razem \\(${k}\\cdot ${k2}=${k3}\\).</p>`:`<p>Ostatnia warstwa i kostki przy ścianach są niepełne, ale razem dają \\(${pdL(k)}^3=${pdL(k3,3)}\\) kostek jednostkowych.</p>`}
+  else{h=`<h2>Podsumowanie dla \\(k=${pdL(k)}\\)</h2><div class="rztab"><table><tr><th></th><th>rośnie</th><th>dla \\(k=${pdL(k)}\\)</th></tr><tr><th>krawędź, obwód ściany</th><td>\\(k\\)</td><td>\\(${pdL(k)}\\)</td></tr><tr><th>pole ściany i całej powierzchni</th><td>\\(k^2\\)</td><td>\\(${pdL(k2)}\\)</td></tr><tr><th>objętość</th><td>\\(k^3\\)</td><td>\\(${pdL(k3,3)}\\)</td></tr></table></div>`;
+   h+=`<div class="note">To samo dotyczy każdej pary figur podobnych i brył podobnych, nie tylko kostek: trójkątów, kół, stożków, kul. Kostka jest wygodna, bo kratki i warstwy łatwo policzyć.</div>`;
+   if(k>1)h+=`<p class="mut">Przy krawędzi ${F(k)} razy dłuższej kostka waży ${F(k3,3)} razy więcej, choć wygląda „tylko” na ${F(k)} raza większą.</p>`}
+  document.getElementById('pdi').innerHTML=h}
+ function drawP(an){const st=S.st,calm=CALM(),d=S.d,k=d/30,k2=k*k,r0=44,R=r0*k,whole=Math.floor(k2+1e-9),rem=k2-whole,ok=50/k2<24-1e-9,eq=Math.abs(50/k2-24)<0.005;
+  const cx=300,cy=150,cs=['pzw1','pzw2'];
+  let s=pdPizza(70,85,r0)+pdPizza(70,215,r0)+pdPizza(cx,cy,R);
+  if(st>=3){const a=2*Math.PI/k2;let w='';for(let i=0;i<whole&&i<8;i++){const ex=an&&!calm?` style="animation-delay:${i*450}ms"`:'';w+=pdWedge(cx,cy,R,i*a,Math.min((i+1)*a,2*Math.PI),cs[i%2]+(an&&!calm?' fi':''),ex);
+     const m=(i+0.5)*a;w+=`<text class="lbl pzl${an&&!calm?' fi':''}"${ex} x="${(cx+0.58*R*Math.sin(m)).toFixed(1)}" y="${(cy-0.58*R*Math.cos(m)+5).toFixed(1)}" text-anchor="middle">${i+1}</text>`}
+   if(rem>0.01){const ex=an&&!calm?` style="animation-delay:${whole*450}ms"`:'',m=(whole*a+2*Math.PI)/2;w+=pdWedge(cx,cy,R,whole*a,2*Math.PI,'pzw3'+(an&&!calm?' fi':''),ex);
+     w+=`<text class="lbl pzl${an&&!calm?' fi':''}"${ex} x="${(cx+0.62*R*Math.sin(m)).toFixed(1)}" y="${(cy-0.62*R*Math.cos(m)+5).toFixed(1)}" text-anchor="middle">${Math.abs(rem-0.25)<1e-6?'¼':F(rem,2)}</text>`}
+   s+=w;s+=pdWedge(70,85,r0,0,2*Math.PI,'pzw1')+pdWedge(70,215,r0,0,2*Math.PI,'pzw2')+`<text class="lbl pzl" x="70" y="90" text-anchor="middle">1</text><text class="lbl pzl" x="70" y="220" text-anchor="middle">2</text>`}
+  if(st>=1&&st<3){s+=`<line class="pde" x1="${cx}" y1="${cy}" x2="${cx+R}" y2="${cy}"/><line class="pde" x1="70" y1="85" x2="${70+r0}" y2="85"/><text class="lbl pdel" x="${cx+R/2}" y="${cy-8}" text-anchor="middle">${k===1.5?'1,5r':F(k,2)+'r'}</text><text class="lbl pdel" x="${70+r0/2}" y="77" text-anchor="middle">r</text>`}
+  s+=`<text class="lbl" x="70" y="292" text-anchor="middle">mała: 30 cm, 24 zł</text><text class="lbl" x="${cx}" y="292" text-anchor="middle">duża: ${d} cm, 50 zł</text>`;
+  document.getElementById('pdpl').innerHTML=`<svg class="pl pd" viewBox="0 0 440 300" role="img" aria-label="Dwie małe pizze o średnicy 30 cm i duża o średnicy ${d} cm">${s}</svg>`;
+  const zad=`<div class="okm"><b>Zadanie.</b> Pizzeria sprzedaje pizzę małą o średnicy \\(30\\) cm za \\(24\\) zł i dużą o średnicy \\(${d}\\) cm za \\(50\\) zł. Co bardziej się opłaca: dwie małe pizze czy jedna duża? Ciasto jest tak samo grube.</div>`;
+  const fx=t=>`<div class="fx">${KX(t)}</div>`;let h='';
+  if(st===0)h=zad+`<p>Pierwsze wrażenie bywa takie: duża pizza jest tylko półtora raza większa od małej, więc dwie małe za \\(48\\) zł to więcej jedzenia za mniej pieniędzy. Sprawdźmy to rachunkiem.</p>`;
+  else if(st===1)h=`<div class="note"><b>Skala.</b> Koła są zawsze podobne. Skalę wyznacza stosunek średnic, czyli także promieni.</div>${fx(`k=\\frac{${d}}{30}=${pdL(k,3)}`)}<p>Tyle razy dłuższy jest promień, średnica i obwód, więc także brzeg pizzy.</p>`;
+  else if(st===2)h=`<div class="note"><b>Pole.</b> Pole koła o promieniu \\(kr\\) porównujemy z polem koła o promieniu \\(r\\).</div>${fx(`P_{\\text{d}}=\\pi(${pdL(k,3)}r)^2=${pdL(k2,4)}\\cdot\\pi r^2=${pdL(k2,4)}\\,P_{\\text{m}}`)}<p>Pole rośnie \\(k^2\\) razy, a nie \\(k\\) razy. ${k===1.5?'Duża pizza ma więc pole \\(2{,}25\\) raza większe niż mała, a nie \\(1{,}5\\) raza.':''}</p>`;
+  else if(st===3){h=`<div class="note"><b>Pokrójmy dużą pizzę.</b> Każdy klin oznaczony liczbą ma pole jednej małej pizzy.</div>`;
+   h+=whole>=2?`<p>Mieszczą się ${whole===2?'dwa takie kliny':whole+' takie kliny'}${rem>0.01?` i zostaje jeszcze ${Math.abs(rem-0.25)<1e-6?'ćwierć':F(rem,2)} małej pizzy`:''}. Jedna duża pizza to ${KX(pdL(k2,4)+'\\,P_{\\text{m}}')}, czyli ${k2>2+1e-9?'więcej niż':k2<2-1e-9?'mniej niż':'dokładnie'} dwie małe.</p>`:`<p>Mieści się jeden klin i ${F(rem,2)} małej pizzy, czyli mniej niż dwie małe.</p>`;
+   h+=`<p class="mut">Duża pizza ma pole równe dwóm małym, gdy \\(k^2=2\\), czyli \\(k=\\sqrt2\\approx1{,}41\\) i średnica około \\(42{,}4\\) cm.</p>`}
+  else{const c=50/k2;h=zad+`<div class="note"><b>Cena za pole jednej małej pizzy.</b> W małej pizzy płacimy \\(24\\) zł. W dużej mamy \\(${pdL(k2,4)}\\) pola małej za \\(50\\) zł.</div>${fx(`\\frac{50\\text{ zł}}{${pdL(k2,4)}}\\approx${pdL(c,2)}\\text{ zł}`)}`;
+   h+=`<p><b>Odpowiedź.</b> ${eq?'Obie możliwości kosztują tyle samo w przeliczeniu na pole.':ok?`Bardziej opłaca się jedna duża pizza: za pole jednej małej płacimy w niej około \\(${pdL(c,2)}\\) zł zamiast \\(24\\) zł.`:`Bardziej opłacają się dwie małe pizze: w dużej za pole jednej małej płacimy około \\(${pdL(c,2)}\\) zł zamiast \\(24\\) zł.`}</p>`;
+   h+=`<p class="mut">Przesuń suwak średnicy dużej pizzy. Przy cenie \\(50\\) zł duża pizza staje się korzystniejsza od średnicy około \\(43{,}3\\) cm, bo wtedy \\(k^2\\) przekracza \\(\\frac{50}{24}\\).</p>`;
+   if(k>1)h+=`<div class="note">Brzeg rośnie tylko \\(k\\) razy, a pole \\(k^2\\) razy. Dlatego w dużej pizzy na każdy centymetr brzegu przypada więcej środka.</div>`}
+  document.getElementById('pdi').innerHTML=h}
+ function draw(an){const n=N();if(S.st>n)S.st=n;(S.m==='k'?drawK:drawP)(an);
+  document.getElementById('pds').textContent=`Krok ${S.st+1} z ${n+1}`;document.getElementById('pdb').disabled=S.st<=0;document.getElementById('pdf').disabled=S.st>=n}
+ function step(d){clearT();const o=S.st;S.st=Math.max(0,Math.min(N(),S.st+d));draw(d>0&&S.st!==o)}
+ function play(){clearT();S.st=0;draw(true);timers.push(setInterval(()=>{if(S.st>=N()){clearT();return}S.st++;draw(true)},S.m==='k'?2600:3200))}
+ document.getElementById('pdb').onclick=()=>step(-1);document.getElementById('pdf').onclick=()=>step(1);document.getElementById('pdp').onclick=play;
+ document.querySelectorAll('#pdm [data-m]').forEach(b=>b.onclick=()=>{if(S.m===b.dataset.m)return;clearT();S.m=b.dataset.m;S.st=0;ctls();draw(true)});
+ ctls();if(S.st<0&&!CALM())play();else{if(S.st<0)S.st=N();draw(false)}}
+
 // ---------- nawigacja ----------
-const VIEWS={kratka:()=>tKratka('sin'),kratkah:()=>tKratka('h1'),kratkaw:()=>tKratka('e2'),viete:tViete,prawd:tPrawd,kostki:tKostki,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,reszty:tReszty,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,przekroje:tPrzekroje,cavalieri:tCavalieri,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi,fraktale:tFraktale,buffon:tBuffon};
+const VIEWS={kratka:()=>tKratka('sin'),kratkah:()=>tKratka('h1'),kratkaw:()=>tKratka('e2'),viete:tViete,prawd:tPrawd,kostki:tKostki,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,reszty:tReszty,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,przekroje:tPrzekroje,cavalieri:tCavalieri,podobne:tPodobne,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi,fraktale:tFraktale,buffon:tBuffon};
 // skróty z ciekawostek: otwierają narzędzie od razu we właściwym trybie
 const ALIAS={cantor:['fraktale','cantor'],koch:['fraktale','koch'],sierpinski:['fraktale','sier'],igla:['buffon','igla'],montecarlo:['buffon','mc']};
 function route(){clearT();onTheme=null;let k=(location.hash||'#pascal').slice(1),md;if(ALIAS[k])[k,md]=ALIAS[k];const v=VIEWS[k]?k:'pascal';
