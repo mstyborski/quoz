@@ -1,6 +1,6 @@
 # Testy lokalne
 
-Wszystkie moduły naraz: `bash tests/wszystkie.sh` (wybrane: `bash tests/wszystkie.sh matura test`). Skrypt sam uruchamia mocki na portach 8787–8792 i korzysta z bibliotek z `vendor/`.
+Wszystkie moduły naraz: `bash tests/wszystkie.sh` (wybrane: `bash tests/wszystkie.sh matura test`). Skrypt sam uruchamia mocki na portach 8787–8792 i korzysta z bibliotek z `vendor/`. Q Maturę sprawdza na serwerze Supabase (`tests/supabase/uruchom.sh`, potrzebne Postgres 16 i Deno), bo jej arkusz jest już tylko raportem i stary serwer nie zna nowych funkcji; mock matury na 8791 służy już tylko testowi zabezpieczeń.
 
 PIN 1213 w danych testowych dotyczy wyłącznie lokalnego mocka. PIN-y w prawdziwych arkuszach muszą być inne (co najmniej 8 cyfr), bo to repozytorium jest publiczne.
 
@@ -77,10 +77,12 @@ GS=matura/apps_script.gs FIX=tests/matura_fixture.json node tests/server.js 8791
 MARKED=<ścieżka do marked.min.js> KATEX=<katalog katex/dist> python3 tests/e2e_matura.py http://localhost:8791 [katalog_na_zrzuty]   # bez MARKED tylko testy API
 ```
 
+Mock Q Matury pokazuje stan sprzed przenosin na Supabase: `e2e_matura.py` i `e2e_matura_poziomy.py` sprawdzają funkcje, których stary serwer nie ma (limit uczniów nauczyciela, zmiana imienia), więc na mocku nie przechodzą. Właściwe testy Q Matury to zestaw Supabase poniżej.
+
 Ten sam test na serwerze Supabase (Postgres 16 lokalnie, Deno; bez Dockera i bez połączenia z Supabase):
 
 ```
-bash tests/supabase/uruchom.sh           # baza z supabase/migrations, serwer tests/supabase/serwer.ts na 8794, tests/e2e_matura.py
+bash tests/supabase/uruchom.sh           # baza z supabase/migrations, serwer tests/supabase/serwer.ts na 8794: e2e_matura, import, logowanie, poziomy, odświeżanie
 bash tests/supabase/uruchom.sh serwer    # tylko baza i serwer: http://localhost:8794/matura/?k=ABC234
 bash tests/supabase/uruchom.sh logowanie [katalog_na_zrzuty]   # logowanie przez Google, Apple i e-mail (tests/e2e_matura_logowanie.py)
 ```

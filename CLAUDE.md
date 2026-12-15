@@ -72,15 +72,15 @@ Q Matura będzie przechowywać dane osobowe uczniów i nauczycieli, w tym osób 
 
 ## Testy
 
-Wymagania: Node 18+, Python 3 z `playwright` i Chromium. Mock uruchamia prawdziwy `apps_script.gs` w Node na arkuszu z pliku `tests/*_fixture.json`. Pełna lista poleceń: `tests/README.md`. Instrukcja pracy w Claude Code dla właściciela: `docs/CLAUDE_CODE.md`. Najczęstsze:
+Wymagania: Node 18+, Python 3 z `playwright` i Chromium; do testów serwerów Supabase także Postgres 16 i Deno (`npm i -g deno`; w nowym kontenerze Claude zwykle trzeba doinstalować `pip install playwright` i Deno). Mock uruchamia prawdziwy `apps_script.gs` w Node na arkuszu z pliku `tests/*_fixture.json`; serwery Supabase testuje `tests/supabase/uruchom.sh <tryb>` na lokalnym Postgresie, bez połączenia z Supabase. Pełna lista poleceń: `tests/README.md`. Instrukcja pracy w Claude Code dla właściciela: `docs/CLAUDE_CODE.md`. Najczęstsze:
 
 ```
-node tests/server.js 8787                                                      # v2: quiz, głosowania
-GS=matura/apps_script.gs FIX=tests/matura_fixture.json node tests/server.js 8791
-MARKED=vendor/marked.min.js KATEX=vendor/katex python3 tests/e2e_matura.py http://localhost:8791
+node tests/server.js 8787                      # v2: quiz, głosowania (mock)
+bash tests/supabase/uruchom.sh                 # Q Matura na serwerze Supabase
+bash tests/supabase/uruchom.sh qquiz           # tryby: qquiz, qtest, moduly (Impo, Pytania, Fiszki), qkolo, logowanie
 ```
 
-Wszystkie testy jednym poleceniem: `bash tests/wszystkie.sh` (albo tylko wybrane moduły, np. `bash tests/wszystkie.sh matura`); trwa kilkanaście minut. Po każdej zmianie uruchom testy modułu, którego dotyczy (i `tests/e2e_security.py` przy zmianach serwera). Nie zgłaszaj zakończenia, jeśli testy nie przechodzą. Przy zmianach wyglądu zrób zrzut ekranu Playwrightem i obejrzyj go.
+Wszystkie testy jednym poleceniem: `bash tests/wszystkie.sh` (albo tylko wybrane moduły, np. `bash tests/wszystkie.sh matura`); trwa kilkanaście minut. Q Maturę sprawdza na serwerze Supabase, pozostałe moduły na mockach; pełne zestawy Supabase pozostałych modułów uruchamia się osobno (`tests/supabase/uruchom.sh <tryb>`). Po każdej zmianie uruchom testy modułu, którego dotyczy (i `tests/e2e_security.py` przy zmianach serwera). Nie zgłaszaj zakończenia, jeśli testy nie przechodzą. Przy zmianach wyglądu zrób zrzut ekranu Playwrightem i obejrzyj go.
 
 ## Q Matura – szczegóły
 
