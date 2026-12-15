@@ -45,6 +45,9 @@ body.tryb-nagr .uklad{grid-template-columns:minmax(360px,36vw) 1fr}
 .sterowanie{display:grid;grid-template-columns:auto 1fr auto;gap:8px;margin-bottom:10px}
 button.duzy{font-size:18px;padding:12px 14px;font-weight:600}
 button.rec.duzy{width:100%}
+.poNagraniu{margin:10px 0;padding:10px 12px;border:1px solid #b9d7c3;background:#f2faf5;border-radius:10px}
+.poNagraniu video{display:block;width:100%;max-height:28vh;margin:8px 0;border-radius:6px;background:#000}
+.poNagraniu span{color:#5b6579;font-size:14px}
 .odliczanie{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(15,22,38,.55);color:#fff;pointer-events:none}
 .odliczanie span{font-size:min(40vh,320px);font-weight:700;line-height:1;text-shadow:0 4px 24px rgba(0,0,0,.35)}
 .odliczanie small{font-size:16px;opacity:.8;margin-top:12px}
@@ -136,6 +139,14 @@ body.sama-kartka canvas#kartka{box-shadow:none;border-radius:0}
       </div>
       <button class="rec duzy" id="bNagraj">● Zacznij nagranie</button>
       <div class="poziom" id="poziom" hidden><i></i></div>
+      <div class="poNagraniu" id="poNagraniu" hidden>
+        <b>Nagranie gotowe</b> <span id="ostInfo"></span>
+        <video id="ostWideo" controls playsinline></video>
+        <div class="wiersz">
+          <button class="gl" id="bZapisz">Zapisz plik</button>
+          <button id="bOdrzuc">Odrzuć</button>
+        </div>
+      </div>
       <p class="opis maly">Po naciśnięciu „Zacznij nagranie” pojawi się odliczanie 3, 2, 1. Nagranie zaczyna się w chwili, gdy liczby znikną; odliczania nie ma w filmie. Spacja pisze następny krok, strzałka w lewo go cofa, P wstrzymuje pisanie.</p>
       <div class="wiersz">
         <button id="bOdNowa">Od początku</button>
@@ -758,7 +769,21 @@ function pokazStan() {
   } else { s.textContent = pauza ? 'Pauza pisania' : ''; s.className = 'stan'; }
 }
 function czasNagrania() { const t = Math.floor((performance.now() - czasNagr) / 1000); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
-let odliczanie = null;
+let odliczanie = null, ostatnie = null;   // ostatnie: nagranie czekające na decyzję
+function zamknijOstatnie() {
+  if (!ostatnie) return;
+  $('ostWideo').pause(); $('ostWideo').removeAttribute('src'); $('ostWideo').load();
+  URL.revokeObjectURL(ostatnie.url); ostatnie = null;
+  $('poNagraniu').hidden = true; $('bNagraj').hidden = false;
+}
+$('bZapisz').onclick = () => {
+  const a = document.createElement('a'); a.href = ostatnie.url; a.download = ostatnie.nazwa;
+  document.body.appendChild(a); a.click(); a.remove();
+  const n = ostatnie.nazwa; ostatnie.zapisane = true;
+  setTimeout(zamknijOstatnie, 1500);
+  komunikat('Plik ' + n + ' trafił do folderu pobranych plików.');
+};
+$('bOdrzuc').onclick = () => { zamknijOstatnie(); komunikat('Nagranie odrzucone. Można nagrać jeszcze raz.'); };
 function odlicz() {   // 3, 2, 1; zwraca false, gdy przerwano klawiszem Esc
   return new Promise(gotowe => {
     const el = $('odliczanie'); let n = 3;
@@ -802,10 +827,10 @@ async function nagraj() {
     const plik = new Blob(czesci, { type: rodzaj });
     const d = new Date(), dd = n => String(n).padStart(2, '0');
     const nazwa = `kartka-${d.getFullYear()}-${dd(d.getMonth() + 1)}-${dd(d.getDate())}-${dd(d.getHours())}${dd(d.getMinutes())}.${/mp4/.test(rodzaj) ? 'mp4' : 'webm'}`;
-    const a = document.createElement('a'); a.href = URL.createObjectURL(plik); a.download = nazwa;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    komunikat('Nagranie zapisane jako ' + nazwa + '.');
+    ostatnie = { url: URL.createObjectURL(plik), nazwa, zapisane: false };
+    $('ostWideo').src = ostatnie.url;
+    $('ostInfo').textContent = `(${czasNagrania()}, ${(plik.size / 1048576).toFixed(1).replace('.', ',')} MB). Obejrzyj je, a potem zapisz albo odrzuć.`;
+    $('poNagraniu').hidden = false; $('bNagraj').hidden = true;
   };
   $('bNagraj').disabled = true;
   const ok = await odlicz();
@@ -862,6 +887,7 @@ document.addEventListener('keydown', e => {
 });
 document.querySelectorAll('button').forEach(b => b.addEventListener('keydown', e => { if (e.key === ' ') e.preventDefault(); }));
 
+window.addEventListener('beforeunload', e => { if (nagrywanie || (ostatnie && !ostatnie.zapisane)) { e.preventDefault(); e.returnValue = ''; } });
 przebuduj();
 </script>
 </body>
