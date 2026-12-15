@@ -18,11 +18,11 @@ Na komputerze menu otwiera okrągły przycisk w lewym dolnym rogu, na telefonie 
 
 ## Mój wygląd
 
-Strona `profil/` pozwala uczestnikowi wybrać skórkę (Jasna, Nocna, Morska, Stokrotki, Maki, Japonia, Brazylia, Wysoki kontrast albo „Jak ustawił prowadzący”), czytelną czcionkę Atkinson Hyperlegible, wielkość tekstu (100, 115 lub 130%), spokojny tryb bez animacji, wyczuwalne kliknięcia (wibracja) i ozdoby świąteczne. Ustawienia zostają tylko w przeglądarce, bez konta. Własna skórka uczestnika ma pierwszeństwo przed paletą wybraną przez prowadzącego. Q Matura ma własne skórki w Ustawieniach.
+Strona `profil/` pozwala uczestnikowi wybrać jedną z tych samych skórek co w Q Maturze (Bezpieczne dla daltonistów, Stokrotki, Maki, Japonia, Misa tybetańska, Alhambra, ciemny Nokturn) albo „Jak ustawił prowadzący”, czytelną czcionkę Atkinson Hyperlegible, wielkość tekstu (100, 115 lub 130%), spokojny tryb bez animacji, wyczuwalne kliknięcia (wibracja) i ozdoby świąteczne. Ustawienia zostają tylko w przeglądarce, bez konta. Własna skórka uczestnika ma pierwszeństwo przed paletą wybraną przez prowadzącego. Q Matura ma te same skórki we własnych Ustawieniach. Kto miał zapisaną dawną skórkę Nocną, dostaje Nokturn, a pozostałe dawne skórki (Jasna, Morska, Brazylia, Wysoki kontrast) wracają do palety prowadzącego.
 
 ## Motyw świąteczny
 
-Przełącznik jest w panelu Quizu (Ustawienia, karta „Motyw świąteczny całego QUOZ”). Włączony dodaje we wszystkich modułach ozdoby rysowane kredką: wioskę, choinkę, girlandę i śnieg. Uczestnicy bez własnej skórki dostają paletę świąteczną, a Q Matura same ozdoby. Telefony sprawdzają przełącznik najwyżej co 30 minut i tylko od listopada do stycznia. Podgląd bez włączania: dopisek `?swieta=1` w adresie dowolnej strony. Uczestnik może wyłączyć ozdoby w „Mój wygląd”.
+Przełącznik jest w panelu Quizu (Ustawienia, karta „Motyw świąteczny całego QUOZ”). Włączony dodaje we wszystkich modułach ozdoby rysowane kredką: wioskę, choinkę, girlandę i śnieg. Kolory modułów i skórek pozostają bez zmian. Telefony sprawdzają przełącznik najwyżej co 30 minut i tylko od listopada do stycznia. Podgląd bez włączania: dopisek `?swieta=1` w adresie dowolnej strony. Uczestnik może wyłączyć ozdoby w „Mój wygląd”.
 
 ## Wzory i rysunki
 
