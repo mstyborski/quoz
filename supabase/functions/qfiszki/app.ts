@@ -232,8 +232,8 @@ async function sync(sql: Sql, d: O, c: C) {
         values (${u.key}, ${id}, ${deckOf[id]}, ${p.box}, ${p.next}, ${p.n}, ${p.bad}, now(), ${sid})
         on conflict (klucz, karta) do update set pudelko = excluded.pudelko, nastepna = excluded.nastepna, odp = excluded.odp,
           pomylki = excluded.pomylki, ostatnio = now(), sesja = excluded.sesja`;
-      await tx`insert into qfiszki.odpowiedzi (klucz, karta, talia, ocena, pewnosc, tryb)
-        values (${u.key}, ${id}, ${deckOf[id]}, ${r === 'ok' ? 2 : r === 'bad' ? 0 : 1}, ${pw}, ${tryb})`;
+      await tx`insert into qfiszki.odpowiedzi (klucz, karta, talia, ocena, pewnosc, tryb, wpis)
+        values (${u.key}, ${id}, ${deckOf[id]}, ${r === 'ok' ? 2 : r === 'bad' ? 0 : 1}, ${pw}, ${tryb}, ${it.w === 1})`;
       saved++;
     }
     if (saved) await tx`update qfiszki.uczestnicy set ostatnio = now(), zmiana = now() where klucz = ${u.key}`;
@@ -290,17 +290,19 @@ async function ruch(sql: Sql) {
   const [wd] = await sql`select coalesce(min(dzien), current_date)::text as od from qfiszki.wejscia`;
   // Pewność a wynik i tryb przeplatany (od wdrożenia dziennika odpowiedzi, 2026-12-15)
   const pw: O = {};
-  (await sql`select klucz, pewnosc, ocena, tryb, count(*)::int as n from qfiszki.odpowiedzi group by klucz, pewnosc, ocena, tryb`).forEach((r) => {
-    const x = pw[r.klucz] || (pw[r.klucz] = { cal: cal0(), mix: 0 });
+  // wr: [z zapisem odpowiedzi, w tym „Wiem”, bez zapisu, w tym „Wiem”]
+  (await sql`select klucz, pewnosc, ocena, tryb, wpis, count(*)::int as n from qfiszki.odpowiedzi group by klucz, pewnosc, ocena, tryb, wpis`).forEach((r) => {
+    const x = pw[r.klucz] || (pw[r.klucz] = { cal: cal0(), mix: 0, wr: [0, 0, 0, 0] });
     if (r.pewnosc !== null) x.cal[r.pewnosc][r.ocena] += r.n;
     if (r.tryb === 'm') x.mix += r.n;
+    const j = r.wpis ? 0 : 2; x.wr[j] += r.n; if (r.ocena === 2) x.wr[j + 1] += r.n;
   });
   return { ok: 1, today: td, from: od, since: wd.od,
     groups: gs.map((g) => ({ name: g.name, albums: g.albums })),
     users: us.map((u) => { const t = tot[u.key] || {}, p = pr[u.key] || {};
       return { key: u.key, name: u.name, uid: u.uid, group: u.group, on: u.on, created: fmt(u.created), entry: fmt(u.entry),
         n: t.n || 0, days: t.dni || 0, answers: p.odp || 0, seen: p.karty || 0, known: p.opan || 0, last: fmt(u.last),
-        cal: pw[u.key] ? pw[u.key].cal : null, mix: pw[u.key] ? pw[u.key].mix : 0 }; }),
+        cal: pw[u.key] ? pw[u.key].cal : null, mix: pw[u.key] ? pw[u.key].mix : 0, wr: pw[u.key] ? pw[u.key].wr : [0, 0, 0, 0] }; }),
     days };
 }
 async function accessView(sql: Sql) {

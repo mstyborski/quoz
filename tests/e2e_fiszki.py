@@ -125,7 +125,7 @@ if QQ:
     L2 = api({'type': 'load', 'name': '100102', 'pin': '2468', 'deck': 'RR2'})
     ok(all(c['deck'] == 'RR2' for c in L2['cards']), 'karty niosą nazwę talii (przeplatanie części)')
     c2 = [c['id'] for c in L2['cards']]
-    api({'type': 'sync', 'name': '100102', 'pin': '2468', 'items': [{'id': c2[0], 'r': 'bad', 'sid': 'P', 'p': 2}, {'id': c2[1], 'r': 'ok', 'sid': 'P', 'p': 2, 'm': 'm'},
+    api({'type': 'sync', 'name': '100102', 'pin': '2468', 'items': [{'id': c2[0], 'r': 'bad', 'sid': 'P', 'p': 2, 'w': 1}, {'id': c2[1], 'r': 'ok', 'sid': 'P', 'p': 2, 'm': 'm'},
         {'id': c2[2], 'r': 'ok', 'sid': 'P', 'p': 0, 'm': 'm'}, {'id': c2[3], 'r': 'almost', 'sid': 'P', 'p': 7}]})
     r = api({'type': 'login', 'name': '100102', 'pin': '2468'})
     P2 = {x['id']: x for x in api({'type': 'load', 'name': '100102', 'pin': '2468', 'deck': 'RR2'})['cards']}
@@ -138,6 +138,7 @@ if QQ:
     R = api({'type': 'admin', 'pin': '1213', 'op': 'ruch'})
     me = [x for x in R['users'] if x['name'] == '100102'][0]
     ok(me['mix'] == 2 and me['cal'][2] == [1, 0, 1], 'Aktywność: odpowiedzi przeplatane i pewność na osobę')
+    ok(me['wr'] == [1, 0, 3, 2], 'Aktywność: odpowiedzi z zapisem i bez zapisu (z ocenami „Wiem”)')
     api({'type': 'admin', 'pin': '1213', 'op': 'gset', 'name': 'Rocznik 2026', 'albums': '100101\n100103'})
     ok(api({'type': 'login', 'name': '100102', 'pin': '2468'})['ok'] == 0, 'osoba usunięta z listy traci dostęp')
     ok(api({'type': 'login', 'create': 1, 'name': 'Ewa', 'pin': '1111'}).get('needCode') == 1, 'pseudonim bez kodu i spoza list: prośba o kod')
@@ -198,7 +199,13 @@ with sync_playwright() as p:
     ok(pg.locator('.grade').count() == 0 and pg.locator('#cf.flash').count() == 1, 'dotknięcie karty bez oceny pewności wskazuje przyciski pewności')
     if SHOTS: pg.screenshot(path=SHOTS + '/fiszki_pewnosc.png')
     # pierwsza: na pewno, a potem nie wiem (wraca w sesji), potem wiem
+    ok(pg.locator('#wa').count() == 1, 'pole na własną odpowiedź przed odsłonięciem (domyślnie włączone)')
+    pg.fill('#wa', 'Moja odpowiedź $x^2$')
+    if pg.locator('#hb').count(): pg.click('#hb')
+    ok(pg.input_value('#wa') == 'Moja odpowiedź $x^2$', 'wpisana odpowiedź zostaje po otwarciu podpowiedzi')
     pg.click('#cf [data-p="2"]'); pg.wait_for_selector('.grade')
+    ok('Moja odpowiedź' in pg.inner_text('#fc .mine') and pg.locator('#wa').count() == 0, 'po odsłonięciu własna odpowiedź obok odpowiedzi z karty')
+    if SHOTS: pg.screenshot(path=SHOTS + '/fiszki_wlasna_odpowiedz.png')
     ok('wiem na pewno' in pg.inner_text('.pwl'), 'po odsłonięciu widać zapowiedzianą pewność')
     ok(pg.inner_text('[data-r="ok"] small') == 'wróci za 2 dni' and pg.inner_text('[data-r="almost"] small') == 'wróci jutro', 'przyciski ocen mówią, kiedy karta wróci')
     if KATEX: ok(pg.locator('#fc .back .katex').count() > 0, 'wzór na odwrocie wyrenderowany przez KaTeX')
@@ -216,6 +223,7 @@ with sync_playwright() as p:
     ok('Pewność a wynik' in t and pg.locator('.cal').count() == 3 and 'pewność była większa niż wynik' in t, 'podsumowanie: pewność a wynik i karta z pewnością bez pokrycia')
     ok('Zgadywane, a trafne: 1' in t and 'ta karta wróci jutro' in t, 'podsumowanie: zgadywane, a trafne')
     ok([x.get('p') for x in json.loads(pg.evaluate('localStorage.getItem("qf_pend")'))] == [2, 0, 1], 'pewność trafia do kolejki zapisu')
+    ok([x.get('w') for x in json.loads(pg.evaluate('localStorage.getItem("qf_pend")'))] == [1, None, None], 'zapis odpowiedzi trafia do kolejki tylko jako znacznik')
     ok(pg.inner_text('.sum').split()[0] == '2', 'podsumowanie: 2 × wiem (powtórzona karta liczona raz)')
     ok(len(json.loads(pg.evaluate('localStorage.getItem("qf_pend")'))) == 3, 'bez sieci: 3 odpowiedzi czekają w kolejce')
     ok('Kiedy wrócą' in pg.inner_text('body') and pg.locator('#again').count() == 1, 'podsumowanie: plan powtórek i powtórka trudnych kart')
@@ -227,17 +235,17 @@ with sync_playwright() as p:
     ok(len(rows) == 3 and sorted(r[3] for r in rows) == ([1, 1, 2] if QQ else [1, 2, 2]), 'po powrocie sieci kolejka zapisana (pudełka 1, 2, 2; na serwerze w bazie zgadnięta karta w pudełku 1)')
     ok('do powtórki 0' in pg.inner_text('.deck') and 'nowe 1' in pg.inner_text('.deck'), 'ekran talii po sesji')
     # ocena pewności wyłączona: karta odsłania się dotknięciem
-    pg.uncheck('#pwo')
+    pg.uncheck('#pwo'); pg.uncheck('#wpo')
     pg.click('.deck [data-m="free"]'); pg.wait_for_selector('#fc')
     ok('Karta 1 z 4' in pg.inner_text('.prog') and 'cała talia' in pg.inner_text('.brand'), 'Cała talia mimo braku zaległych powtórek')
-    ok(pg.locator('#cf').count() == 0, 'bez oceny pewności: brak przycisków pewności')
+    ok(pg.locator('#cf').count() == 0 and pg.locator('#wa').count() == 0, 'bez oceny pewności i zapisu: brak przycisków pewności i pola')
     pg.click('#fc'); pg.click('[data-r="ok"]'); pg.wait_for_selector('#un')
     ok(len(json.loads(pg.evaluate('localStorage.getItem("qf_pend")'))) == 1, 'ostatnia ocena czeka w kolejce, dopóki można ją cofnąć')
     pg.click('#un'); pg.wait_for_selector('.grade')
     ok('Karta 1 z 4' in pg.inner_text('.prog') and len(json.loads(pg.evaluate('localStorage.getItem("qf_pend")'))) == 0, 'Cofnij: wraca ta sama karta, ocena wyjęta z kolejki')
     pg.click('[data-r="ok"]'); pg.click('#ex'); pg.wait_for_selector('.sum')
     ok(pg.locator('.cal').count() == 0, 'bez oceny pewności: podsumowanie bez zestawienia pewności')
-    pg.click('#bk'); pg.wait_for_selector('.deck'); pg.check('#pwo')
+    pg.click('#bk'); pg.wait_for_selector('.deck'); pg.check('#pwo'); pg.check('#wpo')
     pg.wait_for_function('JSON.parse(localStorage.getItem("qf_pend")||"[]").length===0')
     ok(sorted(r[3] for r in sheet('Postępy')[1:] if r[0] == 'bartek') in ([1, 2, 2], [1, 1, 2, 2], [1, 1, 2], [1, 1, 1, 2]), 'nauka dowolna: wiem nie przesuwa kart (nowa karta najwyżej do pudełka 1)')
     # panel prowadzącego
@@ -254,7 +262,7 @@ with sync_playwright() as p:
         pg2.click('[data-t="ruch"]'); pg2.wait_for_selector('#rw .tiles')
         t = pg2.inner_text('#rw')
         ok('Ostatnie 7 dni' in t and 'Bartek' in t and 'wejścia razem' in t.lower(), 'panel: zakładka Aktywność z licznikiem wejść')
-        ok('Pewność a wynik' in t and '„Na pewno” potwierdzone' in t, 'panel Aktywność: pewność a wynik')
+        ok('Pewność a wynik' in t and '„Na pewno” potwierdzone' in t and 'zapisane w aplikacji przed odsłonięciem: 2' in t, 'panel Aktywność: pewność a wynik, zapis odpowiedzi')
         if SHOTS: pg2.screenshot(path=SHOTS + '/fiszki_aktywnosc.png', full_page=True)
     pg2.click('[data-t="imp"]'); pg2.wait_for_selector('#qi')
     pg2.select_option('#qc', 'Inne'); pg2.click('#qi'); pg2.wait_for_selector('.toast', state='visible')
