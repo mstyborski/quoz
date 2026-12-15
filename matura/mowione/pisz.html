@@ -28,9 +28,27 @@ details summary{cursor:pointer;color:#1f4fa8}
 details code{background:#eef1f6;padding:0 4px;border-radius:4px}
 details li{margin:3px 0}
 h2{font-size:14px;margin:14px 0 6px;color:#4a5468;text-transform:uppercase;letter-spacing:.04em}
-.sufler{border:1px solid #d5dbe5;border-radius:10px;padding:10px 12px;background:#fbfcfe;font-size:17px;line-height:1.5;min-height:60px}
-.sufler .dalej{margin-top:8px;padding-top:8px;border-top:1px dashed #d5dbe5;font-size:14px;color:#5b6579}
-.sufler .pusto{color:#8a93a5;font-size:14px}
+/* panel */
+.tryby{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eef1f6;padding:4px;border-radius:10px;margin-bottom:12px}
+.tryby button{border:0;background:transparent;font-weight:600;color:#4a5468;padding:9px 6px}
+.tryby button.wyb{background:#fff;color:#1f4fa8;box-shadow:0 1px 3px rgba(20,30,60,.15)}
+.opis.maly{font-size:13px;margin:6px 0}
+body.tryb-nagr .uklad{grid-template-columns:minmax(360px,36vw) 1fr}
+.naglowek{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#5b6579;margin-bottom:6px}
+.stanNagr{color:#c62828;font-weight:600}
+.czytaj{font-size:27px;line-height:1.45;color:#141a26;background:#fffdf3;border:1px solid #eadfb8;border-radius:12px;padding:16px 18px;min-height:38vh;max-height:56vh;overflow:auto}
+.czytaj p{margin:0 0 .55em}
+.czytaj .pusto{color:#7a8296;font-size:20px;margin-bottom:12px}
+.czytaj .na-kartce{font-size:20px;color:#5b6579}
+.dalejPanel{margin:10px 2px 12px;font-size:16px;color:#5b6579;line-height:1.45}
+.dalejPanel b{color:#3a4458}
+.sterowanie{display:grid;grid-template-columns:auto 1fr auto;gap:8px;margin-bottom:10px}
+button.duzy{font-size:18px;padding:12px 14px;font-weight:600}
+button.rec.duzy{width:100%}
+.odliczanie{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(15,22,38,.55);color:#fff;pointer-events:none}
+.odliczanie span{font-size:min(40vh,320px);font-weight:700;line-height:1;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.odliczanie small{font-size:16px;opacity:.8;margin-top:12px}
+.odliczanie[hidden]{display:none}
 .kroki{list-style:none;margin:0;padding:0;font-size:13.5px}
 .kroki li{padding:5px 8px;border-radius:7px;cursor:pointer;display:flex;gap:8px;align-items:baseline}
 .kroki li:hover{background:#eef2f8}
@@ -65,57 +83,65 @@ body.sama-kartka canvas#kartka{box-shadow:none;border-radius:0}
 <body>
 <div class="uklad">
   <aside class="panel">
-    <h1>Kartka z pisaniem</h1>
-    <p class="opis">Tekst z pola poniżej pojawia się na kartce w kratkę krok po kroku, a Ty opowiadasz, co się dzieje. Spacja, strzałka w prawo albo kliknięcie kartki pisze następny krok.</p>
-
-    <div class="wiersz">
-      <input type="text" id="zadId" placeholder="Numer zadania, np. PP-2025-05-15" autocomplete="off">
-      <button id="wczytaj">Wczytaj zadanie</button>
+    <div class="tryby" role="tablist">
+      <button id="tPrzygotuj" role="tab">1. Przygotuj tekst</button>
+      <button id="tNagrywaj" role="tab">2. Nagrywaj</button>
     </div>
     <div class="komunikat" id="komunikat"></div>
-    <textarea id="skrypt" spellcheck="false" aria-label="Treść do napisania na kartce"></textarea>
-    <details>
-      <summary>Jak zapisywać</summary>
-      <ul>
-        <li>Każdy wiersz to jedna linijka na kartce. Pusta linijka zaczyna nowy krok.</li>
-        <li>Wzory w znakach dolara: <code>$x^2-5x+6=0$</code>. Wzór w podwójnych dolarach <code>$$…$$</code> pisze się w wersji wystawionej, z dużymi ułamkami.</li>
-        <li>Wiersz zaczęty od <code>!</code> pisze się na czerwono.</li>
-        <li>Dwie spacje na początku wiersza przesuwają go o jedną kratkę w prawo.</li>
-        <li>Wiersz zaczęty od <code>%</code> to notatka do opowiadania. Widać ją tylko w ściądze, nie na kartce.</li>
-        <li>Wiersz <code>===</code> sprawia, że następny krok zaczyna się na czystej kartce.</li>
-      </ul>
-    </details>
 
-    <h2>Ściąga do opowiadania</h2>
-    <div class="sufler" id="sufler"></div>
+    <section id="sPrzygotuj">
+      <p class="opis">Wpisz albo wczytaj rozwiązanie. Każdy wiersz to linijka na kartce, pusta linijka zaczyna nowy krok, a wiersze zaczęte od % to tekst do czytania podczas nagrania.</p>
+      <div class="wiersz">
+        <input type="text" id="zadId" placeholder="Numer zadania, np. PP-2025-05-15" autocomplete="off">
+        <button id="wczytaj">Wczytaj zadanie</button>
+      </div>
+      <textarea id="skrypt" spellcheck="false" aria-label="Treść do napisania na kartce"></textarea>
+      <details>
+        <summary>Jak zapisywać</summary>
+        <ul>
+          <li>Wzory w znakach dolara: <code>$x^2-5x+6=0$</code>. Wzór w podwójnych dolarach <code>$$…$$</code> pisze się w wersji wystawionej, z dużymi ułamkami.</li>
+          <li>Wiersz zaczęty od <code>%</code> to tekst do czytania. Podczas nagrania widać go dużymi literami, na kartkę nie trafia.</li>
+          <li>Wiersz zaczęty od <code>!</code> pisze się na czerwono.</li>
+          <li>Dwie spacje na początku wiersza przesuwają go o jedną kratkę w prawo.</li>
+          <li>Wiersz <code>===</code> sprawia, że następny krok zaczyna się na czystej kartce.</li>
+        </ul>
+      </details>
+      <h2>Kroki</h2>
+      <p class="opis maly">Kliknięcie kroku pisze od razu wszystko, co jest przed nim.</p>
+      <ol class="kroki" id="kroki"></ol>
+      <details>
+        <summary>Ustawienia pisania</summary>
+        <label class="ust"><span>Tempo pisania</span><input type="range" id="tempo" min="0.4" max="3" step="0.1" value="1"><b id="tempoW">1,0×</b></label>
+        <label class="ust"><span>Wielkość pisma</span><input type="range" id="wielkosc" min="34" max="64" step="2" value="44"></label>
+        <label class="ust"><span>Kolor tuszu</span>
+          <select id="tusz">
+            <option value="#1d3f94">niebieski</option>
+            <option value="#1b1b1f">czarny</option>
+            <option value="#17663a">zielony</option>
+          </select></label>
+        <label class="ust"><span>Odstęp po kroku</span>
+          <select id="odstep"><option value="0">bez odstępu</option><option value="1" selected>1 kratka</option><option value="2">2 kratki</option></select></label>
+        <label class="ust"><span>Pióro na kartce</span><input type="checkbox" id="pioro" checked></label>
+      </details>
+    </section>
 
-    <div class="wiersz">
-      <button class="gl" id="bDalej" title="Spacja lub strzałka w prawo">Następny krok</button>
-      <button id="bCofnij" title="Strzałka w lewo">Cofnij krok</button>
-      <button id="bPauza" title="Klawisz P">Pauza</button>
-      <button id="bOdNowa">Od początku</button>
-    </div>
-    <div class="wiersz">
-      <button class="rec" id="bNagraj">● Nagraj film z głosem</button>
-      <button id="bKartka" title="Klawisz F, wyjście klawiszem Esc">Tylko kartka</button>
-    </div>
-    <div class="poziom" id="poziom" hidden><i></i></div>
-
-    <h2>Kroki</h2>
-    <ol class="kroki" id="kroki"></ol>
-
-    <h2>Ustawienia</h2>
-    <label class="ust"><span>Tempo pisania</span><input type="range" id="tempo" min="0.4" max="3" step="0.1" value="1"><b id="tempoW">1,0×</b></label>
-    <label class="ust"><span>Wielkość pisma</span><input type="range" id="wielkosc" min="34" max="64" step="2" value="44"></label>
-    <label class="ust"><span>Kolor tuszu</span>
-      <select id="tusz">
-        <option value="#1d3f94">niebieski</option>
-        <option value="#1b1b1f">czarny</option>
-        <option value="#17663a">zielony</option>
-      </select></label>
-    <label class="ust"><span>Odstęp po kroku</span>
-      <select id="odstep"><option value="0">bez odstępu</option><option value="1" selected>1 kratka</option><option value="2">2 kratki</option></select></label>
-    <label class="ust"><span>Pióro na kartce</span><input type="checkbox" id="pioro" checked></label>
+    <section id="sNagrywaj" hidden>
+      <div class="naglowek"><span id="licznikKr"></span><span class="stanNagr" id="stanNagr"></span></div>
+      <div class="czytaj" id="czytaj" aria-live="polite"></div>
+      <div class="dalejPanel" id="dalej"></div>
+      <div class="sterowanie">
+        <button id="bCofnij" title="Strzałka w lewo">← Cofnij</button>
+        <button class="gl duzy" id="bDalej" title="Spacja lub strzałka w prawo">Następny krok →</button>
+        <button id="bPauza" title="Klawisz P">Pauza</button>
+      </div>
+      <button class="rec duzy" id="bNagraj">● Zacznij nagranie</button>
+      <div class="poziom" id="poziom" hidden><i></i></div>
+      <p class="opis maly">Po naciśnięciu „Zacznij nagranie” pojawi się odliczanie 3, 2, 1. Nagranie zaczyna się w chwili, gdy liczby znikną; odliczania nie ma w filmie. Spacja pisze następny krok, strzałka w lewo go cofa, P wstrzymuje pisanie.</p>
+      <div class="wiersz">
+        <button id="bOdNowa">Od początku</button>
+        <button id="bKartka" title="Klawisz F, wyjście klawiszem Esc">Tylko kartka</button>
+      </div>
+    </section>
   </aside>
   <main class="scena">
     <canvas id="kartka" width="1920" height="1080" aria-label="Kartka w kratkę"></canvas>
@@ -123,6 +149,7 @@ body.sama-kartka canvas#kartka{box-shadow:none;border-radius:0}
   </main>
 </div>
 <div id="miara" aria-hidden="true"></div>
+<div class="odliczanie" id="odliczanie" hidden><span id="odlNr">3</span><small>Esc przerywa</small></div>
 
 <script src="../../vendor/katex/katex.min.js"></script>
 <script>
@@ -561,7 +588,7 @@ function przewinDo(cel, gotowe) {
 
 let zajety = false;
 async function nastepny() {
-  if (zajety) return;
+  if (zajety || odliczanie) return;
   if (aktywne) { dokonczTeraz(); return; }          // pierwsze naciśnięcie w trakcie pisania kończy bieżący krok
   if (nr >= kroki.length) { komunikat('To był ostatni krok. „Od początku” albo „Cofnij krok” pozwala nagrać jeszcze raz.'); return; }
   zajety = true;
@@ -645,15 +672,17 @@ function pokazKroki() {
     li.onclick = () => idzDo(i);
     ol.appendChild(li);
   });
-  const sf = $('sufler');
   const biez = kroki[nr - 1], nast = kroki[nr];
-  let h = '';
-  if (biez && biez.notatki.length) h += biez.notatki.map(n => `<div>${htmlNotatki(n)}</div>`).join('');
-  else if (biez) h += '<div class="pusto">Ten krok nie ma notatki.</div>';
-  else h += '<div class="pusto">Notatki z wierszy zaczętych od % pokażą się tutaj podczas pisania kroku.</div>';
-  if (nast) h += `<div class="dalej">Dalej (${nr + 1}/${kroki.length}): ${nast.notatki.length ? htmlNotatki(nast.notatki[0]) : (nast.linie.length ? htmlNotatki(nast.linie[0].tekst) : '')}</div>`;
-  else if (kroki.length) h += '<div class="dalej">Wszystkie kroki są już na kartce.</div>';
-  sf.innerHTML = h;
+  const akapity = k => k.notatki.map(n => `<p>${htmlNotatki(n)}</p>`).join('');
+  const naKartce = k => k.linie.map(l => htmlNotatki(l.tekst)).join('<br>');
+  $('licznikKr').textContent = kroki.length ? (nr ? `Krok ${nr} z ${kroki.length}` : `Przed pierwszym krokiem (kroków: ${kroki.length})`) : 'Brak kroków';
+  let h;
+  if (biez) h = biez.notatki.length ? akapity(biez) : `<div class="na-kartce">Na kartce:<br>${naKartce(biez)}</div>`;
+  else if (nast) h = `<div class="pusto">Spacja albo „Następny krok” zacznie pisać krok 1.</div>` + (nast.notatki.length ? akapity(nast) : '');
+  else h = '<div class="pusto">Najpierw przygotuj tekst w zakładce 1.</div>';
+  $('czytaj').innerHTML = h;
+  $('czytaj').scrollTop = 0;
+  $('dalej').innerHTML = !biez ? '' : nast ? `<b>Dalej:</b> ${nast.notatki.length ? htmlNotatki(nast.notatki[0]) : naKartce(nast)}` : '<b>To był ostatni krok.</b>';
 }
 
 function komunikat(t) { $('komunikat').textContent = t || ''; if (t) setTimeout(() => { if ($('komunikat').textContent === t) $('komunikat').textContent = ''; }, 7000); }
@@ -722,13 +751,25 @@ $('wczytaj').onclick = async () => {
 let nagrywanie = null, czasNagr = 0, licznik = 0;
 function pokazStan() {
   const s = $('stan');
+  $('stanNagr').textContent = nagrywanie ? '● ' + czasNagrania() : '';
   if (nagrywanie) {
-    const t = Math.floor((performance.now() - czasNagr) / 1000);
-    s.textContent = '● Nagrywanie ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + (pauza ? ' · pauza pisania' : '');
+    s.textContent = '● Nagrywanie ' + czasNagrania() + (pauza ? ' · pauza pisania' : '');
     s.className = 'stan rec';
   } else { s.textContent = pauza ? 'Pauza pisania' : ''; s.className = 'stan'; }
 }
+function czasNagrania() { const t = Math.floor((performance.now() - czasNagr) / 1000); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+let odliczanie = null;
+function odlicz() {   // 3, 2, 1; zwraca false, gdy przerwano klawiszem Esc
+  return new Promise(gotowe => {
+    const el = $('odliczanie'); let n = 3;
+    el.hidden = false; $('odlNr').textContent = n;
+    const krok = () => { n--; if (n > 0) { $('odlNr').textContent = n; odliczanie.t = setTimeout(krok, 1000); } else koniec(true); };
+    const koniec = ok => { clearTimeout(odliczanie.t); el.hidden = true; odliczanie = null; gotowe(ok); };
+    odliczanie = { t: setTimeout(krok, 1000), przerwij: () => koniec(false) };
+  });
+}
 async function nagraj() {
+  if (odliczanie) return;
   if (nagrywanie) { nagrywanie.rec.stop(); return; }
   if (!plotno.captureStream || !window.MediaRecorder) { komunikat('Ta przeglądarka nie nagrywa obrazu z kartki. Można użyć nagrywania ekranu w systemie.'); return; }
   let mik;
@@ -748,14 +789,14 @@ async function nagraj() {
     const an = ac.createAnalyser(); an.fftSize = 512; ac.createMediaStreamSource(mik).connect(an);
     const buf = new Uint8Array(an.fftSize), pasek = $('poziom').firstElementChild;
     $('poziom').hidden = false;
-    const mierz = () => { if (!nagrywanie) return; an.getByteTimeDomainData(buf); let mx = 0; for (const v of buf) mx = Math.max(mx, Math.abs(v - 128)); pasek.style.width = Math.min(100, mx / 0.9) + '%'; requestAnimationFrame(mierz); };
+    const mierz = () => { if ($('poziom').hidden) return; an.getByteTimeDomainData(buf); let mx = 0; for (const v of buf) mx = Math.max(mx, Math.abs(v - 128)); pasek.style.width = Math.min(100, mx / 0.9) + '%'; requestAnimationFrame(mierz); };
     requestAnimationFrame(mierz);
   } catch (e) {}
   rec.onstop = () => {
     mik.getTracks().forEach(t => t.stop());
     if (ac) ac.close();
     clearInterval(licznik); nagrywanie = null; $('poziom').hidden = true;
-    $('bNagraj').classList.remove('trwa'); $('bNagraj').textContent = '● Nagraj film z głosem';
+    $('bNagraj').classList.remove('trwa'); $('bNagraj').textContent = '● Zacznij nagranie';
     pokazStan();
     const rodzaj = rec.mimeType || typ || 'video/webm';
     const plik = new Blob(czesci, { type: rodzaj });
@@ -766,6 +807,10 @@ async function nagraj() {
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     komunikat('Nagranie zapisane jako ' + nazwa + '.');
   };
+  $('bNagraj').disabled = true;
+  const ok = await odlicz();
+  $('bNagraj').disabled = false;
+  if (!ok) { mik.getTracks().forEach(t => t.stop()); if (ac) ac.close(); $('poziom').hidden = true; komunikat('Nagranie przerwane przed startem.'); return; }
   nagrywanie = { rec };
   czasNagr = performance.now();
   rec.start(1000);
@@ -775,6 +820,18 @@ async function nagraj() {
 }
 
 /* ---------- sterowanie ---------- */
+function tryb(t) {
+  const nagr = t === 'nagr';
+  $('sPrzygotuj').hidden = nagr; $('sNagrywaj').hidden = !nagr;
+  $('tPrzygotuj').classList.toggle('wyb', !nagr); $('tNagrywaj').classList.toggle('wyb', nagr);
+  document.body.classList.toggle('tryb-nagr', nagr);
+  localStorage.setItem('qm_pisz_tryb', t);
+  if (nagr && document.activeElement) document.activeElement.blur();
+}
+$('tPrzygotuj').onclick = () => { if (nagrywanie || odliczanie) { komunikat('Najpierw zakończ nagranie.'); return; } tryb('przyg'); };
+$('tNagrywaj').onclick = () => tryb('nagr');
+tryb(localStorage.getItem('qm_pisz_tryb') || 'przyg');
+
 function samaKartka(wl) {
   document.body.classList.toggle('sama-kartka', wl);
   const sc = document.querySelector('.scena');
@@ -796,6 +853,7 @@ document.addEventListener('keydown', e => {
   if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.tagName === 'SELECT')) { if (e.key === 'Escape') t.blur(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
+  if (odliczanie) { if (k === 'Escape') odliczanie.przerwij(); e.preventDefault(); return; }
   if (k === ' ' || k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown') { e.preventDefault(); nastepny(); }
   else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || k === 'Backspace') { e.preventDefault(); cofnij(); }
   else if (k === 'p' || k === 'P') przelaczPauze();
