@@ -1,8 +1,9 @@
 // QUOZ: wspólny profil wyglądu uczestnika (skórka, czcionka, wielkość tekstu, spokojny tryb, haptyka).
 // Zapis tylko w tej przeglądarce (localStorage „quoz_profil”), bez konta i bez danych osobowych; wszystkie moduły
 // QUOZ działają pod jednym adresem, więc profil ustawiony raz (np. dzień przed kolokwium) obowiązuje wszędzie.
-// Skórki są te same co w Q Maturze (decyzja właściciela, 2026-12-15): bazowa „Bezpieczne dla daltonistów”, Stokrotki, Maki,
-// Japonia, Misa tybetańska, Alhambra i ciemna Nokturn; poza nimi tylko „Jak ustawił prowadzący” (paleta modułu).
+// Skórki (decyzja właściciela, 2026-12-15): domyślna Morska (pierwsze kolory QUOZ) i te same co w Q Maturze:
+// „Bezpieczne dla daltonistów”, Stokrotki, Maki, Japonia, Misa tybetańska, Alhambra i ciemna Nokturn.
+// Skórka zawsze ma pierwszeństwo przed paletą ustawioną przez prowadzącego w module (pozycję „Jak ustawił prowadzący” usunięto 2026-12-15).
 // Każdy moduł QUOZ (poza Q Matura, która ma własne skórki w CSS) wczytuje ten plik w <head> i woła QProfil.apply() po ustawieniu swojej palety.
 // Moduł mapuje paletę na swoje zmienne CSS: QProfil.apply({ map: { bg: '--bg', ... } }). Klucze palety:
 // bg card text muted accent btn btntext border bar ok bad mid. Ustawienia: /profil/.
@@ -10,7 +11,7 @@
   if (window.QProfil) return;
   var K = 'quoz_profil', ROOT = (function () { try { return new URL('.', document.currentScript.src).pathname; } catch (e) { return '/quoz/'; } })();
   var SKINS = {
-    '': { n: 'Jak ustawił prowadzący', d: 'Kolory wybrane dla testu lub quizu' },
+    morska: { n: 'Morska', d: 'Granat i pomarańcz, pierwsze kolory QUOZ', p: { bg: '#0F2A43', card: '#17395A', text: '#F4F1EA', muted: '#C9D6E2', accent: '#F09A5E', btn: '#E8742B', btntext: '#0F2A43', border: '#4A6A8A', bar: '#2C5C8A', ok: '#6FD08C', bad: '#FF9A8A', mid: '#F2C94C' } },
     daltonizm: { n: 'Bezpieczne dla daltonistów', d: 'Błękit i pomarańcz, czytelne także przy zaburzeniach widzenia barw', p: { bg: '#F3F6F6', card: '#FFFFFF', text: '#1C2526', muted: '#5D6B6D', accent: '#0072B2', btn: '#0072B2', btntext: '#FFFFFF', border: '#D6E2E4', bar: '#E6F1F8', ok: '#007A5A', bad: '#B84A00', mid: '#8F5F00' } },
     stokrotki: { n: 'Stokrotki', d: 'Papier, żółcie i zielenie', deco: 1, p: { bg: '#F4EFE4', card: '#FFFDF8', text: '#24304A', muted: '#5F6472', accent: '#24468F', btn: '#24468F', btntext: '#FFFFFF', border: '#E3DAC8', bar: '#FBF3D8', ok: '#5B8F2E', bad: '#C2452D', mid: '#B7791F' } },
     maki: { n: 'Maki', d: 'Papier, czerwień i zieleń', deco: 1, p: { bg: '#F4EFE4', card: '#FFFDF8', text: '#3A2A24', muted: '#6A5A52', accent: '#A8321F', btn: '#A8321F', btntext: '#FFFFFF', border: '#E6D6C6', bar: '#FBE4DD', ok: '#4F7F35', bad: '#A8321F', mid: '#B7791F' } },
@@ -19,19 +20,19 @@
     alhambra: { n: 'Alhambra', d: 'Zieleń zellige i ornament z cyrkla i linijki', p: { bg: '#F4EEE3', card: '#FFFAF1', text: '#2B2A2E', muted: '#67615A', accent: '#2E6B65', btn: '#2E6B65', btntext: '#FFFFFF', border: '#E6DCCB', bar: '#E2EEE9', ok: '#3A7553', bad: '#A8443B', mid: '#8F621D' } },
     nokturn: { n: 'Nokturn', d: 'Ciemna: granat, przygaszony błękit i złoto', p: { bg: '#151B26', card: '#1D2533', text: '#E2E6ED', muted: '#A6B0C0', accent: '#8AB8E6', btn: '#8AB8E6', btntext: '#101A28', border: '#313C4F', bar: '#23324A', ok: '#4CC5A0', bad: '#F0A35E', mid: '#E3C06F' } }
   };
-  var DEF = { skin: '', font: '', size: 1, calm: false, xmas: true };
+  var DEF = { skin: 'morska', font: '', size: 1, calm: false, xmas: true };
   function season() { return !!(window.QSwieta && QSwieta.on()); }
-  // dawne skórki (do 2026-12-15): Nocna przechodzi do Nokturnu, pozostałe do palety prowadzącego
-  function get() { var o = {}; try { o = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) {} for (var k in DEF) if (!(k in o)) o[k] = DEF[k]; if (o.skin === 'noc') o.skin = 'nokturn'; if (!SKINS[o.skin]) o.skin = ''; return o; }
+  // dawne skórki (do 2026-12-15): Nocna przechodzi do Nokturnu, pozostałe (i dawne „Jak ustawił prowadzący”) do Morskiej
+  function get() { var o = {}; try { o = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) {} for (var k in DEF) if (!(k in o)) o[k] = DEF[k]; if (o.skin === 'noc') o.skin = 'nokturn'; if (!SKINS[o.skin]) o.skin = 'morska'; return o; }
   // skórka faktycznie użyta (motyw świąteczny dodaje tylko ozdoby, bez własnej palety, jak w Q Maturze)
-  function eff(pr) { return pr.skin || ''; }
+  function eff(pr) { return SKINS[pr.skin] ? pr.skin : 'morska'; }
   function set(o) { var c = get(); for (var k in o) c[k] = o[k]; try { localStorage.setItem(K, JSON.stringify(c)); } catch (e) {} return c; }
   var last = null;
   // opt.map: { klucz palety: zmienna CSS modułu }; opt.base: paleta modułu (gdy skórka = „jak ustawił prowadzący”)
   var DEFMAP = {}; ['bg', 'card', 'text', 'muted', 'accent', 'btn', 'btntext', 'border', 'bar', 'ok', 'bad', 'mid'].forEach(function (k) { DEFMAP[k] = '--' + k; });
   function apply(opt) {
     opt = opt || last || { map: DEFMAP }; last = opt;
-    var pr = get(), ek = eff(pr), sk = SKINS[ek] || SKINS[''], root = document.documentElement, map = opt.map || {};
+    var pr = get(), ek = eff(pr), sk = SKINS[ek], root = document.documentElement, map = opt.map || {};
     var pal = sk.p || opt.base || null;
     if (pal) for (var k in map) if (pal[k]) root.style.setProperty(map[k], pal[k]);
     root.setAttribute('data-qskin', ek || 'mod');

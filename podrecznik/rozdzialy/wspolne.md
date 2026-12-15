@@ -18,7 +18,7 @@ Na komputerze menu otwiera okrągły przycisk w lewym dolnym rogu, na telefonie 
 
 ## Mój wygląd
 
-Strona `profil/` pozwala uczestnikowi wybrać jedną z tych samych skórek co w Q Maturze (Bezpieczne dla daltonistów, Stokrotki, Maki, Japonia, Misa tybetańska, Alhambra, ciemny Nokturn) albo „Jak ustawił prowadzący”, czytelną czcionkę Atkinson Hyperlegible, wielkość tekstu (100, 115 lub 130%), spokojny tryb bez animacji, wyczuwalne kliknięcia (wibracja) i ozdoby świąteczne. Ustawienia zostają tylko w przeglądarce, bez konta. Własna skórka uczestnika ma pierwszeństwo przed paletą wybraną przez prowadzącego. Q Matura ma te same skórki we własnych Ustawieniach. Kto miał zapisaną dawną skórkę Nocną, dostaje Nokturn, a pozostałe dawne skórki (Jasna, Morska, Brazylia, Wysoki kontrast) wracają do palety prowadzącego.
+Strona `profil/` pozwala uczestnikowi wybrać skórkę: domyślną Morską (pierwsze kolory QUOZ) albo jedną z tych samych co w Q Maturze (Bezpieczne dla daltonistów, Stokrotki, Maki, Japonia, Misa tybetańska, Alhambra, ciemny Nokturn), czytelną czcionkę Atkinson Hyperlegible, wielkość tekstu (100, 115 lub 130%), spokojny tryb bez animacji, wyczuwalne kliknięcia (wibracja) i ozdoby świąteczne. Ustawienia zostają tylko w przeglądarce, bez konta. Skórka zawsze ma pierwszeństwo przed paletą z ustawień modułu, dlatego panele Quizu i Impo nie pokazują już pola „Paleta kolorów”. Q Matura ma te same skórki we własnych Ustawieniach. Kto miał zapisaną dawną skórkę Nocną, dostaje Nokturn, a pozostałe dawne skórki (Jasna, Morska, Brazylia, Wysoki kontrast) i dawne „Jak ustawił prowadzący” przechodzą do Morskiej.
 
 ## Motyw świąteczny
 

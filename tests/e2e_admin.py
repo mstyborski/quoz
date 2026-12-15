@@ -63,11 +63,7 @@ with sync_playwright() as p:
     check("zapis do arkusza: Liczba pytań", str(setting("Liczba pytań w quizie")) == "3")
     check("zapis do arkusza: data", setting("Tryb dowolny: otwarty od") == "2026-12-01 18:30")
     check("pasek „Do gry trafi: 3”", "Do gry trafi: 3" in pg.inner_text(".astat"))
-    lab("Paleta kolorów").select_option("Jasna")
-    bg = pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()")
-    check("podgląd palety w panelu (--bg=" + bg + ")", bg.upper() == "#F6F4EF")
-    pg.screenshot(path="/tmp/admin_jasna.png")
-    lab("Paleta kolorów").select_option("Morska")
+    check("bez pola „Paleta kolorów” (kolory daje skórka z profilu)", pg.locator(".alab", has_text="Paleta kolorów").count() == 0)
     lab("Tryb gry").select_option("Na żywo"); lab("Liczba pytań w quizie").select_option("5"); zapisz(pg, "#ssave", "Ustawienia zapisane")
 
     # pytania

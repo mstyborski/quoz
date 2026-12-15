@@ -853,7 +853,7 @@ function adminPage(){
   if(n.indexOf("GRAND PRIX")>=0)return cur("Grand Prix")==="Włączone"?"":"Grand Prix wyłączone";
   if(poll&&/PYTANIA I CZAS|PRZERWY|UCZESTNICY|MULTIMEDIA/.test(n))return"nie dotyczy głosowania";
   return""}
- function fieldHtml(o,k){var id="f"+k,ch=dirty.hasOwnProperty(o.label);return'<div class="afield'+(ch?" chg":"")+'"><label class="alab" for="'+id+'">'+esc(dispLabel(o.label))+'</label>'+ctl(o,id)+'</div>'}
+ function fieldHtml(o,k){if(o.label==="Paleta kolorów")return"";/* kolory daje skórka z profilu QUOZ (2026-12-15) */var id="f"+k,ch=dirty.hasOwnProperty(o.label);return'<div class="afield'+(ch?" chg":"")+'"><label class="alab" for="'+id+'">'+esc(dispLabel(o.label))+'</label>'+ctl(o,id)+'</div>'}
  function settingsHtml(){var h=(D.weakPin?'<div class="awarn"><span><b>PIN prowadzącego jest krótki.</b> Ustaw co najmniej 8 cyfr, bo panel i ekran dla sali są dostępne z internetu. Taki sam PIN warto ustawić w pozostałych modułach.</span><a href="#" id="topin">Przejdź do pola PIN</a></div>':''),open=false,n=0,sec=null;
   KEYS=keysNow();h+='<div class="agrid"><div class="acard akey"><h3 class="asec">Najważniejsze</h3><div class="akgrid">';
   KEYS.forEach(function(l){D.settings.forEach(function(o,k){if(o.label===l&&!o.section)h+=fieldHtml(o,k)})});
