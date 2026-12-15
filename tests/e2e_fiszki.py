@@ -139,6 +139,14 @@ if QQ:
     me = [x for x in R['users'] if x['name'] == '100102'][0]
     ok(me['mix'] == 2 and me['cal'][2] == [1, 0, 1], 'Aktywność: odpowiedzi przeplatane i pewność na osobę')
     ok(me['wr'] == [1, 0, 3, 2], 'Aktywność: odpowiedzi z zapisem i bez zapisu (z ocenami „Wiem”)')
+    # terminy kolokwiów: zapis w panelu, widoczne przy taliach uczestnika
+    T = api({'type': 'admin', 'pin': '1213', 'op': 'tset', 'terms': [{'name': 'Kolokwium RR', 'date': str(today + timedelta(5)), 'decks': ['RR2']}, {'name': 'Zły', 'date': '5 maja', 'decks': ['RR2']}]})
+    ok(T['ok'] and [t['name'] for t in T['terms']] == ['Kolokwium RR'], 'terminy: zapis w panelu, zły dzień odrzucony')
+    ok(api({'type': 'admin', 'pin': '0000', 'op': 'tset', 'terms': []})['ok'] == 0, 'terminy: tylko z PIN-em prowadzącego')
+    r = api({'type': 'login', 'name': '100102', 'pin': '2468'})
+    ok(r['terms'] == [{'name': 'Kolokwium RR', 'date': str(today + timedelta(5)), 'decks': ['RR2']}], 'terminy: uczestnik dostaje termin swojej talii')
+    ok(api({'type': 'load', 'name': '100102', 'pin': '2468', 'deck': 'RR2'})['ok'] == 1 and api({'type': 'admin', 'pin': '1213', 'op': 'stats', 'deck': 'RR2'})['ok'] == 1, 'terminy: talia i statystyki działają z terminem')
+    ok(api({'type': 'admin', 'pin': '1213', 'op': 'tset', 'terms': []})['terms'] == [], 'terminy: usunięcie')
     api({'type': 'admin', 'pin': '1213', 'op': 'gset', 'name': 'Rocznik 2026', 'albums': '100101\n100103'})
     ok(api({'type': 'login', 'name': '100102', 'pin': '2468'})['ok'] == 0, 'osoba usunięta z listy traci dostęp')
     ok(api({'type': 'login', 'create': 1, 'name': 'Ewa', 'pin': '1111'}).get('needCode') == 1, 'pseudonim bez kodu i spoza list: prośba o kod')
@@ -362,6 +370,15 @@ with sync_playwright() as p:
         pg2.click('.gsubj[data-gsd="1|solo"] .sn'); pg2.wait_for_function("document.querySelector('[data-gsolall=\"1\"]').checked")
         gs = {g['name']: g['decks'] for g in api({'type': 'admin', 'pin': '1213', 'op': 'access'})['groups']}
         ok(gs['Rodzina'][0] == 'AM3 / *' and set(gs['Rodzina'][1:]) == {'Inna', 'Inne', 'RR2', 'Żagle'}, 'Dostęp: zaznaczenie wszystkich pozostałych talii jednym polem')
+        # termin kolokwium z panelu: cały przedmiot AM3, za 7 dni
+        pg2.fill('#tnm', 'Kolokwium 1'); pg2.fill('#tdt', str(today + timedelta(7))); pg2.select_option('#tsc', 's0')
+        ok(pg2.locator('#tps [data-tpart]:checked').count() == 3, 'Terminy: części przedmiotu zaznaczone domyślnie')
+        pg2.click('#tadd'); pg2.wait_for_function("document.getElementById('tcard').innerText.includes('Kolokwium 1')")
+        ok('AM3 (cały przedmiot)' in pg2.inner_text('#tcard'), 'Terminy: termin dla całego przedmiotu w panelu')
+        if SHOTS: pg2.screenshot(path=SHOTS + '/fiszki_terminy_panel.png', full_page=True)
+        pg3.reload(); pg3.wait_for_selector('.subj .term')
+        ok('Kolokwium 1' in pg3.inner_text('.subj .term') and 'za 7 dni' in pg3.inner_text('.subj .term'), 'Terminy: uczestnik widzi termin przy przedmiocie')
+        if SHOTS: pg3.screenshot(path=SHOTS + '/fiszki_terminy_uczestnik.png')
         api({'type': 'admin', 'pin': '1213', 'op': 'uset', 'key': 'ala', 'group': ''})
         pg3.reload(); pg3.wait_for_selector('.subj .part')
         ok(pg3.locator('.subj .part').evaluate_all('a=>a.map(e=>e.dataset.p)') == ['W8', 'W9', 'W10'], 'części przedmiotu w kolejności naturalnej (W9 przed W10)')

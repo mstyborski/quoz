@@ -39,7 +39,16 @@ function cfgOf(m: O) {
     newMax: Math.max(1, Math.min(200, Number(v('Nowe karty w jednej sesji')) || 20)),
     reg: v('Rejestracja nowych uczestników') !== 'Zamknięta',
     idLabel: idl,
+    terms: termList(m.terminy),
   };
+}
+// Terminy kolokwiów (panel → Dostęp): nazwa, dzień RRRR-MM-DD i talie (także „Przedmiot / *”).
+type Term = { name: string; date: string; decks: string[] };
+export function termList(v: unknown): Term[] {
+  return (Array.isArray(v) ? v : []).map((t: O) => ({ name: clean(t && t.name, 40), date: String(t && t.date || ''),
+    decks: (Array.isArray(t && t.decks) ? t.decks : []).map((x: unknown) => clean(x, 60)).filter((x: string) => x) }))
+    .filter((t) => t.name && /^\d{4}-\d{2}-\d{2}$/.test(t.date) && t.decks.length).slice(0, 30)
+    .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 }
 type C = ReturnType<typeof cfgOf>;
 
@@ -164,6 +173,20 @@ function summary(deck: { name: string }, cs: Card[], pm: Record<string, P>, td: 
   });
   return o;
 }
+// Powtórki pod termin kolokwium: karta z zakresu najbliższego kolokwium, której plan wypada dopiero po nim, wraca
+// w jednym z trzech ostatnich dni przed kolokwium (dzień wybiera skrót identyfikatora karty, żeby rozłożyć karty),
+// chyba że uczestnik powtarzał ją już w tym dniu lub później. Zmienia tylko termin widoczny w aplikacji, nie zapis w bazie.
+const DAY = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit' });
+function termFor(terms: Term[], deck: string, td: string) { return terms.find((t) => t.date > td && canSee(t.decks, deck)) || null; }
+export function examNext(p: P, deck: string, terms: Term[], td: string): string {
+  const t = termFor(terms, deck, td); if (!t || !p.next) return p.next;
+  const cap = addDays(t.date, -1 - (parseInt(djb(p.id), 36) % 3)), last = p.last ? DAY.format(new Date(p.last)) : '';
+  return p.next > cap && last < cap ? cap : p.next;
+}
+function withTerms<T extends P>(rows: T[], deckOf: (id: string) => string | undefined, terms: Term[], td: string) {
+  if (terms.length) rows.forEach((p) => { const d = deckOf(p.id); if (d) p.next = examNext(p, d, terms, td); });
+  return rows;
+}
 const pmap = (rows: P[]) => { const m: Record<string, P> = {}; rows.forEach((p) => { m[p.id] = p; }); return m; };
 
 // Licznik wejść: nowe wejście, gdy od ostatniego wejścia i ostatniej odpowiedzi minęło co najmniej 30 minut
@@ -188,16 +211,22 @@ async function login(sql: Sql, d: O, c: C) {
   const u = await auth(sql, d, c, !!d.create);
   if (u.error) return { ok: 0, error: u.nouser ? 'Nie ma konta o tym pseudonimie. Przy pierwszym wejściu wybierz „Pierwsze wejście” i wpisz kod zaproszenia.' : u.error, needCode: u.needCode || 0, nouser: u.nouser || 0 };
   await countEntry(sql, u.key);
-  const cs = await cards(sql), pm = pmap(await prog(sql, u.key)), td = today();
-  return { ok: 1, name: u.name, created: u.created || 0, today: td, cal: await calOf(sql, u.key), decks: decks(cs).filter((dk) => canSee(u.al, dk.name)).map((dk) => summary(dk, cs, pm, td)) };
+  const cs = await cards(sql), td = today(), dk: O = {};
+  cs.forEach((x) => { dk[x.id] = x.deck; });
+  const pm = pmap(withTerms(await prog(sql, u.key), (id) => dk[id], c.terms, td));
+  const vis = decks(cs).filter((d) => canSee(u.al, d.name));
+  const terms = c.terms.filter((t) => t.date >= td).map((t) => ({ name: t.name, date: t.date, decks: vis.filter((d) => canSee(t.decks, d.name)).map((d) => d.name) })).filter((t) => t.decks.length);
+  return { ok: 1, name: u.name, created: u.created || 0, today: td, cal: await calOf(sql, u.key), terms, decks: vis.map((d) => summary(d, cs, pm, td)) };
 }
 async function load(sql: Sql, d: O, c: C) {
   const u = await auth(sql, d, c, false); if (u.error) return { ok: 0, error: u.error, relogin: 1 };
   // Jedna talia (deck) albo kilka naraz (decks: talie jednego przedmiotu, np. „Analiza matematyczna 3 / W8”, „… / W9”).
   const want = (Array.isArray(d.decks) && d.decks.length ? d.decks : [d.deck]).slice(0, 60).map((x: unknown) => String(x ?? ''));
   if (want.some((x: string) => !canSee(u.al, x))) return { ok: 0, error: 'Ta talia nie jest dostępna dla Twojej grupy.' };
-  const pm = pmap(await prog(sql, u.key)), td = today();
-  const cs = (await cards(sql)).filter((x) => x.on && want.indexOf(x.deck) >= 0).map((x) => {
+  const td = today(), all = await cards(sql), dk: O = {};
+  all.forEach((x) => { dk[x.id] = x.deck; });
+  const pm = pmap(withTerms(await prog(sql, u.key), (id) => dk[id], c.terms, td));
+  const cs = all.filter((x) => x.on && want.indexOf(x.deck) >= 0).map((x) => {
     const p = pm[x.id]; return { id: x.id, deck: x.deck, f: x.f, b: x.b, h: x.h, box: p ? p.box : 0, next: p ? p.next : '', bad: p ? p.bad : 0 };
   });
   if (!cs.length) return { ok: 0, error: 'Ta talia jest pusta albo została wyłączona.' };
@@ -242,11 +271,11 @@ async function sync(sql: Sql, d: O, c: C) {
 }
 
 // ---------- prowadzący ----------
-async function stats(sql: Sql, deck: string) {
+async function stats(sql: Sql, deck: string, c: C) {
   const cs = (await cards(sql)).filter((x) => x.on && x.deck === deck), ids: O = {}, td = today();
   cs.forEach((x) => { ids[x.id] = x; });
   const by: O = {}, card: O = {};
-  (await prog(sql)).forEach((p) => {
+  withTerms(await prog(sql), (id) => ids[id] ? deck : undefined, c.terms, td).forEach((p) => {
     if (!ids[p.id]) return;
     const b = by[p.key] || (by[p.key] = { seen: 0, known: 0, due: 0, n: 0, bad: 0, boxes: [0, 0, 0, 0, 0], last: null });
     b.seen++; b.n += p.n; b.bad += p.bad; b.boxes[Math.min(5, Math.max(1, p.box)) - 1]++;
@@ -308,7 +337,7 @@ async function ruch(sql: Sql) {
 async function accessView(sql: Sql) {
   const gs = await groups(sql), us = await users(sql), n: O = {};
   us.forEach((u) => { const k = nkey(u.group); n[k] = (n[k] || 0) + 1; });
-  return { ok: 1, decks: decks(await cards(sql)).map((d) => d.name),
+  return { ok: 1, decks: decks(await cards(sql)).map((d) => d.name), today: today(), terms: termList((await new Kv(sql, S).all()).terminy),
     groups: gs.map((g) => ({ name: g.name, code: g.code, decks: g.decks, on: g.on, users: n[nkey(g.name)] || 0, albums: g.albums })),
     users: us.map((u) => ({ key: u.key, name: u.name, uid: u.uid, group: u.group, on: u.on, last: fmt(u.last) })) };
 }
@@ -338,7 +367,7 @@ async function admin(sql: Sql, d: O, c: C) {
   const bad = await pinErr(sql, 'qf', c.pin, d.pin); if (bad) return bad;
   const op = d.op;
   if (op === 'load') { const n = await sql`select count(*)::int as n from qfiszki.uczestnicy`; const q = await sql`select count(*)::int as n from qquiz.pytania`; return { ok: 1, title: c.title, palette: c.palette, decks: decks(await cards(sql)), users: n[0].n, quiz: q[0].n > 0, edit: 1 }; }
-  if (op === 'stats') return { ok: 1, stats: await stats(sql, String(d.deck || '')) };
+  if (op === 'stats') return { ok: 1, stats: await stats(sql, String(d.deck || ''), c) };
   if (op === 'quizcats') {
     const m: O = {}, order: string[] = [];
     (await quizRows(sql)).forEach((r) => { const k = clean(r[0], 60) || 'Bez kategorii'; if (!m[k]) { m[k] = 0; order.push(k); } m[k]++; });
@@ -419,6 +448,11 @@ async function admin(sql: Sql, d: O, c: C) {
     return { ...(await cardList(sql)), msg: r.msg };
   }
   if (op === 'access') return await accessView(sql);
+  if (op === 'tset') {
+    const list = termList(d.terms);
+    await new Kv(sql, S).put('terminy', list);
+    return { ...(await accessView(sql)), msg: list.length ? 'Zapisano terminy kolokwiów: ' + list.length + '.' : 'Usunięto terminy kolokwiów.' };
+  }
   if (op === 'ruch') return await ruch(sql);
   if (op === 'udel') {
     // Usunięcie konta razem z postępami (prawo do usunięcia danych). Osoba może później założyć konto od nowa z kodem grupy.

@@ -67,6 +67,8 @@ button,input,select{font:inherit}
 .fc.sm{min-height:28vh}.wa{margin-top:14px}.wa textarea{width:100%;min-height:64px;padding:12px 14px;border-radius:14px;border:2px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:17px;line-height:1.4;resize:vertical}
 .wa textarea:focus{outline:none;border-color:var(--accent)}.wa .small{margin-top:4px}
 .fc .mine{border-top:2px dashed var(--border);margin-top:22px;padding-top:18px}.fc .mine .face{color:var(--muted);font-size:clamp(17px,4.4vw,22px)}
+.trow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.trow.past{opacity:.6}
+.term{display:flex;gap:8px;align-items:baseline;margin:2px 0 10px;font-size:15px;line-height:1.4}.term b{color:var(--accent)}
 .pwl{color:var(--muted);font-size:15px;margin:12px 0 -4px;text-align:center}
 .cal{display:grid;grid-template-columns:8.5em 1fr auto;gap:10px;align-items:center;margin-top:8px;font-size:15px}
 .cal .cbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--bg)}.cal .cbar i{display:block;height:100%}
@@ -170,6 +172,11 @@ function fmtDay(s){if(!s)return"";var p=s.split("-");return p[2]+"."+p[1]}
 // Pewność: 0 – zgaduję, 1 – chyba wiem, 2 – wiem na pewno; cal[p][r]: r = 0 nie wiem, 1 prawie, 2 wiem.
 var PWN=["Zgaduję","Chyba wiem","Wiem na pewno"];
 function CONF(){return ls("pw")!=="0"}
+// Terminy kolokwiów z serwera (logowanie): linia przy talii lub przedmiocie
+var TERMS=[],TD="";
+function dDiff(a,b){var p=a.split("-").map(Number),q=b.split("-").map(Number);return Math.round((Date.UTC(q[0],q[1]-1,q[2])-Date.UTC(p[0],p[1]-1,p[2]))/864e5)}
+function termHtml(names,partOf){var h="";TERMS.forEach(function(t){var hit=t.decks.filter(function(k){return names.indexOf(k)>=0});if(!hit.length)return;var n=dDiff(TD,t.date);
+  h+='<div class="term">📅 <span><b>'+esc(t.name)+'</b> · '+fmtDay(t.date)+', '+(n===0?'dziś':n===1?'jutro':'za '+n+' dni')+(partOf&&hit.length<names.length?' · '+hit.map(partOf).map(esc).join(", "):'')+'</span></div>'});return h}
 function WRITE(){return ls("wp")!=="0"}
 function calN(c,p){return c&&c[p]?c[p][0]+c[p][1]+c[p][2]:0}
 function calPct(c,p){var n=calN(c,p);return n?Math.round(100*c[p][2]/n):null}
@@ -233,7 +240,7 @@ function days(n){return n<=1?"jutro":"za "+n+" dni"}
 function home(d){
  if(!d){show(brand()+'<p class="sub">Wczytywanie talii…</p>');flush().then(function(){return postJ({type:"login",name:ls("name"),pin:ls("pin")})}).then(function(x){x.ok?home(x):logout(x.error)}).catch(function(){show(brand()+'<div class="msg">Brak połączenia z serwerem.</div><button class="btn" style="margin-top:14px" onclick="home()">Spróbuj ponownie</button>')});return}
  document.title=BRAND;
- var nmax=CFG.newMax||20;
+ var nmax=CFG.newMax||20;TERMS=d.terms||[];TD=d.today||"";
  var h='<div class="top">'+brand("Cześć, "+d.name)+'<button class="lnk" id="lo">Wyloguj</button></div>';
  if(ls("welcome"))h+='<div class="msg welcome"><b>Konto założone.</b> Zapamiętaj pseudonim i PIN: pozwolą wrócić do postępów na każdym urządzeniu.<div><button class="btn sm" id="wok" style="margin-top:12px">Rozumiem</button></div></div>';
  h+='<h1 class="big">Twoje talie</h1>';
@@ -246,11 +253,11 @@ function home(d){
  Object.keys(subj).forEach(function(n,si){h+=subjHtml(subj[n],si,nmax)});
  d.decks.forEach(function(k,i){if(solo.indexOf(i)<0)return;
   var seen=k.n-k.fresh,todo=k.due+Math.min(k.fresh,nmax);
-  h+='<div class="deck"><h2>'+esc(k.name)+'</h2><div class="meta">'+k.n+' '+plK(k.n)+' · do powtórki <b>'+k.due+'</b> · nowe <b>'+k.fresh+'</b> · opanowane <b>'+k.known+'</b></div>'+boxesHtml(k.boxes,k.n)+
+  h+='<div class="deck"><h2>'+esc(k.name)+'</h2>'+termHtml([k.name])+'<div class="meta">'+k.n+' '+plK(k.n)+' · do powtórki <b>'+k.due+'</b> · nowe <b>'+k.fresh+'</b> · opanowane <b>'+k.known+'</b></div>'+boxesHtml(k.boxes,k.n)+
   (todo?'':'<p class="okline">✓ Na dziś zrobione.'+(k.next?' Następna powtórka '+fmtDay(k.next)+'.':'')+'</p>')+
   '<div class="row">'+(todo?'<button class="btn" data-i="'+i+'" data-m="due">'+(seen?'Powtórka na dziś':'Zacznij naukę')+' · '+todo+' '+plK(todo)+'</button>':'')+'<button class="btn ghost" data-i="'+i+'" data-m="free">Cała talia</button></div></div>';
  });
- if(d.decks.length)h+='<p class="small" style="margin-top:14px;line-height:1.5">„Cała talia” pokazuje wszystkie karty w losowej kolejności. Plan powtórek zmienia wtedy tylko odpowiedź „Nie wiem”.'+(Object.keys(subj).length?' „Przeplatane” podaje na przemian karty z zaznaczonych części, tak jak zadania na kolokwium.':'')+'</p>';
+ if(d.decks.length)h+='<p class="small" style="margin-top:14px;line-height:1.5">„Cała talia” pokazuje wszystkie karty w losowej kolejności. Plan powtórek zmienia wtedy tylko odpowiedź „Nie wiem”.'+(Object.keys(subj).length?' „Przeplatane” podaje na przemian karty z zaznaczonych części, tak jak zadania na kolokwium.':'')+(TERMS.length?' Przed kolokwium karty z jego zakresu wracają w ostatnich trzech dniach, także te, których powtórka wypadała później.':'')+'</p>';
  if(d.cal&&calN(d.cal,0)+calN(d.cal,1)+calN(d.cal,2)>=10)h+='<div class="msg"><b>Pewność a wynik w ostatnich 30 dniach</b>'+calHtml(d.cal)+'<p class="small" style="margin:10px 0 0;line-height:1.5">Przy każdej pewności pasek pokazuje, jak potem wypadła odpowiedź: wiem (zielony), prawie (żółty), nie wiem (czerwony). Czerwień przy „Wiem na pewno” wskazuje karty, które warto powtórzyć, choć wydają się znane.</p></div>';
  if(d.decks.length)h+='<label class="optl"><input type="checkbox" id="pwo"'+(CONF()?' checked':'')+'> <span>Przed odsłonięciem odpowiedzi oceniam, jak dobrze ją znam (zgaduję, chyba wiem, wiem na pewno). Na koniec sesji widać, czy ta ocena się potwierdziła.</span></label>'+
   '<label class="optl"><input type="checkbox" id="wpo"'+(WRITE()?' checked':'')+'> <span>Przed odsłonięciem zapisuję odpowiedź: wynik, wzór albo pierwszy krok (w polu pod kartą albo na kartce). Po odsłonięciu widać ją obok odpowiedzi z karty.</span></label>';
@@ -276,6 +283,7 @@ function subjHtml(S,si,nmax){var off=subjOff(S.name),on=S.parts.filter(function(
  var seen=t.n-t.fresh,todo=t.due+Math.min(t.fresh,nmax),nmix=Math.min(MIXN,t.n);
  return'<div class="deck subj"><h2>'+esc(S.name)+'</h2><div class="parts" role="group" aria-label="Części do nauki">'+S.parts.map(function(x){var sel=off.indexOf(x.part)<0;
    return'<button type="button" class="part'+(sel?" on":"")+'" data-sp="'+si+'" data-p="'+esc(x.part)+'" aria-pressed="'+sel+'">'+esc(x.part)+(x.k.due?' <small>'+x.k.due+'</small>':'')+'</button>'}).join("")+'</div>'+
+  termHtml(S.parts.map(function(x){return x.k.name}),function(k){return k.replace(/^.+?\s+\/\s+/,"")})+
   '<div class="meta">'+(on.length<S.parts.length?'Zaznaczone: '+on.length+' z '+S.parts.length+' · ':'')+t.n+' '+plK(t.n)+' · do powtórki <b>'+t.due+'</b> · nowe <b>'+t.fresh+'</b> · opanowane <b>'+t.known+'</b></div>'+boxesHtml(t.boxes,t.n)+
   (todo?'':'<p class="okline">✓ Na dziś zrobione.'+(t.next?' Następna powtórka '+fmtDay(t.next)+'.':'')+'</p>')+
   '<div class="row">'+(todo?'<button class="btn" data-s="'+si+'" data-sm="due">'+(seen?'Powtórka na dziś':'Zacznij naukę')+' · '+todo+' '+plK(todo)+'</button>':'')+'<button class="btn ghost" data-s="'+si+'" data-sm="free">Wszystkie karty</button>'+(on.length>1?'<button class="btn ghost" data-s="'+si+'" data-sm="mix">Przeplatane · '+nmix+' '+plK(nmix)+'</button>':'')+'</div></div>'}
@@ -562,6 +570,28 @@ function adminPage(){
     T.solo.map(function(k){return'<label class="chk"><input type="checkbox" data-gsolo="'+gi+'" value="'+esc(k)+'"'+(has(k)?' checked':'')+'> '+esc(k)+'</label>'}).join(""))}
   return h+'</div>'}
  var D_decks=[];
+ /* --- Terminy kolokwiów: powtórki ustawione pod termin --- */
+ function termScope(t){var T=deckTree(D_decks),out=[];
+  T.subs.forEach(function(S){if(t.decks.indexOf(S.name+" / *")>=0){out.push(S.name+" (cały przedmiot)");return}var ps=S.parts.filter(function(x){return t.decks.indexOf(x.k)>=0}).map(function(x){return x.p});if(ps.length)out.push(S.name+": "+ps.join(", "))});
+  T.solo.forEach(function(k){if(t.decks.indexOf(k)>=0)out.push(k)});
+  t.decks.forEach(function(k){if(D_decks.indexOf(k)<0&&!/\s\/\s\*$/.test(k))out.push(k+" (brak talii)")});return out.join(" · ")}
+ function termsHtml(d){var T=deckTree(D_decks),ts=d.terms||[];
+  var h='<div class="acard" id="tcard"><h2>Terminy kolokwiów</h2><p class="sub" style="margin-top:0">Karty z zakresu kolokwium, których powtórka wypadałaby dopiero po nim, wracają w jednym z trzech ostatnich dni przed kolokwium (karty rozkładają się na te dni). Uczestnicy widzą termin przy taliach. Po kolokwium termin przestaje działać.</p>';
+  h+=ts.length?'<div style="margin-bottom:12px">'+ts.map(function(t,i){var past=t.date<=d.today;return'<div class="trow'+(past?' past':'')+'"><div style="flex:1;min-width:0"><b>'+esc(t.name)+'</b> · '+fmtDay(t.date)+'.'+t.date.slice(0,4)+(past?' <span class="small">(minął)</span>':'')+'<div class="small">'+esc(termScope(t))+'</div></div><button class="btn ghost sm" data-tdel="'+i+'">Usuń</button></div>'}).join("")+'</div>':'<p class="small">Brak terminów.</p>';
+  h+='<div class="bulk"><div class="row"><input class="sel" id="tnm" maxlength="40" placeholder="Nazwa, np. Kolokwium 2"><input class="sel" id="tdt" type="date" min="'+esc(d.today)+'" aria-label="Dzień kolokwium" style="min-width:0">'+
+   '<select class="sel" id="tsc" aria-label="Zakres"><option value="">Zakres: wybierz przedmiot lub talię</option>'+T.subs.map(function(S,i){return'<option value="s'+i+'">'+esc(S.name)+'</option>'}).join("")+T.solo.map(function(k,i){return'<option value="d'+i+'">'+esc(k)+'</option>'}).join("")+'</select></div>'+
+   '<div class="parts" id="tps" style="margin:10px 0 0"></div><div class="row" style="margin-top:10px"><button class="btn sm" id="tadd">Dodaj termin</button></div></div></div>';
+  return h}
+ function bindTerms(d,send){var T=deckTree(D_decks),ts=(d.terms||[]).map(function(t){return{name:t.name,date:t.date,decks:t.decks}});
+  function q(sel,f){Array.prototype.forEach.call(document.querySelectorAll(sel),f)}
+  $("tsc").onchange=function(){var v=this.value,el=$("tps");el.innerHTML=v.charAt(0)==="s"?T.subs[+v.slice(1)].parts.map(function(x){return'<label class="chk"><input type="checkbox" data-tpart value="'+esc(x.k)+'" checked> '+esc(x.p)+'</label>'}).join(""):""};
+  q("[data-tdel]",function(b){b.onclick=function(){var t=ts[+b.getAttribute("data-tdel")];QOkno.pytaj({tytul:"Usunąć termin „"+t.name+"”?",tekst:"Powtórki tego zakresu wrócą do zwykłego planu.",ok:"Usuń",grozne:true}).then(function(y){if(y){ts.splice(+b.getAttribute("data-tdel"),1);send({op:"tset",terms:ts})}})}});
+  $("tadd").onclick=function(){var n=$("tnm").value.trim(),dt=$("tdt").value,v=$("tsc").value,dk=[];
+   if(!n||!dt||!v){toast("Podaj nazwę, dzień i zakres kolokwium.",1);return}
+   if(v.charAt(0)==="s"){var S=T.subs[+v.slice(1)],on=[];q("[data-tpart]",function(x){if(x.checked)on.push(x.value)});if(!on.length){toast("Zaznacz co najmniej jedną część.",1);return}dk=on.length===S.parts.length?[S.name+" / *"]:on}
+   else dk=[T.solo[+v.slice(1)]];
+   ts.push({name:n,date:dt,decks:dk});send({op:"tset",terms:ts})};
+ }
  function drawAcc(d){var el=$("ac");if(!el)return;if(!d.ok){toast(d.error||"Błąd",1);return}if(d.msg)toast(d.msg);D_decks=d.decks||[];
   var link=function(c){return location.href.split("#")[0].split("?")[0]+"?k="+c};
   var h='<div class="acard"><h2>Grupy i kody zaproszenia</h2><p class="sub" style="margin-top:0">Każda grupa ma kod zaproszenia, link i kod QR (dotknięcie go powiększa). Grupa widzi zaznaczone talie; gdy nic nie jest zaznaczone, widzi wszystkie.</p>'+
@@ -578,6 +608,7 @@ function adminPage(){
     '<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn ghost sm" data-gdel="'+gi+'">Usuń grupę</button></div></div>';
   });
   h+='<form class="row" id="ga" style="margin-top:14px"><input class="sel" id="gn" maxlength="40" placeholder="Nazwa nowej grupy, np. Rodzina"><button class="btn sm">Dodaj grupę</button></form></div>';
+  h+=termsHtml(d);
   h+='<div class="acard"><h2>Uczestnicy</h2>'+(d.users.length?'<table class="utab"><tr><th>Pseudonim</th><th>'+esc(CFG.idLabel||"Dane")+'</th><th>Grupa</th><th>Dostęp</th><th>Ostatnio</th><th></th></tr>'+d.users.map(function(u,ui){
    return'<tr'+(u.on?'':' class="offr"')+'><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.uid)+'</td><td><select class="sel sm" data-ugrp="'+ui+'" aria-label="Grupa"><option value="">wszystkie talie (bez grupy)</option>'+d.groups.map(function(g){return'<option'+(g.name===u.group?' selected':'')+'>'+esc(g.name)+'</option>'}).join("")+'</select></td>'+
     '<td><label class="row small"><input type="checkbox" data-uon="'+ui+'"'+(u.on?' checked':'')+'> dostęp</label></td><td class="n">'+esc(u.last)+'</td><td><button class="btn ghost sm" data-udel="'+ui+'">Usuń</button></td></tr>'}).join("")+'</table>':'<p class="sub">Nikt jeszcze nie założył konta.</p>')+
@@ -607,6 +638,7 @@ function adminPage(){
   q("[data-ugrp]",function(b){b.onchange=function(){send({op:"uset",key:d.users[+b.getAttribute("data-ugrp")].key,group:b.value})}});
   q("[data-udel]",function(b){b.onclick=function(){var u=d.users[+b.getAttribute("data-udel")];QOkno.pytaj({tytul:"Usunąć konto „"+u.name+"”?",tekst:"Znikną konto i wszystkie postępy tej osoby. Tej operacji nie można cofnąć.",ok:"Usuń konto",grozne:true}).then(function(y){if(y)send({op:"udel",key:u.key})})}});
   q("[data-uon]",function(b){b.onchange=function(){send({op:"uset",key:d.users[+b.getAttribute("data-uon")].key,on:b.checked})}});
+  bindTerms(d,send);
   $("ga").onsubmit=function(e){e.preventDefault();var n=$("gn").value.trim();if(n)send({op:"gadd",name:n,decks:[]})};
   function bigQr(g){var ov=document.createElement("div");ov.className="qrov";ov.innerHTML='<div class="qrbig"><div id="qrb"></div><div class="code" style="margin-top:14px;text-align:center">'+esc(g.code)+'</div><p class="small" style="text-align:center">'+esc(g.name)+' · dotknij, aby zamknąć</p></div>';document.body.appendChild(ov);new QRCode($("qrb"),{text:link(g.code),width:300,height:300,correctLevel:QRCode.CorrectLevel.M});ov.onclick=function(){ov.remove()}}
  }
