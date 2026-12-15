@@ -21,6 +21,12 @@ def ok(cond, msg):
 
 import urllib.parse
 urllib.request.urlopen(BASE + '/__reset').read()
+# Odsłonięcie odpowiedzi: przy włączonej ocenie pewności przez przycisk pewności (p: 0 zgaduję, 1 chyba wiem, 2 na pewno)
+def flip(pg, p=2):
+    pg.wait_for_selector('#fc')
+    if pg.locator('#cf').count(): pg.click('#cf [data-p="%d"]' % p)
+    else: pg.click('#fc')
+    pg.wait_for_selector('.grade')
 today = date.today()
 
 # --- API ---
@@ -115,6 +121,21 @@ if QQ:
     ok(R['ok'] and r2['n'] == 1 and r2['days'] == 1 and r2['entry'] and any(x[0] == '100102' and x[2] == 1 for x in R['days']), 'licznik: rejestracja i logowanie w ciągu 30 minut to jedno wejście')
     ok(any(g['name'] == 'Rocznik 2026' and '100101' in g['albums'] for g in R['groups']), 'licznik: listy grup do zestawienia osób bez konta')
     ok(api({'type': 'admin', 'pin': '0000', 'op': 'ruch'})['ok'] == 0, 'licznik: tylko z PIN-em prowadzącego')
+    # ocena pewności i seria przeplatana: dziennik odpowiedzi
+    L2 = api({'type': 'load', 'name': '100102', 'pin': '2468', 'deck': 'RR2'})
+    ok(all(c['deck'] == 'RR2' for c in L2['cards']), 'karty niosą nazwę talii (przeplatanie części)')
+    c2 = [c['id'] for c in L2['cards']]
+    api({'type': 'sync', 'name': '100102', 'pin': '2468', 'items': [{'id': c2[0], 'r': 'bad', 'sid': 'P', 'p': 2}, {'id': c2[1], 'r': 'ok', 'sid': 'P', 'p': 2, 'm': 'm'},
+        {'id': c2[2], 'r': 'ok', 'sid': 'P', 'p': 0, 'm': 'm'}, {'id': c2[3], 'r': 'almost', 'sid': 'P', 'p': 7}]})
+    r = api({'type': 'login', 'name': '100102', 'pin': '2468'})
+    ok(r['cal'] == [[0, 0, 1], [0, 0, 0], [1, 0, 1]], 'logowanie: pewność a wynik z 30 dni (zła wartość pewności pominięta)')
+    A = api({'type': 'admin', 'pin': '1213', 'op': 'stats', 'deck': 'RR2'})['stats']
+    me = [x for x in A['people'] if x['name'] == '100102'][0]
+    ok(me['cal'][2] == [1, 0, 1] and A['cal'][0][2] == 1, 'Postępy: pewność a wynik na osobę i w talii')
+    ok([k['id'] for k in A['illusion']] == [c2[0]] and A['illusion'][0]['sureBad'] == 1, 'Postępy: karta z pewnością bez pokrycia')
+    R = api({'type': 'admin', 'pin': '1213', 'op': 'ruch'})
+    me = [x for x in R['users'] if x['name'] == '100102'][0]
+    ok(me['mix'] == 2 and me['cal'][2] == [1, 0, 1], 'Aktywność: odpowiedzi przeplatane i pewność na osobę')
     api({'type': 'admin', 'pin': '1213', 'op': 'gset', 'name': 'Rocznik 2026', 'albums': '100101\n100103'})
     ok(api({'type': 'login', 'name': '100102', 'pin': '2468'})['ok'] == 0, 'osoba usunięta z listy traci dostęp')
     ok(api({'type': 'login', 'create': 1, 'name': 'Ewa', 'pin': '1111'}).get('needCode') == 1, 'pseudonim bez kodu i spoza list: prośba o kod')
@@ -170,8 +191,13 @@ with sync_playwright() as p:
     ok(('Zacznij naukę · 3 karty' if QQ else 'Zacznij naukę · ') in pg.inner_text('.deck'), 'przycisk z liczbą kart na dziś')
     pg.click('.deck [data-i="0"]'); pg.wait_for_selector('#fc')
     ok('Karta 1 z 3' in pg.inner_text('.prog'), 'limit nowych kart w sesji (3)')
-    # pierwsza: nie wiem (wraca w sesji), potem wiem
-    pg.click('#fc'); pg.wait_for_selector('.grade')
+    ok(pg.locator('#cf [data-p]').count() == 3 and 'Pokaż odpowiedź' not in pg.inner_text('#fc'), 'ocena pewności przed odsłonięciem odpowiedzi (domyślnie włączona)')
+    pg.click('#fc'); pg.wait_for_timeout(200)
+    ok(pg.locator('.grade').count() == 0 and pg.locator('#cf.flash').count() == 1, 'dotknięcie karty bez oceny pewności wskazuje przyciski pewności')
+    if SHOTS: pg.screenshot(path=SHOTS + '/fiszki_pewnosc.png')
+    # pierwsza: na pewno, a potem nie wiem (wraca w sesji), potem wiem
+    pg.click('#cf [data-p="2"]'); pg.wait_for_selector('.grade')
+    ok('wiem na pewno' in pg.inner_text('.pwl'), 'po odsłonięciu widać zapowiedzianą pewność')
     ok(pg.inner_text('[data-r="ok"] small') == 'wróci za 2 dni' and pg.inner_text('[data-r="almost"] small') == 'wróci jutro', 'przyciski ocen mówią, kiedy karta wróci')
     if KATEX: ok(pg.locator('#fc .back .katex').count() > 0, 'wzór na odwrocie wyrenderowany przez KaTeX')
     if SHOTS: pg.screenshot(path=SHOTS + '/fiszki_karta.png')
@@ -180,8 +206,12 @@ with sync_playwright() as p:
     pg.route('**/exec', lambda rt: rt.abort() if rt.request.method == 'POST' else rt.continue_())
     for _ in range(5):
         if pg.locator('.sum').count(): break
-        pg.click('#fc'); pg.click('[data-r="ok"]')
+        flip(pg, 0); pg.click('[data-r="ok"]')
     pg.wait_for_selector('.sum')
+    t = pg.inner_text('body')
+    ok('Pewność a wynik' in t and pg.locator('.cal').count() == 2 and 'pewność była większa niż wynik' in t, 'podsumowanie: pewność a wynik i karta z pewnością bez pokrycia')
+    ok('Zgadywane, a trafne: 2' in t, 'podsumowanie: zgadywane, a trafne')
+    ok([x.get('p') for x in json.loads(pg.evaluate('localStorage.getItem("qf_pend")'))] == [2, 0, 0], 'pewność trafia do kolejki zapisu')
     ok(pg.inner_text('.sum').split()[0] == '2', 'podsumowanie: 2 × wiem (powtórzona karta liczona raz)')
     ok(len(json.loads(pg.evaluate('localStorage.getItem("qf_pend")'))) == 3, 'bez sieci: 3 odpowiedzi czekają w kolejce')
     ok('Kiedy wrócą' in pg.inner_text('body') and pg.locator('#again').count() == 1, 'podsumowanie: plan powtórek i powtórka trudnych kart')
@@ -192,13 +222,18 @@ with sync_playwright() as p:
     rows = [r for r in sheet('Postępy')[1:] if r[0] == 'bartek']
     ok(len(rows) == 3 and sorted(r[3] for r in rows) == [1, 2, 2], 'po powrocie sieci kolejka zapisana (pudełka 1, 2, 2)')
     ok('do powtórki 0' in pg.inner_text('.deck') and 'nowe 1' in pg.inner_text('.deck'), 'ekran talii po sesji')
+    # ocena pewności wyłączona: karta odsłania się dotknięciem
+    pg.uncheck('#pwo')
     pg.click('.deck [data-m="free"]'); pg.wait_for_selector('#fc')
     ok('Karta 1 z 4' in pg.inner_text('.prog') and 'cała talia' in pg.inner_text('.brand'), 'Cała talia mimo braku zaległych powtórek')
+    ok(pg.locator('#cf').count() == 0, 'bez oceny pewności: brak przycisków pewności')
     pg.click('#fc'); pg.click('[data-r="ok"]'); pg.wait_for_selector('#un')
     ok(len(json.loads(pg.evaluate('localStorage.getItem("qf_pend")'))) == 1, 'ostatnia ocena czeka w kolejce, dopóki można ją cofnąć')
     pg.click('#un'); pg.wait_for_selector('.grade')
     ok('Karta 1 z 4' in pg.inner_text('.prog') and len(json.loads(pg.evaluate('localStorage.getItem("qf_pend")'))) == 0, 'Cofnij: wraca ta sama karta, ocena wyjęta z kolejki')
-    pg.click('[data-r="ok"]'); pg.click('#ex'); pg.wait_for_selector('.sum'); pg.click('#bk'); pg.wait_for_selector('.deck')
+    pg.click('[data-r="ok"]'); pg.click('#ex'); pg.wait_for_selector('.sum')
+    ok(pg.locator('.cal').count() == 0, 'bez oceny pewności: podsumowanie bez zestawienia pewności')
+    pg.click('#bk'); pg.wait_for_selector('.deck'); pg.check('#pwo')
     pg.wait_for_function('JSON.parse(localStorage.getItem("qf_pend")||"[]").length===0')
     ok(sorted(r[3] for r in sheet('Postępy')[1:] if r[0] == 'bartek') in ([1, 2, 2], [1, 1, 2, 2]), 'nauka dowolna: wiem nie przesuwa kart (nowa karta najwyżej do pudełka 1)')
     # panel prowadzącego
@@ -209,11 +244,13 @@ with sync_playwright() as p:
     t = pg2.inner_text('#st')
     ok('Bartek' in t and 's777' in t and 'Ala' in t, 'panel: tabela uczestników')
     ok('Najtrudniejsze karty' in t, 'panel: najtrudniejsze karty')
+    if QQ: ok('Pewność a wynik' in t and pg2.locator('#st .cal').count() >= 1 and 'pewność najczęściej się nie potwierdza' in t, 'panel Postępy: pewność a wynik i karty z pewnością bez pokrycia')
     if SHOTS: pg2.screenshot(path=SHOTS + '/fiszki_panel.png', full_page=True)
     if QQ:
         pg2.click('[data-t="ruch"]'); pg2.wait_for_selector('#rw .tiles')
         t = pg2.inner_text('#rw')
         ok('Ostatnie 7 dni' in t and 'Bartek' in t and 'wejścia razem' in t.lower(), 'panel: zakładka Aktywność z licznikiem wejść')
+        ok('Pewność a wynik' in t and '„Na pewno” potwierdzone' in t, 'panel Aktywność: pewność a wynik')
         if SHOTS: pg2.screenshot(path=SHOTS + '/fiszki_aktywnosc.png', full_page=True)
     pg2.click('[data-t="imp"]'); pg2.wait_for_selector('#qi')
     pg2.select_option('#qc', 'Inne'); pg2.click('#qi'); pg2.wait_for_selector('.toast', state='visible')
@@ -266,6 +303,24 @@ with sync_playwright() as p:
         ok('Fubiniego' not in txt and ('Riemanna' in txt or 'Całka dolna' in txt), 'nauka tylko z zaznaczonego wykładu W8')
         pg3.reload(); pg3.wait_for_selector('.subj')
         ok(pg3.locator('.subj .part[data-p="W9"][aria-pressed="false"]').count() == 1, 'wybór części zapamiętany na urządzeniu')
+        ok(pg3.locator('.subj [data-sm="mix"]').count() == 0, 'jedna zaznaczona część: bez serii przeplatanej')
+        pg3.click('.subj .part[data-p="W9"]'); pg3.wait_for_selector('.subj [data-sm="mix"]')
+        ok('Przeplatane · 3 karty' in pg3.inner_text('.subj [data-sm="mix"]'), 'dwie części: przycisk serii przeplatanej')
+        if SHOTS: pg3.screenshot(path=SHOTS + '/fiszki_przeplatane_przycisk.png', full_page=True)
+        pg3.click('.subj [data-sm="mix"]'); pg3.wait_for_selector('#fc')
+        ok('przeplatane' in pg3.inner_text('.brand') and 'Karta 1 z 3' in pg3.inner_text('.prog'), 'seria przeplatana z obu części')
+        parts = []
+        for k in range(3):
+            flip(pg3, 1); parts.append(pg3.inner_text('#fc .back .tag').split('·')[-1].strip())
+            if k == 0 and SHOTS: pg3.screenshot(path=SHOTS + '/fiszki_przeplatane_karta.png')
+            pg3.click('[data-r="ok"]')
+        ok(parts == ['W8', 'W9', 'W8'], 'przeplatanie: część podana po odsłonięciu, nigdy dwie karty z jednej części po sobie, gdy jest inna')
+        pg3.wait_for_selector('.sum')
+        ok('Kiedy wrócą' in pg3.inner_text('body'), 'seria przeplatana: nowe karty dostają plan powtórek')
+        pg3.wait_for_function('JSON.parse(localStorage.getItem("qf_pend")||"[]").length===0')
+        R = api({'type': 'admin', 'pin': '1213', 'op': 'ruch'})
+        ok([x for x in R['users'] if x['name'] == 'Ala'][0]['mix'] == 3, 'seria przeplatana zapisana w dzienniku odpowiedzi')
+        pg3.click('#bk'); pg3.wait_for_selector('.subj')
         # panel Dostęp: przedmiot w rozwijanej liście, „cały przedmiot” obejmuje też talie dodane później
         pg2.click('[data-t="stats"]'); pg2.click('[data-t="acc"]'); pg2.wait_for_selector('[data-gsubj="0"]')
         ok(pg2.locator('.gsubj[data-gsd="0|s0"] .sn').inner_text() == 'AM3' and pg2.locator('[data-gpart="0"]').count() == 2, 'Dostęp: przedmiot AM3 jako lista rozwijana z dwiema częściami')

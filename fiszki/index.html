@@ -58,6 +58,17 @@ button,input,select{font:inherit}
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;text-align:center}
 .sum div{background:var(--card);border-radius:14px;padding:14px 6px}.sum b{display:block;font-size:30px;font-family:'Space Grotesk',Arial,sans-serif}
 .katex-display{margin:.4em 0;overflow-x:auto;overflow-y:hidden}
+/* Pewność przed odsłonięciem odpowiedzi i jej zestawienie z wynikiem */
+.conf{margin-top:16px}.conf .ct{color:var(--muted);font-size:15px;text-align:center;margin-bottom:8px}
+.conf .cb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.conf button{border:2px solid var(--border);border-radius:14px;padding:14px 6px;font-weight:700;font-size:17px;cursor:pointer;background:var(--card);color:var(--text);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.conf button small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.conf.flash button{border-color:var(--accent)}
+.pwl{color:var(--muted);font-size:15px;margin:12px 0 -4px;text-align:center}
+.cal{display:grid;grid-template-columns:8.5em 1fr auto;gap:10px;align-items:center;margin-top:8px;font-size:15px}
+.cal .cbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--bg)}.cal .cbar i{display:block;height:100%}
+.cal .cn{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.optl{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px;line-height:1.45;color:var(--muted);cursor:pointer}.optl input{width:22px;height:22px;flex:none;margin:0}
 /* Panel prowadzącego */
 .atabs{display:flex;gap:4px;margin:20px 0 18px;border-bottom:2px solid var(--border)}
 .atab{background:none;border:0;color:var(--muted);font-weight:700;font-size:17px;padding:10px 18px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
@@ -153,6 +164,14 @@ function math(el){if(window.renderMathInElement)try{renderMathInElement(el,{deli
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function plK(n){var d=n%10,s=n%100;return n===1?"karta":(d>=2&&d<=4&&(s<12||s>14))?"karty":"kart"}
 function fmtDay(s){if(!s)return"";var p=s.split("-");return p[2]+"."+p[1]}
+// Pewność: 0 – zgaduję, 1 – chyba wiem, 2 – wiem na pewno; cal[p][r]: r = 0 nie wiem, 1 prawie, 2 wiem.
+var PWN=["Zgaduję","Chyba wiem","Wiem na pewno"];
+function CONF(){return ls("pw")!=="0"}
+function calN(c,p){return c&&c[p]?c[p][0]+c[p][1]+c[p][2]:0}
+function calPct(c,p){var n=calN(c,p);return n?Math.round(100*c[p][2]/n):null}
+function calHtml(c){var h="";for(var p=2;p>=0;p--){var n=calN(c,p);if(!n)continue;
+  h+='<div class="cal"><span>'+PWN[p]+'</span><span class="cbar" role="img" aria-label="wiem '+c[p][2]+', prawie '+c[p][1]+', nie wiem '+c[p][0]+'"><i class="b5" style="width:'+(100*c[p][2]/n)+'%"></i><i class="b3" style="width:'+(100*c[p][1]/n)+'%"></i><i class="b1" style="width:'+(100*c[p][0]/n)+'%"></i></span><span class="cn">wiem '+calPct(c,p)+'% · '+n+'</span></div>'}
+ return h}
 function boxesHtml(b,n,cls){var h='<div class="'+(cls||"boxes")+'">';for(var i=0;i<5;i++)if(b[i])h+='<i class="b'+(i+1)+'" style="width:'+(100*b[i]/Math.max(1,n))+'%"></i>';return h+'</div>'}
 
 /* ---------- Kolejka zapisu (przetrwa zamknięcie karty i brak zasięgu) ---------- */
@@ -227,10 +246,13 @@ function home(d){
   (todo?'':'<p class="okline">✓ Na dziś zrobione.'+(k.next?' Następna powtórka '+fmtDay(k.next)+'.':'')+'</p>')+
   '<div class="row">'+(todo?'<button class="btn" data-i="'+i+'" data-m="due">'+(seen?'Powtórka na dziś':'Zacznij naukę')+' · '+todo+' '+plK(todo)+'</button>':'')+'<button class="btn ghost" data-i="'+i+'" data-m="free">Cała talia</button></div></div>';
  });
- if(d.decks.length)h+='<p class="small" style="margin-top:14px;line-height:1.5">„Cała talia” pokazuje wszystkie karty w losowej kolejności. Plan powtórek zmienia wtedy tylko odpowiedź „Nie wiem”.</p>';
+ if(d.decks.length)h+='<p class="small" style="margin-top:14px;line-height:1.5">„Cała talia” pokazuje wszystkie karty w losowej kolejności. Plan powtórek zmienia wtedy tylko odpowiedź „Nie wiem”.'+(Object.keys(subj).length?' „Przeplatane” podaje na przemian karty z zaznaczonych części, tak jak zadania na kolokwium.':'')+'</p>';
+ if(d.cal&&calN(d.cal,0)+calN(d.cal,1)+calN(d.cal,2)>=10)h+='<div class="msg"><b>Pewność a wynik w ostatnich 30 dniach</b>'+calHtml(d.cal)+'<p class="small" style="margin:10px 0 0;line-height:1.5">Przy każdej pewności pasek pokazuje, jak potem wypadła odpowiedź: wiem (zielony), prawie (żółty), nie wiem (czerwony). Czerwień przy „Wiem na pewno” wskazuje karty, które warto powtórzyć, choć wydają się znane.</p></div>';
+ if(d.decks.length)h+='<label class="optl"><input type="checkbox" id="pwo"'+(CONF()?' checked':'')+'> <span>Przed odsłonięciem odpowiedzi oceniam, jak dobrze ją znam (zgaduję, chyba wiem, wiem na pewno). Na koniec sesji widać, czy ta ocena się potwierdziła.</span></label>';
  if(pend.length)h+='<p class="small" style="margin-top:8px">Odpowiedzi czekające na zapis: '+pend.length+'</p>';
  show(h);
  $("lo").onclick=function(){flush();logout()};
+ if($("pwo"))$("pwo").onchange=function(){ls("pw",this.checked?null:"0")};
  if($("wok"))$("wok").onclick=function(){ls("welcome",null);home(d)};
  Array.prototype.forEach.call(app.querySelectorAll("[data-i]"),function(b){b.onclick=function(){ls("welcome",null);study(d.decks[+b.getAttribute("data-i")].name,b.getAttribute("data-m"))}});
  Object.keys(subj).forEach(function(n,si){var S=subj[n];
@@ -245,12 +267,12 @@ function subjOff(n){try{var a=JSON.parse(ls("off|"+n)||"[]");return Array.isArra
 function subjHtml(S,si,nmax){var off=subjOff(S.name),on=S.parts.filter(function(x){return off.indexOf(x.part)<0});if(!on.length){off=[];on=S.parts}
  var t={n:0,due:0,fresh:0,known:0,boxes:[0,0,0,0,0],next:""};
  on.forEach(function(x){var k=x.k;t.n+=k.n;t.due+=k.due;t.fresh+=k.fresh;t.known+=k.known;for(var b=0;b<5;b++)t.boxes[b]+=k.boxes[b]||0;if(k.next&&(!t.next||k.next<t.next))t.next=k.next});
- var seen=t.n-t.fresh,todo=t.due+Math.min(t.fresh,nmax);
+ var seen=t.n-t.fresh,todo=t.due+Math.min(t.fresh,nmax),nmix=Math.min(MIXN,t.n);
  return'<div class="deck subj"><h2>'+esc(S.name)+'</h2><div class="parts" role="group" aria-label="Części do nauki">'+S.parts.map(function(x){var sel=off.indexOf(x.part)<0;
    return'<button type="button" class="part'+(sel?" on":"")+'" data-sp="'+si+'" data-p="'+esc(x.part)+'" aria-pressed="'+sel+'">'+esc(x.part)+(x.k.due?' <small>'+x.k.due+'</small>':'')+'</button>'}).join("")+'</div>'+
   '<div class="meta">'+(on.length<S.parts.length?'Zaznaczone: '+on.length+' z '+S.parts.length+' · ':'')+t.n+' '+plK(t.n)+' · do powtórki <b>'+t.due+'</b> · nowe <b>'+t.fresh+'</b> · opanowane <b>'+t.known+'</b></div>'+boxesHtml(t.boxes,t.n)+
   (todo?'':'<p class="okline">✓ Na dziś zrobione.'+(t.next?' Następna powtórka '+fmtDay(t.next)+'.':'')+'</p>')+
-  '<div class="row">'+(todo?'<button class="btn" data-s="'+si+'" data-sm="due">'+(seen?'Powtórka na dziś':'Zacznij naukę')+' · '+todo+' '+plK(todo)+'</button>':'')+'<button class="btn ghost" data-s="'+si+'" data-sm="free">Wszystkie karty</button></div></div>'}
+  '<div class="row">'+(todo?'<button class="btn" data-s="'+si+'" data-sm="due">'+(seen?'Powtórka na dziś':'Zacznij naukę')+' · '+todo+' '+plK(todo)+'</button>':'')+'<button class="btn ghost" data-s="'+si+'" data-sm="free">Wszystkie karty</button>'+(on.length>1?'<button class="btn ghost" data-s="'+si+'" data-sm="mix">Przeplatane · '+nmix+' '+plK(nmix)+'</button>':'')+'</div></div>'}
 function study(deck,mode,list){
  show(brand(deck)+'<p class="sub">Wczytywanie kart…</p>');
  var o={type:"load",name:ls("name"),pin:ls("pin"),deck:list?list[0]:deck};if(list)o.decks=list;
@@ -259,12 +281,35 @@ function study(deck,mode,list){
   // Kolejność losowa: zaległe powtórki i losowo wybrane nowe karty (do limitu sesji), wymieszane razem
   var due=d.cards.filter(function(c){return c.box>0&&(!c.next||c.next<=d.today)});
   var fresh=shuffle(d.cards.filter(function(c){return c.box===0})).slice(0,d.newMax);
-  var q=shuffle(due.concat(fresh)),free=mode==="free"||!q.length;
-  if(free)q=shuffle(d.cards);   // cała talia w losowej kolejności
-  run(deck,q,free,d.ivals||[1,2,4,7,14]);
+  var q=shuffle(due.concat(fresh));
+  if(mode==="mix")q=mixQueue(d.cards,d.today,MIXN);
+  else if(mode==="free"||!q.length){mode="free";q=shuffle(d.cards)}   // cała talia w losowej kolejności
+  run(deck,q,mode,d.ivals||[1,2,4,7,14],d.today);
  }).catch(function(){toast("Brak połączenia z serwerem.",1);home()});
 }
-function run(deck,q,free,iv){
+// Przeplatanie: seria z kilku części przedmiotu na przemian (nigdy dwie karty z tej samej części po sobie, dopóki są inne).
+// W każdej części najpierw karty do powtórki (od najniższego pudełka), potem nowe, potem te z pomyłkami i z niskich pudełek.
+var MIXN=20;
+function mixQueue(cards,td,n){
+ var by={},order=[];
+ shuffle(cards).forEach(function(c){var k=c.deck||"";if(!by[k]){by[k]=[];order.push(k)}by[k].push(c)});
+ function rank(c){if(c.box>0&&(!c.next||c.next<=td))return c.box;if(!c.box)return 10;return 20+c.box*2-Math.min(c.bad||0,3)}
+ order.forEach(function(k){by[k].sort(function(a,b){return rank(a)-rank(b)})});
+ // Udział części w serii możliwie równy; kolejność: zawsze część inna niż poprzednia, z największą liczbą kart do podania.
+ var quota={},left=n,mv=true;order.forEach(function(k){quota[k]=0});
+ while(left>0&&mv){mv=false;shuffle(order).forEach(function(k){if(left>0&&quota[k]<by[k].length){quota[k]++;left--;mv=true}})}
+ var out=[],last=null;
+ while(true){var cand=shuffle(order.filter(function(k){return quota[k]>0}));if(!cand.length)break;
+  var alt=cand.filter(function(k){return k!==last});if(alt.length)cand=alt;
+  cand.sort(function(a,b){return quota[b]-quota[a]});
+  var k=cand[0];out.push(by[k].shift());quota[k]--;last=k}
+ return out;
+}
+function partOf(c){var m=String(c.deck||"").match(/\s\/\s(.+)$/);return m?m[1]:""}
+function run(deck,q,mode,iv,td){
+ var free=mode==="free"||mode==="again",mix=mode==="mix",pc={},pv=null;td=td||"";
+ // W serii przeplatanej plan zmieniają tylko karty do powtórki i nowe; pozostałe – jak w „Całej talii” – tylko odpowiedź „Nie wiem”.
+ function fr(c){return free||(mix&&c.box>0&&!!c.next&&c.next>td)}
  var sid=Date.now().toString(36)+Math.random().toString(36).slice(2,6),i=0,first={},rep={},cnt={ok:0,almost:0,bad:0},total=q.length,flipped=false,hintOn=false,undo=null,cardOf={};
  q.forEach(function(c){cardOf[c.id]=c});
  var fine=window.matchMedia&&matchMedia("(pointer:fine)").matches;
@@ -273,39 +318,45 @@ function run(deck,q,free,iv){
  function when(c,r){
   if(first[c.id])return r==="bad"?"jeszcze raz":"dalej";
   if(r==="bad")return"wróci za chwilę";
-  if(free)return c.box?"bez zmiany planu":"wróci "+days(iv[0]);
+  if(fr(c))return c.box?"bez zmiany planu":"wróci "+days(iv[0]);
   if(r==="almost")return"wróci jutro";
   return"wróci "+days(iv[Math.min(5,Math.max(1,c.box)+1)-1]);
  }
  function draw(){
   if(i>=q.length){finish();return}
-  var c=q[i],done=Object.keys(first).length;
+  var c=q[i],done=Object.keys(first).length,ask=CONF()&&!first[c.id]&&!flipped,part=mix?partOf(c):"";
   var tag=c.box?'Pudełko '+c.box+' z 5':'Nowa karta';
-  var h='<div class="top">'+brand(deck+(free?' · cała talia':''))+'<button class="lnk" id="ex">Zakończ</button></div>'+
+  var h='<div class="top">'+brand(deck+({free:' · cała talia',mix:' · przeplatane',again:' · powtórka'}[mode]||''))+'<button class="lnk" id="ex">Zakończ</button></div>'+
    '<div class="prog"><span>Karta '+Math.min(done+1,total)+' z '+total+'</span><span>'+tag+(rep[c.id]?' · jeszcze raz':'')+'</span></div><div class="pbar"><i style="width:'+(100*done/total)+'%"></i></div>'+
    (undo?'<button class="lnk undo" id="un">↶ Cofnij ostatnią ocenę</button>':'')+
    '<button class="fc" id="fc"><div class="tag">Pytanie</div><div class="face">'+esc(c.f)+'</div>'+
-   (flipped?'<div class="back"><div class="tag">Odpowiedź</div><div class="face">'+esc(c.b||"(brak odpowiedzi)")+'</div></div>':'<span class="tap">Pokaż odpowiedź</span>')+'</button>';
+   (flipped?'<div class="back"><div class="tag">Odpowiedź'+(part?' · '+esc(part):'')+'</div><div class="face">'+esc(c.b||"(brak odpowiedzi)")+'</div></div>':ask?'':'<span class="tap">Pokaż odpowiedź</span>')+'</button>';
+  if(ask)h+='<div class="conf" id="cf"><div class="ct">Jak dobrze znasz odpowiedź?</div><div class="cb">'+[0,1,2].map(function(p){return'<button type="button" data-p="'+p+'">'+PWN[p]+'<small>pokaż odpowiedź</small></button>'}).join("")+'</div></div>';
   if(!flipped&&c.h)h+=hintOn?'<div class="hint">💡 '+esc(c.h)+'</div>':'<button class="lnk" id="hb">Podpowiedź</button>';
+  if(flipped&&pv!==null)h+='<p class="pwl">Przed odsłonięciem: '+PWN[pv].toLowerCase()+'</p>';
   if(flipped)h+='<div class="grade"><button class="g-bad" data-r="bad">Nie wiem<small>'+when(c,"bad")+'</small></button><button class="g-mid" data-r="almost">Prawie<small>'+when(c,"almost")+'</small></button><button class="g-ok" data-r="ok">Wiem<small>'+when(c,"ok")+'</small></button></div>';
-  if(fine)h+='<p class="small kh">'+(flipped?'Klawisze 1, 2 i 3 oceniają odpowiedź.':'Spacja albo Enter odsłania odpowiedź.')+'</p>';
+  if(fine)h+='<p class="small kh">'+(flipped?'Klawisze 1, 2 i 3 oceniają odpowiedź.':ask?'Klawisze 1, 2 i 3 oceniają pewność i odsłaniają odpowiedź.':'Spacja albo Enter odsłania odpowiedź.')+'</p>';
   show(h);
-  $("fc").onclick=function(){if(!flipped){flipped=true;draw()}};
+  $("fc").onclick=function(){if(flipped)return;if(ask){var e=$("cf");e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash");return}flipped=true;draw()};
+  Array.prototype.forEach.call(app.querySelectorAll("[data-p]"),function(b){b.onclick=function(){reveal(+b.getAttribute("data-p"))}});
   if($("hb"))$("hb").onclick=function(){hintOn=true;draw()};
   if($("un"))$("un").onclick=back;
   $("ex").onclick=function(){finish()};
   Array.prototype.forEach.call(app.querySelectorAll("[data-r]"),function(b){b.onclick=function(){grade(b.getAttribute("data-r"))}});
  }
+ function reveal(p){pv=p;flipped=true;draw()}
  function grade(r){
   var c=q[i],had=!!first[c.id],it=null;
-  undo={i:i,q:q.slice(),id:c.id,had:had,r:r,rep:rep[c.id]};
+  undo={i:i,q:q.slice(),id:c.id,had:had,r:r,rep:rep[c.id],pv:pv};
   if(!had){first[c.id]=r;cnt[r]++;
-   it={id:c.id,r:r,sid:sid};if(free)it.free=1;pend.push(it);savePend()}
+   it={id:c.id,r:r,sid:sid};if(fr(c))it.free=1;if(mix)it.m="m";else if(mode==="again")it.m="r";
+   if(pv!==null){it.p=pv;pc[c.id]=pv}
+   pend.push(it);savePend()}
   undo.it=it;hold=it?1:0;
   if(pend.length-hold>=5)flush();
   // Nieznana karta wraca jeszcze w tej sesji (do 3 razy, po 3–6 innych kartach), ale do serwera trafia tylko pierwsza ocena
   if(r==="bad"&&(rep[c.id]||0)<3){rep[c.id]=(rep[c.id]||0)+1;q.splice(Math.min(i+3+Math.floor(Math.random()*4),q.length),0,c)}
-  i++;flipped=false;hintOn=false;
+  i++;flipped=false;hintOn=false;pv=null;
   if(window.qHaptic)qHaptic("tap");
   draw();
  }
@@ -313,26 +364,37 @@ function run(deck,q,free,iv){
  function back(){
   if(!undo)return;var u=undo;undo=null;hold=0;
   if(u.it){var k=pend.indexOf(u.it);if(k<0)for(var j=pend.length-1;j>=0;j--)if(pend[j].id===u.it.id&&pend[j].sid===u.it.sid){k=j;break}if(k>=0){pend.splice(k,1);savePend()}}
-  if(!u.had){delete first[u.id];cnt[u.r]--}
+  if(!u.had){delete first[u.id];delete pc[u.id];cnt[u.r]--}
+  pv=u.pv;
   if(u.rep===undefined)delete rep[u.id];else rep[u.id]=u.rep;
   q=u.q;i=u.i;flipped=true;hintOn=false;draw();
  }
  function finish(){
   document.onkeydown=null;undo=null;hold=0;flush();
   var ids=Object.keys(first),n=ids.length,hard=ids.filter(function(id){return first[id]!=="ok"}).map(function(id){return cardOf[id]});
-  var plan="";
-  if(n&&!free){var by={};ids.forEach(function(id){var c=cardOf[id],r=first[id],dd=r==="ok"?iv[Math.min(5,Math.max(1,c.box)+1)-1]:1;by[dd]=(by[dd]||0)+1});
-   plan='<div class="msg"><b>Kiedy wrócą te karty</b><div class="plan">'+Object.keys(by).map(Number).sort(function(a,b){return a-b}).map(function(dd){return'<span>'+days(dd).replace(/^./,function(x){return x.toUpperCase()})+': <b>'+by[dd]+'</b> '+plK(by[dd])+'</span>'}).join("")+'</div></div>'}
-  else if(n)plan='<p class="sub">W trybie „Cała talia” plan powtórek zmieniła tylko odpowiedź „Nie wiem”.</p>';
+  var plan="",kept=0;
+  if(n&&!free){var by={};ids.forEach(function(id){var c=cardOf[id],r=first[id],dd;
+    if(fr(c)){if(r!=="bad"){kept++;return}dd=iv[0]}else dd=r==="ok"?iv[Math.min(5,Math.max(1,c.box)+1)-1]:1;by[dd]=(by[dd]||0)+1});
+   plan=Object.keys(by).length?'<div class="msg"><b>Kiedy wrócą te karty</b><div class="plan">'+Object.keys(by).map(Number).sort(function(a,b){return a-b}).map(function(dd){return'<span>'+days(dd).replace(/^./,function(x){return x.toUpperCase()})+': <b>'+by[dd]+'</b> '+plK(by[dd])+'</span>'}).join("")+'</div>'+(kept?'<p class="small" style="margin:8px 0 0">Pozostałe karty ('+kept+') nie czekały na powtórkę i zachowały swoje terminy.</p>':'')+'</div>':''}
+  else if(n)plan='<p class="sub">W trybie „'+(mode==="again"?'Powtórka':'Cała talia')+'” plan powtórek zmieniła tylko odpowiedź „Nie wiem”.</p>';
+  // Pewność a wynik w tej sesji
+  var cal=[[0,0,0],[0,0,0],[0,0,0]],np=0,R={bad:0,almost:1,ok:2};Object.keys(pc).forEach(function(id){if(first[id]){cal[pc[id]][R[first[id]]]++;np++}});
+  var miss=ids.filter(function(id){return pc[id]===2&&first[id]!=="ok"}).map(function(id){return cardOf[id]}),lucky=ids.filter(function(id){return pc[id]===0&&first[id]==="ok"}).length;
+  var calb=np?'<div class="msg"><b>Pewność a wynik</b>'+calHtml(cal)+
+   (miss.length?'<p style="margin:14px 0 4px">Przy tych kartach pewność była większa niż wynik. Warto przejrzeć je jeszcze raz:</p><ul class="hardl">'+miss.slice(0,8).map(function(c){return'<li><span class="hb '+(first[c.id]==="bad"?'b1':'b3')+'"></span>'+esc(c.f)+'</li>'}).join("")+(miss.length>8?'<li class="small">i '+(miss.length-8)+' więcej</li>':'')+'</ul>':
+    calN(cal,2)?'<p class="small" style="margin:10px 0 0">Każda odpowiedź „Wiem na pewno” się potwierdziła.</p>':'')+
+   (lucky?'<p class="small" style="margin:10px 0 0">Zgadywane, a trafne: '+lucky+'. Taka wiedza bywa jeszcze krucha, więc te karty dobrze jest powtórzyć.</p>':'')+'</div>':'';
   var hl=hard.length?'<div class="msg"><b>Do powtórzenia ('+hard.length+')</b><ul class="hardl">'+hard.slice(0,8).map(function(c){return'<li><span class="hb '+(first[c.id]==="bad"?'b1':'b3')+'"></span>'+esc(c.f)+'</li>'}).join("")+(hard.length>8?'<li class="small">i '+(hard.length-8)+' więcej</li>':'')+'</ul><button class="btn ghost wide" id="again">Powtórz te karty teraz</button><p class="small" style="margin:8px 0 0">Powtórka teraz nie przesuwa terminów; zmienia je tylko odpowiedź „Nie wiem”.</p></div>':'';
   show(brand(deck)+'<h1 class="big">'+(n?'Koniec sesji':'Sesja przerwana')+'</h1><p class="sub">Przejrzane karty: '+n+'. Postępy zapisują się automatycznie.</p>'+
-   '<div class="sum"><div><b>'+cnt.ok+'</b>wiem</div><div><b>'+cnt.almost+'</b>prawie</div><div><b>'+cnt.bad+'</b>nie wiem</div></div>'+plan+hl+
+   '<div class="sum"><div><b>'+cnt.ok+'</b>wiem</div><div><b>'+cnt.almost+'</b>prawie</div><div><b>'+cnt.bad+'</b>nie wiem</div></div>'+calb+plan+hl+
    '<button class="btn wide" style="margin-top:20px" id="bk">Wróć do talii</button>');
   $("bk").onclick=function(){home()};
-  if($("again"))$("again").onclick=function(){run(deck,shuffle(hard),true,iv)};
+  if($("again"))$("again").onclick=function(){run(deck,shuffle(hard),"again",iv,td)};
  }
  document.onkeydown=function(e){if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")return;
-  if(!flipped&&(e.key===" "||e.key==="Enter")){e.preventDefault();flipped=true;draw()}
+  var ask=CONF()&&!first[q[i]&&q[i].id];
+  if(!flipped&&ask&&{"1":1,"2":1,"3":1}[e.key])reveal(+e.key-1);
+  else if(!flipped&&!ask&&(e.key===" "||e.key==="Enter")){e.preventDefault();flipped=true;draw()}
   else if(flipped&&{"1":1,"2":1,"3":1}[e.key])grade({"1":"bad","2":"almost","3":"ok"}[e.key]);
   else if((e.ctrlKey||e.metaKey)&&e.key==="z"&&undo){e.preventDefault();back()}};
  draw();
@@ -369,9 +431,13 @@ function adminPage(){
   api({op:"stats",deck:deck}).then(function(d){if(!d.ok){toast(d.error||"Błąd",1);return}var s=d.stats,el=$("st");if(!el)return;
    var ppl=s.people.filter(function(p){return p.seen>0}),idle=s.people.length-ppl.length;
    var h='<div class="acard" style="margin-top:16px"><h2>Uczestnicy ('+ppl.length+(idle?', bez nauki w tej talii: '+idle:'')+')</h2>';
-   h+=ppl.length?'<table><tr><th>Pseudonim</th><th>Grupa</th><th>'+esc(CFG.idLabel||"Dane")+'</th><th>Widziane</th><th>Opanowane</th><th>Do powtórki</th><th>Trafne odpowiedzi</th><th>Ostatnio</th></tr>'+ppl.map(function(p){
-    return'<tr><td><b>'+esc(p.name)+'</b>'+boxesHtml(p.boxes,s.cards,"mini")+'</td><td>'+esc(p.group||"wszystkie talie")+(p.on?'':' <span class="bl">zablokowany</span>')+'</td><td>'+esc(p.uid)+'</td><td class="n">'+p.seen+' / '+s.cards+'</td><td class="n">'+p.known+'</td><td class="n">'+p.due+'</td><td class="n">'+(p.acc===null?'–':p.acc+'%')+'</td><td class="n">'+esc(p.last)+'</td></tr>'}).join("")+'</table>':'<p class="sub">Nikt jeszcze nie uczył się z tej talii.</p>';
-   h+='<p class="small" style="margin-top:10px">Pasek: rozkład kart w pudełkach 1–5 (czerwony: od nowa, zielony: opanowane). Trafne odpowiedzi: odsetek ocen „Wiem” i „Prawie”.</p></div>';
+   h+=ppl.length?'<table><tr><th>Pseudonim</th><th>Grupa</th><th>'+esc(CFG.idLabel||"Dane")+'</th><th>Widziane</th><th>Opanowane</th><th>Do powtórki</th><th>Trafne odpowiedzi</th><th>„Na pewno” potwierdzone</th><th>Ostatnio</th></tr>'+ppl.map(function(p){
+    return'<tr><td><b>'+esc(p.name)+'</b>'+boxesHtml(p.boxes,s.cards,"mini")+'</td><td>'+esc(p.group||"wszystkie talie")+(p.on?'':' <span class="bl">zablokowany</span>')+'</td><td>'+esc(p.uid)+'</td><td class="n">'+p.seen+' / '+s.cards+'</td><td class="n">'+p.known+'</td><td class="n">'+p.due+'</td><td class="n">'+(p.acc===null?'–':p.acc+'%')+'</td><td class="n">'+(calN(p.cal,2)?p.cal[2][2]+' / '+calN(p.cal,2):'–')+'</td><td class="n">'+esc(p.last)+'</td></tr>'}).join("")+'</table>':'<p class="sub">Nikt jeszcze nie uczył się z tej talii.</p>';
+   h+='<p class="small" style="margin-top:10px">Pasek: rozkład kart w pudełkach 1–5 (czerwony: od nowa, zielony: opanowane). Trafne odpowiedzi: odsetek ocen „Wiem” i „Prawie”. „Na pewno” potwierdzone: ile odpowiedzi zapowiedzianych jako „Wiem na pewno” uczestnik ocenił potem jako „Wiem”.</p></div>';
+   var nc=calN(s.cal,0)+calN(s.cal,1)+calN(s.cal,2);
+   h+='<div class="acard"><h2>Pewność a wynik</h2>'+(nc?'<p class="small" style="margin:0 0 4px">Przed odsłonięciem odpowiedzi uczestnik ocenia, jak dobrze ją zna; pasek pokazuje, jak potem wypadła odpowiedź: wiem (zielony), prawie (żółty), nie wiem (czerwony). Wszystkie odpowiedzi z oceną pewności w tej talii: '+nc+'.</p><div style="max-width:620px">'+calHtml(s.cal)+'</div>'+
+    (s.illusion&&s.illusion.length?'<h2 style="margin-top:18px;font-size:17px">Karty, przy których pewność najczęściej się nie potwierdza</h2><table><tr><th>Karta</th><th>Odpowiedź</th><th>„Na pewno”, a potem prawie lub nie wiem</th></tr>'+s.illusion.map(function(k){return'<tr><td class="cf">'+esc(k.f)+'</td><td class="cf small">'+esc(k.b)+'</td><td class="n">'+k.sureBad+' z '+k.sure+'</td></tr>'}).join("")+'</table>':'')
+    :'<p class="sub">Nikt jeszcze nie ocenił pewności w tej talii.</p>')+'</div>';
    var hard=s.hard.filter(function(k){return k.answers>0}).slice(0,15);
    h+='<div class="acard"><h2>Najtrudniejsze karty</h2>'+(hard.length?'<table><tr><th>Karta</th><th>Odpowiedź</th><th>Błędy</th><th>W pudełku 1</th><th>Śr. pudełko</th></tr>'+hard.map(function(k){
     return'<tr><td class="cf">'+esc(k.f)+'</td><td class="cf small">'+esc(k.b)+'</td><td class="n">'+k.err+'%</td><td class="n">'+k.box1+' / '+k.users+'</td><td class="n">'+k.avgBox+'</td></tr>'}).join("")+'</table>':'<p class="sub">Brak odpowiedzi.</p>')+'</div>';
@@ -431,7 +497,7 @@ function adminPage(){
   var back=function(n){var p=d.today.split("-").map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]-n)).toISOString().slice(0,10)},d7=back(6);
   function sum(from){var n=0,p={};d.days.forEach(function(r){if(keys[r[0]]&&r[1]>=from){n+=r[2];p[r[0]]=1}});return{n:n,p:Object.keys(p).length}}
   d.days.forEach(function(r){if(!keys[r[0]])return;var x=byDay[r[1]]||(byDay[r[1]]={n:0,p:0});x.n+=r[2];x.p++;if(r[1]>=d7)w7[r[0]]=(w7[r[0]]||0)+r[2]});
-  var all={n:0,p:0};us.forEach(function(u){all.n+=u.n;if(u.n)all.p++});
+  var all={n:0,p:0},gcal=[[0,0,0],[0,0,0],[0,0,0]],gmix=0;us.forEach(function(u){all.n+=u.n;if(u.n)all.p++;gmix+=u.mix||0;if(u.cal)for(var a=0;a<3;a++)for(var r=0;r<3;r++)gcal[a][r]+=u.cal[a][r]});
   function tile(lab,x){return'<div class="tile"><span>'+lab+'</span><b>'+x.n+'</b><span>'+plF(x.n,"wejście","wejścia","wejść")+' · '+x.p+' '+plF(x.p,"osoba","osoby","osób")+'</span></div>'}
   var grs={};d.users.forEach(function(u){if(u.group)grs[u.group]=1});d.groups.forEach(function(g){grs[g.name]=1});
   var h='<div class="acard"><div class="row" style="justify-content:space-between"><select class="sel" id="rgr" aria-label="Grupa"><option value="">Wszystkie grupy</option>'+Object.keys(grs).sort(natCmp).map(function(g){return'<option'+(g===rgrp?' selected':'')+'>'+esc(g)+'</option>'}).join("")+'</select><div class="row"><button class="btn ghost sm" id="rcsv">Pobierz CSV</button><button class="btn ghost sm" id="rrf">Odśwież</button></div></div>'+
@@ -439,6 +505,9 @@ function adminPage(){
   var mx=1,cols=[];for(var i=29;i>=0;i--){var k=back(i),x=byDay[k]||{n:0,p:0};cols.push([k,x]);if(x.n>mx)mx=x.n}
   h+='<div class="bars" role="img" aria-label="Wejścia w ostatnich 30 dniach">'+cols.map(function(c){return'<i'+(c[1].n?'':' class="z"')+' style="height:'+Math.max(2,Math.round(100*c[1].n/mx))+'%" title="'+c[0]+': '+c[1].n+' '+plF(c[1].n,"wejście","wejścia","wejść")+', '+c[1].p+' '+plF(c[1].p,"osoba","osoby","osób")+'"></i>'}).join("")+'</div><div class="bax"><span>'+cols[0][0]+'</span><span>wejścia dzień po dniu</span><span>dziś</span></div>'+
    '<p class="small" style="margin-top:10px">Wejście to otwarcie fiszek po co najmniej 30 minutach przerwy; odświeżenie strony nie liczy się drugi raz. Licznik działa od '+esc(d.since)+'.</p></div>';
+  var ngc=calN(gcal,0)+calN(gcal,1)+calN(gcal,2);
+  if(ngc||gmix)h+='<div class="acard"><h2>Pewność a wynik'+(rgrp?' w grupie':'')+'</h2>'+(ngc?'<div style="max-width:620px">'+calHtml(gcal)+'</div><p class="small" style="margin-top:10px">Odpowiedzi z oceną pewności: '+ngc+'. Pasek: jak wypadła odpowiedź po odsłonięciu – wiem (zielony), prawie (żółty), nie wiem (czerwony). Karty, przy których pewność najczęściej się nie potwierdza, pokazuje zakładka „Postępy” w każdej talii.</p>':'')+
+   (gmix?'<p class="small" style="margin-top:6px">Odpowiedzi w seriach przeplatanych: '+gmix+'.</p>':'')+'</div>';
   // Numery z list grup, które nie założyły jeszcze konta
   var have={};d.users.forEach(function(u){have[u.name]=1});var miss=[];
   d.groups.forEach(function(g){if(rgrp&&g.name!==rgrp)return;(g.albums||[]).forEach(function(a){if(!have[a])miss.push({a:a,g:g.name})})});
@@ -447,14 +516,14 @@ function adminPage(){
   var S={last:function(a,b){return(b.entry||b.last||"")<(a.entry||a.last||"")?-1:1},most:function(a,b){return b.n-a.n||(w7[b.key]||0)-(w7[a.key]||0)},least:function(a,b){return a.n-b.n||natCmp(a.name,b.name)},name:function(a,b){return natCmp(a.name,b.name)}};
   us=us.slice().sort(S[rsort]||S.last);
   h+='<div class="acard"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Osoby ('+us.length+')</h2><select class="sel sm" id="rso" aria-label="Kolejność">'+[["last","ostatnie wejście"],["most","najwięcej wejść"],["least","najmniej wejść"],["name","pseudonim"]].map(function(o){return'<option value="'+o[0]+'"'+(o[0]===rsort?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
-   (us.length?'<table style="margin-top:10px"><tr><th>Pseudonim</th><th>Grupa</th><th>Wejścia (7 dni)</th><th>Wejścia razem</th><th>Dni z wejściem</th><th>Odpowiedzi</th><th>Karty: widziane / opanowane</th><th>Ostatnie wejście</th></tr>'+us.map(function(u){
-    return'<tr'+(u.on?'':' class="offr"')+'><td><b>'+esc(u.name)+'</b>'+(u.uid&&u.uid!==u.name?'<div class="small">'+esc(u.uid)+'</div>':'')+'</td><td>'+esc(u.group||"–")+'</td><td class="n">'+(w7[u.key]||0)+'</td><td class="n">'+u.n+'</td><td class="n">'+u.days+'</td><td class="n">'+u.answers+'</td><td class="n">'+u.seen+' / '+u.known+'</td><td class="n">'+esc(u.entry||u.last||"–")+'</td></tr>'}).join("")+'</table>':'<p class="sub">Brak kont w tej grupie.</p>')+
-   '<p class="small" style="margin-top:10px">Odpowiedzi i karty liczą się ze wszystkich talii od założenia konta. Opanowana karta jest w pudełku 4 lub 5. Szczegóły w poszczególnych taliach pokazuje zakładka „Postępy”.</p></div>';
+   (us.length?'<table style="margin-top:10px"><tr><th>Pseudonim</th><th>Grupa</th><th>Wejścia (7 dni)</th><th>Wejścia razem</th><th>Dni z wejściem</th><th>Odpowiedzi</th><th>W tym przeplatane</th><th>„Na pewno” potwierdzone</th><th>Karty: widziane / opanowane</th><th>Ostatnie wejście</th></tr>'+us.map(function(u){
+    return'<tr'+(u.on?'':' class="offr"')+'><td><b>'+esc(u.name)+'</b>'+(u.uid&&u.uid!==u.name?'<div class="small">'+esc(u.uid)+'</div>':'')+'</td><td>'+esc(u.group||"–")+'</td><td class="n">'+(w7[u.key]||0)+'</td><td class="n">'+u.n+'</td><td class="n">'+u.days+'</td><td class="n">'+u.answers+'</td><td class="n">'+(u.mix||0)+'</td><td class="n">'+(calN(u.cal,2)?calPct(u.cal,2)+'% z '+calN(u.cal,2):'–')+'</td><td class="n">'+u.seen+' / '+u.known+'</td><td class="n">'+esc(u.entry||u.last||"–")+'</td></tr>'}).join("")+'</table>':'<p class="sub">Brak kont w tej grupie.</p>')+
+   '<p class="small" style="margin-top:10px">Odpowiedzi i karty liczą się ze wszystkich talii od założenia konta. Opanowana karta jest w pudełku 4 lub 5. „Na pewno” potwierdzone: odsetek odpowiedzi zapowiedzianych jako „Wiem na pewno”, które uczestnik ocenił potem jako „Wiem” (ocena pewności i seria przeplatana działają od 15.12.2026). Szczegóły w poszczególnych taliach pokazuje zakładka „Postępy”.</p></div>';
   el.innerHTML=h;
   $("rgr").onchange=function(){rgrp=this.value;drawRuch(d)};$("rso").onchange=function(){rsort=this.value;drawRuch(d)};$("rrf").onclick=ruchTab;
   $("rcsv").onclick=function(){var q=function(v){v=String(v==null?"":v);return/[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-   var rows=[["Pseudonim","Dane","Grupa","Wejścia (7 dni)","Wejścia razem","Dni z wejściem","Odpowiedzi","Karty widziane","Karty opanowane","Ostatnie wejście","Konto założone"]].concat(us.map(function(u){return[u.name,u.uid,u.group,w7[u.key]||0,u.n,u.days,u.answers,u.seen,u.known,u.entry||u.last,u.created]}));
-   miss.forEach(function(m){rows.push([m.a,"",m.g,0,0,0,0,0,0,"bez konta",""])});
+   var rows=[["Pseudonim","Dane","Grupa","Wejścia (7 dni)","Wejścia razem","Dni z wejściem","Odpowiedzi","Odpowiedzi przeplatane","„Wiem na pewno”","w tym potem „Wiem”","„Chyba wiem”","w tym potem „Wiem”","„Zgaduję”","w tym potem „Wiem”","Karty widziane","Karty opanowane","Ostatnie wejście","Konto założone"]].concat(us.map(function(u){var c=u.cal;return[u.name,u.uid,u.group,w7[u.key]||0,u.n,u.days,u.answers,u.mix||0,calN(c,2),c?c[2][2]:0,calN(c,1),c?c[1][2]:0,calN(c,0),c?c[0][2]:0,u.seen,u.known,u.entry||u.last,u.created]}));
+   miss.forEach(function(m){rows.push([m.a,"",m.g,0,0,0,0,0,0,0,0,0,0,0,0,0,"bez konta",""])});
    var b=new Blob(["﻿"+rows.map(function(r){return r.map(q).join(";")}).join("\r\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="fiszki-aktywnosc-"+d.today+(rgrp?"-"+rgrp.replace(/[^\wąćęłńóśźżĄĆĘŁŃÓŚŹŻ-]+/g,"_"):"")+".csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
  }
  function accTab(){

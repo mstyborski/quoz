@@ -176,12 +176,20 @@ async function countEntry(sql: Sql, key: string) {
   if (r.nowe || r.pierwsze) await sql`insert into qfiszki.wejscia (klucz, dzien, n) values (${key}, ${today()}, 1)
     on conflict (klucz, dzien) do update set n = qfiszki.wejscia.n + 1`;
 }
+// Pewność a wynik: cal[p][r] – liczba odpowiedzi z pewnością p (0 zgaduję, 1 chyba wiem, 2 na pewno) i oceną r (0 nie wiem, 1 prawie, 2 wiem).
+const cal0 = () => [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+async function calOf(sql: Sql, key: string) {
+  const c = cal0();
+  (await sql`select pewnosc, ocena, count(*)::int as n from qfiszki.odpowiedzi
+    where klucz = ${key} and pewnosc is not null and czas > now() - interval '30 days' group by pewnosc, ocena`).forEach((r) => { c[r.pewnosc][r.ocena] = r.n; });
+  return c;
+}
 async function login(sql: Sql, d: O, c: C) {
   const u = await auth(sql, d, c, !!d.create);
   if (u.error) return { ok: 0, error: u.nouser ? 'Nie ma konta o tym pseudonimie. Przy pierwszym wejściu wybierz „Pierwsze wejście” i wpisz kod zaproszenia.' : u.error, needCode: u.needCode || 0, nouser: u.nouser || 0 };
   await countEntry(sql, u.key);
   const cs = await cards(sql), pm = pmap(await prog(sql, u.key)), td = today();
-  return { ok: 1, name: u.name, created: u.created || 0, today: td, decks: decks(cs).filter((dk) => canSee(u.al, dk.name)).map((dk) => summary(dk, cs, pm, td)) };
+  return { ok: 1, name: u.name, created: u.created || 0, today: td, cal: await calOf(sql, u.key), decks: decks(cs).filter((dk) => canSee(u.al, dk.name)).map((dk) => summary(dk, cs, pm, td)) };
 }
 async function load(sql: Sql, d: O, c: C) {
   const u = await auth(sql, d, c, false); if (u.error) return { ok: 0, error: u.error, relogin: 1 };
@@ -190,7 +198,7 @@ async function load(sql: Sql, d: O, c: C) {
   if (want.some((x: string) => !canSee(u.al, x))) return { ok: 0, error: 'Ta talia nie jest dostępna dla Twojej grupy.' };
   const pm = pmap(await prog(sql, u.key)), td = today();
   const cs = (await cards(sql)).filter((x) => x.on && want.indexOf(x.deck) >= 0).map((x) => {
-    const p = pm[x.id]; return { id: x.id, f: x.f, b: x.b, h: x.h, box: p ? p.box : 0, next: p ? p.next : '', bad: p ? p.bad : 0 };
+    const p = pm[x.id]; return { id: x.id, deck: x.deck, f: x.f, b: x.b, h: x.h, box: p ? p.box : 0, next: p ? p.next : '', bad: p ? p.bad : 0 };
   });
   if (!cs.length) return { ok: 0, error: 'Ta talia jest pusta albo została wyłączona.' };
   return { ok: 1, deck: d.deck, today: td, ivals: c.ivals, newMax: c.newMax, cards: cs };
@@ -210,6 +218,8 @@ async function sync(sql: Sql, d: O, c: C) {
     const pm = pmap(await prog(tx, u.key)), td = today(); let saved = 0;
     for (const it of items) {
       const id = String(it.id || ''), r = it.r === 'ok' || it.r === 'bad' ? it.r : 'almost', sid = String(it.sid || '').slice(0, 40);
+      const pw = it.p === 0 || it.p === 1 || it.p === 2 ? it.p : null;
+      const tryb = it.m === 'm' || it.m === 'r' ? it.m : (it.free ? 'w' : 'p');
       if (!deckOf[id]) continue;
       let p = pm[id];
       if (p && sid && p.sid === sid) continue;
@@ -220,6 +230,8 @@ async function sync(sql: Sql, d: O, c: C) {
         values (${u.key}, ${id}, ${deckOf[id]}, ${p.box}, ${p.next}, ${p.n}, ${p.bad}, now(), ${sid})
         on conflict (klucz, karta) do update set pudelko = excluded.pudelko, nastepna = excluded.nastepna, odp = excluded.odp,
           pomylki = excluded.pomylki, ostatnio = now(), sesja = excluded.sesja`;
+      await tx`insert into qfiszki.odpowiedzi (klucz, karta, talia, ocena, pewnosc, tryb)
+        values (${u.key}, ${id}, ${deckOf[id]}, ${r === 'ok' ? 2 : r === 'bad' ? 0 : 1}, ${pw}, ${tryb})`;
       saved++;
     }
     if (saved) await tx`update qfiszki.uczestnicy set ostatnio = now(), zmiana = now() where klucz = ${u.key}`;
@@ -242,17 +254,28 @@ async function stats(sql: Sql, deck: string) {
     const k = card[p.id] || (card[p.id] = { n: 0, bad: 0, users: 0, box1: 0, boxSum: 0 });
     k.n += p.n; k.bad += p.bad; k.users++; k.boxSum += p.box; if (p.box === 1) k.box1++;
   });
+  // Pewność a wynik w tej talii: na osobę i na kartę („na pewno”, a ocena „nie wiem” lub „prawie”)
+  const pc: O = {}, kc: O = {}, all = cal0(), list = Object.keys(ids);
+  if (list.length) (await sql`select klucz, karta, pewnosc, ocena, count(*)::int as n from qfiszki.odpowiedzi
+    where karta in ${sql(list)} and pewnosc is not null group by klucz, karta, pewnosc, ocena`).forEach((r) => {
+    (pc[r.klucz] || (pc[r.klucz] = cal0()))[r.pewnosc][r.ocena] += r.n; all[r.pewnosc][r.ocena] += r.n;
+    const k = kc[r.karta] || (kc[r.karta] = { sure: 0, sureBad: 0 });
+    if (r.pewnosc === 2) { k.sure += r.n; if (r.ocena < 2) k.sureBad += r.n; }
+  });
   const gs = await groups(sql);
   const people = (await users(sql)).filter((u) => canSee(allowed(u, gs), deck) || by[u.key]).map((u) => {
     const b = by[u.key] || { seen: 0, known: 0, due: 0, n: 0, bad: 0, boxes: [0, 0, 0, 0, 0], last: null };
     return { name: u.name, uid: u.uid, group: u.group, on: u.on, total: cs.length, seen: b.seen, known: b.known, due: b.due, fresh: cs.length - b.seen, answers: b.n,
-      acc: b.n ? Math.round(100 * (b.n - b.bad) / b.n) : null, boxes: b.boxes, last: b.last ? fmt(b.last) : '' };
+      acc: b.n ? Math.round(100 * (b.n - b.bad) / b.n) : null, boxes: b.boxes, last: b.last ? fmt(b.last) : '', cal: pc[u.key] || null };
   }).sort((a, b) => b.known - a.known || b.seen - a.seen || (a.name < b.name ? -1 : 1));
   const hard = cs.map((x) => {
     const k = card[x.id] || { n: 0, bad: 0, users: 0, box1: 0, boxSum: 0 };
-    return { id: x.id, f: x.f, b: x.b, answers: k.n, err: k.n ? Math.round(100 * k.bad / k.n) : null, users: k.users, box1: k.box1, avgBox: k.users ? Math.round(10 * k.boxSum / k.users) / 10 : null };
+    const q = kc[x.id] || { sure: 0, sureBad: 0 };
+    return { id: x.id, f: x.f, b: x.b, answers: k.n, err: k.n ? Math.round(100 * k.bad / k.n) : null, users: k.users, box1: k.box1, avgBox: k.users ? Math.round(10 * k.boxSum / k.users) / 10 : null, sure: q.sure, sureBad: q.sureBad };
   }).sort((a, b) => (b.err === null ? -1 : b.err) - (a.err === null ? -1 : a.err) || b.box1 - a.box1);
-  return { deck, cards: cs.length, people, hard };
+  const illusion = cs.map((x) => ({ id: x.id, f: x.f, b: x.b, ...(kc[x.id] || { sure: 0, sureBad: 0 }) })).filter((x) => x.sureBad > 0)
+    .sort((a, b) => b.sureBad - a.sureBad || b.sureBad / b.sure - a.sureBad / a.sure).slice(0, 15);
+  return { deck, cards: cs.length, people, hard, cal: all, illusion };
 }
 // Aktywność: wejścia z ostatnich 30 dni (dzień po dniu) oraz zestawienie każdej osoby; filtr grupy działa w panelu.
 async function ruch(sql: Sql) {
@@ -263,11 +286,19 @@ async function ruch(sql: Sql) {
   const pr: O = {};
   (await sql`select klucz, sum(odp)::int as odp, count(*)::int as karty, count(*) filter (where pudelko >= 4)::int as opan from qfiszki.postepy group by klucz`).forEach((r) => { pr[r.klucz] = r; });
   const [wd] = await sql`select coalesce(min(dzien), current_date)::text as od from qfiszki.wejscia`;
+  // Pewność a wynik i tryb przeplatany (od wdrożenia dziennika odpowiedzi, 2026-12-15)
+  const pw: O = {};
+  (await sql`select klucz, pewnosc, ocena, tryb, count(*)::int as n from qfiszki.odpowiedzi group by klucz, pewnosc, ocena, tryb`).forEach((r) => {
+    const x = pw[r.klucz] || (pw[r.klucz] = { cal: cal0(), mix: 0 });
+    if (r.pewnosc !== null) x.cal[r.pewnosc][r.ocena] += r.n;
+    if (r.tryb === 'm') x.mix += r.n;
+  });
   return { ok: 1, today: td, from: od, since: wd.od,
     groups: gs.map((g) => ({ name: g.name, albums: g.albums })),
     users: us.map((u) => { const t = tot[u.key] || {}, p = pr[u.key] || {};
       return { key: u.key, name: u.name, uid: u.uid, group: u.group, on: u.on, created: fmt(u.created), entry: fmt(u.entry),
-        n: t.n || 0, days: t.dni || 0, answers: p.odp || 0, seen: p.karty || 0, known: p.opan || 0, last: fmt(u.last) }; }),
+        n: t.n || 0, days: t.dni || 0, answers: p.odp || 0, seen: p.karty || 0, known: p.opan || 0, last: fmt(u.last),
+        cal: pw[u.key] ? pw[u.key].cal : null, mix: pw[u.key] ? pw[u.key].mix : 0 }; }),
     days };
 }
 async function accessView(sql: Sql) {
@@ -347,6 +378,7 @@ async function admin(sql: Sql, d: O, c: C) {
           const up = await tx`update qfiszki.karty set talia = ${row.talia}, przod = ${row.przod}, tyl = ${row.tyl}, podp = ${row.podp}, aktywne = ${row.aktywne}, panel = now() where id = ${String(d.id)} returning id`;
           if (!up.length) return { ok: 0, error: 'Tej karty już nie ma (mogła zostać usunięta w arkuszu).' };
           await tx`update qfiszki.postepy set talia = ${deck} where karta = ${String(d.id)}`;
+          await tx`update qfiszki.odpowiedzi set talia = ${deck} where karta = ${String(d.id)}`;
           msg = 'Zapisano kartę.';
         } else {
           const [mp] = await tx`select coalesce(max(poz), 0)::int as m from qfiszki.karty`;
@@ -370,6 +402,7 @@ async function admin(sql: Sql, d: O, c: C) {
         if (nkey(from) !== nkey(to) && (await cards(tx)).some((x) => nkey(x.deck) === nkey(to))) return { ok: 0, error: 'Talia o tej nazwie już istnieje.' };
         const n = (await tx`update qfiszki.karty set talia = ${to}, panel = now() where talia = ${from} returning id`).length;
         await tx`update qfiszki.postepy set talia = ${to} where talia = ${from}`;
+        await tx`update qfiszki.odpowiedzi set talia = ${to} where talia = ${from}`;
         for (const g of await groups(tx)) {
           if (g.decks.some((x) => x === from)) await tx`update qfiszki.grupy set talie = ${g.decks.map((x) => x === from ? to : x)}, zmiana = now() where id = ${g.id}`;
         }
