@@ -1,5 +1,5 @@
 // Q Fiszki: nauka z fiszek z rodziny Q. Osobny serwer Apps Script i osobny arkusz (np. „Q Fiszki – talie”),
-// żeby wdrożenia nie dotykały quizu. Karty arkusza: Sterowanie, Karty, Grupy, Uczestnicy, Postępy, Statystyki.
+// żeby wdrożenia nie dotykały quizu. Karty arkusza: Sterowanie, Karty (i od v2.3 „Karty – przedmiot”), Grupy, Uczestnicy, Postępy, Statystyki.
 // Dostęp: nowe konto wymaga kodu zaproszenia grupy (karta Grupy); grupa wyznacza widoczne talie.
 // Prowadzący może zablokować uczestnika (Uczestnicy, kolumna Aktywny) albo całą grupę (Grupy, Aktywna).
 // Powtórki: system Leitnera (pudełka 1–5, odstępy z karty Sterowanie). Postęp zapisuje serwer,
@@ -111,25 +111,83 @@ function cfg_() {
   };
 }
 
-// Karty: [{row, deck, f, b, h, on, id}]. Brakujące identyfikatory są nadawane i zapisywane w arkuszu,
+// Karty leżą w zakładce „Karty” i (od v2.3) w zakładkach przedmiotów „Karty – …”. Przedmiot to część nazwy talii
+// przed „ / ”, np. „Analiza matematyczna 3 / W8”. Talie bez przedmiotu zostają w zakładce „Karty”.
+var CPRE = /^Karty\s*[–-]\s*\S/;
+function isCardSheet_(n) { return n === CARDS || CPRE.test(String(n)); }
+function cardSheets_() {
+  ensure_();
+  return [sh_(CARDS)].concat(SpreadsheetApp.getActive().getSheets().filter(function (s) { return CPRE.test(s.getName()); }));
+}
+function subj_(deck) { var d = String(deck || ''), i = d.indexOf(' / '); return i > 0 ? d.slice(0, i).trim() : ''; }
+// Wszystkie wiersze kart z nagłówkiem, ze wszystkich zakładek kart po kolei (publikacja i skrót zmian).
+function cardRows_() {
+  var out = [CHEAD];
+  cardSheets_().forEach(function (s) { qzRows_(s.getName()).slice(1).forEach(function (r) { out.push(r.slice(0, CHEAD.length)); }); });
+  return out;
+}
+// Karty: [{row, sheet, deck, f, b, h, on, id}]. Brakujące identyfikatory są nadawane i zapisywane w arkuszu,
 // dzięki czemu poprawienie treści karty nie kasuje postępów.
 function cards_() {
-  ensure_();
-  var s = sh_(CARDS), last = s.getLastRow(), out = [], miss = false;
-  if (last < 2) return out;
-  var rows = s.getRange(2, 1, last - 1, CHEAD.length).getValues();
-  rows.forEach(function (r, i) {
-    var deck = clean_(r[0], 60), f = text_(r[1], 1500);
-    if (!deck || !f) return;
-    if (!String(r[5]).trim()) miss = true;
-    out.push({ row: i + 2, deck: deck, f: f, b: text_(r[2], 2500), h: text_(r[3], 500), on: String(r[4]).toUpperCase() !== 'NIE', id: String(r[5]).trim() });
-  });
-  if (miss) withLock_(function () {
-    var col = s.getRange(2, 6, last - 1, 1).getValues();
-    out.forEach(function (c) { if (!c.id) { c.id = String(col[c.row - 2][0]).trim() || newId_(); col[c.row - 2][0] = c.id; } });
-    s.getRange(2, 6, last - 1, 1).setValues(qsecRows_(col));
+  var out = [];
+  cardSheets_().forEach(function (s) {
+    var last = s.getLastRow(), mine = [], miss = false;
+    if (last < 2) return;
+    s.getRange(2, 1, last - 1, CHEAD.length).getValues().forEach(function (r, i) {
+      var deck = clean_(r[0], 60), f = text_(r[1], 1500);
+      if (!deck || !f) return;
+      if (!String(r[5]).trim()) miss = true;
+      mine.push({ row: i + 2, sheet: s.getName(), deck: deck, f: f, b: text_(r[2], 2500), h: text_(r[3], 500), on: String(r[4]).toUpperCase() !== 'NIE', id: String(r[5]).trim() });
+    });
+    if (miss) withLock_(function () {
+      var col = s.getRange(2, 6, last - 1, 1).getValues();
+      mine.forEach(function (c) { if (!c.id) { c.id = String(col[c.row - 2][0]).trim() || newId_(); col[c.row - 2][0] = c.id; } });
+      s.getRange(2, 6, last - 1, 1).setValues(qsecRows_(col));
+    });
+    out = out.concat(mine);
   });
   return out;
+}
+// Zakładka dla kart przedmiotu: ta, w której już są jego karty, inaczej nowa „Karty – przedmiot”.
+function cardSheetFor_(deck, where) {
+  var sb = subj_(deck);
+  if (!sb) return CARDS;
+  if (where && where[sb]) return where[sb];
+  var n = ('Karty – ' + sb).replace(/[\[\]*?:\/\\]/g, ' ').slice(0, 95).trim();
+  if (where) where[sb] = n;
+  return n;
+}
+function subjWhere_() {
+  var w = {};
+  cardSheets_().forEach(function (s) {
+    if (s.getName() === CARDS || s.getLastRow() < 2) return;
+    s.getRange(2, 1, s.getLastRow() - 1, 1).getValues().forEach(function (r) { var sb = subj_(r[0]); if (sb && !w[sb]) w[sb] = s.getName(); });
+  });
+  return w;
+}
+// Dopisuje wiersze kart na koniec zakładek ich przedmiotów (zakładkę zakłada w razie potrzeby).
+function appendCards_(rows) {
+  var w = subjWhere_(), by = {};
+  rows.forEach(function (r) { var n = cardSheetFor_(r[0], w); (by[n] = by[n] || []).push(r); });
+  Object.keys(by).forEach(function (n) {
+    var s = sh_(n);
+    if (!s) { s = SpreadsheetApp.getActive().insertSheet(n); s.getRange(1, 1, 1, CHEAD.length).setValues(qsecRows_([CHEAD])); s.setFrozenRows(1); }
+    s.getRange(Math.max(1, s.getLastRow()) + 1, 1, by[n].length, CHEAD.length).setValues(qsecRows_(by[n]));
+  });
+}
+// Rozkłada pełną listę kart (z nagłówkiem) na zakładki według przedmiotów; zakładki przedmiotów bez kart zostają puste.
+function writeCards_(rows) {
+  var w = subjWhere_(), by = {};
+  by[CARDS] = [];
+  cardSheets_().forEach(function (s) { by[s.getName()] = []; });
+  rows.slice(1).forEach(function (r) { var n = cardSheetFor_(r[0], w); (by[n] = by[n] || []).push(r); });
+  Object.keys(by).forEach(function (n) { qzWrite_(n, [rows[0]].concat(by[n])); });
+}
+// Jednorazowo (v2.3) i z menu: karty przedmiotów z zakładki „Karty” przechodzą do zakładek „Karty – przedmiot”.
+function splitCards_() {
+  var mv = qzRows_(CARDS).slice(1).filter(function (r) { return subj_(r[0]); }).length;
+  if (mv) writeCards_(cardRows_().filter(function (r, i) { return i === 0 || String(r[0]).trim() || String(r[1]).trim(); }));
+  return mv;
 }
 function decks_(cs) {
   var m = {}, order = [];
@@ -402,7 +460,7 @@ function importQuiz_(c, d) {
     have[nkey_(dk) + '|' + nkey_(f)] = 1;
     add.push([dk, f, b, '', 'TAK', newId_()]);
   });
-  if (add.length) { var s = sh_(CARDS); s.getRange(s.getLastRow() + 1, 1, add.length, CHEAD.length).setValues(qsecRows_(add)); }
+  if (add.length) appendCards_(add);
   return { ok: 1, added: add.length, skipped: skip };
 }
 
@@ -561,14 +619,15 @@ function quozTriggers_() {
   ScriptApp.newTrigger('quozTick').timeBased().everyMinutes(1).create();
 }
 function quozEdited(e) {
-  try { var n = e && e.range ? e.range.getSheet().getName() : ''; if (QZ.edit.indexOf(n) >= 0) qzP_().setProperty('QUOZ_BRUD', '1'); } catch (x) {}
+  try { var n = e && e.range ? e.range.getSheet().getName() : ''; if (QZ.edit.indexOf(n) >= 0 || isCardSheet_(n)) qzP_().setProperty('QUOZ_BRUD', '1'); } catch (x) {}
 }
 // Co minutę: zmiany z arkusza (gdy były), co 5 minut raport z bazy. Zmiany wykrywa zdarzenie edycji albo (od v2.2)
 // porównanie skrótu kart Sterowanie i Karty z ostatnią publikacją, bo wklejanie przez skrypt lub API nie wywołuje onEdit.
-function qzHash_() { cards_(); return hash_(JSON.stringify(qzRows_(CARDS).map(function (r) { return r.map(qzCell_); })) + '|' + JSON.stringify(qzSter_())); }
+function qzHash_() { cards_(); return hash_(JSON.stringify(cardRows_().map(function (r) { return r.map(qzCell_); })) + '|' + JSON.stringify(qzSter_())); }
 function qzDirty_() { return !!qzP_().getProperty('QUOZ_BRUD') || qzP_().getProperty('QZ_HASH') !== qzHash_(); }
 function quozTick() {
   var P = qzP_(); if (!qzMoved_()) return;
+  if (!P.getProperty('QZ_PODZIAL')) { try { splitCards_(); P.setProperty('QZ_PODZIAL', '1'); } catch (e) { console.error(e); } }
   if (qzDirty_()) { P.deleteProperty('QUOZ_BRUD'); try { quozPublish_(); } catch (e) { P.setProperty('QUOZ_BRUD', '1'); console.error(e); } }
   if (new Date().getMinutes() % 5 === 0) { try { quozReport_(); } catch (e) { console.error(e); } }
 }
@@ -615,24 +674,29 @@ function quozReportUi() {
   var ui = SpreadsheetApp.getUi();
   try { qzP_().deleteProperty('QZ_AT'); var n = quozReport_(); ui.alert('Raport pobrany (' + n + ' wierszy).'); } catch (e) { ui.alert('Nie udało się pobrać raportu: ' + e.message); }
 }
+function quozRozdzielUi() {
+  var n = splitCards_(); qzP_().setProperty('QZ_PODZIAL', '1');
+  SpreadsheetApp.getUi().alert(n ? 'Przeniesiono ' + n + ' kart do zakładek „Karty – przedmiot”.' : 'Zakładka Karty nie ma kart z przedmiotem (talia „Przedmiot / część”).');
+}
 function qzMenu_(m) {
   m.addSeparator();
   if (!qzMoved_()) return m.addItem('QUOZ: połącz z bazą', 'quozPolacz').addItem('QUOZ: przenieś dane do bazy', 'quozImport');
-  return m.addItem('QUOZ: wyślij zmiany z arkusza teraz', 'quozPublishUi').addItem('QUOZ: pobierz raport z bazy teraz', 'quozReportUi');
+  return m.addItem('QUOZ: wyślij zmiany z arkusza teraz', 'quozPublishUi').addItem('QUOZ: pobierz raport z bazy teraz', 'quozReportUi')
+    .addItem('QUOZ: rozdziel karty na zakładki przedmiotów', 'quozRozdzielUi');
 }
-function qzPayload_() { cards_(); return { karty: qzRows_(CARDS), grupy: qzRows_(GROUPS), uczestnicy: qzRows_(USERS), postepy: qzRows_(PROG) }; }
+function qzPayload_() { cards_(); return { karty: cardRows_(), grupy: qzRows_(GROUPS), uczestnicy: qzRows_(USERS), postepy: qzRows_(PROG) }; }
 function qzSummary_(d) { return 'Karty: ' + d.count.k + ', grupy: ' + d.count.g + ', uczestnicy: ' + d.count.u + ', wiersze postępów: ' + d.count.p + '.'; }
-function qzPubExtra_(o) { cards_(); o.karty = qzRows_(CARDS); o.ksince = qzP_().getProperty('QZ_KAT') || ''; }
+function qzPubExtra_(o) { cards_(); o.karty = cardRows_(); o.ksince = qzP_().getProperty('QZ_KAT') || ''; }
 function qzReportArgs_(o) { o.ksince = qzP_().getProperty('QZ_KAT') || ''; return o; }
 // Karty zmienione w panelu: przy pełnej wersji (kfull) raport zastępuje kartę Karty, chyba że w arkuszu czekają
 // niewysłane zmiany. Wtedy tylko dopisuje nowe karty, a pełna wersja przyjdzie z następnym raportem.
 function qzReportExtra_(d, clean) {
   if (!d.karty) return;
-  if (d.kfull && clean) { qzWrite_(CARDS, d.karty); qzP_().setProperty('QZ_KAT', d.kat); return; }
-  var s = sh_(CARDS), have = {}, add = [];
-  if (s.getLastRow() >= 2) s.getRange(2, 6, s.getLastRow() - 1, 1).getValues().forEach(function (r) { have[String(r[0]).trim()] = 1; });
+  if (d.kfull && clean) { writeCards_(d.karty); qzP_().setProperty('QZ_KAT', d.kat); return; }
+  var have = {}, add = [];
+  cardRows_().slice(1).forEach(function (r) { have[String(r[5]).trim()] = 1; });
   d.karty.slice(1).forEach(function (r) { if (!have[r[5]]) add.push(r); });
-  if (add.length) s.getRange(s.getLastRow() + 1, 1, add.length, CHEAD.length).setValues(qsecRows_(add));
+  if (add.length) appendCards_(add);
   if (!d.kfull) qzP_().setProperty('QZ_KAT', d.kat);
 }
 

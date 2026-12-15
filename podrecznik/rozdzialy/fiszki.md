@@ -33,7 +33,7 @@ W „Całej talii”, w „Powtórz te karty teraz” na koniec sesji, a także 
 
 ## Karty rachunkowe
 
-Kartę pisze się w karcie Karty arkusza albo w panelu (zakładka Talie). Trzy dodatkowe znaczniki służą kartom z rachunkami:
+Kartę pisze się w arkuszu albo w panelu (zakładka Talie). W arkuszu karty przedmiotu (talie „Przedmiot / część”) leżą w osobnej zakładce „Karty – przedmiot”, a talie bez przedmiotu w zakładce „Karty”. Nazwę zakładki przedmiotu można zmienić. Karty nowego przedmiotu, dodane w panelu, trafiają do nowej zakładki. Karty wklejone do zakładki „Karty” przenosi do zakładek przedmiotów polecenie z menu „QUOZ: rozdziel karty na zakładki przedmiotów”. Trzy dodatkowe znaczniki służą kartom z rachunkami:
 
 **Kroki rozwiązania**: wiersz `---` na tyle karty dzieli rozwiązanie na kroki (pierwszy fragment to odpowiedź). Po ocenie innej niż „Wiem” karta z co najmniej dwoma krokami wraca jako **przykład z luką**: najpierw z zasłoniętym ostatnim krokiem, potem z dwoma, potem w całości. Postęp w luce zapisuje się na urządzeniu, więc po zmianie telefonu karta wraca w całości.
 
@@ -67,4 +67,4 @@ Najtrudniejsze karty są uporządkowane według odsetka błędów, a przy remisi
 
 ## Dane
 
-Pseudonim albo numer albumu, skrót PIN-u, postępy, dziennik odpowiedzi i wejść. Usunięcie uczestnika w panelu kasuje konto razem z postępami, dziennikiem i wejściami; osoba może potem założyć konto od nowa (tak też resetuje się zapomniany PIN). Arkusz Q Fiszek pobiera raport co 5 minut (karty Uczestnicy, Postępy, Karty), a karty Sterowanie i Karty publikuje co minutę.
+Pseudonim albo numer albumu, skrót PIN-u, postępy, dziennik odpowiedzi i wejść. Usunięcie uczestnika w panelu kasuje konto razem z postępami, dziennikiem i wejściami; osoba może potem założyć konto od nowa (tak też resetuje się zapomniany PIN). Arkusz Q Fiszek pobiera raport co 5 minut (karty Uczestnicy, Postępy i zakładki kart), a karty Sterowanie i wszystkie zakładki kart publikuje co minutę.

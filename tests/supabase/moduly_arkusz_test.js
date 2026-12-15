@@ -155,6 +155,30 @@ async function prepare(t, mod) {
     ok(L5.cards.find((c) => c.id === id0).f === 'Poprawione w arkuszu', 'fiszki: po raporcie arkusz znów redaguje tę kartę');
     const rn = await t.post({ type: 'admin', op: 'cren', pin: PIN, deck: 'Z quizu', to: 'Żeglarstwo' });
     ok(rn.ok && rn.decks.some((d) => d.name === 'Żeglarstwo') && !rn.decks.some((d) => d.name === 'Z quizu'), 'fiszki: panel – zmiana nazwy talii');
+    // zakładki przedmiotów (v2.3): „Karty – przedmiot” według części nazwy talii przed „ / ”
+    const ss = t.env.__ss, tab = (n) => (ss.getSheetByName(n) || { d: [] }).d.slice(1).filter((r) => r[1]);
+    K().push(['Analiza X / W1', 'Pierwsza karta przedmiotu', 'a', '', 'TAK', ''], ['Analiza X / W2', 'Druga karta przedmiotu', 'b', '', 'TAK', ''], ['Przedmiot Y / K1', 'Karta Y', 'c', '', 'TAK', '']);
+    t.env.quozRozdzielUi();
+    ok(tab('Karty – Analiza X').length === 2 && tab('Karty – Przedmiot Y').length === 1 && !tab('Karty').some((r) => r[0].includes(' / ')), 'fiszki: karty przedmiotów przeniesione do zakładek „Karty – przedmiot”');
+    ok(tab('Karty').some((r) => r[0] === deck), 'fiszki: talie bez przedmiotu zostają w zakładce Karty');
+    t.env.quozTick();
+    let C2 = await t.post({ type: 'admin', op: 'cards', pin: PIN });
+    ok(['Pierwsza karta przedmiotu', 'Druga karta przedmiotu', 'Karta Y'].every((f) => C2.cards.some((c) => c.f === f)) && C2.cards.some((c) => c.id === id0), 'fiszki: publikacja wysyła karty ze wszystkich zakładek');
+    ok(tab('Karty – Analiza X').every((r) => r[5]), 'fiszki: karty w zakładkach przedmiotów dostają Id');
+    // zmiana nazwy zakładki: nowe karty przedmiotu trafiają tam, gdzie leżą jego karty
+    const sx = ss.sheets['Karty – Analiza X']; delete ss.sheets['Karty – Analiza X']; sx.name = 'Karty – AX'; ss.sheets['Karty – AX'] = sx;
+    await t.post({ type: 'admin', op: 'csave', pin: PIN, deck: 'Analiza X / W3', f: 'Karta z panelu', b: 'd', h: '', on: true });
+    t.env.quozReportUi();
+    ok(tab('Karty – AX').length === 3 && tab('Karty – AX').some((r) => r[1] === 'Karta z panelu') && !ss.getSheetByName('Karty – Analiza X'), 'fiszki: raport zapisuje kartę z panelu w zakładce jej przedmiotu (także po zmianie nazwy zakładki)');
+    ok(tab('Karty – Przedmiot Y').length === 1 && !tab('Karty').some((r) => r[0].includes(' / ')) && tab('Karty').some((r) => r[5] === id0), 'fiszki: raport nie przenosi kart między zakładkami');
+    sx.d.find((r) => r[1] === 'Druga karta przedmiotu')[2] = 'b poprawione';
+    t.env.quozEdited({ range: { getSheet: () => ({ getName: () => 'Karty – AX' }) } }); t.env.quozTick();
+    C2 = await t.post({ type: 'admin', op: 'cards', pin: PIN });
+    ok(C2.cards.find((c) => c.f === 'Druga karta przedmiotu').b === 'b poprawione' && C2.cards.some((c) => c.f === 'Karta z panelu'), 'fiszki: zmiana w zakładce przedmiotu trafia do aplikacji');
+    // karta dopisana przez raport (bez pełnej wersji) dla nowego przedmiotu zakłada zakładkę
+    await t.post({ type: 'admin', op: 'csave', pin: PIN, deck: 'Nowy Z / A', f: 'Karta Z', b: 'e', h: '', on: true });
+    t.env.quozReportUi();
+    ok(tab('Karty – Nowy Z').length === 1, 'fiszki: nowy przedmiot dostaje własną zakładkę');
   }
   console.log('Q Impo, Q Pytania, Q Fiszki: arkusz ↔ baza – wszystkie testy zaliczone');
 })().catch((e) => { console.error(e); process.exit(1); });
