@@ -170,7 +170,7 @@ const M=document.getElementById('M');
 const GROUPS=[['Funkcje',[['kartezjusz','Układ współrzędnych'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['viete','Wzory Viète’a'],['wektor','Przesunięcie wykresu o wektor'],['kratkah','Funkcja homograficzna w kratce'],['kratkaw','Funkcja wykładnicza i logarytmiczna w kratce']]],
  ['Trygonometria',[['tryg','Funkcje trygonometryczne na okręgu'],['kratka','Wykresy trygonometryczne w kratce'],['redukcyjne','Wzory redukcyjne'],['sinusy','Twierdzenie sinusów'],['kosinusy','Twierdzenie cosinusów']]],
  ['Liczby i wielomiany',[['przedzialy','Przedziały na osi liczbowej'],['reszty','Reszty z dzielenia i przypadki'],['newton','Dwumian Newtona'],['horner','Schemat Hornera'],['bezout','Twierdzenie Bézouta']]],
- ['Ciągi i pochodne',[['ciagi','Ciąg arytmetyczny i geometryczny'],['granica','Granica funkcji'],['pochodna','Pochodna']]],
+ ['Ciągi i pochodne',[['ciagi','Ciąg arytmetyczny i geometryczny'],['ciagm','Ciąg trzywyrazowy z parametrem'],['granica','Granica funkcji'],['pochodna','Pochodna']]],
  ['Geometria',[['okrag','Równanie okręgu'],['okregi','Położenie dwóch okręgów'],['symetrie','Symetria osiowa i środkowa'],['bryly','Bryły: objętości i pola'],['przekroje','Z bryły na płaszczyznę'],['cavalieri','Zasada Cavalieriego'],['podobne','Podobieństwo: pola i objętości']]],
  ['Prawdopodobieństwo',[['pascal','Trójkąt Pascala'],['kombi','Schematy kombinatoryczne'],['prawd','Prawdopodobieństwo klasyczne'],['kostki','Dwie kostki: tablica zdarzeń'],['calk','Prawdopodobieństwo całkowite'],['bernoulli','Schemat Bernoulliego'],['oczek','Wartość oczekiwana'],['srednie','Średnie']]],
  ['Dla dociekliwych',[['fraktale','Fraktale'],['buffon','Liczba π losowo'],['kulen','Kule w wyższych wymiarach']]]];
@@ -916,6 +916,122 @@ function tCiagi(){const S={t:'a',a1:2,r:1.5,q:2,n:6,g1:1};
   document.getElementById('info').innerHTML=h}
  document.querySelectorAll('#ct .chip').forEach(x=>x.onclick=()=>{S.t=x.dataset.t;ctls();draw()});ctls();draw()}
 
+// =================== CIĄG Z PARAMETREM ===================
+// Wyrazy to wielomiany zmiennej m zapisane współczynnikami od wyrazu wolnego: [c0, c1, c2] = c0 + c1·m + c2·m².
+// Przykłady wzorowane na zadaniach maturalnych; c – warunek z treści zadania, n – uwaga do rachunku.
+const CPM=[{t:['5m','4+2m','m'],w:[[0,5],[4,2],[0,1]],c:'a'},
+ {t:['2m+11','m^2+3','5-m'],w:[[11,2],[3,0,1],[5,-1]],c:'am',n:'Dla \\(m=-2\\) ciąg \\((7,7,7)\\) też jest arytmetyczny, ale stały, bo jego różnica jest równa zeru. Słowo „malejący” w treści zadania odrzuca to rozwiązanie.'},
+ {t:['4','m','m-1'],w:[[4],[0,1],[-1,1]],c:'g'},
+ {t:['m','m+4','2m+8'],w:[[0,1],[4,1],[8,2]],c:'g',n:'Dla \\(m=-4\\) otrzymujemy ciąg \\((-4,0,0)\\). Jest on geometryczny z ilorazem \\(q=0\\). W zadaniu maturalnym z takim ciągiem zastrzeżono, że wszystkie wyrazy są dodatnie, i wtedy zostaje tylko \\(m=4\\).'},
+ {t:['1','m','4'],w:[[1],[0,1],[4]],c:'gr',n:'Dla \\(m=-2\\) ciąg \\((1,-2,4)\\) też jest geometryczny, ale jego wyrazy mają na przemian różne znaki, więc nie jest monotoniczny.'},
+ {t:['m^2','2m','3'],w:[[0,0,1],[0,2],[3]],c:'ar'}];
+const CPC={a:'arytmetyczny',ar:'arytmetyczny i rosnący',am:'arytmetyczny i malejący',g:'geometryczny',gr:'geometryczny i rosnący',gm:'geometryczny i malejący'};
+const CPMON={r:'rosnący',m:'malejący',s:'stały',n:'ani rosnący, ani malejący'};
+// wielomiany
+const pTrim=p=>{p=p.slice();while(p.length>1&&Math.abs(p[p.length-1])<1e-12)p.pop();return p};
+const pAdd=(p,q,k=1)=>pTrim([...Array(Math.max(p.length,q.length))].map((_,i)=>(p[i]||0)+k*(q[i]||0)));
+const pMul=(p,q)=>{const r=Array(p.length+q.length-1).fill(0);p.forEach((a,i)=>q.forEach((b,j)=>r[i+j]+=a*b));return pTrim(r)};
+const pVal=(p,x)=>p.reduce((s,c,i)=>s+c*x**i,0);
+function pTX(p,v='m'){let s='';for(let i=p.length-1;i>=0;i--){const c=p[i];if(Math.abs(c)<1e-12)continue;const a=Math.abs(c),x=i?v+(i>1?'^'+i:''):'';
+  s+=(c<0?(s?'-':'-'):(s?'+':''))+(a===1&&x?'':String(a))+x}return s||'0'}
+const gcdI=(a,b)=>b?gcdI(b,a%b):Math.abs(a);
+function frTX(x){for(let d=1;d<=24;d++){const n=Math.round(x*d);if(Math.abs(x*d-n)<1e-9)return d===1?String(n):(n<0?'-':'')+`\\frac{${Math.abs(n)}}{${d}}`}return null}
+const apTX=x=>'\\approx '+F(x).replace('−','-').replace(',','{,}');
+const vTX=x=>frTX(x)??apTX(x),eTX=x=>frTX(x)?'='+frTX(x):apTX(x);
+// pierwiastki rzeczywiste: stopień ≤ 2 dokładnie (z zapisem), wyższy – przez pierwiastki pochodnej i bisekcję
+function pRoots(p){p=pTrim(p);const d=p.length-1;
+ if(d<1)return [];if(d===1)return [{v:-p[0]/p[1]}];
+ if(d===2){const [c,b,a]=p,D=b*b-4*a*c;if(D<-1e-9)return [];if(Math.abs(D)<1e-9)return [{v:-b/(2*a)}];
+  const s=Math.sqrt(D);if(Math.abs(s-Math.round(s))<1e-9)return [{v:(-b-s)/(2*a)},{v:(-b+s)/(2*a)}].sort((x,y)=>x.v-y.v);
+  let k=1,r=Math.round(D);for(let f=2;f*f<=r;f++)while(r%(f*f)===0){r/=f*f;k*=f}
+  let A=-b,K=k,B=2*a;if(B<0){A=-A;B=-B}const g=gcdI(gcdI(Math.abs(A),K),B);A/=g;K/=g;B/=g;
+  const tx=sg=>{const num=(A?A+(sg<0?'-':'+'):(sg<0?'-':''))+(K===1?'':K)+`\\sqrt{${r}}`;return B===1?num:`\\frac{${num}}{${B}}`};
+  return [{v:(-b-s)/(2*a),tx:tx(a>0?-1:1)},{v:(-b+s)/(2*a),tx:tx(a>0?1:-1)}].sort((x,y)=>x.v-y.v)}
+ const dp=p.slice(1).map((c,i)=>c*(i+1)),cr=pRoots(dp).map(o=>o.v),pts=[-1e3,...cr,1e3],out=[];
+ cr.forEach(c=>{if(Math.abs(pVal(p,c))<1e-9)out.push(c)});
+ for(let i=0;i+1<pts.length;i++){let lo=pts[i],hi=pts[i+1],fl=pVal(p,lo);if(fl*pVal(p,hi)>=0)continue;
+  for(let k=0;k<200;k++){const mi=(lo+hi)/2,fm=pVal(p,mi);if((fm<0)===(fl<0)){lo=mi;fl=fm}else hi=mi}out.push((lo+hi)/2)}
+ return out.sort((a,b)=>a-b).filter((x,i,a)=>!i||x-a[i-1]>1e-7).map(v=>{const r=Math.round(v*24)/24;return Math.abs(pVal(p,r))<1e-9?{v:r}:{v}})}
+function cpCls(v){const [a1,a2,a3]=v,E=1e-9,eq=(x,y)=>Math.abs(x-y)<1e-7*(1+Math.abs(x)+Math.abs(y));
+ const ar=eq(a2-a1,a3-a2),ge=Math.abs(a1)>E?eq(a1*a3,a2*a2):Math.abs(a2)<E&&Math.abs(a3)<E;
+ const mo=eq(a1,a2)&&eq(a2,a3)?'s':a1<a2-E&&a2<a3-E?'r':a1>a2+E&&a2>a3+E?'m':'n';return{ar,ge,mo}}
+const cpOk=(c,k)=>(k[0]==='a'?c.ar:c.ge)&&(!k[1]||c.mo===(k[1]==='r'?'r':'m'));
+function tCiagm(){const S={p:0,c:CPM[0].c,m:0,f:{},sol:false};const L=8;
+ M.innerHTML=`<div class="card"><h1>Ciąg trzywyrazowy z parametrem</h1><div class="mut">W wielu zadaniach wyrazy ciągu zależą od liczby \\(m\\). Wybierz przykład i przesuwaj suwak: dla każdej wartości \\(m\\) dostajemy inny ciąg trzech liczb. Szukamy takiego \\(m\\), dla którego ciąg ma żądaną własność.</div>
+  <div class="chips" id="cpp">${CPM.map((o,i)=>`<button class="chip" data-p="${i}">${KX(`(${o.t.join(',\\ ')})`)}</button>`).join('')}</div>
+  <p style="margin:8px 0 2px"><b>Szukamy ciągu:</b></p><div class="chips" id="cpc">${Object.entries(CPC).map(([k,v])=>`<button class="chip" data-c="${k}">${v}</button>`).join('')}</div></div>
+ <div class="lay"><div class="card"><div id="cpt"></div><div id="cpb"></div><div id="cx"></div><div id="cpmap"></div><div class="chips"><button class="btn sec" id="cpa">▶ Przesuń m od −8 do 8</button></div></div>
+ <div class="card"><div id="cpi"></div></div></div>
+ <div class="card"><div class="chips"><button class="btn" id="cps">Pokaż rachunek</button></div><div id="cpr"></div></div>`;
+ const P=()=>CPM[S.p],vals=m=>P().w.map(w=>pVal(w,m)),Ap=()=>{const w=P().w;return pAdd(pAdd(pMul([2],w[1]),w[0],-1),w[2],-1)},Gp=()=>{const w=P().w;return pAdd(pMul(w[1],w[1]),pMul(w[0],w[2]),-1)};
+ const snaps=()=>[...pRoots(Ap()),...pRoots(Gp())].map(o=>o.v).filter(v=>Math.abs(v)<=L);
+ const tup=v=>`(${v.map(vTX).join(',\\ ')})`,plain=s=>s.replace(/\^2/g,'²').replace(/-/g,'−'),par=s=>/[+-]/.test(s.slice(1))?`(${s})`:s;
+ const mTX=m=>frTX(m)?'m='+frTX(m):'m'+apTX(m);
+ function ctls(){const c=document.getElementById('cx');c.innerHTML=ctl('m','m',-L,L,0.25,Math.round(S.m*4)/4,'ca');bindCtl(c,S,draw);
+  const r=c.querySelector('#m'),o=c.querySelector('#mo');r.oninput=()=>{clearT();setM(+r.value,true)};
+  document.querySelectorAll('#cpp .chip').forEach(x=>{const on=+x.dataset.p===S.p;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+  document.querySelectorAll('#cpc .chip').forEach(x=>{const on=x.dataset.c===S.c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
+ // suwak „przyciąga” do wartości, w których ciąg jest arytmetyczny albo geometryczny (także niewymiernych)
+ function setM(v,rec){const s=snaps().find(x=>Math.abs(x-v)<0.13);S.m=s??v;
+  document.getElementById('mo').textContent=frTX(S.m)?F(S.m):'≈ '+F(S.m);if(rec){const k=cpCls(vals(S.m));if(k.ar||k.ge)S.f[S.m.toFixed(6)]={m:S.m,...k}}draw()}
+ function draw(){const v=vals(S.m),k=cpCls(v),[a1,a2,a3]=v,o=P();
+  document.getElementById('cpt').innerHTML=`<div class="note">Wyznacz \\(m\\), dla którego ciąg ${KX(`(${o.t.join(',\\ ')})`)} jest <b>${CPC[S.c]}</b>.</div>`;
+  // słupki
+  const gm=a1*a3>0?(a2<0?-1:1)*Math.sqrt(a1*a3):null,ys=[0,...v,...(gm?[gm]:[])],hi=Math.max(...ys),lo=Math.min(...ys),sp=(hi-lo)||1,W=400,H=262,T=48,B=68,Y=y=>T+(hi-y)/sp*(H-T-B),X=[80,200,320],bw=60;
+  let g=`<line x1="20" y1="${Y(0)}" x2="${W-20}" y2="${Y(0)}" class="ax"/>`;
+  v.forEach((y,i)=>{g+=`<rect x="${X[i]-bw/2}" y="${Math.min(Y(y),Y(0))}" width="${bw}" height="${Math.max(1,Math.abs(Y(y)-Y(0)))}" rx="3" style="fill:var(--acc);opacity:${i===1?.9:.55}"/>`;
+   g+=`<text class="tk" x="${X[i]}" y="${y>=0?Y(y)-6:Y(y)+17}" text-anchor="middle" style="font-size:15px;font-weight:700">${F(y)}</text><text class="tk" x="${X[i]}" y="${H-24}" text-anchor="middle" style="font-size:14px">a${'₁₂₃'[i]}</text><text class="tk" x="${X[i]}" y="${H-6}" text-anchor="middle" style="font-size:14px">${plain(o.t[i])}</text>`});
+  // kreska przez wierzchołki skrajnych słupków: w środku wypada średnia arytmetyczna (a₁ + a₃)/2
+  g+=`<line x1="${X[0]}" y1="${Y(a1)}" x2="${X[2]}" y2="${Y(a3)}" style="stroke:#b0761a;stroke-width:2.5;stroke-dasharray:7 5"/><circle cx="${X[1]}" cy="${Y((a1+a3)/2)}" r="5" style="fill:#b0761a"/>`;
+  if(gm)g+=`<line x1="${X[1]-bw/2-8}" y1="${Y(gm)}" x2="${X[1]+bw/2+8}" y2="${Y(gm)}" style="stroke:var(--lv4);stroke-width:3"/>`;
+  const d1=a2-a1,d2=a3-a2,lab=(x,t,c)=>`<text class="tk" x="${x}" y="${t}" text-anchor="middle" style="font-size:14px;font-weight:700;fill:${c}">`;
+  [[140,d1],[260,d2]].forEach(([x,d])=>g+=lab(x,17,k.ar?'var(--ok)':'var(--mut)')+(d<0?'− ':'+ ')+F(Math.abs(d))+'</text>');
+  if(Math.abs(a1)>1e-9&&Math.abs(a2)>1e-9)[[140,a2/a1],[260,a3/a2]].forEach(([x,q])=>g+=lab(x,36,k.ge?'var(--ok)':'var(--mut)')+'· '+F(q)+'</text>');
+  document.getElementById('cpb').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block" role="img" aria-label="Słupki wyrazów ciągu">${g}</svg>
+   <div class="chips" style="justify-content:center;font-size:.85em;margin-top:2px"><span style="color:#b0761a;font-weight:700">● średnia arytmetyczna a₁ i a₃</span>${gm?`<span style="color:var(--lv4);font-weight:700">━ średnia geometryczna${gm<0?' ze znakiem minus':''}</span>`:''}</div>
+   <p class="mut" style="text-align:center;margin:4px 0 0">Nad słupkami: co dodajemy i przez co mnożymy, żeby przejść do następnego wyrazu.</p>`;
+  // mapa wartości m: znalezione przez ucznia, a po rachunku wszystkie z zakresu suwaka
+  const MW=400,MX=x=>20+(x+L)/(2*L)*(MW-40);let mg=`<line x1="20" y1="26" x2="${MW-20}" y2="26" class="ax"/>`;
+  for(let x=-L;x<=L;x++)mg+=`<line x1="${MX(x)}" y1="${x%2?23:21}" x2="${MX(x)}" y2="${x%2?29:31}" class="ax"/>`+(x%2?'':`<text class="tk" x="${MX(x)}" y="49" text-anchor="middle" style="font-size:12px">${F(x)}</text>`);
+  const pts=Object.values(S.f);if(S.sol)pRoots(Ap()).concat([]).forEach(r=>{if(Math.abs(r.v)<=L)pts.push({m:r.v,ar:true})});if(S.sol)pRoots(Gp()).forEach(r=>{if(Math.abs(r.v)<=L&&cpCls(vals(r.v)).ge)pts.push({m:r.v,ge:true})});
+  pts.forEach(p=>{if(p.ar)mg+=`<circle cx="${MX(p.m)}" cy="6" r="4.5" style="fill:#b0761a"/>`;if(p.ge)mg+=`<rect x="${MX(p.m)-4}" y="11" width="8" height="8" style="fill:var(--lv4)"/>`});
+  mg+=`<polygon points="${MX(S.m)},28 ${MX(S.m)-6},37 ${MX(S.m)+6},37" style="fill:var(--ink)"/>`;
+  document.getElementById('cpmap').innerHTML=`<svg viewBox="0 0 ${MW} 52" style="width:100%;display:block;margin-top:4px" role="img" aria-label="Oś wartości m">${mg}</svg><p class="mut" style="margin:2px 0 0;font-size:.85em">Na osi zostają ślady: <span style="color:#b0761a">●</span> ciąg arytmetyczny, <span style="color:var(--lv4)">■</span> ciąg geometryczny.</p>`;
+  // opis bieżącego ciągu
+  const ok=cpOk(k,S.c),yes=(b,t)=>`<li>${b?'✅':'✖️'} ${t}</li>`;
+  let h=`<div class="fx" style="font-size:1.1em">${KX(`${mTX(S.m)}:\\quad ${tup(v)}`)}</div><ul class="props">`;
+  h+=yes(k.ar,`<b>arytmetyczny:</b> ${KX(`a_2-a_1${eTX(d1)}`)}, ${KX(`a_3-a_2${eTX(d2)}`)}${k.ar?`, więc ${KX('r'+eTX(d1))}`:''}`);
+  h+=yes(k.ge,`<b>geometryczny:</b> `+(Math.abs(a1)>1e-9&&Math.abs(a2)>1e-9?`${KX(`\\frac{a_2}{a_1}${eTX(a2/a1)}`)}, ${KX(`\\frac{a_3}{a_2}${eTX(a3/a2)}`)}${k.ge?`, więc ${KX('q'+eTX(a2/a1))}`:''}`:Math.abs(a1)<1e-9?(k.ge?'wszystkie wyrazy są zerami':'pierwszy wyraz jest zerem, a nie wszystkie wyrazy są zerami'):(k.ge?`${KX('a_2=a_3=0')}, więc ${KX('q=0')}`:`${KX('a_2=0')}, ale ${KX('a_3\\ne 0')}`)));
+  h+=`<li>➡️ <b>${CPMON[k.mo]}</b></li></ul>`;
+  h+=ok?`<div class="okm"><b>Znaleźliśmy szukane m.</b> Dla ${KX(mTX(S.m))} ciąg ${KX(tup(v))} jest ${CPC[S.c]}. Czy to jedyna taka wartość? Sprawdźmy rachunkiem.</div>`
+   :`<div class="note">${S.c[0]==='a'?'Ciąg jest arytmetyczny, gdy wierzchołek środkowego słupka trafia w kropkę średniej arytmetycznej na przerywanej linii: wtedy środkowy wyraz jest średnią arytmetyczną sąsiednich.':'Ciąg o wyrazach różnych od zera jest geometryczny, gdy wierzchołek środkowego słupka trafia w poziomą kreskę średniej geometrycznej: wtedy kwadrat środkowego wyrazu jest równy iloczynowi sąsiednich.'}${(S.c[0]==='a'?k.ar:k.ge)&&S.c[1]?` Ten ciąg jest ${S.c[0]==='a'?'arytmetyczny':'geometryczny'}, ale ${CPMON[k.mo]}. Szukajmy dalej.`:''}</div>`;
+  document.getElementById('cpi').innerHTML=h;
+  document.getElementById('cps').textContent=S.sol?'Ukryj rachunek':'Pokaż rachunek';
+  document.getElementById('cpr').innerHTML=S.sol?solHTML():''}
+ function solHTML(){const o=P(),A=S.c[0]==='a',p0=A?Ap():Gp(),p=p0[p0.length-1]<0?pAdd([0],p0,-1):p0,R=pRoots(p),d=p.length-1;
+  let h=A?`<p><b>Warunek.</b> Trzy liczby tworzą ciąg arytmetyczny wtedy i tylko wtedy, gdy środkowa jest średnią arytmetyczną sąsiednich, czyli ${KX('2a_2=a_1+a_3')}.</p><div class="fx">${KX(`2\\cdot ${par(o.t[1])}=${o.t[0]}+${par(o.t[2])}`)}</div>`
+   :`<p><b>Warunek.</b> Jeżeli ciąg ${KX('(a_1,a_2,a_3)')} jest geometryczny, to ${KX('a_2^2=a_1\\cdot a_3')}. Gdy ${KX('a_1\\ne 0')}, zachodzi też twierdzenie odwrotne. Rozwiązujemy więc równanie, a każde rozwiązanie sprawdzamy w ciągu.</p><div class="fx">${KX(`${/[-+^]/.test(o.t[1])?`(${o.t[1]})`:o.t[1]}^2=${par(o.t[0])}\\cdot ${par(o.t[2])}`)}</div>`;
+  h+=`<p>Przenosimy wszystko na jedną stronę i porządkujemy:</p><div class="fx">${KX(pTX(p)+'=0')}</div>`;
+  if(d<1)h+=`<p>${p[0]?'Równanie jest sprzeczne, więc nie ma takiego \\(m\\).':'Równość zachodzi dla każdego \\(m\\).'}</p>`;
+  else if(d===1)h+=`<div class="fx">${KX(mTX(R[0].v))}</div>`;
+  else if(d===2){const D=p[1]*p[1]-4*p[2]*p[0];h+=`<div class="fx">${KX(`\\Delta=${p[1]<0?`(${p[1]})`:p[1]}^2-4\\cdot ${p[2]}\\cdot ${p[0]<0?`(${p[0]})`:p[0]}=${D}`)}</div>`;
+   h+=D<0?`<p>Wyróżnik jest ujemny, więc równanie nie ma rozwiązań.</p>`:D===0?`<p>Wyróżnik jest równy zeru, więc równanie ma jedno rozwiązanie:</p><div class="fx">${KX(mTX(R[0].v))}</div>`
+    :`<div class="fx">${KX(R.map((r,i)=>`m_${i+1}=${r.tx||frTX(r.v)}`+(r.tx?apTX(r.v):'')).join(',\\qquad '))}</div>`}
+  else h+=`<p>To równanie stopnia ${d}. ${R.length?`Ma ${R.length===1?'jeden pierwiastek rzeczywisty':'pierwiastki rzeczywiste'}, w przybliżeniu ${KX(R.map(r=>'m'+(frTX(r.v)?'='+frTX(r.v):apTX(r.v))).join(',\\ '))}.`:'Nie ma pierwiastków rzeczywistych.'}</p>`;
+  if(R.length){h+=`<p><b>Sprawdzenie.</b> Podstawiamy każde rozwiązanie do wyrazów ciągu.</p><ul class="props">`;const good=[];
+   R.forEach(r=>{const v=vals(r.v),k=cpCls(v),z=cpOk(k,S.c);if(z)good.push(r);
+    h+=`<li>${z?'✅':'✖️'} ${KX(`${r.tx?'m='+r.tx:mTX(r.v)}`)}: ${KX(tup(v))} – ${A?(k.ar?'arytmetyczny':'nie jest arytmetyczny'):(k.ge?'geometryczny':'nie jest geometryczny')}, ${CPMON[k.mo]}${Math.abs(r.v)>L?' (poza zakresem suwaka)':''}</li>`});
+   h+=`</ul><div class="${good.length?'okm':'note'}"><b>Odpowiedź.</b> ${good.length?`Ciąg jest ${CPC[S.c]} dla ${KX(good.map(r=>r.tx?'m='+r.tx:mTX(r.v)).join('\\ \\text{ oraz }\\ '))}.`:`Nie ma takiej wartości \\(m\\), dla której ciąg jest ${CPC[S.c]}.`}</div>`}
+  else if(d>=1)h+=`<div class="note"><b>Odpowiedź.</b> Nie ma takiej wartości \\(m\\).</div>`;
+  if(o.n&&S.c===o.c)h+=`<div class="note">${o.n}</div>`;
+  return h}
+ function sweep(){clearT();let m=-L,wait=0;setCtl('m',m,S);setM(m,true);
+  timers.push(setInterval(()=>{if(wait>0){wait--;return}if(m>=L){clearT();return}m=Math.min(L,m+0.25);setCtl('m',m,S);setM(m,true);if(cpOk(cpCls(vals(S.m)),S.c))wait=12},70))}
+ document.querySelectorAll('#cpp .chip').forEach(x=>x.onclick=()=>{clearT();Object.assign(S,{p:+x.dataset.p,c:CPM[+x.dataset.p].c,m:0,f:{},sol:false});ctls();draw()});
+ document.querySelectorAll('#cpc .chip').forEach(x=>x.onclick=()=>{S.c=x.dataset.c;ctls();draw()});
+ document.getElementById('cps').onclick=()=>{S.sol=!S.sol;draw()};document.getElementById('cpa').onclick=sweep;
+ ctls();draw()}
+
 // =================== WZORY REDUKCYJNE ===================
 const RED=[{l:'sin(x + 90°) = cos x',F:'sin',s:1,ph:90,G:x=>Math.cos(x),gt:'cos x',k:'90° zmienia sinus na cosinus; w II ćwiartce sinus jest dodatni, więc znak +.'},
  {l:'cos(x + 90°) = −sin x',F:'cos',s:1,ph:90,G:x=>-Math.sin(x),gt:'−sin x',k:'90° zmienia cosinus na sinus; w II ćwiartce cosinus jest ujemny, więc znak −.'},
@@ -1659,7 +1775,7 @@ function tPodobne(){const S=PD;
  ctls();if(S.st<0&&!CALM())play();else{if(S.st<0)S.st=N();draw(false)}}
 
 // ---------- nawigacja ----------
-const VIEWS={kratka:()=>tKratka('sin'),kratkah:()=>tKratka('h1'),kratkaw:()=>tKratka('e2'),viete:tViete,prawd:tPrawd,kostki:tKostki,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,reszty:tReszty,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,przekroje:tPrzekroje,cavalieri:tCavalieri,podobne:tPodobne,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi,fraktale:tFraktale,buffon:tBuffon};
+const VIEWS={kratka:()=>tKratka('sin'),kratkah:()=>tKratka('h1'),kratkaw:()=>tKratka('e2'),viete:tViete,prawd:tPrawd,kostki:tKostki,calk:tCalk,oczek:tOczek,ciagi:tCiagi,ciagm:tCiagm,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,reszty:tReszty,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,przekroje:tPrzekroje,cavalieri:tCavalieri,podobne:tPodobne,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi,fraktale:tFraktale,buffon:tBuffon};
 // skróty z ciekawostek: otwierają narzędzie od razu we właściwym trybie
 const ALIAS={cantor:['fraktale','cantor'],koch:['fraktale','koch'],sierpinski:['fraktale','sier'],igla:['buffon','igla'],montecarlo:['buffon','mc']};
 function route(){clearT();onTheme=null;let k=(location.hash||'#pascal').slice(1),md;if(ALIAS[k])[k,md]=ALIAS[k];const v=VIEWS[k]?k:'pascal';
