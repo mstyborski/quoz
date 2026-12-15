@@ -230,7 +230,14 @@ async function load(sql: Sql, d: O, c: C) {
     const p = pm[x.id]; return { id: x.id, deck: x.deck, f: x.f, b: x.b, h: x.h, box: p ? p.box : 0, next: p ? p.next : '', bad: p ? p.bad : 0 };
   });
   if (!cs.length) return { ok: 0, error: 'Ta talia jest pusta albo została wyłączona.' };
-  return { ok: 1, deck: d.deck, today: td, ivals: c.ivals, newMax: c.newMax, cards: cs };
+  // Karty pojęć (wiersz „@pojecia: id, id” na tyle karty): po błędzie aplikacja pokazuje kartę pojęcia, od którego zadanie zależy.
+  // Dołączamy te spoza wczytanych talii, jeśli uczestnik ma do nich dostęp.
+  const have = new Set(cs.map((x) => x.id)), need = new Set<string>();
+  cs.forEach((x) => { const m = x.b.match(/^@pojecia:\s*(.+)$/m); if (m) m[1].split(/[,;\s]+/).forEach((k) => { if (k && !have.has(k)) need.add(k); }); });
+  const extra = all.filter((x) => x.on && need.has(x.id) && canSee(u.al, x.deck)).slice(0, 200).map((x) => {
+    const p = pm[x.id]; return { id: x.id, deck: x.deck, f: x.f, b: x.b, h: x.h, box: p ? p.box : 0, next: p ? p.next : '', bad: p ? p.bad : 0 };
+  });
+  return { ok: 1, deck: d.deck, today: td, ivals: c.ivals, newMax: c.newMax, cards: cs, extra };
 }
 function leitner(box: number, r: string, ivals: number[], td: string, free: boolean, next: string) {
   if (free && r !== 'bad') return box > 0 ? { box, next: next || td } : { box: 1, next: addDays(td, ivals[0]) };
@@ -248,7 +255,8 @@ async function sync(sql: Sql, d: O, c: C) {
     for (const it of items) {
       const id = String(it.id || ''), r = it.r === 'ok' || it.r === 'bad' ? it.r : 'almost', sid = String(it.sid || '').slice(0, 40);
       const pw = it.p === 0 || it.p === 1 || it.p === 2 ? it.p : null;
-      const tryb = it.m === 'm' || it.m === 'r' ? it.m : (it.free ? 'w' : 'p');
+      const tryb = it.m === 'm' || it.m === 'r' || it.m === 'k' ? it.m : (it.free ? 'w' : 'p');
+      const luka = Math.max(0, Math.min(9, Math.floor(Number(it.g) || 0))), war = Number(it.v) >= 1 && Number(it.v) <= 50 ? Math.floor(Number(it.v)) : null;
       if (!deckOf[id]) continue;
       let p = pm[id];
       if (p && sid && p.sid === sid) continue;
@@ -261,8 +269,8 @@ async function sync(sql: Sql, d: O, c: C) {
         values (${u.key}, ${id}, ${deckOf[id]}, ${p.box}, ${p.next}, ${p.n}, ${p.bad}, now(), ${sid})
         on conflict (klucz, karta) do update set pudelko = excluded.pudelko, nastepna = excluded.nastepna, odp = excluded.odp,
           pomylki = excluded.pomylki, ostatnio = now(), sesja = excluded.sesja`;
-      await tx`insert into qfiszki.odpowiedzi (klucz, karta, talia, ocena, pewnosc, tryb, wpis)
-        values (${u.key}, ${id}, ${deckOf[id]}, ${r === 'ok' ? 2 : r === 'bad' ? 0 : 1}, ${pw}, ${tryb}, ${it.w === 1})`;
+      await tx`insert into qfiszki.odpowiedzi (klucz, karta, talia, ocena, pewnosc, tryb, wpis, luka, wariant)
+        values (${u.key}, ${id}, ${deckOf[id]}, ${r === 'ok' ? 2 : r === 'bad' ? 0 : 1}, ${pw}, ${tryb}, ${it.w === 1}, ${luka}, ${war})`;
       saved++;
     }
     if (saved) await tx`update qfiszki.uczestnicy set ostatnio = now(), zmiana = now() where klucz = ${u.key}`;

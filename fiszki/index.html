@@ -69,6 +69,9 @@ button,input,select{font:inherit}
 .fc .mine{border-top:2px dashed var(--border);margin-top:22px;padding-top:18px}.fc .mine .face{color:var(--muted);font-size:clamp(17px,4.4vw,22px)}
 .trow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.trow.past{opacity:.6}
 .term{display:flex;gap:8px;align-items:baseline;margin:2px 0 10px;font-size:15px;line-height:1.4}.term b{color:var(--accent)}
+.fc .seg+.seg{border-top:1px solid var(--border);margin-top:12px;padding-top:12px}.fc .seg.gapn{background:var(--bg);border-radius:12px;padding:10px 12px;border-top:0}
+.fc .gapx{text-align:left;margin-top:18px;border-top:2px dashed var(--border);padding-top:14px}.fc .gapx .face{font-size:clamp(17px,4.4vw,22px);margin-top:8px}
+.fc .gapx .hole{border:2px dashed var(--accent);border-radius:12px;padding:10px 12px;margin-top:10px;color:var(--muted);font-size:16px}
 .pwl{color:var(--muted);font-size:15px;margin:12px 0 -4px;text-align:center}
 .cal{display:grid;grid-template-columns:8.5em 1fr auto;gap:10px;align-items:center;margin-top:8px;font-size:15px}
 .cal .cbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--bg)}.cal .cbar i{display:block;height:100%}
@@ -178,6 +181,17 @@ function dDiff(a,b){var p=a.split("-").map(Number),q=b.split("-").map(Number);re
 function termHtml(names,partOf){var h="";TERMS.forEach(function(t){var hit=t.decks.filter(function(k){return names.indexOf(k)>=0});if(!hit.length)return;var n=dDiff(TD,t.date);
   h+='<div class="term">📅 <span><b>'+esc(t.name)+'</b> · '+fmtDay(t.date)+', '+(n===0?'dziś':n===1?'jutro':'za '+n+' dni')+(partOf&&hit.length<names.length?' · '+hit.map(partOf).map(esc).join(", "):'')+'</span></div>'});return h}
 function WRITE(){return ls("wp")!=="0"}
+// Tył karty: kroki rozwiązania oddzielone wierszem „---” (pierwszy fragment to odpowiedź), wiersze „@nazwa: …” to opis karty, niewidoczny.
+function backOf(b){var meta={},t=String(b||"").split("\n").filter(function(l){var m=l.match(/^@(\w+):\s*(.*)$/);if(m){meta[m[1]]=m[2].trim();return false}return true}).join("\n");
+ return{segs:t.split(/\n[ \t]*---[ \t]*\n/).map(function(x){return x.trim()}).filter(function(x){return x}),meta:meta}}
+// Przykład z luką: po błędzie przy karcie z krokami pierwsze ponowne pokazanie zasłania ostatni krok, następne dwa, potem cała karta.
+function gapLvl(id){return +ls("gap|"+id)||0}
+// Warianty liczbowe: przód i tył z tą samą liczbą wariantów oddzielonych wierszem „===”; sesja bierze inny wariant niż ostatnio.
+var VSEP=/\n[ \t]*===[ \t]*\n/;
+function pickVariant(c){if(c._v!==undefined)return c;var meta=[],F=String(c.f||"").split(VSEP),Bk=String(c.b||"").split("\n").filter(function(l){if(/^@\w+:/.test(l)){meta.push(l);return false}return true}).join("\n").split(VSEP);c._v=0;
+ if(F.length>1&&F.length===Bk.length){var last=ls("var|"+c.id),k=Math.floor(Math.random()*F.length);if(String(k)===last)k=(k+1+Math.floor(Math.random()*(F.length-1)))%F.length;
+  ls("var|"+c.id,String(k));c._v=k;c._n=F.length;c.f=F[k].trim();c.b=Bk[k].trim()+(meta.length?"\n"+meta.join("\n"):"")}
+ return c}
 function calN(c,p){return c&&c[p]?c[p][0]+c[p][1]+c[p][2]:0}
 function calPct(c,p){var n=calN(c,p);return n?Math.round(100*c[p][2]/n):null}
 function calHtml(c){var h="";for(var p=2;p>=0;p--){var n=calN(c,p);if(!n)continue;
@@ -298,7 +312,8 @@ function study(deck,mode,list){
   var q=shuffle(due.concat(fresh));
   if(mode==="mix")q=mixQueue(d.cards,d.today,MIXN);
   else if(mode==="free"||!q.length){mode="free";q=shuffle(d.cards)}   // cała talia w losowej kolejności
-  run(deck,q,mode,d.ivals||[1,2,4,7,14],d.today);
+  var pool={};d.cards.concat(d.extra||[]).forEach(function(c){pool[c.id]=c});
+  run(deck,q,mode,d.ivals||[1,2,4,7,14],d.today,pool);
  }).catch(function(){toast("Brak połączenia z serwerem.",1);home()});
 }
 // Przeplatanie: seria z kilku części przedmiotu na przemian (nigdy dwie karty z tej samej części po sobie, dopóki są inne).
@@ -320,10 +335,11 @@ function mixQueue(cards,td,n){
  return out;
 }
 function partOf(c){var m=String(c.deck||"").match(/\s\/\s(.+)$/);return m?m[1]:""}
-function run(deck,q,mode,iv,td){
+function run(deck,q,mode,iv,td,pool){
  var free=mode==="free"||mode==="again",mix=mode==="mix",pc={},pv=null,wa="",wd=false;td=td||"";
  // W serii przeplatanej plan zmieniają tylko karty do powtórki i nowe; pozostałe – jak w „Całej talii” – tylko odpowiedź „Nie wiem”.
- function fr(c){return free||(mix&&c.box>0&&!!c.next&&c.next>td)}
+ function fr(c){return free||((mix||c._for)&&c.box>0&&!!c.next&&c.next>td)}
+ pool=pool||{};q.forEach(pickVariant);
  var sid=Date.now().toString(36)+Math.random().toString(36).slice(2,6),i=0,first={},rep={},cnt={ok:0,almost:0,bad:0},total=q.length,flipped=false,hintOn=false,undo=null,cardOf={};
  q.forEach(function(c){cardOf[c.id]=c});
  var fine=window.matchMedia&&matchMedia("(pointer:fine)").matches;
@@ -338,14 +354,17 @@ function run(deck,q,mode,iv,td){
  }
  function draw(){
   if(i>=q.length){finish();return}
-  var c=q[i],done=Object.keys(first).length,ask=CONF()&&!first[c.id]&&!flipped,part=mix?partOf(c):"",wr=WRITE()&&!first[c.id];
+  var c=q[i],done=Object.keys(first).length,ask=CONF()&&!first[c.id]&&!flipped,part=mix?partOf(c):"",wr=WRITE()&&!first[c.id],B=backOf(c.b),G=gapOf(c,B);
   var tag=c.box?'Pudełko '+c.box+' z 5':'Nowa karta';
   var h='<div class="top">'+brand(deck+({free:' · cała talia',mix:' · przeplatane',again:' · powtórka'}[mode]||''))+'<button class="lnk" id="ex">Zakończ</button></div>'+
    '<div class="prog"><span>Karta '+Math.min(done+1,total)+' z '+total+'</span><span>'+tag+(rep[c.id]?' · jeszcze raz':'')+'</span></div><div class="pbar"><i style="width:'+(100*done/total)+'%"></i></div>'+
    (undo?'<button class="lnk undo" id="un">↶ Cofnij ostatnią ocenę</button>':'')+
-   '<button class="fc'+(wr&&!flipped?' sm':'')+'" id="fc"><div class="tag">Pytanie</div><div class="face">'+esc(c.f)+'</div>'+
+   (c._for&&!first[c.id]?'<p class="pwl" style="margin:12px 0 0">Pojęcie, na którym opiera się poprzednia karta</p>':'')+
+   '<button class="fc'+(wr&&!flipped?' sm':'')+'" id="fc"><div class="tag">'+(c._for?'Pojęcie':'Pytanie')+(c._n?' · wariant '+(c._v+1)+' z '+c._n:'')+'</div><div class="face">'+esc(c.f)+'</div>'+
+   (G&&!flipped?'<div class="gapx"><div class="tag">Rozwiązanie z luką</div>'+B.segs.slice(1,B.segs.length-G).map(function(x){return'<div class="face">'+esc(x)+'</div>'}).join("")+
+    B.segs.slice(B.segs.length-G).map(function(x,k){return'<div class="hole">Krok '+(B.segs.length-G+k)+': '+(k?'dokończ':'uzupełnij')+' samodzielnie</div>'}).join("")+'</div>':'')+
    (flipped&&wa.trim()?'<div class="mine"><div class="tag">Twoja odpowiedź</div><div class="face">'+esc(wa.trim())+'</div></div>':'')+
-   (flipped?'<div class="back"><div class="tag">Odpowiedź'+(part?' · '+esc(part):'')+'</div><div class="face">'+esc(c.b||"(brak odpowiedzi)")+'</div></div>':ask?'':'<span class="tap">Pokaż odpowiedź</span>')+'</button>';
+   (flipped?'<div class="back"><div class="tag">Odpowiedź'+(part?' · '+esc(part):'')+'</div>'+(B.segs.length?B.segs.map(function(x,k){return'<div class="seg face'+(G&&k>B.segs.length-1-G?' gapn':'')+'">'+esc(x)+'</div>'}).join(""):'<div class="face">(brak odpowiedzi)</div>')+'</div>':ask?'':'<span class="tap">Pokaż odpowiedź</span>')+'</button>';
   if(wr&&!flipped)h+='<div class="wa"><label class="lab" for="wa">Twoja odpowiedź (nieobowiązkowo)</label><textarea id="wa" rows="2" maxlength="600" autocapitalize="off" placeholder="Wynik, wzór albo pierwszy krok. Wzór między znakami $…$">'+esc(wa)+'</textarea></div>';
   if(ask)h+='<div class="conf" id="cf"><div class="ct">Jak dobrze znasz odpowiedź?</div><div class="cb">'+[0,1,2].map(function(p){return'<button type="button" data-p="'+p+'">'+PWN[p]+'<small>pokaż odpowiedź</small></button>'}).join("")+'</div></div>';
   if(!flipped&&c.h)h+=hintOn?'<div class="hint">💡 '+esc(c.h)+'</div>':'<button class="lnk" id="hb">Podpowiedź</button>';
@@ -362,18 +381,26 @@ function run(deck,q,mode,iv,td){
   Array.prototype.forEach.call(app.querySelectorAll("[data-r]"),function(b){b.onclick=function(){grade(b.getAttribute("data-r"))}});
  }
  function reveal(p){pv=p;flipped=true;draw()}
+ // liczba zasłoniętych kroków (0 – bez luki); kroki to fragmenty tyłu po odpowiedzi, potrzebne co najmniej dwa
+ function gapOf(c,B){var st=B.segs.length-1,l=gapLvl(c.id);return st>=2&&l>0?Math.min(l,st-1):0}
  function grade(r){
-  var c=q[i],had=!!first[c.id],it=null;
-  undo={i:i,q:q.slice(),id:c.id,had:had,r:r,rep:rep[c.id],pv:pv,wa:wa};
+  var c=q[i],had=!!first[c.id],it=null,B=backOf(c.b),G=gapOf(c,B),gl=gapLvl(c.id);
+  if(B.segs.length>=3){if(G)ls("gap|"+c.id,r==="ok"?(G+1>=Math.min(3,B.segs.length-1)?null:String(G+1)):String(G));else if(r!=="ok")ls("gap|"+c.id,"1")}
+  undo={gl:gl,total:total,added:[],i:i,q:q.slice(),id:c.id,had:had,r:r,rep:rep[c.id],pv:pv,wa:wa};
   if(!had){first[c.id]=r;cnt[r]++;
-   it={id:c.id,r:r,sid:sid};if(fr(c))it.free=1;if(mix)it.m="m";else if(mode==="again")it.m="r";
+   it={id:c.id,r:r,sid:sid};if(fr(c))it.free=1;if(c._for)it.m="k";else if(mix)it.m="m";else if(mode==="again")it.m="r";
+   if(c._n)it.v=c._v+1;
    if(pv!==null){it.p=pv;pc[c.id]=pv}
    if(wa.trim())it.w=1;
+   if(G)it.g=G;
    pend.push(it);savePend()}
   undo.it=it;hold=it?1:0;
   if(pend.length-hold>=5)flush();
   // Nieznana karta wraca jeszcze w tej sesji (do 3 razy, po 3–6 innych kartach), ale do serwera trafia tylko pierwsza ocena
   if(r==="bad"&&(rep[c.id]||0)<3){rep[c.id]=(rep[c.id]||0)+1;q.splice(Math.min(i+3+Math.floor(Math.random()*4),q.length),0,c)}
+  // Po błędzie: karta pojęcia, od którego ta karta zależy (najwyżej dwie, każda raz w sesji), zaraz po niej
+  if(!had&&r!=="ok"&&B.meta.pojecia){var add=0;B.meta.pojecia.split(/[,;\s]+/).forEach(function(id){var k=pool[id];if(!k||cardOf[id]||add>=2)return;
+   k=pickVariant(k);k._for=c.f;cardOf[id]=k;undo.added.push(id);q.splice(i+1+add,0,k);add++;total++})}
   i++;flipped=false;hintOn=false;pv=null;wa="";
   if(window.qHaptic)qHaptic("tap");
   draw();
@@ -383,6 +410,7 @@ function run(deck,q,mode,iv,td){
   if(!undo)return;var u=undo;undo=null;hold=0;
   if(u.it){var k=pend.indexOf(u.it);if(k<0)for(var j=pend.length-1;j>=0;j--)if(pend[j].id===u.it.id&&pend[j].sid===u.it.sid){k=j;break}if(k>=0){pend.splice(k,1);savePend()}}
   if(!u.had){delete first[u.id];delete pc[u.id];cnt[u.r]--}
+  ls("gap|"+u.id,u.gl?String(u.gl):null);total=u.total;u.added.forEach(function(id){delete cardOf[id]});
   pv=u.pv;wa=u.wa||"";
   if(u.rep===undefined)delete rep[u.id];else rep[u.id]=u.rep;
   q=u.q;i=u.i;flipped=true;hintOn=false;draw();
@@ -474,9 +502,9 @@ function adminPage(){
   var h='<div class="acard"><div class="row" style="justify-content:space-between"><div class="row">'+
    (cd.decks.length?'<select class="sel" id="cdk" aria-label="Talia"'+(cq?' disabled':'')+'>'+cd.decks.map(function(k){return'<option value="'+esc(k.name)+'"'+(k.name===cdeck?' selected':'')+'>'+esc(k.name)+' ('+k.n+')</option>'}).join("")+'</select><button class="btn ghost sm" id="cren">Zmień nazwę</button>':'')+
    '<button class="btn sm" id="cnew">+ Nowa karta</button></div><input class="sel" id="cq" type="search" placeholder="Szukaj we wszystkich taliach" value="'+esc(cq)+'"></div>'+
-   '<p class="small" style="margin:10px 0 0">Zmiany działają w aplikacji od razu, a do karty Karty w arkuszu trafiają z najbliższym raportem (do 5 minut). Nową talię tworzy pierwsza karta z nową nazwą talii. Wzory zapisuje się między znakami dolara, np. $x^2$.</p></div>';
+   '<p class="small" style="margin:10px 0 0">Zmiany działają w aplikacji od razu, a do karty Karty w arkuszu trafiają z najbliższym raportem (do 5 minut). Nową talię tworzy pierwsza karta z nową nazwą talii. Wzory zapisuje się między znakami dolara, np. $x^2$. Na tyle karty wiersz „---” oddziela kroki rozwiązania (pierwszy fragment to odpowiedź; po błędzie student dostaje przykład z luką), wiersz „===” w przodzie i w tyle oddziela warianty liczbowe (tyle samo w obu), a wiersz „@pojecia: id, id” wskazuje karty pojęć pokazywane po błędzie.</p></div>';
   if(ed){var dl=cd.decks.map(function(k){return'<option value="'+esc(k.name)+'">'}).join("");
-   h+='<div class="acard ed"><h2>'+(ed.id?'Edycja karty':'Nowa karta')+'</h2><label class="lab" for="edk">Talia</label><input class="in" id="edk" list="edl" maxlength="60" value="'+esc(ed.deck)+'"><datalist id="edl">'+dl+'</datalist>'+
+   h+='<div class="acard ed"><h2>'+(ed.id?'Edycja karty':'Nowa karta')+'</h2>'+(ed.id?'<p class="small" style="margin:-4px 0 8px">Id: <b>'+esc(ed.id)+'</b></p>':'')+'<label class="lab" for="edk">Talia</label><input class="in" id="edk" list="edl" maxlength="60" value="'+esc(ed.deck)+'"><datalist id="edl">'+dl+'</datalist>'+
     '<label class="lab" for="edf">Pytanie (przód karty)</label><textarea class="in" id="edf" rows="3" maxlength="1500">'+esc(ed.f)+'</textarea>'+
     '<label class="lab" for="edb">Odpowiedź (tył karty)</label><textarea class="in" id="edb" rows="4" maxlength="2500">'+esc(ed.b)+'</textarea>'+
     '<label class="lab" for="edh">Podpowiedź (nieobowiązkowo)</label><input class="in" id="edh" maxlength="500" value="'+esc(ed.h)+'">'+
