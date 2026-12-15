@@ -18,6 +18,8 @@
    złoto lampy na pierścieniu i wykresie; stany jak w skórce bazowej: dobrze – błękit, źle – pomarańcz (rozróżnialne przy daltonizmie).
    Każda para tekst/tło ma kontrast co najmniej 4,5:1 (zwykle powyżej 7:1); przyciski w kolorze akcentu mają ciemny napis. */
 [data-theme=nokturn]{color-scheme:dark;--bg:#151b26;--card:#1d2533;--ink:#e2e6ed;--mut:#a6b0c0;--acc:#8ab8e6;--acc2:#23324a;--fig:#a5c8ec;--hero:#1a2840;--line:#313c4f;--ok:#8ab8e6;--okb:#1d3148;--no:#f0a35e;--nob:#3b2a1d;--warn:#e3c06f;--lv1:#7fc6ee;--lv2:#4cc5a0;--lv3:#e7b84f;--lv4:#dc9fc8;--rtrack:#2a3446;--rfg:#e3c06f;--hand:#c9d8ee;--aink:#101a28}
+/* Morska: pierwsze kolory QUOZ (granat i pomarańcz), ciemna jak Nokturn i korzysta z jego reguł rysunków, skanów i zakreślacza */
+[data-theme=morska]{color-scheme:dark;--bg:#0f2a43;--card:#17395a;--ink:#f4f1ea;--mut:#c9d6e2;--acc:#f09a5e;--acc2:#21466b;--fig:#9fcbf0;--hero:#0b2238;--line:#2e5175;--ok:#6fd08c;--okb:#173f3a;--no:#ff9a8a;--nob:#45262c;--warn:#f2c94c;--lv1:#7fc6ee;--lv2:#6fd08c;--lv3:#f2c94c;--lv4:#f2a0c8;--rtrack:#234a70;--rfg:#f09a5e;--hand:#f3d9c6;--aink:#0f2a43}
 /* linki w kolorze akcentu skórki (domyślny granat przeglądarki ginie w ciemnej skórce Nokturn) */
 a:link,a:visited{color:var(--acc)} a:hover{color:var(--fig)}
 body.font-a{font-family:"Atkinson Hyperlegible",Arial,sans-serif} body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -37,7 +39,7 @@ h2{font-size:1.15em;margin:0 0 8px} h3{font-size:1em;margin:12px 0 6px}
 .btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;cursor:pointer}
 .btn.sec{background:var(--acc2);color:var(--acc);border:1.5px solid var(--acc)}
 .qk-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;margin:8px 0 0;padding:10px 14px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;border:1.5px solid #747775;background:#fff;color:#1f1f1f}
-.qk-apple{background:#000;color:#fff;border-color:#000}[data-theme=nokturn] .qk-apple{background:#fff;color:#000;border-color:#fff}
+.qk-apple{background:#000;color:#fff;border-color:#000}:is([data-theme=nokturn],[data-theme=morska]) .qk-apple{background:#fff;color:#000;border-color:#fff}
 .qk-email{background:var(--acc2);color:var(--acc);border-color:var(--acc)}
 .qk-or{display:flex;align-items:center;gap:10px;color:var(--mut);margin:4px 0 2px}.qk-or:before,.qk-or:after{content:"";flex:1;border-top:1px solid var(--line)}
 .qk-in{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1.5px solid var(--line);font:inherit;margin:8px 0}
@@ -54,14 +56,14 @@ h2{font-size:1.15em;margin:0 0 8px} h3{font-size:1em;margin:12px 0 6px}
 .lvl.got{color:#fff;border-color:transparent} .hero .lvl:not(.got){color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.45)}
 /* wykres w tle karty powitalnej na Starcie: tylko skórki gładkie */
 .hmat{display:none}
-:is([data-theme=daltonizm],[data-theme=nokturn]) .hero.hm{position:relative;overflow:hidden}
-:is([data-theme=daltonizm],[data-theme=nokturn]) .hero.hm>:not(.hmat){position:relative;z-index:1}
-:is([data-theme=daltonizm],[data-theme=nokturn]) .hmat{display:block;position:absolute;right:-8px;top:-6px;width:min(400px,82%);height:auto;pointer-events:none;opacity:.9}
+:is([data-theme=daltonizm],:is([data-theme=nokturn],[data-theme=morska])) .hero.hm{position:relative;overflow:hidden}
+:is([data-theme=daltonizm],:is([data-theme=nokturn],[data-theme=morska])) .hero.hm>:not(.hmat){position:relative;z-index:1}
+:is([data-theme=daltonizm],:is([data-theme=nokturn],[data-theme=morska])) .hmat{display:block;position:absolute;right:-8px;top:-6px;width:min(400px,82%);height:auto;pointer-events:none;opacity:.9}
 .hmat .hc{fill:none;stroke:#cdeef4;stroke-width:2.6;stroke-linecap:round;stroke-opacity:.5}
-[data-theme=daltonizm] .hmat .hc{stroke:#a8d8f3}[data-theme=nokturn] .hmat .hc{stroke:var(--rfg);stroke-opacity:.26}[data-theme=nokturn] .hmat circle{fill-opacity:.32}[data-theme=nokturn] .hmat .hf{fill-opacity:.24}
+[data-theme=daltonizm] .hmat .hc{stroke:#a8d8f3}:is([data-theme=nokturn],[data-theme=morska]) .hmat .hc{stroke:var(--rfg);stroke-opacity:.26}:is([data-theme=nokturn],[data-theme=morska]) .hmat circle{fill-opacity:.32}:is([data-theme=nokturn],[data-theme=morska]) .hmat .hf{fill-opacity:.24}
 .hmat .hf{font:italic 15px "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;fill:#fff;fill-opacity:.42}
 .hmat.anim .hc{stroke-dasharray:1;animation:hmd 2.6s ease-out both}.hmat.anim circle,.hmat.anim .hf{animation:hmf 1.2s 2s ease-out both}
-@media (max-width:560px){:is([data-theme=daltonizm],[data-theme=nokturn]) .hmat{top:8px;right:-6px;width:58%;opacity:.95;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 20%);mask-image:linear-gradient(90deg,transparent 4%,#000 20%)}}
+@media (max-width:560px){:is([data-theme=daltonizm],:is([data-theme=nokturn],[data-theme=morska])) .hmat{top:8px;right:-6px;width:58%;opacity:.95;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 20%);mask-image:linear-gradient(90deg,transparent 4%,#000 20%)}}
 @keyframes hmd{from{stroke-dashoffset:1}}@keyframes hmf{from{opacity:0}}
 .bar{height:12px;background:var(--acc2);border-radius:99px;overflow:hidden;position:relative}
 .bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .6s}
@@ -394,39 +396,49 @@ h3.pcat{font-size:1em;margin:0 0 10px}
 @media (max-width:600px){.sheet.pom{align-items:stretch}.sheet.pom .box{height:100vh;height:100dvh;max-height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top)}}
 .pomh{position:sticky;top:0;background:var(--card);z-index:2}
 .ciek{border-left:5px solid var(--lv4)}
-/* Nokturn: szczegóły (zmienne w [data-theme=nokturn] na początku arkusza stylów) */
-[data-theme=nokturn] body{accent-color:#8ab8e6}
-[data-theme=nokturn] body:not(.font-a) :is(h1,h2){font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:700;letter-spacing:.005em}
-[data-theme=nokturn] .card{box-shadow:0 2px 10px rgba(0,0,0,.25)}
-[data-theme=nokturn] .hero{background:linear-gradient(160deg,#1b2a44 0%,#20365a 62%,#2a3e60 100%);color:var(--ink);border:1px solid #2c3d5c}
-[data-theme=nokturn] .hero .motto{color:#f1e3bd}
-[data-theme=nokturn] .hero .mut{color:#c3cddc}
-[data-theme=nokturn] .hero .ring{color:var(--ink)!important}
-[data-theme=nokturn] nav{border-bottom:1px solid #26344d}
-[data-theme=nokturn] .tabbar{background:#18202d}
+/* Nokturn (i Morska): szczegóły; zmienne obu skórek na początku arkusza stylów */
+:is([data-theme=nokturn],[data-theme=morska]) body{accent-color:#8ab8e6}
+:is([data-theme=nokturn],[data-theme=morska]) body:not(.font-a) :is(h1,h2){font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:700;letter-spacing:.005em}
+:is([data-theme=nokturn],[data-theme=morska]) .card{box-shadow:0 2px 10px rgba(0,0,0,.25)}
+:is([data-theme=nokturn],[data-theme=morska]) .hero{background:linear-gradient(160deg,#1b2a44 0%,#20365a 62%,#2a3e60 100%);color:var(--ink);border:1px solid #2c3d5c}
+:is([data-theme=nokturn],[data-theme=morska]) .hero .motto{color:#f1e3bd}
+:is([data-theme=nokturn],[data-theme=morska]) .hero .mut{color:#c3cddc}
+:is([data-theme=nokturn],[data-theme=morska]) .hero .ring{color:var(--ink)!important}
+:is([data-theme=nokturn],[data-theme=morska]) nav{border-bottom:1px solid #26344d}
+:is([data-theme=nokturn],[data-theme=morska]) .tabbar{background:#18202d}
 /* przyciski i wyróżnienia w kolorze akcentu: ciemny napis (biały na jasnym błękicie ma kontrast 2:1) */
-[data-theme=nokturn] :is(.btn:not(.sec),.chip.on,.az.on,.hold,.pf .b button.sel,.lvl.got){color:var(--aink)}
-[data-theme=nokturn] .hold i{background:rgba(16,26,40,.22)}
-[data-theme=nokturn] .btn.sec{background:transparent}
-[data-theme=nokturn] .goal .btn.sec{background:#e2e6ed;color:#1a2840}
-[data-theme=nokturn] :is(.modal,.sheet,.drawer .scrim){background:rgba(5,8,14,.66)}
+:is([data-theme=nokturn],[data-theme=morska]) :is(.btn:not(.sec),.chip.on,.az.on,.hold,.pf .b button.sel,.lvl.got){color:var(--aink)}
+:is([data-theme=nokturn],[data-theme=morska]) .hold i{background:rgba(16,26,40,.22)}
+:is([data-theme=nokturn],[data-theme=morska]) .btn.sec{background:transparent}
+:is([data-theme=nokturn],[data-theme=morska]) .goal .btn.sec{background:#e2e6ed;color:#1a2840}
+:is([data-theme=nokturn],[data-theme=morska]) :is(.modal,.sheet,.drawer .scrim){background:rgba(5,8,14,.66)}
 /* rysunki w zadaniach: białe tła przezroczyste, czarne kreski i napisy w kolorze tekstu, siatka przygaszona */
-[data-theme=nokturn] :is(.fig,.o) svg rect:is([fill="white"],[fill="#fff"],[fill="#ffffff"]){fill:transparent}
-[data-theme=nokturn] :is(.fig,.o) svg text{fill:var(--ink)}
-[data-theme=nokturn] :is(.fig,.o) svg :is([stroke="#bbb"],[stroke="#999"],[stroke="#ccc"],[stroke="#ddd"],[stroke="#eee"]){stroke:#46546b}
-[data-theme=nokturn] :is(.fig,.o) svg :is([stroke="#222"],[stroke="#000"],[stroke="black"],[stroke="#333"]){stroke:var(--ink)}
-[data-theme=nokturn] :is(.fig,.o) svg :is([fill="#222"],[fill="#000"],[fill="black"],[fill="#333"]){fill:var(--ink)}
-[data-theme=nokturn] .fig svg[style*="background:#fff"]{background:transparent!important}
+:is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg rect:is([fill="white"],[fill="#fff"],[fill="#ffffff"]){fill:transparent}
+:is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg text{fill:var(--ink)}
+:is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg :is([stroke="#bbb"],[stroke="#999"],[stroke="#ccc"],[stroke="#ddd"],[stroke="#eee"]){stroke:#46546b}
+:is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg :is([stroke="#222"],[stroke="#000"],[stroke="black"],[stroke="#333"]){stroke:var(--ink)}
+:is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg :is([fill="#222"],[fill="#000"],[fill="black"],[fill="#333"]){fill:var(--ink)}
+:is([data-theme=nokturn],[data-theme=morska]) .fig svg[style*="background:#fff"]{background:transparent!important}
 /* skany z arkuszy CKE: odwrócone jasności, żeby nie świeciły bielą */
-[data-theme=nokturn] .crop{filter:invert(.9) hue-rotate(180deg) brightness(.95)}
-[data-theme=nokturn] .cell.m2{background:#3a321b;color:#f1dca0}
-[data-theme=nokturn] .atl{--ppb:#1c3530;--ppl:#2f5a50;--ppt:#bfe7da;--prb:#2a2440;--prl:#4a4070;--prt:#ddd4f6}
-[data-theme=nokturn] .atl .ay{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+:is([data-theme=nokturn],[data-theme=morska]) .crop{filter:invert(.9) hue-rotate(180deg) brightness(.95)}
+:is([data-theme=nokturn],[data-theme=morska]) .cell.m2{background:#3a321b;color:#f1dca0}
+:is([data-theme=nokturn],[data-theme=morska]) .atl{--ppb:#1c3530;--ppl:#2f5a50;--ppt:#bfe7da;--prb:#2a2440;--prl:#4a4070;--prt:#ddd4f6}
+:is([data-theme=nokturn],[data-theme=morska]) .atl .ay{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
 /* zakreślacz: mniej nasycone kolory, żeby jasny tekst pozostał czytelny */
-[data-theme=nokturn] mark.qhl.c1{background:rgba(255,212,0,.26)}[data-theme=nokturn] mark.qhl.c2{background:rgba(70,200,110,.26)}[data-theme=nokturn] mark.qhl.c3{background:rgba(255,100,170,.26)}
+:is([data-theme=nokturn],[data-theme=morska]) mark.qhl.c1{background:rgba(255,212,0,.26)}:is([data-theme=nokturn],[data-theme=morska]) mark.qhl.c2{background:rgba(70,200,110,.26)}:is([data-theme=nokturn],[data-theme=morska]) mark.qhl.c3{background:rgba(255,100,170,.26)}
 /* ikony animacji: granatowa płytka, złota gwiazdka */
-[data-theme=nokturn] .qico{--ibg:#22314a;--i0:#a6b0c0;--i1:#8ab8e6;--i2:#f0a35e;--i3:#e3c06f;--ig:#34476a}
-[data-theme=nokturn] .qico .qmw{display:none} [data-theme=nokturn] .qico .qt{fill-opacity:.6} [data-theme=nokturn] .qico .qms{display:block;fill:#e3c06f;fill-opacity:.85}
+:is([data-theme=nokturn],[data-theme=morska]) .qico{--ibg:#22314a;--i0:#a6b0c0;--i1:#8ab8e6;--i2:#f0a35e;--i3:#e3c06f;--ig:#34476a}
+:is([data-theme=nokturn],[data-theme=morska]) .qico .qmw{display:none} :is([data-theme=nokturn],[data-theme=morska]) .qico .qt{fill-opacity:.6} :is([data-theme=nokturn],[data-theme=morska]) .qico .qms{display:block;fill:#e3c06f;fill-opacity:.85}
+/* Morska: własne tło nagłówka, paska i ikon (pozostałe reguły wspólne z Nokturnem) */
+[data-theme=morska] body{accent-color:#f09a5e}
+[data-theme=morska] .hero{background:linear-gradient(160deg,#0b2238 0%,#14385c 62%,#1d4a72 100%);border-color:#2c5378}
+[data-theme=morska] .hero .motto{color:#f7c9a4}
+[data-theme=morska] nav{border-bottom-color:#24486c}
+[data-theme=morska] .tabbar{background:#0c2339}
+[data-theme=morska] .goal .btn.sec{background:#f4f1ea;color:#0f2a43}
+[data-theme=morska] .cell.m2{background:#4a3a18;color:#f7dc9a}
+[data-theme=morska] .qico{--ibg:#1d4468;--i0:#c9d6e2;--i1:#9fcbf0;--i2:#f09a5e;--i3:#f2c94c;--ig:#2f5a85}
+[data-theme=morska] .qico .qms{fill:#f09a5e}
 </style><script src="../haptyka.js"></script><script src="../quoz-swieta.js"></script><script src="../quoz-japonia.js"></script><script src="../quoz-misa.js"></script><script src="symbole.js"></script><script src="ikony.js"></script><script src="zakreslacz.js"></script><script src="ruch.js"></script><script src="odswiez.js"></script><script src="../quoz-logo.js"></script><script src="../quoz-konto.js"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -702,10 +714,11 @@ function chime(force){if(!force&&(!S||!S.settings||S.settings.snd===false))retur
 // przeglądarki pozwalają włączyć dźwięk dopiero po dotknięciu ekranu: odblokowanie przy pierwszym dotyku
 // iOS uznaje za gest dopiero puszczenie palca (click), nie pointerdown; po zablokowaniu ekranu kontekst bywa „interrupted”, więc wznawiamy go przy każdym dotknięciu
 addEventListener('click',function(){if(S&&S.settings&&S.settings.snd!==false&&(!AC||AC.state!=='running'))acOn()},true);
-// Skórki (decyzja właściciela, 2026-12-11): bazowa „Bezpieczne dla daltonistów”, Stokrotki, Maki, Japonia, Misa, Alhambra i ciemna Nokturn.
+// Skórki (decyzje właściciela, 2026-12-11 i 2026-12-15): bazowa „Bezpieczne dla daltonistów”, Stokrotki, Maki, Japonia, Misa, Alhambra, ciemna Nokturn
+// i ciemna Morska (pierwsze kolory QUOZ, ta sama co domyślna skórka pozostałych modułów).
 // Dawne skórki przechodzą łagodnie: Tryb nocny do Nokturnu, pozostałe (Morski spokój, Ciepły piasek, Wysoki kontrast, Święta, Brazylia) do bazowej.
-const THEMES=[['daltonizm','Bezpieczne dla daltonistów','#0072b2'],['stokrotki','Stokrotki','#f1c232'],['maki','Maki','#d9432c'],['japonia','Japonia','#e2717a'],['misa','Misa tybetańska','#c9973e'],['alhambra','Alhambra','#2e6b65'],['nokturn','Nokturn','#1d2533']];
-const THEME_BAR={daltonizm:'#00466e',stokrotki:'#f4efe4',maki:'#f4efe4',japonia:'#7a6584',misa:'#4a3f5c',alhambra:'#26354d',nokturn:'#1a2840'};
+const THEMES=[['daltonizm','Bezpieczne dla daltonistów','#0072b2'],['stokrotki','Stokrotki','#f1c232'],['maki','Maki','#d9432c'],['japonia','Japonia','#e2717a'],['misa','Misa tybetańska','#c9973e'],['alhambra','Alhambra','#2e6b65'],['nokturn','Nokturn','#1d2533'],['morska','Morska','#e8742b']];
+const THEME_BAR={daltonizm:'#00466e',stokrotki:'#f4efe4',maki:'#f4efe4',japonia:'#7a6584',misa:'#4a3f5c',alhambra:'#26354d',nokturn:'#1a2840',morska:'#0f2a43'};
 function normTheme(k){return THEMES.some(t=>t[0]===k)?k:k==='noc'?'nokturn':'daltonizm'}
 function setTheme(k){document.documentElement.dataset.theme=k;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THEME_BAR[k]||THEME_BAR.daltonizm}
 // „Nokturn wieczorem”: gdy uczeń to włączy, ciemna skórka zastępuje wybraną, kiedy telefon jest w trybie ciemnym (domyślnie wyłączone)
@@ -1923,7 +1936,7 @@ function vStats(){S=null;nav();M.innerHTML='<div class="card">Liczę statystyki�
 // ---------- podręcznik metodologiczny (prowadzący) i zakładka „Jak to działa” (uczeń) ----------
 // jedno źródło: data/podrecznik.md; bloki „:::uczen <id>” … „:::” trafiają też do zakładki ucznia
 let BOOK='';const UCZ=/^:::uczen[ \t]*([\w-]*)[ \t]*\n([\s\S]*?)^:::[ \t]*$/gm;
-function bookLoad(cb){if(BOOK)return cb();M.innerHTML='<div class="card">Wczytuję podręcznik…</div>';fetch('data/podrecznik.md?v=2026-12-11c').then(r=>r.text()).then(t=>{BOOK=t;cb()}).catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać podręcznika.</div>'})}
+function bookLoad(cb){if(BOOK)return cb();M.innerHTML='<div class="card">Wczytuję podręcznik…</div>';fetch('data/podrecznik.md?v=2026-12-15m').then(r=>r.text()).then(t=>{BOOK=t;cb()}).catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać podręcznika.</div>'})}
 const slug=x=>x.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function vGuide(){S=null;nav();if(!BOOK)return bookLoad(vGuide);const P=[];
  const src=BOOK.replace(UCZ,(_,id,b)=>{P.push(b);return '\n\n@@UCZ'+(P.length-1)+'@@\n\n'});

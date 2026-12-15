@@ -505,7 +505,7 @@ System motywacji ma pomagać w regularnej pracy i budować poczucie, że umie si
 - **Wyrozumiała seria.** Jeden dzień przerwy w tygodniu nie przerywa serii.
 - **Prognoza z progami 30%, 50%, 70% i 90%** i z zakresem niepewności. Przekroczenie progu daje medal; animacje można wyłączyć.
 - **Bez publicznego rankingu.** Porównania w grupie częściej zniechęcają słabszych uczniów, niż ich mobilizują. Q Matura mierzy postęp względem wcześniejszych wyników ucznia i względem wszystkich zdających w danych CKE.
-- **Dostępność.** Siedem skórek: bazowa, bezpieczna dla daltonistów; ciemny Nokturn, który może się włączać sam, gdy telefon jest w trybie ciemnym; pogodne Stokrotki i Maki; spokojne Misa tybetańska, Japonia i Alhambra z Minutą oddechu. Do tego czytelna czcionka, większe odstępy, wyłączanie animacji, tryb skupienia oraz możliwość wyłączenia odliczania i pytania o pewność.
+- **Dostępność.** Osiem skórek: bazowa, bezpieczna dla daltonistów; ciemny Nokturn, który może się włączać sam, gdy telefon jest w trybie ciemnym; ciemna Morska w pierwszych kolorach QUOZ, granacie i pomarańczu; pogodne Stokrotki i Maki; spokojne Misa tybetańska, Japonia i Alhambra z Minutą oddechu. Do tego czytelna czcionka, większe odstępy, wyłączanie animacji, tryb skupienia oraz możliwość wyłączenia odliczania i pytania o pewność.
 
 ### 10.1. Język i emocje
 
