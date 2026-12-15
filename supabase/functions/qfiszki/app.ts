@@ -46,7 +46,7 @@ type C = ReturnType<typeof cfgOf>;
 // ---------- dane ----------
 type Card = { id: string; deck: string; f: string; b: string; h: string; on: boolean; panel: string };
 type G = { id: number; name: string; code: string; decks: string[]; on: boolean; albums: string[] };
-type U = { key: string; name: string; ph: string; created: Date; last: Date | null; uid: string; group: string; on: boolean };
+type U = { key: string; name: string; ph: string; created: Date; last: Date | null; uid: string; group: string; on: boolean; entry: Date | null };
 type P = { id: string; deck: string; box: number; next: string; n: number; bad: number; last: Date; sid: string };
 async function cards(sql: Sql): Promise<Card[]> {
   return (await sql`select * from qfiszki.karty order by poz`).map((r) => ({ id: r.id, deck: r.talia, f: r.przod, b: r.tyl, h: r.podp, on: r.aktywne, panel: r.panel ? new Date(r.panel).toISOString() : '' }));
@@ -54,7 +54,7 @@ async function cards(sql: Sql): Promise<Card[]> {
 async function groups(sql: Sql): Promise<G[]> {
   return (await sql`select * from qfiszki.grupy order by id`).map((r) => ({ id: Number(r.id), name: r.nazwa, code: r.kod, decks: r.talie || [], on: r.aktywna, albums: r.albumy || [] }));
 }
-const uOf = (r: O): U => ({ key: r.klucz, name: r.pseudonim, ph: r.pin, created: r.utworzono, last: r.ostatnio, uid: r.dane, group: r.grupa, on: r.aktywny });
+const uOf = (r: O): U => ({ key: r.klucz, name: r.pseudonim, ph: r.pin, created: r.utworzono, last: r.ostatnio, uid: r.dane, group: r.grupa, on: r.aktywny, entry: r.wejscie || null });
 async function users(sql: Sql): Promise<U[]> { return (await sql`select * from qfiszki.uczestnicy order by utworzono, klucz`).map(uOf); }
 async function prog(sql: Sql, key?: string): Promise<(P & { key: string })[]> {
   const rows = key ? await sql`select * from qfiszki.postepy where klucz = ${key}` : await sql`select * from qfiszki.postepy`;
@@ -166,9 +166,20 @@ function summary(deck: { name: string }, cs: Card[], pm: Record<string, P>, td: 
 }
 const pmap = (rows: P[]) => { const m: Record<string, P> = {}; rows.forEach((p) => { m[p.id] = p; }); return m; };
 
+// Licznik wejść: nowe wejście, gdy od ostatniego wejścia i ostatniej odpowiedzi minęło co najmniej 30 minut
+// (odświeżenie strony ani powrót do listy talii w trakcie nauki nie liczą się podwójnie).
+async function countEntry(sql: Sql, key: string) {
+  const [r] = await sql`select (coalesce(greatest(wejscie, ostatnio), '-infinity') < now() - interval '30 minutes') as nowe, (wejscie is null) as pierwsze
+    from qfiszki.uczestnicy where klucz = ${key}`;
+  if (!r) return;
+  await sql`update qfiszki.uczestnicy set wejscie = now() where klucz = ${key}`;
+  if (r.nowe || r.pierwsze) await sql`insert into qfiszki.wejscia (klucz, dzien, n) values (${key}, ${today()}, 1)
+    on conflict (klucz, dzien) do update set n = qfiszki.wejscia.n + 1`;
+}
 async function login(sql: Sql, d: O, c: C) {
   const u = await auth(sql, d, c, !!d.create);
   if (u.error) return { ok: 0, error: u.nouser ? 'Nie ma konta o tym pseudonimie. Przy pierwszym wejściu wybierz „Pierwsze wejście” i wpisz kod zaproszenia.' : u.error, needCode: u.needCode || 0, nouser: u.nouser || 0 };
+  await countEntry(sql, u.key);
   const cs = await cards(sql), pm = pmap(await prog(sql, u.key)), td = today();
   return { ok: 1, name: u.name, created: u.created || 0, today: td, decks: decks(cs).filter((dk) => canSee(u.al, dk.name)).map((dk) => summary(dk, cs, pm, td)) };
 }
@@ -242,6 +253,22 @@ async function stats(sql: Sql, deck: string) {
     return { id: x.id, f: x.f, b: x.b, answers: k.n, err: k.n ? Math.round(100 * k.bad / k.n) : null, users: k.users, box1: k.box1, avgBox: k.users ? Math.round(10 * k.boxSum / k.users) / 10 : null };
   }).sort((a, b) => (b.err === null ? -1 : b.err) - (a.err === null ? -1 : a.err) || b.box1 - a.box1);
   return { deck, cards: cs.length, people, hard };
+}
+// Aktywność: wejścia z ostatnich 30 dni (dzień po dniu) oraz zestawienie każdej osoby; filtr grupy działa w panelu.
+async function ruch(sql: Sql) {
+  const td = today(), od = addDays(td, -29), us = await users(sql), gs = await groups(sql);
+  const days = (await sql`select klucz, dzien::text as d, n from qfiszki.wejscia where dzien >= ${od} order by dzien`).map((r) => [r.klucz, r.d, Number(r.n)]);
+  const tot: O = {};
+  (await sql`select klucz, sum(n)::int as n, count(*)::int as dni, max(dzien)::text as ost from qfiszki.wejscia group by klucz`).forEach((r) => { tot[r.klucz] = r; });
+  const pr: O = {};
+  (await sql`select klucz, sum(odp)::int as odp, count(*)::int as karty, count(*) filter (where pudelko >= 4)::int as opan from qfiszki.postepy group by klucz`).forEach((r) => { pr[r.klucz] = r; });
+  const [wd] = await sql`select coalesce(min(dzien), current_date)::text as od from qfiszki.wejscia`;
+  return { ok: 1, today: td, from: od, since: wd.od,
+    groups: gs.map((g) => ({ name: g.name, albums: g.albums })),
+    users: us.map((u) => { const t = tot[u.key] || {}, p = pr[u.key] || {};
+      return { key: u.key, name: u.name, uid: u.uid, group: u.group, on: u.on, created: fmt(u.created), entry: fmt(u.entry),
+        n: t.n || 0, days: t.dni || 0, answers: p.odp || 0, seen: p.karty || 0, known: p.opan || 0, last: fmt(u.last) }; }),
+    days };
 }
 async function accessView(sql: Sql) {
   const gs = await groups(sql), us = await users(sql), n: O = {};
@@ -355,6 +382,7 @@ async function admin(sql: Sql, d: O, c: C) {
     return { ...(await cardList(sql)), msg: r.msg };
   }
   if (op === 'access') return await accessView(sql);
+  if (op === 'ruch') return await ruch(sql);
   if (op === 'udel') {
     // Usunięcie konta razem z postępami (prawo do usunięcia danych). Osoba może później założyć konto od nowa z kodem grupy.
     const r: O = await sql.begin(async (t) => {

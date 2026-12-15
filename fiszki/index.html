@@ -64,6 +64,10 @@ button,input,select{font:inherit}
 .atab.on{color:var(--text);border-bottom-color:var(--accent)}
 .acard{background:var(--card);border-radius:16px;padding:18px;margin-bottom:18px;overflow-x:auto}
 .acard h2{font-size:20px;margin-bottom:10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tile{background:var(--bg);border-radius:12px;padding:12px 14px}.tile b{display:block;font-size:26px}.tile span{color:var(--muted);font-size:14px}
+.bars{display:flex;align-items:flex-end;gap:2px;height:90px;margin-top:14px}.bars i{flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px}.bars i.z{background:var(--border);opacity:.5}
+.bax{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:4px}
 .sel{padding:10px 12px;border-radius:10px;border:2px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;min-width:220px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 @media(max-width:640px){.utab tr:first-child{display:none}.utab,.utab tbody{display:block}.utab tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}.utab td{display:block;border:0;padding:0}.utab td:nth-child(2){color:var(--muted);text-align:right}}
@@ -348,7 +352,7 @@ function adminPage(){
  }
  function reload(){return api({op:"load"}).then(function(x){if(x.ok){info=x;if(deck&&!x.decks.some(function(k){return k.name===deck}))deck=x.decks.length?x.decks[0].name:""}})}
  function frame(body){
-  var T=[["stats","Postępy"]];if(info.edit)T.push(["cards","Talie"]);T.push(["imp","Import z quizu"],["acc","Dostęp"]);
+  var T=[["stats","Postępy"],["ruch","Aktywność"]];if(info.edit)T.push(["cards","Talie"]);T.push(["imp","Import z quizu"],["acc","Dostęp"]);
   show('<div class="top">'+brand("panel prowadzącego")+'<span class="small">Uczestników: '+info.users+' · <a class="lnk" href="./">Wróć do nauki</a></span></div>'+
    '<div class="atabs">'+T.map(function(t){return'<button class="atab'+(tab===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div>'+body);
   Array.prototype.forEach.call(app.querySelectorAll("[data-t]"),function(b){b.onclick=function(){tab=b.getAttribute("data-t");draw()}});
@@ -356,6 +360,7 @@ function adminPage(){
  function draw(){
   if(tab==="imp"){impTab();return}
   if(tab==="acc"){accTab();return}
+  if(tab==="ruch"){ruchTab();return}
   if(tab==="cards"){cardsTab();return}
   if(!info.decks.length){frame('<div class="msg">Brak aktywnych talii. Dodaj karty w zakładce „Talie” albo w arkuszu (karta Karty) lub zaimportuj pytania z quizu.</div>');return}
   frame('<div class="row"><select class="sel" id="dk" aria-label="Talia">'+info.decks.map(function(k){return'<option'+(k.name===deck?' selected':'')+'>'+esc(k.name)+'</option>'}).join("")+'</select><button class="btn ghost" id="rf" style="font-size:15px;padding:10px 14px">Odśwież</button></div><div id="st"><p class="sub">Wczytywanie…</p></div>');
@@ -415,6 +420,41 @@ function adminPage(){
   if($("esave"))$("esave").onclick=function(){save(false)};
   if($("esave2"))$("esave2").onclick=function(){save(true)};
   if($("ecan"))$("ecan").onclick=function(){ed=null;drawCards()};
+ }
+ /* --- Aktywność: licznik wejść i zestawienie osób --- */
+ var rgrp="",rsort="last";
+ function plF(n,a,b,c){var d=n%10,t=n%100;return n===1?a:(d>=2&&d<=4&&(t<12||t>14))?b:c}
+ function ruchTab(){frame('<div id="rw"><p class="sub">Wczytywanie…</p></div>');api({op:"ruch"}).then(function(d){if(!d.ok){toast(d.error||"Błąd",1);return}drawRuch(d)}).catch(function(){toast("Brak połączenia z serwerem.",1)})}
+ function drawRuch(d){var el=$("rw");if(!el)return;
+  var us=d.users.filter(function(u){return!rgrp||u.group===rgrp}),keys={},w7={},byDay={};us.forEach(function(u){keys[u.key]=1});
+  var back=function(n){var p=d.today.split("-").map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]-n)).toISOString().slice(0,10)},d7=back(6);
+  function sum(from){var n=0,p={};d.days.forEach(function(r){if(keys[r[0]]&&r[1]>=from){n+=r[2];p[r[0]]=1}});return{n:n,p:Object.keys(p).length}}
+  d.days.forEach(function(r){if(!keys[r[0]])return;var x=byDay[r[1]]||(byDay[r[1]]={n:0,p:0});x.n+=r[2];x.p++;if(r[1]>=d7)w7[r[0]]=(w7[r[0]]||0)+r[2]});
+  var all={n:0,p:0};us.forEach(function(u){all.n+=u.n;if(u.n)all.p++});
+  function tile(lab,x){return'<div class="tile"><span>'+lab+'</span><b>'+x.n+'</b><span>'+plF(x.n,"wejście","wejścia","wejść")+' · '+x.p+' '+plF(x.p,"osoba","osoby","osób")+'</span></div>'}
+  var grs={};d.users.forEach(function(u){if(u.group)grs[u.group]=1});d.groups.forEach(function(g){grs[g.name]=1});
+  var h='<div class="acard"><div class="row" style="justify-content:space-between"><select class="sel" id="rgr" aria-label="Grupa"><option value="">Wszystkie grupy</option>'+Object.keys(grs).sort(natCmp).map(function(g){return'<option'+(g===rgrp?' selected':'')+'>'+esc(g)+'</option>'}).join("")+'</select><div class="row"><button class="btn ghost sm" id="rcsv">Pobierz CSV</button><button class="btn ghost sm" id="rrf">Odśwież</button></div></div>'+
+   '<div class="tiles" style="margin-top:14px">'+tile("Dziś",sum(d.today))+tile("Ostatnie 7 dni",sum(d7))+tile("Ostatnie 30 dni",sum(back(29)))+tile("Od "+d.since,all)+'</div>';
+  var mx=1,cols=[];for(var i=29;i>=0;i--){var k=back(i),x=byDay[k]||{n:0,p:0};cols.push([k,x]);if(x.n>mx)mx=x.n}
+  h+='<div class="bars" role="img" aria-label="Wejścia w ostatnich 30 dniach">'+cols.map(function(c){return'<i'+(c[1].n?'':' class="z"')+' style="height:'+Math.max(2,Math.round(100*c[1].n/mx))+'%" title="'+c[0]+': '+c[1].n+' '+plF(c[1].n,"wejście","wejścia","wejść")+', '+c[1].p+' '+plF(c[1].p,"osoba","osoby","osób")+'"></i>'}).join("")+'</div><div class="bax"><span>'+cols[0][0]+'</span><span>wejścia dzień po dniu</span><span>dziś</span></div>'+
+   '<p class="small" style="margin-top:10px">Wejście to otwarcie fiszek po co najmniej 30 minutach przerwy; odświeżenie strony nie liczy się drugi raz. Licznik działa od '+esc(d.since)+'.</p></div>';
+  // Numery z list grup, które nie założyły jeszcze konta
+  var have={};d.users.forEach(function(u){have[u.name]=1});var miss=[];
+  d.groups.forEach(function(g){if(rgrp&&g.name!==rgrp)return;(g.albums||[]).forEach(function(a){if(!have[a])miss.push({a:a,g:g.name})})});
+  var listed=0;d.groups.forEach(function(g){if(!rgrp||g.name===rgrp)listed+=(g.albums||[]).length});
+  if(listed)h+='<div class="acard"><h2>Lista przedmiotu</h2><p class="sub" style="margin-top:0">Konto ma '+(listed-miss.length)+' z '+listed+' '+plF(listed,"osoby","osób","osób")+' z '+(rgrp?'listy grupy':'list grup')+'.</p>'+(miss.length?'<details class="albs"><summary>Bez konta: '+miss.length+'</summary><p class="small" style="line-height:1.6;word-break:break-word">'+miss.map(function(m){return m.a}).sort(natCmp).map(esc).join(", ")+'</p></details>':'')+'</div>';
+  var S={last:function(a,b){return(b.entry||b.last||"")<(a.entry||a.last||"")?-1:1},most:function(a,b){return b.n-a.n||(w7[b.key]||0)-(w7[a.key]||0)},least:function(a,b){return a.n-b.n||natCmp(a.name,b.name)},name:function(a,b){return natCmp(a.name,b.name)}};
+  us=us.slice().sort(S[rsort]||S.last);
+  h+='<div class="acard"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Osoby ('+us.length+')</h2><select class="sel sm" id="rso" aria-label="Kolejność">'+[["last","ostatnie wejście"],["most","najwięcej wejść"],["least","najmniej wejść"],["name","pseudonim"]].map(function(o){return'<option value="'+o[0]+'"'+(o[0]===rsort?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
+   (us.length?'<table style="margin-top:10px"><tr><th>Pseudonim</th><th>Grupa</th><th>Wejścia (7 dni)</th><th>Wejścia razem</th><th>Dni z wejściem</th><th>Odpowiedzi</th><th>Karty: widziane / opanowane</th><th>Ostatnie wejście</th></tr>'+us.map(function(u){
+    return'<tr'+(u.on?'':' class="offr"')+'><td><b>'+esc(u.name)+'</b>'+(u.uid&&u.uid!==u.name?'<div class="small">'+esc(u.uid)+'</div>':'')+'</td><td>'+esc(u.group||"–")+'</td><td class="n">'+(w7[u.key]||0)+'</td><td class="n">'+u.n+'</td><td class="n">'+u.days+'</td><td class="n">'+u.answers+'</td><td class="n">'+u.seen+' / '+u.known+'</td><td class="n">'+esc(u.entry||u.last||"–")+'</td></tr>'}).join("")+'</table>':'<p class="sub">Brak kont w tej grupie.</p>')+
+   '<p class="small" style="margin-top:10px">Odpowiedzi i karty liczą się ze wszystkich talii od założenia konta. Opanowana karta jest w pudełku 4 lub 5. Szczegóły w poszczególnych taliach pokazuje zakładka „Postępy”.</p></div>';
+  el.innerHTML=h;
+  $("rgr").onchange=function(){rgrp=this.value;drawRuch(d)};$("rso").onchange=function(){rsort=this.value;drawRuch(d)};$("rrf").onclick=ruchTab;
+  $("rcsv").onclick=function(){var q=function(v){v=String(v==null?"":v);return/[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+   var rows=[["Pseudonim","Dane","Grupa","Wejścia (7 dni)","Wejścia razem","Dni z wejściem","Odpowiedzi","Karty widziane","Karty opanowane","Ostatnie wejście","Konto założone"]].concat(us.map(function(u){return[u.name,u.uid,u.group,w7[u.key]||0,u.n,u.days,u.answers,u.seen,u.known,u.entry||u.last,u.created]}));
+   miss.forEach(function(m){rows.push([m.a,"",m.g,0,0,0,0,0,0,"bez konta",""])});
+   var b=new Blob(["﻿"+rows.map(function(r){return r.map(q).join(";")}).join("\r\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="fiszki-aktywnosc-"+d.today+(rgrp?"-"+rgrp.replace(/[^\wąćęłńóśźżĄĆĘŁŃÓŚŹŻ-]+/g,"_"):"")+".csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
  }
  function accTab(){
   frame('<div id="ac"><p class="sub">Wczytywanie…</p></div>');

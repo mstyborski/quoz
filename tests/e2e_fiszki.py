@@ -109,6 +109,12 @@ if QQ:
     ok(r['ok'] == 1, 'student z listy może też użyć linku z kodem')
     U = api({'type': 'admin', 'pin': '1213', 'op': 'access'})['users']
     ok([u['uid'] for u in U if u['name'] == '100102'] == ['100102'], 'numer albumu w danych uczestnika')
+    # licznik wejść: pierwsze wejście liczy się od razu, ponowne w ciągu 30 minut nie
+    R = api({'type': 'admin', 'pin': '1213', 'op': 'ruch'})
+    r2 = [u for u in R['users'] if u['name'] == '100102'][0]
+    ok(R['ok'] and r2['n'] == 1 and r2['days'] == 1 and r2['entry'] and any(x[0] == '100102' and x[2] == 1 for x in R['days']), 'licznik: rejestracja i logowanie w ciągu 30 minut to jedno wejście')
+    ok(any(g['name'] == 'Rocznik 2026' and '100101' in g['albums'] for g in R['groups']), 'licznik: listy grup do zestawienia osób bez konta')
+    ok(api({'type': 'admin', 'pin': '0000', 'op': 'ruch'})['ok'] == 0, 'licznik: tylko z PIN-em prowadzącego')
     api({'type': 'admin', 'pin': '1213', 'op': 'gset', 'name': 'Rocznik 2026', 'albums': '100101\n100103'})
     ok(api({'type': 'login', 'name': '100102', 'pin': '2468'})['ok'] == 0, 'osoba usunięta z listy traci dostęp')
     ok(api({'type': 'login', 'create': 1, 'name': 'Ewa', 'pin': '1111'}).get('needCode') == 1, 'pseudonim bez kodu i spoza list: prośba o kod')
@@ -204,6 +210,11 @@ with sync_playwright() as p:
     ok('Bartek' in t and 's777' in t and 'Ala' in t, 'panel: tabela uczestników')
     ok('Najtrudniejsze karty' in t, 'panel: najtrudniejsze karty')
     if SHOTS: pg2.screenshot(path=SHOTS + '/fiszki_panel.png', full_page=True)
+    if QQ:
+        pg2.click('[data-t="ruch"]'); pg2.wait_for_selector('#rw .tiles')
+        t = pg2.inner_text('#rw')
+        ok('Ostatnie 7 dni' in t and 'Bartek' in t and 'wejścia razem' in t.lower(), 'panel: zakładka Aktywność z licznikiem wejść')
+        if SHOTS: pg2.screenshot(path=SHOTS + '/fiszki_aktywnosc.png', full_page=True)
     pg2.click('[data-t="imp"]'); pg2.wait_for_selector('#qi')
     pg2.select_option('#qc', 'Inne'); pg2.click('#qi'); pg2.wait_for_selector('.toast', state='visible')
     ok('Dodano kart: 1' in pg2.inner_text('.toast'), 'panel: import kategorii')
