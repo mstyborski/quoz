@@ -26,6 +26,7 @@
     pyt: '<path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.3"/>', mat: '<path d="M5 19L19 5"/><path d="M5 7h4M7 5v4M15 17h4"/>',
     kolo: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
     look: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h2"/>',
+    book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', out: '<path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/>'
   };
   var FLAG = 'quoz_prow';
@@ -41,6 +42,7 @@
     var r = rel(), q = location.search;
     if (r === '' || r === 'index.html') return 'home';
     if (r.indexOf('profil/') === 0) return 'profil';
+    if (r.indexOf('podrecznik/') === 0) return 'podr';
     if (r.indexOf('v2/') === 0) return (q.indexOf('glosowanie') >= 0 || location.hash.indexOf('glosowanie') >= 0 || location.hash.indexOf('#historia') === 0) ? 'glos' : 'v2';
     for (var i = 0; i < MODS.length; i++) if (r.indexOf(MODS[i].u.split('?')[0]) === 0) return MODS[i].k;
     return '';
@@ -48,7 +50,7 @@
   function hostView() { return /^#(host|admin|tv|sala|gp|historia)/.test(location.hash); }
   // Gdzie pokazać przycisk menu: strona główna i profil – zawsze; widoki prowadzącego – zawsze (bez PIN-u i tak proszą o PIN);
   // widoki uczestnika – tylko na urządzeniu prowadzącego (powrót do panelu). Q Matura ma własne menu, więc tam nic nie dokładamy.
-  function wanted() { var c = current(); if (c === 'home' || c === 'profil') return true; if (c === 'matura' || !c) return false; return hostView() || isHost(); }
+  function wanted() { var c = current(); if (c === 'home' || c === 'profil') return true; if (c === 'podr') return isHost(); if (c === 'matura' || !c) return false; return hostView() || isHost(); }
   function go(href) {
     var u = new URL(ROOT + href, location.href);
     // ten sam moduł z innym testem (?t=…): link bez parametru zostaje przy bieżącym teście
@@ -104,7 +106,9 @@
         return s;
       }).join('');
     }
-    h += '<div class="qn-sp"></div><hr>' + item('profil/', 'look', 'Mój wygląd', cur === 'profil');
+    h += '<div class="qn-sp"></div><hr>';
+    if (host) h += item('podrecznik/', 'book', 'Podręcznik QUOZ', cur === 'podr');
+    h += item('profil/', 'look', 'Mój wygląd', cur === 'profil');
     if (host) h += '<button class="qn-it" id="qn-out" title="Usuwa z tego urządzenia zapamiętane PIN-y wszystkich paneli">' + ic('out') + '<span>Wyloguj z paneli</span></button>';
     return h;
   }
@@ -140,7 +144,7 @@
     }
     if (bar) { bar.remove(); bar = null; }
     // Pasek na dole (telefon) tylko u prowadzącego i nie w widoku uczestnika – tam wystarcza dyskretny przycisk menu.
-    if (host && (hostView() || cur === 'home' || cur === 'profil')) {
+    if (host && (hostView() || cur === 'home' || cur === 'profil' || cur === 'podr')) {
       var tabs = [['home', 'Start', ''], ['v2', 'Quiz', 'v2/#admin'], ['test', 'Test', 'test/#host'], ['matura', 'Matura', 'matura/#admin']];
       bar = document.createElement('nav'); bar.className = 'qn-bar'; bar.setAttribute('aria-label', 'Nawigacja QUOZ');
       bar.innerHTML = tabs.map(function (t) { var icon = t[0] === 'home' ? 'home' : mod(t[0]).ic; return '<button data-go="' + t[2] + '"' + (cur === t[0] ? ' class="on"' : '') + '>' + ic(icon) + t[1] + '</button>'; }).join('') +

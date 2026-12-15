@@ -837,13 +837,9 @@ function adminPage(){
   return h}
  function wireR(){var b=document.getElementById("trre");if(b)b.onclick=function(){TR=null;draw()};
   Array.prototype.forEach.call(document.querySelectorAll("[data-trd]"),function(x){x.onclick=function(){TRD=Number(x.dataset.trd);ls("trdays",TRD);draw()}})}
- /* podręcznik prowadzącego: plik v2/podrecznik.html wczytywany dopiero po zalogowaniu PIN-em */
- var MAN=null;
- function manualHtml(){if(MAN===null){MAN="";fetch("podrecznik.html",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){MAN=t;if(tab==="m")draw()}).catch(function(){MAN="!";if(tab==="m")draw()})}
-  var body=MAN===""?'<p class="sub">Wczytywanie podręcznika…</p>':MAN==="!"?'<div class="msg">Nie udało się wczytać podręcznika. Sprawdź połączenie i spróbuj ponownie.</div>':MAN;
-  return '<div class="manual-doc"><div class="mbar"><p class="eyebrow" style="margin:0">Podręcznik prowadzącego QUOZ</p><button class="btn ghost" id="mprint">Drukuj lub zapisz PDF</button></div>'+body+'</div>'}
- function wireM(){var b=document.getElementById("mprint");if(b)b.onclick=function(){window.print()};if(MAN==="!"){MAN=null}
-  Array.prototype.forEach.call(document.querySelectorAll(".mtoc a"),function(a){a.onclick=function(e){e.preventDefault();var t=document.getElementById(a.getAttribute("href").slice(1));if(t)t.scrollIntoView({behavior:"smooth"})}})}
+ /* podręcznik prowadzącego: osobna strona podrecznik/ (wszystkie moduły QUOZ) */
+ function manualHtml(){return '<div class="manual-doc"><p class="eyebrow" style="margin:0">Podręcznik prowadzącego QUOZ</p><h2 style="border:0;margin-top:10px">Podręcznik ma teraz osobną stronę</h2><p>Opisuje wszystkie moduły QUOZ: funkcje, metody i liczby widoczne w panelach. Ma spis treści, wyszukiwanie i druk. Otwiera się na urządzeniach prowadzącego; w menu QUOZ to pozycja „Podręcznik QUOZ”.</p><p style="margin-top:16px"><a class="btn" href="../podrecznik/#quiz" target="_blank" rel="noopener">Otwórz podręcznik ↗</a></p></div>'}
+ function wireM(){}
  /* motyw świąteczny całego QUOZ: osobny przełącznik, zapisywany od razu (nie w karcie Sterowanie) */
  function seasonHtml(){var on=!!D.swieta,pv=window.QSwieta&&QSwieta.forced()!==null;
   return '<div class="acard aseason"><h3 class="asec">🎄 Motyw świąteczny całego QUOZ</h3><p class="sub" style="margin:0 0 12px;font-size:15px">Zimowa wioska z Mikołajem, choinka, girlanda i delikatny śnieg we wszystkich modułach. Uczestnicy bez własnej skórki dostają paletę czerwieni i zieleni; każdy może wyłączyć ozdoby w „Mój wygląd”. Zmiana dociera do telefonów w ciągu ok. 30 minut (od razu po ponownym otwarciu strony na tym urządzeniu). Działa od listopada do stycznia.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="chip">Teraz: <b>'+(on?"włączony":"wyłączony")+'</b></span><button class="btn'+(on?" ghost":"")+'" id="xmas">'+(on?"Wyłącz motyw":"Włącz motyw")+'</button><a class="btn ghost" href="../?swieta=1" target="_blank">Podgląd ↗</a></div>'+(pv?'<p class="sub" style="font-size:14px">Ta karta jest otwarta z podglądem (?swieta=…) i pokazuje go niezależnie od ustawienia.</p>':'')+'</div>'}

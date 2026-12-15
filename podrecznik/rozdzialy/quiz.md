@@ -1,0 +1,51 @@
+# 3. Quiz
+
+Quiz ma trzy tryby, wybierane w ustawieniu **Tryb gry**: Na żywo, Wyzwanie (każdy gra sam, w dowolnej chwili) oraz Głosowanie i opinie (rozdział 4). Osobno działa Grand Prix, czyli cykl rund Wyzwania z sumowaną punktacją.
+
+## Pytania
+
+Pytanie ma cztery odpowiedzi A–D, odpowiedź Prawda/Fałsz albo odpowiedź liczbową z tolerancją. Może mieć wyjaśnienie, które pojawia się po odsłonięciu odpowiedzi, oraz zdjęcie albo nagranie z folderu na Dysku (ustawienie „Folder ze zdjęciami i nagraniami”). Nagranie bez pliku aplikacja wyszukuje w iTunes i odtwarza jego krótki fragment.
+
+Pytania należą do **kategorii** (np. przedmiot „Analiza matematyczna 3”) i mogą mieć **podkategorię** (kolumna P, np. W8, W9 dla wykładów). Do gry trafiają aktywne pytania z kategorii z ustawienia „Kategoria do gry”, a gdy zaznaczono „Podkategorie do gry”, tylko z nich. „Liczba pytań w quizie” ogranicza ich liczbę. **Runda quizu** dzieli kategorię na kolejne paczki: runda 2 przy 10 pytaniach to pytania 11–20.
+
+Pytania, tematy i ustawienia redaguje się w panelu (zakładki Pytania, Głosowania i opinie, Ustawienia). Zakładka Pytania ma wyszukiwanie, filtry, włączanie i wyłączanie, zmianę kolejności i edycję. „Wczytaj z pliku” przyjmuje XLSX albo CSV w układzie karty Pytania (kolumny A–P) i dopisuje pytania albo zastępuje całą listę. „Eksport” zapisuje listę (całą albo po filtrze) jako XLSX, CSV albo kopię do nowego arkusza Google. Arkusz quizu dostaje kopię pytań i tematów co około 5 minut. Pytania z karty arkusza można wysłać do bazy z menu „Quiz” → „QUOZ: …”.
+
+„Przejrzyj quiz” pokazuje pytania w kolejności i wyglądzie z gry, bez uruchamiania jej. Tak najłatwiej sprawdzić wzory przed zajęciami.
+
+## Punktacja
+
+Za poprawną odpowiedź gracz dostaje od 500 do 1000 punktów, tym więcej, im szybciej odpowie:
+
+$$\text{punkty}=\operatorname{round}\big(f\cdot(500+500\,s)\big),\qquad s=\max\Big(0,\ 1-\frac{t}{T}\Big),$$
+
+gdzie $t$ to czas odpowiedzi, a $T$ to „Czas na pytanie”. Dla pytań A–D i Prawda/Fałsz $f=1$. Dla pytania liczbowego z tolerancją $\delta$ i błędem $e\le\delta$ mamy $f=1-\frac{e}{2\delta}$: odpowiedź dokładna dostaje pełną pulę, a odpowiedź na granicy tolerancji połowę. Przykład: poprawna odpowiedź po 5 s przy czasie 20 s daje $500+500\cdot0{,}75=875$ punktów.
+
+**Bonus za serię** (opcjonalny) dodaje +100 za drugą poprawną odpowiedź z rzędu, +200 za trzecią i tak dalej, najwyżej +500 za pytanie. Pytanie bez odpowiedzi przerywa serię.
+
+## Gra na żywo
+
+Prowadzący otwiera **Ekran dla sali** (`v2/#tv`) na rzutniku. Uczestnicy skanują kod QR, podają pseudonim (niepowtarzalny w grze) i, jeśli prowadzący włączył „Dane uczestnika”, np. numer indeksu. Dane uczestnika nie pojawiają się na ekranie. Kod QR jest w rogu ekranu przez całą grę, więc spóźnieni mogą dołączyć w każdej chwili.
+
+Grę prowadzi się z zakładki **▶ Prowadzenie**, także na telefonie. Jeden duży przycisk wykonuje następny krok: start, odsłonięcie, następne pytanie, wynik końcowy. Obok są ranking, przerwa i dyskusja. Prowadzący widzi tam poprawną odpowiedź, liczbę odpowiedzi i treść następnego pytania. Na komputerze z zalogowanym panelem ekran dla sali ma własny pasek, który chowa się po 3 sekundach. Skróty: spacja albo strzałka w prawo (także pilot do prezentacji) to następny krok, R to ranking, P przerwa. „Zakończ grę i zacznij od nowa” przenosi grę do wyników; odpowiedzi nie są kasowane.
+
+Ustawienia przebiegu: czas na pytanie, zmiana odpowiedzi w czasie pytania, losowa kolejność pytań (ta sama dla wszystkich w danej grze), co pokazuje telefon (same przyciski A–D albo pytanie z odpowiedziami), gra z przerwami z tekstem planszy przerwy. **Drużyny** (nazwy po przecinku, do 12) każą wybrać drużynę przy dołączaniu, a ranking drużyn liczy średnią albo sumę punktów członków.
+
+**Ponowne głosowanie** (peer instruction, metoda Mazura): po pierwszym głosowaniu ekran pokazuje rozkład odpowiedzi bez wskazania poprawnej, uczestnicy dyskutują w parach i głosują drugi raz, a dopiero potem następuje odsłonięcie. Wyniki pokazują oba rozkłady. Duża zmiana między turami wskazuje pytania warte omówienia.
+
+## Wyzwanie
+
+Quiz jest otwarty w oknie „otwarty od–do”, a każdy rozwiązuje go sam, w dowolnej chwili. Punktacja jak na żywo. Prowadzący ustala **limit prób** i **zasadę punktów**: najlepsza próba albo tylko pierwsza. „Odblokowane pytania” udostępniają pytania stopniowo. Po grze uczestnik widzi swoje miejsce, odsetek graczy z niższym wynikiem i pierwszą dziesiątkę; ranking po grze można wyłączyć. Pseudonim jest zarezerwowany dla urządzenia, które użyło go pierwsze.
+
+## Grand Prix
+
+Cykl rund Wyzwania z sumą punktów. Rundy, ich daty i pule pytań (kategorie) wpisuje się w karcie **Terminarz GP** arkusza, a arkusz przesyła terminarz do bazy. Runda jest otwarta według dat albo ręcznego wpisu Otwarta/Zamknięta. Ustawienia: nazwa sezonu, liczba pytań w rundzie, limit prób w rundzie i zasada punktów. Klasyfikacja jest pod `v2/#gp` i w karcie Klasyfikacja GP.
+
+## Wyniki
+
+Zakładka **Wyniki** zbiera gry na żywo, dni Wyzwania i klasyfikację Grand Prix. Dla gry widać ranking z danymi uczestników, odsetek dobrych odpowiedzi i, przy każdym pytaniu, liczbę odpowiedzi, odsetek dobrych, średni czas i rozkład wyborów. Odsetek poniżej 50% jest wyróżniony. Poprawna odpowiedź jest zielona, a **częsty błąd** czerwony: najczęstsza zła odpowiedź, którą wybrało co najmniej 25% odpowiadających i co najmniej 2 osoby. Pytania można ułożyć w kolejności gry albo od najtrudniejszych. W Wyzwaniu ranking liczy najlepszą próbę i pokazuje też wynik pierwszej oraz liczbę prób.
+
+Treść pytań zapisuje się w chwili startu gry, więc późniejsza poprawka pytania nie zmienia analizy. „Pobierz XLSX” zapisuje ranking i analizę. „Usuń z panelu” chowa grę tylko z tej listy; odpowiedzi zostają w bazie i w arkuszu (karty Odpowiedzi i Historia wyników). Trwającej gry nie można usunąć.
+
+## Arkusz quizu
+
+Po przeniesieniu do bazy arkusz jest raportem: co 5 minut pobiera odpowiedzi, historię wyników, klasyfikację GP oraz kopię pytań i tematów. Treść redaguje się w panelu. Z arkusza wysyła się tylko Terminarz GP, mapę plików z folderu multimediów oraz, na życzenie, pytania albo tematy z bieżącej karty.

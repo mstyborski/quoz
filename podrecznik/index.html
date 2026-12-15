@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Podręcznik QUOZ</title>
+<link rel="icon" href="../v2/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<style>
+/* Podręcznik prowadzącego QUOZ: treść w rozdzialy/*.md (markdown z wzorami LaTeX), strona tylko dla urządzenia prowadzącego. */
+:root{--bg:#F6F4EF;--card:#FFFFFF;--text:#1B2A3A;--muted:#4A5B6C;--accent:#C2571A;--link:#1F5E99;--border:#D5DCE2;--bar:#F3D9C6;--code:#EEF1F4;--mark:#FFE58A}
+html[data-tlo=ciemne]{--bg:#12202E;--card:#1A2B3C;--text:#E9EEF2;--muted:#AFC0CE;--accent:#F2A36B;--link:#8CC4F5;--border:#36506A;--bar:#2C4A66;--code:#22374B;--mark:#7A5D00}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 Inter,Arial,sans-serif}
+a{color:var(--link)}
+.top{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+.top .t{display:flex;align-items:center;gap:10px;font:700 19px 'Space Grotesk',Arial,sans-serif;margin-right:auto;color:var(--text);text-decoration:none}
+.top .t svg{width:34px;height:34px;border-radius:8px;flex:none}
+.top input{flex:1 1 220px;max-width:340px;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;font-size:16px}
+.top button{background:none;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;font:inherit;font-size:15px;cursor:pointer;min-height:40px}
+.top button:hover{border-color:var(--accent)}
+.lay{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;max-width:1180px;margin:0 auto;padding:20px 18px 80px}
+nav.toc{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow-y:auto;font-size:15px;line-height:1.35;padding-right:6px}
+nav.toc a{display:block;color:var(--text);text-decoration:none;padding:5px 8px;border-radius:8px}
+nav.toc a:hover,nav.toc a.on{background:var(--bar)}
+nav.toc a.h3{padding-left:22px;color:var(--muted);font-size:14px}
+nav.toc details>summary{list-style:none;cursor:pointer}
+nav.toc details>summary::-webkit-details-marker{display:none}
+nav.toc .h2{font-weight:600}
+main{min-width:0}
+.ch{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:6px 26px 18px;margin-bottom:22px}
+.ch.ukryty,.sec.ukryty{display:none}
+h1{font:700 34px/1.15 'Space Grotesk',Arial,sans-serif;margin:8px 0 4px}
+h2{font:700 27px/1.2 'Space Grotesk',Arial,sans-serif;margin:22px 0 10px;color:var(--text)}
+h3{font:700 20px/1.3 'Space Grotesk',Arial,sans-serif;margin:24px 0 6px}
+h4{font-size:17px;margin:18px 0 4px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:24px}
+li{margin:3px 0}
+code{background:var(--code);border-radius:5px;padding:1px 5px;font-size:.9em;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--bar)}
+blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--accent);background:var(--code);border-radius:0 10px 10px 0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+mark{background:var(--mark);color:inherit;border-radius:3px}
+.intro{color:var(--muted);margin:0 0 18px}
+.brak{max-width:560px;margin:80px auto;padding:26px;background:var(--card);border:1px solid var(--border);border-radius:16px;text-align:center}
+.nic{display:none;padding:18px;background:var(--card);border:1px solid var(--border);border-radius:16px}
+.tocbtn{display:none}
+footer{color:var(--muted);font-size:14px;margin-top:30px}
+@media (max-width:860px){
+ .lay{grid-template-columns:minmax(0,1fr);padding:12px 10px 90px}
+ .tocbtn{display:inline-block}
+ html{scroll-padding-top:130px}
+ nav.toc{display:none;position:fixed;inset:var(--toptop,112px) 0 0 0;max-height:none;background:var(--card);z-index:30;padding:12px 14px 110px;font-size:16px;border-top:1px solid var(--border)}
+ body.tocopen nav.toc{display:block}
+ .ch{padding:4px 16px 14px;border-radius:12px}
+ h1{font-size:28px}h2{font-size:23px}h3{font-size:18px}
+ .top .t span{display:none}
+}
+@media print{
+ .top,nav.toc,.qn-fab,.qn-bar{display:none!important}
+ .lay{display:block;padding:0}
+ body{background:#fff;color:#000;font-size:11pt}
+ .ch{border:0;padding:0;page-break-before:always}
+ .ch:first-child{page-break-before:auto}
+ .ch.ukryty,.sec.ukryty{display:block}
+ a{color:#000}
+}
+</style>
+</head>
+<body>
+<div class="top">
+ <a class="t" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0F2A43"/><circle cx="31" cy="30" r="17" fill="none" stroke="#F4F1EA" stroke-width="8"/><path d="M24 22h14M24 30h14M24 38h9" stroke="#E8742B" stroke-width="4" stroke-linecap="round"/><path d="M40 40 L51 51" stroke="#F4F1EA" stroke-width="8" stroke-linecap="round"/></svg><span>Podręcznik QUOZ</span></a>
+ <button class="tocbtn" id="tocbtn" aria-expanded="false">Spis treści</button>
+ <input id="szukaj" type="search" placeholder="Szukaj w podręczniku" aria-label="Szukaj w podręczniku" autocomplete="off">
+ <button id="tlo" title="Jasne lub ciemne tło">Tło</button>
+ <button id="druk" title="Drukuj albo zapisz jako PDF">Drukuj</button>
+</div>
+<div class="lay" id="lay">
+ <nav class="toc" id="toc" aria-label="Spis treści"></nav>
+ <main id="tresc"><p class="intro">Wczytuję podręcznik…</p></main>
+</div>
+<script src="../quoz-config.js"></script>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/marked.min.js"></script>
+<script src="../quoz-nav.js"></script>
+<script>
+(function(){
+// Kolejność rozdziałów. Plik rozdziału zaczyna się od nagłówka „# Tytuł”; nagłówki „##” to podrozdziały.
+var ROZDZ=['wstep','wspolne','quiz','glosowanie','impo','pytania','test','fiszki','matura','kolo','metryki','scenariusze','serwis'];
+var WERSJA='2026-12-15';
+var $=function(id){return document.getElementById(id)};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+// Podręcznik jest dla prowadzącego: urządzenie w trybie prowadzącego QUOZ (zapisany PIN panelu albo „Wejście dla prowadzących”).
+// To tylko ukrycie przed uczestnikami; podręcznik nie zawiera danych ani sekretów.
+if(!(window.QNav&&QNav.isHost())){
+ document.body.innerHTML='<div class="brak"><h1>Podręcznik QUOZ</h1><p>Ta strona jest przeznaczona dla prowadzących i otwiera się na urządzeniu, na którym zalogowano się do panelu.</p><p><a href="../">Strona główna QUOZ</a></p></div>';
+ return;
+}
+if(ls('qpodr_tlo')==='ciemne')document.documentElement.setAttribute('data-tlo','ciemne');
+
+// markdown z LaTeX-em: wzory wyjmujemy przed markdownem i wstawiamy po nim jako KaTeX
+function md(src){
+ var keep=[];
+ var s=String(src||'').replace(/\$\$([\s\S]+?)\$\$|\$((?:\\\$|[^$\n])+?)\$/g,function(m,a,b){
+  var h;try{h=katex.renderToString(a||b,{displayMode:!!a,throwOnError:false,strict:false})}catch(e){h=esc(m)}
+  keep.push(h);return '@@K'+(keep.length-1)+'@@'});
+ var html=marked.parse(s);
+ return html.replace(/@@K(\d+)@@/g,function(m,i){return keep[+i]});
+}
+function slug(t){return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)}
+
+Promise.all(ROZDZ.map(function(r){return fetch('rozdzialy/'+r+'.md?v='+WERSJA,{cache:'no-cache'}).then(function(x){if(!x.ok)throw 0;return x.text()}).catch(function(){return '# '+r+'\n\nNie udało się wczytać tego rozdziału. Odśwież stronę.'})}))
+.then(function(teksty){
+ var main=$('tresc'),toc='',uzyte={};
+ main.innerHTML='<h1>Podręcznik QUOZ</h1><p class="intro">Opis wszystkich modułów dla prowadzącego: co robi każda funkcja, jakimi metodami i co znaczą liczby w panelach. Stan na '+WERSJA.split('-').reverse().join('.')+'.</p>';
+ teksty.forEach(function(t,i){
+  var sec=document.createElement('section');sec.className='ch';sec.innerHTML=md(t);
+  main.appendChild(sec);
+ });
+ // „#” w pliku to rozdział (h2 na stronie), „##” to podrozdział (h3); marked zamienił je na h1/h2, więc przesuwamy poziomy
+ Array.prototype.forEach.call(main.querySelectorAll('section.ch'),function(sec,i){
+  Array.prototype.forEach.call(sec.querySelectorAll('h4,h3,h2,h1'),function(h){
+   var n=+h.tagName[1],nh=document.createElement('h'+Math.min(5,n+1));nh.innerHTML=h.innerHTML;h.parentNode.replaceChild(nh,h)});
+  var h2=sec.querySelector('h2'),id=ROZDZ[i];
+  if(h2){h2.id=id;sec.dataset.r=id}
+  // podrozdziały: każdy h3 z treścią do następnego h3 w osobnym bloku (wyszukiwanie chowa całe bloki)
+  var kids=Array.prototype.slice.call(sec.childNodes),cur=null,box=document.createDocumentFragment(),head=document.createElement('div');head.className='sec';box.appendChild(head);cur=head;
+  kids.forEach(function(k){if(k.tagName==='H3'){cur=document.createElement('div');cur.className='sec';box.appendChild(cur)}cur.appendChild(k)});
+  sec.innerHTML='';sec.appendChild(box);
+  var t2=h2?h2.textContent:id;toc+='<a class="h2" href="#'+id+'" data-r="'+id+'">'+esc(t2)+'</a>';
+  Array.prototype.forEach.call(sec.querySelectorAll('h3'),function(h){var s=id+'-'+slug(h.textContent);while(uzyte[s])s+='-';uzyte[s]=1;h.id=s;toc+='<a class="h3" href="#'+s+'">'+esc(h.textContent)+'</a>'});
+ });
+ main.insertAdjacentHTML('beforeend','<div class="nic" id="nic">Nic nie znaleziono. Spróbuj krótszego słowa.</div><footer>© 2026 QUOZ · MSt</footer>');
+ Array.prototype.forEach.call(main.querySelectorAll('a[href^="http"]'),function(a){a.target='_blank';a.rel='noopener'});
+ $('toc').innerHTML=toc;
+ if(location.hash){var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)setTimeout(function(){el.scrollIntoView()},50)}
+ podswietl();
+});
+
+// wyszukiwanie: chowa podrozdziały bez szukanego tekstu i zaznacza trafienia
+function szukaj(q){
+ var main=$('tresc');
+ Array.prototype.forEach.call(main.querySelectorAll('mark.qs'),function(m){m.replaceWith(document.createTextNode(m.textContent))});main.normalize();
+ q=q.trim().toLowerCase();var ile=0;
+ Array.prototype.forEach.call(main.querySelectorAll('section.ch'),function(sec){
+  var any=false;
+  Array.prototype.forEach.call(sec.querySelectorAll('.sec'),function(s){var hit=!q||s.textContent.toLowerCase().indexOf(q)>=0;s.classList.toggle('ukryty',!hit);if(hit)any=true});
+  if(q&&any){var h=sec.querySelector('.sec');if(h)h.classList.remove('ukryty')}
+  sec.classList.toggle('ukryty',!any);if(any)ile++;
+ });
+ $('nic').style.display=q&&!ile?'block':'none';
+ if(q.length>=2)zaznacz(main,q);
+}
+function zaznacz(root,q){
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode.closest('.katex,.ukryty,nav,footer')?NodeFilter.FILTER_REJECT:n.nodeValue.toLowerCase().indexOf(q)>=0?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}}),ns=[],n;
+ while(n=w.nextNode())ns.push(n);
+ ns.slice(0,400).forEach(function(n){var t=n.nodeValue,l=t.toLowerCase(),f=document.createDocumentFragment(),i=0,j;
+  while((j=l.indexOf(q,i))>=0){f.appendChild(document.createTextNode(t.slice(i,j)));var m=document.createElement('mark');m.className='qs';m.textContent=t.slice(j,j+q.length);f.appendChild(m);i=j+q.length}
+  f.appendChild(document.createTextNode(t.slice(i)));n.parentNode.replaceChild(f,n)});
+}
+var tm=0;$('szukaj').oninput=function(){var v=this.value;clearTimeout(tm);tm=setTimeout(function(){szukaj(v)},200)};
+
+// spis treści: bieżący rozdział podświetlony; na telefonie spis otwiera się przyciskiem
+function podswietl(){var hs=document.querySelectorAll('main h2[id]'),cur=null;Array.prototype.forEach.call(hs,function(h){if(h.getBoundingClientRect().top<120)cur=h.id});
+ Array.prototype.forEach.call(document.querySelectorAll('nav.toc a.h2'),function(a){var on=a.dataset.r===cur;if(on&&!a.classList.contains('on')&&innerWidth>860){var t=$('toc');t.scrollTop=a.offsetTop-t.offsetTop-8}a.classList.toggle('on',on)})}
+window.addEventListener('scroll',function(){clearTimeout(podswietl.t);podswietl.t=setTimeout(podswietl,80)},{passive:true});
+$('tocbtn').onclick=function(){document.documentElement.style.setProperty('--toptop',document.querySelector('.top').getBoundingClientRect().bottom+'px');var o=document.body.classList.toggle('tocopen');this.setAttribute('aria-expanded',o);this.textContent=o?'Zamknij spis':'Spis treści'};
+$('toc').onclick=function(e){if(e.target.closest('a')){document.body.classList.remove('tocopen');$('tocbtn').textContent='Spis treści';$('tocbtn').setAttribute('aria-expanded',false)}};
+$('tlo').onclick=function(){var c=document.documentElement.getAttribute('data-tlo')==='ciemne';if(c)document.documentElement.removeAttribute('data-tlo');else document.documentElement.setAttribute('data-tlo','ciemne');ls('qpodr_tlo',c?'jasne':'ciemne')};
+$('druk').onclick=function(){$('szukaj').value='';szukaj('');window.print()};
+})();
+</script>
+</body>
+</html>

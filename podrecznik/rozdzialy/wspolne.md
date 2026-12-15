@@ -1,0 +1,51 @@
+# 2. Elementy wspólne
+
+## Uczestnik i prowadzący
+
+Każde urządzenie jest w jednym z dwóch trybów. **Uczestnik** (domyślnie) nie widzi nigdzie odnośników do paneli: ani w menu, ani przy kafelkach strony głównej, ani na ekranach modułów. **Prowadzący** to urządzenie, na którym zapisano PIN któregoś panelu albo użyto „Wejścia dla prowadzących” w stopce strony głównej. Menu prowadzi wtedy do paneli, a w bieżącym module przełącza między widokami prowadzącego i widokiem uczestnika. Ten podręcznik też otwiera się tylko w trybie prowadzącego.
+
+„Wyloguj z paneli” w menu usuwa z urządzenia zapamiętane PIN-y wszystkich modułów i wraca do trybu uczestnika. Warto z tego korzystać na komputerze w sali.
+
+## PIN-y paneli
+
+Każdy panel ma własny PIN. Serwer przechowuje tylko jego skrót (PBKDF2 z losową solą), nigdy sam PIN. Po 10 błędnych PIN-ach w ciągu 10 minut panel danego modułu blokuje się na 10 minut. Prawdziwy PIN ma co najmniej 8 cyfr. PIN 1213 występuje wyłącznie w danych testowych w repozytorium.
+
+Q Matura i Q Koło korzystają z PIN-u właściciela. Nauczyciele w Q Maturze mają własne PIN-y i widzą tylko swoich uczniów.
+
+## Menu QUOZ
+
+Na komputerze menu otwiera okrągły przycisk w lewym dolnym rogu, na telefonie pasek na dole ekranu (u prowadzącego) albo dyskretny przycisk (w widoku uczestnika). Na ekranach uczestnika w trakcie gry, testu czy fiszek menu nie ma, żeby nie zasłaniało odpowiedzi. Q Matura ma własne menu z szufladą.
+
+## Mój wygląd
+
+Strona `profil/` pozwala uczestnikowi wybrać skórkę (Jasna, Nocna, Morska, Stokrotki, Maki, Japonia, Brazylia, Wysoki kontrast albo „Jak ustawił prowadzący”), czytelną czcionkę Atkinson Hyperlegible, wielkość tekstu (100, 115 lub 130%), spokojny tryb bez animacji, wyczuwalne kliknięcia (wibracja) i ozdoby świąteczne. Ustawienia zostają tylko w przeglądarce, bez konta. Własna skórka uczestnika ma pierwszeństwo przed paletą wybraną przez prowadzącego. Q Matura ma własne skórki w Ustawieniach.
+
+## Motyw świąteczny
+
+Przełącznik jest w panelu Quizu (Ustawienia, karta „Motyw świąteczny całego QUOZ”). Włączony dodaje we wszystkich modułach ozdoby rysowane kredką: wioskę, choinkę, girlandę i śnieg. Uczestnicy bez własnej skórki dostają paletę świąteczną, a Q Matura same ozdoby. Telefony sprawdzają przełącznik najwyżej co 30 minut i tylko od listopada do stycznia. Podgląd bez włączania: dopisek `?swieta=1` w adresie dowolnej strony. Uczestnik może wyłączyć ozdoby w „Mój wygląd”.
+
+## Wzory i rysunki
+
+Wzory wpisuje się w LaTeX-u: `$…$` w tekście, `$$…$$` jako wzór wyświetlany. Rysuje je KaTeX we wszystkich modułach, także w odpowiedziach, wyjaśnieniach, kartach fiszek i pytaniach z sali. Rysunki w Q Teście wstawia znacznik `[rys:nazwa]`.
+
+## Licznik wejść
+
+Zakładka **Ruch** w panelu Quizu pokazuje wejścia na strony całego QUOZ: dziś, w ostatnich 7, 30 i 90 dniach (wykres do 400 dni wstecz), w podziale na moduły i osobno dla stron uczestników, paneli i ekranów dla sali.
+
+Metoda: strona wysyła jedno zgłoszenie kilka sekund po wczytaniu, więc szybkie odbicia się nie liczą. Licznik nie używa ciasteczek i nie zapisuje adresu IP. W przeglądarce zostaje tylko data ostatniego wejścia na daną stronę, dzięki czemu serwer liczy **urządzenia dziennie**: to samo urządzenie na tej samej stronie liczy się raz na dzień, a każde wczytanie strony to jedno **wejście**. Boty i przeglądarki sterowane automatycznie są pomijane. Q Koło i Q Fiszki mają dodatkowo własne liczniki z podziałem na grupy (rozdziały 8 i 10).
+
+## Okna i udostępnianie
+
+Q Impo, Q Pytania i Q Fiszki używają wspólnych okien potwierdzeń zamiast systemowych okienek przeglądarki. Działania nieodwracalne (usunięcie sesji, grupy, ucznia) mają w oknie czerwony przycisk i wymagają potwierdzenia. Przycisk udostępniania korzysta z udostępniania telefonu, a na komputerze kopiuje link.
+
+## Prace serwisowe
+
+Na czas prac przy serwerze Q Matury wpisuje się komunikat w `QUOZ_SERWIS` w `quoz-config.js`. Aplikacja ucznia wyświetla go i wstrzymuje połączenia, a wyniki czekają w telefonie i wysyłają się po zakończeniu prac.
+
+## Ochrona przed nadużyciami
+
+Serwer przyjmuje z jednego adresu najwyżej 1200 żądań na minutę na moduł i odrzuca żądania większe niż 250 kB. To z dużym zapasem wystarcza na zajęcia, także gdy cała sala jest za jednym routerem. Teksty od uczestników są neutralizowane na stronach, a w arkuszach zapisywane jako zwykły tekst, nawet gdy zaczynają się od „=”. Strony nie są indeksowane przez wyszukiwarki, a biblioteki ładują się z repozytorium (`vendor/`), nie z cudzych serwerów.
+
+## Dane osobowe
+
+Dane osobowe (imiona, numery albumów, wyniki) są wyłącznie na serwerze, nigdy w repozytorium ani w adresach stron. Zbieramy tylko to, czego wymaga funkcja. Moduły z kontami (Q Matura, Q Koło, Q Fiszki) pozwalają w panelu usunąć dane osoby, a Q Matura i Q Koło także pobrać je w pliku. W tych dwóch modułach serwer zapisuje w dzienniku dostępu (`wspolne.dziennik_dostepu`), kto i kiedy oglądał, pobierał albo usuwał dane ucznia. Okresy przechowywania podają rozdziały modułów.

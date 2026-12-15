@@ -1,0 +1,84 @@
+# 9. Q Matura
+
+Kurs przygotowujący do matury z matematyki (poziom podstawowy i rozszerzony, matura w maju 2027 r.). Motto: „Nie zadania, a wyzwania!”. Uczeń rozwiązuje zadania z arkuszy CKE i zadania bliźniacze, a aplikacja zapisuje okoliczności każdego rozwiązania, prognozuje wynik matury i przygotowuje prowadzącemu raport przed spotkaniem. Szczegóły metod: podręcznik metodologiczny w panelu Q Matury (zakładka „Podręcznik”).
+
+## Logowanie
+
+Uczeń loguje się kodem `XXX-XXX` od prowadzącego (link `matura/?k=KOD` wpisuje kod sam). Właściciel może włączyć dodatkowe logowanie przez Google, Apple albo link z wiadomości e-mail (panel → Konta → Logowanie uczniów). Konto zewnętrzne jest tylko drugim kluczem połączonym z kodem; kod działa zawsze. Aplikację można zainstalować na ekranie głównym telefonu.
+
+## Zadania
+
+Baza obejmuje 26 arkuszy CKE z różnych sesji i lat oraz zadania bliźniacze (znak ◇): ten sam typ, punktacja i wymagania, inne dane. Typy: zamknięte, prawda/fałsz, krótka odpowiedź, do uzupełnienia i otwarte (rozwiązanie na kartce, samoocena według schematu punktowania CKE). Zadanie ma kody wymagań podstawy programowej z 2024 r., dwie podpowiedzi (kierunek, pierwszy krok), diagnozę każdej błędnej odpowiedzi w zadaniu zamkniętym, zapis skrócony rozwiązania i **opowieść**, czyli pełne rozwiązanie opowiedziane zdaniami, czasem z ruchomym rysunkiem. W opowieściach działa zakreślacz (zapis tylko w telefonie ucznia).
+
+Przy zadaniu uczeń najpierw deklaruje **pewność** (zgaduję, raczej tak, na pewno), potem sprawdza odpowiedź, a na końcu zaznacza **samoocenę**: rozumiem, mam wątpliwość albo chcę omówić, z powodem i notatką. Zgłoszenia trafiają do agendy prowadzącego.
+
+## Co widzi uczeń
+
+**Start**: karta „Teraz” z jednym głównym działaniem (kolejność: trwające spotkanie, ścieżka na dziś, zadania na tydzień przed lekcją, powtórki, zadania na tydzień, pierwsze zadania, dział z celu) i najwyżej dwiema propozycjami na więcej czasu, potem oś „Najbliższe dni”, spotkania i pierścień prognozy. **Ćwicz**: „Dobrane dla Ciebie”, działy, tematy, arkusze (próba generalna albo wybór zadań), „Rozpoznaj metodę”; uczeń rozszerzenia przełącza poziom ćwiczeń. **Wzory**: wyszukiwarka w broszurze CKE i karta „Podstawy” z oznaczeniami; symbole w treści zadań mają dymki. **Postępy**: „Twoja droga do matury” (prognoza tydzień po tygodniu), Mapa umiejętności ze stanami wymagań, kalibracja. Dalej: **Animacje** (pomoce w siedmiu działach), **Quiz ABCD** (szybkie pytania; wyniki zostają w telefonie i nie liczą się do prognozy), „Jak to działa”, „O maturze” i Ustawienia (skórki, dostępność, cel, pytanie o pewność).
+
+Aplikacja dobiera formy gramatyczne do płci ucznia (domyślnie po imieniu, do zmiany w Ustawieniach). Nie ma rankingu ani upominania; przy zaległościach są tylko życzliwe słowa i wskazówki.
+
+## Plan pracy
+
+**Zadania na ten tydzień**: pula przed najbliższą lekcją (wielkość i datę ustawia prowadzący). Uczeń w trybie konsultacji nie dostaje puli: ćwiczy we własnym tempie, a zadania oznaczone „chcę omówić” trafiają na listę przed spotkaniem. **Ścieżka arkuszy**: uczeń deklaruje, ile pełnych arkuszy rozwiąże do wybranego dnia, w częściach po około 45 minut albo w całości, i w które dni; aplikacja rozkłada części na dni. **Cel**: opcjonalny docelowy wynik (kreska na pierścieniu, brakujące punkty, dział o największym zysku). Gdy prognoza jest nad celem i była nad nim także tydzień wcześniej (co najmniej 8 zadań), aplikacja proponuje podniesienie celu i zadania-wyzwania (łatwość poniżej 0,45).
+
+**Wagi w pomiarze** mówią, ile dane rozwiązanie znaczy dla prognozy:
+
+| Sposób | Waga |
+| --- | --- |
+| próba generalna (cały arkusz, 180 min) albo część ścieżki | 1 |
+| zadanie wybrane samodzielnie, zadanie z serii „Rozpoznaj metodę” | 0,5 |
+| zadanie po przeczytaniu opowieści, przykład z luką | 0,25 |
+| ponowna próba tego samego zadania | ×0,5 |
+| zadanie z łatwością szacowaną (bez danych CKE) | ×0,5 |
+| punkty po $h$ podpowiedziach | ×max(0,4; 1 − 0,3h) |
+
+## Powtórki i opanowanie
+
+**Powtórki** dotyczą rodziny zadania (oryginał z bliźniakami). Po błędzie rodzina wraca po 2, 5 i 12 dniach; trzy poprawne powtórki w różne dni zamykają cykl. Potem przychodzą **powtórki podtrzymujące** co 15% dni pozostałych do matury (3–21 dni), najwyżej 3 dziennie; w ostatnich 14 dniach wraca każde opanowane wymaganie. Powtórka przychodzi w miarę możliwości innym zadaniem: nierozwiązanym bliźniakiem albo zadaniem z tymi samymi wymaganiami.
+
+**Przykład z luką**: gdy uczeń zdobył najwyżej połowę punktów w zadaniu otwartym, pierwsza powtórka ma zasłonięty ostatni krok opowieści, druga dwa ostatnie, trzecia to całe zadanie. Uczeń porównuje swój krok: „Mam to samo”, „Inną drogą, ten sam wynik”, „Ten krok mi nie wyszedł”.
+
+**Stan wymagania** (Mapa, raport): jeszcze nie ćwiczone; w nauce; **opanowane**, gdy w ostatnich próbach ma co najmniej 70% punktów i samodzielne poprawne rozwiązania z co najmniej 3 różnych dni i 2 różnych zadań; **utrwalone**, gdy po opanowaniu rozwiąże je poprawnie co najmniej 7 dni później. Wymagania łączy graf zależności (165 krawędzi, `matura/data/zaleznosci.csv`). **Krok wstecz**: po dwóch kolejnych zadaniach z wymaganiem bez kompletu punktów aplikacja proponuje dwa krótkie zadania z najsłabszego fundamentu (poniżej 70%).
+
+**Dobór zadań** losuje z wagami: częściej zadania nierozwiązane, słabe, z wątpliwością i ze **strefy najbliższego rozwoju**, czyli z szansą sukcesu około 70%. Mnożnik wagi wynosi $0{,}5+\exp\big(-((P-0{,}7)/0{,}2)^2\big)$, gdzie $P=\sigma(\hat\theta-b)$: 1,5 przy $P=0{,}7$ i 0,5 dla zadań bardzo łatwych i bardzo trudnych.
+
+**Rozpoznaj metodę**: seria 10 wyborów pierwszego kroku w parach zadań, które uczniowie mylą. Wybory widać w raporcie; nie zmieniają prognozy.
+
+## Prognoza wyniku
+
+Umiejętność ucznia $\theta$ i trudności zadań $b$ są na jednej skali logitowej (model Rascha): szansa zdobycia punktu to $\sigma(\theta-b)=\frac{1}{1+e^{-(\theta-b)}}$. Trudność wynika z łatwości CKE $\pi$: $b=\ln\frac{1-\pi}{\pi}$. Zadanie za $n$ punktów liczy się jak $n$ prób.
+
+Umiejętność zmienia się w czasie, więc $\theta$ śledzi **filtr Wienera** (rozszerzony filtr Kalmana): między zadaniami niepewność rośnie o $q\,\Delta t$, $q=0{,}0035$ logitu² na dzień, a każde zadanie przesuwa oszacowanie tym mocniej, im mniej o uczniu wiemy. Świeże wyniki ważą więcej niż dawne; wynik sprzed trzech tygodni liczy się mniej więcej w jednej trzeciej.
+
+**Prognoza** to oczekiwany odsetek punktów na majowych arkuszach referencyjnych: $E(\hat\theta)=\frac{\sum_j p_j\,\sigma(\hat\theta-b_j)}{\sum_j p_j}$. **Zakres 80%** to $E(\hat\theta\pm1{,}2816\cdot SE)$. Zakres przy regularnej pracy ma szerokość około 16 punktów procentowych i poszerza się w dniach bez zadań. Prognoza pojawia się po 3 zadaniach CKE. Uczeń rozszerzenia ma dwa osobne pomiary, PP i PR, bo łatwości PR pochodzą z mocniejszej grupy zdających.
+
+Tylko prowadzący widzi **szansę zdania**: $P\approx\Phi\big((\hat\theta-\theta_{30})/SE\big)$, gdzie $E(\theta_{30})=30\%$ na poziomie podstawowym.
+
+## Kalibracja pewności
+
+Deklaracjom odpowiadają prawdopodobieństwa $\hat p$: zgaduję 0,25, raczej tak 0,60, na pewno 0,90. Wynik próby $y$ to odsetek zdobytych punktów.
+
+| Miara | Wzór | Jak czytać |
+| --- | --- | --- |
+| krzywa kalibracji | średni wynik $\bar y$ przy każdej deklaracji | dobrze: ok. 25%, 60%, 90% |
+| miara Briera | $B=\frac1n\sum(\hat p_i-y_i)^2$ | mniej = lepiej; 0,25 to poziom deklaracji „pół na pół” |
+| indeks pewności | $O=\bar{\hat p}-\bar y$ | dodatni: nadmierna pewność, ujemny: niedoszacowanie |
+
+Uczeń dostaje komunikat o kalibracji po czterech deklaracjach tego samego rodzaju: gdy przy „na pewno” ma mniej niż 75% punktów albo przy „zgaduję” więcej niż 55%.
+
+## Sygnały w raporcie
+
+Raport ucznia zestawia 16 sygnałów z interpretacją i propozycją interwencji, m.in.: luka nieuświadomiona (utrata punktów bez zgłoszenia), pewny, a błędnie, zgadywał, a trafił (co najmniej 2 razy), niedoszacowanie siebie, szybko i błędnie (czas poniżej 25% normy), poprawnie, ale bardzo wolno (powyżej 200% normy), wystarczył kierunek, potrzebny pierwszy krok, ten sam błąd (ta sama diagnoza co najmniej 2 razy), umiał, zapomniał, rozpoznaje, ale nie konstruuje, unikanie (co najmniej 2 pominięcia albo przerwane sesje). Normy czasu: zadanie zamknięte 120 s, krótka odpowiedź 150 s, uzupełnianie 60 s plus 90 s za punkt, otwarte 240 s za punkt. Progi są robocze.
+
+## Panel
+
+Panel ma cztery grupy. **Praca z uczniami**: Pulpit (dzień, uczniowie, najbliższe spotkania, co się dzieje u uczniów), Uczniowie (lista z aktywnością i zgłoszeniami, dodawanie ucznia z poziomem i trybem kurs albo konsultacje), Spotkania (kalendarz, odpowiedzi uczniów na terminy, płatności) i **raport ucznia**: agenda zgłoszeń według priorytetu z kartą przygotowania merytorycznego, błędy bez zgłoszenia, pomiar (θ, SE, obie prognozy, szansa zdania, powtórki), kalibracja, opanowanie wymagań, próby z trybem, karta „Dane ucznia” (imię, poziom, eksport JSON, usunięcie). **Treści**: Baza zadań, Animacje, a u właściciela Ciekawostki i Korekta opowieści (znacznik „sprawdzona”, zdejmowany przez zmianę treści). **Administracja** (tylko właściciel): Konta (sposoby logowania uczniów), Nauczyciele (konta, PIN-y, limit uczniów), Statystyki zbiorcze. **Podgląd i pomoc**: Widok ucznia i podręcznik metodologiczny.
+
+Uczeń może widzieć swoje spotkania (przełącznik u ucznia): potwierdza termin, proponuje do trzech innych albo prosi o spotkanie. Płatności i notatek prowadzącego nie widzi.
+
+**Nauczyciele** mają własne PIN-y i widzą tylko swoich uczniów. Limit uczniów ustawia właściciel; serwer odmawia dodania i przeniesienia ucznia ponad limit, licząc też uczniów wyłączonych.
+
+## Dane
+
+Dane uczniów są w bazie (schemat `qmatura`). Arkusz Q Matury jest już tylko raportem. Eksport i usunięcie danych ucznia są w karcie „Dane ucznia”; dostęp do raportu, eksport i usunięcie zapisują się w dzienniku dostępu. Ankieta uczniów jest anonimowa i schowana w Ustawieniach.
