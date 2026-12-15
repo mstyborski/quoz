@@ -5,6 +5,23 @@ from playwright.sync_api import sync_playwright
 B = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8787"
 def api(p): return json.loads(urllib.request.urlopen(B + p).read())
 def pst(): return api("/exec?action=pstate&full=1")
+def zapisz(pg, sel, msg=None, zamyka=False):
+    """Kliknięcie zapisu w panelu i oczekiwanie na nowy komunikat. Stary komunikat znika przed kliknięciem, bo element
+    #toast po zgaśnięciu zostaje w stronie z tym samym tekstem i test brał go za odpowiedź na kolejny zapis."""
+    pg.evaluate("() => { var t = document.getElementById('toast'); if (t) t.textContent = '' }")
+    pg.click(sel)
+    if msg:
+        try: pg.wait_for_function("m => ((document.getElementById('toast') || {}).textContent || '').indexOf(m) >= 0", arg=msg, timeout=15000)
+        except Exception:
+            print("oczekiwany komunikat „%s”, na stronie: „%s”" % (msg, pg.evaluate("() => (document.getElementById('toast') || {}).textContent")))
+            print("pola okna:", pg.evaluate("() => [...document.querySelectorAll('.amodal input, .amodal textarea, .amodal select')].filter(e => e.id || e.checked).map(e => (e.id || e.value) + '=' + (e.type == 'radio' ? e.checked : e.value)).join(' | ')")); raise
+    if zamyka: pg.wait_for_selector(".aover", state="detached")
+def nowy_temat(pg):
+    """Otwiera okno nowego tematu i czeka, aż okno samo ustawi kursor w polu „Temat” (robi to 30 ms po otwarciu);
+    wpisywanie wcześniej bywa przejmowane i tekst opcji trafiał wtedy do pola tematu."""
+    pg.click("#pnew"); pg.wait_for_selector(".amodal")
+    pg.wait_for_function("() => document.activeElement && document.activeElement.id === 'p2'")
+
 results = []
 def check(name, cond):
     results.append((name, bool(cond))); print(("OK  " if cond else "BŁĄD") + " " + name)
@@ -21,22 +38,21 @@ with sync_playwright() as p:
     # --- panel: tematy i tryb ---
     ad = page(1280, 900); ad.goto(B + "/v2/#admin"); ad.fill("#apin", "1213"); ad.click("#ago"); ad.wait_for_selector(".atab"); ad.click(".atab[data-t=set]"); ad.wait_for_selector(".agrid")
     ad.click(".atab[data-t=p]"); ad.wait_for_selector("#pnew")
-    ad.click("#pnew"); ad.fill("#p0", "Seminarium"); ad.fill("#p2", "Jak oceniasz wystąpienie?")
+    nowy_temat(ad); ad.fill("#p0", "Seminarium"); ad.fill("#p2", "Jak oceniasz wystąpienie?")
     for j, o in zip(range(3, 6), ["Bardzo dobrze", "Dobrze", "Słabo"]): ad.fill("#p%d" % j, o)
-    ad.click("#psave"); ad.wait_for_selector("text=Temat dodany"); ad.wait_for_selector(".amodal", state="detached")
-    ad.click("#pnew"); ad.fill("#p0", "Seminarium"); ad.click('input[name=pk][value="Opinia"]', force=True); ad.fill("#p2", "Mocne strony prelegenta")
-    ad.click("#psave"); ad.wait_for_selector("text=Temat dodany"); ad.wait_for_selector(".amodal", state="detached")
+    zapisz(ad, "#psave", "Temat dodany", zamyka=True)
+    nowy_temat(ad); ad.fill("#p0", "Seminarium"); ad.click('input[name=pk][value="Opinia"]', force=True); ad.fill("#p2", "Mocne strony prelegenta")
+    zapisz(ad, "#psave", "Temat dodany", zamyka=True)
     rows = api("/__sheet?n=Ankiety")
     check("panel: dwa tematy w karcie Ankiety", len(rows) == 3 and rows[1][1] == "Głosowanie" and rows[2][1] == "Opinia" and rows[1][5] == "Słabo")
     ad.screenshot(path="/tmp/poll_admin.png", full_page=True)
-    ad.click("#pnew"); ad.fill("#p0", "Inny zestaw"); ad.fill("#p2", "Temat spoza zestawu"); ad.fill("#p3", "Tak"); ad.fill("#p4", "Nie")
-    ad.wait_for_timeout(500)   # pola opcji dorysowują się przy wpisywaniu; zbyt wczesne kliknięcie „Zapisz” bywa gubione
-    ad.click("#psave"); ad.wait_for_selector(".amodal", state="detached")
+    nowy_temat(ad); ad.fill("#p0", "Inny zestaw"); ad.fill("#p2", "Temat spoza zestawu"); ad.fill("#p3", "Tak"); ad.fill("#p4", "Nie")
+    zapisz(ad, "#psave", "Temat dodany", zamyka=True)
     ad.click(".atab[data-t=set]"); ad.locator(".afield", has=ad.locator("label", has_text="Tryb gry")).locator(".ain").select_option("Głosowanie i opinie")
     zs = ad.locator(".afield", has=ad.locator("label", has_text="Zestaw głosowań")).locator(".ain")
     check("ustawienie zestawu: lista Wszystkie + zestawy", zs.locator("option").all_inner_texts() == ["Wszystkie", "Seminarium", "Inny zestaw"])
     zs.select_option("Seminarium")
-    ad.click("#ssave"); ad.wait_for_selector("text=Ustawienia zapisane")
+    zapisz(ad, "#ssave", "Ustawienia zapisane")
     # --- ekran i telefony ---
     tv = page(1280, 760, "localStorage.setItem('pin','1213')"); tv.goto(B + "/v2/#tv"); tv.wait_for_selector("text=Dołącz do głosowania")
     check("TV: ekran startowy głosowania", True)
