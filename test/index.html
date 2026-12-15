@@ -176,7 +176,7 @@ tr.det td{background:var(--card);border-radius:0 0 12px 12px}
 </style>
 <script src="../quoz-swieta.js"></script><script src="../quoz-japonia.js"></script>
 <script src="../quoz-profil.js"></script><script src="../quoz-logo.js"></script>
-<script src="testy.js"></script>
+<script src="testy.js"></script><script src="../quoz-okno.js"></script>
 <script src="../quoz-nav.js" defer></script>
 </head>
 <body>
@@ -451,7 +451,7 @@ function hostDraw(keep){
  var y=keep?window.scrollY:0;
  var s=HS,L=s.list,run=L.filter(function(a){return a.state==="run"}).length,done=L.filter(function(a){return a.state==="done"}).length,lv=L.filter(function(a){return a.lv>0}).length;
  var h=brand("Panel prowadzącego")+'<div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start"><div><h1 class="big">'+esc(s.title)+'</h1><p class="sub">'+esc(s.sub)+(s.sub?' · ':'')+s.sum.n+' pytań, '+minTxt(s.sum.time)+', '+s.sum.max+' pkt</p></div>'+
-  '<details class="more" id="hmore"><summary class="btn sm ghost">Więcej ▾</summary><div class="mbox"><button id="htst">'+(showT?'Ukryj instrukcję testów':'Testy i nowy przedmiot')+'</button><button id="hpv">Podgląd testu na telefonie</button><button id="hprc">Włącz tryb ćwiczeń…</button><button class="dz" id="hnew">Nowy termin…</button></div></details></div>'+
+  '<details class="more" id="hmore"><summary class="btn sm ghost">Więcej ▾</summary><div class="mbox"><button id="htst">'+(showT?'Ukryj instrukcję testów':'Testy i nowy przedmiot')+'</button><button id="hpv">Podgląd testu na telefonie</button><button id="hlim">Czas na cały test…</button><button id="hprc">Włącz tryb ćwiczeń…</button><button class="dz" id="hnew">Nowy termin…</button></div></details></div>'+
   (showT?testsHelp():'')+stageHtml(s)+
   '<div class="cards"><div>Rozpoczęło<b>'+L.length+'</b></div><div>W trakcie<b>'+run+'</b></div><div>Zakończyło<b>'+done+'</b></div><div>Wyszło ze strony<b>'+lv+'</b></div></div>'+
   '<div class="toolbar"><h2 style="font-size:20px;margin-right:8px">Uczestnicy</h2>'+
@@ -472,6 +472,7 @@ function hostDraw(keep){
  $("hsp").onchange=function(){showP=this.checked;hostDraw(true)};
  $("hprc").onclick=function(){$("hmore").open=false;if(confirm("Tryb ćwiczeń: start będzie otwarty bez przerwy, a każda osoba po zakończeniu zestawu może od razu rozwiązać nowy, wylosowany od początku. Ten tryb nie nadaje się na kolokwium ani sprawdzian. Włączyć?"))hcmd("practice",{on:1})};
  $("htst").onclick=function(){showT=!showT;hostDraw(true)};
+ $("hlim").onclick=function(){$("hmore").open=false;setLimit()};
  Array.prototype.forEach.call(document.querySelectorAll("[data-f]"),function(b){b.onclick=function(){FILT=b.getAttribute("data-f");hostDraw(true)}});
  $("hq").oninput=function(){HQ=this.value;drawTable()};
 }
@@ -503,6 +504,12 @@ function full(a,k){var g=a.got[k],m=a.mx&&a.mx[k];return g!==null&&g!==undefined
 function skillStats(D){var n=HS.sum.n,o=[];for(var k=0;k<n;k++){var v=D.filter(function(a){return a.got[k]!==null&&a.got[k]!==undefined});if(!v.length)continue;
  var ok=v.filter(function(a){return full(a,k)}).length;o.push({k:k,ok:ok,n:v.length,p:ok/v.length})}return o}
 function pct(a){return a.max?Math.round(100*a.pts/a.max):0}
+// Czas na cały test (zestaw) w minutach; puste pole = suma czasów pytań z kolumny Czas. Trwające próby zachowują swój czas.
+function setLimit(){var s=HS.sum,P=!!HS.practice;
+ QOkno.wpisz({tytul:P?"Czas na zestaw":"Czas na cały test",tekst:"Podaj liczbę minut (od 1 do 600). Puste pole przywraca sumę czasów pytań: "+minTxt(s.qtime||s.time)+". Zmiana obejmuje próby rozpoczęte od tej chwili; osoby w trakcie testu zachowują swój czas.",wartosc:s.limit?String(s.limit):"",ok:"Zapisz"}).then(function(v){
+  if(v===null||v===undefined)return;v=String(v).trim();var m=v===""?0:Math.round(Number(v.replace(",",".")));
+  if(v!==""&&!(m>=1&&m<=600)){QOkno.pytaj({tytul:"Nieprawidłowa liczba minut",tekst:"Wpisz liczbę od 1 do 600 albo zostaw pole puste.",ok:"Rozumiem",bezAnuluj:true});return}
+  hcmd("limit",{min:m})})}
 function practiceStage(s){
  var cb='<div class="cbox"><span class="pp">KOD DOSTĘPU</span><div class="code" style="font-size:44px">'+(s.code?esc(s.code):'—')+'</div><div style="margin-top:4px">'+
   (s.code?'<button class="lnk" id="hcd">nowy kod</button> · <button class="lnk" id="hcx">bez kodu</button>':'<button class="lnk" id="hcd">włącz kod</button>')+'</div></div>';
@@ -514,7 +521,7 @@ function practiceDraw(keep){
  var by={},order=[];R0.forEach(function(a){if(!by[a.alb]){by[a.alb]=[];order.push(a.alb)}by[a.alb].push(a)});
  var avg=D.length?Math.round(D.reduce(function(x,a){return x+pct(a)},0)/D.length):0;
  var h=brand("Panel prowadzącego")+'<div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start"><div><h1 class="big">'+esc(s.title)+'</h1><p class="sub">'+esc(s.sub)+(s.sub?' · ':'')+s.sum.n+' zadań w zestawie, '+minTxt(s.sum.time)+', '+s.sum.max+' pkt</p></div>'+
-  '<details class="more" id="hmore"><summary class="btn sm ghost">Więcej ▾</summary><div class="mbox"><button id="htst">'+(showT?'Ukryj instrukcję testów':'Testy i nowy przedmiot')+'</button><button id="hpv">Podgląd zestawu na telefonie</button><button id="hcsv2">Pobierz CSV</button><button class="dz" id="hprc">Wyłącz tryb ćwiczeń…</button><button class="dz" id="hnew">Zacznij nowe zestawienie…</button></div></details></div>'+
+  '<details class="more" id="hmore"><summary class="btn sm ghost">Więcej ▾</summary><div class="mbox"><button id="htst">'+(showT?'Ukryj instrukcję testów':'Testy i nowy przedmiot')+'</button><button id="hpv">Podgląd zestawu na telefonie</button><button id="hlim">Czas na zestaw…</button><button id="hcsv2">Pobierz CSV</button><button class="dz" id="hprc">Wyłącz tryb ćwiczeń…</button><button class="dz" id="hnew">Zacznij nowe zestawienie…</button></div></details></div>'+
   (showT?testsHelp():'')+practiceStage(s)+
   '<div class="toolbar" style="margin-top:18px">'+[["day","Dziś"],["week","Ostatnie 7 dni"],["all","Wszystkie"]].map(function(f){return'<button class="chip'+(PRANGE===f[0]?' on':'')+'" data-rg="'+f[0]+'">'+f[1]+'</button>'}).join("")+'</div>'+
   '<div class="cards"><div>Osoby<b>'+order.length+'</b></div><div>Zestawy<b>'+R0.length+'</b></div><div>Ukończone<b>'+D.length+'</b></div><div>Średni wynik<b>'+(D.length?avg+'%':'–')+'</b></div></div>'+
@@ -531,6 +538,7 @@ function practiceDraw(keep){
  $("hpv").onclick=function(){$("hmore").open=false;preview()};$("hpv2").onclick=preview;
  $("hcsv2").onclick=function(){$("hmore").open=false;csv()};
  $("htst").onclick=function(){showT=!showT;practiceDraw(true)};
+ $("hlim").onclick=function(){$("hmore").open=false;setLimit()};
  $("hprc").onclick=function(){$("hmore").open=false;if(confirm("Wyłączyć tryb ćwiczeń? Start testu zostanie zamknięty, a wyniki dotychczasowych zestawów zostaną w panelu i w arkuszu."))hcmd("practice",{on:0})};
  $("hnew").onclick=function(){$("hmore").open=false;if(confirm("Nowe zestawienie: panel zacznie od pustej listy zestawów, a tryb ćwiczeń zostanie włączony dalej. Dotychczasowe wyniki zostają w arkuszu (karty Próby i Odpowiedzi). Kontynuować?"))hcmd("session")};
 }

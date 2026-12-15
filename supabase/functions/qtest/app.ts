@@ -14,7 +14,7 @@ const LAB = {
   from: 'Test otwarty od', to: 'Test otwarty do', code: 'Kod dostępu (puste = bez kodu)', roster: 'Lista uczestników',
   score: 'Wynik po zakończeniu', shuffle: 'Losowa kolejność odpowiedzi A–D', tol: 'Tolerancja domyślna (odpowiedzi liczbowe)',
   sess: 'Sesja (nadaje panel prowadzącego)', paper: 'Kartka z obliczeniami', end: 'Komunikat na koniec',
-  practice: 'Tryb ćwiczeń (bez prowadzącego)',
+  practice: 'Tryb ćwiczeń (bez prowadzącego)', limit: 'Czas na cały test (min; puste = suma czasów pytań)',
 };
 export const PANEL = [LAB.from, LAB.to, LAB.code, LAB.sess];   // pola, które zmienia też panel prowadzącego
 const GRACE_MS = 8000;
@@ -59,6 +59,7 @@ async function loadTest(sql: Sql, key: string): Promise<O | null> {
   const [t] = await sql`select * from qtest.testy where skrot = ${key}`;
   return t || null;
 }
+const limitOf = (v: unknown) => { const m = Math.round(num(v)); return m >= 1 && m <= 600 ? m : 0; };
 function cfgOf(t: O) {
   const c = t.cfg || {};
   const tol = num(c[LAB.tol]);
@@ -70,6 +71,8 @@ function cfgOf(t: O) {
     paper: String(c[LAB.paper] || 'Tak') !== 'Nie', endMsg: clean(c[LAB.end], 400),
     // Tryb ćwiczeń: start zawsze otwarty, a po zakończeniu próby ta sama osoba może od razu rozwiązać nowy zestaw.
     practice: /^tak/i.test(String(c[LAB.practice] ?? '').trim()),
+    // Czas na cały test w minutach; 0 = suma czasów wylosowanych pytań (kolumna Czas karty Pytania).
+    limit: limitOf(c[LAB.limit]),
   };
 }
 type C = ReturnType<typeof cfgOf>;
@@ -118,10 +121,11 @@ function skills(qs: O[]): string[] {
     return Object.keys(n).sort((a, b) => n[b] - n[a])[0] || '';
   });
 }
-function summary(qs: O[]) {
+// time: czas na cały test (ustawiony w minutach albo suma czasów pytań), qtime: zawsze suma czasów pytań.
+function summary(qs: O[], limit = 0) {
   const ps = positions(qs); let t = 0, p = 0;
   ps.forEach((vs) => { t += vs[0].time; p += vs[0].pts; });
-  return { n: ps.length, time: t, max: round2(p) };
+  return { n: ps.length, time: limit ? limit * 60 : t, qtime: t, limit, max: round2(p) };
 }
 function rng(seed: string) { let s = 0; for (let i = 0; i < seed.length; i++) s = (s * 31 + seed.charCodeAt(i)) % 4294967296; return () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; }
 function shuffled(n: number, rnd: () => number) { const a: number[] = []; for (let i = 0; i < n; i++) a.push(i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -218,6 +222,7 @@ async function start(sql: Sql, t: O, d: O, c: C, again = true): Promise<O> {
       const q = vs[Math.floor(rnd() * vs.length)]; max += q.pts; total += q.time;
       return { row: q.row, perm: q.kind === 'choice' ? (c.shuffle ? shuffled(q.o.length, rnd) : q.o.map((_: unknown, k: number) => k)) : [] };
     });
+    if (c.limit) total = c.limit * 60;
     const a: A = { id, nr, sess: c.sess, alb, name, tok, start: Date.now(), end: 0, total, pos, pts: 0, max: round2(max), lv: 0, lms: 0, state: 'run', why: '' };
     const ins = await tx`insert into qtest.proby (id, nr, test, sesja, alb, imie, tok, start, total, pos, max)
       values (${id}, ${nr}, ${t.skrot}, ${c.sess}, ${alb}, ${name}, ${tok}, ${new Date(a.start)}, ${total}, ${tx.json(pos)}, ${a.max})
@@ -283,7 +288,7 @@ async function hostState(sql: Sql, key: string) {
     });
   }
   if (list.some(expired)) list = await attempts(sql, key, c.sess);
-  return { ok: 1, title: c.title, sub: c.sub, win: win(c), code: c.code, sess: c.sess, roster: c.roster, sum: summary(qs),
+  return { ok: 1, title: c.title, sub: c.sub, win: win(c), code: c.code, sess: c.sess, roster: c.roster, sum: summary(qs, c.limit),
     practice: c.practice ? 1 : 0, skills: skills(qs),
     list: list.map((a) => ({ id: a.id, nr: a.nr, alb: a.alb, name: a.name, i: a.pos.filter(answered).length, n: a.pos.length, pts: a.pts, max: a.max, lv: a.lv || 0,
       lms: Math.round((a.lms || 0) / 1000), state: a.state, why: a.why || '', left: a.state === 'run' ? leftS(a) : 0, start: stamp(new Date(a.start)),
@@ -308,6 +313,9 @@ async function host(sql: Sql, t: O, d: O, c: C) {
     await sql`update qtest.testy set sesja = ${s}, od = null, "do" = null, zmiana = now() where skrot = ${key}`;
   } else if (cmd === 'practice') {          // tryb ćwiczeń: włączenie i wyłączenie z panelu (wartość wraca też do karty Sterowanie)
     await sql`update qtest.testy set cfg = cfg || ${sql.json({ [LAB.practice]: d.on ? 'Tak' : 'Nie' })}, zmiana = now() where skrot = ${key}`;
+  } else if (cmd === 'limit') {             // czas na cały test w minutach (0 = suma czasów pytań); trwające próby zachowują swój czas
+    const m = limitOf(d.min);
+    await sql`update qtest.testy set cfg = cfg || ${sql.json({ [LAB.limit]: m || '' })}, zmiana = now() where skrot = ${key}`;
   } else if (cmd === 'reset') {             // zezwól na ponowny start (bieżąca próba zostaje w raporcie jako anulowana)
     await sql`update qtest.proby set stan = 'void', koniec = coalesce(koniec, now()), zmiana = now()
       where test = ${key} and sesja = ${c.sess} and alb = ${akey(d.alb)} and stan <> 'void'`;
@@ -318,6 +326,7 @@ async function host(sql: Sql, t: O, d: O, c: C) {
       const q = vs[Math.floor(rnd() * vs.length)]; total += q.time;
       return { row: q.row, perm: q.kind === 'choice' ? (c.shuffle ? shuffled(q.o.length, rnd) : q.o.map((_: unknown, k: number) => k)) : [] };
     });
+    if (c.limit) total = c.limit * 60;
     const a = { id, nr: 1, sess: '', alb: '', name: '', tok: '', start: now, end: 0, total, pos, pts: 0, max: 0, lv: 0, lms: 0, state: 'run', why: '' } as A;
     return { ok: 1, preview: runOut(a, byRow(qs)) };
   } else if (cmd !== 'state' && cmd !== 'results') return { ok: 0, error: 'cmd' };   // 'results': raport pobiera arkusz
@@ -366,7 +375,7 @@ export async function publish(sql: Sql, key: string, d: O): Promise<O> {
       pin_hash = ${'pin_hash' in set ? set.pin_hash : t.pin_hash}, od = ${'od' in set ? set.od : t.od}, "do" = ${'do' in set ? set.do : t.do},
       kod = ${'kod' in set ? set.kod : t.kod}, sesja = ${'sesja' in set ? set.sesja : t.sesja}, zmiana = now() where skrot = ${key}`;
     await log(tx as unknown as Sql, M, 'arkusz', d.arch ? 'przeniesienie z arkusza' : 'publikacja z arkusza', key);
-    return { ok: 1, sum: summary(qs), rows: Array.isArray(d.qs) ? Math.max(0, d.qs.length - 1) : null, pin: !!(('pin_hash' in set ? set.pin_hash : t.pin_hash)) };
+    return { ok: 1, sum: summary(qs, limitOf(cfg[LAB.limit])), rows: Array.isArray(d.qs) ? Math.max(0, d.qs.length - 1) : null, pin: !!(('pin_hash' in set ? set.pin_hash : t.pin_hash)) };
   });
 }
 const STAN: O = { run: 'w trakcie', done: 'zakończony', void: 'anulowany' };
@@ -400,6 +409,7 @@ export async function report(sql: Sql, key: string, since = ''): Promise<O> {
   });
   const panel: O = { [LAB.from]: c.from ? stamp(c.from) : '', [LAB.to]: c.to ? stamp(c.to) : '', [LAB.code]: c.code, [LAB.sess]: c.sess };
   if (t.cfg && LAB.practice in t.cfg) panel[LAB.practice] = c.practice ? 'Tak' : 'Nie';   // zmiana z panelu wraca do Sterowania
+  if (t.cfg && LAB.limit in t.cfg) panel[LAB.limit] = c.limit || '';
   return { ok: 1, at: atS, panel, sheets: { 'Próby': P, 'Odpowiedzi': N, 'Wyniki': W } };
 }
 
@@ -427,7 +437,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
       const p = new URL(req.url).searchParams;
       if (p.get('action') !== 'config') return json({ ok: 0, error: 'action' });
       const t = await loadTest(sql, key); if (!t) return json({ ok: 0, error: 'Nie ma takiego testu.' });
-      const c = cfgOf(t), sm = summary(t.pytania || []);
+      const c = cfgOf(t), sm = summary(t.pytania || [], c.limit);
       return json({ ok: 1, title: c.title, sub: c.sub, palette: c.palette, win: win(c), needCode: !!c.code, roster: c.roster, n: sm.n, time: sm.time, max: sm.max, paper: c.paper, endMsg: c.endMsg, practice: c.practice ? 1 : 0 });
     }
     const body = await req.text();

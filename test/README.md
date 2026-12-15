@@ -7,7 +7,7 @@ Adresy: `test/` (uczestnik: numer albumu, imię i nazwisko, ewentualnie kod dost
 ## Czym różni się od trybu „Wyzwanie” w quizie
 
 - Telefon nie dostaje poprawnych odpowiedzi; punkty liczy serwer dopiero po zakończeniu testu.
-- Czas na cały test to suma kolumny Czas wylosowanych pytań, liczona przez serwer od startu (odświeżenie strony ani zamknięcie telefonu nie zatrzymuje zegara). Przy każdym pytaniu widać sugerowany czas.
+- Czas na cały test to suma kolumny Czas wylosowanych pytań albo liczba minut z ustawienia „Czas na cały test (min; puste = suma czasów pytań)” (karta Sterowanie albo panel → Więcej → „Czas na cały test…”; zmiana obejmuje próby rozpoczęte później). Serwer liczy go od startu (odświeżenie strony ani zamknięcie telefonu nie zatrzymuje zegara). Przy każdym pytaniu widać sugerowany czas.
 - Uczestnik swobodnie przechodzi między pytaniami (nawigator z numerami, „Poprzednie/Następne”) i zmienia odpowiedzi do końca czasu. Każda zmiana zapisuje się na serwerze; bez sieci czeka w przeglądarce i jest ponawiana, także po odświeżeniu strony.
 - „Zakończ test” pokazuje pytania bez odpowiedzi i prosi o potwierdzenie. Po upływie czasu test kończy się sam z zapisanymi odpowiedziami.
 - Nie ma punktów za szybkość ani informacji „dobrze/źle”; na końcu (opcjonalnie) tylko suma punktów.
