@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kartka z pisaniem – Q Matura</title>
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d2433;background:#e9edf3}
+.uklad{display:grid;grid-template-columns:minmax(320px,400px) 1fr;height:100vh}
+.panel{overflow:auto;padding:14px 16px 24px;background:#fff;border-right:1px solid #d5dbe5}
+.panel h1{font-size:19px;margin:0 0 4px}
+.opis{margin:0 0 10px;color:#4a5468;font-size:14px}
+.wiersz{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+input[type=text]{flex:1;min-width:0;padding:7px 9px;border:1px solid #c3cad6;border-radius:8px;font:inherit}
+button{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid #b9c2d1;background:#f4f6fa;color:#1d2433;cursor:pointer}
+button:hover{background:#e8edf5}
+button.gl{background:#1f4fa8;border-color:#1f4fa8;color:#fff}
+button.gl:hover{background:#183f88}
+button.rec{background:#fff;border-color:#c62828;color:#c62828}
+button.rec.trwa{background:#c62828;color:#fff}
+textarea{width:100%;height:230px;resize:vertical;padding:8px 9px;border:1px solid #c3cad6;border-radius:8px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+details{margin:6px 0 10px;font-size:13.5px;color:#3a4458}
+details summary{cursor:pointer;color:#1f4fa8}
+details code{background:#eef1f6;padding:0 4px;border-radius:4px}
+details li{margin:3px 0}
+h2{font-size:14px;margin:14px 0 6px;color:#4a5468;text-transform:uppercase;letter-spacing:.04em}
+.sufler{border:1px solid #d5dbe5;border-radius:10px;padding:10px 12px;background:#fbfcfe;font-size:17px;line-height:1.5;min-height:60px}
+.sufler .dalej{margin-top:8px;padding-top:8px;border-top:1px dashed #d5dbe5;font-size:14px;color:#5b6579}
+.sufler .pusto{color:#8a93a5;font-size:14px}
+.kroki{list-style:none;margin:0;padding:0;font-size:13.5px}
+.kroki li{padding:5px 8px;border-radius:7px;cursor:pointer;display:flex;gap:8px;align-items:baseline}
+.kroki li:hover{background:#eef2f8}
+.kroki li .nr{color:#8a93a5;min-width:22px;text-align:right}
+.kroki li.zrobiony{color:#8a93a5}
+.kroki li.nastepny{background:#e3ecfb;font-weight:600}
+.kroki li .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+label.ust{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:14px}
+label.ust span{min-width:118px}
+label.ust input[type=range]{flex:1}
+select{font:inherit;padding:4px 6px;border-radius:7px;border:1px solid #c3cad6}
+.scena{position:relative;display:flex;align-items:center;justify-content:center;padding:16px;min-width:0;min-height:0}
+canvas#kartka{max-width:100%;max-height:100%;aspect-ratio:16/9;width:100%;height:auto;background:#fdfdf8;box-shadow:0 2px 14px rgba(20,30,60,.18);border-radius:4px;touch-action:manipulation;cursor:pointer}
+.stan{position:absolute;top:22px;right:26px;font-size:13px;background:rgba(255,255,255,.92);padding:4px 10px;border-radius:14px;color:#3a4458;pointer-events:none}
+.stan:empty{display:none}
+.stan.rec{color:#c62828;font-weight:600}
+.poziom{height:6px;border-radius:3px;background:#e3e7ee;overflow:hidden;margin-top:6px}
+.poziom i{display:block;height:100%;width:0;background:#2e9d5b;transition:width .08s}
+.komunikat{margin:8px 0;padding:8px 10px;border-radius:8px;background:#fff6e0;color:#6b4a00;font-size:13.5px}
+.komunikat:empty{display:none}
+body.sama-kartka .uklad{grid-template-columns:1fr}
+body.sama-kartka .panel{display:none}
+body.sama-kartka .scena{padding:0;background:#fdfdf8}
+body.sama-kartka canvas#kartka{box-shadow:none;border-radius:0}
+#miara{position:absolute;left:-30000px;top:0;pointer-events:none}
+#miara .pk{white-space:nowrap;display:inline-block;line-height:1.2;font-family:KaTeX_Main,"Times New Roman",serif}
+#miara .pk .katex{font-size:1.08em}
+.sonda{display:inline-block;width:0;height:0;vertical-align:baseline}
+@media (max-width:900px){.uklad{grid-template-columns:1fr;height:auto}.scena{order:-1}.panel{border-right:0}}
+</style>
+</head>
+<body>
+<div class="uklad">
+  <aside class="panel">
+    <h1>Kartka z pisaniem</h1>
+    <p class="opis">Tekst z pola poniżej pojawia się na kartce w kratkę krok po kroku, a Ty opowiadasz, co się dzieje. Spacja, strzałka w prawo albo kliknięcie kartki pisze następny krok.</p>
+
+    <div class="wiersz">
+      <input type="text" id="zadId" placeholder="Numer zadania, np. PP-2025-05-15" autocomplete="off">
+      <button id="wczytaj">Wczytaj zadanie</button>
+    </div>
+    <div class="komunikat" id="komunikat"></div>
+    <textarea id="skrypt" spellcheck="false" aria-label="Treść do napisania na kartce"></textarea>
+    <details>
+      <summary>Jak zapisywać</summary>
+      <ul>
+        <li>Każdy wiersz to jedna linijka na kartce. Pusta linijka zaczyna nowy krok.</li>
+        <li>Wzory w znakach dolara: <code>$x^2-5x+6=0$</code>. Wzór w podwójnych dolarach <code>$$…$$</code> pisze się w wersji wystawionej, z dużymi ułamkami.</li>
+        <li>Wiersz zaczęty od <code>!</code> pisze się na czerwono.</li>
+        <li>Dwie spacje na początku wiersza przesuwają go o jedną kratkę w prawo.</li>
+        <li>Wiersz zaczęty od <code>%</code> to notatka do opowiadania. Widać ją tylko w ściądze, nie na kartce.</li>
+        <li>Wiersz <code>===</code> sprawia, że następny krok zaczyna się na czystej kartce.</li>
+      </ul>
+    </details>
+
+    <h2>Ściąga do opowiadania</h2>
+    <div class="sufler" id="sufler"></div>
+
+    <div class="wiersz">
+      <button class="gl" id="bDalej" title="Spacja lub strzałka w prawo">Następny krok</button>
+      <button id="bCofnij" title="Strzałka w lewo">Cofnij krok</button>
+      <button id="bPauza" title="Klawisz P">Pauza</button>
+      <button id="bOdNowa">Od początku</button>
+    </div>
+    <div class="wiersz">
+      <button class="rec" id="bNagraj">● Nagraj film z głosem</button>
+      <button id="bKartka" title="Klawisz F, wyjście klawiszem Esc">Tylko kartka</button>
+    </div>
+    <div class="poziom" id="poziom" hidden><i></i></div>
+
+    <h2>Kroki</h2>
+    <ol class="kroki" id="kroki"></ol>
+
+    <h2>Ustawienia</h2>
+    <label class="ust"><span>Tempo pisania</span><input type="range" id="tempo" min="0.4" max="3" step="0.1" value="1"><b id="tempoW">1,0×</b></label>
+    <label class="ust"><span>Wielkość pisma</span><input type="range" id="wielkosc" min="34" max="64" step="2" value="44"></label>
+    <label class="ust"><span>Kolor tuszu</span>
+      <select id="tusz">
+        <option value="#1d3f94">niebieski</option>
+        <option value="#1b1b1f">czarny</option>
+        <option value="#17663a">zielony</option>
+      </select></label>
+    <label class="ust"><span>Odstęp po kroku</span>
+      <select id="odstep"><option value="0">bez odstępu</option><option value="1" selected>1 kratka</option><option value="2">2 kratki</option></select></label>
+    <label class="ust"><span>Pióro na kartce</span><input type="checkbox" id="pioro" checked></label>
+  </aside>
+  <main class="scena">
+    <canvas id="kartka" width="1920" height="1080" aria-label="Kartka w kratkę"></canvas>
+    <div class="stan" id="stan"></div>
+  </main>
+</div>
+<div id="miara" aria-hidden="true"></div>
+
+<script src="../../vendor/katex/katex.min.js"></script>
+<script>
+'use strict';
+/* Kartka z pisaniem: tymczasowe narzędzie do nagrań lekcji.
+   Tekst i wzory (KaTeX) układa ukryty element strony, a potem każdy znak trafia na płótno.
+   Kolejność pisania kreski w znaku wyznacza szkielet znaku (ścienianie Zhanga–Suena),
+   więc znak „rośnie” wzdłuż swojego przebiegu jak przy pisaniu ręką.
+   Nagranie: obraz płótna i mikrofon przez MediaRecorder. */
+
+const W = 1920, H = 1080, G = 40;          // płótno i bok kratki w pikselach płótna
+const LEWY = 2 * G, GORA = 1;              // margines lewy i górny (w kratkach)
+const PAPIER = '#fdfdf8', KRATKA = '#cfdbe8', CZERWONY = '#c62828';
+const SKLAD = 'qm_pisz_tekst', USTAW = 'qm_pisz_ustawienia';
+
+const $ = id => document.getElementById(id);
+const plotno = $('kartka'), ctx = plotno.getContext('2d');
+const miara = $('miara');
+
+const PRZYKLAD = `% Szukamy m, dla którego ciąg (2m+11, m²+3, 5−m) jest arytmetyczny i malejący.
+% W ciągu arytmetycznym środkowy wyraz jest średnią skrajnych.
+Ciąg $(2m+11,\\ m^2+3,\\ 5-m)$ jest arytmetyczny, więc
+$2\\left(m^2+3\\right)=(2m+11)+(5-m)$
+
+% Porządkujemy: wymnażamy lewą stronę, dodajemy wyrazy po prawej.
+$2m^2+6=m+16$
+$2m^2-m-10=0$
+
+% Liczymy wyróżnik i pierwiastki.
+$\\Delta=1+80=81,\\quad \\sqrt{\\Delta}=9$
+$$m=\\frac{1-9}{4}=-2\\quad\\text{lub}\\quad m=\\frac{1+9}{4}=\\frac52$$
+
+% Sprawdzamy oba przypadki: ciąg ma być malejący.
+$m=-2$: ciąg $(7,\\ 7,\\ 7)$ jest stały.
+! Ciąg stały nie jest malejący, odrzucamy.
+$m=\\frac52$: ciąg $\\left(16;\\ 9{,}25;\\ 2{,}5\\right)$, $r=-6{,}75<0$
+
+Odp. $m=\\frac52$`;
+
+/* ---------- ustawienia ---------- */
+const ust = Object.assign({ tempo: 1, wielkosc: 44, tusz: '#1d3f94', odstep: 1, pioro: true },
+  JSON.parse(localStorage.getItem(USTAW) || '{}'));
+function zapiszUst() { localStorage.setItem(USTAW, JSON.stringify(ust)); }
+$('tempo').value = ust.tempo; $('wielkosc').value = ust.wielkosc; $('tusz').value = ust.tusz;
+$('odstep').value = ust.odstep; $('pioro').checked = ust.pioro;
+const pokazTempo = () => $('tempoW').textContent = String(ust.tempo.toFixed(1)).replace('.', ',') + '×';
+pokazTempo();
+$('tempo').oninput = e => { ust.tempo = +e.target.value; pokazTempo(); zapiszUst(); };
+$('wielkosc').onchange = e => { ust.wielkosc = +e.target.value; zapiszUst(); pamiec.clear(); przebuduj(); };
+$('tusz').onchange = e => { ust.tusz = e.target.value; zapiszUst(); pamiec.clear(); przebuduj(); };
+$('odstep').onchange = e => { ust.odstep = +e.target.value; zapiszUst(); przebuduj(); };
+$('pioro').onchange = e => { ust.pioro = e.target.checked; zapiszUst(); rysuj(); };
+
+/* ---------- skrypt ---------- */
+function parsuj(txt) {
+  const kroki = []; let k = null, nowaKartka = false;
+  const krok = () => { if (!k) { k = { linie: [], notatki: [], nowaKartka }; nowaKartka = false; kroki.push(k); } return k; };
+  for (const wiersz of txt.replace(/\r/g, '').split('\n')) {
+    const s = wiersz.replace(/\s+$/, '');
+    if (!s.trim()) { k = null; continue; }
+    if (s.trim() === '===') { k = null; nowaKartka = true; continue; }
+    if (s.trimStart().startsWith('%')) { krok().notatki.push(s.trimStart().slice(1).trim()); continue; }
+    const wc = Math.floor(s.match(/^ */)[0].length / 2);
+    let t = s.trimStart(), czerwona = false;
+    if (t.startsWith('!')) { czerwona = true; t = t.slice(1).trimStart(); }
+    krok().linie.push({ tekst: t, wciecie: wc, czerwona });
+  }
+  return kroki;
+}
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function zTeX(t, wTekscie) {
+  const re = /\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g; let m, ost = 0, out = '';
+  while ((m = re.exec(t))) {
+    out += wTekscie(t.slice(ost, m.index));
+    const tex = m[1] != null ? '\\displaystyle ' + m[1] : m[2];
+    out += katex.renderToString(tex, { throwOnError: false, output: 'html' });
+    ost = re.lastIndex;
+  }
+  return out + wTekscie(t.slice(ost));
+}
+const htmlLinii = t => zTeX(t, s => s ? '<span class="tx">' + esc(s) + '</span>' : '');
+const htmlNotatki = t => zTeX(t, esc);
+
+/* ---------- składanie linijki w znaki ---------- */
+const pamiec = new Map();               // tekst linijki -> gotowe elementy (współrzędne względem linii bazowej)
+const zaladowane = new Set();
+
+async function zlozLinie(linia) {
+  const kolor = linia.czerwona ? CZERWONY : ust.tusz;
+  const klucz = [linia.tekst, ust.wielkosc, kolor].join('\u0001');
+  if (pamiec.has(klucz)) return pamiec.get(klucz);
+  const p = zloz(linia.tekst, kolor);
+  pamiec.set(klucz, p);
+  return p;
+}
+
+async function zloz(tekst, kolor) {
+  const box = document.createElement('div');
+  box.className = 'pk';
+  box.style.color = kolor;
+  let rozm = ust.wielkosc;
+  box.style.fontSize = rozm + 'px';
+  box.innerHTML = htmlLinii(tekst);
+  miara.appendChild(box);
+  const maks = W - LEWY - 2 * G;
+  if (box.scrollWidth > maks) { rozm = Math.max(22, rozm * maks / box.scrollWidth); box.style.fontSize = rozm + 'px'; }
+
+  // fonty muszą być wczytane, zanim płótno narysuje nimi znaki
+  const fonty = new Set();
+  const teksty = [];
+  const tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+  for (let n; (n = tw.nextNode());) if (n.nodeValue.trim()) teksty.push(n);
+  for (const n of teksty) {
+    const cs = getComputedStyle(n.parentNode);
+    fonty.add(`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`);
+  }
+  await Promise.all([...fonty].filter(f => !zaladowane.has(f)).map(f => document.fonts.load(f).then(() => zaladowane.add(f)).catch(() => {})));
+  // sonda przed każdym tekstem wyznacza jego linię bazową
+  for (const n of teksty) { const s = document.createElement('span'); s.className = 'sonda'; n.parentNode.insertBefore(s, n); n._sonda = s; }
+
+  const B = box.getBoundingClientRect();
+  const sondaGl = document.createElement('span'); sondaGl.className = 'sonda'; box.appendChild(sondaGl);
+  const bazaGl = sondaGl.getBoundingClientRect().bottom - B.top;
+  const zakres = document.createRange();
+  const opisy = zbierz(box);
+
+  function zbierz(el) {
+    let wynik = [];
+    for (const ch of el.childNodes) {
+      if (ch.nodeType === 3) {
+        if (!ch.nodeValue.trim()) continue;
+        const cs = getComputedStyle(ch.parentNode);
+        const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        const baza = ch._sonda.getBoundingClientRect().bottom - B.top;
+        let off = 0;
+        for (const z of Array.from(ch.nodeValue)) {
+          const dl = z.length;
+          if (z.trim()) {
+            zakres.setStart(ch, off); zakres.setEnd(ch, off + dl);
+            const r = zakres.getBoundingClientRect();
+            wynik.push({ typ: 'znak', z, font, kolor: cs.color, x: r.left - B.left, baza, szer: r.width });
+          }
+          off += dl;
+        }
+      } else if (ch.nodeType === 1) {
+        if (ch.classList.contains('sonda') || ch.classList.contains('katex-mathml')) continue;
+        if (ch.tagName.toLowerCase() === 'svg') { wynik.push(opisSvg(ch)); continue; }
+        const cs = getComputedStyle(ch);
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        let pod = zbierz(ch);
+        const bb = parseFloat(cs.borderBottomWidth);
+        if (bb > 0 && cs.borderBottomStyle !== 'none') {
+          const r = ch.getBoundingClientRect();
+          if (r.width > 0) pod.unshift({ typ: 'kreska', ulamek: ch.classList.contains('frac-line'), kolor: cs.borderBottomColor,
+            x: r.left - B.left, y: r.bottom - bb - B.top, w: r.width, h: Math.max(1.6, bb) });
+        }
+        if (ch.classList.contains('mfrac')) pod = ulamek(pod);
+        if (ch.classList.contains('sqrt')) pod = [...pod.filter(e => e.typ === 'svg'), ...pod.filter(e => e.typ !== 'svg')];
+        wynik = wynik.concat(pod);
+      }
+    }
+    return wynik;
+  }
+  function ulamek(el) {  // najpierw licznik, potem kreska, potem mianownik
+    const kr = el.find(e => e.typ === 'kreska' && e.ulamek);
+    if (!kr) return el;
+    const sr = e => e.typ === 'znak' ? e.baza - 0.3 * parseFloat(e.font.split(' ')[2]) : e.y + e.h / 2;
+    return [...el.filter(e => e !== kr && sr(e) < kr.y), kr, ...el.filter(e => e !== kr && sr(e) >= kr.y)];
+  }
+  function opisSvg(svg) {
+    const r = svg.getBoundingClientRect();
+    let klip = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+    for (let a = svg.parentElement; a && a !== box; a = a.parentElement) {
+      if (getComputedStyle(a).overflow !== 'visible') {
+        const q = a.getBoundingClientRect();
+        klip = { left: Math.max(klip.left, q.left), top: Math.max(klip.top, q.top), right: Math.min(klip.right, q.right), bottom: Math.min(klip.bottom, q.bottom) };
+      }
+    }
+    const kopia = svg.cloneNode(true);
+    kopia.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    kopia.setAttribute('width', r.width); kopia.setAttribute('height', r.height);
+    kopia.setAttribute('fill', getComputedStyle(svg).color);
+    return { typ: 'svg', kod: new XMLSerializer().serializeToString(kopia), r: { x: r.left - B.left, y: r.top - B.top, w: r.width, h: r.height },
+      x: klip.left - B.left, y: klip.top - B.top, w: Math.max(1, klip.right - klip.left), h: Math.max(1, klip.bottom - klip.top) };
+  }
+
+  miara.removeChild(box);
+  const elementy = [];
+  for (const o of opisy) {
+    if (o.typ === 'znak') elementy.push(rasterZnak(o, bazaGl));
+    else if (o.typ === 'kreska') elementy.push(rasterKreska(o, bazaGl));
+    else elementy.push(await rasterSvg(o, bazaGl));
+  }
+  let gora = 0, dol = 0;
+  for (const e of elementy) { gora = Math.max(gora, -e.y); dol = Math.max(dol, e.y + e.h); }
+  // przerwy: dłuższa między słowami (skok w poziomie), krótka między znakami
+  for (let i = 0; i < elementy.length; i++) {
+    const a = elementy[i - 1], b = elementy[i];
+    b.przerwa = !a ? 0 : (b.x - (a.x + a.w) > 0.28 * rozm ? 170 : 45);
+  }
+  return { elementy, gora, dol };
+}
+
+function rasterZnak(o, bazaGl) {
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  g.font = o.font;
+  const m = g.measureText(o.z);
+  const L = Math.ceil(m.actualBoundingBoxLeft || 0) + 3, R = Math.ceil(m.actualBoundingBoxRight || o.szer) + 3;
+  const A = Math.ceil(m.actualBoundingBoxAscent || 0) + 3, D = Math.ceil(m.actualBoundingBoxDescent || 0) + 3;
+  c.width = Math.max(2, L + R); c.height = Math.max(2, A + D);
+  g.font = o.font; g.fillStyle = o.kolor; g.textBaseline = 'alphabetic';
+  g.fillText(o.z, L, A);
+  const el = { typ: 'znak', img: c, x: o.x - L, y: o.baza - bazaGl - A, w: c.width, h: c.height };
+  szkielet(el);
+  return el;
+}
+function rasterKreska(o, bazaGl) {
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.ceil(o.w)); c.height = Math.max(2, Math.ceil(o.h));
+  const g = c.getContext('2d'); g.fillStyle = o.kolor; g.fillRect(0, 0, c.width, c.height);
+  return { typ: 'wymaz', img: c, x: o.x, y: o.y - bazaGl, w: c.width, h: c.height, dl: c.width };
+}
+async function rasterSvg(o, bazaGl) {
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(o.kod);
+  try { await img.decode(); } catch (e) { /* pusty obraz zamiast błędu */ }
+  const c = document.createElement('canvas');
+  c.width = Math.ceil(o.w); c.height = Math.ceil(o.h);
+  try { c.getContext('2d').drawImage(img, o.r.x - o.x, o.r.y - o.y, o.r.w, o.r.h); } catch (e) {}
+  return { typ: 'wymaz', img: c, x: o.x, y: o.y - bazaGl, w: c.width, h: c.height, dl: c.width + c.height * 0.6 };
+}
+
+/* ---------- szkielet znaku: kolejność kresek ---------- */
+function szkielet(el) {
+  const w = el.w, h = el.h;
+  const dane = el.img.getContext('2d').getImageData(0, 0, w, h).data;
+  const m = new Uint8Array(w * h);
+  let pole = 0;
+  for (let i = 0; i < w * h; i++) if (dane[i * 4 + 3] > 110) { m[i] = 1; pole++; }
+  if (pole < 3) { el.typ = 'wymaz'; el.dl = Math.max(4, w); return; }
+  // ścienianie Zhanga–Suena
+  const P = (x, y) => (x < 0 || y < 0 || x >= w || y >= h) ? 0 : m[y * w + x];
+  for (let zmiana = true, krok = 0; zmiana && krok < 60; krok++) {
+    zmiana = false;
+    for (let faza = 0; faza < 2; faza++) {
+      const usun = [];
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        if (!m[y * w + x]) continue;
+        const p = [P(x, y - 1), P(x + 1, y - 1), P(x + 1, y), P(x + 1, y + 1), P(x, y + 1), P(x - 1, y + 1), P(x - 1, y), P(x - 1, y - 1)];
+        const b = p.reduce((s, v) => s + v, 0);
+        if (b < 2 || b > 6) continue;
+        let a = 0; for (let i = 0; i < 8; i++) if (!p[i] && p[(i + 1) % 8]) a++;
+        if (a !== 1) continue;
+        if (faza === 0 ? (p[0] * p[2] * p[4] || p[2] * p[4] * p[6]) : (p[0] * p[2] * p[6] || p[0] * p[4] * p[6])) continue;
+        usun.push(y * w + x);
+      }
+      for (const i of usun) m[i] = 0;
+      if (usun.length) zmiana = true;
+    }
+  }
+  // śledzenie ścieżek: od lewego końca, z zachowaniem kierunku
+  const pkt = new Set(); for (let i = 0; i < w * h; i++) if (m[i]) pkt.add(i);
+  const sas = i => { const x = i % w, y = (i / w) | 0, r = [];
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && pkt.has((y + dy) * w + x + dx) && x + dx >= 0 && x + dx < w) r.push((y + dy) * w + x + dx);
+    return r; };
+  const uzyte = new Set(), kr = (a, b) => a < b ? a * 1e7 + b : b * 1e7 + a;
+  const wolne = i => sas(i).filter(j => !uzyte.has(kr(i, j)));
+  const sciezki = [];
+  for (;;) {
+    const kand = [...pkt].filter(i => wolne(i).length);
+    if (!kand.length) break;
+    const konce = kand.filter(i => sas(i).length === 1);
+    const zbior = konce.length ? konce : kand;
+    let start = zbior[0];
+    for (const i of zbior) { const a = [i % w, (i / w) | 0], b = [start % w, (start / w) | 0]; if (a[0] + 0.5 * a[1] < b[0] + 0.5 * b[1]) start = i; }
+    const sc = [start]; let p = start, kier = null;
+    for (;;) {
+      let nast = wolne(p);
+      if (!nast.length) break;
+      if (kier) nast.sort((a, b) => ((b % w - p % w) * kier[0] + (((b / w) | 0) - ((p / w) | 0)) * kier[1]) - ((a % w - p % w) * kier[0] + (((a / w) | 0) - ((p / w) | 0)) * kier[1]));
+      const q = nast[0];
+      uzyte.add(kr(p, q));
+      kier = [q % w - p % w, ((q / w) | 0) - ((p / w) | 0)];
+      p = q; sc.push(p);
+    }
+    if (sc.length >= 2) sciezki.push(sc.map(i => [i % w + 0.5, ((i / w) | 0) + 0.5]));
+  }
+  if (!sciezki.length) { el.typ = 'wymaz'; el.dl = Math.max(4, w); return; }
+  let dl = 0;
+  for (const s of sciezki) { s.dl = [0]; for (let i = 1; i < s.length; i++) s.dl.push(s.dl[i - 1] + Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1])); dl += s.dl[s.length - 1]; }
+  const gr = pole / Math.max(1, pkt.size);
+  el.sciezki = sciezki; el.dl = Math.max(4, dl); el.pedzel = gr * 0.8 + 1.8;
+}
+
+/* ---------- rysowanie ---------- */
+const robocze = document.createElement('canvas'), rg = robocze.getContext('2d');
+let stan = { elementy: [], kursor: GORA, widokY: 0, linie: [] };  // kursor: wiersz kratki, od którego wolno pisać; linie: górne wiersze linijek
+let aktywne = null;                                    // { elementy, t0 } – krok w trakcie pisania
+let historia = [];                                     // stany przed każdym napisanym krokiem
+let nr = 0;                                            // numer następnego kroku
+let kroki = [];
+let pauza = false, czasPauzy = 0, poczPauzy = 0;
+let przewijanie = null;
+let pioroXY = null;
+
+function zegar() { return (pauza ? poczPauzy : performance.now()) - czasPauzy; }
+
+function rysujCzesc(e, u) {
+  if (u <= 0) return null;
+  if (u >= 1 || !e.sciezki && e.typ !== 'wymaz') { ctx.drawImage(e.img, e.x, e.y); return null; }
+  if (e.typ === 'wymaz') {
+    const s = Math.max(1, e.w * u);
+    ctx.drawImage(e.img, 0, 0, s, e.h, e.x, e.y, s, e.h);
+    return [e.x + s, e.y + e.h * (e.h > 20 ? 0.35 : 0.5)];
+  }
+  if (robocze.width < e.w || robocze.height < e.h) { robocze.width = Math.max(robocze.width, e.w); robocze.height = Math.max(robocze.height, e.h); }
+  rg.globalCompositeOperation = 'source-over';
+  rg.clearRect(0, 0, e.w, e.h);
+  rg.lineCap = rg.lineJoin = 'round'; rg.lineWidth = 2 * e.pedzel; rg.strokeStyle = '#000';
+  let zostalo = u * e.dl, koniec = null;
+  for (const s of e.sciezki) {
+    if (zostalo <= 0) break;
+    const calk = s.dl[s.length - 1];
+    rg.beginPath(); rg.moveTo(s[0][0], s[0][1]);
+    if (zostalo >= calk) { for (const p of s) rg.lineTo(p[0], p[1]); koniec = s[s.length - 1]; }
+    else {
+      let i = 1; while (s.dl[i] < zostalo) { rg.lineTo(s[i][0], s[i][1]); i++; }
+      const t = (zostalo - s.dl[i - 1]) / Math.max(1e-6, s.dl[i] - s.dl[i - 1]);
+      koniec = [s[i - 1][0] + (s[i][0] - s[i - 1][0]) * t, s[i - 1][1] + (s[i][1] - s[i - 1][1]) * t];
+      rg.lineTo(koniec[0], koniec[1]);
+    }
+    rg.stroke();
+    zostalo -= calk;
+  }
+  rg.globalCompositeOperation = 'source-in';
+  rg.drawImage(e.img, 0, 0);
+  rg.globalCompositeOperation = 'source-over';
+  ctx.drawImage(robocze, 0, 0, e.w, e.h, e.x, e.y, e.w, e.h);
+  return koniec ? [e.x + koniec[0], e.y + koniec[1]] : null;
+}
+
+function rysujPioro(x, y) {
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(-0.62);
+  ctx.fillStyle = 'rgba(30,40,60,.07)';
+  ctx.beginPath(); ctx.ellipse(10, 16, 8, 60, 0.15, 0, 2 * Math.PI); ctx.fill();   // cień
+  ctx.fillStyle = '#2b2f3a';
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-5, -16); ctx.lineTo(5, -16); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#d9b26a'; ctx.fillRect(-6, -22, 12, 6);
+  ctx.fillStyle = '#3b5aa8'; ctx.fillRect(-7, -112, 14, 90);
+  ctx.fillStyle = '#2a417d'; ctx.fillRect(-7, -112, 14, 10);
+  ctx.restore();
+}
+
+function rysuj() {
+  const teraz = zegar();
+  if (przewijanie) {
+    const u = Math.min(1, (performance.now() - przewijanie.t0) / przewijanie.dur);
+    const g = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    stan.widokY = przewijanie.od + (przewijanie.do - przewijanie.od) * g;
+    if (u >= 1) { const f = przewijanie.gotowe; przewijanie = null; f && f(); }
+  }
+  ctx.fillStyle = PAPIER; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = KRATKA; ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  const off = ((stan.widokY % G) + G) % G;
+  for (let y = G - off; y < H; y += G) { ctx.moveTo(0, Math.round(y) + 0.5); ctx.lineTo(W, Math.round(y) + 0.5); }
+  for (let x = 0; x < W; x += G) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); }
+  ctx.stroke();
+
+  ctx.save(); ctx.translate(0, -stan.widokY);
+  const widoczne = e => e.y + e.h >= stan.widokY - 4 && e.y <= stan.widokY + H + 4;
+  for (const e of stan.elementy) if (widoczne(e)) ctx.drawImage(e.img, e.x, e.y);
+  pioroXY = null;
+  if (aktywne) {
+    let wszystko = true;
+    for (const e of aktywne.elementy) {
+      const u = (teraz - aktywne.t0 - e.t) / e.dur;
+      if (u < 1) wszystko = false;
+      if (u > 0 && widoczne(e)) { const p = rysujCzesc(e, u); if (p && u < 1) pioroXY = p; }
+    }
+    if (!pioroXY && !wszystko) {   // pióro przechodzi do następnego znaku
+      const nast = aktywne.elementy.find(e => teraz - aktywne.t0 < e.t);
+      if (nast) pioroXY = [nast.x + (nast.sciezki ? nast.sciezki[0][0][0] : 0), nast.y + (nast.sciezki ? nast.sciezki[0][0][1] : nast.h / 2)];
+    }
+    if (wszystko) zakonczKrok();
+  }
+  ctx.restore();
+  if (ust.pioro && pioroXY && aktywne) rysujPioro(pioroXY[0], pioroXY[1] - stan.widokY);
+}
+
+let petla = 0;
+function animuj() {
+  cancelAnimationFrame(petla);
+  const ramka = () => { rysuj(); if (aktywne || przewijanie || nagrywanie) petla = requestAnimationFrame(ramka); };
+  petla = requestAnimationFrame(ramka);
+}
+
+/* ---------- kroki ---------- */
+async function przygotujKrok(k, odKursora) {
+  const wynik = []; let wiersz = odKursora;
+  for (const linia of k.linie) {
+    const z = await zlozLinie(linia);
+    const ponad = Math.max(1, Math.ceil((z.gora + 4) / G));
+    const pod = Math.max(1, Math.ceil((z.dol + 6) / G));
+    const baza = (wiersz + ponad) * G;
+    const x0 = LEWY + linia.wciecie * G;
+    wynik.push({ z, x0, baza, wiersz });
+    wiersz += ponad + pod;
+  }
+  return { linie: wynik, koniec: wiersz };
+}
+
+function rozmiesc(przyg) {
+  const el = []; let t = 0;
+  const v = 0.55 * (ust.wielkosc / 44) * ust.tempo;       // piksele na milisekundę
+  przyg.linie.forEach((l, i) => {
+    if (i) t += 380 / ust.tempo;
+    for (const e of l.z.elementy) {
+      t += e.przerwa / ust.tempo;
+      const dur = Math.max(70, e.dl / v * (e.typ === 'wymaz' ? 0.7 : 1));
+      el.push(Object.assign(Object.create(e), { x: e.x + l.x0, y: e.y + l.baza, t, dur }));
+      t += dur;
+    }
+  });
+  return el;
+}
+
+function przewinDo(cel, gotowe) {
+  cel = Math.max(0, cel);
+  if (Math.abs(cel - stan.widokY) < 1) { stan.widokY = cel; gotowe && gotowe(); return; }
+  przewijanie = { od: stan.widokY, do: cel, t0: performance.now(), dur: 650, gotowe };
+  animuj();
+}
+
+let zajety = false;
+async function nastepny() {
+  if (zajety) return;
+  if (aktywne) { dokonczTeraz(); return; }          // pierwsze naciśnięcie w trakcie pisania kończy bieżący krok
+  if (nr >= kroki.length) { komunikat('To był ostatni krok. „Od początku” albo „Cofnij krok” pozwala nagrać jeszcze raz.'); return; }
+  zajety = true;
+  try {
+    const k = kroki[nr];
+    historia.push({ elementy: stan.elementy.slice(), kursor: stan.kursor, widokY: stan.widokY, linie: stan.linie.slice() });
+    if (k.nowaKartka && stan.elementy.length) stan = { elementy: [], kursor: GORA, widokY: 0, linie: [] };
+    const przyg = await przygotujKrok(k, stan.kursor);
+    const el = rozmiesc(przyg);
+    stan.kursor = przyg.koniec + (k.linie.length ? ust.odstep : 0);
+    nr++;
+    pokazKroki();
+    if (!el.length) { rysuj(); return; }
+    const dol = przyg.koniec * G + G / 2;
+    let cel = stan.widokY;
+    if (dol > stan.widokY + H) {   // przewijamy o całe linijki, by żadna nie była ucięta u góry
+      const gory = stan.linie.concat(przyg.linie.map(l => l.wiersz)).map(w => (w - 0.5) * G).filter(y => y >= dol - H);
+      cel = gory.length ? Math.min(...gory) : dol - H;
+    }
+    stan.linie = stan.linie.concat(przyg.linie.map(l => l.wiersz));
+    const start = () => { aktywne = { elementy: el, t0: zegar() }; animuj(); };
+    if (cel !== stan.widokY) przewinDo(cel, start); else start();
+  } finally { zajety = false; }
+}
+
+function zakonczKrok() {
+  if (!aktywne) return;
+  for (const e of aktywne.elementy) stan.elementy.push(e);
+  aktywne = null;
+}
+function dokonczTeraz() { zakonczKrok(); rysuj(); }
+
+function cofnij() {
+  if (zajety || !historia.length) return;
+  aktywne = null; przewijanie = null;
+  const h = historia.pop();
+  stan = { elementy: h.elementy, kursor: h.kursor, widokY: h.widokY, linie: h.linie };
+  nr--;
+  pokazKroki(); rysuj();
+}
+
+async function idzDo(cel) {
+  if (zajety) return;
+  zajety = true;
+  try {
+    aktywne = null; przewijanie = null; historia = [];
+    stan = { elementy: [], kursor: GORA, widokY: 0, linie: [] }; nr = 0;
+    while (nr < cel) {
+      const k = kroki[nr];
+      historia.push({ elementy: stan.elementy.slice(), kursor: stan.kursor, widokY: stan.widokY, linie: stan.linie.slice() });
+      if (k.nowaKartka && stan.elementy.length) stan = { elementy: [], kursor: GORA, widokY: 0, linie: [] };
+      const przyg = await przygotujKrok(k, stan.kursor);
+      for (const e of rozmiesc(przyg)) stan.elementy.push(e);
+      stan.kursor = przyg.koniec + (k.linie.length ? ust.odstep : 0);
+      const dol = przyg.koniec * G + G / 2;
+      stan.linie = stan.linie.concat(przyg.linie.map(l => l.wiersz));
+      if (dol > stan.widokY + H) { const g = stan.linie.map(w => (w - 0.5) * G).filter(y => y >= dol - H); stan.widokY = g.length ? Math.min(...g) : dol - H; }
+      nr++;
+    }
+  } finally { zajety = false; }
+  pokazKroki(); rysuj();
+}
+
+function przelaczPauze() {
+  pauza = !pauza;
+  if (pauza) poczPauzy = performance.now(); else czasPauzy += performance.now() - poczPauzy;
+  $('bPauza').textContent = pauza ? 'Wznów' : 'Pauza';
+  pokazStan();
+  animuj();
+}
+
+/* ---------- panel ---------- */
+function pokazKroki() {
+  const ol = $('kroki'); ol.innerHTML = '';
+  kroki.forEach((k, i) => {
+    const li = document.createElement('li');
+    li.className = i < nr ? 'zrobiony' : i === nr ? 'nastepny' : '';
+    const opis = k.linie.length ? htmlNotatki(k.linie[0].tekst) : '(tylko notatka)';
+    li.innerHTML = `<span class="nr">${i + 1}.</span><span class="tx">${opis}${k.nowaKartka ? ' · nowa kartka' : ''}</span>`;
+    li.title = 'Napisz od razu wszystko przed tym krokiem';
+    li.onclick = () => idzDo(i);
+    ol.appendChild(li);
+  });
+  const sf = $('sufler');
+  const biez = kroki[nr - 1], nast = kroki[nr];
+  let h = '';
+  if (biez && biez.notatki.length) h += biez.notatki.map(n => `<div>${htmlNotatki(n)}</div>`).join('');
+  else if (biez) h += '<div class="pusto">Ten krok nie ma notatki.</div>';
+  else h += '<div class="pusto">Notatki z wierszy zaczętych od % pokażą się tutaj podczas pisania kroku.</div>';
+  if (nast) h += `<div class="dalej">Dalej (${nr + 1}/${kroki.length}): ${nast.notatki.length ? htmlNotatki(nast.notatki[0]) : (nast.linie.length ? htmlNotatki(nast.linie[0].tekst) : '')}</div>`;
+  else if (kroki.length) h += '<div class="dalej">Wszystkie kroki są już na kartce.</div>';
+  sf.innerHTML = h;
+}
+
+function komunikat(t) { $('komunikat').textContent = t || ''; if (t) setTimeout(() => { if ($('komunikat').textContent === t) $('komunikat').textContent = ''; }, 7000); }
+
+let odczekaj = 0;
+function przebuduj() {
+  kroki = parsuj($('skrypt').value);
+  idzDo(Math.min(nr, kroki.length));
+  clearTimeout(odczekaj);
+  odczekaj = setTimeout(async () => { for (const k of kroki) for (const l of k.linie) await zlozLinie(l); }, 400);  // znaki gotowe zawczasu
+}
+$('skrypt').value = localStorage.getItem(SKLAD) || PRZYKLAD;
+$('skrypt').addEventListener('input', () => {
+  localStorage.setItem(SKLAD, $('skrypt').value);
+  clearTimeout(przebuduj.t); przebuduj.t = setTimeout(przebuduj, 500);
+});
+
+/* ---------- wczytanie zadania z bazy Q Matury ---------- */
+const RELACJA = /=|<|>|\\le|\\ge|\\neq|\\Rightarrow|\\Leftrightarrow|\\in\b/;
+function zOpowiesci(z) {
+  const wiersze = [];
+  wiersze.push('% ' + z.id + '. ' + (z.tresc || '').replace(/\*\*/g, '').replace(/\s+/g, ' '));
+  let zalegle = [];
+  const fragmenty = (z.opowiesc || '').split(/\n\s*---\s*\n/);
+  for (const f of fragmenty) {
+    const linie = [];
+    const dodaj = t => { t = t.trim().replace(/[.,]$/, ''); if (t && !linie.includes('$' + t + '$')) linie.push('$' + t + '$'); };
+    for (const m of f.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g)) {
+      if (m[1] != null) {
+        const czysty = m[1].replace(/\\(begin|end)\{(aligned|align\*?|gathered|cases)\}/g, '');
+        for (const w of czysty.split(/\\\\/)) dodaj(w.replace(/&/g, ''));
+      } else if (RELACJA.test(m[2]) && m[2].length > 3) dodaj(m[2]);
+    }
+    const proza = f.replace(/\$\$([\s\S]+?)\$\$/g, ' (wzór) ');
+    const notatki = proza.replace(/\s+/g, ' ').trim().split(/(?<=[.!?]|\(wzór\))\s+(?=[A-ZŁŚŻŹĆŃÓĘĄ])/).filter(Boolean);
+    if (!linie.length) { zalegle = zalegle.concat(notatki); continue; }
+    if (wiersze.length > 1) wiersze.push('');
+    for (const n of zalegle.concat(notatki)) wiersze.push('% ' + n);
+    zalegle = [];
+    for (const l of linie) wiersze.push(l);
+  }
+  if (zalegle.length) { wiersze.push(''); for (const n of zalegle) wiersze.push('% ' + n); }
+  if (fragmenty.length < 2 && z.rozwiazanie) { wiersze.push(''); for (const s of z.rozwiazanie.split(/(?<=\.)\s+/)) wiersze.push(s); }
+  return wiersze.join('\n');
+}
+$('wczytaj').onclick = async () => {
+  const id = $('zadId').value.trim().toUpperCase();
+  if (!id) { komunikat('Wpisz numer zadania, np. PP-2025-05-15.'); return; }
+  try {
+    const kat = await (await fetch('../data/katalog.json', { cache: 'no-cache' })).json();
+    const wiersz = kat.zadania.find(r => String(r[0]).toUpperCase() === id);
+    if (!wiersz) { komunikat('Nie ma zadania o numerze ' + id + '.'); return; }
+    const ark = wiersz[kat.kol.indexOf('arkusz')];
+    const dane = await (await fetch('../data/arkusze/' + ark + '.json?v=' + (kat.pliki[ark] || '1'))).json();
+    const z = dane.tasks.find(t => t.id.toUpperCase() === id);
+    if (!z) { komunikat('Nie udało się odczytać zadania ' + id + '.'); return; }
+    if ($('skrypt').value.trim() && $('skrypt').value !== PRZYKLAD && !confirm('Zastąpić obecny tekst rozwiązaniem zadania ' + id + '?')) return;
+    $('skrypt').value = zOpowiesci(z);
+    localStorage.setItem(SKLAD, $('skrypt').value);
+    nr = 0; przebuduj();
+    komunikat('Wczytano zadanie ' + id + '. Wzory pochodzą z opowieści, a jej zdania trafiły do ściągi. Przejrzyj tekst przed nagraniem.');
+  } catch (e) { komunikat('Nie udało się wczytać zadania (' + e.message + ').'); }
+};
+
+/* ---------- nagrywanie ---------- */
+let nagrywanie = null, czasNagr = 0, licznik = 0;
+function pokazStan() {
+  const s = $('stan');
+  if (nagrywanie) {
+    const t = Math.floor((performance.now() - czasNagr) / 1000);
+    s.textContent = '● Nagrywanie ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + (pauza ? ' · pauza pisania' : '');
+    s.className = 'stan rec';
+  } else { s.textContent = pauza ? 'Pauza pisania' : ''; s.className = 'stan'; }
+}
+async function nagraj() {
+  if (nagrywanie) { nagrywanie.rec.stop(); return; }
+  if (!plotno.captureStream || !window.MediaRecorder) { komunikat('Ta przeglądarka nie nagrywa obrazu z kartki. Można użyć nagrywania ekranu w systemie.'); return; }
+  let mik;
+  try { mik = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+  catch (e) { komunikat('Brak dostępu do mikrofonu. Zezwól na niego w ustawieniach przeglądarki.'); return; }
+  const strumien = plotno.captureStream(30);
+  mik.getAudioTracks().forEach(t => strumien.addTrack(t));
+  const typy = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1.42E01E,opus', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];  // H.264 odtworzy każdy odtwarzacz
+  const typ = typy.find(t => MediaRecorder.isTypeSupported(t)) || '';
+  const rec = new MediaRecorder(strumien, typ ? { mimeType: typ, videoBitsPerSecond: 5e6 } : {});
+  const czesci = [];
+  rec.ondataavailable = e => { if (e.data && e.data.size) czesci.push(e.data); };
+  // wskaźnik głośności
+  let ac = null;
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    const an = ac.createAnalyser(); an.fftSize = 512; ac.createMediaStreamSource(mik).connect(an);
+    const buf = new Uint8Array(an.fftSize), pasek = $('poziom').firstElementChild;
+    $('poziom').hidden = false;
+    const mierz = () => { if (!nagrywanie) return; an.getByteTimeDomainData(buf); let mx = 0; for (const v of buf) mx = Math.max(mx, Math.abs(v - 128)); pasek.style.width = Math.min(100, mx / 0.9) + '%'; requestAnimationFrame(mierz); };
+    requestAnimationFrame(mierz);
+  } catch (e) {}
+  rec.onstop = () => {
+    mik.getTracks().forEach(t => t.stop());
+    if (ac) ac.close();
+    clearInterval(licznik); nagrywanie = null; $('poziom').hidden = true;
+    $('bNagraj').classList.remove('trwa'); $('bNagraj').textContent = '● Nagraj film z głosem';
+    pokazStan();
+    const rodzaj = rec.mimeType || typ || 'video/webm';
+    const plik = new Blob(czesci, { type: rodzaj });
+    const d = new Date(), dd = n => String(n).padStart(2, '0');
+    const nazwa = `kartka-${d.getFullYear()}-${dd(d.getMonth() + 1)}-${dd(d.getDate())}-${dd(d.getHours())}${dd(d.getMinutes())}.${/mp4/.test(rodzaj) ? 'mp4' : 'webm'}`;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(plik); a.download = nazwa;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    komunikat('Nagranie zapisane jako ' + nazwa + '.');
+  };
+  nagrywanie = { rec };
+  czasNagr = performance.now();
+  rec.start(1000);
+  licznik = setInterval(pokazStan, 500);
+  $('bNagraj').classList.add('trwa'); $('bNagraj').textContent = '■ Zakończ nagranie';
+  pokazStan(); animuj();
+}
+
+/* ---------- sterowanie ---------- */
+function samaKartka(wl) {
+  document.body.classList.toggle('sama-kartka', wl);
+  const sc = document.querySelector('.scena');
+  if (wl) { const f = sc.requestFullscreen || sc.webkitRequestFullscreen; if (f) try { const p = f.call(sc); p && p.catch && p.catch(() => {}); } catch (e) {} }
+  else if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+}
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('sama-kartka'); });
+document.addEventListener('webkitfullscreenchange', () => { if (!document.webkitFullscreenElement) document.body.classList.remove('sama-kartka'); });
+
+$('bDalej').onclick = nastepny;
+$('bCofnij').onclick = cofnij;
+$('bPauza').onclick = przelaczPauze;
+$('bOdNowa').onclick = () => idzDo(0);
+$('bNagraj').onclick = nagraj;
+$('bKartka').onclick = () => samaKartka(true);
+plotno.addEventListener('click', nastepny);
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.tagName === 'SELECT')) { if (e.key === 'Escape') t.blur(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === ' ' || k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown') { e.preventDefault(); nastepny(); }
+  else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || k === 'Backspace') { e.preventDefault(); cofnij(); }
+  else if (k === 'p' || k === 'P') przelaczPauze();
+  else if (k === 'f' || k === 'F') samaKartka(!document.body.classList.contains('sama-kartka'));
+  else if (k === 'Escape') samaKartka(false);
+});
+document.querySelectorAll('button').forEach(b => b.addEventListener('keydown', e => { if (e.key === ' ') e.preventDefault(); }));
+
+przebuduj();
+</script>
+</body>
+</html>

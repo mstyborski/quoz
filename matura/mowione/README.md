@@ -7,6 +7,7 @@ odgałęzienie, które pokazuje się na żądanie i znika po odtworzeniu. Wzory 
 
 - `index.html?n=<ID>` – odtwarzacz dla ucznia; `&lokalne=1` odtwarza wersję zapisaną na urządzeniu w narzędziu do nagrywania.
 - `nagraj.html?n=<ID>` – narzędzie do nagrywania (mysz, palec albo rysik i mikrofon); zapis w IndexedDB, eksport do pliku JSON.
+- `pisz.html` – kartka z pisaniem (narzędzie tymczasowe do nagrań lekcji): tekst i wzory z pola edycji pojawiają się na kartce w kratkę krok po kroku, a autor opowiada. Znaki układa KaTeX, kolejność rysowania kreski w znaku wyznacza jego szkielet. Spacja lub strzałka w prawo pisze następny krok, strzałka w lewo go cofa, P wstrzymuje pisanie, F pokazuje samą kartkę. „Nagraj film z głosem” zapisuje obraz kartki z mikrofonem do pliku MP4 lub WebM. „Wczytaj zadanie” buduje szkic z opowieści zadania: wzory trafiają na kartkę, zdania do ściągi (wiersze `%`).
 - `mowione.js`, `mowione.css` – wspólny silnik i wygląd; opis formatu `qm-mowione/1` na początku `mowione.js`.
 - `dane/<ID>.json` – opublikowane nagrania. `PP-2025-05-15.json` to na razie **nagranie zastępcze**
   (`"zastepcze": true`): pismo wygenerowane z glifów skryptem `matura/narzedzia/mowione_zastepcze.py`,
