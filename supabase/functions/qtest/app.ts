@@ -178,6 +178,7 @@ function finish(a: A, why: string, qm: Record<number, O>) {
 function finishOut(a: A, c: C) {
   const o: O = { done: 1, n: a.pos.length, answered: a.pos.filter(answered).length };
   if (c.showScore) { o.pts = a.pts; o.max = a.max; }
+  if (a.why === 'prowadzacy') o.host = 1;
   // W trybie ćwiczeń (i gdy wynik jest pokazywany) uczestnik widzi, które zadania rozwiązał dobrze: 1 komplet, 0,5 część punktów, 0 brak.
   if (c.practice) { o.practice = 1; o.nr = a.nr; if (c.showScore) o.marks = a.pos.map((p) => !p.mx ? 0 : p.got >= p.mx - 1e-9 ? 1 : p.got > 0 ? 0.5 : 0); }
   return o;
@@ -316,6 +317,14 @@ async function host(sql: Sql, t: O, d: O, c: C) {
   } else if (cmd === 'limit') {             // czas na cały test w minutach (0 = suma czasów pytań); trwające próby zachowują swój czas
     const m = limitOf(d.min);
     await sql`update qtest.testy set cfg = cfg || ${sql.json({ [LAB.limit]: m || '' })}, zmiana = now() where skrot = ${key}`;
+  } else if (cmd === 'finish') {            // zakończenie próby za uczestnika, który wyszedł bez „Zakończ test”; ocena jak po jego zakończeniu
+    const qm = byRow(t.pytania || []);
+    await sql.begin(async (tx) => {             // próba już zakończona lub anulowana zostaje bez zmian; panel pokaże jej stan
+      const [r] = await tx`select * from qtest.proby where id = ${clean(d.id, 40)} and test = ${key} and sesja = ${c.sess} for update`;
+      const a = r && toA(r); if (!a || a.state !== 'run') return;
+      finish(a, expired(a) ? 'czas' : 'prowadzacy', qm); await putA(tx as unknown as Sql, a);
+      await log(tx as unknown as Sql, M, 'panel', 'zakończenie próby przez prowadzącego', key + ': ' + a.id);
+    });
   } else if (cmd === 'reset') {             // zezwól na ponowny start (bieżąca próba zostaje w raporcie jako anulowana)
     await sql`update qtest.proby set stan = 'void', koniec = coalesce(koniec, now()), zmiana = now()
       where test = ${key} and sesja = ${c.sess} and alb = ${akey(d.alb)} and stan <> 'void'`;
@@ -379,7 +388,7 @@ export async function publish(sql: Sql, key: string, d: O): Promise<O> {
   });
 }
 const STAN: O = { run: 'w trakcie', done: 'zakończony', void: 'anulowany' };
-const WHY: O = { czas: 'koniec czasu', uczestnik: 'przez uczestnika', przerwana: 'przerwana (nowy zestaw na innym urządzeniu)' };
+const WHY: O = { czas: 'koniec czasu', uczestnik: 'przez uczestnika', prowadzacy: 'przez prowadzącego', przerwana: 'przerwana (nowy zestaw na innym urządzeniu)' };
 // Raport do arkusza: karty Próby, Odpowiedzi (archiwum + baza) i Wyniki (bieżący termin), pola panelu do karty Sterowanie.
 export async function report(sql: Sql, key: string, since = ''): Promise<O> {
   const t = await loadTest(sql, key); if (!t) return { ok: 0, error: 'Nie ma takiego testu w bazie.' };
