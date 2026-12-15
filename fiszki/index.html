@@ -79,6 +79,11 @@ td .mini i{display:block;height:100%}
 .code{font:700 24px 'Space Grotesk',Arial,sans-serif;letter-spacing:.2em;background:var(--card);border-radius:10px;padding:6px 12px}
 .btn.sm{font-size:14px;padding:9px 12px}.sel.sm{min-width:0;font-size:14px;padding:6px 8px}
 .albs{margin-top:12px}.albs summary{cursor:pointer;font-size:15px;font-weight:600}
+.gdk{margin-top:12px}.gdk>.lab2{font-size:15px;font-weight:600}.gdk .gsum{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.gsubj{background:var(--card);border-radius:12px;margin-top:8px}.gsubj>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:15px}
+.gsubj>summary::-webkit-details-marker{display:none}.gsubj>summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .2s}.gsubj[open]>summary::after{transform:rotate(180deg)}
+.gsubj>summary input{width:20px;height:20px;flex:none}.gsubj .sn{font-weight:600;min-width:0;flex:1;line-height:1.3}.gsubj .sc{font-size:13px;color:var(--muted);white-space:nowrap}
+.gsubj .parts{display:flex;flex-wrap:wrap;gap:8px;padding:2px 12px 12px}.gsubj .parts .chk{background:var(--bg)}
 .chk{display:inline-flex;gap:6px;align-items:center;font-size:15px;background:var(--card);border-radius:999px;padding:6px 12px}
 .bl{color:var(--bad);font-size:12px;font-weight:700}tr.offr td{opacity:.55}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ok);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:30;transition:opacity .3s;opacity:0;pointer-events:none;max-width:90vw}
@@ -415,18 +420,38 @@ function adminPage(){
   frame('<div id="ac"><p class="sub">Wczytywanie…</p></div>');
   api({op:"access"}).then(drawAcc);
  }
- function drawAcc(d){var el=$("ac");if(!el)return;if(!d.ok){toast(d.error||"Błąd",1);return}if(d.msg)toast(d.msg);
+// Talie grupy: przedmioty („Przedmiot / część”) jako listy rozwijane; wpis „Przedmiot / *” to cały przedmiot, także talie dodane później.
+ var accOpen={};
+ function natCmp(a,b){return String(a).localeCompare(String(b),"pl",{numeric:true,sensitivity:"base"})}
+ function deckTree(all){var S={},solo=[];all.forEach(function(k){var m=String(k).match(/^(.+?)\s+\/\s+(.+)$/);if(m&&m[2]!=="*")(S[m[1]]=S[m[1]]||[]).push({k:k,p:m[2]});else if(!m)solo.push(k)});
+  var subs=Object.keys(S).sort(natCmp).map(function(n){return{name:n,parts:S[n].sort(function(a,b){return natCmp(a.p,b.p)})}});
+  subs=subs.filter(function(x){if(x.parts.length<2){solo.push(x.parts[0].k);return false}return true});return{subs:subs,solo:solo.sort(natCmp)}}
+ function deckPick(g,gi){var T=deckTree(D_decks),sel=g.decks||[],has=function(k){if(sel.indexOf(k)>=0)return true;var m=String(k).match(/^(.+?)\s+\/\s+/);return!!m&&sel.indexOf(m[1]+" / *")>=0},whole=function(n){return has(n+" / *")},opened=function(id){return accOpen[gi+"|"+id]?" open":""};
+  var desc=[];T.subs.forEach(function(S){var w=whole(S.name),c=S.parts.filter(function(x){return w||has(x.k)}).length;if(c)desc.push(S.name+(w?" (cały przedmiot)":" ("+c+" z "+S.parts.length+")"))});
+  T.solo.forEach(function(k){if(has(k))desc.push(k)});
+  var h='<div class="gdk"><div class="lab2">Talie widoczne w grupie</div><div class="gsum">'+(desc.length?esc(desc.join(" · ")):"wszystkie talie (nic nie jest zaznaczone)")+'</div>';
+  T.subs.forEach(function(S,si){var w=whole(S.name),c=S.parts.filter(function(x){return w||has(x.k)}).length;
+   h+='<details class="gsubj" data-gsd="'+gi+'|s'+si+'"'+opened("s"+si)+'><summary><input type="checkbox" data-gsubj="'+gi+'" data-s="'+si+'" aria-label="Cały przedmiot '+esc(S.name)+'"'+(c===S.parts.length?' checked':'')+(c&&c<S.parts.length?' data-ind="1"':'')+'><span class="sn">'+esc(S.name)+'</span><span class="sc">'+(w?'cały przedmiot':c+' z '+S.parts.length)+'</span></summary><div class="parts">'+
+    S.parts.map(function(x){return'<label class="chk"><input type="checkbox" data-gpart="'+gi+'" data-s="'+si+'" value="'+esc(x.k)+'"'+(w||has(x.k)?' checked':'')+'> '+esc(x.p)+'</label>'}).join("")+'</div></details>'});
+  if(T.solo.length){var c=T.solo.filter(has).length;
+   h+='<details class="gsubj" data-gsd="'+gi+'|solo"'+(T.subs.length?opened("solo"):" open")+'><summary><span class="sn">'+(T.subs.length?'Pozostałe talie':'Talie')+'</span><span class="sc">'+c+' z '+T.solo.length+'</span></summary><div class="parts">'+
+    T.solo.map(function(k){return'<label class="chk"><input type="checkbox" data-gsolo="'+gi+'" value="'+esc(k)+'"'+(has(k)?' checked':'')+'> '+esc(k)+'</label>'}).join("")+'</div></details>'}
+  return h+'</div>'}
+ var D_decks=[];
+ function drawAcc(d){var el=$("ac");if(!el)return;if(!d.ok){toast(d.error||"Błąd",1);return}if(d.msg)toast(d.msg);D_decks=d.decks||[];
   var link=function(c){return location.href.split("#")[0].split("?")[0]+"?k="+c};
-  var h='<div class="acard"><h2>Grupy i kody zaproszenia</h2><p class="sub" style="margin-top:0">Nowe konto można założyć tylko z kodem aktywnej grupy albo, w grupie z listą numerów albumu, numerem z tej listy. Wyślij członkom grupy link zaproszenia albo pokaż kod QR; kod wpisze się sam. Grupa widzi zaznaczone talie (gdy nic nie jest zaznaczone, widzi wszystkie). Nowy kod unieważnia stary, ale nie wylogowuje osób już zarejestrowanych.</p>';
+  var h='<div class="acard"><h2>Grupy i kody zaproszenia</h2><p class="sub" style="margin-top:0">Każda grupa ma kod zaproszenia, link i kod QR (dotknięcie go powiększa). Grupa widzi zaznaczone talie; gdy nic nie jest zaznaczone, widzi wszystkie.</p>'+
+   '<details class="albs" style="margin-bottom:6px"><summary>Jak działają grupy</summary><p class="small" style="line-height:1.5">Nowe konto można założyć tylko z kodem aktywnej grupy albo, w grupie z listą numerów albumu, numerem z tej listy. Kod wpisze się sam, gdy uczestnik otworzy link lub zeskanuje kod QR. Talie jednego przedmiotu (nazwy „Przedmiot / część”) są zebrane w rozwijanej liście; pole przy nazwie przedmiotu zaznacza cały przedmiot, także talie dodane później. Nowy kod unieważnia stary, ale nie wylogowuje osób już zarejestrowanych. Usunięcie grupy nie kasuje kont: uczestnicy przechodzą do wskazanej grupy.</p></details>';
   d.groups.forEach(function(g,gi){
    h+='<div class="grp'+(g.on?'':' off')+'"><div class="row" style="justify-content:space-between"><div><b style="font-size:19px">'+esc(g.name)+'</b> <span class="small">· uczestników: '+g.users+'</span></div>'+
     '<label class="row small"><input type="checkbox" data-gon="'+gi+'"'+(g.on?' checked':'')+'> grupa aktywna</label></div>'+
     '<div class="ginv"><div class="qrbox" data-qr="'+gi+'" title="Kod QR z linkiem zaproszenia"></div><div style="flex:1;min-width:0"><div class="row"><span class="code">'+esc(g.code)+'</span><button class="btn ghost sm" data-gcopy="'+gi+'">Udostępnij link</button><button class="btn ghost sm" data-gnew="'+gi+'">Nowy kod</button></div>'+
-    '<div class="small" style="margin-top:6px;word-break:break-all">'+esc(link(g.code))+'</div>'+
-    '<div class="row" style="margin-top:10px">'+d.decks.map(function(k){return'<label class="chk"><input type="checkbox" data-gdeck="'+gi+'" value="'+esc(k)+'"'+(g.decks.indexOf(k)>=0?' checked':'')+'> '+esc(k)+'</label>'}).join("")+'</div>'+
+    '<div class="small" style="margin-top:6px;word-break:break-all">'+esc(link(g.code))+'</div></div></div>'+
+    deckPick(g,gi)+
     '<details class="albs"><summary>Lista numerów albumu: '+((g.albums||[]).length?(g.albums.length+' '+(g.albums.length===1?'numer':'numerów')):'brak (wystarczy kod)')+'</summary>'+
     '<p class="small">Wklej kolumnę „Nr albumu” z arkusza z listą studentów. Gdy lista nie jest pusta, konto w tej grupie zakłada tylko osoba z listy, a jej pseudonimem jest numer albumu (kod zaproszenia nie jest wtedy potrzebny). Osoba usunięta z listy traci dostęp.</p>'+
-    '<textarea class="in" rows="5" data-galb="'+gi+'" placeholder="np. 198928">'+esc((g.albums||[]).join("\n"))+'</textarea><div class="row" style="margin-top:8px"><button class="btn sm" data-galbs="'+gi+'">Zapisz listę</button></div></details></div></div></div>';
+    '<textarea class="in" rows="5" data-galb="'+gi+'" placeholder="np. 198928">'+esc((g.albums||[]).join("\n"))+'</textarea><div class="row" style="margin-top:8px"><button class="btn sm" data-galbs="'+gi+'">Zapisz listę</button></div></details>'+
+    '<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn ghost sm" data-gdel="'+gi+'">Usuń grupę</button></div></div>';
   });
   h+='<form class="row" id="ga" style="margin-top:14px"><input class="sel" id="gn" maxlength="40" placeholder="Nazwa nowej grupy, np. Rodzina"><button class="btn sm">Dodaj grupę</button></form></div>';
   h+='<div class="acard"><h2>Uczestnicy</h2>'+(d.users.length?'<table class="utab"><tr><th>Pseudonim</th><th>'+esc(CFG.idLabel||"Dane")+'</th><th>Grupa</th><th>Dostęp</th><th>Ostatnio</th><th></th></tr>'+d.users.map(function(u,ui){
@@ -440,7 +465,19 @@ function adminPage(){
   q("[data-gon]",function(b){b.onchange=function(){send({op:"gset",name:d.groups[+b.getAttribute("data-gon")].name,on:b.checked})}});
   q("[data-gnew]",function(b){b.onclick=function(){var g=d.groups[+b.getAttribute("data-gnew")];QOkno.pytaj({tytul:"Nowy kod dla grupy „"+g.name+"”?",tekst:"Stary kod i stary link przestaną działać. Osoby już zarejestrowane nadal się zalogują.",ok:"Nowy kod",grozne:true}).then(function(y){if(y)send({op:"gset",name:g.name,newCode:1})})}});
   q("[data-gcopy]",function(b){b.onclick=function(){QOkno.udostepnij(link(d.groups[+b.getAttribute("data-gcopy")].code),"Zaproszenie do Q Fiszek")}});
-  q("[data-gdeck]",function(b){b.onchange=function(){var gi=b.getAttribute("data-gdeck"),v=[];q('[data-gdeck="'+gi+'"]',function(x){if(x.checked)v.push(x.value)});send({op:"gset",name:d.groups[+gi].name,decks:v})}});
+  q("[data-gdel]",function(b){b.onclick=function(){var g=d.groups[+b.getAttribute("data-gdel")],inne=d.groups.filter(function(x){return x.name!==g.name}),to=inne.length?inne[0].name:"";
+   var html=g.users?'<label class="lab" for="qo-gto" style="margin-top:10px">Uczestnicy tej grupy ('+g.users+') przejdą do:</label><select class="sel" id="qo-gto" style="width:100%">'+inne.map(function(x){return'<option>'+esc(x.name)+'</option>'}).join("")+'<option value="">bez grupy, z zablokowanym dostępem</option></select>':"";
+   var p=QOkno.pytaj({tytul:"Usunąć grupę „"+g.name+"”?",tekst:"Kod zaproszenia i link przestaną działać, a lista numerów albumu zniknie."+(g.users?" Konta i postępy uczestników zostaną.":""),html:html,ok:"Usuń grupę",grozne:true});
+   var s=$("qo-gto");if(s)s.onchange=function(){to=s.value};
+   p.then(function(y){if(y)send(g.users?{op:"gdel",name:g.name,to:to,block:to?0:1}:{op:"gdel",name:g.name})})}});
+  q("[data-gsd]",function(b){b.ontoggle=function(){accOpen[b.getAttribute("data-gsd")]=b.open}});
+  q("[data-ind]",function(b){b.indeterminate=true});
+  q("[data-gsubj]",function(b){b.onclick=function(e){e.stopPropagation()};b.onchange=function(){var gi=b.getAttribute("data-gsubj");q('[data-gpart="'+gi+'"][data-s="'+b.getAttribute("data-s")+'"]',function(x){x.checked=b.checked});saveDecks(+gi)}});
+  q("[data-gpart],[data-gsolo]",function(b){b.onchange=function(){saveDecks(+(b.getAttribute("data-gpart")||b.getAttribute("data-gsolo")))}});
+  function saveDecks(gi){var T=deckTree(D_decks),v=[];
+   T.subs.forEach(function(S,si){var on=[];q('[data-gpart="'+gi+'"][data-s="'+si+'"]',function(x){if(x.checked)on.push(x.value)});if(on.length===S.parts.length)v.push(S.name+" / *");else v=v.concat(on)});
+   q('[data-gsolo="'+gi+'"]',function(x){if(x.checked)v.push(x.value)});
+   send({op:"gset",name:d.groups[gi].name,decks:v})}
   q("[data-galbs]",function(b){b.onclick=function(){var gi=b.getAttribute("data-galbs"),t=el.querySelector('[data-galb="'+gi+'"]');send({op:"gset",name:d.groups[+gi].name,albums:t.value})}});
   q("[data-ugrp]",function(b){b.onchange=function(){send({op:"uset",key:d.users[+b.getAttribute("data-ugrp")].key,group:b.value})}});
   q("[data-udel]",function(b){b.onclick=function(){var u=d.users[+b.getAttribute("data-udel")];QOkno.pytaj({tytul:"Usunąć konto „"+u.name+"”?",tekst:"Znikną konto i wszystkie postępy tej osoby. Tej operacji nie można cofnąć.",ok:"Usuń konto",grozne:true}).then(function(y){if(y)send({op:"udel",key:u.key})})}});

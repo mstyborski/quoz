@@ -71,7 +71,13 @@ function allowed(u: U, gs: G[]): string[] | null {
   if (!g) return [];
   return g.decks.length ? g.decks : null;
 }
-const canSee = (al: string[] | null, deck: string) => al === null || al.some((x) => nkey(x) === nkey(deck));
+// Wpis grupy „Przedmiot / *” obejmuje wszystkie talie „Przedmiot / …”, także dodane później.
+const subjOf = (deck: string) => { const m = String(deck).match(/^(.+?)\s+\/\s+(.+)$/); return m ? nkey(m[1]) : null; };
+const canSee = (al: string[] | null, deck: string) => al === null || al.some((x) => {
+  if (nkey(x) === nkey(deck)) return true;
+  const w = String(x).match(/^(.+?)\s+\/\s+\*$/);
+  return !!w && subjOf(deck) === nkey(w[1]);
+});
 // Numer albumu: same cyfry (spacje i inne znaki z wklejonej kolumny arkusza są pomijane).
 const album = (v: unknown) => String(v ?? '').replace(/\D/g, '').slice(0, 12);
 const albumList = (v: unknown) => [...new Set((Array.isArray(v) ? v : String(v ?? '').split(/[\n\r\t,;]+/)).map(album).filter((x) => x.length >= 3))].slice(0, 3000);
@@ -363,7 +369,7 @@ async function admin(sql: Sql, d: O, c: C) {
     for (const k of [...memo.keys()]) if (k.startsWith(String(d.key) + '|')) memo.delete(k);
     return { ...(await accessView(sql)), msg: r.msg };
   }
-  if (op === 'uset' || op === 'gadd' || op === 'gset') {
+  if (op === 'uset' || op === 'gadd' || op === 'gset' || op === 'gdel') {
     const r: O = await sql.begin(async (t) => {
       const tx = t as unknown as Sql;
       await tx`select pg_advisory_xact_lock(hashtext('qf_admin'))`;
@@ -388,6 +394,21 @@ async function admin(sql: Sql, d: O, c: C) {
       }
       const g = gs.find((x) => nkey(x.name) === nkey(d.name));
       if (!g) return { ok: 0, error: 'Nie ma takiej grupy.' };
+      if (op === 'gdel') {
+        // Uczestnicy usuwanej grupy przechodzą do innej grupy albo zostają bez grupy z zablokowanym dostępem
+        // (konto bez grupy widziałoby wszystkie talie). Konta i postępy zostają.
+        const mem = await tx`select klucz from qfiszki.uczestnicy where regexp_replace(lower(trim(grupa)), '[[:space:]]+', ' ', 'g') = ${nkey(g.name)}`;
+        const to = clean(d.to, 40);
+        const tg = to ? gs.find((x) => nkey(x.name) === nkey(to) && x.id !== g.id) : null;
+        if (to && !tg) return { ok: 0, error: 'Nie ma grupy, do której mają przejść uczestnicy.' };
+        if (mem.length && !tg && !d.block) return { ok: 0, error: 'Grupa ma uczestników: wskaż, co się z nimi stanie.' };
+        if (mem.length) {
+          if (tg) await tx`update qfiszki.uczestnicy set grupa = ${tg.name}, zmiana = now() where regexp_replace(lower(trim(grupa)), '[[:space:]]+', ' ', 'g') = ${nkey(g.name)}`;
+          else await tx`update qfiszki.uczestnicy set grupa = '', aktywny = false, zmiana = now() where regexp_replace(lower(trim(grupa)), '[[:space:]]+', ' ', 'g') = ${nkey(g.name)}`;
+        }
+        await tx`delete from qfiszki.grupy where id = ${g.id}`;
+        return { ok: 1, msg: 'Usunięto grupę ' + g.name + '.' + (mem.length ? (tg ? ' Uczestnicy (' + mem.length + ') są teraz w grupie ' + tg.name + '.' : ' Uczestnicy (' + mem.length + ') są bez grupy, z zablokowanym dostępem.') : '') };
+      }
       if (d.newCode) await tx`update qfiszki.grupy set kod = ${newCode()}, zmiana = now() where id = ${g.id}`;
       if (Object.prototype.hasOwnProperty.call(d, 'decks')) await tx`update qfiszki.grupy set talie = ${gDecks(d.decks)}, zmiana = now() where id = ${g.id}`;
       if (Object.prototype.hasOwnProperty.call(d, 'on')) await tx`update qfiszki.grupy set aktywna = ${!!d.on}, zmiana = now() where id = ${g.id}`;
