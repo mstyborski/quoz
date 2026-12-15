@@ -295,6 +295,9 @@ with sync_playwright() as p:
         pg2.click('.gsubj[data-gsd="1|solo"] .sn'); pg2.wait_for_function("document.querySelector('[data-gsolall=\"1\"]').checked")
         gs = {g['name']: g['decks'] for g in api({'type': 'admin', 'pin': '1213', 'op': 'access'})['groups']}
         ok(gs['Rodzina'][0] == 'AM3 / *' and set(gs['Rodzina'][1:]) == {'Inna', 'Inne', 'RR2', 'Żagle'}, 'Dostęp: zaznaczenie wszystkich pozostałych talii jednym polem')
+        api({'type': 'admin', 'pin': '1213', 'op': 'uset', 'key': 'ala', 'group': ''})
+        pg3.reload(); pg3.wait_for_selector('.subj .part')
+        ok(pg3.locator('.subj .part').evaluate_all('a=>a.map(e=>e.dataset.p)') == ['W8', 'W9', 'W10'], 'części przedmiotu w kolejności naturalnej (W9 przed W10)')
         pg2.fill('#gn', 'Do usunięcia'); pg2.click('#ga button'); pg2.wait_for_function("document.getElementById('ac').innerText.includes('Do usunięcia')")
         n = pg2.locator('[data-gdel]').count()
         pg2.locator('[data-gdel="%d"]' % (n - 1)).click(); pg2.wait_for_selector('.qo-box')

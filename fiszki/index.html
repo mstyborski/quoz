@@ -218,6 +218,7 @@ function home(d){
  // Talie „Przedmiot / część” (np. „Analiza matematyczna 3 / W8”) tworzą jeden blok przedmiotu z wyborem części.
  var subj={},solo=[];
  d.decks.forEach(function(k,i){var m=String(k.name).match(/^(.+?)\s+\/\s+(.+)$/);if(m){(subj[m[1]]=subj[m[1]]||{name:m[1],parts:[]}).parts.push({i:i,part:m[2],k:k})}else solo.push(i)});
+ Object.keys(subj).forEach(function(n){subj[n].parts.sort(function(a,b){return String(a.part).localeCompare(String(b.part),"pl",{numeric:true,sensitivity:"base"})})}); // W1, W2, …, W10; KP przed W
  Object.keys(subj).forEach(function(n){if(subj[n].parts.length<2){solo.push(subj[n].parts[0].i);delete subj[n]}});
  Object.keys(subj).forEach(function(n,si){h+=subjHtml(subj[n],si,nmax)});
  d.decks.forEach(function(k,i){if(solo.indexOf(i)<0)return;
