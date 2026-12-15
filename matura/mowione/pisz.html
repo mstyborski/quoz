@@ -104,7 +104,7 @@ body.sama-kartka canvas#kartka{box-shadow:none;border-radius:0}
         <ul>
           <li>Wzory w znakach dolara: <code>$x^2-5x+6=0$</code>. Wzór w podwójnych dolarach <code>$$…$$</code> pisze się w wersji wystawionej, z dużymi ułamkami.</li>
           <li>Wiersz zaczęty od <code>%</code> to tekst do czytania. Podczas nagrania widać go dużymi literami, na kartkę nie trafia.</li>
-          <li>Wiersz zaczęty od <code>!</code> pisze się na czerwono.</li>
+          <li>Wiersz zaczęty od <code>!</code> pisze się na czerwono. <code>[x]</code> stawia czerwony krzyżyk, <code>[v]</code> zielony znak ✓.</li>
           <li>Dwie spacje na początku wiersza przesuwają go o jedną kratkę w prawo.</li>
           <li>Wiersz <code>===</code> sprawia, że następny krok zaczyna się na czystej kartce.</li>
         </ul>
@@ -180,25 +180,32 @@ const $ = id => document.getElementById(id);
 const plotno = $('kartka'), ctx = plotno.getContext('2d');
 const miara = $('miara');
 
-const PRZYKLAD = `% Szukamy m, dla którego ciąg (2m+11, m²+3, 5−m) jest arytmetyczny i malejący.
-% W ciągu arytmetycznym środkowy wyraz jest średnią skrajnych.
-Ciąg $(2m+11,\\ m^2+3,\\ 5-m)$ jest arytmetyczny, więc
+const PRZYKLAD = `% Mamy znaleźć $m$, dla którego ciąg $(2m+11,\\ m^2+3,\\ 5-m)$ jest arytmetyczny i malejący.
+% W ciągu arytmetycznym środkowy wyraz jest średnią arytmetyczną wyrazów skrajnych. Ten warunek da równanie kwadratowe, a z jego rozwiązań wybierzemy to, przy którym ciąg maleje.
+Ciąg $(2m+11,\\ m^2+3,\\ 5-m)$ ma być arytmetyczny i malejący.
+
+% Zapiszmy warunek bez ułamka: podwojony środkowy wyraz jest równy sumie wyrazów skrajnych.
 $2\\left(m^2+3\\right)=(2m+11)+(5-m)$
 
-% Porządkujemy: wymnażamy lewą stronę, dodajemy wyrazy po prawej.
+% Wymnażamy lewą stronę i redukujemy wyrazy po prawej.
 $2m^2+6=m+16$
+% Przenosimy wszystko na lewą stronę i otrzymujemy równanie kwadratowe.
 $2m^2-m-10=0$
 
-% Liczymy wyróżnik i pierwiastki.
+% Obliczamy wyróżnik i jego pierwiastek.
 $\\Delta=1+80=81,\\quad \\sqrt{\\Delta}=9$
+% Równanie ma dwa rozwiązania.
 $$m=\\frac{1-9}{4}=-2\\quad\\text{lub}\\quad m=\\frac{1+9}{4}=\\frac52$$
 
-% Sprawdzamy oba przypadki: ciąg ma być malejący.
-$m=-2$: ciąg $(7,\\ 7,\\ 7)$ jest stały.
-! Ciąg stały nie jest malejący, odrzucamy.
-$m=\\frac52$: ciąg $\\left(16;\\ 9{,}25;\\ 2{,}5\\right)$, $r=-6{,}75<0$
+% Ciąg ma być także malejący, więc sprawdzamy oba przypadki.
+% Dla $m=-2$ wszystkie trzy wyrazy są równe $7$. Ciąg jest arytmetyczny, ale stały, więc nie maleje. Ten przypadek odrzucamy.
+$m=-2$:  $(7,\\ 7,\\ 7)$ – ciąg stały [x]
 
-Odp. $m=\\frac52$`;
+% Dla $m=\\frac52$ wyrazy to $16$, $9{,}25$ i $2{,}5$. Różnica ciągu jest ujemna, więc ciąg maleje.
+$$m=\\frac52:\\ \\ \\left(16;\\ 9{,}25;\\ 2{,}5\\right),\\ \\ r=-6{,}75<0$$ [v]
+
+% Szukana wartość to $m=\\frac52$. Sam warunek arytmetyczności nie wystarcza, bo trzeba jeszcze odrzucić przypadek $m=-2$.
+Odp. $m=\\dfrac52$`;
 
 /* ---------- ustawienia ---------- */
 const ust = Object.assign({ tempo: 1, wielkosc: 44, tusz: '#1d3f94', odstep: 1, pioro: true },
@@ -242,8 +249,10 @@ function zTeX(t, wTekscie) {
   }
   return out + wTekscie(t.slice(ost));
 }
-const htmlLinii = t => zTeX(t, s => s ? '<span class="tx">' + esc(s) + '</span>' : '');
-const htmlNotatki = t => zTeX(t, esc);
+const ZNAKI = { '[x]': '$\\textcolor{#c62828}{\\large\\boldsymbol{\\times}}$', '[v]': '$\\textcolor{#2e7d32}{\\large\\boldsymbol{\\checkmark}}$' };
+const znaki = t => t.replace(/\[(x|v)\]/gi, m => ZNAKI[m.toLowerCase()]);
+const htmlLinii = t => zTeX(znaki(t), s => s ? '<span class="tx">' + esc(s) + '</span>' : '');
+const htmlNotatki = t => zTeX(znaki(t), esc);
 
 /* ---------- składanie linijki w znaki ---------- */
 const pamiec = new Map();               // tekst linijki -> gotowe elementy (współrzędne względem linii bazowej)
@@ -725,10 +734,10 @@ function zOpowiesci(z) {
       if (m[1] != null) {
         const czysty = m[1].replace(/\\(begin|end)\{(aligned|align\*?|gathered|cases)\}/g, '');
         for (const w of czysty.split(/\\\\/)) dodaj(w.replace(/&/g, ''));
-      } else if (RELACJA.test(m[2]) && m[2].length > 3) dodaj(m[2]);
+      } else if ((RELACJA.test(m[2]) || /^\s*(\\left)?\(.*[,;]/.test(m[2])) && m[2].length > 3) dodaj(m[2]);   // równości, nierówności i ciągi w nawiasach
     }
-    const proza = f.replace(/\$\$([\s\S]+?)\$\$/g, ' (wzór) ');
-    const notatki = proza.replace(/\s+/g, ' ').trim().split(/(?<=[.!?]|\(wzór\))\s+(?=[A-ZŁŚŻŹĆŃÓĘĄ])/).filter(Boolean);
+    const proza = f.replace(/\$\$([\s\S]+?)\$\$/g, (m, a) => ' $' + a.replace(/\\(begin|end)\{[a-z*]+\}|&|\\\\/g, ' ').trim() + '$ ');
+    const notatki = proza.replace(/\s+/g, ' ').trim().split(/(?<=[.!?]\$?)\s+(?=[A-ZŁŚŻŹĆŃÓĘĄ])/).filter(Boolean);
     if (!linie.length) { zalegle = zalegle.concat(notatki); continue; }
     if (wiersze.length > 1) wiersze.push('');
     for (const n of zalegle.concat(notatki)) wiersze.push('% ' + n);
