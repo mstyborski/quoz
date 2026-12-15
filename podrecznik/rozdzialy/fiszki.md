@@ -27,7 +27,7 @@ System Leitnera z pięcioma pudełkami. Odstępy pudełek 1–5 ustawia Sterowan
 | Nie wiem | 1 | po odstępie pudełka 1 |
 | Zgaduję, a potem Wiem | jak „Prawie” | jutro |
 
-W „Całej talii” i w przeplatanych kartach spoza powtórki plan zmienia tylko „Nie wiem”, żeby nauka tuż po powtórce nie zawyżała opanowania. Karta jest **opanowana** w pudełku 4 lub 5.
+W „Całej talii”, w „Powtórz te karty teraz” na koniec sesji, a także w kartach spoza powtórki w serii przeplatanej i w kartach pojęć pokazanych po błędzie plan zmienia tylko „Nie wiem”, żeby nauka tuż po powtórce nie zawyżała opanowania. Karta jest **opanowana** w pudełku 4 lub 5.
 
 **Terminy kolokwiów** (panel → Dostęp): nazwa, dzień i zakres (talie albo cały przedmiot). Karta z zakresu, której powtórka wypadałaby po kolokwium, a nie była powtarzana w ostatnich dniach, wraca w jednym z trzech dni przed kolokwium; karty rozkładają się na te trzy dni. Zmienia się tylko termin pokazywany uczestnikowi, nie zapis w bazie. Uczestnik widzi termin przy talii, np. „Kolokwium 2 · 20.01, za 5 dni”.
 
@@ -35,7 +35,7 @@ W „Całej talii” i w przeplatanych kartach spoza powtórki plan zmienia tylk
 
 Kartę pisze się w karcie Karty arkusza albo w panelu (zakładka Talie). Trzy dodatkowe znaczniki służą kartom z rachunkami:
 
-**Kroki rozwiązania**: wiersz `---` na tyle karty dzieli rozwiązanie na kroki (pierwszy fragment to odpowiedź). Po ocenie innej niż „Wiem” karta z co najmniej dwoma krokami wraca jako **przykład z luką**: najpierw z zasłoniętym ostatnim krokiem, potem z dwoma, potem w całości.
+**Kroki rozwiązania**: wiersz `---` na tyle karty dzieli rozwiązanie na kroki (pierwszy fragment to odpowiedź). Po ocenie innej niż „Wiem” karta z co najmniej dwoma krokami wraca jako **przykład z luką**: najpierw z zasłoniętym ostatnim krokiem, potem z dwoma, potem w całości. Postęp w luce zapisuje się na urządzeniu, więc po zmianie telefonu karta wraca w całości.
 
 **Warianty liczbowe**: wiersz `===` dzieli przód i tył na tyle samo wariantów. Sesja bierze inny wariant niż ostatnio, a postęp jest wspólny dla karty, więc uczestnik ćwiczy metodę i nie może po prostu zapamiętać wyniku.
 
@@ -47,7 +47,7 @@ Wzory w LaTeX-u działają na obu stronach karty i w podpowiedzi.
 
 `fiszki/#admin` (PIN) ma zakładki:
 
-**Postępy**: osoby (widziane i opanowane karty, odpowiedzi, trafne odpowiedzi, ostatnia nauka, pudełka), **Najtrudniejsze karty** i **Pewność a wynik** w talii. **Aktywność**: wejścia każdej osoby (dziś, 7 i 30 dni, od początku), dni z wejściem, ostatnie wejście, wykres 30 dni, filtr grupy, numery z listy bez konta, sposób nauki i CSV. **Talie**: dodawanie, edycja, włączanie i usuwanie kart, zmiana nazwy talii. **Import z quizu**: pytania z kategorii quizu jako karty (pytanie na przód, poprawna odpowiedź i wyjaśnienie na tył; powtórzenia są pomijane). **Dostęp**: grupy z kodami, linkami i kodami QR zaproszeń, talie grupy, listy numerów albumu, terminy kolokwiów, uczestnicy (wyłączenie, usunięcie). Nowy kod unieważnia stary bez wylogowania zarejestrowanych. Usunięcie grupy przenosi uczestników do wskazanej grupy albo zostawia ich bez grupy z zablokowanym dostępem; konta i postępy zostają.
+**Postępy**: osoby (widziane i opanowane karty, do powtórki, trafne odpowiedzi, „Na pewno” potwierdzone, ostatnia nauka, pudełka), **Najtrudniejsze karty** i **Pewność a wynik** w talii. **Aktywność**: wejścia każdej osoby (dziś, 7 i 30 dni, od początku), dni z wejściem, ostatnie wejście, wykres 30 dni, filtr grupy, numery z listy bez konta, sposób nauki i CSV. **Talie**: dodawanie, edycja, włączanie i usuwanie kart, zmiana nazwy talii. **Import z quizu**: pytania z kategorii quizu jako karty (pytanie na przód, poprawna odpowiedź i wyjaśnienie na tył; powtórzenia są pomijane). **Dostęp**: grupy z kodami, linkami i kodami QR zaproszeń, talie grupy, listy numerów albumu, terminy kolokwiów, uczestnicy (wyłączenie, usunięcie). Nowy kod unieważnia stary bez wylogowania zarejestrowanych. Usunięcie grupy przenosi uczestników do wskazanej grupy albo zostawia ich bez grupy z zablokowanym dostępem; konta i postępy zostają.
 
 ## Metryki
 
@@ -58,10 +58,10 @@ Wzory w LaTeX-u działają na obu stronach karty i w podpowiedzi.
 | błędy karty | odsetek odpowiedzi „Nie wiem” na kartę |
 | w pudełku 1 | ile osób ma kartę w pudełku 1 / ile osób ją widziało |
 | średnie pudełko | średnia z pudełek osób, które widziały kartę |
-| pewność a wynik | tabela: deklaracja pewności × ocena (ostatnie 30 dni); „Wiem na pewno” potwierdzone = ocena „Wiem” |
+| pewność a wynik | tabela: deklaracja pewności × ocena; u uczestnika z ostatnich 30 dni, w panelu od początku dziennika (15.12.2026); „Wiem na pewno” potwierdzone = ocena „Wiem” |
 | karty z pewnością bez pokrycia | „Wiem na pewno”, a potem „Prawie” lub „Nie wiem” |
 | wejście | logowanie po co najmniej 30 minutach bez aktywności |
-| z zapisaną odpowiedzią | trafność odpowiedzi z wpisem i bez wpisu (Aktywność, CSV) |
+| z zapisaną odpowiedzią | liczba odpowiedzi z wpisem w aplikacji i odsetek ocen „Wiem” wśród nich, obok tego samego dla odpowiedzi bez wpisu (Aktywność, CSV); wpisu na kartce aplikacja nie widzi |
 
 Najtrudniejsze karty są uporządkowane według odsetka błędów, a przy remisie według liczby osób w pudełku 1. Dziennik odpowiedzi zapisuje pierwszą ocenę karty w sesji z pewnością, trybem nauki (powtórka, cała talia, przeplatane, ponowna powtórka, karta pojęcia), znacznikiem wpisu, luką i wariantem.
 
