@@ -131,6 +131,7 @@ tr.row{cursor:pointer}@media(hover:hover){tr.row:hover td{background:rgba(255,25
 tr.det td{background:var(--card);border-radius:0 0 12px 12px}
 .det .dl{display:flex;flex-wrap:wrap;gap:6px 26px;color:var(--muted);font-size:14px}.det .dl b{color:var(--text)}
 .danger{background:none;border:2px solid var(--bad);color:var(--bad);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;margin-top:10px}
+.endb{background:none;border:2px solid var(--accent);color:var(--accent);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;margin:10px 10px 0 0}
 .why{font-size:12px;color:var(--muted)}
 .ana{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
 .ana div{background:var(--card);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted)}.ana b{color:var(--text);font-size:16px;font-family:'Space Grotesk',Arial,sans-serif}
@@ -376,7 +377,7 @@ function finish(f){
  leaveWatch(false);clearInterval(tmr);forget();
  if(f.practice||(CFG&&CFG.practice)){practiceEnd(f);return}
  show(brand(CFG&&CFG.sub)+'<h1 class="big">Test zakończony</h1>'+(f.pts!==undefined?'<div class="facts" style="grid-template-columns:1fr"><div><b>'+String(f.pts).replace(".",",")+' / '+String(f.max).replace(".",",")+'</b>punktów</div></div>':'')+
-  '<div class="msg">Zapisano odpowiedzi na '+f.answered+' z '+f.n+' pytań.'+(CFG&&CFG.paper===false?'':' Oddaj podpisaną kartkę z obliczeniami.')+' '+esc((CFG&&CFG.endMsg)||"Poprawne odpowiedzi omówimy po zakończeniu testu przez wszystkich.")+'</div>');
+  '<div class="msg">'+(f.host?'Test zakończono w panelu prowadzącego. ':'')+'Zapisano odpowiedzi na '+f.answered+' z '+f.n+' pytań.'+(CFG&&CFG.paper===false?'':' Oddaj podpisaną kartkę z obliczeniami.')+' '+esc((CFG&&CFG.endMsg)||"Poprawne odpowiedzi omówimy po zakończeniu testu przez wszystkich.")+'</div>');
 }
 
 // Koniec zestawu w trybie ćwiczeń: wynik, które zadania wyszły, i od razu nowy zestaw z tym samym imieniem.
@@ -476,7 +477,7 @@ function hostDraw(keep){
  Array.prototype.forEach.call(document.querySelectorAll("[data-f]"),function(b){b.onclick=function(){FILT=b.getAttribute("data-f");hostDraw(true)}});
  $("hq").oninput=function(){HQ=this.value;drawTable()};
 }
-function stTxt(a){return a.state==="done"?'<span class="ok">zakończony</span>'+(a.why==="czas"?'<div class="why">czas minął</div>':''):({run:'w trakcie','void':'anulowany'}[a.state]||esc(a.state))}
+function stTxt(a){return a.state==="done"?'<span class="ok">zakończony</span>'+(a.why==="czas"?'<div class="why">czas minął</div>':a.why==="prowadzacy"?'<div class="why">w panelu prowadzącego</div>':''):({run:'w trakcie','void':'anulowany'}[a.state]||esc(a.state))}
 function drawTable(){
  if(HS.practice)return;   // tryb ćwiczeń ma własny widok (practiceDraw)
  var L=HS.list,q=HQ.trim().toLowerCase(),cols=showP?7:6;
@@ -488,11 +489,13 @@ function drawTable(){
    '<td class="n c-lv"><span class="lv'+(a.lv?' y':'')+'" title="Wyjścia ze strony">'+a.lv+'</span></td><td class="c-st">'+stTxt(a)+'</td><td class="pp">'+(o?'▴':'▾')+'</td></tr>'+
    (o?'<tr class="det"><td colspan="'+cols+'"><div class="dl"><span>Start: <b>'+hm(a.start)+'</b></span><span>Wyjścia ze strony: <b>'+a.lv+'</b>'+(a.lms?' (łącznie '+a.lms+' s)':'')+'</span><span>Odpowiedzi: <b>'+a.i+' z '+a.n+'</b></span>'+(a.state==="run"?'<span>Zostało: <b>'+mmss(a.left)+'</b></span>':'')+'</div>'+
     (showP&&a.state==="done"?'<div class="pp" style="margin-top:6px">Punkty za pozycje: '+a.got.map(function(g,k){return(k+1)+': '+(g===null?'–':pnum(g))}).join(' · ')+'</div>':'')+
+    (a.state==="run"?'<button class="endb" data-e="'+esc(a.id)+'" data-n="'+esc(a.name)+'" data-i="'+a.i+' z '+a.n+'">Zakończ test za uczestnika</button><div class="why">Gdy uczestnik wyszedł, nie kończąc testu w telefonie.</div>':'')+
     (a.state!=="void"?'<button class="danger" data-r="'+esc(a.alb)+'" data-n="'+esc(a.name)+'">Zezwól na ponowny start</button><div class="why">Na wypadek awarii telefonu: bieżąca próba zostanie anulowana, a uczestnik zacznie od nowa.</div>':'')+'</td></tr>':'')}).join("")
   :'<tr><td colspan="'+cols+'" class="pp" style="padding:18px 8px">'+(L.length?'Nikt nie pasuje do wybranego filtra.':'Nikt jeszcze nie rozpoczął testu.')+'</td></tr>')+'</tbody></table>';
  $("ptab").innerHTML=h;
  Array.prototype.forEach.call(document.querySelectorAll("[data-o]"),function(r){function t(){var k=r.getAttribute("data-o");if(OPEN[k])delete OPEN[k];else OPEN[k]=1;drawTable()}r.onclick=t;r.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}}});
  Array.prototype.forEach.call(document.querySelectorAll("[data-r]"),function(b){b.onclick=function(e){e.stopPropagation();if(confirm("Zezwolić na ponowny start dla: "+b.getAttribute("data-n")+"? Bieżąca próba zostanie anulowana (zostaje w arkuszu), a uczestnik zacznie test od początku z nowym losowaniem."))hcmd("reset",{alb:b.getAttribute("data-r")})}});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-e]"),function(b){b.onclick=function(e){e.stopPropagation();if(confirm("Zakończyć test za: "+b.getAttribute("data-n")+"? Zapisane odpowiedzi ("+b.getAttribute("data-i")+") zostaną ocenione tak samo jak po zakończeniu testu w telefonie. Potem nie da się ich już zmienić."))hcmd("finish",{id:b.getAttribute("data-e")})}});
 }
 /* ----- Tryb ćwiczeń: kolejne zestawy bez prowadzącego; zestawienie osób, prób i umiejętności ----- */
 var PRANGE=ls("prange")||"day";
