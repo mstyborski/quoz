@@ -92,6 +92,26 @@ if QQ:
     ok(api({'type': 'admin', 'pin': '1213', 'op': 'udel', 'key': 'zenon'})['ok'] == 0, 'ponowne usunięcie: komunikat o braku uczestnika')
     rz = api({'type': 'login', 'create': 1, 'name': 'Zenon', 'pin': '6666', 'code': newc})
     ok(rz['ok'] and rz['decks'][0]['boxes'][1] == 0, 'konto założone od nowa bez dawnych postępów')
+# grupa z listą numerów albumu (studenci przedmiotu): konto bez kodu, pseudonim = numer albumu z listy
+if QQ:
+    G = api({'type': 'admin', 'pin': '1213', 'op': 'gset', 'name': 'Rocznik 2026', 'albums': '100101\n 100 102 \n100103;abc', 'decks': ['RR2']})
+    g26 = [g for g in G['groups'] if g['name'] == 'Rocznik 2026'][0]
+    ok(G['ok'] and g26['albums'] == ['100101', '100102', '100103'] and '3 numerów' in G['msg'], 'panel: lista numerów albumu wklejona z kolumny arkusza')
+    r = api({'type': 'login', 'create': 1, 'name': '100 102', 'pin': '2468'})
+    ok(r['ok'] and r['name'] == '100102' and [d['name'] for d in r['decks']] == ['RR2'], 'student z listy zakłada konto numerem albumu bez kodu')
+    ok(api({'type': 'login', 'name': '100102', 'pin': '2468'})['ok'] == 1, 'student z listy loguje się numerem albumu i PIN-em')
+    r = api({'type': 'login', 'create': 1, 'name': '999999', 'pin': '2468'})
+    ok(r['ok'] == 0 and 'liście' in r['error'], 'numer spoza listy odrzucony')
+    r = api({'type': 'login', 'create': 1, 'name': '999999', 'pin': '2468', 'code': g26['code']})
+    ok(r['ok'] == 0 and 'liście' in r['error'], 'kod grupy z listą nie wpuszcza numeru spoza listy')
+    ok(api({'type': 'login', 'create': 1, 'name': 'Kasia', 'pin': '2468', 'code': g26['code']})['ok'] == 0, 'w grupie z listą pseudonim musi być numerem albumu')
+    r = api({'type': 'login', 'create': 1, 'name': '100103', 'pin': '1357', 'code': g26['code']})
+    ok(r['ok'] == 1, 'student z listy może też użyć linku z kodem')
+    U = api({'type': 'admin', 'pin': '1213', 'op': 'access'})['users']
+    ok([u['uid'] for u in U if u['name'] == '100102'] == ['100102'], 'numer albumu w danych uczestnika')
+    api({'type': 'admin', 'pin': '1213', 'op': 'gset', 'name': 'Rocznik 2026', 'albums': '100101\n100103'})
+    ok(api({'type': 'login', 'name': '100102', 'pin': '2468'})['ok'] == 0, 'osoba usunięta z listy traci dostęp')
+    ok(api({'type': 'login', 'create': 1, 'name': 'Ewa', 'pin': '1111'}).get('needCode') == 1, 'pseudonim bez kodu i spoza list: prośba o kod')
 cats = api({'type': 'admin', 'pin': '1213', 'op': 'quizcats'})['cats']
 ok([c['name'] for c in cats] == ['Żeglarstwo', 'Inne'], 'kategorie z quizu')
 im = api({'type': 'admin', 'pin': '1213', 'op': 'import', 'cat': 'Żeglarstwo', 'deck': 'Żagle'})

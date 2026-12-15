@@ -78,6 +78,7 @@ td .mini i{display:block;height:100%}
 .grp{background:var(--bg);border-radius:14px;padding:14px 16px;margin-top:12px}.grp.off{opacity:.6}
 .code{font:700 24px 'Space Grotesk',Arial,sans-serif;letter-spacing:.2em;background:var(--card);border-radius:10px;padding:6px 12px}
 .btn.sm{font-size:14px;padding:9px 12px}.sel.sm{min-width:0;font-size:14px;padding:6px 8px}
+.albs{margin-top:12px}.albs summary{cursor:pointer;font-size:15px;font-weight:600}
 .chk{display:inline-flex;gap:6px;align-items:center;font-size:15px;background:var(--card);border-radius:999px;padding:6px 12px}
 .bl{color:var(--bad);font-size:12px;font-weight:700}tr.offr td{opacity:.55}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ok);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:30;transition:opacity .3s;opacity:0;pointer-events:none;max-width:90vw}
@@ -173,14 +174,17 @@ function loginPage(info,mode){
  var isNew=mode==="new";
  show(brand()+'<h1 class="big">Nauka z fiszek</h1>'+
  '<div class="ltabs" role="tablist"><button type="button" role="tab" data-lm="in" aria-selected="'+!isNew+'" class="'+(isNew?'':'on')+'">Mam konto</button><button type="button" role="tab" data-lm="new" aria-selected="'+isNew+'" class="'+(isNew?'on':'')+'">Pierwsze wejście</button></div>'+
- '<p class="sub">'+(isNew?'Wybierz pseudonim i PIN (od 4 do 8 cyfr). Kod zaproszenia przekazuje prowadzący. Pseudonim i PIN pozwolą wrócić do postępów na każdym urządzeniu.':'Wpisz pseudonim i PIN ustawione przy pierwszym wejściu.')+'</p>'+
- '<form id="lf" style="margin-top:12px"><label class="lab" for="nm">Pseudonim</label><input class="in" id="nm" maxlength="24" autocomplete="nickname" value="'+esc(isNew?"":ls("last"))+'">'+
+ '<p class="sub">'+(isNew?'Wybierz pseudonim i PIN (od 4 do 8 cyfr). Studenci wpisują jako pseudonim swój numer albumu. Pseudonim i PIN pozwolą wrócić do postępów na każdym urządzeniu.':'Wpisz pseudonim (studenci: numer albumu) i PIN ustawione przy pierwszym wejściu.')+'</p>'+
+ '<form id="lf" style="margin-top:12px"><label class="lab" for="nm">Pseudonim lub numer albumu</label><input class="in" id="nm" maxlength="24" autocomplete="username" autocapitalize="off" value="'+esc(isNew?"":ls("last"))+'">'+
  '<label class="lab" for="pn">PIN</label><input class="in" id="pn" inputmode="numeric" pattern="[0-9]*" maxlength="8" type="password" autocomplete="'+(isNew?'new-password':'current-password')+'">'+
  (isNew?'<label class="lab" for="pn2">Powtórz PIN</label><input class="in" id="pn2" inputmode="numeric" pattern="[0-9]*" maxlength="8" type="password" autocomplete="new-password">'+
-  (CFG.idLabel?'<label class="lab" for="ud">'+esc(CFG.idLabel)+' (nieobowiązkowo, widzi tylko prowadzący)</label><input class="in" id="ud" maxlength="80">':'')+
-  '<label class="lab" for="kc">Kod zaproszenia</label><input class="in" id="kc" maxlength="12" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em" value="'+esc(code)+'">':'')+
+  (CFG.idLabel?'<div id="udw"><label class="lab" for="ud">'+esc(CFG.idLabel)+' (nieobowiązkowo, widzi tylko prowadzący)</label><input class="in" id="ud" maxlength="80"></div>':'')+
+  '<label class="lab" for="kc">Kod zaproszenia</label><input class="in" id="kc" maxlength="12" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em" value="'+esc(code)+'">'+
+  '<p class="small" id="kch" style="margin-top:6px">Kod przekazuje prowadzący. Student, którego numer albumu jest na liście przedmiotu, może zostawić to pole puste.</p>':'')+
  '<button class="btn wide" id="lb">'+(isNew?'Załóż konto':'Wejdź')+'</button><div class="err" id="le" role="alert">'+esc(info||"")+'</div></form>');
  Array.prototype.forEach.call(app.querySelectorAll("[data-lm]"),function(b){b.onclick=function(){loginPage("",b.getAttribute("data-lm"))}});
+ // Numer albumu w polu pseudonimu: pole danych uczestnika jest zbędne (prowadzący widzi numer).
+ if(isNew&&$("udw")){var albm=function(){$("udw").style.display=/^[\d\s-]{3,}$/.test($("nm").value.trim())?"none":""};$("nm").oninput=albm;albm()}
  $("lf").onsubmit=function(e){e.preventDefault();
   var n=$("nm").value.trim(),p=$("pn").value.trim();$("le").textContent="";
   if(isNew&&p!==$("pn2").value.trim()){$("le").textContent="PIN-y się różnią. Wpisz ten sam PIN dwa razy.";$("pn2").focus();return}
@@ -413,13 +417,16 @@ function adminPage(){
  }
  function drawAcc(d){var el=$("ac");if(!el)return;if(!d.ok){toast(d.error||"Błąd",1);return}if(d.msg)toast(d.msg);
   var link=function(c){return location.href.split("#")[0].split("?")[0]+"?k="+c};
-  var h='<div class="acard"><h2>Grupy i kody zaproszenia</h2><p class="sub" style="margin-top:0">Nowe konto można założyć tylko z kodem aktywnej grupy. Wyślij członkom grupy link zaproszenia albo pokaż kod QR; kod wpisze się sam. Grupa widzi zaznaczone talie (gdy nic nie jest zaznaczone, widzi wszystkie). Nowy kod unieważnia stary, ale nie wylogowuje osób już zarejestrowanych.</p>';
+  var h='<div class="acard"><h2>Grupy i kody zaproszenia</h2><p class="sub" style="margin-top:0">Nowe konto można założyć tylko z kodem aktywnej grupy albo, w grupie z listą numerów albumu, numerem z tej listy. Wyślij członkom grupy link zaproszenia albo pokaż kod QR; kod wpisze się sam. Grupa widzi zaznaczone talie (gdy nic nie jest zaznaczone, widzi wszystkie). Nowy kod unieważnia stary, ale nie wylogowuje osób już zarejestrowanych.</p>';
   d.groups.forEach(function(g,gi){
    h+='<div class="grp'+(g.on?'':' off')+'"><div class="row" style="justify-content:space-between"><div><b style="font-size:19px">'+esc(g.name)+'</b> <span class="small">· uczestników: '+g.users+'</span></div>'+
     '<label class="row small"><input type="checkbox" data-gon="'+gi+'"'+(g.on?' checked':'')+'> grupa aktywna</label></div>'+
     '<div class="ginv"><div class="qrbox" data-qr="'+gi+'" title="Kod QR z linkiem zaproszenia"></div><div style="flex:1;min-width:0"><div class="row"><span class="code">'+esc(g.code)+'</span><button class="btn ghost sm" data-gcopy="'+gi+'">Udostępnij link</button><button class="btn ghost sm" data-gnew="'+gi+'">Nowy kod</button></div>'+
     '<div class="small" style="margin-top:6px;word-break:break-all">'+esc(link(g.code))+'</div>'+
-    '<div class="row" style="margin-top:10px">'+d.decks.map(function(k){return'<label class="chk"><input type="checkbox" data-gdeck="'+gi+'" value="'+esc(k)+'"'+(g.decks.indexOf(k)>=0?' checked':'')+'> '+esc(k)+'</label>'}).join("")+'</div></div></div></div>';
+    '<div class="row" style="margin-top:10px">'+d.decks.map(function(k){return'<label class="chk"><input type="checkbox" data-gdeck="'+gi+'" value="'+esc(k)+'"'+(g.decks.indexOf(k)>=0?' checked':'')+'> '+esc(k)+'</label>'}).join("")+'</div>'+
+    '<details class="albs"><summary>Lista numerów albumu: '+((g.albums||[]).length?(g.albums.length+' '+(g.albums.length===1?'numer':'numerów')):'brak (wystarczy kod)')+'</summary>'+
+    '<p class="small">Wklej kolumnę „Nr albumu” z arkusza z listą studentów. Gdy lista nie jest pusta, konto w tej grupie zakłada tylko osoba z listy, a jej pseudonimem jest numer albumu (kod zaproszenia nie jest wtedy potrzebny). Osoba usunięta z listy traci dostęp.</p>'+
+    '<textarea class="in" rows="5" data-galb="'+gi+'" placeholder="np. 198928">'+esc((g.albums||[]).join("\n"))+'</textarea><div class="row" style="margin-top:8px"><button class="btn sm" data-galbs="'+gi+'">Zapisz listę</button></div></details></div></div></div>';
   });
   h+='<form class="row" id="ga" style="margin-top:14px"><input class="sel" id="gn" maxlength="40" placeholder="Nazwa nowej grupy, np. Rodzina"><button class="btn sm">Dodaj grupę</button></form></div>';
   h+='<div class="acard"><h2>Uczestnicy</h2>'+(d.users.length?'<table class="utab"><tr><th>Pseudonim</th><th>'+esc(CFG.idLabel||"Dane")+'</th><th>Grupa</th><th>Dostęp</th><th>Ostatnio</th><th></th></tr>'+d.users.map(function(u,ui){
@@ -434,6 +441,7 @@ function adminPage(){
   q("[data-gnew]",function(b){b.onclick=function(){var g=d.groups[+b.getAttribute("data-gnew")];QOkno.pytaj({tytul:"Nowy kod dla grupy „"+g.name+"”?",tekst:"Stary kod i stary link przestaną działać. Osoby już zarejestrowane nadal się zalogują.",ok:"Nowy kod",grozne:true}).then(function(y){if(y)send({op:"gset",name:g.name,newCode:1})})}});
   q("[data-gcopy]",function(b){b.onclick=function(){QOkno.udostepnij(link(d.groups[+b.getAttribute("data-gcopy")].code),"Zaproszenie do Q Fiszek")}});
   q("[data-gdeck]",function(b){b.onchange=function(){var gi=b.getAttribute("data-gdeck"),v=[];q('[data-gdeck="'+gi+'"]',function(x){if(x.checked)v.push(x.value)});send({op:"gset",name:d.groups[+gi].name,decks:v})}});
+  q("[data-galbs]",function(b){b.onclick=function(){var gi=b.getAttribute("data-galbs"),t=el.querySelector('[data-galb="'+gi+'"]');send({op:"gset",name:d.groups[+gi].name,albums:t.value})}});
   q("[data-ugrp]",function(b){b.onchange=function(){send({op:"uset",key:d.users[+b.getAttribute("data-ugrp")].key,group:b.value})}});
   q("[data-udel]",function(b){b.onclick=function(){var u=d.users[+b.getAttribute("data-udel")];QOkno.pytaj({tytul:"Usunąć konto „"+u.name+"”?",tekst:"Znikną konto i wszystkie postępy tej osoby. Tej operacji nie można cofnąć.",ok:"Usuń konto",grozne:true}).then(function(y){if(y)send({op:"udel",key:u.key})})}});
   q("[data-uon]",function(b){b.onchange=function(){send({op:"uset",key:d.users[+b.getAttribute("data-uon")].key,on:b.checked})}});

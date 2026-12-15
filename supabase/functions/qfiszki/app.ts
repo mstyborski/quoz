@@ -45,14 +45,14 @@ type C = ReturnType<typeof cfgOf>;
 
 // ---------- dane ----------
 type Card = { id: string; deck: string; f: string; b: string; h: string; on: boolean; panel: string };
-type G = { id: number; name: string; code: string; decks: string[]; on: boolean };
+type G = { id: number; name: string; code: string; decks: string[]; on: boolean; albums: string[] };
 type U = { key: string; name: string; ph: string; created: Date; last: Date | null; uid: string; group: string; on: boolean };
 type P = { id: string; deck: string; box: number; next: string; n: number; bad: number; last: Date; sid: string };
 async function cards(sql: Sql): Promise<Card[]> {
   return (await sql`select * from qfiszki.karty order by poz`).map((r) => ({ id: r.id, deck: r.talia, f: r.przod, b: r.tyl, h: r.podp, on: r.aktywne, panel: r.panel ? new Date(r.panel).toISOString() : '' }));
 }
 async function groups(sql: Sql): Promise<G[]> {
-  return (await sql`select * from qfiszki.grupy order by id`).map((r) => ({ id: Number(r.id), name: r.nazwa, code: r.kod, decks: r.talie || [], on: r.aktywna }));
+  return (await sql`select * from qfiszki.grupy order by id`).map((r) => ({ id: Number(r.id), name: r.nazwa, code: r.kod, decks: r.talie || [], on: r.aktywna, albums: r.albumy || [] }));
 }
 const uOf = (r: O): U => ({ key: r.klucz, name: r.pseudonim, ph: r.pin, created: r.utworzono, last: r.ostatnio, uid: r.dane, group: r.grupa, on: r.aktywny });
 async function users(sql: Sql): Promise<U[]> { return (await sql`select * from qfiszki.uczestnicy order by utworzono, klucz`).map(uOf); }
@@ -72,6 +72,10 @@ function allowed(u: U, gs: G[]): string[] | null {
   return g.decks.length ? g.decks : null;
 }
 const canSee = (al: string[] | null, deck: string) => al === null || al.some((x) => nkey(x) === nkey(deck));
+// Numer albumu: same cyfry (spacje i inne znaki z wklejonej kolumny arkusza są pomijane).
+const album = (v: unknown) => String(v ?? '').replace(/\D/g, '').slice(0, 12);
+const albumList = (v: unknown) => [...new Set((Array.isArray(v) ? v : String(v ?? '').split(/[\n\r\t,;]+/)).map(album).filter((x) => x.length >= 3))].slice(0, 3000);
+const onList = (g: G, name: string) => g.albums.indexOf(album(name)) >= 0 && /^\s*\d+\s*$/.test(name);
 
 // ---------- logowanie ----------
 // Sprawdzony PIN uczestnika pamiętamy kilka minut w pamięci instancji: talia i zapis postępów wysyłają go przy każdym żądaniu.
@@ -92,12 +96,14 @@ async function access(sql: Sql, u: U, out: O): Promise<O> {
   if (u.group) {
     const gs = await groups(sql), g = gs.find((x) => nkey(x.name) === nkey(u.group));
     if (!g || !g.on) return { error: 'Twoja grupa nie ma już dostępu do fiszek. Skontaktuj się z prowadzącym.' };
+    if (g.albums.length && !onList(g, u.name)) return { error: 'Twojego numeru albumu nie ma już na liście uczestników przedmiotu. Skontaktuj się z prowadzącym.' };
     out.al = allowed(u, gs);
   } else out.al = null;
   return out;
 }
 async function auth(sql: Sql, d: O, c: C, create: boolean): Promise<O> {
-  const name = clean(d.name, 24), key = nkey(name), pin = String(d.pin || '').trim();
+  // Numer albumu wpisany ze spacjami lub kreską („198 928”) zapisujemy samymi cyframi.
+  const raw = clean(d.name, 24), name = /^[\d\s-]+$/.test(raw) ? raw.replace(/\D/g, '') : raw, key = nkey(name), pin = String(d.pin || '').trim();
   if (name.length < 2) return { error: 'Pseudonim musi mieć co najmniej 2 znaki.' };
   if (!/^\d{4,8}$/.test(pin)) return { error: 'PIN to od 4 do 8 cyfr.' };
   const fk = 'qf_fail|' + djb(key);
@@ -111,13 +117,25 @@ async function auth(sql: Sql, d: O, c: C, create: boolean): Promise<O> {
   }
   if (!create) return { error: 'Nie ma takiego uczestnika. Zaloguj się ponownie.', nouser: 1 };
   if (!c.reg) return { error: 'Rejestracja nowych uczestników jest zamknięta. Zapytaj prowadzącego.' };
+  // Grupa z listą numerów albumu (np. studenci przedmiotu): pseudonimem jest numer albumu z listy, kod zaproszenia nie jest potrzebny.
+  // Grupa bez listy: konto zakłada się kodem zaproszenia.
   const code = ckey(d.code);
-  if (!code) return { error: 'Nowe konto wymaga kodu zaproszenia od prowadzącego.', needCode: 1 };
-  if (await peek(sql, 'qf_code') >= 20) return { error: 'Zbyt wiele błędnych kodów. Spróbuj za 10 minut.', needCode: 1 };
-  const g = (await groups(sql)).find((x) => x.on && x.code && x.code === code);
-  if (!g) { await bump(sql, 'qf_code', 600); return { error: 'Nieprawidłowy albo nieaktywny kod zaproszenia.', needCode: 1 }; }
+  if (await peek(sql, 'qf_code') >= 20) return { error: 'Zbyt wiele nieudanych prób. Spróbuj za 10 minut.', needCode: 1 };
+  const gs = (await groups(sql)).filter((x) => x.on);
+  let g: G | undefined;
+  if (code) {
+    g = gs.find((x) => x.code && x.code === code);
+    if (!g) { await bump(sql, 'qf_code', 600); return { error: 'Nieprawidłowy albo nieaktywny kod zaproszenia.', needCode: 1 }; }
+    if (g.albums.length && !onList(g, name)) return { error: 'Tego numeru albumu nie ma na liście uczestników przedmiotu. Sprawdź numer albo napisz do prowadzącego.' };
+  } else {
+    g = gs.find((x) => x.albums.length && onList(x, name));
+    if (!g) {
+      if (/^\s*\d+\s*$/.test(name) && gs.some((x) => x.albums.length)) return { error: 'Tego numeru albumu nie ma na liście uczestników przedmiotu. Sprawdź numer albo napisz do prowadzącego.' };
+      return { error: 'Nowe konto wymaga kodu zaproszenia od prowadzącego.', needCode: 1 };
+    }
+  }
   const ph = await hashPin(pin);
-  const ins = await sql`insert into qfiszki.uczestnicy (klucz, pseudonim, pin, ostatnio, dane, grupa) values (${key}, ${name}, ${ph}, now(), ${clean(d.uid, 80)}, ${g.name})
+  const ins = await sql`insert into qfiszki.uczestnicy (klucz, pseudonim, pin, ostatnio, dane, grupa) values (${key}, ${name}, ${ph}, now(), ${g.albums.length ? album(name) : clean(d.uid, 80)}, ${g.name})
     on conflict (klucz) do nothing returning klucz`;
   if (!ins.length) {   // równoczesna rejestracja tego samego pseudonimu
     const [again] = await sql`select * from qfiszki.uczestnicy where klucz = ${key}`;
@@ -223,7 +241,7 @@ async function accessView(sql: Sql) {
   const gs = await groups(sql), us = await users(sql), n: O = {};
   us.forEach((u) => { const k = nkey(u.group); n[k] = (n[k] || 0) + 1; });
   return { ok: 1, decks: decks(await cards(sql)).map((d) => d.name),
-    groups: gs.map((g) => ({ name: g.name, code: g.code, decks: g.decks, on: g.on, users: n[nkey(g.name)] || 0 })),
+    groups: gs.map((g) => ({ name: g.name, code: g.code, decks: g.decks, on: g.on, users: n[nkey(g.name)] || 0, albums: g.albums })),
     users: us.map((u) => ({ key: u.key, name: u.name, uid: u.uid, group: u.group, on: u.on, last: fmt(u.last) })) };
 }
 const gDecks = (v: unknown) => (Array.isArray(v) ? v : []).map((x) => clean(x, 60)).filter((x) => x);
@@ -373,6 +391,11 @@ async function admin(sql: Sql, d: O, c: C) {
       if (d.newCode) await tx`update qfiszki.grupy set kod = ${newCode()}, zmiana = now() where id = ${g.id}`;
       if (Object.prototype.hasOwnProperty.call(d, 'decks')) await tx`update qfiszki.grupy set talie = ${gDecks(d.decks)}, zmiana = now() where id = ${g.id}`;
       if (Object.prototype.hasOwnProperty.call(d, 'on')) await tx`update qfiszki.grupy set aktywna = ${!!d.on}, zmiana = now() where id = ${g.id}`;
+      if (Object.prototype.hasOwnProperty.call(d, 'albums')) {
+        const al = albumList(d.albums);
+        await tx`update qfiszki.grupy set albumy = ${al}, zmiana = now() where id = ${g.id}`;
+        return { ok: 1, msg: al.length ? 'Lista grupy ' + g.name + ': ' + al.length + ' ' + (al.length === 1 ? 'numer albumu' : 'numerów albumu') + '.' : 'Grupa ' + g.name + ' nie ma już listy numerów albumu (wystarczy kod zaproszenia).' };
+      }
       return { ok: 1, msg: d.newCode ? 'Nowy kod grupy ' + g.name + ' (stary przestał działać).' : 'Zapisano grupę ' + g.name + '.' };
     });
     if (!r.ok) return r;
