@@ -47,6 +47,8 @@ Kartę pisze się w arkuszu albo w panelu (zakładka Talie). W arkuszu karty prz
 
 Wzory w LaTeX-u działają na obu stronach karty i w podpowiedzi.
 
+**Wygląd karty.** Tekst karty i podpowiedzi jest złożony krojem CMU Serif, czyli tym samym rysunkiem Computer Modern co wzory, więc tekst i wzory tworzą jedną całość jak w wykładzie z LaTeX-a. Tekst dłuższy niż jeden wiersz jest justowany, a przeglądarka przenosi wyrazy według polskich reguł (jeśli zna je dany telefon). Krótki wzór w tekście nie łamie się nigdy, a dłuższy tylko po znaku relacji ($=$, $<$, $\le$, $\in$), nigdy po plusie czy minusie. Przecinek albo kropka po wzorze i nawias przed nim nie odrywają się od wzoru, a jednoliterowe spójniki i przyimki („i”, „w”, „z”, „o”) nie zostają na końcu wiersza. Wzór wyświetlany (`$$…$$`) stoi na środku, a gdy jest szerszy niż karta, zmniejsza się do jej szerokości. Osoba, która w profilu wybrała krój ułatwiający czytanie, widzi tekst w tym kroju.
+
 ## Panel
 
 `fiszki/#admin` (PIN) ma zakładki:

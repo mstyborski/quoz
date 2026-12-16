@@ -8,6 +8,7 @@
 <title>Q Fiszki</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
 <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../vendor/fonts/cmu-serif/cmu-serif.css">
 <style>
 :root{--bg:#0F2A43;--card:#17395A;--text:#F4F1EA;--muted:#C9D6E2;--accent:#F09A5E;--btn:#E8742B;--btntext:#0F2A43;--border:#4A6A8A;--bar:#2C5C8A;--ok:#6FD08C;--bad:#FF9A8A;--mid:#F2C94C}
 *{box-sizing:border-box}
@@ -45,13 +46,20 @@ button,input,select{font:inherit}
 /* Karta */
 .prog{display:flex;justify-content:space-between;color:var(--muted);font-size:15px;margin-bottom:8px}
 .pbar{height:6px;background:var(--card);border-radius:4px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--accent)}
-.fc{display:block;width:100%;border:0;border-radius:22px;min-height:40vh;margin-top:16px;padding:26px 22px;color:var(--text);background:var(--card);text-align:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.fc .tag{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.fc .face{font-size:clamp(20px,5vw,28px);line-height:1.45;white-space:pre-line;margin-top:14px;overflow-x:auto}
-.fc .back{border-top:2px dashed var(--border);margin-top:22px;padding-top:18px}
+.fc{display:block;width:100%;border:0;border-radius:22px;min-height:40vh;margin-top:16px;padding:24px 22px 26px;color:var(--text);background:var(--card);text-align:center;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 28px rgba(0,0,0,.07)}
+.fc .tag{display:flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fc .tag::before,.fc .tag::after{content:"";flex:1;height:1px;background:var(--border)}
+/* Typografia karty (prośba właściciela, 2026-12-16): tekst i wzory w jednym kroju (CMU Serif, rysunek Computer Modern jak w KaTeX),
+   dłuższy tekst justowany z przenoszeniem wyrazów, wzór w tekście bez łamania i razem z następującym po nim znakiem interpunkcyjnym,
+   jednoliterowe spójniki i przyimki nie zostają na końcu wiersza (typo w skrypcie). Krótki tekst zostaje wyśrodkowany. */
+.fc .face{font-family:"CMU Serif","Latin Modern Roman","Computer Modern Serif",Georgia,serif;font-size:clamp(18px,4.7vw,22px);line-height:1.5;white-space:pre-line;margin-top:14px;overflow-x:auto;overflow-y:hidden;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3;text-wrap:pretty;font-kerning:normal;font-variant-ligatures:common-ligatures;word-spacing:.02em}
+.fc .face.just{text-align:justify;text-align-last:left}
+.fc .face .katex{font-size:1.02em;white-space:nowrap}.fc .face .katex.brk{white-space:normal}.fc .face .katex .bg{white-space:nowrap}.fc .face .pk{font-family:"CMU Serif",KaTeX_Main,serif;font-size:.98em}
+.fc .face .katex-display{margin:.55em 0}.fc .face .katex-display>.katex{font-size:1.06em}
+.fc .back{margin-top:26px}.fc .back>.tag,.fc .gapx>.tag,.fc .mine>.tag{margin-bottom:2px}
 .fc .back .face{color:var(--text)}
 .fc .tap{display:inline-block;margin-top:26px;background:var(--bg);border-radius:12px;padding:12px 18px;font-weight:700;font-size:17px}
-.hint{margin-top:12px;color:var(--muted);font-size:17px;white-space:pre-line}
+.hint{margin-top:12px;color:var(--muted);font-size:17px;white-space:pre-line}.hint .htx{font-family:"CMU Serif",Georgia,serif;font-size:1.08em}
 .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
 .grade button{border:0;border-radius:14px;padding:16px 8px;font-weight:700;font-size:18px;cursor:pointer;color:#0F2A43;touch-action:manipulation}
 .grade small{display:block;font-weight:400;font-size:13px;opacity:.8;margin-top:2px}
@@ -68,11 +76,11 @@ button,input,select{font:inherit}
 .fc.sm{min-height:28vh}.wa{margin-top:14px}.wa input{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:17px;line-height:1.4}
 .wa input:focus{outline:none;border-color:var(--accent)}.wn .lab{font-weight:600;margin-bottom:4px}.wnl{display:flex;align-items:center;gap:10px;margin-top:6px}.wnl span{min-width:2.6em;font-weight:700}.wnl input{flex:1}
 .nck{margin:4px 0}.nck.y b{color:var(--ok)}.nck.n b{color:var(--bad)}.nck small{font-size:.8em}.wa.wt{text-align:center;color:var(--muted)}.wa .small{margin-top:4px}
-.fc .mine{border-top:2px dashed var(--border);margin-top:22px;padding-top:18px}.fc .mine .face{color:var(--muted);font-size:clamp(17px,4.4vw,22px)}
+.fc .mine{margin-top:24px}.fc .mine .face{color:var(--muted);font-size:clamp(17px,4.4vw,22px)}
 .trow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.trow.past{opacity:.6}
 .term{display:flex;gap:8px;align-items:baseline;margin:2px 0 10px;font-size:15px;line-height:1.4}.term b{color:var(--accent)}
-.fc .seg+.seg{border-top:1px solid var(--border);margin-top:12px;padding-top:12px}.fc .seg.gapn{background:var(--bg);border-radius:12px;padding:10px 12px;border-top:0}
-.fc .gapx{text-align:left;margin-top:18px;border-top:2px dashed var(--border);padding-top:14px}.fc .gapx .face{font-size:clamp(17px,4.4vw,22px);margin-top:8px}
+.fc .seg+.seg{border-top:1px solid var(--border);margin-top:14px;padding-top:12px}.fc .seg.gapn{background:var(--bg);border-radius:12px;padding:10px 12px;border-top:0}
+.fc .gapx{text-align:left;margin-top:24px}.fc .gapx .face{font-size:clamp(17px,4.4vw,22px);margin-top:8px}
 .fc .gapx .hole{border:2px dashed var(--accent);border-radius:12px;padding:10px 12px;margin-top:10px;color:var(--muted);font-size:16px}
 .pwl{color:var(--muted);font-size:15px;margin:12px 0 -4px;text-align:center}
 .cal{display:grid;grid-template-columns:8.5em 1fr auto;gap:10px;align-items:center;margin-top:8px;font-size:15px}
@@ -170,7 +178,21 @@ function get(q){return fetch(SCRIPT_URL+"?"+q+"&t="+Date.now()).then(function(r)
 function postJ(o){return fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
 function brand(sub){return'<div class="brand">'+FMARK+'<div><div class="bt">'+esc(QT)+'</div><small>'+esc(sub||"z platformy QUOZ")+'</small></div></div>'}
 function toast(t,bad){var e=$("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.className="toast"+(bad?" bad":"");e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0},bad?6000:2500)}
-function math(el){if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){};fitMath(el)}
+function math(el){if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){};typo(el);fitMath(el)}
+// Skład tekstu karty: jednoliterowe spójniki i przyimki łączymy twardą spacją z następnym słowem, wzór w tekście sklejamy
+// z przylegającym nawiasem i znakiem interpunkcyjnym, dłuższy tekst justujemy. Krótki wzór się nie łamie; dłuższy (ponad 40% wiersza)
+// łamie się tylko po relacji, nie po działaniu (klasa brk, grupy bg), żeby justowanie nie robiło dużych odstępów.
+function typo(el){Array.prototype.forEach.call((el||document).querySelectorAll(".fc .face,.hint .htx"),function(f){if(f._ty)return;f._ty=1;
+ var w=document.createTreeWalker(f,NodeFilter.SHOW_TEXT,null),t,ts=[];while((t=w.nextNode()))if(!(t.parentNode.closest&&t.parentNode.closest(".katex")))ts.push(t);
+ ts.forEach(function(t){var v=t.nodeValue.replace(/(^|[\s(„\u00a0])([aiouwzAIOUWZ]|[0-9]{1,3}|np\.|tj\.|m\.in\.|tzw\.|Tw\.)[ ]+(?=\S|$)/g,function(m,a,b){return a+b+"\u00a0"});if(v!==t.nodeValue)t.nodeValue=v});
+ var W=f.clientWidth;Array.prototype.forEach.call(f.querySelectorAll(".katex"),function(k){if(k.closest(".katex-display"))return;var bs=k.querySelectorAll(".katex-html>.base");if(!bs.length)return;
+  var h=k.parentNode!==f&&k.parentNode.childNodes.length===1?k.parentNode:k,n=h.nextSibling,p=h.previousSibling,mn=n&&n.nodeType===3&&/^[.,;:!?…)\]”»'’]+/.exec(n.nodeValue),mp=p&&p.nodeType===3&&/(?:(?:^|[\s(„\u00a0])[aiouwzAIOUWZ][ \u00a0]+|[(\[„«])$/.exec(p.nodeValue),e;
+  if(mn){n.nodeValue=n.nodeValue.slice(mn[0].length);e=document.createElement("span");e.className="pk";e.textContent=mn[0];bs[bs.length-1].appendChild(e)}
+  if(mp){var q=mp[0].replace(/^[\s(„\u00a0]+(?=[a-zA-Z])/,"");p.nodeValue=p.nodeValue.slice(0,p.nodeValue.length-q.length);e=document.createElement("span");e.className="pk";e.textContent=q.replace(/[ \u00a0]+$/,"\u00a0");bs[0].insertBefore(e,bs[0].firstChild)}
+  if(k.offsetWidth>.4*W){k.classList.add("brk");var g=null;Array.prototype.forEach.call(bs,function(b){var l=b.lastElementChild;while(l&&l.classList.contains("mspace"))l=l.previousElementSibling;
+   if(g){g.appendChild(b)}else if(l&&l.classList.contains("mbin")){g=document.createElement("span");g.className="bg";b.parentNode.insertBefore(g,b);g.appendChild(b)}
+   if(g&&!(l&&l.classList.contains("mbin")))g=null})}});
+ var lh=parseFloat(getComputedStyle(f).lineHeight)||28;if(f.offsetHeight>1.7*lh||f.querySelector(".katex-display"))f.classList.add("just")})}
 // Wzór wyświetlany szerszy niż karta: zmniejszamy go, żeby mieścił się w całości (najwyżej do 55%), dopiero potem przewijanie.
 function fitMath(el){Array.prototype.forEach.call((el||document).querySelectorAll(".katex-display"),function(d){var k=d.querySelector(".katex");if(!k)return;d.style.fontSize="";
  var w=d.clientWidth,kw=k.scrollWidth;if(w>0&&kw>w)d.style.fontSize=Math.max(.55,Math.floor(100*w/kw)/100)+"em"})}
@@ -407,7 +429,7 @@ function run(deck,q,mode,iv,td,pool){
   else if(wr&&!flipped)h+='<div class="wa"><label class="lab" for="wa">Twój wynik (nieobowiązkowo)</label><input id="wa" maxlength="80" autocapitalize="off" autocomplete="off" enterkeyhint="done" placeholder="np. 3/5 albo -48" value="'+esc(wa)+'"></div>';
   else if(WRITE()&&!flipped&&!first[c.id])h+='<p class="small wa wt">Odpowiedz w myślach albo na kartce, a potem odsłoń odpowiedź.</p>';
   if(ask)h+='<div class="conf" id="cf"><div class="ct">Jak dobrze znasz odpowiedź?</div><div class="cb">'+[0,1,2].map(function(p){return'<button type="button" data-p="'+p+'">'+PWN[p]+'<small>pokaż odpowiedź</small></button>'}).join("")+'</div></div>';
-  if(!flipped&&c.h)h+=hintOn?'<div class="hint">💡 '+esc(c.h)+'</div>':'<button class="lnk" id="hb">Podpowiedź</button>';
+  if(!flipped&&c.h)h+=hintOn?'<div class="hint">💡 <span class="htx">'+esc(c.h)+'</span></div>':'<button class="lnk" id="hb">Podpowiedź</button>';
   if(flipped&&pv!==null)h+='<p class="pwl">Przed odsłonięciem: '+PWN[pv].toLowerCase()+'</p>';
   if(flipped)h+='<div class="grade"><button class="g-bad" data-r="bad">Nie wiem<small>'+when(c,"bad")+'</small></button><button class="g-mid" data-r="almost">Prawie<small>'+when(c,"almost")+'</small></button><button class="g-ok" data-r="ok">Wiem<small>'+when(c,"ok")+'</small></button></div>';
   if(fine)h+='<p class="small kh">'+(flipped?'Klawisze 1, 2 i 3 oceniają odpowiedź.':ask?'Klawisze 1, 2 i 3 oceniają pewność i odsłaniają odpowiedź.':'Spacja albo Enter odsłania odpowiedź.')+'</p>';

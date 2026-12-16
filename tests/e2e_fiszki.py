@@ -217,6 +217,8 @@ with sync_playwright() as p:
     ok('wiem na pewno' in pg.inner_text('.pwl'), 'po odsłonięciu widać zapowiedzianą pewność')
     ok(pg.inner_text('[data-r="ok"] small') == 'wróci za 2 dni' and pg.inner_text('[data-r="almost"] small') == 'wróci jutro', 'przyciski ocen mówią, kiedy karta wróci')
     if KATEX: ok(pg.locator('#fc .back .katex').count() > 0, 'wzór na odwrocie wyrenderowany przez KaTeX')
+    ok(pg.eval_on_selector('#fc .face', 'e => getComputedStyle(e).fontFamily').startswith('"CMU Serif"'), 'tekst karty w kroju CMU Serif (jak wzory)')
+    ok(pg.evaluate("document.fonts.ready.then(() => [...document.fonts].some(f => f.family.indexOf('CMU Serif') >= 0 && f.status === 'loaded'))"), 'krój karty wczytany z vendor/fonts')
     if SHOTS: pg.screenshot(path=SHOTS + '/fiszki_karta.png')
     pg.click('[data-r="bad"]')
     # zerwane połączenie przy zapisie: odpowiedzi zostają w kolejce
