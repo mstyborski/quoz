@@ -112,3 +112,14 @@ bash tests/supabase/uruchom.sh qtest serwer   # tylko baza i serwer: http://loca
 Żądania uczestników Q Testu nie piszą do arkusza. Karty Próby, Odpowiedzi i Wyniki uzupełnia paczkami panel prowadzącego
 (przy każdym odświeżeniu, co 8 s), menu arkusza, a gdy panel jest zamknięty, jedno żądanie uczestnika co 90 s. Testy, które
 czytają arkusz po działaniach uczestnika, najpierw wywołują `host('state')`.
+
+## Q Impreza
+
+Serwer `supabase/functions/qimpreza` na lokalnym Postgresie (port 8801, PIN właściciela 1213 tylko w danych testowych):
+
+```
+bash tests/supabase/uruchom.sh qimpreza          # qimpreza_test.js (API: limit zadań przy jednoczesnych zapisach, terminy, jedno pytanie,
+                                                 # usuwanie), plik do Quizu przez normQ Quizu, e2e_impreza.py (panel, gość na iPhonie, ekran sali)
+IMPREZA_SHOTS=/tmp/zrzuty bash tests/supabase/uruchom.sh qimpreza   # to samo ze zrzutami ekranu
+bash tests/supabase/uruchom.sh qimpreza serwer   # tylko baza i serwer: http://localhost:8801/impreza/#admin
+```

@@ -10,7 +10,7 @@ Każde urządzenie jest w jednym z dwóch trybów. **Uczestnik** (domyślnie) ni
 
 Każdy panel ma własny PIN. Serwer przechowuje tylko jego skrót (PBKDF2 z losową solą), nigdy sam PIN. Po 10 błędnych PIN-ach w ciągu 10 minut panel danego modułu blokuje się na 10 minut. Prawdziwy PIN ma co najmniej 8 cyfr. PIN 1213 występuje wyłącznie w danych testowych w repozytorium.
 
-Q Matura i Q Koło korzystają z PIN-u właściciela. Nauczyciele w Q Maturze mają własne PIN-y i widzą tylko swoich uczniów.
+Q Matura, Q Koło i Q Impreza korzystają z PIN-u właściciela; w Q Imprezie gospodarz wydarzenia ma dodatkowo własny PIN tylko do swojego wydarzenia. Nauczyciele w Q Maturze mają własne PIN-y i widzą tylko swoich uczniów.
 
 ## Menu QUOZ
 

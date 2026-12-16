@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><script src="../quoz-config.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=1" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+<meta name="theme-color" content="#0F2A43">
+<title>Q Impreza</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
+<style>
+/* Barwy: skórka Morska (domyślna w QUOZ); skórkę zmienia profil uczestnika albo motyw wydarzenia (quoz-profil.js). */
+:root{--bg:#0F2A43;--card:#17395A;--text:#F4F1EA;--muted:#C9D6E2;--accent:#F09A5E;--btn:#E8742B;--btntext:#0F2A43;--border:#4A6A8A;--bar:#2C5C8A;--ok:#6FD08C;--bad:#FF9A8A;--mid:#F2C94C}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,.big{font-family:'Space Grotesk',Arial,sans-serif;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+.wrap{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+.admin .wrap{max-width:1100px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h1{font-size:clamp(28px,7vw,42px);line-height:1.12}
+h2{font-size:20px;margin:0 0 10px}
+.sub{color:var(--muted);font-size:16px;line-height:1.5;margin:8px 0 0}
+.small{font-size:14px}.muted{color:var(--muted)}
+.card{background:var(--card);border-radius:18px;padding:18px;margin-top:14px}
+.btn{background:var(--btn);color:var(--btntext);border:0;border-radius:12px;padding:12px 18px;font-weight:700;font-size:17px;cursor:pointer;min-height:48px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--border)}
+.btn.sm{font-size:15px;padding:8px 12px;min-height:40px;border-radius:10px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.danger{background:transparent;color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hero{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.hero img{width:76px;height:76px;object-fit:contain;border-radius:14px;background:#fff;padding:6px;flex:none}
+.hero svg{width:56px;height:56px;flex:none}
+.greet{font-size:20px;font-weight:600;margin:14px 0 0}
+.facts{display:grid;gap:12px}
+.fact{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;font-size:17px;line-height:1.45}
+.fact .ic{font-size:20px;line-height:1.3}
+.fact small{display:block;color:var(--muted);font-size:14px}
+.pre{white-space:pre-line}
+.banner{background:var(--accent);color:var(--btntext);border-radius:14px;padding:12px 16px;margin-top:12px;font-weight:600;line-height:1.45;white-space:pre-line}
+.choice{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.choice button{background:var(--bg);color:var(--text);border:2px solid var(--border);border-radius:14px;padding:14px 6px;font-weight:700;font-size:17px;cursor:pointer;min-height:58px;touch-action:manipulation}
+.choice button.on{border-color:var(--accent);background:var(--accent);color:var(--btntext)}
+.step{display:inline-flex;align-items:center;border:2px solid var(--border);border-radius:12px;overflow:hidden}
+.step button{background:var(--bg);color:var(--text);border:0;width:48px;height:46px;font-size:22px;cursor:pointer}
+.step span{min-width:44px;text-align:center;font-size:20px;font-weight:700}
+.lab{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px;font-weight:600}
+.in{width:100%;padding:12px;border-radius:12px;border:2px solid var(--border);background:var(--bg);color:var(--text);font-size:17px}
+.in:focus{outline:none;border-color:var(--accent)}
+textarea.in{resize:vertical;min-height:84px}
+.cnt{font-size:12px;color:var(--muted);text-align:right;margin-top:3px}
+.status{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;background:var(--bg)}
+.status.tak,.status.zatwierdzone{background:var(--ok);color:#0b2a1a}.status.nie,.status.odrzucone{background:var(--bad);color:#3a0d08}
+.status.moze,.status.do_poprawy{background:var(--mid);color:#3a2a00}.status.nowe{box-shadow:inset 0 0 0 2px var(--border)}
+.task{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--border)}
+.task:first-of-type{border-top:0}
+.task b{font-size:17px}.task .meta{font-size:14px;color:var(--muted);margin-top:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:var(--bg);color:var(--text);border:2px solid var(--border);border-radius:10px;padding:9px 12px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.seg button.on{border-color:var(--accent);background:var(--accent);color:var(--btntext)}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;margin-top:8px}
+.opt label{display:flex;align-items:center;gap:6px;font-weight:700;min-width:54px;cursor:pointer}
+.opt input[type=radio],.chk input{width:22px;height:22px;accent-color:var(--accent)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:16px;cursor:pointer}
+.prev{border:2px dashed var(--border);border-radius:14px;padding:14px;margin-top:14px}
+.prev .q{font-family:'Space Grotesk',Arial,sans-serif;font-size:20px;font-weight:700}
+.prev .ans{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.prev .ans span{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:15px}
+.prev .ans span.ok{outline:2px solid var(--ok)}
+.prev .ex{font-size:14px;color:var(--muted);margin-top:10px;font-style:italic}
+.note{font-size:14px;color:var(--muted);line-height:1.5}
+.err{color:var(--bad);font-weight:600;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.toast.bad{background:var(--bad);color:#2a0905}
+/* Panel gospodarza */
+.atabs{display:flex;gap:2px;margin:18px 0 6px;border-bottom:2px solid var(--border);overflow-x:auto}
+.atab{background:none;border:0;color:var(--muted);font-weight:700;font-size:16px;padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.atab.on{color:var(--text);border-bottom-color:var(--accent)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.sum div{background:var(--bg);border-radius:12px;padding:10px 12px}.sum b{display:block;font-size:26px;font-family:'Space Grotesk',Arial,sans-serif}.sum span{font-size:13px;color:var(--muted)}
+.glist{display:grid;gap:8px;margin-top:12px}
+.grow{background:var(--bg);border-radius:14px;padding:12px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.grow .nm{font-weight:700;font-size:17px}.grow .dt{font-size:14px;color:var(--muted);margin-top:3px;line-height:1.4}
+.grow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ib{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;min-width:40px;height:40px;cursor:pointer;font-size:16px;padding:0 10px}
+.ib:hover{border-color:var(--accent)}.ib.del:hover{border-color:var(--bad);color:var(--bad)}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--card);border-radius:999px;padding:4px 10px;font-size:14px;margin:4px 4px 0 0}
+.chip button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px;padding:0 0 0 2px}
+.brak{color:var(--mid);font-weight:700}
+.qcard{background:var(--bg);border-radius:14px;padding:14px;margin-top:10px}
+.qcard .qt{font-weight:700;font-size:17px;margin:4px 0}
+.qcard .qa{font-size:15px;color:var(--muted)}
+.qcard .qa b{color:var(--ok)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 16px}
+.danger-zone{border:2px solid var(--bad);border-radius:14px;padding:14px;margin-top:22px}
+.logoprev{width:96px;height:96px;object-fit:contain;background:#fff;border-radius:12px;padding:6px}
+.evlist .grow{cursor:pointer}
+.ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:5vh 12px;overflow:auto}
+/* Ekran sali */
+.sala body,.sala{overflow:hidden}
+html.sala :is(.qn-fab,.qn-bar){display:none!important}
+.sala .wrap{max-width:none;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4vh 4vw}
+.sala .slogo{max-height:22vh;max-width:40vw;object-fit:contain;margin-bottom:3vh}
+.sala h1{font-size:clamp(36px,7vh,96px)}
+.sala .qrbox{background:#fff;padding:2vh;border-radius:2vh;line-height:0;margin-top:4vh;display:inline-block}
+.sala .hint{font-size:clamp(18px,2.6vh,32px);color:var(--muted);margin-top:2.4vh}
+.sala .clock{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:clamp(64px,22vh,260px);line-height:1;font-variant-numeric:tabular-nums;color:var(--accent);margin-top:3vh}
+.sala .days{font-size:clamp(24px,5vh,60px);color:var(--muted);margin-top:2vh}
+.sala .wish{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:clamp(48px,12vh,150px);line-height:1.1;color:var(--accent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-4vh;width:1.2vh;height:2vh;border-radius:2px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:560px){.grow{grid-template-columns:1fr}.grow .acts{justify-content:flex-start}}
+</style>
+<script src="../quoz-profil.js"></script>
+<script src="../quoz-okno.js"></script>
+<script src="../quoz-nav.js" defer></script>
+</head>
+<body>
+<div class="wrap" id="app"><p class="muted">Wczytuję…</p></div>
+<script src="../vendor/qrcode.min.js"></script>
+<script>
+/* Q Impreza: zaproszenie dla gości (?w=KOD#g=OSOBISTY_KOD), panel gospodarza (#admin) i ekran sali (#sala/KOD).
+   Osobisty kod jest we fragmencie adresu (nie trafia do logów serwera WWW); strona zapamiętuje go na urządzeniu gościa. */
+var API = (window.QUOZ_API && QUOZ_API.impreza) || '';
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem('qi_' + k) || ''; if (v === null) localStorage.removeItem('qi_' + k); else localStorage.setItem('qi_' + k, v); } catch (e) { return ''; } }
+function get(q) { return fetch(API + '?' + q + '&t=' + Date.now()).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+function post(o) { return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+function toast(t, bad) { var e = document.createElement('div'); e.className = 'toast' + (bad ? ' bad' : ''); e.setAttribute('role', 'status'); e.textContent = t; document.body.appendChild(e); setTimeout(function () { e.remove(); }, bad ? 4200 : 2600); }
+var NET = 'Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.';
+var touch = function () { return window.matchMedia && matchMedia('(pointer:coarse)').matches; };
+function pageUrl(w) { return location.origin + location.pathname + '?w=' + w; }
+
+// ---------- daty w strefie wydarzenia ----------
+function fmt(iso, tz, o) { if (!iso) return ''; try { return new Intl.DateTimeFormat('pl-PL', Object.assign({ timeZone: tz || 'Europe/Warsaw' }, o)).format(new Date(iso)); } catch (e) { return iso; } }
+function fmtLong(iso, tz) { return fmt(iso, tz, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ', godz. ' + fmt(iso, tz, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); }
+function fmtShort(iso, tz) { return fmt(iso, tz, { day: 'numeric', month: 'long' }) + ', ' + fmt(iso, tz, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); }
+function plOs(n) { return n === 1 ? 'osoba' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'osoby' : 'osób'; }
+
+// ---------- skórka: profil uczestnika ma pierwszeństwo; bez profilu – motyw wydarzenia ----------
+function skin(m, force) {
+  if (!window.QProfil || !m || !QProfil.SKINS[m]) return;
+  var own = false; try { own = !!localStorage.getItem('quoz_profil'); } catch (e) {}
+  if (own && !force) return;
+  var p = QProfil.SKINS[m].p, r = document.documentElement;
+  for (var k in p) r.style.setProperty('--' + k, p[k]);
+  r.setAttribute('data-qskin', m);
+  var mt = document.querySelector('meta[name=theme-color]'); if (mt) mt.content = p.bg;
+}
+
+// ---------- plik .ics (wzorzec z Q Koła) ----------
+function icsDate(iso) { return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'); }
+function ics(ev) {
+  var e2 = function (x) { return String(x || '').replace(/([\\;,])/g, '\\$1').replace(/\r?\n/g, '\\n'); };
+  var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//QUOZ//Q Impreza//PL', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    'UID:impreza-' + ev.kod + '@quoz', 'DTSTAMP:' + icsDate(new Date().toISOString()), 'DTSTART:' + icsDate(ev.termin)];
+  if (ev.koniec) lines.push('DTEND:' + icsDate(ev.koniec));
+  lines.push('SUMMARY:' + e2(ev.nazwa));
+  if (ev.miejsce) lines.push('LOCATION:' + e2(ev.miejsce));
+  lines.push('DESCRIPTION:' + e2([ev.program, ev.dress ? 'Dress code: ' + ev.dress : '', pageUrl(ev.kod)].filter(Boolean).join('\n\n')), 'END:VEVENT', 'END:VCALENDAR');
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' }));
+  a.download = (ev.nazwa || 'zaproszenie').replace(/[\\\/:*?"<>|]/g, '-').slice(0, 60) + '.ics';
+  document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+var QMARK = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0F2A43"/><circle cx="31" cy="30" r="17" fill="none" stroke="#F4F1EA" stroke-width="8"/><path d="M31 19.5 L33.4 27.6 L41.5 30 L33.4 32.4 L31 40.5 L28.6 32.4 L20.5 30 L28.6 27.6 Z" fill="#E8742B"/><path d="M38 38 L50 50" stroke="#E8742B" stroke-width="9" stroke-linecap="round"/></svg>';
+function logoTag(ev, cls) { return ev.logo ? '<img class="' + (cls || '') + '" src="' + esc(API + '?action=logo&w=' + ev.kod + '&v=' + ev.logo) + '" alt="Logo: ' + esc(ev.nazwa) + '">' : QMARK; }
+
+/* =================== GOŚĆ =================== */
+var G = { w: '', g: '', d: null, ev: null, form: null, draft: null };
+function guestStart(w) {
+  G.w = w;
+  var m = /(?:^|[#&])g=([A-Za-z0-9-]+)/.exec(location.hash);
+  if (m) { ls('g_' + w, m[1].toUpperCase()); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  G.g = ls('g_' + w);
+  guestLoad();
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && G.g && !G.form) guestLoad(true); });
+}
+function guestLoad(quiet) {
+  var p = G.g ? post({ type: 'gosc', w: G.w, g: G.g, op: 'ja' }) : get('action=wydarzenie&w=' + encodeURIComponent(G.w));
+  p.then(function (d) {
+    if (!d.ok && G.g) { var err = d.error; ls('g_' + G.w, null); G.g = ''; return get('action=wydarzenie&w=' + encodeURIComponent(G.w)).then(function (x) { if (x.ok) x.warn = err; return x; }); }
+    return d;
+  }).then(function (d) {
+    if (!d.ok) { $('app').innerHTML = '<div class="hero">' + QMARK + '</div><h1>Q Impreza</h1><p class="sub">' + esc(d.error || 'Nie znaleziono wydarzenia.') + '</p>'; return; }
+    G.d = d; G.ev = d.ev; skin(d.ev.motyw); document.title = d.ev.nazwa + ' · zaproszenie';
+    if (!quiet || !G.form) guestDraw();
+  }).catch(function () { if (!quiet) $('app').innerHTML = '<p class="sub">' + NET + '</p><p><button class="btn" onclick="guestLoad()">Spróbuj ponownie</button></p>'; });
+}
+function guestOp(o, msg) {
+  o.type = 'gosc'; o.w = G.w; o.g = G.g;
+  return post(o).then(function (d) {
+    if (d.zadania) { G.d = d; }
+    if (!d.ok) { toast(d.error || 'Nie udało się zapisać.', 1); if (d.zadania) guestDraw(); return d; }
+    if (msg) toast(msg);
+    guestDraw(); return d;
+  }).catch(function () { toast(NET, 1); return { ok: 0 }; });
+}
+function guestDraw() {
+  var d = G.d, ev = d.ev, me = d.me, h = '';
+  if (ev.ogloszenie) h += '<div class="banner" role="status">📣 ' + esc(ev.ogloszenie) + '</div>';
+  h += '<div class="hero" style="margin-top:14px">' + logoTag(ev) + '<div><p class="eyebrow">Zaproszenie</p><h1>' + esc(ev.nazwa) + '</h1></div></div>';
+  if (me) h += '<p class="greet">Witaj, ' + esc(me.imie) + '!</p>';
+  if (d.warn) h += '<div class="card note">Ten link nie otwiera już osobistego zaproszenia. Poproś gospodarza o nowy link, żeby odpowiedzieć.</div>';
+  h += '<div class="card facts">';
+  if (ev.termin) h += '<div class="fact"><span class="ic">📅</span><div>' + esc(fmtLong(ev.termin, ev.strefa)) + (ev.koniec ? '<small>do ' + esc(fmtShort(ev.koniec, ev.strefa)) + '</small>' : '') + '</div></div>';
+  if (ev.miejsce) h += '<div class="fact"><span class="ic">📍</span><div>' + esc(ev.miejsce) + '<small><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.miejsce) + '" target="_blank" rel="noopener">Pokaż na mapie</a></small></div></div>';
+  if (ev.dress) h += '<div class="fact"><span class="ic">👔</span><div><small>Dress code</small>' + esc(ev.dress) + '</div></div>';
+  if (ev.opis) h += '<div class="fact"><span class="ic">✉️</span><div class="pre">' + esc(ev.opis) + '</div></div>';
+  if (ev.program) h += '<div class="fact"><span class="ic">🕗</span><div><small>Program</small><div class="pre">' + esc(ev.program) + '</div></div></div>';
+  if (ev.termin) h += '<div class="row" style="margin-top:4px"><button class="btn ghost sm" id="bics">📆 Dodaj do kalendarza</button></div>';
+  h += '</div>';
+  if (me) h += answerHTML(d) + tasksHTML(d) + questionHTML(d) +
+    '<p class="note" style="margin-top:28px">Zapisujemy tylko imię, odpowiedź, liczbę osób, uwagę, wybrane zadania i pytanie. Po spotkaniu wszystkie dane znikają. ' +
+    '<a href="#" id="bdel">Usuń moje dane teraz</a>.</p>';
+  else if (!d.warn) h += '<p class="note" style="margin-top:20px">Odpowiedzieć można z osobistego linku od gospodarza.</p>';
+  $('app').innerHTML = h;
+  if ($('bics')) $('bics').onclick = function () { ics(ev); };
+  if (me) { answerWire(d); tasksWire(d); questionWire(d); }
+  if ($('bdel')) $('bdel').onclick = function (e) {
+    e.preventDefault();
+    QOkno.pytaj({ tytul: 'Usunąć Twoje dane?', tekst: 'Zniknie odpowiedź, zapisy na zadania i pytanie. Link przestanie działać.', ok: 'Usuń', grozne: true }).then(function (y) {
+      if (!y) return;
+      post({ type: 'gosc', w: G.w, g: G.g, op: 'usunMojeDane' }).then(function (r) { if (r.ok) { ls('g_' + G.w, null); G.g = ''; toast('Dane usunięte.'); guestLoad(); } else toast(r.error || 'Nie udało się.', 1); }).catch(function () { toast(NET, 1); });
+    });
+  };
+}
+// Odpowiedź: Będę / Nie będę / Może, liczba osób i krótka uwaga
+var ODP = { tak: 'Będę', nie: 'Nie będę', moze: 'Może' };
+function answerHTML(d) {
+  var me = d.me, ev = d.ev, f = G.draft || { odp: me.odp, osoby: me.osoby, uwaga: me.uwaga }, can = d.mozna.odp;
+  G.draft = f;
+  var h = '<div class="card"><h2>Twoja odpowiedź</h2>';
+  if (me.odp) h += '<p class="sub" style="margin:0 0 6px">Zapisano: <span class="status ' + me.odp + '">' + ODP[me.odp] + '</span>' + (me.odp !== 'nie' ? ' · ' + me.osoby + ' ' + plOs(me.osoby) : '') + '</p>';
+  h += '<div class="choice" role="group" aria-label="Odpowiedź">' + ['tak', 'nie', 'moze'].map(function (k) { return '<button data-o="' + k + '" class="' + (f.odp === k ? 'on' : '') + '"' + (can ? '' : ' disabled') + ' aria-pressed="' + (f.odp === k) + '">' + ODP[k] + '</button>'; }).join('') + '</div>';
+  if (f.odp && f.odp !== 'nie') h += '<label class="lab">Ile osób (razem z Tobą)?</label><div class="step"><button id="om" aria-label="Mniej"' + (can ? '' : ' disabled') + '>−</button><span id="on">' + f.osoby + '</span><button id="op" aria-label="Więcej"' + (can ? '' : ' disabled') + '>+</button></div>' +
+    '<label class="lab" for="ou">Uwaga dla gospodarza (nieobowiązkowa)</label><input class="in" id="ou" maxlength="200" value="' + esc(f.uwaga) + '" placeholder="np. wegetariańskie, bez glutenu, przyjadę później"' + (can ? '' : ' disabled') + '>' +
+    '<p class="note" style="margin:6px 0 0">Wystarczy ogólne słowo. Uwagę widzi tylko gospodarz.</p>';
+  if (can) h += '<div class="row" style="margin-top:14px"><button class="btn wide" id="osave"' + (f.odp ? '' : ' disabled') + '>' + (me.odp ? 'Zapisz zmianę' : 'Zapisz odpowiedź') + '</button></div>' +
+    '<p class="note" style="margin:8px 0 0">Odpowiedź można zmienić do ' + esc(fmtShort(ev.termin_odp, ev.strefa)) + '.</p>';
+  else h += '<p class="note">Termin odpowiedzi minął' + (me.odp ? '' : ' i nie zapisaliśmy odpowiedzi') + '. Jeśli coś się zmieniło, napisz do gospodarza.</p>';
+  return h + '</div>';
+}
+function answerWire(d) {
+  var f = G.draft;
+  Array.prototype.forEach.call(document.querySelectorAll('.choice button'), function (b) { b.onclick = function () { f.odp = b.getAttribute('data-o'); keepU(); guestDraw(); }; });
+  function keepU() { if ($('ou')) f.uwaga = $('ou').value; }
+  if ($('om')) $('om').onclick = function () { keepU(); f.osoby = Math.max(1, f.osoby - 1); guestDraw(); };
+  if ($('op')) $('op').onclick = function () { keepU(); f.osoby = Math.min(5, f.osoby + 1); guestDraw(); };
+  if ($('osave')) $('osave').onclick = function () {
+    keepU(); this.disabled = true;
+    guestOp({ op: 'odpowiedz', odp: f.odp, osoby: f.osoby, uwaga: f.uwaga }, f.odp === 'nie' ? 'Zapisano. Szkoda, że Cię nie będzie.' : 'Zapisano. Do zobaczenia!').then(function (r) { if (r.ok) G.draft = null; guestDraw(); });
+  };
+}
+// Kto co przynosi
+function tasksHTML(d) {
+  if (!d.zadania.length) return '';
+  var can = d.mozna.zadania && d.me.odp !== 'nie', h = '<div class="card"><h2>Kto co przynosi</h2>';
+  if (d.me.odp === 'nie') h += '<p class="note" style="margin-top:0">Zadania można wziąć po odpowiedzi „Będę” albo „Może”.</p>';
+  else if (!d.mozna.zadania) h += '<p class="note" style="margin-top:0">Zapisy na zadania są już zamknięte.</p>';
+  h += d.zadania.map(function (z) {
+    var free = z.limit ? z.limit - z.zajete : -1, meta = z.gospodarz ? 'zapewnia gospodarz' : z.limit ? (free > 0 ? 'wolne miejsca: ' + free + ' z ' + z.limit : 'wszystkie miejsca zajęte') : (z.zajete ? 'zapisanych: ' + z.zajete : 'bez limitu');
+    var btn = z.gospodarz ? '' : z.moje ? '<button class="btn ghost sm" data-out="' + z.id + '"' + (d.mozna.zadania ? '' : ' disabled') + '>Rezygnuję</button>' : '<button class="btn sm" data-take="' + z.id + '"' + (can && free !== 0 ? '' : ' disabled') + '>Biorę</button>';
+    return '<div class="task' + (z.moje ? ' mine' : '') + '"><div><b>' + (z.kategoria === 'jedzenie' ? '🍽️ ' : '🎁 ') + esc(z.nazwa) + '</b>' + (z.opis ? '<div class="meta">' + esc(z.opis) + '</div>' : '') + '<div class="meta">' + meta + (z.moje ? ' · <b style="font-size:14px;color:var(--ok)">Twoje</b>' : '') + '</div></div>' + btn + '</div>';
+  }).join('');
+  return h + '</div>';
+}
+function tasksWire() {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-take]'), function (b) { b.onclick = function () { b.disabled = true; guestOp({ op: 'wezZadanie', id: +b.getAttribute('data-take') }, 'Dziękujemy! Zadanie jest Twoje.'); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-out]'), function (b) { b.onclick = function () { b.disabled = true; guestOp({ op: 'oddajZadanie', id: +b.getAttribute('data-out') }, 'Zwolniono miejsce.'); }; });
+}
+// Pytanie do Quizu: jedno na gościa; formularz wspólny z moderacją w panelu
+var TYP = { abcd: 'A–D', pf: 'Prawda/Fałsz', liczba: 'Liczba' }, STAT = { nowe: 'czeka na gospodarza', zatwierdzone: 'zatwierdzone', do_poprawy: 'do poprawy', odrzucone: 'odrzucone' };
+function qBlank() { return { typ: 'abcd', tresc: '', warianty: ['', '', '', ''], poprawna: '', tolerancja: '', ciekawostka: '', pokaz_autora: true }; }
+function qCopy(q) { return { id: q.id, typ: q.typ, tresc: q.tresc, warianty: (q.warianty && q.warianty.length ? q.warianty : ['', '', '', '']).slice(), poprawna: q.poprawna, tolerancja: q.tolerancja == null ? '' : String(q.tolerancja).replace('.', ','), ciekawostka: q.ciekawostka, pokaz_autora: q.pokaz_autora !== false }; }
+function qFormHTML(f, who) {
+  var h = '<div class="seg" role="group" aria-label="Rodzaj pytania" style="margin-top:6px">' + ['abcd', 'pf', 'liczba'].map(function (k) { return '<button data-qt="' + k + '" class="' + (f.typ === k ? 'on' : '') + '">' + TYP[k] + '</button>'; }).join('') + '</div>' +
+    '<label class="lab" for="qtr">' + (f.typ === 'pf' ? 'Zdanie, które jest prawdziwe albo fałszywe' : 'Treść pytania') + '</label><textarea class="in" id="qtr" maxlength="200" rows="3">' + esc(f.tresc) + '</textarea><div class="cnt" id="qtc">' + f.tresc.length + '/200</div>';
+  if (f.typ === 'abcd') h += '<label class="lab">Odpowiedzi (zaznacz poprawną)</label>' + [0, 1, 2, 3].map(function (i) { var L = 'ABCD'[i]; return '<div class="opt"><label><input type="radio" name="qok" value="' + L + '"' + (f.poprawna === L ? ' checked' : '') + '>' + L + '</label><input class="in" id="qv' + i + '" maxlength="100" value="' + esc(f.warianty[i] || '') + '" aria-label="Odpowiedź ' + L + '"></div>'; }).join('');
+  else if (f.typ === 'pf') h += '<label class="lab">Poprawna odpowiedź</label><div class="seg">' + [['P', 'Prawda'], ['F', 'Fałsz']].map(function (x) { return '<button data-pf="' + x[0] + '" class="' + (f.poprawna === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  else h += '<div class="grid2"><div><label class="lab" for="qnum">Poprawna liczba</label><input class="in" id="qnum" inputmode="decimal" value="' + esc(String(f.poprawna || '').replace('.', ',')) + '"></div><div><label class="lab" for="qtol">Tolerancja ± (nieobowiązkowa)</label><input class="in" id="qtol" inputmode="decimal" value="' + esc(f.tolerancja) + '" placeholder="np. 5"></div></div>';
+  h += '<label class="lab" for="qci">Ciekawostka po odpowiedzi (jedno zdanie, nieobowiązkowe)</label><input class="in" id="qci" maxlength="200" value="' + esc(f.ciekawostka) + '">' +
+    '<label class="chk"><input type="checkbox" id="qau"' + (f.pokaz_autora ? ' checked' : '') + '><span>Pokaż ' + (who ? 'imię autora' : 'moje imię jako autora') + '<br><span class="note">Imię pojawi się na ekranie sali po odsłonięciu odpowiedzi.</span></span></label>' +
+    '<div class="prev" id="qprev"></div>';
+  return h;
+}
+function qRead(f) {
+  if ($('qtr')) f.tresc = $('qtr').value;
+  if (f.typ === 'abcd') { for (var i = 0; i < 4; i++) if ($('qv' + i)) f.warianty[i] = $('qv' + i).value; var r = document.querySelector('input[name=qok]:checked'); if (r) f.poprawna = r.value; }
+  if (f.typ === 'liczba') { if ($('qnum')) f.poprawna = $('qnum').value; if ($('qtol')) f.tolerancja = $('qtol').value; }
+  if ($('qci')) f.ciekawostka = $('qci').value; if ($('qau')) f.pokaz_autora = $('qau').checked;
+  return f;
+}
+function qPrev(f, name) {
+  var el = $('qprev'); if (!el) return; qRead(f);
+  var ans = f.typ === 'abcd' ? '<div class="ans">' + [0, 1, 2, 3].map(function (i) { return '<span class="' + (f.poprawna === 'ABCD'[i] ? 'ok' : '') + '"><b>' + 'ABCD'[i] + '.</b> ' + esc(f.warianty[i] || '…') + '</span>'; }).join('') + '</div>'
+    : f.typ === 'pf' ? '<div class="ans"><span class="' + (f.poprawna === 'P' ? 'ok' : '') + '">✓ Prawda</span><span class="' + (f.poprawna === 'F' ? 'ok' : '') + '">✗ Fałsz</span></div>'
+    : '<div class="ans"><span class="ok">Poprawna: ' + esc(f.poprawna || '…') + (f.tolerancja ? ' ± ' + esc(f.tolerancja) : '') + '</span></div>';
+  var ex = [f.pokaz_autora ? 'Pytanie od: ' + name + (/[.!?]$/.test(name) ? '' : '.') : '', f.ciekawostka].filter(Boolean).join(' ');
+  el.innerHTML = '<div class="note" style="margin-bottom:6px">Tak to zobaczą goście po odsłonięciu odpowiedzi:</div><div class="q">' + esc(f.tresc || 'Treść pytania') + '</div>' + ans + (ex ? '<div class="ex">' + esc(ex) + '</div>' : '');
+}
+function qWire(f, name, redraw) {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-qt]'), function (b) { b.onclick = function () { qRead(f); var t = b.getAttribute('data-qt'); if (t !== f.typ) { f.typ = t; f.poprawna = ''; } redraw(); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pf]'), function (b) { b.onclick = function () { qRead(f); f.poprawna = b.getAttribute('data-pf'); redraw(); }; });
+  var upd = function () { if ($('qtc')) $('qtc').textContent = $('qtr').value.length + '/200'; qPrev(f, name); };
+  Array.prototype.forEach.call(document.querySelectorAll('#qtr,#qci,#qnum,#qtol,[id^=qv],input[name=qok],#qau'), function (e) { e.oninput = upd; e.onchange = upd; });
+  qPrev(f, name);
+}
+function qPayload(f) { qRead(f); return { typ: f.typ, tresc: f.tresc, warianty: f.warianty, poprawna: f.typ === 'liczba' ? String(f.poprawna).replace(',', '.') : f.poprawna, tolerancja: String(f.tolerancja || '').replace(',', '.'), ciekawostka: f.ciekawostka, pokaz_autora: f.pokaz_autora }; }
+function questionHTML(d) {
+  var q = d.pytanie, can = d.mozna.pytanie && !(q && q.status === 'zatwierdzone'), ev = d.ev;
+  var h = '<div class="card"><h2>Twoje pytanie do Quizu</h2>';
+  if (q && !G.form) {
+    h += '<p style="margin:0 0 8px"><span class="status ' + q.status + '">' + STAT[q.status] + '</span></p><div class="qcard"><div class="note">' + TYP[q.typ] + '</div><div class="qt">' + esc(q.tresc) + '</div>' +
+      (q.typ === 'abcd' ? '<div class="qa">' + q.warianty.map(function (v, i) { return 'ABCD'[i] === q.poprawna ? '<b>' + 'ABCD'[i] + '. ' + esc(v) + '</b>' : 'ABCD'[i] + '. ' + esc(v); }).join(' · ') + '</div>' : q.typ === 'pf' ? '<div class="qa">Poprawna: <b>' + (q.poprawna === 'P' ? 'Prawda' : 'Fałsz') + '</b></div>' : '<div class="qa">Poprawna: <b>' + esc(String(q.poprawna).replace('.', ',')) + (q.tolerancja ? ' ± ' + esc(String(q.tolerancja).replace('.', ',')) : '') + '</b></div>') +
+      (q.ciekawostka ? '<div class="qa" style="margin-top:6px">Ciekawostka: ' + esc(q.ciekawostka) + '</div>' : '') + '</div>';
+    if (q.uwaga) h += '<div class="banner" style="background:var(--mid)">Uwaga gospodarza: ' + esc(q.uwaga) + '</div>';
+    if (can) h += '<div class="row" style="margin-top:12px"><button class="btn sm" id="qedit">Popraw pytanie</button><button class="btn ghost sm" id="qdel">Usuń</button></div><p class="note">Pytanie można poprawiać do ' + esc(fmtShort(ev.termin_pytan, ev.strefa)) + ' albo do zatwierdzenia przez gospodarza.</p>';
+    else if (q.status !== 'zatwierdzone') h += '<p class="note">Termin dodawania pytań minął.</p>';
+    return h + '</div>';
+  }
+  if (!can) return h + '<p class="note" style="margin:0">Termin dodawania pytań minął.</p></div>';
+  if (!G.form) return h + '<p class="sub" style="margin-top:0">Każdy gość może dodać jedno pytanie do wspólnego Quizu.</p><div class="row" style="margin-top:12px"><button class="btn" id="qnew">Dodaj pytanie</button></div></div>';
+  h += '<p class="note" style="margin-top:0">Pytanie dotyczy wspólnych wspomnień albo mijającego roku, ma jedną niesporną odpowiedź i nikogo nie ośmiesza.</p>' + qFormHTML(G.form) +
+    '<div id="qerr" class="err" role="alert"></div><div class="row" style="margin-top:12px"><button class="btn" id="qsave">Zapisz pytanie</button><button class="btn ghost" id="qcancel">Anuluj</button></div>' +
+    '<p class="note">Pytanie można poprawiać do ' + esc(fmtShort(ev.termin_pytan, ev.strefa)) + ' albo do zatwierdzenia przez gospodarza.</p>';
+  return h + '</div>';
+}
+function questionWire(d) {
+  if ($('qnew')) $('qnew').onclick = function () { G.form = qBlank(); guestDraw(); };
+  if ($('qedit')) $('qedit').onclick = function () { G.form = qCopy(d.pytanie); guestDraw(); };
+  if ($('qdel')) $('qdel').onclick = function () { QOkno.pytaj({ tytul: 'Usunąć pytanie?', ok: 'Usuń', grozne: true }).then(function (y) { if (y) guestOp({ op: 'usunPytanie' }, 'Pytanie usunięte.'); }); };
+  if (!G.form) return;
+  qWire(G.form, d.me.imie, function () { guestDraw(); });
+  $('qcancel').onclick = function () { G.form = null; guestDraw(); };
+  $('qsave').onclick = function () {
+    var b = this, o = qPayload(G.form); o.op = 'zapiszPytanie'; if (G.form.id) o.id = G.form.id; b.disabled = true;
+    o.type = 'gosc'; o.w = G.w; o.g = G.g;
+    post(o).then(function (r) {
+      b.disabled = false;
+      if (!r.ok) { $('qerr').textContent = r.error || 'Nie udało się zapisać.'; return; }
+      G.d = r; G.form = null; toast('Pytanie zapisane. Dziękujemy!'); guestDraw();
+    }).catch(function () { b.disabled = false; $('qerr').textContent = NET; });
+  };
+}
+
+/* =================== PANEL GOSPODARZA (#admin) =================== */
+var A = { pin: '', w: '', d: null, tab: 'goscie', list: null, edit: null, qf: null, qfilter: '' };
+function adminStart() {
+  document.documentElement.classList.add('admin');
+  A.pin = ls('pin'); A.w = ls('w'); A.tab = ls('tab') || 'goscie';
+  if (!A.pin) return adminLogin();
+  adminOpen();
+}
+function adminLogin(msg) {
+  $('app').innerHTML = '<div class="hero">' + QMARK + '<div><p class="eyebrow">Q Impreza</p><h1>Panel gospodarza</h1></div></div>' +
+    '<div class="card" style="max-width:440px"><label class="lab" for="lw" style="margin-top:0">Kod wydarzenia</label><input class="in" id="lw" autocapitalize="characters" autocomplete="off" value="' + esc(A.w) + '" placeholder="np. ABCD2345">' +
+    '<p class="note" style="margin:6px 0 0">Właściciel QUOZ może zostawić puste pole i zobaczy wszystkie wydarzenia.</p>' +
+    '<label class="lab" for="lp">PIN</label><input class="in" id="lp" type="password" inputmode="numeric" autocomplete="current-password">' +
+    '<div id="lerr" class="err" role="alert">' + esc(msg || '') + '</div><div class="row" style="margin-top:14px"><button class="btn wide" id="lgo">Wejdź</button></div></div>';
+  var go = function () { A.w = $('lw').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); A.pin = $('lp').value.trim(); if (!A.pin) return; ls('w', A.w || null); adminOpen(true); };
+  $('lgo').onclick = go; $('lp').onkeydown = function (e) { if (e.key === 'Enter') go(); };
+  $('lp').focus();
+}
+function aop(o) {
+  o.type = 'admin'; o.pin = A.pin; if (A.w && !o.w) o.w = A.w;
+  return post(o).then(function (d) {
+    if (!d.ok && d.error === 'pin') { ls('pin', null); adminLogin('Błędny PIN albo kod wydarzenia.'); throw new Error('pin'); }
+    return d;
+  });
+}
+function adminOpen(fresh) {
+  var p = A.w ? aop({ op: 'zestawienie' }) : aop({ op: 'wydarzenia' });
+  p.then(function (d) {
+    if (!d.ok) { if (A.w) { A.w = ''; ls('w', null); return adminOpen(fresh); } return adminLogin(d.error); }
+    ls('pin', A.pin);
+    if (A.w) { A.d = d; adminDraw(); } else { A.list = d; eventsDraw(); }
+  }).catch(function (e) { if (e.message !== 'pin') $('app').innerHTML = '<p class="sub">' + NET + '</p><p><button class="btn" onclick="adminOpen()">Spróbuj ponownie</button></p>'; });
+}
+function eventsDraw() {
+  var L = A.list.wydarzenia || [];
+  var h = '<div class="hero">' + QMARK + '<div><p class="eyebrow">Q Impreza · panel</p><h1>Wydarzenia</h1></div></div>' +
+    (A.list.owner ? '<div class="row"><button class="btn" id="enew">+ Nowe wydarzenie</button></div>' : '') +
+    '<div class="glist evlist">' + (L.length ? L.map(function (e) { return '<div class="grow" data-w="' + esc(e.kod) + '" tabindex="0"><div><div class="nm">' + esc(e.nazwa) + '</div><div class="dt">' + esc(e.termin_l ? e.termin_l.replace('T', ', ') : '') + ' · kod ' + esc(e.kod) + ' · gości: ' + e.goscie + ' · będzie: ' + e.tak + '</div></div><div class="acts"><span class="btn ghost sm">Otwórz</span></div></div>'; }).join('') : '<p class="sub">Nie ma jeszcze wydarzeń.</p>') + '</div>' +
+    '<p class="note" style="margin-top:20px"><a href="#" id="lout">Wyloguj z panelu</a></p>';
+  $('app').innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-w]'), function (r) { r.onclick = function () { A.w = r.getAttribute('data-w'); ls('w', A.w); adminOpen(); }; });
+  if ($('enew')) $('enew').onclick = function () { A.d = null; A.tab = 'wydarzenie'; adminDraw(); };
+  $('lout').onclick = function (e) { e.preventDefault(); ls('pin', null); ls('w', null); A.pin = ''; A.w = ''; adminLogin(); };
+}
+var TABS = [['goscie', 'Goście'], ['zadania', 'Zadania'], ['pytania', 'Pytania'], ['wydarzenie', 'Wydarzenie'], ['sala', 'Sala i ogłoszenie']];
+function adminDraw() {
+  var d = A.d, ev = d ? d.ev : null;
+  var h = '<div class="hero">' + (ev ? logoTag(ev) : QMARK) + '<div><p class="eyebrow">Q Impreza · panel gospodarza</p><h1>' + esc(ev ? ev.nazwa : 'Nowe wydarzenie') + '</h1>' +
+    (ev ? '<p class="sub" style="margin-top:4px">' + esc(fmtLong(ev.termin, ev.strefa)) + ' · kod <b>' + esc(ev.kod) + '</b></p>' : '') + '</div></div>';
+  if (ev) h += '<div class="row"><a class="btn ghost sm" href="' + esc(pageUrl(ev.kod)) + '" target="_blank">Zaproszenie ↗</a><a class="btn ghost sm" href="#sala/' + esc(ev.kod) + '" target="_blank">Ekran sali ↗</a>' +
+    '<button class="btn ghost sm" id="arf">Odśwież</button>' + (d.owner ? '<button class="btn ghost sm" id="alist">Wszystkie wydarzenia</button>' : '') + '<button class="btn ghost sm" id="lout">Wyloguj</button></div>' +
+    '<div class="atabs" role="tablist">' + TABS.map(function (t) { return '<button class="atab' + (A.tab === t[0] ? ' on' : '') + '" data-t="' + t[0] + '" role="tab">' + t[1] + '</button>'; }).join('') + '</div>';
+  else { A.tab = 'wydarzenie'; h += '<div class="row"><button class="btn ghost sm" id="alist">← Wszystkie wydarzenia</button></div>'; }
+  h += '<div id="tab"></div>';
+  $('app').innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll('.atab'), function (b) { b.onclick = function () { A.tab = b.getAttribute('data-t'); ls('tab', A.tab); A.edit = null; A.qf = null; Array.prototype.forEach.call(document.querySelectorAll(".atab"), function (x) { x.classList.toggle("on", x === b); }); $("tab").innerHTML = "<p class=\"muted\">Wczytuję…</p>"; adminOpen(); }; });
+  if ($('arf')) $('arf').onclick = function () { adminOpen(); };
+  if ($('alist')) $('alist').onclick = function () { A.w = ''; ls('w', null); adminOpen(); };
+  if ($('lout')) $('lout').onclick = function () { ls('pin', null); A.pin = ''; adminLogin(); };
+  ({ goscie: tabGuests, zadania: tabTasks, pytania: tabQuestions, wydarzenie: tabEvent, sala: tabSala })[A.tab]();
+}
+function run(o, msg) {
+  return aop(o).then(function (d) {
+    if (!d.ok) { toast(d.error || 'Nie udało się zapisać.', 1); return d; }
+    if (d.goscie) { A.d = d; if (d.ev && d.ev.kod) { A.w = d.ev.kod; ls('w', A.w); } }
+    if (msg) toast(msg);
+    adminDraw(); return d;
+  }).catch(function (e) { if (e.message !== 'pin') toast(NET, 1); return { ok: 0 }; });
+}
+// --- Goście ---
+var SZABLON = '{imie}, zapraszam na „{nazwa}” – {termin}. Szczegóły i potwierdzenie obecności: {link}';
+function inviteText(g) {
+  var ev = A.d.ev, link = pageUrl(ev.kod) + '#g=' + g.kod;
+  return (ls('szablon') || SZABLON).replace(/\{imie\}/g, g.imie).replace(/\{nazwa\}/g, ev.nazwa).replace(/\{termin\}/g, fmtLong(ev.termin, ev.strefa)).replace(/\{link\}/g, link);
+}
+function shareText(t, who) {
+  if (navigator.share && touch()) return navigator.share({ text: t }).catch(function () {});
+  var show = function () { QOkno.pytaj({ tytul: 'Zaproszenie dla: ' + who, tekst: 'Zaznacz tekst i skopiuj go.', html: '<div class="qo-link">' + esc(t) + '</div>', ok: 'Gotowe', bezAnuluj: true }); };
+  if (navigator.clipboard && window.isSecureContext !== false) return navigator.clipboard.writeText(t).then(function () { toast('Skopiowano zaproszenie dla: ' + who); }).catch(show);
+  show();
+}
+function tabGuests() {
+  var d = A.d, gs = d.goscie, c = { tak: 0, takN: 0, moze: 0, mozeN: 0, nie: 0, brak: 0 };
+  gs.forEach(function (g) { if (g.odp === 'tak') { c.tak += g.osoby; c.takN++; } else if (g.odp === 'moze') { c.moze += g.osoby; c.mozeN++; } else if (g.odp === 'nie') c.nie++; else c.brak++; });
+  var h = '<div class="card"><div class="sum"><div><b>' + c.tak + '</b><span>' + plOs(c.tak) + ' potwierdziło (' + c.takN + ' odp.)</span></div><div><b>' + c.moze + '</b><span>może (' + c.mozeN + ' odp.)</span></div><div><b>' + c.nie + '</b><span>nie będzie</span></div><div><b>' + c.brak + '</b><span>bez odpowiedzi</span></div></div>' +
+    '<div class="row" style="margin-top:12px"><button class="btn ghost sm" id="gcsv">Pobierz zestawienie CSV</button></div></div>';
+  h += '<div class="card"><h2>Dodaj gości</h2><p class="note" style="margin-top:0">Każdy w osobnym wierszu: imię z inicjałem albo pseudonim (bez nazwisk i telefonów).</p><textarea class="in" id="gadd" rows="3" placeholder="Ania K.&#10;Bartek N."></textarea><div class="row" style="margin-top:10px"><button class="btn" id="gaddb">Dodaj</button></div></div>';
+  h += '<div class="card"><h2>Goście (' + gs.length + ')</h2><p class="note" style="margin-top:0">„Wyślij” ' + (touch() ? 'otwiera wybór komunikatora' : 'kopiuje do schowka') + ' krótki tekst z osobistym linkiem gościa. <a href="#" id="gtpl">Zmień tekst zaproszenia</a></p><div class="glist">' +
+    gs.map(function (g) {
+      return '<div class="grow"><div><div class="nm">' + esc(g.imie) + ' <span class="status ' + (g.odp || '') + '">' + (g.odp ? ODP[g.odp] : 'bez odpowiedzi') + '</span></div><div class="dt">' +
+        (g.odp === 'tak' || g.odp === 'moze' ? g.osoby + ' ' + plOs(g.osoby) : '') + (g.uwaga ? ' · „' + esc(g.uwaga) + '”' : '') + (g.zadania.length ? ' · ' + esc(g.zadania.join(', ')) : '') +
+        (d.pytania.some(function (q) { return q.autor === g.id; }) ? ' · ❓ pytanie' : '') + '</div></div>' +
+        '<div class="acts"><button class="btn sm" data-share="' + g.id + '">Wyślij</button><button class="ib" data-ged="' + g.id + '" title="Zmień" aria-label="Zmień: ' + esc(g.imie) + '">✎</button><button class="ib del" data-gdel="' + g.id + '" title="Usuń" aria-label="Usuń: ' + esc(g.imie) + '">🗑</button></div></div>';
+    }).join('') + '</div></div>';
+  $('tab').innerHTML = h;
+  $('gaddb').onclick = function () { var n = $('gadd').value.split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean); if (n.length) run({ op: 'dodajGoscia', imiona: n }, 'Dodano: ' + n.length + '.'); };
+  $('gcsv').onclick = function () { aop({ op: 'eksportCsv' }).then(function (r) { if (!r.ok) return toast(r.error, 1); dl(new Blob(['﻿' + r.csv], { type: 'text/csv;charset=utf-8' }), 'Goście – ' + r.nazwa + '.csv'); }); };
+  $('gtpl').onclick = function (e) { e.preventDefault(); QOkno.wpisz({ tytul: 'Tekst zaproszenia', tekst: 'Wstawki: {imie}, {nazwa}, {termin}, {link}. Tekst zostaje na tym urządzeniu.', wartosc: ls('szablon') || SZABLON, max: 400, ok: 'Zapisz' }).then(function (t) { if (t) { ls('szablon', t.indexOf('{link}') >= 0 ? t : t + ' {link}'); toast('Zapisano tekst zaproszenia.'); } }); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-share]'), function (b) { b.onclick = function () { var g = gs.find(function (x) { return x.id === +b.getAttribute('data-share'); }); shareText(inviteText(g), g.imie); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-gdel]'), function (b) { b.onclick = function () { var g = gs.find(function (x) { return x.id === +b.getAttribute('data-gdel'); }); QOkno.pytaj({ tytul: 'Usunąć gościa „' + g.imie + '”?', tekst: 'Zniknie odpowiedź, zapisy na zadania i pytanie. Link gościa przestanie działać.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) run({ op: 'usunGoscia', id: g.id }, 'Usunięto.'); }); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ged]'), function (b) { b.onclick = function () { guestEdit(gs.find(function (x) { return x.id === +b.getAttribute('data-ged'); })); }; });
+}
+function guestEdit(g) {
+  var o = document.createElement('div'); o.className = 'ov';
+  o.innerHTML = '<div class="card" role="dialog" aria-modal="true" style="max-width:480px;width:100%;margin:auto"><h2>' + esc(g.imie) + '</h2><label class="lab" for="ei">Imię z inicjałem albo pseudonim</label><input class="in" id="ei" maxlength="40" value="' + esc(g.imie) + '">' +
+    '<label class="lab">Odpowiedź (np. przekazana telefonicznie)</label><div class="seg" id="eo">' + [['', 'brak'], ['tak', 'Będę'], ['moze', 'Może'], ['nie', 'Nie będę']].map(function (x) { return '<button data-v="' + x[0] + '" class="' + ((g.odp || '') === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+    '<label class="lab" for="en">Liczba osób</label><input class="in" id="en" type="number" min="1" max="5" value="' + g.osoby + '"><label class="lab" for="eu">Uwaga</label><input class="in" id="eu" maxlength="200" value="' + esc(g.uwaga) + '">' +
+    '<label class="chk"><input type="checkbox" id="ek"><span>Nowy osobisty link<br><span class="note">Dawny link przestanie działać (np. gdy trafił do niewłaściwej osoby).</span></span></label>' +
+    '<div class="row" style="margin-top:16px"><button class="btn" id="es">Zapisz</button><button class="btn ghost" id="ec">Anuluj</button></div></div>';
+  document.body.appendChild(o);
+  var odp = g.odp || '';
+  Array.prototype.forEach.call(o.querySelectorAll('#eo button'), function (b) { b.onclick = function () { odp = b.getAttribute('data-v'); Array.prototype.forEach.call(o.querySelectorAll('#eo button'), function (x) { x.classList.toggle('on', x === b); }); }; });
+  $('ec').onclick = function () { o.remove(); };
+  $('es').onclick = function () { run({ op: 'edytujGoscia', id: g.id, imie: $('ei').value, odp: odp, osoby: +$('en').value || 1, uwaga: $('eu').value, nowyKod: $('ek').checked }, 'Zapisano.').then(function (r) { if (r.ok) o.remove(); }); };
+}
+function dl(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name.replace(/[\\\/:*?"<>|]/g, '-'); document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+// --- Zadania ---
+function tabTasks() {
+  var zs = A.d.zadania, e = A.edit || { nazwa: '', opis: '', kategoria: 'jedzenie', limit: 1, gospodarz: false };
+  var brak = zs.filter(function (z) { return !z.gospodarz && z.limit && z.kto.length < z.limit; });
+  var h = '<div class="card"><h2>Kto co przynosi</h2>' + (zs.length ? '<p class="note" style="margin-top:0">' + (brak.length ? '<span class="brak">Braki: ' + brak.map(function (z) { return esc(z.nazwa) + ' (' + (z.limit - z.kto.length) + ')'; }).join(', ') + '</span>' : 'Wszystkie miejsca z limitem są obsadzone.') + '</p>' : '<p class="sub">Nie ma jeszcze zadań. Dodaj pierwsze poniżej.</p>') +
+    zs.map(function (z, i) {
+      return '<div class="grow" style="margin-top:8px"><div><div class="nm">' + (z.kategoria === 'jedzenie' ? '🍽️ ' : '🎁 ') + esc(z.nazwa) + '</div><div class="dt">' + (z.opis ? esc(z.opis) + ' · ' : '') + (z.gospodarz ? 'zapewnia gospodarz' : (z.limit ? 'obsada ' + z.kto.length + ' z ' + z.limit : 'bez limitu, zapisanych ' + z.kto.length)) + '</div>' +
+        '<div>' + z.kto.map(function (k) { return '<span class="chip">' + esc(k.imie) + '<button data-un="' + z.id + ':' + k.id + '" aria-label="Wypisz: ' + esc(k.imie) + '">×</button></span>'; }).join('') + '</div></div>' +
+        '<div class="acts"><button class="ib" data-up="' + i + '" aria-label="Wyżej"' + (i ? '' : ' disabled') + '>↑</button><button class="ib" data-zed="' + z.id + '" aria-label="Zmień">✎</button><button class="ib del" data-zdel="' + z.id + '" aria-label="Usuń">🗑</button></div></div>';
+    }).join('') + '</div>';
+  h += '<div class="card" id="zform"><h2>' + (e.id ? 'Zmień zadanie' : 'Nowe zadanie') + '</h2><div class="grid2"><div><label class="lab" for="zn">Nazwa</label><input class="in" id="zn" maxlength="120" value="' + esc(e.nazwa) + '" placeholder="np. sałatka, ciasto, muzyka"></div>' +
+    '<div><label class="lab" for="zo">Opis (nieobowiązkowy)</label><input class="in" id="zo" maxlength="300" value="' + esc(e.opis) + '"></div>' +
+    '<div><label class="lab">Kategoria</label><div class="seg" id="zk">' + [['jedzenie', '🍽️ Jedzenie'], ['inne', '🎁 Inne']].map(function (x) { return '<button data-v="' + x[0] + '" class="' + (e.kategoria === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
+    '<div><label class="lab" for="zl">Limit osób (0 = bez limitu)</label><input class="in" id="zl" type="number" min="0" max="50" value="' + e.limit + '"></div></div>' +
+    '<label class="chk"><input type="checkbox" id="zg"' + (e.gospodarz ? ' checked' : '') + '><span>Zapewnia gospodarz<br><span class="note">Goście widzą pozycję, ale nie mogą się na nią zapisać.</span></span></label>' +
+    '<div class="row" style="margin-top:14px"><button class="btn" id="zs">' + (e.id ? 'Zapisz zmiany' : 'Dodaj zadanie') + '</button>' + (e.id ? '<button class="btn ghost" id="zc">Anuluj</button>' : '') + '</div></div>';
+  $('tab').innerHTML = h;
+  var kat = e.kategoria;
+  Array.prototype.forEach.call(document.querySelectorAll('#zk button'), function (b) { b.onclick = function () { kat = b.getAttribute('data-v'); Array.prototype.forEach.call(document.querySelectorAll('#zk button'), function (x) { x.classList.toggle('on', x === b); }); }; });
+  $('zs').onclick = function () { run({ op: 'zapiszZadanie', id: e.id, nazwa: $('zn').value, opis: $('zo').value, kategoria: kat, limit: +$('zl').value || 0, gospodarz: $('zg').checked }, 'Zapisano zadanie.').then(function (r) { if (r.ok) { A.edit = null; adminDraw(); } }); };
+  if ($('zc')) $('zc').onclick = function () { A.edit = null; adminDraw(); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-zed]'), function (b) { b.onclick = function () { A.edit = Object.assign({}, zs.find(function (z) { return z.id === +b.getAttribute('data-zed'); })); adminDraw(); $('zform').scrollIntoView({ behavior: 'smooth' }); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-zdel]'), function (b) { b.onclick = function () { var z = zs.find(function (x) { return x.id === +b.getAttribute('data-zdel'); }); QOkno.pytaj({ tytul: 'Usunąć zadanie „' + z.nazwa + '”?', tekst: z.kto.length ? 'Zapisani goście (' + z.kto.length + ') zostaną wypisani.' : '', ok: 'Usuń', grozne: true }).then(function (y) { if (y) run({ op: 'usunZadanie', id: z.id }, 'Usunięto.'); }); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-un]'), function (b) { b.onclick = function () { var p = b.getAttribute('data-un').split(':'); run({ op: 'usunPrzydzial', zadanie: +p[0], gosc: +p[1] }, 'Wypisano.'); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-up]'), function (b) { b.onclick = function () { var i = +b.getAttribute('data-up'), ids = zs.map(function (z) { return z.id; }); ids.splice(i - 1, 2, ids[i], ids[i - 1]); run({ op: 'kolejnosc', co: 'zadania', ids: ids }); }; });
+}
+// --- Pytania ---
+function tabQuestions() {
+  var d = A.d, qs = d.pytania, n = qs.length, gs = d.goscie.length, f = A.qfilter;
+  var cnt = { nowe: 0, zatwierdzone: 0, do_poprawy: 0, odrzucone: 0 }; qs.forEach(function (q) { cnt[q.status]++; });
+  var h = '<div class="card"><h2>Pytania gości</h2><p class="sub" style="margin-top:0">Pytanie dodało <b>' + n + '</b> z ' + gs + ' gości. Zatwierdzone: ' + cnt.zatwierdzone + ' (runda 1: ' + qs.filter(function (q) { return q.status === 'zatwierdzone' && q.runda === 1; }).length + ', runda 2: ' + qs.filter(function (q) { return q.status === 'zatwierdzone' && q.runda === 2; }).length + ').</p>' +
+    '<div class="seg" style="margin-top:10px">' + [['', 'Wszystkie (' + n + ')'], ['nowe', 'Nowe (' + cnt.nowe + ')'], ['zatwierdzone', 'Zatwierdzone (' + cnt.zatwierdzone + ')'], ['do_poprawy', 'Do poprawy (' + cnt.do_poprawy + ')'], ['odrzucone', 'Odrzucone (' + cnt.odrzucone + ')']].map(function (x) { return '<button data-f="' + x[0] + '" class="' + (f === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="row" style="margin-top:14px"><select class="in" id="xr" style="width:auto"><option value="0">Obie rundy</option><option value="1">Runda 1</option><option value="2">Runda 2</option></select><button class="btn" id="xq">Pobierz plik do Quizu (XLSX)</button><button class="btn ghost sm" id="xqc">CSV</button></div>' +
+    '<p class="note">Plik zawiera pytania zatwierdzone. W panelu Quizu: Pytania → „Wczytaj z pliku”. Runda trafia do kolumny „Podkategoria”, więc w ustawieniach Quizu wystarczy wpisać „Podkategorie do gry: Runda 1”. Autor i ciekawostka są w „Wyjaśnieniu po odpowiedzi” i pokazują się na ekranie po odsłonięciu odpowiedzi.</p></div>';
+  qs.forEach(function (q, i) {
+    if (f && q.status !== f) return;
+    if (A.qf && A.qf.id === q.id) {
+      h += '<div class="card" id="qform"><h2>Poprawa pytania · ' + esc(q.autor_imie) + '</h2>' + qFormHTML(A.qf, 1) + '<div id="qerr" class="err" role="alert"></div><div class="row" style="margin-top:12px"><button class="btn" id="qsave">Zapisz poprawkę</button><button class="btn ghost" id="qcancel">Anuluj</button></div></div>';
+      return;
+    }
+    var prev = qs[i - 1] && qs[i - 1].runda === q.runda;
+    h += '<div class="card"><div class="row" style="justify-content:space-between"><div><span class="status ' + q.status + '">' + STAT[q.status] + '</span> <span class="note">' + TYP[q.typ] + ' · od: ' + esc(q.autor_imie) + (q.pokaz_autora ? '' : ' (bez imienia na ekranie)') + '</span></div>' +
+      '<div class="row" style="gap:6px"><select class="in" data-runda="' + q.id + '" style="width:auto;padding:6px 8px;font-size:15px" aria-label="Runda"><option value="1"' + (q.runda === 1 ? ' selected' : '') + '>Runda 1</option><option value="2"' + (q.runda === 2 ? ' selected' : '') + '>Runda 2</option></select><button class="ib" data-qup="' + i + '" aria-label="Wyżej"' + (prev ? '' : ' disabled') + '>↑</button></div></div>' +
+      '<div class="qcard"><div class="qt">' + esc(q.tresc) + '</div>' +
+      (q.typ === 'abcd' ? '<div class="qa">' + q.warianty.map(function (v, j) { return 'ABCD'[j] === q.poprawna ? '<b>' + 'ABCD'[j] + '. ' + esc(v) + '</b>' : 'ABCD'[j] + '. ' + esc(v); }).join(' · ') + '</div>' : q.typ === 'pf' ? '<div class="qa">Poprawna: <b>' + (q.poprawna === 'P' ? 'Prawda' : 'Fałsz') + '</b></div>' : '<div class="qa">Poprawna: <b>' + esc(String(q.poprawna).replace('.', ',')) + (q.tolerancja ? ' ± ' + esc(String(q.tolerancja).replace('.', ',')) : '') + '</b></div>') +
+      (q.ciekawostka ? '<div class="qa" style="margin-top:6px">Ciekawostka: ' + esc(q.ciekawostka) + '</div>' : '') + '</div>' +
+      '<label class="lab" for="qu' + q.id + '">Uwaga dla autora</label><div class="row" style="flex-wrap:nowrap"><input class="in" id="qu' + q.id + '" maxlength="300" value="' + esc(q.uwaga) + '"><button class="btn ghost sm" data-qnote="' + q.id + '">Zapisz</button></div>' +
+      '<div class="row" style="margin-top:10px">' + [['zatwierdzone', 'Zatwierdź'], ['do_poprawy', 'Do poprawy'], ['odrzucone', 'Odrzuć'], ['nowe', 'Cofnij do nowych']].filter(function (x) { return x[0] !== q.status; }).map(function (x) { return '<button class="btn ' + (x[0] === 'zatwierdzone' ? '' : 'ghost ') + 'sm" data-qs="' + q.id + ':' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<button class="btn ghost sm" data-qed="' + q.id + '">Popraw tekst</button></div></div>';
+  });
+  $('tab').innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-f]'), function (b) { b.onclick = function () { A.qfilter = b.getAttribute('data-f'); adminDraw(); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-qs]'), function (b) { b.onclick = function () { var p = b.getAttribute('data-qs').split(':'), o = { op: 'moderujPytanie', id: +p[0], status: p[1] }; var u = $('qu' + p[0]); if (u) o.uwaga = u.value; run(o, 'Zapisano.'); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-qnote]'), function (b) { b.onclick = function () { var id = +b.getAttribute('data-qnote'); run({ op: 'moderujPytanie', id: id, uwaga: $('qu' + id).value }, 'Uwaga zapisana.'); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-runda]'), function (s) { s.onchange = function () { run({ op: 'moderujPytanie', id: +s.getAttribute('data-runda'), runda: +s.value }); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-qup]'), function (b) { b.onclick = function () { var i = +b.getAttribute('data-qup'), ids = qs.map(function (q) { return q.id; }); ids.splice(i - 1, 2, ids[i], ids[i - 1]); run({ op: 'kolejnosc', co: 'pytania', ids: ids }); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-qed]'), function (b) { b.onclick = function () { A.qf = qCopy(qs.find(function (q) { return q.id === +b.getAttribute('data-qed'); })); adminDraw(); if ($('qform')) $('qform').scrollIntoView(); }; });
+  if (A.qf && $('qsave')) {
+    var q0 = qs.find(function (q) { return q.id === A.qf.id; });
+    qWire(A.qf, q0 ? q0.autor_imie : '', function () { adminDraw(); });
+    $('qcancel').onclick = function () { A.qf = null; adminDraw(); };
+    $('qsave').onclick = function () { var o = qPayload(A.qf); o.op = 'moderujPytanie'; o.id = A.qf.id; aop(o).then(function (r) { if (!r.ok) { $('qerr').textContent = r.error; return; } A.d = r; A.qf = null; toast('Zapisano poprawkę.'); adminDraw(); }); };
+  }
+  $('xq').onclick = function () { quizExport('xlsx'); };
+  $('xqc').onclick = function () { quizExport('csv'); };
+}
+function xlsxLib() { return window.XLSX ? Promise.resolve(window.XLSX) : new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = '../vendor/xlsx.full.min.js'; sc.onload = function () { window.XLSX ? ok(window.XLSX) : no(); }; sc.onerror = no; document.head.appendChild(sc); }); }
+function safeC(c) { c = String(c == null ? '' : c); return /^[=+\-@]/.test(c) && !/^[-+]?\d+([.,]\d+)?$/.test(c) ? "'" + c : c; }
+function quizExport(kind) {
+  var r = +$('xr').value;
+  aop({ op: 'eksportQuiz', runda: r }).then(function (x) {
+    if (!x.ok) return toast(x.error, 1);
+    if (x.rows.length < 2) return toast('Nie ma zatwierdzonych pytań' + (r ? ' w rundzie ' + r : '') + '.', 1);
+    var name = 'Pytania do Quizu – ' + x.nazwa + (r ? ' – runda ' + r : '');
+    if (kind === 'csv') return dl(new Blob(['﻿' + x.rows.map(function (row) { return row.map(function (c) { c = safeC(c); return /[";\n\r]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' }), name + '.csv');
+    xlsxLib().then(function (X) { var wb = X.utils.book_new(), ws = X.utils.aoa_to_sheet(x.rows); ws['!cols'] = [22, 50, 18, 18, 18, 18, 9, 8, 12, 22, 22, 16, 40, 12, 10, 14].map(function (w) { return { wch: w }; }); X.utils.book_append_sheet(wb, ws, 'Pytania'); X.writeFile(wb, name.replace(/[\\\/:*?"<>|]/g, '-') + '.xlsx'); toast('Plik pobrany: ' + (x.rows.length - 1) + ' pytań.'); })
+      .catch(function () { toast('Nie udało się przygotować pliku XLSX. Pobierz CSV.', 1); });
+  });
+}
+// --- Wydarzenie ---
+var SK = [['', 'Morska (domyślna)'], ['daltonizm', 'Bezpieczne dla daltonistów'], ['stokrotki', 'Stokrotki'], ['maki', 'Maki'], ['japonia', 'Japonia'], ['misa', 'Misa tybetańska'], ['alhambra', 'Alhambra'], ['nokturn', 'Nokturn']];
+function tabEvent() {
+  var d = A.d, ev = d ? d.ev : { nazwa: '', termin_l: '', koniec_l: '', miejsce: '', opis: '', program: '', dress: '', motyw: '', strefa: 'Europe/Warsaw', termin_odp_l: '', termin_pytan_l: '', usun_po: '' };
+  var inp = function (id, lab, v, t, ex) { return '<div><label class="lab" for="' + id + '">' + lab + '</label><input class="in" id="' + id + '" type="' + (t || 'text') + '" value="' + esc(v || '') + '"' + (ex || '') + '></div>'; };
+  var h = '<div class="card"><h2>' + (d ? 'Dane wydarzenia' : 'Nowe wydarzenie') + '</h2><div class="grid2">' + inp('fn', 'Nazwa', ev.nazwa, 'text', ' maxlength="120"') + inp('fm', 'Miejsce (adres)', ev.miejsce, 'text', ' maxlength="200"') +
+    inp('ft', 'Początek', ev.termin_l, 'datetime-local') + inp('fk', 'Koniec (nieobowiązkowy)', ev.koniec_l, 'datetime-local') +
+    inp('fd', 'Dress code', ev.dress, 'text', ' maxlength="200"') + '<div><label class="lab" for="fs">Motyw strony gościa i ekranu sali</label><select class="in" id="fs">' + SK.map(function (x) { return '<option value="' + x[0] + '"' + (ev.motyw === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></div>' +
+    inp('fo', 'Odpowiedzi do (puste = do początku)', ev.termin_odp_l, 'datetime-local') + inp('fp', 'Pytania do Quizu do (puste = do początku)', ev.termin_pytan_l, 'datetime-local') +
+    '</div><label class="lab" for="fe">Słowo od gospodarza (nieobowiązkowe)</label><textarea class="in" id="fe" maxlength="2000">' + esc(ev.opis) + '</textarea>' +
+    '<label class="lab" for="fr">Program (każdy punkt w osobnym wierszu)</label><textarea class="in" id="fr" maxlength="2000" placeholder="20:00 kolacja&#10;23:30 Quiz">' + esc(ev.program) + '</textarea>' +
+    '<div class="grid2">' + inp('fz', 'Strefa czasowa', ev.strefa, 'text') + inp('fu', 'Usuń dane po (puste = 30 dni po terminie)', ev.usun_po, 'date') +
+    inp('fpin', d && d.ev.ma_pin ? 'Nowy PIN gospodarza (puste = bez zmiany)' : 'PIN gospodarza (8–20 cyfr)', '', 'password', ' inputmode="numeric" autocomplete="new-password"') + '</div>' +
+    '<p class="note">PIN gospodarza otwiera panel tylko tego wydarzenia (razem z kodem wydarzenia). Właściciel QUOZ wchodzi swoim PIN-em.</p>' +
+    '<div class="row" style="margin-top:12px"><button class="btn" id="fsave">' + (d ? 'Zapisz' : 'Utwórz wydarzenie') + '</button></div></div>';
+  if (d) h += '<div class="card"><h2>Logo miejsca</h2><div class="row">' + (ev.logo ? logoTag(ev, 'logoprev') : '<span class="note">Bez logo (na zaproszeniu jest znak Q Imprezy).</span>') + '</div>' +
+    '<div class="row" style="margin-top:12px"><button class="btn ghost sm" id="lup">Wczytaj plik (SVG, PNG, JPEG, WebP; do 200 KB)</button>' + (ev.logo ? '<button class="btn ghost sm" id="lrm">Usuń logo</button>' : '') + '</div></div>' +
+    '<div class="danger-zone"><h2>Usuń wydarzenie</h2><p class="note" style="margin-top:0">Znikną goście, odpowiedzi, zadania, pytania i logo. Bez tego dane usuwają się same ' + (ev.usun_po ? esc(ev.usun_po) : 'po terminie') + '.</p><button class="btn danger sm" id="edel">Usuń wydarzenie i wszystkie dane</button></div>';
+  $('tab').innerHTML = h;
+  $('fsave').onclick = function () {
+    var e = { nazwa: $('fn').value, miejsce: $('fm').value, termin: $('ft').value, koniec: $('fk').value, dress: $('fd').value, motyw: $('fs').value, termin_odp: $('fo').value, termin_pytan: $('fp').value, opis: $('fe').value, program: $('fr').value, strefa: $('fz').value.trim() || 'Europe/Warsaw', usun_po: $('fu').value, pin: $('fpin').value };
+    run({ op: 'zapiszWydarzenie', ev: e, w: d ? A.w : '' }, d ? 'Zapisano.' : 'Wydarzenie utworzone.').then(function (r) { if (r.ok && !d) { A.tab = 'goscie'; ls('tab', 'goscie'); adminDraw(); } });
+  };
+  if ($('lup')) $('lup').onclick = function () {
+    var i = document.createElement('input'); i.type = 'file'; i.accept = '.svg,.png,.jpg,.jpeg,.webp,image/svg+xml,image/png,image/jpeg,image/webp';
+    i.onchange = function () { var f = i.files && i.files[0]; if (!f) return; if (f.size > 200 * 1024) return toast('Plik ma ' + Math.round(f.size / 1024) + ' KB, a limit to 200 KB.', 1); var r = new FileReader(); r.onload = function () { run({ op: 'zapiszLogo', dane: String(r.result) }, 'Logo zapisane.'); }; r.readAsDataURL(f); };
+    i.click();
+  };
+  if ($('lrm')) $('lrm').onclick = function () { run({ op: 'zapiszLogo', dane: '' }, 'Logo usunięte.'); };
+  if ($('edel')) $('edel').onclick = function () {
+    QOkno.wpisz({ tytul: 'Usunąć „' + ev.nazwa + '”?', tekst: 'Tego nie da się cofnąć. Przepisz kod wydarzenia: ' + ev.kod, ok: 'Usuń na zawsze', grozne: true }).then(function (k) {
+      if (!k) return; aop({ op: 'usunWydarzenie', potwierdz: k }).then(function (r) { if (!r.ok) return toast(r.error, 1); toast('Wydarzenie usunięte.'); A.w = ''; ls('w', null); A.d = null; adminOpen(); });
+    });
+  };
+}
+// --- Sala i ogłoszenie ---
+function tabSala() {
+  var ev = A.d.ev, s = ev.sala, base = location.pathname.replace(/impreza\/(index\.html)?$/, '');
+  var h = '<div class="card"><h2>Ekran dla sali</h2><p class="note" style="margin-top:0">Otwórz na rzutniku albo telewizorze: <a href="#sala/' + esc(ev.kod) + '" target="_blank">' + esc(location.origin + location.pathname + '#sala/' + ev.kod) + '</a>. Ekran nie pokazuje imion gości i nie wymaga PIN-u; tryb zmienia się w ciągu kilkunastu sekund.</p>' +
+    '<label class="lab">Tryb</label><div class="seg" id="sm">' + [['powitanie', 'Powitanie z kodem QR'], ['odliczanie', 'Odliczanie']].map(function (x) { return '<button data-v="' + x[0] + '" class="' + (s.tryb === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="grid2"><div><label class="lab" for="sc">Odliczanie do (puste = północ po dniu wydarzenia)</label><input class="in" id="sc" type="datetime-local" value="' + esc(s.cel_l || '') + '"></div>' +
+    '<div><label class="lab" for="sz">Życzenia po zerze</label><input class="in" id="sz" maxlength="120" value="' + esc(s.zyczenia || '') + '" placeholder="np. Szczęśliwego Nowego Roku!"></div></div>' +
+    '<p class="note">Teraz: odliczanie do ' + esc(fmtLong(s.cel, ev.strefa)) + '.</p><div class="row"><button class="btn" id="ss">Zapisz ustawienia ekranu</button></div></div>';
+  h += '<div class="card"><h2>Ogłoszenie dla gości</h2><p class="note" style="margin-top:0">Pojawia się na górze zaproszenia (np. zmiana godziny, parking). Bez powiadomień: goście zobaczą je przy następnym otwarciu strony.</p><textarea class="in" id="og" maxlength="500">' + esc(ev.ogloszenie) + '</textarea>' +
+    '<div class="row" style="margin-top:10px"><button class="btn" id="ogs">Opublikuj</button>' + (ev.ogloszenie ? '<button class="btn ghost" id="ogc">Usuń ogłoszenie</button>' : '') + '</div></div>';
+  h += '<div class="card"><h2>Zabawy na imprezie</h2><p class="note" style="margin-top:0">Skróty do paneli innych modułów QUOZ (każdy ma własny PIN).</p><div class="row">' +
+    [['v2/#admin', 'Quiz'], ['v2/#admin/glosowanie', 'Głosowania'], ['impo/#host', 'Q Impo'], ['pytania/#host', 'Q Pytania']].map(function (x) { return '<a class="btn ghost sm" href="' + base + x[0] + '" target="_blank">' + x[1] + ' ↗</a>'; }).join('') + '</div></div>';
+  $('tab').innerHTML = h;
+  var tryb = s.tryb;
+  Array.prototype.forEach.call(document.querySelectorAll('#sm button'), function (b) { b.onclick = function () { tryb = b.getAttribute('data-v'); Array.prototype.forEach.call(document.querySelectorAll('#sm button'), function (x) { x.classList.toggle('on', x === b); }); }; });
+  $('ss').onclick = function () { run({ op: 'trybSali', tryb: tryb, cel: $('sc').value, zyczenia: $('sz').value }, 'Zapisano ustawienia ekranu.'); };
+  $('ogs').onclick = function () { run({ op: 'ogloszenie', tresc: $('og').value }, $('og').value.trim() ? 'Ogłoszenie opublikowane.' : 'Ogłoszenie usunięte.'); };
+  if ($('ogc')) $('ogc').onclick = function () { run({ op: 'ogloszenie', tresc: '' }, 'Ogłoszenie usunięte.'); };
+}
+
+/* =================== EKRAN SALI (#sala/KOD) =================== */
+var S = { w: '', d: null, off: 0, t: null };
+function salaStart(w) {
+  S.w = w; document.documentElement.classList.add('sala');
+  var load = function () {
+    get('action=sala&w=' + encodeURIComponent(w)).then(function (d) {
+      if (!d.ok) { $('app').innerHTML = '<h1>Q Impreza</h1><p class="hint">' + esc(d.error) + '</p>'; return; }
+      if (d.teraz) S.off = Date.parse(d.teraz) - Date.now();
+      var ch = !S.d || S.d.tryb !== d.sala.tryb || S.d.logo !== d.sala.logo || S.d.nazwa !== d.sala.nazwa || S.d.cel !== d.sala.cel || S.d.zyczenia !== d.sala.zyczenia;
+      S.d = d.sala; skin(d.sala.motyw, true); document.title = d.sala.nazwa;
+      if (ch) salaDraw();
+    }).catch(function () {});
+  };
+  load(); setInterval(load, 15000);
+}
+function salaDraw() {
+  var s = S.d; clearInterval(S.t);
+  if (s.tryb === 'powitanie') {
+    $('app').innerHTML = (s.logo ? logoTag(s, 'slogo') : '') + '<h1>' + esc(s.nazwa) + '</h1><div class="qrbox" id="qr"></div><p class="hint">Zeskanuj telefonem: zaproszenie, program i Twoje pytanie do Quizu.</p>';
+    if (window.QRCode) new QRCode($('qr'), { text: pageUrl(s.kod), width: Math.round(Math.min(innerHeight * 0.36, innerWidth * 0.5)), height: Math.round(Math.min(innerHeight * 0.36, innerWidth * 0.5)), correctLevel: QRCode.CorrectLevel.M });
+    return;
+  }
+  $('app').innerHTML = (s.logo ? logoTag(s, 'slogo') : '') + '<h1 id="sn">' + esc(s.nazwa) + '</h1><div id="cd"></div>';
+  var done = false;
+  var tick = function () {
+    var ms = Date.parse(s.cel) - (Date.now() + S.off);
+    if (ms <= 0) {
+      if (done) return; done = true;
+      var nowy = fmt(s.cel, s.strefa, { day: 'numeric', month: 'numeric' }) === '1.01';
+      $('cd').innerHTML = '<div class="wish">' + esc(s.zyczenia || (nowy ? 'Szczęśliwego Nowego Roku!' : 'Wszystkiego najlepszego!')) + '</div>' + (nowy ? '<div class="days">' + fmt(s.cel, s.strefa, { year: 'numeric' }) + '</div>' : '');
+      var c = document.createElement('div'); c.className = 'confetti';
+      var col = ['var(--accent)', 'var(--btn)', 'var(--ok)', 'var(--mid)', '#fff'];
+      for (var i = 0; i < 80; i++) c.innerHTML += '<i style="left:' + (Math.random() * 100) + 'vw;background:' + col[i % 5] + ';animation-duration:' + (3 + Math.random() * 4) + 's;animation-delay:' + (-Math.random() * 6) + 's"></i>';
+      document.body.appendChild(c);
+      return;
+    }
+    var t = Math.ceil(ms / 1000), dd = Math.floor(t / 86400), hh = Math.floor(t % 86400 / 3600), mm = Math.floor(t % 3600 / 60), ss = t % 60, p = function (x) { return (x < 10 ? '0' : '') + x; };
+    $('cd').innerHTML = (dd ? '<div class="days">Zostało ' + dd + (dd === 1 ? ' dzień' : ' dni') + ' i</div>' : '') + '<div class="clock">' + (t < 60 ? t : (hh || dd ? p(hh) + ':' : '') + p(mm) + ':' + p(ss)) + '</div>' + (dd ? '' : '<div class="days">do ' + esc(fmt(s.cel, s.strefa, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })) + '</div>');
+  };
+  tick(); S.t = setInterval(tick, 250);
+}
+
+/* =================== start =================== */
+(function () {
+  if (!API) { $('app').innerHTML = '<p class="sub">Brak adresu serwera Q Imprezy (quoz-config.js).</p>'; return; }
+  var h = location.hash, w = (new URLSearchParams(location.search).get('w') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var m = /^#sala\/([A-Za-z0-9]+)/.exec(h);
+  if (m) return salaStart(m[1].toUpperCase());
+  if (/^#admin/.test(h)) return adminStart();
+  if (w) return guestStart(w);
+  $('app').innerHTML = '<div class="hero">' + QMARK + '<div><p class="eyebrow">QUOZ</p><h1>Q Impreza</h1></div></div><p class="sub">Zaproszenie, potwierdzanie obecności, kto co przynosi i pytania gości do wspólnego Quizu. Otwórz link z zaproszenia od gospodarza.</p>';
+})();
+window.addEventListener('hashchange', function () { if (/^#(admin|sala)/.test(location.hash)) location.reload(); });
+</script>
+</body>
+</html>

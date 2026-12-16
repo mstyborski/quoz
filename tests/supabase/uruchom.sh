@@ -6,6 +6,7 @@
 #         bash tests/supabase/uruchom.sh moduly     (Q Impo, Q Pytania, Q Fiszki: e2e, arkusz ↔ baza, obciążenie; „moduly serwer” – same serwery)
 #         bash tests/supabase/uruchom.sh qquiz      (Q Quiz: testy e2e Quizu i Głosowań, 65 graczy, arkusz; „qquiz serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh qkolo      (Q Koło: test API i e2e ucznia, tablicy i panelu; „qkolo serwer” – sam serwer)
+#         bash tests/supabase/uruchom.sh qimpreza   (Q Impreza: test API i e2e gościa, panelu i ekranu sali; „qimpreza serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh logowanie  (Q Matura: tylko logowanie przez Google, Apple i e-mail na atrapie Supabase Auth)
 #         bash tests/supabase/uruchom.sh serwer     (tylko baza i serwer na porcie 8794, do ręcznego oglądania)
 # Wymagania: Postgres 16 (initdb, pg_ctl), Deno (np. npm i -g deno), Python 3 z Playwright.
@@ -84,6 +85,19 @@ if [[ "${1:-}" == qkolo ]]; then   # Q Koło: serwer na porcie 8800, test API i 
   KATEX=vendor/katex python3 tests/e2e_kolo.py http://localhost:8800 ${KOLO_SHOTS:-} || FAIL=1
   python3 tests/e2e_kolo_wyklad.py http://localhost:8800 ${KOLO_SHOTS:-} || FAIL=1
   python3 kolo/narzedzia/tex2wyklad.py --test || FAIL=1
+  exit $FAIL
+fi
+if [[ "${1:-}" == qimpreza ]]; then   # Q Impreza: serwer na porcie 8801, test API i test e2e
+  "$DENO" run --allow-net --allow-read --allow-env tests/supabase/serwer_qimpreza.ts 8801 > /tmp/quoz_qimpreza.log 2>&1 &
+  SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT
+  for i in $(seq 1 60); do curl -sf "http://localhost:8801/exec?action=config" >/dev/null && break; sleep 1; done
+  curl -sf "http://localhost:8801/exec?action=config" >/dev/null || { cat /tmp/quoz_qimpreza.log; exit 1; }
+  if [[ "${2:-}" == serwer ]]; then echo "Serwer: http://localhost:8801/impreza/  (Ctrl+C kończy)"; wait $SRV; exit; fi
+  FAIL=0
+  node tests/supabase/qimpreza_test.js http://localhost:8801 || FAIL=1
+  # plik z eksportu pytań przechodzi przez tę samą walidację co wczytanie pliku w panelu Quizu (normQ)
+  "$DENO" eval "import { normQ } from './supabase/functions/qquiz/app.ts'; const r = JSON.parse(Deno.readTextFileSync('/tmp/qimpreza_quiz.json')); const e = r.slice(1).map((x) => normQ(x).error).filter(Boolean); if (r.length < 2 || e.length) { console.log('Eksport do Quizu: ' + (e.join('; ') || 'brak pytań')); Deno.exit(1); } console.log('Eksport do Quizu: ' + (r.length - 1) + ' pytania przyjęte przez normQ Quizu.');" || FAIL=1
+  python3 tests/e2e_impreza.py http://localhost:8801 ${IMPREZA_SHOTS:-} || FAIL=1
   exit $FAIL
 fi
 if [[ "${1:-}" == qtest ]]; then   # Q Test: serwer na porcie 8795, e2e_test.py i symulacja 65 osób naraz

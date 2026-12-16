@@ -1,4 +1,4 @@
-# 11. Metryki w jednym miejscu
+# 12. Metryki w jednym miejscu
 
 Zestawienie wszystkich liczb, które pokazują panele. Szczegóły i przykłady są w rozdziałach modułów.
 
@@ -25,6 +25,14 @@ Zestawienie wszystkich liczb, które pokazują panele. Szczegóły i przykłady 
 | głosy na pytanie | liczba urządzeń, które zagłosowały „▲” |
 | podobieństwo pytań | ≥ 2 wspólne słowa (≥ 4 litery) i ≥ połowa słów krótszego pytania |
 | autorzy (Podsumowanie) | liczba różnych urządzeń, które zadały pytanie |
+
+## Q Impreza
+
+| Metryka | Definicja |
+| --- | --- |
+| potwierdzone osoby | suma liczby osób w odpowiedziach „Będę” |
+| obsada zadania | zapisani / limit (limit 0 = bez limitu) |
+| pytania gości | goście z pytaniem / wszyscy goście |
 
 ## Q Test
 

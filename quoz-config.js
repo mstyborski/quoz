@@ -15,7 +15,8 @@
     fiszki: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qfiszki',    // Q Fiszki
     test: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qtest/ariz',      // Q Test (test domyślny ARiZ na Supabase od 2026-12-09; pozostałe testy: test/testy.js)
     matura: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qmatura',    // Q Matura (Supabase od 2026-12-09)
-    kolo: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qkolo'        // Q Koło – kółko olimpijskie (od 2026-12-11)
+    kolo: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qkolo',       // Q Koło – kółko olimpijskie (od 2026-12-11)
+    impreza: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qimpreza' // Q Impreza – zaproszenie, odpowiedzi, kto co przynosi (od 2026-12-16)
   };
   // Strony z opisem modułów (link „Poleć Q Maturę” w aplikacji). Po przejściu na własną domenę wystarczy zmienić adres tutaj.
   window.QUOZ_STRONY = window.QUOZ_STRONY || {
@@ -33,11 +34,11 @@
   //    żeby serwer mógł policzyć urządzenia dziennie. Pomijane: localhost, przeglądarki sterowane automatycznie i boty.
   var sent = {};
   function hitKey() {
-    var seg = location.pathname.replace(/\/index\.html$/, '/').split('/').filter(Boolean), mods = ['profil', 'v2', 'impo', 'pytania', 'fiszki', 'test', 'matura', 'kolo'];
+    var seg = location.pathname.replace(/\/index\.html$/, '/').split('/').filter(Boolean), mods = ['profil', 'v2', 'impo', 'pytania', 'fiszki', 'test', 'matura', 'kolo', 'impreza'];
     var m = 'start'; for (var i = seg.length - 1; i >= 0; i--) if (mods.indexOf(seg[i]) >= 0) { m = seg[i]; break; }
     if (m === 'v2' && /[?&]glosowanie/.test(location.search)) m = 'glos';
     var h = location.hash;
-    if (/^#tv/.test(h) || (/^#host/.test(h) && m !== 'test')) return m + ':ekran';   // ekrany na rzutnik
+    if (/^#(tv|sala)/.test(h) || (/^#host/.test(h) && m !== 'test')) return m + ':ekran';   // ekrany na rzutnik
     if (/^#(admin|historia|host)/.test(h)) return m + ':panel';
     return m;
   }

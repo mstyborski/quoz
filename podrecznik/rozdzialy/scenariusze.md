@@ -1,4 +1,4 @@
-# 12. Scenariusze zajęć
+# 13. Scenariusze zajęć
 
 **Wykład.** Na początku sesja Q Pytania z kodem na slajdzie, otwarta przez cały wykład. W połowie dwa albo trzy pytania quizu na żywo z ponownym głosowaniem przy pojęciu, które zwykle sprawia trudność. Na koniec bilet wyjścia, a po kilku tygodniach przegląd trendu pewności w Historii. Pytania bez odpowiedzi przenosi się do sesji następnego wykładu.
 

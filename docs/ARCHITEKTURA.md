@@ -39,6 +39,7 @@ kontraktem i wpisania jego adresu w `quoz-config.js`.
 | fiszki | `config` | `login`, `load`, `sync`, `admin` | `load`, `access`, `uset`, `gadd`, `gset`, `import`, `quizcats`, `stats` |
 | test | `config` | `start`, `resume`, `save`, `ping`, `host` | (polecenia jako `cmd` w `host`) |
 | kolo | `config`, `board`, `slajd` | `login`, `stan`, `odp`, `wsk`, `gotowe`, `pomoc`, `slajdy`, `admin` | `load`, `group`, `delGroup`, `settings`, `addStudents`, `setStudent`, `delStudent`, `exportStudent`, `meeting`, `delMeeting`, `task`, `delTask`, `moveTask`, `import`, `reveal`, `hide`, `live`, `postepy`, `prez`, `slajd`, `prezSet`, `delPrez`, `prezToken` |
+| impreza | `config`, `wydarzenie`, `sala`, `logo` | `gosc` (`op`: `ja`, `odpowiedz`, `wezZadanie`, `oddajZadanie`, `zapiszPytanie`, `usunPytanie`, `usunMojeDane`), `admin` | `wydarzenia`, `zestawienie`, `zapiszWydarzenie`, `zapiszLogo`, `dodajGoscia`, `edytujGoscia`, `usunGoscia`, `zapiszZadanie`, `usunZadanie`, `usunPrzydzial`, `kolejnosc`, `moderujPytanie`, `eksportCsv`, `eksportQuiz`, `trybSali`, `ogloszenie`, `usunWydarzenie` |
 | matura | `config` | `login`, `sync`, `admin`, `survey`, `meet`, `konta` | `load`, `student`, `add`, `set`, `defaults`, `discussed`, `delStudent`, `exportStudent`, `addTeacher`, `setTeacher`, `meetAdd`, `meetSet`, `stats`, `survey`, `logowanie`, `accounts` |
 
 \* `gpsubmit` i `claim` zapisują dane mimo metody GET (zgodność wsteczna). Na nowym serwerze warto przyjmować je
@@ -173,6 +174,14 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   przez przepustkę z `qkolo.odnosniki` i tylko do granicy odsłonięcia (`prezentacje.widoczne_do`). Tablica (`GET board`)
   zwraca same liczby. Odpytywanie ucznia co 3,5 s kosztuje jedno zapytanie, gdy wersja grupy (`qkolo.zajecia.wersja`) się
   nie zmieniła. Konta wygasłe dawniej niż okres przechowywania (domyślnie 30 dni) serwer usuwa sam. Opis: `docs/Q_KOLO.md`.
+
+- **Q Impreza** (`supabase/functions/qimpreza/`, schemat `qimpreza`, adres `…/functions/v1/qimpreza` w `QUOZ_API.impreza`, od 2026-12-16).
+  Bez arkusza Google. Wydarzenie zakłada właściciel (PIN z `wspolne.prowadzacy`); gospodarz wchodzi kodem wydarzenia i PIN-em
+  wydarzenia (`wydarzenia.pin_hash`) i widzi tylko je. Gość uwierzytelnia się kodem wydarzenia i osobistym kodem z fragmentu
+  adresu (`#g=…`); zły i nieistniejący kod dają ten sam błąd, z limitem prób na adres. Odczyty publiczne (`wydarzenie`, `sala`,
+  `logo`) nie zawierają gości. Limit miejsc w zadaniu pilnuje transakcja z blokadą wiersza zadania. Logo w `qimpreza.loga`
+  (do 200 KB, SVG bez skryptów, odpowiedź z nagłówkiem CSP `sandbox`). Wydarzenie po `usun_po` (domyślnie termin + 30 dni) serwer
+  usuwa kaskadowo. Eksport pytań to wiersze karty Pytania Quizu (A–P); test sprawdza je funkcją `normQ` serwera Quizu.
 
 ## 5. Model bezpieczeństwa
 
