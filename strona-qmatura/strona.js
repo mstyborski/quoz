@@ -87,6 +87,19 @@
   all('[data-pokaz]', function (pk) {
     var tor = pk.querySelector('.pokaz-tor'), vs = pk.querySelectorAll('video[data-klip]'), kr = pk.querySelectorAll('[data-pkn]');
     var cur = 0, widac = false;
+    // na szerokim ekranie klipy 16:9 (prośba właściciela z 2026-12-16), na telefonie 4:5
+    var mq = window.matchMedia ? matchMedia('(min-width: 861px)') : null;
+    function format() {
+      var sz = mq && mq.matches ? '-szeroki' : '';
+      Array.prototype.forEach.call(vs, function (v) {
+        var u = 'animacje/klip-' + v.getAttribute('data-klip') + sz, s = v.querySelector('source');
+        if (s.getAttribute('src') === u + '.mp4') return;
+        v.poster = u + '.jpg'; v.width = sz ? 1280 : 720; v.height = sz ? 720 : 900;
+        s.src = u + '.mp4'; v.load();
+      });
+    }
+    format();
+    if (mq) { var zm = function () { format(); ustaw(cur); }; if (mq.addEventListener) mq.addEventListener('change', zm); else if (mq.addListener) mq.addListener(zm); }
     function ustaw(i) {
       cur = i;
       Array.prototype.forEach.call(kr, function (k, j) { if (j === i) k.setAttribute('aria-current', 'true'); else k.removeAttribute('aria-current'); });

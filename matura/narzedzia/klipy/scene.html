@@ -17,12 +17,22 @@ html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#03192b
 .lock img{position:static;width:34%;filter:drop-shadow(0 0 30px rgba(120,200,255,.5))}
 #cap{position:absolute;left:0;right:0;text-align:center;color:#eaf5fc;font:600 38px/1.25 "Inter Display";letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,20,40,.5)}
 #cap small{display:block;font:500 25px/1.4 "Inter";color:#a9d6f2;letter-spacing:.02em;margin-top:6px}
-#slog{position:absolute;left:0;right:0;top:330px;text-align:center;color:#fff}
-#slog .ln{font:800 104px/1.12 "Inter Display";letter-spacing:-.025em;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 var(--m,0%),transparent calc(var(--m,0%) + 8%),transparent);mask-image:linear-gradient(90deg,#000 0,#000 var(--m,0%),transparent calc(var(--m,0%) + 8%),transparent)}
+#slog{position:absolute;left:0;right:0;top:300px;text-align:center;color:#fff}
+#slog .ln{font:800 150px/1.08 "Inter Display";letter-spacing:-.025em;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 var(--m,0%),transparent calc(var(--m,0%) + 8%),transparent);mask-image:linear-gradient(90deg,#000 0,#000 var(--m,0%),transparent calc(var(--m,0%) + 8%),transparent)}
 #slog .z{background:linear-gradient(100deg,#f3c84f 0%,#ffe9a8 var(--sh,40%),#f0b43a calc(var(--sh,40%) + 14%),#e9a92c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px rgba(240,180,60,.35))}
 #slog .stop{margin-top:70px;display:flex;align-items:center;justify-content:center;gap:22px;font:700 46px "Inter Display";color:#eaf5fc}
 #slog .stop img{width:78px;height:78px}
 #slog .sub{font:500 30px "Inter";color:#a9d6f2;margin-top:14px;letter-spacing:.02em}
+/* wersja szeroka 16:9 (komputer): urządzenie z boku, podpis obok niego */
+body.szer{width:1920px;height:1080px}
+.szer #o2{top:560px;right:-60px;width:520px;height:520px}
+.szer #o3{top:760px;left:auto;right:640px}
+.szer #kr{background-size:60px 60px;-webkit-mask-image:radial-gradient(60% 70% at 50% 45%,#000 30%,transparent 100%)}
+.szer #cap{width:720px;text-align:left;text-wrap:balance;font-size:54px;line-height:1.18}
+.szer #cap small{font-size:30px;margin-top:14px}
+.szer #slog{top:205px}
+.szer #slog .ln{font-size:140px}
+.szer #slog .stop{margin-top:64px}
 </style></head><body>
 <div id="bg"></div><div id="kr"></div><div class="orb" id="o1"></div><div class="orb" id="o2"></div><div class="orb" id="o3"></div>
 <div id="stage"><div class="dev" id="dev"><div class="body"></div><div class="scr" id="scr">
@@ -30,15 +40,15 @@ html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#03192b
  <img id="a" class="full"><img id="b" class="full"><img id="k">
  <div class="glare" id="gl"></div></div></div></div>
 <div id="cap"></div>
-<div id="slog"><div class="ln" id="s1">Myśl na kartce.</div><div class="ln" id="s2">Mów pięknie.</div><div id="s3" class="ln z">Licz na nas.</div>
+<div id="slog"><div class="ln" id="s1">Myśl.</div><div class="ln" id="s2">Nazywaj.</div><div id="s3" class="ln z">Licz.</div>
  <div class="stop" id="s4"><img src="logo.svg">Q Matura</div><div class="sub" id="s5">Matura z matematyki 2027 · poziom podstawowy i rozszerzony</div></div>
 <script>
 const $=id=>document.getElementById(id);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lin=(f,a,b)=>cl((f-a)/(b-a)),eo=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,mix=(a,b,t)=>a+(b-a)*t;
-let MODE;
-const P={tel:{W:432,H:900,R:62,bz:18,RS:46,lw:844,lh:390,seq:{ring:'f/tel_ring',anim:'f/tel_anim'}},
-         tab:{W:940,H:662,R:42,bz:21,RS:22,seq:{ring:'f/tab_ring',anim:'f/tab_anim'}}};
-function setup(m){MODE=m;const p=P[m],d=$('dev');d.style.width=p.W+'px';d.style.height=p.H+'px';d.style.marginLeft=-p.W/2+'px';d.style.marginTop=-p.H/2+'px';d.style.setProperty('--r',p.R+'px');d.style.setProperty('--rs',p.RS+'px');
+let MODE,SZER=false;
+const P={tel:{W:432,H:900,R:62,bz:18,RS:46,lw:844,lh:390,seq:{ring:'f/tel_ring',anim:'f/tel_anim'},ox:-360,sk:.9,cx:1070},
+         tab:{W:940,H:662,R:42,bz:21,RS:22,seq:{ring:'f/tab_ring',anim:'f/tab_anim'},ox:330,sk:1,cx:150}};
+function setup(m,szer){MODE=m;SZER=!!szer;document.body.classList.toggle('szer',SZER);const p=P[m],d=$('dev');d.style.width=p.W+'px';d.style.height=p.H+'px';d.style.marginLeft=-p.W/2+'px';d.style.marginTop=-p.H/2+'px';d.style.setProperty('--r',p.R+'px');d.style.setProperty('--rs',p.RS+'px');
  const s=$('scr');s.style.left=s.style.top=p.bz+'px';s.style.width=p.W-2*p.bz+'px';s.style.height=p.H-2*p.bz+'px';
  const k=$('k');if(m==='tel'){const w=p.H-2*p.bz,h=p.W-2*p.bz;Object.assign(k.style,{width:w+'px',height:h+'px',left:'50%',top:'50%',objectFit:'cover',objectPosition:'left top',transform:'translate(-50%,-50%) rotate(90deg)'})}else{k.className='full'}}
 const pad=n=>String(n).padStart(4,'0');
@@ -58,6 +68,7 @@ async function render(f){imgs.length=0;const tel=MODE==='tel',p=P[MODE];
  // obrót telefonu do poziomu przed kartką
  const T1=298,T2=324,rot=tel?eio(lin(f,T1,T2)):0;
  if(tel){rz+=-90*rot;sc=mix(1,1.12,rot);ty+=mix(0,-10,rot)}
+ if(SZER){tx+=p.ox;sc*=p.sk}
  // koniec: urządzenie odpływa
  const E=tel?505:490,e=eio(lin(f,E,E+34));tz+=-1500*e;ty+=-260*e;rx+=-18*e;
  $('dev').style.transform=`translate3d(${tx}px,${ty}px,${tz}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;
@@ -74,6 +85,7 @@ async function render(f){imgs.length=0;const tel=MODE==='tel',p=P[MODE];
  const segs=[[A+6,AN-4],[AN+8,T1-6],[K0+6,E-4]],C=$('cap');let ci=-1,co=0;segs.forEach((s,i)=>{const o=Math.min(lin(f,s[0],s[0]+12),1-lin(f,s[1]-10,s[1]));if(o>0){ci=i;co=o}});
  if(ci>=0){C.innerHTML=`${CAP[ci][0]}<small>${CAP[ci][1]}</small>`;C.style.opacity=co;C.style.transform=`translateY(${(1-co)*16}px)`}else C.style.opacity=0;
  C.style.top=tel?(ci===2?'1040px':'1182px'):'1110px';if(!tel)C.style.top='1112px';
+ if(SZER){C.style.left=p.cx+'px';C.style.right='auto';C.style.top='452px';C.style.transform=`translateX(${(1-co)*(tel?24:-24)}px)`}
  // hasło
  const S=E+26;[['s1',S,S+22],['s2',S+20,S+42],['s3',S+40,S+62]].forEach(([id,a,b])=>{const t=lin(f,a,b);$(id).style.setProperty('--m',(t*110-8)+'%');$(id).style.transform=`translateY(${(1-eo(t))*18}px)`});
  $('s3').style.setProperty('--sh',(mix(-20,120,lin(f,S+70,S+110)))+'%');
