@@ -14,7 +14,7 @@ Przy zadaniu uczeń najpierw deklaruje **pewność** (zgaduję, raczej tak, na p
 
 ## Co widzi uczeń
 
-**Start**: karta „Teraz” z jednym głównym działaniem (kolejność: trwające spotkanie, ścieżka na dziś, zadania na tydzień przed lekcją, powtórki, zadania na tydzień, pierwsze zadania, dział z celu) i najwyżej dwiema propozycjami na więcej czasu, potem oś „Najbliższe dni”, spotkania i pierścień prognozy. **Ćwicz**: „Dobrane dla Ciebie”, działy, tematy, arkusze (próba generalna albo wybór zadań), „Rozpoznaj metodę”; uczeń rozszerzenia przełącza poziom ćwiczeń. **Wzory**: wyszukiwarka w broszurze CKE i karta „Podstawy” z oznaczeniami; symbole w treści zadań mają dymki. **Postępy**: „Twoja droga do matury” (prognoza tydzień po tygodniu), Mapa umiejętności ze stanami wymagań, kalibracja. Dalej: **Animacje** (pomoce w siedmiu działach), **Quiz ABCD** (szybkie pytania; wyniki zostają w telefonie i nie liczą się do prognozy), „Jak to działa”, „O maturze” i Ustawienia (skórki, dostępność, cel, pytanie o pewność).
+**Start**: karta „Teraz” z jednym głównym działaniem (kolejność: trwające spotkanie, ścieżka na dziś, zadania na tydzień przed lekcją, powtórki, zadania na tydzień, pierwsze zadania, dział z celu) i najwyżej dwiema propozycjami na więcej czasu, potem oś „Najbliższe dni”, spotkania i pierścień prognozy. **Ćwicz**: „Dobrane dla Ciebie”, działy, tematy, arkusze (próba generalna albo wybór zadań), „Rozpoznaj metodę”, „Znajdź błąd”; uczeń rozszerzenia przełącza poziom ćwiczeń. **Wzory**: wyszukiwarka w broszurze CKE i karta „Podstawy” z oznaczeniami; symbole w treści zadań mają dymki. **Postępy**: „Twoja droga do matury” (prognoza tydzień po tygodniu), Mapa umiejętności ze stanami wymagań, kalibracja. Dalej: **Animacje** (pomoce w siedmiu działach), **Quiz ABCD** (szybkie pytania; wyniki zostają w telefonie i nie liczą się do prognozy), „Jak to działa”, „O maturze” i Ustawienia (skórki, dostępność, cel, pytanie o pewność).
 
 Aplikacja dobiera formy gramatyczne do płci ucznia (domyślnie po imieniu, do zmiany w Ustawieniach). Nie ma rankingu ani upominania; przy zaległościach są tylko życzliwe słowa i wskazówki.
 
@@ -44,6 +44,10 @@ Aplikacja dobiera formy gramatyczne do płci ucznia (domyślnie po imieniu, do z
 **Dobór zadań** losuje z wagami: częściej zadania nierozwiązane, słabe, z wątpliwością i ze **strefy najbliższego rozwoju**, czyli z szansą sukcesu około 70%. Mnożnik wagi wynosi $0{,}5+\exp\big(-((P-0{,}7)/0{,}2)^2\big)$, gdzie $P=\sigma(\hat\theta-b)$: 1,5 przy $P=0{,}7$ i 0,5 dla zadań bardzo łatwych i bardzo trudnych.
 
 **Rozpoznaj metodę**: seria 10 wyborów pierwszego kroku w parach zadań, które uczniowie mylą. Wybory widać w raporcie; nie zmieniają prognozy.
+
+**Znajdź błąd**: fałszywe rozumowanie (np. „dowód”, że 2 = 1), w którym uczeń wskazuje błędny krok. Po pierwszym chybionym wskazaniu dostaje drugą szansę, potem wyjaśnienie błędu i uwagę, gdzie ta pułapka czeka na maturze. Rozumowania z poziomu ucznia, najpierw nieobejrzane; treść w `matura/data/bledy.json`. Bez punktów i bez wpływu na prognozę; w ustawieniach ucznia zostaje tylko lista obejrzanych rozumowań.
+
+**Ciekawostki** (po włączeniu w Ustawieniach): ciekawostka dnia na Starcie i po zadaniu jedna jeszcze nieczytana ciekawostka z działu tego zadania. Treść w `matura/data/content.json` (pole `ciekawostki`), lista w panelu właściciela.
 
 ## Prognoza wyniku
 

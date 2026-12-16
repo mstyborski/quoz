@@ -1212,12 +1212,12 @@ function arkTL(ark){const ses={},rodz=n=>/diagnost/i.test(n)?'diagnostyczna':/pr
    return `<button class="ak ${a.poziom==='PR'?'pr':'pp'}" data-ark="${a.id}" title="${(a.nazwa||'')} · 180 minut">poziom ${a.poziom==='PR'?'rozszerzony':'podstawowy'}${f?`<small>${f}</small>`:''}</button>`}).join('')}</div></div>`});
  return h+'</div>'}
 function vCwicz(){const prOK=LVL()==='PR',cw=CWL(),ark=ARKS.filter(a=>(a.poziom==='PP'||prOK)&&(!cw||a.poziom===cw));
- let h=`<div class="card"><h2>Ćwicz</h2>${cwHTML()}<div class="row"><button class="btn" id="w">Dobrane dla Ciebie · 5 zadań</button></div><p class="mut" style="margin:6px 0 0">Z działów, które sprawiają Ci najwięcej trudności.</p></div>${metCard()}${ark.length?pathCard()+`<div class="card" id="arkc"><h2>Arkusze maturalne</h2><p class="mut" style="margin-top:0">Dotknij arkusza, aby rozwiązać go w całości jako próbę generalną albo wybrać pojedyncze zadania.</p>${arkTL(ark)}</div>`:''}
+ let h=`<div class="card"><h2>Ćwicz</h2>${cwHTML()}<div class="row"><button class="btn" id="w">Dobrane dla Ciebie · 5 zadań</button></div><p class="mut" style="margin:6px 0 0">Z działów, które sprawiają Ci najwięcej trudności.</p></div>${metCard()}${zbCard()}${ark.length?pathCard()+`<div class="card" id="arkc"><h2>Arkusze maturalne</h2><p class="mut" style="margin-top:0">Dotknij arkusza, aby rozwiązać go w całości jako próbę generalną albo wybrać pojedyncze zadania.</p>${arkTL(ark)}</div>`:''}
  <div class="card"><h2>Czego chcesz poćwiczyć?</h2><input id="tq" placeholder="np. twierdzenie sinusów, logarytmy, ciąg geometryczny, okrąg…" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--ink)"><div id="tl" class="chips"></div><div id="tw" class="mut" style="margin-top:8px"></div></div>`;
  if(!prOK)h+=`<div class="card"><h2>Zmierz się z poziomem rozszerzonym</h2><p class="mut">Dla chętnych: zadanie z matury rozszerzonej. Nie wpływa na Twoją prognozę z poziomu podstawowego.</p><button class="btn sec" id="prc">Jedno zadanie z poziomu rozszerzonego</button></div>`;
  h+=`<div class="card"><h2>Wybierz dział</h2><div class="map">`;
  Object.entries(DZ).forEach(([k,v])=>{const ts=MYC().filter(t=>t.wym_szczegolowe.some(c=>dzOf(c).includes(k)));if(ts.length)h+=`<button class="tile" data-dz="${k}" style="cursor:pointer;text-align:left;font:inherit;color:inherit"><b>${v}</b><span class="mut">${ts.length} zad.</span></button>`});
- M.innerHTML=h+'</div></div>';document.getElementById('w').onclick=()=>session(CWL()?pick(5,{ids:MYC().map(t=>t.id)}):pick(5),'Dobrane dla Ciebie');document.getElementById('rmgo').onclick=rmStart;M.querySelectorAll('[data-ark]').forEach(b=>b.onclick=()=>arkSheet(b.dataset.ark));bindPath(M);
+ M.innerHTML=h+'</div></div>';document.getElementById('w').onclick=()=>session(CWL()?pick(5,{ids:MYC().map(t=>t.id)}):pick(5),'Dobrane dla Ciebie');document.getElementById('rmgo').onclick=rmStart;document.getElementById('zbgo').onclick=zbStart;M.querySelectorAll('[data-ark]').forEach(b=>b.onclick=()=>arkSheet(b.dataset.ark));bindPath(M);
  M.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>session(pick(10,{ids:MYC().filter(t=>t.wym_szczegolowe.some(c=>dzOf(c).includes(b.dataset.dz))).map(t=>t.id)}),DZ[b.dataset.dz]));
  const pc=document.getElementById('prc');if(pc)pc.onclick=()=>session(pick(1,{ids:TASKS.filter(t=>t.poziom==='PR'&&CKE(t)).map(t=>t.id)}),'Zadanie z poziomu rozszerzonego');
  const q=document.getElementById('tq'),draw=()=>{const v=q.value.trim().toLowerCase();const L=topicList(v);document.getElementById('tl').innerHTML=L.slice(0,v?30:40).map(o=>`<button class="chip" data-tp="${o.id}">${o.n} <span class="mut">(${o.ids.length})</span></button>`).join('')||'<span class="mut">Nic nie znalazłem – spróbuj innego słowa albo wybierz dział poniżej.</span>';
@@ -1460,6 +1460,31 @@ function rmEnd(){const by={};RM.res.forEach(r=>{(by[r.z.p]=by[r.z.p]||[]).push(r
  <div class="card"><h2>Rozwiąż te zadania do końca</h2><p class="mut" style="margin-top:0">Znasz już pierwszy krok, dlatego te rozwiązania liczą się w prognozie z mniejszą wagą, tak jak zadania wybrane samodzielnie.</p><div class="row"><button class="btn" id="rms">Rozwiąż zadania z serii</button><button class="btn sec" id="rma">Jeszcze jedna seria</button><button class="btn sec" id="rmh">Wróć do ćwiczeń</button></div></div>`;
  rend(M);window.scrollTo(0,0);
  document.getElementById('rms').onclick=()=>session(RM.list.map(z=>byId[z.z]),'Rozpoznaj metodę: rozwiązania',{tr:'w'});document.getElementById('rma').onclick=rmStart;document.getElementById('rmh').onclick=()=>go('cwicz')}
+// ---------- Znajdź błąd: fałszywe dowody, uczeń wskazuje krok, w którym rozumowanie się psuje (data/bledy.json) ----------
+// Bez punktów i bez wpływu na prognozę; na urządzeniu i w ustawieniach zostaje tylko lista obejrzanych dowodów (S.settings.zb).
+let ZB=null,ZBC=null;
+function zbLoad(){return ZB?Promise.resolve(ZB):fetch('data/bledy.json?v=2026-12-16a').then(r=>r.json()).then(d=>{ZB=d.dowody;return ZB})}
+function zbMine(){const c=LVL()==='PR'?CWL():'PP';return ZB.filter(z=>c==='PP'?z.poziom==='PP':c==='PR'?z.poziom==='PR':true)}
+function zbSeen(){return (S&&S.settings.zb)||{}}
+function zbCard(){const n=Object.keys(zbSeen()).length;
+ return `<div class="card" id="zbc"><h2>Znajdź błąd</h2><p class="mut" style="margin-top:0">Rozumowanie, w którym każdy krok wygląda rozsądnie, a wniosek jest oczywiście fałszywy. Wskaż krok, w którym coś poszło nie tak. Takie same pułapki czekają w zadaniach maturalnych.</p><button class="btn sec" id="zbgo">Pokaż rozumowanie</button>${n?`<p class="mut" style="margin:8px 0 0">Obejrzane rozumowania: ${n}.</p>`:''}</div>`}
+function zbStart(){if(!ZB){loadingCard('Wczytuję…');zbLoad().then(zbStart).catch(()=>loadErr(zbStart));return}
+ const L=zbMine(),seen=zbSeen(),nowe=L.filter(z=>!(z.id in seen)),pula=nowe.length?nowe:L.filter(z=>!ZBC||z.id!==ZBC.id);
+ if(!pula.length){go('cwicz');return}ZBC=pula[Math.floor(Math.random()*pula.length)];zbShow()}
+function zbShow(){const z=ZBC;document.body.dataset.zadanie='1';nav();
+ M.innerHTML=`<div class="card"><b>Znajdź błąd</b><span class="mut"> · ${esc(DZ[z.dz]||'')}</span><h2 style="margin:6px 0 0">${mdi(z.t)}</h2><p class="mut" style="margin:6px 0 0">Wniosek jest fałszywy, więc któryś krok jest błędny. Dotknij kroku, w którym rozumowanie się psuje.</p></div>
+ <div class="card" id="zbq"><div class="opts w">${z.kroki.map((k,i)=>`<button class="o" data-k="${i}"><b>${i+1}.</b> ${mdi(k)}</button>`).join('')}</div><div id="zbf"></div></div>`;
+ rend(M);window.scrollTo(0,0);const c=document.getElementById('zbq');
+ c.querySelectorAll('button.o').forEach(b=>b.onclick=()=>{if(c.dataset.done)return;const k=+b.dataset.k,ok=k===z.zly;
+  if(!ok&&!c.dataset.raz){c.dataset.raz=1;b.classList.add('no');b.disabled=true;document.getElementById('zbf').innerHTML=`<div class="fb r">W tym kroku wszystko się zgadza. Przyjrzyj się pozostałym jeszcze raz.</div>`;if(window.qHaptic)qHaptic('no');return}
+  c.dataset.done=1;c.querySelectorAll('button.o').forEach(x=>{if(+x.dataset.k===z.zly)x.classList.add('ok')});if(!ok)b.classList.add('no');if(window.qHaptic)qHaptic(ok?'ok':'no');
+  if(S&&!ADMIN&&!PREVIEW){const o=Object.assign({},zbSeen());if(!(z.id in o)){o[z.id]=ok&&!c.dataset.raz?1:0;S.settings.zb=o;syncSettings()}}
+  const L=zbMine(),zost=L.filter(x=>!(x.id in zbSeen())&&x.id!==z.id).length;
+  document.getElementById('zbf').innerHTML=`<div class="fb ${ok?'g':'r'}">${ok?`<b>Tak, błąd jest w kroku ${z.zly+1}.</b>`:`<b>Błąd jest w kroku ${z.zly+1}.</b>`}</div>
+   <div class="kb"><b>Co jest nie tak:</b> ${mdi(z.bo)}</div><div class="kb"><b>Na maturze:</b> ${mdi(z.matura)}</div>
+   <div class="row" style="margin-top:10px">${L.length>1?`<button class="btn" id="zbn">${zost?'Następne rozumowanie':'Jeszcze raz, od początku'}</button>`:''}<button class="btn sec" id="zbh">Wróć do ćwiczeń</button></div>`;
+  rend(document.getElementById('zbf'));{const f=document.getElementById('zbf');if(f.scrollIntoView)f.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  const n=document.getElementById('zbn');if(n)n.onclick=zbStart;document.getElementById('zbh').onclick=()=>go('cwicz')})}
 // raport prowadzącego: trafność wyboru metody w parach i porównanie z rozwiązaniami tych samych zadań
 function metReport(){const H=metHist();if(!H.length||!MET)return '';const G={};H.forEach(x=>{const g=(G[x.p]=G[x.p]||{n:0,ok:0,last:''});g.n++;if(x.ok)g.ok++;if(x.d>g.last)g.last=x.d});
  const lastM={};H.forEach(x=>{lastM[x.id]=x});const both=Object.values(lastM).filter(x=>byId[x.id]&&lastScore(x.id));
