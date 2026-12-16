@@ -13,7 +13,7 @@
     impo: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qimpo',      // Q Impo
     pytania: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qpytania',   // Q Pytania
     fiszki: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qfiszki',    // Q Fiszki
-    test: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qtest/ariz',      // Q Test (test domyślny ARiZ na Supabase od 2026-12-09; pozostałe testy: test/testy.js)
+    test: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qtest',           // Q Test: adres bazowy; testy w test/testy.js, link bez ?t= pokazuje test wskazany w panelu (od 2026-12-16 domyślnie żaden)
     matura: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qmatura',    // Q Matura (Supabase od 2026-12-09)
     kolo: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qkolo',       // Q Koło – kółko olimpijskie (od 2026-12-11)
     impreza: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qimpreza' // Q Impreza – zaproszenie, odpowiedzi, kto co przynosi (od 2026-12-16)

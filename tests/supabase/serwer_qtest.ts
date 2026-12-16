@@ -17,10 +17,13 @@ let fx: { sheets: Record<string, { data: unknown[][] }> };
 async function reset() {
   fx = JSON.parse(await Deno.readTextFile(FIX));
   await sql`delete from qtest.testy where skrot = ${KEY}`;
+  await sql`update qtest.testy set ogolny = false where ogolny`;   // link ogólny strony (bez ?t=) prowadzi do testu tego serwera
   await sql`delete from wspolne.limity where klucz like ${'qt_%'} or klucz like ${'ip|qtest|%'}`;
   const cfg: Record<string, unknown> = {};
   fx.sheets['Sterowanie'].data.slice(1).forEach((r) => { if (String(r[0]).trim()) cfg[String(r[0]).trim()] = r[1]; });
-  return await publish(sql, KEY, { cfg, qs: fx.sheets['Pytania'].data, users: fx.sheets['Uczestnicy'].data });
+  const r = await publish(sql, KEY, { cfg, qs: fx.sheets['Pytania'].data, users: fx.sheets['Uczestnicy'].data });
+  await sql`update qtest.testy set ogolny = true where skrot = ${KEY}`;
+  return r;
 }
 await reset();
 

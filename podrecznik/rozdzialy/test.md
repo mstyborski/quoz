@@ -44,4 +44,6 @@ Panel pokazuje osoby (dziś, 7 dni, wszystkie): liczbę zestawów, wyniki, najle
 
 Kolejne kolokwium z tego samego przedmiotu: ten sam arkusz, stare pytania Aktywne = NIE, „Nowy termin”. Nowy przedmiot: kopia arkusza, w niej „Połączenie z bazą” z nowym skrótem i wpis w `test/testy.js`. Link dla uczestników `test/?t=SKRÓT`, panel `test/?t=SKRÓT#host`. Instrukcja krok po kroku jest w panelu: Więcej → „Testy i nowy przedmiot”.
 
+Link ogólny `test/` (bez `?t=`) domyślnie nie prowadzi do żadnego testu: uczestnik widzi zdanie „W tej chwili nie ma żadnego testu”. Prowadzący może pod nim pokazać swój test: panel testu → Więcej → „Pokaż pod linkiem ogólnym”. Naraz można tak pokazać tylko jeden test; wskazanie nowego zastępuje poprzedni, a „Zdejmij z linku ogólnego” przywraca stan bez testu. Link `test/?t=SKRÓT` działa niezależnie od tego ustawienia.
+
 W testach kółka (`pary: true`) pozycje idą parami: wynik i uzasadnienie. Uzasadnienie otwiera się po wpisaniu wyniku, a wynik zostaje wtedy zablokowany. Wyniki tych testów wczytuje panel Q Koła.

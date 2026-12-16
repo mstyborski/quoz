@@ -354,7 +354,8 @@ async function hostState(sql: Sql, key: string) {
     });
   }
   if (list.some(expired)) list = await attempts(sql, key, c.sess);
-  return { ok: 1, title: c.title, sub: c.sub, win: win(c), code: c.code, sess: c.sess, roster: c.roster, sum: summary(qs, c.limit),
+  const [og] = await sql`select skrot from qtest.testy where ogolny limit 1`;
+  return { ok: 1, title: c.title, sub: c.sub, win: win(c), code: c.code, sess: c.sess, roster: c.roster, sum: summary(qs, c.limit), ogolny: og ? og.skrot : '',
     practice: c.practice ? 1 : 0, skills: skills(qs),
     list: list.map((a) => ({ id: a.id, nr: a.nr, alb: a.alb, name: a.name, i: a.pos.filter(answered).length, n: a.pos.length, pts: a.pts, max: a.max, lv: a.lv || 0,
       lms: Math.round((a.lms || 0) / 1000), state: a.state, why: a.why || '', left: a.state === 'run' ? leftS(a) : 0, start: stamp(new Date(a.start)),
@@ -382,6 +383,14 @@ async function host(sql: Sql, t: O, d: O, c: C) {
   } else if (cmd === 'limit') {             // czas na cały test w minutach (0 = suma czasów pytań); trwające próby zachowują swój czas
     const m = limitOf(d.min);
     await sql`update qtest.testy set cfg = cfg || ${sql.json({ [LAB.limit]: m || '' })}, zmiana = now() where skrot = ${key}`;
+  } else if (cmd === 'ogolny') {            // link ogólny: wskazanie tego testu (zastępuje poprzedni) albo zdjęcie go z linku
+    await sql.begin(async (tx) => {
+      if (d.on) {
+        await tx`update qtest.testy set ogolny = false where ogolny and skrot <> ${key}`;
+        await tx`update qtest.testy set ogolny = true where skrot = ${key}`;
+      } else await tx`update qtest.testy set ogolny = false where skrot = ${key}`;
+      await log(tx as unknown as Sql, M, 'panel', d.on ? 'test pod linkiem ogólnym' : 'zdjęcie testu z linku ogólnego', key);
+    });
   } else if (cmd === 'finish') {            // zakończenie próby za uczestnika, który wyszedł bez „Zakończ test”; ocena jak po jego zakończeniu
     const qm = byRow(t.pytania || []);
     await sql.begin(async (tx) => {             // próba już zakończona lub anulowana zostaje bez zmian; panel pokaże jej stan
@@ -499,6 +508,7 @@ export async function clearOld(sql: Sql, key: string): Promise<O> {
 
 // ---------- wejście ----------
 // key: skrót testu z adresu (…/qtest/<skrót>); dla adresu bez skrótu zmienna QTEST_DOMYSLNY albo 'domyslny'.
+// Link ogólny strony (bez ?t=) pyta o test zapytaniem GET ?action=ogolny, które działa przy każdym skrócie.
 export function keyOf(req: Request, env: (k: string) => string | undefined): string {
   const seg = new URL(req.url).pathname.split('/').filter(Boolean), i = seg.lastIndexOf('qtest');
   return (i >= 0 && seg[i + 1] ? seg[i + 1] : env('QTEST_DOMYSLNY') || 'domyslny').toLowerCase();
@@ -509,6 +519,10 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     if (!/^[a-z0-9]{1,20}$/.test(key)) return json({ ok: 0, error: 'Nie ma takiego testu.' });
     if (req.method === 'GET') {
       const p = new URL(req.url).searchParams;
+      if (p.get('action') === 'ogolny') {            // link ogólny (bez ?t=): skrót wskazanego testu albo pusty, gdy żaden nie jest wskazany
+        const [o] = await sql`select skrot from qtest.testy where ogolny limit 1`;
+        return json({ ok: 1, t: o ? o.skrot : '' });
+      }
       if (p.get('action') !== 'config') return json({ ok: 0, error: 'action' });
       const t = await loadTest(sql, key); if (!t) return json({ ok: 0, error: 'Nie ma takiego testu.' });
       const c = cfgOf(t), sm = summary(t.pytania || [], c.limit);

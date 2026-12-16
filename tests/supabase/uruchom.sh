@@ -2,7 +2,7 @@
 # Testy Q Matury na Postgresie (bez Supabase i bez Dockera): lokalny klaster Postgres 16, migracje z supabase/migrations,
 # serwer tests/supabase/serwer.ts (Deno) i ten sam test e2e co dla Apps Script.
 # Użycie: bash tests/supabase/uruchom.sh            (Q Matura: zakłada bazę, uruchamia serwer, e2e_matura, import, logowanie, poziomy, odświeżanie)
-#         bash tests/supabase/uruchom.sh qtest      (Q Test: e2e_test.py, 65 osób naraz, tryb ćwiczeń, czas testu, zakończenie za uczestnika, zadania z krokami; „qtest serwer” – sam serwer)
+#         bash tests/supabase/uruchom.sh qtest      (Q Test: e2e_test.py, 65 osób naraz, tryb ćwiczeń, czas testu, zakończenie za uczestnika, link ogólny, zadania z krokami; „qtest serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh moduly     (Q Impo, Q Pytania, Q Fiszki: e2e, arkusz ↔ baza, obciążenie; „moduly serwer” – same serwery)
 #         bash tests/supabase/uruchom.sh qquiz      (Q Quiz: testy e2e Quizu i Głosowań, 65 graczy, arkusz; „qquiz serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh qkolo      (Q Koło: test API i e2e ucznia, tablicy i panelu; „qkolo serwer” – sam serwer)
@@ -112,6 +112,7 @@ if [[ "${1:-}" == qtest ]]; then   # Q Test: serwer na porcie 8795, e2e_test.py 
   python3 tests/supabase/qtest_cwiczenia.py http://localhost:8795 ${QT_SHOTS:-}
   python3 tests/supabase/qtest_czas.py http://localhost:8795
   python3 tests/supabase/qtest_zakoncz.py http://localhost:8795
+  python3 tests/supabase/qtest_link_ogolny.py http://localhost:8795 ${QT_SHOTS:-}
   # zadania z krokami i odpowiedzi z π: osobny test (KEY=kroki) na tej samej bazie
   FIX=tests/qtest_kroki_fixture.json KEY=kroki "$DENO" run --allow-net --allow-read --allow-env tests/supabase/serwer_qtest.ts 8793 > /tmp/quoz_qtest_kroki.log 2>&1 &
   SRV2=$!; trap 'kill $SRV $SRV2 2>/dev/null' EXIT

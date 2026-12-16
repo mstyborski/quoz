@@ -130,7 +130,8 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   oglądanie raportów, zmiany, usunięcia, import i eksport.
 
 - **Q Test** (`supabase/functions/qtest/`, schemat `qtest`). Adres testu: `…/functions/v1/qtest/<skrót>` (skrót jak
-  w `test/testy.js`; adres domyślny w `QUOZ_API.test`). Stan próby leży w wierszu `qtest.proby` i zmienia się pod
+  w `test/testy.js`; adres bazowy w `QUOZ_API.test`; link strony bez `?t=` pyta `GET ?action=ogolny` o test wskazany
+  w panelu poleceniem `ogolny`, kolumna `qtest.testy.ogolny`, domyślnie żaden). Stan próby leży w wierszu `qtest.proby` i zmienia się pod
   blokadą tego wiersza (`select … for update`), jedną próbę na album w terminie pilnuje częściowy indeks unikalny.
   Arkusz Google zostaje miejscem redagowania i raportem: menu „QUOZ” w `test/apps_script.gs` (od v1.5) jednorazowo
   przenosi test (karty Próby i Odpowiedzi trafiają do `qtest.archiwum`), potem co minutę publikuje zmiany kart
