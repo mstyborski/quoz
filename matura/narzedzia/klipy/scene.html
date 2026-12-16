@@ -1,14 +1,14 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
 html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#03192b;font-family:"Inter Display","Inter",sans-serif}
-#bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 8%,#1f8fd6 0%,#0a5a92 32%,#063a63 58%,#031b30 100%)}
-#kr{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(70% 60% at 50% 45%,#000 30%,transparent 100%)}
-.orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55}
-#o1{width:520px;height:520px;background:#56b4e9;left:-140px;top:-80px;opacity:.35}
-#o2{width:420px;height:420px;background:#f0c35a;right:-140px;top:780px;opacity:.22}
-#o3{width:360px;height:360px;background:#2ec29a;left:40px;top:1040px;opacity:.16}
+/* tło (2026-12-16, prośba właściciela): jednolity kolor nagłówka strony (#04253f) i jedna poświata za urządzeniem,
+   która gaśnie przed krawędziami kadru; na stronie krawędzie klipu przechodzą w nagłówek, więc urządzenie wyjeżdża ze strony */
+html,body{background:#04253f}
+#bg{position:absolute;inset:0;background:#04253f}
+#glow{position:absolute;left:50%;top:46%;width:1000px;height:1000px;margin:-500px 0 0 -500px;border-radius:50%;background:radial-gradient(closest-side,rgba(31,143,214,.62) 0%,rgba(10,90,146,.38) 45%,rgba(6,58,99,.14) 75%,rgba(4,37,63,0) 100%)}
+.szer #glow{width:900px;height:900px;margin:-450px 0 0 -450px;top:47%}
 #stage{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 45%}
 .dev{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
-.body{position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(145deg,#4a5563 0%,#1c232c 18%,#0d1117 60%,#2a323d 100%);box-shadow:0 60px 120px rgba(0,8,20,.55),0 0 0 1.5px rgba(255,255,255,.16) inset,0 0 0 4px #0b0f14 inset}
+.body{position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(145deg,#4a5563 0%,#1c232c 18%,#0d1117 60%,#2a323d 100%);box-shadow:0 50px 100px rgba(1,14,26,.55),0 0 0 1.5px rgba(255,255,255,.16) inset,0 0 0 4px #0b0f14 inset}
 .scr{position:absolute;overflow:hidden;background:#000;border-radius:var(--rs)}
 .scr img{position:absolute;display:block}
 .scr .full{left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:left top}
@@ -25,16 +25,13 @@ html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#03192b
 #slog .sub{font:500 30px "Inter";color:#a9d6f2;margin-top:14px;letter-spacing:.02em}
 /* wersja szeroka 16:9 (komputer): urządzenie z boku, podpis obok niego */
 body.szer{width:1920px;height:1080px}
-.szer #o2{top:560px;right:-60px;width:520px;height:520px}
-.szer #o3{top:760px;left:auto;right:640px}
-.szer #kr{background-size:60px 60px;-webkit-mask-image:radial-gradient(60% 70% at 50% 45%,#000 30%,transparent 100%)}
 .szer #cap{width:720px;text-align:left;text-wrap:balance;font-size:54px;line-height:1.18}
 .szer #cap small{font-size:30px;margin-top:14px}
 .szer #slog{top:205px}
 .szer #slog .ln{font-size:140px}
 .szer #slog .stop{margin-top:64px}
 </style></head><body>
-<div id="bg"></div><div id="kr"></div><div class="orb" id="o1"></div><div class="orb" id="o2"></div><div class="orb" id="o3"></div>
+<div id="bg"></div><div id="glow"></div>
 <div id="stage"><div class="dev" id="dev"><div class="body"></div><div class="scr" id="scr">
  <div class="lock" id="lock"><img src="logo.svg"></div>
  <img id="a" class="full"><img id="b" class="full"><img id="k">
@@ -56,8 +53,8 @@ const imgs=[];
 function src(el,s){const u=s||'';if(el.getAttribute('src')!==u){if(u)el.src=u;else el.removeAttribute('src');imgs.push(el)}}
 const CAP=[['Prognoza wyniku po każdym zadaniu','Widzisz, ile punktów możesz zdobyć w maju'],['Animacje, które poruszasz palcem','Przesuń suwak i zobacz, co się zmienia'],['Rozwiązanie krok po kroku, jak na kartce','Każdy krok ma swoje uzasadnienie']];
 async function render(f){imgs.length=0;const tel=MODE==='tel',p=P[MODE];
- // tło: powolny ruch świateł
- $('o1').style.transform=`translate(${Math.sin(f/90)*40}px,${Math.cos(f/110)*30}px)`;$('o2').style.transform=`translate(${Math.cos(f/80)*-50}px,${Math.sin(f/95)*40}px)`;
+ // poświata za urządzeniem: w wersji szerokiej stoi tam, gdzie urządzenie się zatrzymuje
+ $('glow').style.left=SZER?`calc(50% + ${p.ox}px)`:'50%';
  // ruch urządzenia
  const A=75,a=eo(lin(f,0,A));
  let tx,ty,tz,rx,ry,rz,sc=1;

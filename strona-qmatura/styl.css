@@ -482,3 +482,15 @@ html[data-skora=daltonizm] .hero{background:radial-gradient(110% 95% at 72% 8%,#
   box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px color-mix(in srgb,var(--acc) 12%,transparent)}
 .wyroznik svg{padding:6px;width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 16%,transparent),color-mix(in srgb,var(--acc) 4%,transparent));box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
 html[data-skora=nokturn] :is(.wyroznik,.karta-ceny){box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 10px 30px rgba(0,0,0,.35)}
+
+/* — klip wtopiony w nagłówek (prośba właściciela z 2026-12-16): w skórce Niebieskiej tło klipów ma kolor nagłówka (#04253f),
+   więc suwak nie ma ramki, zaokrągleń ani cienia, a krawędzie klipu łagodnie przechodzą w stronę; telefon i tablet wyjeżdżają ze strony.
+   Poświata nagłówka stoi nad tekstem i gaśnie, zanim zacznie się klip. Pozostałe skórki zachowują klip w ramce. — */
+html[data-skora=daltonizm] .hero{background:radial-gradient(1100px 440px at 72% -40px,#1f8fd6 0%,#0a5a92 34%,#063a63 68%,#04253f 100%) #04253f}
+html[data-skora=daltonizm] .hero::before{background:radial-gradient(55% 420px at 18% 0%,rgba(255,255,255,.14),transparent 70%)}
+html[data-skora=daltonizm] .pokaz-tor{border-radius:0;box-shadow:none;background:transparent;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+html[data-skora=daltonizm] .pokaz-slajd video{background:#04253f}
+html[data-skora=daltonizm] .hero::after{display:none}
+@media (max-width:860px){html[data-skora=daltonizm] .pokaz{margin-left:-20px;margin-right:-20px;width:calc(100% + 40px)}}

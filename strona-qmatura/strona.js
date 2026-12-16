@@ -87,15 +87,17 @@
   all('[data-pokaz]', function (pk) {
     var tor = pk.querySelector('.pokaz-tor'), vs = pk.querySelectorAll('video[data-klip]'), kr = pk.querySelectorAll('[data-pkn]');
     var cur = 0, widac = false;
+    // wersja klipów: podnieść po każdym nowym nagraniu, żeby przeglądarki nie pokazywały starych plików z pamięci
+    var KV = '?v=2';
     // na szerokim ekranie klipy 16:9 (prośba właściciela z 2026-12-16), na telefonie 4:5
     var mq = window.matchMedia ? matchMedia('(min-width: 861px)') : null;
     function format() {
       var sz = mq && mq.matches ? '-szeroki' : '';
       Array.prototype.forEach.call(vs, function (v) {
         var u = 'animacje/klip-' + v.getAttribute('data-klip') + sz, s = v.querySelector('source');
-        if (s.getAttribute('src') === u + '.mp4') return;
-        v.poster = u + '.jpg'; v.width = sz ? 1280 : 720; v.height = sz ? 720 : 900;
-        s.src = u + '.mp4'; v.load();
+        if (s.getAttribute('src') === u + '.mp4' + KV) return;
+        v.poster = u + '.jpg' + KV; v.width = sz ? 1280 : 720; v.height = sz ? 720 : 900;
+        s.src = u + '.mp4' + KV; v.load();
       });
     }
     format();
