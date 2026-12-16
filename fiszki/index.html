@@ -65,8 +65,8 @@ button,input,select{font:inherit}
 .conf button{border:2px solid var(--border);border-radius:14px;padding:14px 6px;font-weight:700;font-size:17px;cursor:pointer;background:var(--card);color:var(--text);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .conf button small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
 .conf.flash button{border-color:var(--accent)}
-.fc.sm{min-height:28vh}.wa{margin-top:14px}.wa textarea{width:100%;min-height:64px;padding:12px 14px;border-radius:14px;border:2px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:17px;line-height:1.4;resize:vertical}
-.wa textarea:focus{outline:none;border-color:var(--accent)}.wa .small{margin-top:4px}
+.fc.sm{min-height:28vh}.wa{margin-top:14px}.wa input{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:17px;line-height:1.4}
+.wa input:focus{outline:none;border-color:var(--accent)}.wa.wt{text-align:center;color:var(--muted)}.wa .small{margin-top:4px}
 .fc .mine{border-top:2px dashed var(--border);margin-top:22px;padding-top:18px}.fc .mine .face{color:var(--muted);font-size:clamp(17px,4.4vw,22px)}
 .trow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.trow.past{opacity:.6}
 .term{display:flex;gap:8px;align-items:baseline;margin:2px 0 10px;font-size:15px;line-height:1.4}.term b{color:var(--accent)}
@@ -182,6 +182,8 @@ function dDiff(a,b){var p=a.split("-").map(Number),q=b.split("-").map(Number);re
 function termHtml(names,partOf){var h="";TERMS.forEach(function(t){var hit=t.decks.filter(function(k){return names.indexOf(k)>=0});if(!hit.length)return;var n=dDiff(TD,t.date);
   h+='<div class="term">📅 <span><b>'+esc(t.name)+'</b> · '+fmtDay(t.date)+', '+(n===0?'dziś':n===1?'jutro':'za '+n+' dni')+(partOf&&hit.length<names.length?' · '+hit.map(partOf).map(esc).join(", "):'')+'</span></div>'});return h}
 function WRITE(){return ls("wp")!=="0"}
+// Karta rachunkowa (pole na wynik przed odsłonięciem): tył z krokami „---”, warianty „===” albo wiersz „@wynik: tak”.
+function isCalc(c,B){return !!(c._n>1||B.segs.length>=2||/^(tak|1)$/i.test(B.meta.wynik||""))}
 // Tył karty: kroki rozwiązania oddzielone wierszem „---” (pierwszy fragment to odpowiedź), wiersze „@nazwa: …” to opis karty, niewidoczny.
 function backOf(b){var meta={},t=String(b||"").split("\n").filter(function(l){var m=l.match(/^@(\w+):\s*(.*)$/);if(m){meta[m[1]]=m[2].trim();return false}return true}).join("\n");
  return{segs:t.split(/\n[ \t]*---[ \t]*\n/).map(function(x){return x.trim()}).filter(function(x){return x}),meta:meta}}
@@ -275,7 +277,7 @@ function home(d){
  if(d.decks.length)h+='<p class="small" style="margin-top:14px;line-height:1.5">„Cała talia” pokazuje wszystkie karty w losowej kolejności. Plan powtórek zmienia wtedy tylko odpowiedź „Nie wiem”.'+(Object.keys(subj).length?' „Przeplatane” podaje na przemian karty z zaznaczonych części, tak jak zadania na kolokwium.':'')+(TERMS.length?' Przed kolokwium karty z jego zakresu wracają w ostatnich trzech dniach, także te, których powtórka wypadała później.':'')+'</p>';
  if(d.cal&&calN(d.cal,0)+calN(d.cal,1)+calN(d.cal,2)>=10)h+='<div class="msg"><b>Pewność a wynik w ostatnich 30 dniach</b>'+calHtml(d.cal)+'<p class="small" style="margin:10px 0 0;line-height:1.5">Przy każdej pewności pasek pokazuje, jak potem wypadła odpowiedź: wiem (zielony), prawie (żółty), nie wiem (czerwony). Czerwień przy „Wiem na pewno” wskazuje karty, które warto powtórzyć, choć wydają się znane.</p></div>';
  if(d.decks.length)h+='<label class="optl"><input type="checkbox" id="pwo"'+(CONF()?' checked':'')+'> <span>Przed odsłonięciem odpowiedzi oceniam, jak dobrze ją znam (zgaduję, chyba wiem, wiem na pewno). Na koniec sesji widać, czy ta ocena się potwierdziła.</span></label>'+
-  '<label class="optl"><input type="checkbox" id="wpo"'+(WRITE()?' checked':'')+'> <span>Przed odsłonięciem zapisuję odpowiedź: wynik, wzór albo pierwszy krok (w polu pod kartą albo na kartce). Po odsłonięciu widać ją obok odpowiedzi z karty.</span></label>';
+  '<label class="optl"><input type="checkbox" id="wpo"'+(WRITE()?' checked':'')+'> <span>Przy kartach rachunkowych wpisuję wynik przed odsłonięciem. Po odsłonięciu widać go obok odpowiedzi z karty.</span></label>';
  if(pend.length)h+='<p class="small" style="margin-top:8px">Odpowiedzi czekające na zapis: '+pend.length+'</p>';
  show(h);
  $("lo").onclick=function(){flush();logout()};
@@ -367,7 +369,7 @@ function run(deck,q,mode,iv,td,pool){
  }
  function draw(){
   if(i>=q.length){finish();return}
-  var c=q[i],done=Object.keys(first).length,ask=CONF()&&!first[c.id]&&!flipped,part=mix?partOf(c):"",wr=WRITE()&&!first[c.id],B=backOf(c.b),G=gapOf(c,B);
+  var c=q[i],done=Object.keys(first).length,ask=CONF()&&!first[c.id]&&!flipped,part=mix?partOf(c):"",B=backOf(c.b),G=gapOf(c,B),wr=WRITE()&&!first[c.id]&&isCalc(c,B);
   var tag=c.box?'Pudełko '+c.box+' z 5':'Nowa karta';
   var h='<div class="top">'+brand(deck+({free:' · cała talia',mix:' · przeplatane',again:' · powtórka'}[mode]||''))+'<button class="lnk" id="ex">Zakończ</button></div>'+
    '<div class="prog"><span>Karta '+Math.min(done+1,total)+' z '+total+'</span><span>'+tag+(rep[c.id]?' · jeszcze raz':'')+'</span></div><div class="pbar"><i style="width:'+(100*done/total)+'%"></i></div>'+
@@ -376,9 +378,10 @@ function run(deck,q,mode,iv,td,pool){
    '<button class="fc'+(wr&&!flipped?' sm':'')+'" id="fc"><div class="tag">'+(c._for?'Pojęcie':'Pytanie')+(c._n?' · wariant '+(c._v+1)+' z '+c._n:'')+'</div><div class="face">'+esc(c.f)+'</div>'+
    (G&&!flipped?'<div class="gapx"><div class="tag">Rozwiązanie z luką</div>'+B.segs.slice(1,B.segs.length-G).map(function(x){return'<div class="face">'+esc(x)+'</div>'}).join("")+
     B.segs.slice(B.segs.length-G).map(function(x,k){return'<div class="hole">Krok '+(B.segs.length-G+k)+': '+(k?'dokończ':'uzupełnij')+' samodzielnie</div>'}).join("")+'</div>':'')+
-   (flipped&&wa.trim()?'<div class="mine"><div class="tag">Twoja odpowiedź</div><div class="face">'+esc(wa.trim())+'</div></div>':'')+
+   (flipped&&wa.trim()?'<div class="mine"><div class="tag">Twój wynik</div><div class="face">'+esc(wa.trim())+'</div></div>':'')+
    (flipped?'<div class="back"><div class="tag">Odpowiedź'+(part?' · '+esc(part):'')+'</div>'+(B.segs.length?B.segs.map(function(x,k){return'<div class="seg face'+(G&&k>B.segs.length-1-G?' gapn':'')+'">'+esc(x)+'</div>'}).join(""):'<div class="face">(brak odpowiedzi)</div>')+'</div>':ask?'':'<span class="tap">Pokaż odpowiedź</span>')+'</button>';
-  if(wr&&!flipped)h+='<div class="wa"><label class="lab" for="wa">Twoja odpowiedź (nieobowiązkowo)</label><textarea id="wa" rows="2" maxlength="600" autocapitalize="off" placeholder="Wynik, wzór albo pierwszy krok. Wzór między znakami $…$">'+esc(wa)+'</textarea></div>';
+  if(wr&&!flipped)h+='<div class="wa"><label class="lab" for="wa">Twój wynik (nieobowiązkowo)</label><input id="wa" maxlength="80" autocapitalize="off" autocomplete="off" enterkeyhint="done" placeholder="np. 3/5 albo -48" value="'+esc(wa)+'"></div>';
+  else if(WRITE()&&!flipped&&!first[c.id])h+='<p class="small wa wt">Odpowiedz w myślach albo na kartce, a potem odsłoń odpowiedź.</p>';
   if(ask)h+='<div class="conf" id="cf"><div class="ct">Jak dobrze znasz odpowiedź?</div><div class="cb">'+[0,1,2].map(function(p){return'<button type="button" data-p="'+p+'">'+PWN[p]+'<small>pokaż odpowiedź</small></button>'}).join("")+'</div></div>';
   if(!flipped&&c.h)h+=hintOn?'<div class="hint">💡 '+esc(c.h)+'</div>':'<button class="lnk" id="hb">Podpowiedź</button>';
   if(flipped&&pv!==null)h+='<p class="pwl">Przed odsłonięciem: '+PWN[pv].toLowerCase()+'</p>';
@@ -450,7 +453,7 @@ function run(deck,q,mode,iv,td,pool){
   $("bk").onclick=function(){home()};
   if($("again"))$("again").onclick=function(){run(deck,shuffle(hard),"again",iv,td)};
  }
- document.onkeydown=function(e){if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"){if(e.key==="Escape"||(e.key==="Enter"&&(e.ctrlKey||e.metaKey)))e.target.blur();return}
+ document.onkeydown=function(e){if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"){if(e.key==="Escape"||(e.key==="Enter"&&(e.ctrlKey||e.metaKey||e.target.id==="wa")))e.target.blur();return}
   var ask=CONF()&&!first[q[i]&&q[i].id];
   if(!flipped&&ask&&{"1":1,"2":1,"3":1}[e.key])reveal(+e.key-1);
   else if(!flipped&&!ask&&(e.key===" "||e.key==="Enter")){e.preventDefault();flipped=true;draw()}
@@ -515,7 +518,7 @@ function adminPage(){
   var h='<div class="acard"><div class="row" style="justify-content:space-between"><div class="row">'+
    (cd.decks.length?'<select class="sel" id="cdk" aria-label="Talia"'+(cq?' disabled':'')+'>'+cd.decks.map(function(k){return'<option value="'+esc(k.name)+'"'+(k.name===cdeck?' selected':'')+'>'+esc(k.name)+' ('+k.n+')</option>'}).join("")+'</select><button class="btn ghost sm" id="cren">Zmień nazwę</button>':'')+
    '<button class="btn sm" id="cnew">+ Nowa karta</button></div><input class="sel" id="cq" type="search" placeholder="Szukaj we wszystkich taliach" value="'+esc(cq)+'"></div>'+
-   '<p class="small" style="margin:10px 0 0">Zmiany działają w aplikacji od razu, a do karty Karty w arkuszu trafiają z najbliższym raportem (do 5 minut). Nową talię tworzy pierwsza karta z nową nazwą talii. Wzory zapisuje się między znakami dolara, np. $x^2$. Na tyle karty wiersz „---” oddziela kroki rozwiązania (pierwszy fragment to odpowiedź; po błędzie student dostaje przykład z luką), wiersz „===” w przodzie i w tyle oddziela warianty liczbowe (tyle samo w obu), a wiersz „@pojecia: id, id” wskazuje karty pojęć pokazywane po błędzie.</p></div>';
+   '<p class="small" style="margin:10px 0 0">Zmiany działają w aplikacji od razu, a do karty Karty w arkuszu trafiają z najbliższym raportem (do 5 minut). Nową talię tworzy pierwsza karta z nową nazwą talii. Wzory zapisuje się między znakami dolara, np. $x^2$. Na tyle karty wiersz „---” oddziela kroki rozwiązania (pierwszy fragment to odpowiedź; po błędzie student dostaje przykład z luką), wiersz „===” w przodzie i w tyle oddziela warianty liczbowe (tyle samo w obu), wiersz „@pojecia: id, id” wskazuje karty pojęć pokazywane po błędzie, a wiersz „@wynik: tak” daje pole na wynik także karcie bez kroków i wariantów (karty z krokami albo wariantami mają je zawsze).</p></div>';
   if(ed){var dl=cd.decks.map(function(k){return'<option value="'+esc(k.name)+'">'}).join("");
    h+='<div class="acard ed"><h2>'+(ed.id?'Edycja karty':'Nowa karta')+'</h2>'+(ed.id?'<p class="small" style="margin:-4px 0 8px">Id: <b>'+esc(ed.id)+'</b></p>':'')+'<label class="lab" for="edk">Talia</label><input class="in" id="edk" list="edl" maxlength="60" value="'+esc(ed.deck)+'"><datalist id="edl">'+dl+'</datalist>'+
     '<label class="lab" for="edf">Pytanie (przód karty)</label><textarea class="in" id="edf" rows="3" maxlength="1500">'+esc(ed.f)+'</textarea>'+

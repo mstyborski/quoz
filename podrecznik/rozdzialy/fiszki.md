@@ -12,7 +12,7 @@ Grupa widzi tylko swoje talie. Talie nazwane „Przedmiot / część” (np. „
 
 **Powtórka na dziś**: karty, których termin minął, i nowe karty do limitu ze Sterowania („Nowe karty w jednej sesji”, domyślnie 20), w losowej kolejności. **Cała talia**: wszystkie karty, bez przesuwania terminów. **Przeplatane** (w bloku przedmiotu z co najmniej dwiema zaznaczonymi częściami): seria 20 kart, części na przemian, najpierw karty do powtórki. Przeplatanie uczy rozpoznawać, z której części materiału jest pytanie.
 
-Na karcie uczestnik może najpierw **zapisać swoją odpowiedź** (wynik, wzór albo pierwszy krok; pole nieobowiązkowe) i **ocenić pewność**: „Zgaduję”, „Chyba wiem”, „Wiem na pewno”. Potem odsłania odpowiedź (jego wpis jest nad odpowiedzią z karty) i ocenia: „Nie wiem”, „Prawie”, „Wiem”. Treść wpisu zostaje w telefonie; serwer zapisuje tylko, że odpowiedź była zapisana. Oba dodatki wyłącza się pod taliami. Ostatnią ocenę można cofnąć. Karta „Nie wiem” wraca jeszcze w tej samej sesji, ale do postępów liczy się tylko pierwsza ocena.
+Przy karcie rachunkowej (z krokami, wariantami albo wierszem `@wynik: tak`) uczestnik może najpierw **wpisać wynik** (krótkie pole, zwykły tekst, np. 3/5; nieobowiązkowe), a przy pozostałych kartach odpowiada w myślach albo na kartce. Potem **ocenia pewność**: „Zgaduję”, „Chyba wiem”, „Wiem na pewno”. Następnie odsłania odpowiedź (wpisany wynik jest nad odpowiedzią z karty) i ocenia: „Nie wiem”, „Prawie”, „Wiem”. Treść wpisu zostaje w telefonie; serwer zapisuje tylko, że wynik był wpisany. Oba dodatki wyłącza się pod taliami. Ostatnią ocenę można cofnąć. Karta „Nie wiem” wraca jeszcze w tej samej sesji, ale do postępów liczy się tylko pierwsza ocena.
 
 Koniec sesji pokazuje, kiedy wrócą karty, zestawia pewność z ocenami i wymienia karty, przy których pewność była większa niż wynik, z przyciskiem „Powtórz te karty teraz”.
 
@@ -38,6 +38,8 @@ Kartę pisze się w arkuszu albo w panelu (zakładka Talie). W arkuszu karty prz
 **Kroki rozwiązania**: wiersz `---` na tyle karty dzieli rozwiązanie na kroki (pierwszy fragment to odpowiedź). Po ocenie innej niż „Wiem” karta z co najmniej dwoma krokami wraca jako **przykład z luką**: najpierw z zasłoniętym ostatnim krokiem, potem z dwoma, potem w całości. Postęp w luce zapisuje się na urządzeniu, więc po zmianie telefonu karta wraca w całości.
 
 **Warianty liczbowe**: wiersz `===` dzieli przód i tył na tyle samo wariantów. Sesja bierze inny wariant niż ostatnio, a postęp jest wspólny dla karty, więc uczestnik ćwiczy metodę i nie może po prostu zapamiętać wyniku.
+
+**Pole na wynik**: karty z krokami albo wariantami mają je zawsze; inną kartę oznacza wiersz `@wynik: tak`.
 
 **Karty pojęć**: wiersz `@pojecia: id, id` wskazuje karty z pojęciami, na których karta się opiera. Po błędzie pojawiają się one zaraz po karcie, także z innych talii.
 
