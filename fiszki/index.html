@@ -170,7 +170,11 @@ function get(q){return fetch(SCRIPT_URL+"?"+q+"&t="+Date.now()).then(function(r)
 function postJ(o){return fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
 function brand(sub){return'<div class="brand">'+FMARK+'<div><div class="bt">'+esc(QT)+'</div><small>'+esc(sub||"z platformy QUOZ")+'</small></div></div>'}
 function toast(t,bad){var e=$("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.className="toast"+(bad?" bad":"");e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0},bad?6000:2500)}
-function math(el){if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}
+function math(el){if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){};fitMath(el)}
+// Wzór wyświetlany szerszy niż karta: zmniejszamy go, żeby mieścił się w całości (najwyżej do 55%), dopiero potem przewijanie.
+function fitMath(el){Array.prototype.forEach.call((el||document).querySelectorAll(".katex-display"),function(d){var k=d.querySelector(".katex");if(!k)return;d.style.fontSize="";
+ var w=d.clientWidth,kw=k.scrollWidth;if(w>0&&kw>w)d.style.fontSize=Math.max(.55,Math.floor(100*w/kw)/100)+"em"})}
+window.addEventListener("resize",function(){clearTimeout(fitMath.t);fitMath.t=setTimeout(function(){fitMath(document)},150)});
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function plK(n){var d=n%10,s=n%100;return n===1?"karta":(d>=2&&d<=4&&(s<12||s>14))?"karty":"kart"}
 function fmtDay(s){if(!s)return"";var p=s.split("-");return p[2]+"."+p[1]}
