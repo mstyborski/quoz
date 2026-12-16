@@ -51,6 +51,11 @@ button,input,select{font:inherit}
 .opt.pick{border-color:var(--accent);background:var(--bar)}
 .nf{margin-top:12px}.nf .lab{font-size:17px;color:var(--text)}
 .hintn{color:var(--muted);font-size:14px;margin-top:2px}
+.st{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--border)}.st.snow{border:2px solid var(--accent)}
+.stl{display:block;font-size:17px;line-height:1.45;font-weight:600}.stv{margin-top:6px;font-size:18px;font-weight:700}.stv small{font-weight:400;color:var(--muted);font-size:14px}
+.aft{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:16px;line-height:1.45}.aftl{font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+.sin{display:flex;gap:8px;align-items:center}.sin .in{flex:1;margin-bottom:8px}.sin .pi{min-width:52px;font-size:20px;margin-bottom:2px;border:2px solid var(--border)}
+.scf{margin-top:8px}.scf p{margin:0 0 4px;font-size:16px;line-height:1.45}
 .warn{background:var(--bad);color:#2A0E0A;border-radius:12px;padding:10px 14px;font-weight:700;margin-top:12px}
 .net{color:var(--mid);font-size:15px;margin-top:10px;min-height:1.3em}
 .katex{font-size:1.05em}.katex-display{margin:.4em 0;overflow-x:auto;overflow-y:hidden}
@@ -292,9 +297,18 @@ function isAns(v){return v!==null&&v!==undefined&&!(Array.isArray(v)&&!v.some(fu
 function warnTime(l){[300,60].forEach(function(s){if(!TWD[s]&&l<=s&&l>0){TWD[s]=true;TW=(s===300?"Zostało 5 minut":"Została 1 minuta")+TX(" do końca testu."," do końca zestawu.");if(window.qHaptic)qHaptic("no");var e=$("tw");if(e){e.textContent=TW;e.style.display=""}clearTimeout(twT);twT=setTimeout(function(){TW="";var e=$("tw");if(e)e.style.display="none"},9000)}})}
 function tick(){var l=(END-Date.now())/1000,e=$("tm"),b=$("tb");if(e){e.textContent=mmss(l);e.classList.toggle("low",l<=120)}if(b)b.style.width=Math.max(0,100*l/R.total)+"%";warnTime(l);if(l<=0&&!finishing){clearInterval(tmr);doFinish(true)}}
 // Odczyt liczby tak jak na serwerze (przecinek, ułamek a/b); telefon nie zna poprawnej odpowiedzi, pokazuje tylko, co odczytał.
-function numVal(v){var s=String(v||"").replace(/\s/g,"").replace(/,/g,".").replace(/−/g,"-");if(!s)return NaN;var m=s.match(/^([+-]?\d*\.?\d+)\/([+-]?\d*\.?\d+)$/);if(m){var d=Number(m[2]);return d===0?NaN:Number(m[1])/d}return/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s)?Number(s):NaN}
+function numVal(v){var s=String(v||"").replace(/\s/g,"").replace(/,/g,".").replace(/[−–]/g,"-").replace(/[·×]/g,"*").replace(/:/g,"/").replace(/sqrt/gi,"√").replace(/pi/gi,"π");
+ if(!s||s.length>40||!/^[0-9.eE+\-*\/^()π√]+$/.test(s))return NaN;var i=0;function pk(){return s.charAt(i)}
+ function ex(){var x=tm();while(pk()==="+"||pk()==="-"){var o=s.charAt(i++),y=tm();x=o==="+"?x+y:x-y}return x}
+ function tm(){var x=un();for(;;){var c=pk();if(c==="*"||c==="/"){i++;var y=un();x=c==="*"?x*y:x/y}else if(c==="π"||c==="√"||c==="("||/[0-9.]/.test(c))x*=pw();else return x}}
+ function un(){var c=pk();if(c==="-"){i++;return -un()}if(c==="+"){i++;return un()}return pw()}
+ function pw(){var b=pr();if(pk()==="^"){i++;return Math.pow(b,un())}return b}
+ function pr(){var c=pk();if(c==="π"){i++;return Math.PI}if(c==="√"){i++;return Math.sqrt(pw())}if(c==="("){i++;var x=ex();if(pk()!==")")throw 0;i++;return x}
+  var m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i);if(!m)throw 0;i+=m[0].length;return Number(m[0])}
+ try{var x=ex();return i===s.length&&isFinite(x)?x:NaN}catch(e){return NaN}}
 function numTxt(x){var t=Math.abs(x)>=1e6||(x!==0&&Math.abs(x)<1e-4)?x.toExponential(4):String(Math.round(x*1e6)/1e6);return t.replace(".",",").replace("-","−")}
-function readout(v){if(!String(v||"").trim())return"";var x=numVal(v);return isFinite(x)?"Odczytano: "+numTxt(x):"Nie rozpoznano liczby."}
+// Wpis z π: odczyt także jako wielokrotność π, żeby było widać, jak zrozumiano np. 1/2π (= π/2).
+function readout(v){if(!String(v||"").trim())return"";var x=numVal(v);if(!isFinite(x))return"Nie rozpoznano liczby.";var t="Odczytano: "+numTxt(x);if(/π|pi/i.test(String(v)))t+=" (= "+numTxt(x/Math.PI)+"·π)";return t}
 function flagged(k){return !!FLAG[k]}
 function navCls(k){return(isAns(R.ans[k])?'a':'')+(flagged(k)?' f':'')+(pLocked(k)?' lk':'')}
 function draw(){
@@ -303,7 +317,7 @@ function draw(){
  if(pLocked(CI)){drawLocked();return}
  var frz=pFrozen(CI);
  var cnt=R.ans.filter(isAns).length;
- var body=q.kind==="num"?q.labels.map(function(l,k){var v=Array.isArray(a)?a[k]||"":"",r=readout(v);return'<div class="nf"><label class="lab" for="f'+k+'">'+esc(l)+'</label><input class="in" id="f'+k+'" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" value="'+esc(v)+'"'+(frz?' readonly':'')+'><div class="rd'+(r.indexOf("Nie")===0?' bad':'')+'" id="r'+k+'">'+esc(r)+'</div></div>'}).join("")+(frz?'<div class="hintn">Uzasadnienie zostało otwarte, więc wynik jest już zablokowany.</div>':'<div class="hintn">Liczba całkowita, ułamek zwykły (3/8) lub dziesiętny (0,375).</div>')
+ var body=q.kind==="step"?stepBody(q,a):q.kind==="num"?q.labels.map(function(l,k){var v=Array.isArray(a)?a[k]||"":"",r=readout(v);return'<div class="nf"><label class="lab" for="f'+k+'">'+esc(l)+'</label><input class="in" id="f'+k+'" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" value="'+esc(v)+'"'+(frz?' readonly':'')+'><div class="rd'+(r.indexOf("Nie")===0?' bad':'')+'" id="r'+k+'">'+esc(r)+'</div></div>'}).join("")+(frz?'<div class="hintn">Uzasadnienie zostało otwarte, więc wynik jest już zablokowany.</div>':'<div class="hintn">Liczba całkowita, ułamek zwykły (3/8), dziesiętny (0,375) albo z π (3π/2, 3pi/2).</div>')
   :'<div class="opts">'+q.o.map(function(o,k){return'<button class="opt'+(a===k?' pick':'')+'" data-i="'+k+'"><span class="l">'+LET[k]+'</span><span class="tx">'+rich(o)+'</span></button>'}).join("")+'</div>'+(isAns(a)&&!frz?'<p style="text-align:center;margin:8px 0 0"><button class="lnk" id="clr">Wyczyść odpowiedź</button></p>':'');
  var last=CI===n-1;
  show('<div class="qhead"><div class="qtop"><span>Pozostały czas</span><span class="timer" id="tm">'+mmss((END-Date.now())/1000)+'</span></div><div class="tbar"><i id="tb"></i></div></div>'+
@@ -320,10 +334,52 @@ function draw(){
  Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){if(frz)return;setAns(+b.getAttribute("data-i"));draw()}});
  if($("clr"))$("clr").onclick=function(){setAns(null);draw()};
  if(q.kind==="num"&&!frz)q.labels.forEach(function(l,k){$("f"+k).oninput=function(){setAns(q.labels.map(function(x,j){return $("f"+j).value.trim()}));var r=readout(this.value),re=$("r"+k);re.textContent=r;re.className="rd"+(r.indexOf("Nie")===0?" bad":"");var g=document.querySelector('[data-g="'+CI+'"]');if(g)g.classList.toggle("a",isAns(R.ans[CI]));$("cnt").textContent="Odpowiedzi: "+R.ans.filter(isAns).length+" z "+n}});
+ if(q.kind==="step")stepWire(q);
  Array.prototype.forEach.call(document.querySelectorAll("[data-g]"),function(b){b.onclick=function(){go(+b.getAttribute("data-g"))}});
  $("flg").onclick=function(){if(FLAG[CI])delete FLAG[CI];else FLAG[CI]=1;ls("flag",JSON.stringify(FLAG));draw()};
  $("pv").onclick=function(){go(CI-1)};$("nx").onclick=function(){if(last)openReview();else go(CI+1)};
  $("fin").onclick=openReview;
+}
+// Zadanie z krokami (rodzaj „Liczba – kroki”): kroki zatwierdzone (bez zmiany), z tekstem „Po zatwierdzeniu” z serwera,
+// i jeden bieżący krok z polem. Treści dalszych kroków telefon nie zna. Wpis bieżącego kroku czeka w SDR do zatwierdzenia.
+var SDR={},SCF=-1,SERR="",SBUSY=false;
+function stepBody(q,a){
+ var done=Array.isArray(a)?a.length:0,n=q.n||q.labels.length,h='',L=q.labels.slice(0,Math.min(done+1,n)),cur=String(SDR[CI]===undefined?"":SDR[CI]);
+ L.forEach(function(l,k){
+  if(k<done)h+='<div class="st sdone"><div class="stl">'+rich(l)+'</div><div class="stv"><span class="lock" aria-hidden="true">🔒</span> '+esc(a[k])+(numTxt(numVal(a[k]))===String(a[k]).trim().replace(".",",").replace("-","−")?'':' <small>'+esc(readout(a[k]).replace("Odczytano: ","= "))+'</small>')+'</div>'+
+   (q.after&&q.after[k]?'<div class="aft"><div class="aftl">Po zatwierdzeniu</div>'+rich(q.after[k])+'</div>':'')+'</div>';
+  else{var r=readout(cur);h+='<div class="st snow"><label class="stl" for="sf">'+rich(l)+'</label><div class="sin"><input class="in" id="sf" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" value="'+esc(cur)+'"'+(SCF===k?' readonly':'')+'><button class="btn ghost sm pi" id="spi" type="button" aria-label="Wstaw π"'+(SCF===k?' disabled':'')+'>π</button></div>'+
+   '<div class="rd'+(r.indexOf("Nie")===0?' bad':'')+'" id="sr">'+esc(r)+'</div>'+
+   (SCF===k?'<div class="scf"><p>Zatwierdzić odpowiedź '+esc(String(l).match(/^\([a-z]\)/)?String(l).match(/^\([a-z]\)/)[0]:'w tym kroku')+': <b>'+esc(cur)+'</b>? Potem nie będzie można jej zmienić.</p><div class="navb"><button class="btn ghost" id="sno">Popraw</button><button class="btn" id="syes"'+(SBUSY?' disabled':'')+'>'+(SBUSY?'Zapisuję…':'Zatwierdź')+'</button></div></div>'
+    :'<button class="btn wide" id="sok">Zatwierdź krok</button>')+
+   (SERR?'<div class="err">'+esc(SERR)+'</div>':'')+'</div>'}
+ });
+ h+=done>=n?'<div class="hintn">Wszystkie kroki zadania są zatwierdzone.</div>':'<div class="hintn">Kroki pojawiają się po kolei. Zatwierdzonej odpowiedzi nie można zmienić. Liczba całkowita, ułamek (3/8), dziesiętna (0,375) albo z π (3π/2).</div>';
+ return h;
+}
+function stepWire(q){
+ var f=$("sf");if(!f)return;
+ f.oninput=function(){SDR[CI]=this.value;SERR="";var r=readout(this.value),re=$("sr");re.textContent=r;re.className="rd"+(r.indexOf("Nie")===0?" bad":"")};
+ f.onkeydown=function(e){if(e.key==="Enter"&&$("sok")){e.preventDefault();$("sok").click()}};
+ if($("spi"))$("spi").onclick=function(){var p0=f.selectionStart==null?f.value.length:f.selectionStart,p1=f.selectionEnd==null?p0:f.selectionEnd;f.value=f.value.slice(0,p0)+"π"+f.value.slice(p1);SDR[CI]=f.value;f.focus();try{f.setSelectionRange(p0+1,p0+1)}catch(e){}f.oninput.call(f)};
+ var done=Array.isArray(R.ans[CI])?R.ans[CI].length:0;
+ if($("sok"))$("sok").onclick=function(){var v=String(SDR[CI]||"").trim();if(!v){SERR="Wpisz wynik tego kroku.";draw();return}if(!isFinite(numVal(v))){SERR="Nie rozpoznano liczby. Popraw wpis.";draw();return}SERR="";SCF=done;draw()};
+ if($("sno"))$("sno").onclick=function(){SCF=-1;draw();var g=$("sf");if(g)g.focus()};
+ if($("syes"))$("syes").onclick=function(){stepCommit(CI,done,String(SDR[CI]||"").trim())};
+}
+function runCache(){try{ls("run",JSON.stringify({att:ATT,qs:R.qs,ans:R.ans,total:R.total,end:END}))}catch(e){}}
+function stepCommit(i,k,v){
+ if(SBUSY)return;
+ if(DEMO){R.ans[i]=(Array.isArray(R.ans[i])?R.ans[i]:[]).concat([v]);SDR[i]="";SCF=-1;draw();return}
+ SBUSY=true;SERR="";draw();
+ postJ({type:"step",att:ATT,tok:TOK,i:i,k:k,v:v,lv:LV,lms:LMS}).then(function(r){SBUSY=false;
+  if(!r.ok&&r.busy)throw new Error("busy");
+  if(r.fin){finish(r.fin);return}
+  if(!r.ok){SCF=-1;if(r.error==="void"){forget();boot();return}if(r.q){R.qs[i]=r.q;R.ans[i]=r.ans}SERR=r.error==="num"?"Nie rozpoznano liczby. Popraw wpis.":"Tego kroku nie można już zatwierdzić.";runCache();if(CI===i&&!REV)draw();return}
+  R.qs[i]=r.q;R.ans[i]=r.ans;SDR[i]="";SCF=-1;if(r.left!==undefined)END=Date.now()+r.left*1000;runCache();
+  if(window.qHaptic)qHaptic("ok");
+  if(CI===i&&!REV){draw();var g=$("sf");if(g)g.focus()}
+ }).catch(function(){SBUSY=false;SERR="Brak połączenia. Odpowiedź nie została zatwierdzona; spróbuj jeszcze raz.";if(CI===i&&!REV)draw()});
 }
 // Pytanie parzyste przed odpowiedzią w poprzednim: bez treści i kafelków, tylko droga powrotu.
 function drawLocked(){
@@ -341,8 +397,8 @@ function drawLocked(){
 function openReview(){REV=true;if(Object.keys(PEND).length){clearTimeout(flushT);flushT=setTimeout(flush,300)}draw()}
 // Przegląd przed oddaniem: siatka pytań (dotknięcie wraca do pytania) i jedno wyraźne „Oddaj test”.
 function review(){
- var n=R.qs.length,miss=[],fl=[];R.ans.forEach(function(v,k){if(!isAns(v))miss.push(k+1);if(flagged(k))fl.push(k+1)});
- var info='Odpowiedzi: <b>'+(n-miss.length)+' z '+n+'</b>.'+(miss.length?' Bez odpowiedzi: '+miss.join(", ")+'.':' Wszystkie pytania mają odpowiedź.')+(fl.length?' Oznaczone do powrotu: '+fl.join(", ")+'.':'');
+ var n=R.qs.length,miss=[],fl=[];var part=[];R.ans.forEach(function(v,k){if(!isAns(v))miss.push(k+1);if(flagged(k))fl.push(k+1);var q=R.qs[k];if(q&&q.kind==="step"&&isAns(v)&&v.length<(q.n||q.labels.length))part.push(k+1)});
+ var info='Odpowiedzi: <b>'+(n-miss.length)+' z '+n+'</b>.'+(miss.length?' Bez odpowiedzi: '+miss.join(", ")+'.':' Wszystkie pytania mają odpowiedź.')+(fl.length?' Oznaczone do powrotu: '+fl.join(", ")+'.':'')+(part.length?' Zadania z niezatwierdzonymi krokami: '+part.join(", ")+'.':'');
  show('<div class="qhead"><div class="qtop"><span>Pozostały czas</span><span class="timer" id="tm">'+mmss((END-Date.now())/1000)+'</span></div><div class="tbar"><i id="tb"></i></div></div>'+
   '<div class="tw" id="tw"'+(TW?'':' style="display:none"')+'>'+esc(TW)+'</div>'+
   '<h1 class="big" style="margin-top:14px">Przegląd przed oddaniem</h1><div class="msg" id="rinfo">'+info+'</div>'+
@@ -355,7 +411,7 @@ function review(){
  $("back").onclick=function(){REV=false;draw()};
  $("hand").onclick=function(){doFinish(false)};
 }
-function go(k){if(k<0||k>=R.qs.length)return;CI=k;if(Object.keys(PEND).length){clearTimeout(flushT);flushT=setTimeout(flush,600)}draw()}
+function go(k){if(k<0||k>=R.qs.length)return;CI=k;SCF=-1;SERR="";if(Object.keys(PEND).length){clearTimeout(flushT);flushT=setTimeout(flush,600)}draw()}
 function setAns(v){R.ans[CI]=isAns(v)?v:null;PEND[CI]=1;savePend();clearTimeout(flushT);flushT=setTimeout(flush,2000);svInfo()}
 function savePend(){var o={};for(var k in PEND)o[k]=R.ans[+k];ls("pend",JSON.stringify(o))}
 function svInfo(){var e=$("sv");if(!e)return;if(DEMO){e.innerHTML='Podgląd: odpowiedzi nie są zapisywane. <button class="lnk" id="pvx">Wróć do panelu</button>';$("pvx").onclick=previewEnd;return}var n=Object.keys(PEND).length;e.textContent=tries?"Brak połączenia, ponawiam zapis ("+tries+")…":n?"Zapisywanie…":"Wszystkie odpowiedzi zapisane."}

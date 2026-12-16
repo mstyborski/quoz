@@ -1,0 +1,149 @@
+{
+ "sheets": {
+  "Sterowanie": {
+   "data": [
+    [
+     "Ustawienie",
+     "Wartość"
+    ],
+    [
+     "Nazwa testu",
+     "Kroki – test"
+    ],
+    [
+     "Podtytuł (np. przedmiot, termin)",
+     "Zadania z krokami"
+    ],
+    [
+     "PIN prowadzącego",
+     "1213"
+    ],
+    [
+     "Paleta kolorów",
+     "Morska"
+    ],
+    [
+     "Test otwarty od",
+     ""
+    ],
+    [
+     "Test otwarty do",
+     ""
+    ],
+    [
+     "Kod dostępu (puste = bez kodu)",
+     ""
+    ],
+    [
+     "Lista uczestników",
+     "Dowolna"
+    ],
+    [
+     "Wynik po zakończeniu",
+     "Pokaż punkty"
+    ],
+    [
+     "Losowa kolejność odpowiedzi A–D",
+     "Nie"
+    ],
+    [
+     "Tolerancja domyślna (odpowiedzi liczbowe)",
+     "0.01"
+    ],
+    [
+     "Sesja (nadaje panel prowadzącego)",
+     "s1"
+    ]
+   ]
+  },
+  "Pytania": {
+   "data": [
+    [
+     "Nr",
+     "Wersja",
+     "Rodzaj (A–D / Liczba)",
+     "Treść",
+     "A",
+     "B",
+     "C",
+     "D",
+     "Poprawna (A–D)",
+     "Pola liczbowe (etykiety; oddziel średnikiem)",
+     "Wartości (oddziel średnikiem; ułamek lub liczba)",
+     "Tolerancja (puste = domyślna)",
+     "Punkty",
+     "Czas (s)",
+     "Aktywne",
+     "Źródło",
+     "Po zatwierdzeniu"
+    ],
+    [
+     "1",
+     "1",
+     "Liczba – kroki",
+     "Niech $F(x,y)=(y,\\,x^2)$ i $r(t)=(t,\\,t^2)$, $t\\in[0,1]$.",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "(a) Podaj $\\langle F(r(1)),r'(1)\\rangle$.\n---\n(b) Podaj $\\int_\\gamma\\langle F,T\\rangle\\,\\mathrm d\\ell$.\n---\n(c) Podaj długość wektora $r'(0)$.",
+     "3; 5/6; 1",
+     "",
+     "3",
+     "300",
+     "TAK",
+     "W14",
+     "Wartość z (a): $3$; jest to liczba.\n---\n\n---\n"
+    ],
+    [
+     "2",
+     "1",
+     "Liczba",
+     "Podaj $\\int_0^{\\pi}\\sin^2t\\,\\mathrm dt$.",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Wynik",
+     "pi/2",
+     "0.01",
+     "1",
+     "60",
+     "TAK",
+     "W8",
+     ""
+    ],
+    [
+     "3",
+     "1",
+     "A–D",
+     "Która forma jest zupełna na $\\mathbb R^2$?",
+     "$y\\,\\mathrm dx+x\\,\\mathrm dy$",
+     "$-y\\,\\mathrm dx+x\\,\\mathrm dy$",
+     "$y\\,\\mathrm dx$",
+     "$x\\,\\mathrm dy$",
+     "A",
+     "",
+     "",
+     "",
+     "2",
+     "60",
+     "TAK",
+     "W15",
+     ""
+    ]
+   ]
+  },
+  "Uczestnicy": {
+   "data": [
+    [
+     "Nr albumu",
+     "Imię i nazwisko",
+     "Uwagi"
+    ]
+   ]
+  }
+ }
+}

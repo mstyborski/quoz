@@ -26,16 +26,41 @@ const akey = (s: unknown) => String(s ?? '').toUpperCase().replace(/[^A-Z0-9]/g,
 const round2 = (x: number) => Math.round(x * 100) / 100;
 const newId = () => 't' + Date.now().toString(36).slice(-6) + Math.random().toString(36).slice(2, 6);
 function newCode() { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let o = ''; for (let i = 0; i < 4; i++) o += a.charAt(Math.floor(Math.random() * a.length)); return o; }
-// Liczba: przecinek dziesiętny, spacje i ułamek a/b (także ze znakiem) są akceptowane.
+// Liczba: przecinek dziesiętny, spacje, ułamek a/b oraz proste wyrażenie z π (11π/6, 3pi/2, -2/3*pi, π^2, √2, (1+π)/2).
+// Ten sam odczyt ma strona testu (numVal w test/index.html), żeby pod polem było widać, jak serwer odczyta wpis.
 export function num(v: unknown): number {
   if (typeof v === 'number') return v;
-  const s = String(v ?? '').replace(/\s/g, '').replace(/,/g, '.').replace(/−/g, '-');
-  if (s === '') return NaN;
-  const m = s.match(/^([+-]?\d*\.?\d+)\/([+-]?\d*\.?\d+)$/);
-  if (m) { const b = Number(m[2]); return b === 0 ? NaN : Number(m[1]) / b; }
-  return /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s) ? Number(s) : NaN;
+  const s = String(v ?? '').replace(/\s/g, '').replace(/,/g, '.').replace(/[−–]/g, '-').replace(/[·×]/g, '*').replace(/:/g, '/')
+    .replace(/sqrt/gi, '√').replace(/pi/gi, 'π');
+  if (s === '' || s.length > 40 || !/^[0-9.eE+\-*/^()π√]+$/.test(s)) return NaN;
+  let i = 0;
+  const peek = () => s.charAt(i);
+  const expr = (): number => { let x = term(); while (peek() === '+' || peek() === '-') { const o = s.charAt(i++); const y = term(); x = o === '+' ? x + y : x - y; } return x; };
+  const term = (): number => {
+    let x = unary();
+    for (;;) {
+      const c = peek();
+      if (c === '*' || c === '/') { i++; const y = unary(); x = c === '*' ? x * y : x / y; }
+      else if (c === 'π' || c === '√' || c === '(' || /[0-9.]/.test(c)) x *= power();   // mnożenie bez znaku: 3π, 2√2, 2(1+π)
+      else return x;
+    }
+  };
+  const unary = (): number => { const c = peek(); if (c === '-') { i++; return -unary(); } if (c === '+') { i++; return unary(); } return power(); };
+  const power = (): number => { const b = prim(); if (peek() === '^') { i++; return Math.pow(b, unary()); } return b; };
+  const prim = (): number => {
+    const c = peek();
+    if (c === 'π') { i++; return Math.PI; }
+    if (c === '√') { i++; return Math.sqrt(power()); }
+    if (c === '(') { i++; const x = expr(); if (peek() !== ')') throw 0; i++; return x; }
+    const m = s.slice(i).match(/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i);
+    if (!m) throw 0;
+    i += m[0].length; return Number(m[0]);
+  };
+  try { const x = expr(); return i === s.length && isFinite(x) ? x : NaN; } catch { return NaN; }
 }
 const splitList = (v: unknown) => String(v ?? '').split(';').map((x) => x.trim());
+// Teksty kroków: oddzielone wierszem „---” (wtedy wolno w nich użyć średnika), a bez takiego wiersza średnikiem.
+const splitSteps = (v: unknown) => { const t = String(v ?? '').replace(/\r/g, ''); return (/(^|\n)[ \t]*---[ \t]*(\n|$)/.test(t) ? t.split(/(?:^|\n)[ \t]*---[ \t]*(?=\n|$)\n?/) : t.split(';')).map((x) => x.trim()); };
 // Data z arkusza („RRRR-MM-DD GG:MM[:SS]”, czas warszawski) albo ISO ze strefą.
 function tzOff(t: number): number {
   const p = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(t));
@@ -93,13 +118,17 @@ export function parseQuestions(rows: unknown[][], tol: number): O[] {
     r = r || [];
     if (!String(r[3] ?? '').trim() || String(r[14] ?? '').trim().toUpperCase() === 'NIE') return;
     const n = Number(r[0]); if (!(n > 0)) return;
-    const kind = String(r[2] ?? '').toLowerCase().indexOf('liczb') >= 0 ? 'num' : 'choice';
+    // Rodzaj „Liczba – kroki”: kroki (a), (b), … wyświetlane kolejno; zatwierdzonego kroku nie można zmienić, a po zatwierdzeniu
+    // telefon dostaje z serwera tekst z kolumny „Po zatwierdzeniu” (np. wynik potrzebny dalej). Punkty dzielą się po równo między kroki.
+    const rk = String(r[2] ?? '').toLowerCase(), kind = rk.indexOf('krok') >= 0 ? 'step' : rk.indexOf('liczb') >= 0 ? 'num' : 'choice';
     const q: O = { row: k + 2, n, ver: clean(r[1], 20) || '1', kind, q: String(r[3]).replace(/\r/g, '').trim(),
       pts: num(r[12]) > 0 ? num(r[12]) : 1, time: num(r[13]) > 0 ? Math.round(num(r[13])) : 60, src: clean(r[15], 60) };
-    if (kind === 'num') {
+    if (kind === 'num' || kind === 'step') {
       q.vals = splitList(r[10]).filter(String).map(num);
       if (!q.vals.length || q.vals.some((x: number) => !isFinite(x))) return;
-      const lab = splitList(r[9]); q.labels = q.vals.map((_: number, i: number) => lab[i] || (q.vals.length > 1 ? 'Wynik ' + (i + 1) : 'Wynik'));
+      const lab = kind === 'step' ? splitSteps(r[9]) : splitList(r[9]);
+      q.labels = q.vals.map((_: number, i: number) => lab[i] || (kind === 'step' ? '(' + 'abcdefghij'.charAt(i) + ')' : q.vals.length > 1 ? 'Wynik ' + (i + 1) : 'Wynik'));
+      if (kind === 'step') { const af = splitSteps(r[16]); q.after = q.vals.map((_: number, i: number) => String(af[i] ?? '').slice(0, 2000)); }
       const t = num(r[11]); q.tol = isFinite(t) && t >= 0 ? t : tol;
     } else {
       q.o = [r[4], r[5], r[6], r[7]].map((x) => String(x ?? '').trim()).filter(String);
@@ -143,18 +172,29 @@ const leftS = (a: A) => Math.max(0, Math.ceil((deadline(a) - Date.now()) / 1000)
 const expired = (a: A) => a.state === 'run' && Date.now() > deadline(a) + GRACE_MS;
 const answered = (p: O) => p.ans !== null && p.ans !== undefined;
 const byRow = (qs: O[]) => { const m: Record<number, O> = {}; qs.forEach((q) => { m[q.row] = q; }); return m; };
-function pubAll(a: A, qm: Record<number, O>) {
+// Zadanie z krokami u uczestnika: treść kroków zatwierdzonych i bieżącego oraz teksty „Po zatwierdzeniu” kroków zatwierdzonych.
+// Dalszych kroków telefon nie zna, żeby ich treść nie podpowiadała rachunku. Podgląd prowadzącego (host) dostaje wszystko.
+const stepsDone = (p: O) => Array.isArray(p.ans) ? p.ans.length : 0;
+function stepPub(q: O, p: O, host = false) {
+  const k = stepsDone(p), n = q.vals.length;
+  return host ? { n, labels: q.labels, after: q.after } : { n, labels: q.labels.slice(0, Math.min(k + 1, n)), after: q.after.slice(0, k) };
+}
+function pubAll(a: A, qm: Record<number, O>, host = false) {
   return a.pos.map((p, i) => {
     const q = qm[p.row];
     if (!q) return { i, gone: 1, kind: 'choice', q: '(Pytanie zostało usunięte z arkusza; nie odpowiadaj.)', o: [], pts: 0, time: 0 };
     const o: O = { i, kind: q.kind, q: q.q, pts: q.pts, time: q.time };
-    if (q.kind === 'num') o.labels = q.labels; else o.o = p.perm.map((k: number) => q.o[k]);
+    if (q.kind === 'num') o.labels = q.labels;
+    else if (q.kind === 'step') Object.assign(o, stepPub(q, p, host));
+    else o.o = p.perm.map((k: number) => q.o[k]);
     return o;
   });
 }
-const runOut = (a: A, qm: Record<number, O>) => ({ qs: pubAll(a, qm), ans: a.pos.map((p) => p.ans === undefined ? null : p.ans), left: leftS(a), total: a.total });
+const runOut = (a: A, qm: Record<number, O>, host = false) => ({ qs: pubAll(a, qm, host), ans: a.pos.map((p) => p.ans === undefined ? null : p.ans), left: leftS(a), total: a.total });
 function cleanAns(a: A, i: number, ans: unknown, qm: Record<number, O>) {
-  const p = a.pos[i], q = qm[p.row]; if (!q || ans === null || ans === undefined) return null;
+  const p = a.pos[i], q = qm[p.row];
+  if (q && q.kind === 'step') return p.ans ?? null;   // kroki zapisuje tylko zatwierdzenie (typ 'step'), zwykły zapis ich nie zmienia
+  if (!q || ans === null || ans === undefined) return null;
   if (q.kind === 'num') { const arr = Array.isArray(ans) ? ans : [], out = q.vals.map((_: number, k: number) => clean(arr[k], 30)); return out.some(String) ? out : null; }
   const k = Number(ans); return ans !== '' && k >= 0 && k < p.perm.length && k === Math.floor(k) ? k : null;
 }
@@ -168,6 +208,11 @@ function finish(a: A, why: string, qm: Record<number, O>) {
     else if (answered(p) && q.kind === 'num') {
       txt = p.ans.join(' ; ');
       q.vals.forEach((v: number, k: number) => { const x = num(p.ans[k]); if (isFinite(x) && Math.abs(x - v) <= q.tol + 1e-12) got += q.pts / q.vals.length; });
+    } else if (answered(p) && q.kind === 'step') {   // punkty za każdy krok osobno, także w tekście odpowiedzi (do reklamacji)
+      const per = q.pts / q.vals.length, gk: number[] = [];
+      q.vals.forEach((v: number, k: number) => { const x = num(p.ans[k]); const g = isFinite(x) && Math.abs(x - v) <= q.tol + 1e-12 ? per : 0; gk.push(round2(g)); got += g; });
+      p.gk = gk;
+      txt = q.vals.map((_: number, k: number) => 'abcdefghij'.charAt(k) + ') ' + (k < p.ans.length ? p.ans[k] : '(brak)') + ' [' + String(gk[k]).replace('.', ',') + ']').join(' ; ');
     } else if (answered(p)) {
       const orig = p.perm[p.ans]; txt = 'ABCD'.charAt(orig); if (orig === q.c) got = q.pts;
     }
@@ -270,6 +315,26 @@ function save(sql: Sql, t: O, d: O, c: C) {
     return a.state === 'done' ? { ok: 1, fin: finishOut(a, c), saved: n, late: late ? 1 : 0 } : { ok: 1, saved: n, left: leftS(a) };
   });
 }
+// Zatwierdzenie kroku k pozycji i w zadaniu z krokami: kroki po kolei, zatwierdzonego nie można zmienić.
+// Odpowiedź: zadanie w postaci dla uczestnika (z treścią następnego kroku i tekstem „Po zatwierdzeniu”) i zatwierdzone wartości.
+function step(sql: Sql, t: O, d: O, c: C) {
+  const qm = byRow(t.pytania || []);
+  return withAtt(sql, t, d, async (a, tx) => {
+    if (a.state === 'void') return { ok: 0, error: 'void' };
+    leaves(a, d);
+    const i = Number(d.i), k = Number(d.k), p = a.pos[i], q = p && qm[p.row];
+    if (a.state === 'run' && expired(a)) finish(a, 'czas', qm);
+    if (a.state !== 'run') { await putA(tx, a); return { ok: 1, fin: finishOut(a, c) }; }
+    if (!q || q.kind !== 'step') return { ok: 0, error: 'step' };
+    const v = clean(d.v, 30), done = stepsDone(p);
+    if (k === done - 1 && p.ans[k] === v) return { ok: 1, q: pubAll(a, qm)[i], ans: p.ans, left: leftS(a) };   // powtórzone żądanie (np. po zerwanym połączeniu)
+    if (!isFinite(num(v))) return { ok: 0, error: 'num' };
+    if (k !== done || k >= q.vals.length) return { ok: 0, error: 'step', q: pubAll(a, qm)[i], ans: p.ans ?? null };
+    p.ans = [...(p.ans || []), v]; p.at = Date.now();
+    await putA(tx, a);
+    return { ok: 1, q: pubAll(a, qm)[i], ans: p.ans, left: leftS(a) };
+  });
+}
 function ping(sql: Sql, t: O, d: O) {   // zgłoszenie wyjścia z aplikacji
   return withAtt(sql, t, d, async (a, tx) => { leaves(a, d); await putA(tx, a); return { ok: 1 }; }).then((r) => r.ok ? r : { ok: 0 });
 }
@@ -337,7 +402,7 @@ async function host(sql: Sql, t: O, d: O, c: C) {
     });
     if (c.limit) total = c.limit * 60;
     const a = { id, nr: 1, sess: '', alb: '', name: '', tok: '', start: now, end: 0, total, pos, pts: 0, max: 0, lv: 0, lms: 0, state: 'run', why: '' } as A;
-    return { ok: 1, preview: runOut(a, byRow(qs)) };
+    return { ok: 1, preview: runOut(a, byRow(qs), true) };
   } else if (cmd !== 'state' && cmd !== 'results') return { ok: 0, error: 'cmd' };   // 'results': raport pobiera arkusz
   const st: O = await hostState(sql, key);
   if (cmd === 'results') st.msg = 'Arkusz pobiera wyniki z bazy co 5 minut. Od razu: w arkuszu menu Q Test → „QUOZ: pobierz wyniki teraz”.';
@@ -466,6 +531,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     if (d.type === 'resume') return json(await resume(sql, t, d, c));
     if (d.type === 'save') return json(await save(sql, t, d, c));
     if (d.type === 'ping') return json(await ping(sql, t, d));
+    if (d.type === 'step') return json(await step(sql, t, d, c));
     if (d.type === 'host') return json(await host(sql, t, d, c));
     return json({ ok: 0, error: 'type' });
   } catch (err) {

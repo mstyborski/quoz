@@ -6,11 +6,13 @@ Sprawdzian, kolokwium albo wejściówka na telefonie. W odróżnieniu od Wyzwani
 
 Pytania leżą w karcie **Pytania** arkusza testu: Nr, Wersja, Rodzaj (A–D albo Liczba), Treść, A–D, Poprawna, Pola liczbowe, Wartości, Tolerancja, Punkty, Czas (s), Aktywne, Źródło. Wiersze z tym samym numerem to **wersje jednej pozycji**: każdy uczestnik dostaje losową wersję każdej pozycji i, jeśli ustawiono, losową kolejność odpowiedzi A–D. Wersje jednej pozycji powinny mieć ten sam czas i te same punkty. Rysunek wstawia znacznik `[rys:nazwa]` (plik `test/rysunki/nazwa.svg`).
 
+**Zadanie z krokami** (Rodzaj „Liczba – kroki”): treść wspólna w kolumnie Treść, polecenia kroków w kolumnie Pola liczbowe, oddzielone wierszem `---` (albo średnikiem), wartości kroków w kolumnie Wartości. Uczestnik widzi tylko bieżący krok, zatwierdza go po potwierdzeniu i nie może już zmienić odpowiedzi; dopiero wtedy pojawia się następny krok. Kolumna **Po zatwierdzeniu** (Q) podaje tekst pokazywany po zatwierdzeniu danego kroku, w tej samej kolejności i z tym samym separatorem; pusty fragment nic nie pokazuje. Telefon dostaje ten tekst i treść kolejnego kroku dopiero z serwera, po zatwierdzeniu. Punkty pozycji dzielą się po równo między kroki, a w karcie Odpowiedzi każdy krok ma swój wpis i punkt, np. `a) 3 [1] ; b) 0,8 [0]`.
+
 Arkusz sam wysyła zmiany do bazy w ciągu minuty od edycji („Opublikuj zmiany teraz” robi to od razu) i pobiera wyniki. Menu „Sprawdź pytania” podaje liczbę pozycji, łączny czas, maksimum punktów i wiersze pomijane mimo treści. „Uzupełnij Sterowanie i listy wyboru” dopisuje brakujące ustawienia i listy rozwijane. „Podgląd testu” w panelu losuje zestaw tak jak dla uczestnika i pokazuje go w widoku telefonu, bez zapisu.
 
 ## Punktacja
 
-Pozycja A–D: pełne punkty za poprawną odpowiedź, inaczej 0. Pozycja liczbowa może mieć kilka pól; punkty dzielą się po równo między pola, a pole jest poprawne, gdy $|x-v|\le\delta$, gdzie $\delta$ to tolerancja pozycji (domyślnie 0,0006, czyli trzy miejsca po przecinku). Uczestnik wpisuje liczbę całkowitą, ułamek zwykły (`27/256`) albo dziesiętny, z kropką lub przecinkiem; pod polem widzi, jak aplikacja odczytała wpis, bez informacji o poprawności. Nie ma punktów za szybkość ani informacji „dobrze/źle” w trakcie.
+Pozycja A–D: pełne punkty za poprawną odpowiedź, inaczej 0. Pozycja liczbowa może mieć kilka pól; punkty dzielą się po równo między pola, a pole jest poprawne, gdy $|x-v|\le\delta$, gdzie $\delta$ to tolerancja pozycji (domyślnie 0,0006, czyli trzy miejsca po przecinku). Uczestnik wpisuje liczbę całkowitą, ułamek zwykły (`27/256`) albo dziesiętny, z kropką lub przecinkiem, a także wyrażenie z $\pi$ i pierwiastkiem (`3π/2`, `11/6*pi`, `1-pi/2`, `2√3`; przycisk π obok pola); tak samo można zapisać wartość w kolumnie Wartości; pod polem widzi, jak aplikacja odczytała wpis, bez informacji o poprawności. Nie ma punktów za szybkość ani informacji „dobrze/źle” w trakcie.
 
 ## Czas
 
