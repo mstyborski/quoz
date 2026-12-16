@@ -66,7 +66,8 @@ button,input,select{font:inherit}
 .conf button small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
 .conf.flash button{border-color:var(--accent)}
 .fc.sm{min-height:28vh}.wa{margin-top:14px}.wa input{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:17px;line-height:1.4}
-.wa input:focus{outline:none;border-color:var(--accent)}.wa.wt{text-align:center;color:var(--muted)}.wa .small{margin-top:4px}
+.wa input:focus{outline:none;border-color:var(--accent)}.wn .lab{font-weight:600;margin-bottom:4px}.wnl{display:flex;align-items:center;gap:10px;margin-top:6px}.wnl span{min-width:2.6em;font-weight:700}.wnl input{flex:1}
+.nck{margin:4px 0}.nck.y b{color:var(--ok)}.nck.n b{color:var(--bad)}.nck small{font-size:.8em}.wa.wt{text-align:center;color:var(--muted)}.wa .small{margin-top:4px}
 .fc .mine{border-top:2px dashed var(--border);margin-top:22px;padding-top:18px}.fc .mine .face{color:var(--muted);font-size:clamp(17px,4.4vw,22px)}
 .trow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.trow.past{opacity:.6}
 .term{display:flex;gap:8px;align-items:baseline;margin:2px 0 10px;font-size:15px;line-height:1.4}.term b{color:var(--accent)}
@@ -183,6 +184,19 @@ function termHtml(names,partOf){var h="";TERMS.forEach(function(t){var hit=t.dec
   h+='<div class="term">📅 <span><b>'+esc(t.name)+'</b> · '+fmtDay(t.date)+', '+(n===0?'dziś':n===1?'jutro':'za '+n+' dni')+(partOf&&hit.length<names.length?' · '+hit.map(partOf).map(esc).join(", "):'')+'</span></div>'});return h}
 function WRITE(){return ls("wp")!=="0"}
 // Karta rachunkowa (pole na wynik przed odsłonięciem): tył z krokami „---”, warianty „===” albo wiersz „@wynik: tak”.
+// Wiersz „@liczby: 4; -1/4; 3π/2” (osobny w każdym wariancie): pola na wyniki kroków (a), (b), …, które trzeba wypełnić przed
+// odsłonięciem odpowiedzi; po odsłonięciu aplikacja porównuje je z liczbami z karty (tolerancja 0,01 albo „@tol: …”).
+function numsOf(B){var t=B.meta.liczby;if(!t)return null;var v=t.split(";").map(function(x){return numVal(x)});return v.length&&v.every(isFinite)?v:null}
+function numVal(v){var s=String(v||"").replace(/\s/g,"").replace(/,/g,".").replace(/[−–]/g,"-").replace(/[·×]/g,"*").replace(/:/g,"/").replace(/sqrt/gi,"√").replace(/pi/gi,"π");
+ if(!s||s.length>40||!/^[0-9.eE+\-*\/^()π√]+$/.test(s))return NaN;var i=0;function pk(){return s.charAt(i)}
+ function ex(){var x=tm();while(pk()==="+"||pk()==="-"){var o=s.charAt(i++),y=tm();x=o==="+"?x+y:x-y}return x}
+ function tm(){var x=un();for(;;){var c=pk();if(c==="*"||c==="/"){i++;var y=un();x=c==="*"?x*y:x/y}else if(c==="π"||c==="√"||c==="("||/[0-9.]/.test(c))x*=pw();else return x}}
+ function un(){var c=pk();if(c==="-"){i++;return -un()}if(c==="+"){i++;return un()}return pw()}
+ function pw(){var b=pr();if(pk()==="^"){i++;return Math.pow(b,un())}return b}
+ function pr(){var c=pk();if(c==="π"){i++;return Math.PI}if(c==="√"){i++;return Math.sqrt(pw())}if(c==="("){i++;var x=ex();if(pk()!==")")throw 0;i++;return x}
+  var m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i);if(!m)throw 0;i+=m[0].length;return Number(m[0])}
+ try{var x=ex();return i===s.length&&isFinite(x)?x:NaN}catch(e){return NaN}}
+function numTxt(x){return String(Math.round(x*1e4)/1e4).replace(".",",").replace("-","−")}
 function isCalc(c,B){return !!(c._n>1||B.segs.length>=2||/^(tak|1)$/i.test(B.meta.wynik||""))}
 // Tył karty: kroki rozwiązania oddzielone wierszem „---” (pierwszy fragment to odpowiedź), wiersze „@nazwa: …” to opis karty, niewidoczny.
 function backOf(b){var meta={},t=String(b||"").split("\n").filter(function(l){var m=l.match(/^@(\w+):\s*(.*)$/);if(m){meta[m[1]]=m[2].trim();return false}return true}).join("\n");
@@ -191,7 +205,7 @@ function backOf(b){var meta={},t=String(b||"").split("\n").filter(function(l){va
 function gapLvl(id){return +ls("gap|"+id)||0}
 // Warianty liczbowe: przód i tył z tą samą liczbą wariantów oddzielonych wierszem „===”; sesja bierze inny wariant niż ostatnio.
 var VSEP=/\n[ \t]*===[ \t]*\n/;
-function pickVariant(c){if(c._v!==undefined)return c;var meta=[],F=String(c.f||"").split(VSEP),Bk=String(c.b||"").split("\n").filter(function(l){if(/^@\w+:/.test(l)){meta.push(l);return false}return true}).join("\n").split(VSEP);c._v=0;
+function pickVariant(c){if(c._v!==undefined)return c;var meta=[],F=String(c.f||"").split(VSEP),Bk=String(c.b||"").split("\n").filter(function(l){if(/^@\w+:/.test(l)&&!/^@liczby:/.test(l)){meta.push(l);return false}return true}).join("\n").split(VSEP);c._v=0;
  if(F.length>1&&F.length===Bk.length){var last=ls("var|"+c.id),k=Math.floor(Math.random()*F.length);if(String(k)===last)k=(k+1+Math.floor(Math.random()*(F.length-1)))%F.length;
   ls("var|"+c.id,String(k));c._v=k;c._n=F.length;c.f=F[k].trim();c.b=Bk[k].trim()+(meta.length?"\n"+meta.join("\n"):"")}
  return c}
@@ -351,7 +365,7 @@ function mixQueue(cards,td,n){
 }
 function partOf(c){var m=String(c.deck||"").match(/\s\/\s(.+)$/);return m?m[1]:""}
 function run(deck,q,mode,iv,td,pool){
- var free=mode==="free"||mode==="again",mix=mode==="mix",pc={},pv=null,wa="",wd=false;td=td||"";
+ var free=mode==="free"||mode==="again",mix=mode==="mix",pc={},pv=null,wa="",wd=false,wn=[],werr=false;td=td||"";
  // W serii przeplatanej plan zmieniają tylko karty do powtórki i nowe; pozostałe – jak w „Całej talii” – tylko odpowiedź „Nie wiem”.
  function fr(c){return free||((mix||c._for)&&c.box>0&&!!c.next&&c.next>td)}
  pool=pool||{};q.forEach(pickVariant);
@@ -369,7 +383,9 @@ function run(deck,q,mode,iv,td,pool){
  }
  function draw(){
   if(i>=q.length){finish();return}
-  var c=q[i],done=Object.keys(first).length,ask=CONF()&&!first[c.id]&&!flipped,part=mix?partOf(c):"",B=backOf(c.b),G=gapOf(c,B),wr=WRITE()&&!first[c.id]&&isCalc(c,B);
+  var c=q[i],done=Object.keys(first).length,ask=CONF()&&!first[c.id]&&!flipped,part=mix?partOf(c):"",B=backOf(c.b),G=gapOf(c,B),N=!first[c.id]?numsOf(B):null,wr=!N&&WRITE()&&!first[c.id]&&isCalc(c,B);
+  var nOk=!N||N.every(function(_,k){return isFinite(numVal(wn[k]))});
+  function lab(k){var p=(B.meta.pola||"").split(";")[k];return p&&p.trim()?p.trim():N.length>1?"("+"abcdefghij".charAt(k)+")":"Wynik"}
   var tag=c.box?'Pudełko '+c.box+' z 5':'Nowa karta';
   var h='<div class="top">'+brand(deck+({free:' · cała talia',mix:' · przeplatane',again:' · powtórka'}[mode]||''))+'<button class="lnk" id="ex">Zakończ</button></div>'+
    '<div class="prog"><span>Karta '+Math.min(done+1,total)+' z '+total+'</span><span>'+tag+(rep[c.id]?' · jeszcze raz':'')+'</span></div><div class="pbar"><i style="width:'+(100*done/total)+'%"></i></div>'+
@@ -378,9 +394,13 @@ function run(deck,q,mode,iv,td,pool){
    '<button class="fc'+(wr&&!flipped?' sm':'')+'" id="fc"><div class="tag">'+(c._for?'Pojęcie':'Pytanie')+(c._n?' · wariant '+(c._v+1)+' z '+c._n:'')+'</div><div class="face">'+esc(c.f)+'</div>'+
    (G&&!flipped?'<div class="gapx"><div class="tag">Rozwiązanie z luką</div>'+B.segs.slice(1,B.segs.length-G).map(function(x){return'<div class="face">'+esc(x)+'</div>'}).join("")+
     B.segs.slice(B.segs.length-G).map(function(x,k){return'<div class="hole">Krok '+(B.segs.length-G+k)+': '+(k?'dokończ':'uzupełnij')+' samodzielnie</div>'}).join("")+'</div>':'')+
-   (flipped&&wa.trim()?'<div class="mine"><div class="tag">Twój wynik</div><div class="face">'+esc(wa.trim())+'</div></div>':'')+
+   (flipped&&N?'<div class="mine"><div class="tag">Twoje wyniki</div><div class="face nums">'+N.map(function(v,k){var x=numVal(wn[k]),tl=Number(String(B.meta.tol||"").replace(",","."))||0.01,ok=isFinite(x)&&Math.abs(x-v)<=tl+1e-12;
+     return'<div class="nck '+(ok?'y':'n')+'">'+esc(lab(k))+' '+esc(wn[k]||"")+' <b>'+(ok?'✓':'✗')+'</b>'+(ok?'':' <small>(z karty: '+numTxt(v)+')</small>')+'</div>'}).join("")+'</div></div>':
+    flipped&&wa.trim()?'<div class="mine"><div class="tag">Twój wynik</div><div class="face">'+esc(wa.trim())+'</div></div>':'')+
    (flipped?'<div class="back"><div class="tag">Odpowiedź'+(part?' · '+esc(part):'')+'</div>'+(B.segs.length?B.segs.map(function(x,k){return'<div class="seg face'+(G&&k>B.segs.length-1-G?' gapn':'')+'">'+esc(x)+'</div>'}).join(""):'<div class="face">(brak odpowiedzi)</div>')+'</div>':ask?'':'<span class="tap">Pokaż odpowiedź</span>')+'</button>';
-  if(wr&&!flipped)h+='<div class="wa"><label class="lab" for="wa">Twój wynik (nieobowiązkowo)</label><input id="wa" maxlength="80" autocapitalize="off" autocomplete="off" enterkeyhint="done" placeholder="np. 3/5 albo -48" value="'+esc(wa)+'"></div>';
+  if(N&&!flipped)h+='<div class="wa wn"><div class="lab">Wyniki kroków (odpowiedź pokaże się po ich wpisaniu)</div>'+N.map(function(_,k){return'<label class="wnl"><span>'+esc(lab(k))+'</span><input data-wn="'+k+'" maxlength="40" inputmode="text" autocapitalize="off" autocomplete="off" value="'+esc(wn[k]||"")+'"></label>'}).join("")+
+   '<p class="small" id="wnm"'+(werr&&!nOk?' style="color:var(--bad)"':'')+'>'+(werr&&!nOk?'Wpisz liczbę w każdym polu, np. 3/8, -2,5 albo 3π/2.':'Liczba całkowita, ułamek, dziesiętna albo z π (3π/2).')+'</p></div>';
+  else if(wr&&!flipped)h+='<div class="wa"><label class="lab" for="wa">Twój wynik (nieobowiązkowo)</label><input id="wa" maxlength="80" autocapitalize="off" autocomplete="off" enterkeyhint="done" placeholder="np. 3/5 albo -48" value="'+esc(wa)+'"></div>';
   else if(WRITE()&&!flipped&&!first[c.id])h+='<p class="small wa wt">Odpowiedz w myślach albo na kartce, a potem odsłoń odpowiedź.</p>';
   if(ask)h+='<div class="conf" id="cf"><div class="ct">Jak dobrze znasz odpowiedź?</div><div class="cb">'+[0,1,2].map(function(p){return'<button type="button" data-p="'+p+'">'+PWN[p]+'<small>pokaż odpowiedź</small></button>'}).join("")+'</div></div>';
   if(!flipped&&c.h)h+=hintOn?'<div class="hint">💡 '+esc(c.h)+'</div>':'<button class="lnk" id="hb">Podpowiedź</button>';
@@ -389,8 +409,11 @@ function run(deck,q,mode,iv,td,pool){
   if(fine)h+='<p class="small kh">'+(flipped?'Klawisze 1, 2 i 3 oceniają odpowiedź.':ask?'Klawisze 1, 2 i 3 oceniają pewność i odsłaniają odpowiedź.':'Spacja albo Enter odsłania odpowiedź.')+'</p>';
   show(h);
   if($("wa"))$("wa").oninput=function(){wa=this.value};
-  $("fc").onclick=function(){if(flipped)return;if(ask){var e=$("cf");e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash");return}flipped=true;draw()};
-  Array.prototype.forEach.call(app.querySelectorAll("[data-p]"),function(b){b.onclick=function(){reveal(+b.getAttribute("data-p"))}});
+  Array.prototype.forEach.call(app.querySelectorAll("[data-wn]"),function(e){e.oninput=function(){wn[+e.getAttribute("data-wn")]=e.value;wa=wn.join("; ")}});
+  function needNums(){if(!N||flipped)return false;var ok=N.every(function(_,k){return isFinite(numVal(wn[k]))});if(ok)return false;werr=true;var m=$("wnm");if(m){m.textContent="Wpisz liczbę w każdym polu, np. 3/8, -2,5 albo 3π/2.";m.style.color="var(--bad)"}
+   var f=app.querySelector("[data-wn]"),k;for(k=0;k<N.length;k++)if(!isFinite(numVal(wn[k]))){f=app.querySelector('[data-wn="'+k+'"]');break}if(f)f.focus();return true}
+  $("fc").onclick=function(){if(flipped)return;if(needNums())return;if(ask){var e=$("cf");e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash");return}flipped=true;draw()};
+  Array.prototype.forEach.call(app.querySelectorAll("[data-p]"),function(b){b.onclick=function(){if(needNums())return;reveal(+b.getAttribute("data-p"))}});
   if($("hb"))$("hb").onclick=function(){hintOn=true;draw()};
   if($("un"))$("un").onclick=back;
   $("ex").onclick=function(){finish()};
@@ -402,7 +425,7 @@ function run(deck,q,mode,iv,td,pool){
  function grade(r){
   var c=q[i],had=!!first[c.id],it=null,B=backOf(c.b),G=gapOf(c,B),gl=gapLvl(c.id);
   if(B.segs.length>=3){if(G)ls("gap|"+c.id,r==="ok"?(G+1>=Math.min(3,B.segs.length-1)?null:String(G+1)):String(G));else if(r!=="ok")ls("gap|"+c.id,"1")}
-  undo={gl:gl,total:total,added:[],i:i,q:q.slice(),id:c.id,had:had,r:r,rep:rep[c.id],pv:pv,wa:wa};
+  undo={gl:gl,total:total,added:[],i:i,q:q.slice(),id:c.id,had:had,r:r,rep:rep[c.id],pv:pv,wa:wa,wn:wn.slice()};
   if(!had){first[c.id]=r;cnt[r]++;
    it={id:c.id,r:r,sid:sid};if(fr(c))it.free=1;if(c._for)it.m="k";else if(mix)it.m="m";else if(mode==="again")it.m="r";
    if(c._n)it.v=c._v+1;
@@ -417,7 +440,7 @@ function run(deck,q,mode,iv,td,pool){
   // Po błędzie: karta pojęcia, od którego ta karta zależy (najwyżej dwie, każda raz w sesji), zaraz po niej
   if(!had&&r!=="ok"&&B.meta.pojecia){var add=0;B.meta.pojecia.split(/[,;\s]+/).forEach(function(id){var k=pool[id];if(!k||cardOf[id]||add>=2)return;
    k=pickVariant(k);k._for=c.f;cardOf[id]=k;undo.added.push(id);q.splice(i+1+add,0,k);add++;total++})}
-  i++;flipped=false;hintOn=false;pv=null;wa="";
+  i++;flipped=false;hintOn=false;pv=null;wa="";wn=[];werr=false;
   if(window.qHaptic)qHaptic("tap");
   draw();
  }
@@ -427,7 +450,7 @@ function run(deck,q,mode,iv,td,pool){
   if(u.it){var k=pend.indexOf(u.it);if(k<0)for(var j=pend.length-1;j>=0;j--)if(pend[j].id===u.it.id&&pend[j].sid===u.it.sid){k=j;break}if(k>=0){pend.splice(k,1);savePend()}}
   if(!u.had){delete first[u.id];delete pc[u.id];cnt[u.r]--}
   ls("gap|"+u.id,u.gl?String(u.gl):null);total=u.total;u.added.forEach(function(id){delete cardOf[id]});
-  pv=u.pv;wa=u.wa||"";
+  pv=u.pv;wa=u.wa||"";wn=u.wn||[];
   if(u.rep===undefined)delete rep[u.id];else rep[u.id]=u.rep;
   q=u.q;i=u.i;flipped=true;hintOn=false;draw();
  }
@@ -455,8 +478,8 @@ function run(deck,q,mode,iv,td,pool){
  }
  document.onkeydown=function(e){if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"){if(e.key==="Escape"||(e.key==="Enter"&&(e.ctrlKey||e.metaKey||e.target.id==="wa")))e.target.blur();return}
   var ask=CONF()&&!first[q[i]&&q[i].id];
-  if(!flipped&&ask&&{"1":1,"2":1,"3":1}[e.key])reveal(+e.key-1);
-  else if(!flipped&&!ask&&(e.key===" "||e.key==="Enter")){e.preventDefault();flipped=true;draw()}
+  if(!flipped&&ask&&{"1":1,"2":1,"3":1}[e.key]){var pb=app.querySelector('[data-p="'+(+e.key-1)+'"]');if(pb)pb.click()}   // przez przyciski: karta z „@liczby” czeka na wyniki
+  else if(!flipped&&!ask&&(e.key===" "||e.key==="Enter")){e.preventDefault();if($("fc"))$("fc").click()}
   else if(flipped&&{"1":1,"2":1,"3":1}[e.key])grade({"1":"bad","2":"almost","3":"ok"}[e.key]);
   else if((e.ctrlKey||e.metaKey)&&e.key==="z"&&undo){e.preventDefault();back()}};
  draw();
@@ -518,7 +541,7 @@ function adminPage(){
   var h='<div class="acard"><div class="row" style="justify-content:space-between"><div class="row">'+
    (cd.decks.length?'<select class="sel" id="cdk" aria-label="Talia"'+(cq?' disabled':'')+'>'+cd.decks.map(function(k){return'<option value="'+esc(k.name)+'"'+(k.name===cdeck?' selected':'')+'>'+esc(k.name)+' ('+k.n+')</option>'}).join("")+'</select><button class="btn ghost sm" id="cren">Zmień nazwę</button>':'')+
    '<button class="btn sm" id="cnew">+ Nowa karta</button></div><input class="sel" id="cq" type="search" placeholder="Szukaj we wszystkich taliach" value="'+esc(cq)+'"></div>'+
-   '<p class="small" style="margin:10px 0 0">Zmiany działają w aplikacji od razu, a do karty Karty w arkuszu trafiają z najbliższym raportem (do 5 minut). Nową talię tworzy pierwsza karta z nową nazwą talii. Wzory zapisuje się między znakami dolara, np. $x^2$. Na tyle karty wiersz „---” oddziela kroki rozwiązania (pierwszy fragment to odpowiedź; po błędzie student dostaje przykład z luką), wiersz „===” w przodzie i w tyle oddziela warianty liczbowe (tyle samo w obu), wiersz „@pojecia: id, id” wskazuje karty pojęć pokazywane po błędzie, a wiersz „@wynik: tak” daje pole na wynik także karcie bez kroków i wariantów (karty z krokami albo wariantami mają je zawsze).</p></div>';
+   '<p class="small" style="margin:10px 0 0">Zmiany działają w aplikacji od razu, a do karty Karty w arkuszu trafiają z najbliższym raportem (do 5 minut). Nową talię tworzy pierwsza karta z nową nazwą talii. Wzory zapisuje się między znakami dolara, np. $x^2$. Na tyle karty wiersz „---” oddziela kroki rozwiązania (pierwszy fragment to odpowiedź; po błędzie student dostaje przykład z luką), wiersz „===” w przodzie i w tyle oddziela warianty liczbowe (tyle samo w obu), wiersz „@pojecia: id, id” wskazuje karty pojęć pokazywane po błędzie, wiersz „@wynik: tak” daje pole na wynik także karcie bez kroków i wariantów (karty z krokami albo wariantami mają je zawsze), a wiersz „@liczby: 4; -1/4; 3π/2” (w każdym wariancie osobno) daje pola na wyniki kroków, które trzeba wypełnić przed odsłonięciem odpowiedzi; aplikacja sprawdza je z tolerancją 0,01.</p></div>';
   if(ed){var dl=cd.decks.map(function(k){return'<option value="'+esc(k.name)+'">'}).join("");
    h+='<div class="acard ed"><h2>'+(ed.id?'Edycja karty':'Nowa karta')+'</h2>'+(ed.id?'<p class="small" style="margin:-4px 0 8px">Id: <b>'+esc(ed.id)+'</b></p>':'')+'<label class="lab" for="edk">Talia</label><input class="in" id="edk" list="edl" maxlength="60" value="'+esc(ed.deck)+'"><datalist id="edl">'+dl+'</datalist>'+
     '<label class="lab" for="edf">Pytanie (przód karty)</label><textarea class="in" id="edf" rows="3" maxlength="1500">'+esc(ed.f)+'</textarea>'+

@@ -41,6 +41,8 @@ Kartę pisze się w arkuszu albo w panelu (zakładka Talie). W arkuszu karty prz
 
 **Pole na wynik**: karty z krokami albo wariantami mają je zawsze; inną kartę oznacza wiersz `@wynik: tak`.
 
+**Wyniki kroków**: wiersz `@liczby: 4; -1/4; 3π/2` na tyle karty (w każdym wariancie osobno) daje pola na wyniki kroków (a), (b), …; inne etykiety podaje wiersz `@pola: …; …`. Odpowiedź odsłania się dopiero po wypełnieniu wszystkich pól. Potem aplikacja porównuje wpisy z liczbami z karty (tolerancja 0,01 albo `@tol: …`) i pokazuje przy każdym ✓ albo ✗. Wpisy zostają w telefonie.
+
 **Karty pojęć**: wiersz `@pojecia: id, id` wskazuje karty z pojęciami, na których karta się opiera. Po błędzie pojawiają się one zaraz po karcie, także z innych talii.
 
 Wzory w LaTeX-u działają na obu stronach karty i w podpowiedzi.
