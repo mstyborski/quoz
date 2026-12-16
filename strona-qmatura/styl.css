@@ -438,3 +438,35 @@ details.dalej .dlaczego p{margin:0;line-height:1.6}
 .wybory .ok::before{content:"✓";color:var(--fig)}
 .wybory .zle::before{content:"✗";color:var(--acc)}
 .tel-fig{margin:0}
+
+/* — suwak z klipami w nagłówku (telefon, tablet; prośba właściciela z 2026-12-16) — */
+.pokaz{margin:0 auto;width:min(440px,100%)}
+.pokaz-tor{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px;background:#04253f;
+  box-shadow:0 30px 70px rgba(0,18,36,.45),0 0 0 1px rgba(255,255,255,.16) inset;outline-offset:4px}
+.pokaz-tor::-webkit-scrollbar{display:none}
+.pokaz-slajd{flex:0 0 100%;scroll-snap-align:center;position:relative}
+.pokaz-slajd video{display:block;width:100%;height:auto;aspect-ratio:4/5;background:#04253f}
+.pokaz-ster{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.pokaz-ster>button{width:44px;height:44px;border-radius:50%;border:1px solid var(--hero-line);cursor:pointer;display:grid;place-items:center;color:var(--hero-ink);
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 6px 16px rgba(0,0,0,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pokaz-ster svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.kropki{display:flex;gap:4px}
+.kropki button{width:28px;height:44px;border:0;background:none;cursor:pointer;padding:0;position:relative}
+.kropki button::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:5px;background:var(--hero-line);transition:width .25s,margin .25s,background .25s}
+.kropki button[aria-current]::after{width:24px;margin-left:-12px;background:var(--hero-ink)}
+.pokaz figcaption{max-width:340px;margin:10px auto 0;text-align:center;font-size:.85rem;color:var(--hero-mut);line-height:1.4}
+
+/* — połysk: nieco głębsze, świetliste barwy zamiast płaskich (prośba właściciela z 2026-12-16) — */
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(55% 60% at 18% 0%,rgba(255,255,255,.16),transparent 70%),radial-gradient(45% 55% at 85% 105%,rgba(255,255,255,.08),transparent 70%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}
+html[data-skora=daltonizm] .hero{background:radial-gradient(110% 95% at 72% 8%,#1f8fd6 0%,#0a5a92 34%,#063a63 68%,#04253f 100%)}
+.btn{background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 6px 18px color-mix(in srgb,var(--acc) 28%,transparent);transition:filter .15s,transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.drugi{background-image:none;box-shadow:none}
+.hero .btn:not(.drugi),.koniec .btn:not(.drugi){background-image:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 60%),linear-gradient(0deg,rgba(0,40,80,.08),transparent 50%);box-shadow:0 1px 0 #fff inset,0 10px 26px rgba(0,20,40,.3)}
+.hero .btn.drugi{background:rgba(255,255,255,.06);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.wyroznik,.karta-ceny{background-image:linear-gradient(180deg,color-mix(in srgb,var(--acc) 5%,transparent),transparent 45%);
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px color-mix(in srgb,var(--acc) 12%,transparent)}
+.wyroznik svg{padding:6px;width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 16%,transparent),color-mix(in srgb,var(--acc) 4%,transparent));box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
+html[data-skora=nokturn] :is(.wyroznik,.karta-ceny){box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 10px 30px rgba(0,0,0,.35)}

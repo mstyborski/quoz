@@ -1,0 +1,84 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#03192b;font-family:"Inter Display","Inter",sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 8%,#1f8fd6 0%,#0a5a92 32%,#063a63 58%,#031b30 100%)}
+#kr{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(70% 60% at 50% 45%,#000 30%,transparent 100%)}
+.orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55}
+#o1{width:520px;height:520px;background:#56b4e9;left:-140px;top:-80px;opacity:.35}
+#o2{width:420px;height:420px;background:#f0c35a;right:-140px;top:780px;opacity:.22}
+#o3{width:360px;height:360px;background:#2ec29a;left:40px;top:1040px;opacity:.16}
+#stage{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 45%}
+.dev{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.body{position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(145deg,#4a5563 0%,#1c232c 18%,#0d1117 60%,#2a323d 100%);box-shadow:0 60px 120px rgba(0,8,20,.55),0 0 0 1.5px rgba(255,255,255,.16) inset,0 0 0 4px #0b0f14 inset}
+.scr{position:absolute;overflow:hidden;background:#000;border-radius:var(--rs)}
+.scr img{position:absolute;display:block}
+.scr .full{left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+.glare{position:absolute;inset:0;border-radius:var(--rs);pointer-events:none;background:linear-gradient(var(--ga,115deg),rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 30%,rgba(255,255,255,0) 46%)}
+.lock{position:absolute;inset:0;z-index:3;background:radial-gradient(80% 50% at 50% 40%,#0b4f80 0%,#04192b 70%);display:flex;align-items:center;justify-content:center}
+.lock img{position:static;width:34%;filter:drop-shadow(0 0 30px rgba(120,200,255,.5))}
+#cap{position:absolute;left:0;right:0;text-align:center;color:#eaf5fc;font:600 38px/1.25 "Inter Display";letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,20,40,.5)}
+#cap small{display:block;font:500 25px/1.4 "Inter";color:#a9d6f2;letter-spacing:.02em;margin-top:6px}
+#slog{position:absolute;left:0;right:0;top:330px;text-align:center;color:#fff}
+#slog .ln{font:800 104px/1.12 "Inter Display";letter-spacing:-.025em;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 var(--m,0%),transparent calc(var(--m,0%) + 8%),transparent);mask-image:linear-gradient(90deg,#000 0,#000 var(--m,0%),transparent calc(var(--m,0%) + 8%),transparent)}
+#slog .z{background:linear-gradient(100deg,#f3c84f 0%,#ffe9a8 var(--sh,40%),#f0b43a calc(var(--sh,40%) + 14%),#e9a92c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px rgba(240,180,60,.35))}
+#slog .stop{margin-top:70px;display:flex;align-items:center;justify-content:center;gap:22px;font:700 46px "Inter Display";color:#eaf5fc}
+#slog .stop img{width:78px;height:78px}
+#slog .sub{font:500 30px "Inter";color:#a9d6f2;margin-top:14px;letter-spacing:.02em}
+</style></head><body>
+<div id="bg"></div><div id="kr"></div><div class="orb" id="o1"></div><div class="orb" id="o2"></div><div class="orb" id="o3"></div>
+<div id="stage"><div class="dev" id="dev"><div class="body"></div><div class="scr" id="scr">
+ <div class="lock" id="lock"><img src="logo.svg"></div>
+ <img id="a" class="full"><img id="b" class="full"><img id="k">
+ <div class="glare" id="gl"></div></div></div></div>
+<div id="cap"></div>
+<div id="slog"><div class="ln" id="s1">Myśl na kartce.</div><div class="ln" id="s2">Mów pięknie.</div><div id="s3" class="ln z">Licz na nas.</div>
+ <div class="stop" id="s4"><img src="logo.svg">Q Matura</div><div class="sub" id="s5">Matura z matematyki 2027 · poziom podstawowy i rozszerzony</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lin=(f,a,b)=>cl((f-a)/(b-a)),eo=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,mix=(a,b,t)=>a+(b-a)*t;
+let MODE;
+const P={tel:{W:432,H:900,R:62,bz:18,RS:46,lw:844,lh:390,seq:{ring:'f/tel_ring',anim:'f/tel_anim'}},
+         tab:{W:940,H:662,R:42,bz:21,RS:22,seq:{ring:'f/tab_ring',anim:'f/tab_anim'}}};
+function setup(m){MODE=m;const p=P[m],d=$('dev');d.style.width=p.W+'px';d.style.height=p.H+'px';d.style.marginLeft=-p.W/2+'px';d.style.marginTop=-p.H/2+'px';d.style.setProperty('--r',p.R+'px');d.style.setProperty('--rs',p.RS+'px');
+ const s=$('scr');s.style.left=s.style.top=p.bz+'px';s.style.width=p.W-2*p.bz+'px';s.style.height=p.H-2*p.bz+'px';
+ const k=$('k');if(m==='tel'){const w=p.H-2*p.bz,h=p.W-2*p.bz;Object.assign(k.style,{width:w+'px',height:h+'px',left:'50%',top:'50%',objectFit:'cover',objectPosition:'left top',transform:'translate(-50%,-50%) rotate(90deg)'})}else{k.className='full'}}
+const pad=n=>String(n).padStart(4,'0');
+const imgs=[];
+function src(el,s){const u=s||'';if(el.getAttribute('src')!==u){if(u)el.src=u;else el.removeAttribute('src');imgs.push(el)}}
+const CAP=[['Prognoza wyniku po każdym zadaniu','Widzisz, ile punktów możesz zdobyć w maju'],['Animacje, które poruszasz palcem','Przesuń suwak i zobacz, co się zmienia'],['Rozwiązanie krok po kroku, jak na kartce','Każdy krok ma swoje uzasadnienie']];
+async function render(f){imgs.length=0;const tel=MODE==='tel',p=P[MODE];
+ // tło: powolny ruch świateł
+ $('o1').style.transform=`translate(${Math.sin(f/90)*40}px,${Math.cos(f/110)*30}px)`;$('o2').style.transform=`translate(${Math.cos(f/80)*-50}px,${Math.sin(f/95)*40}px)`;
+ // ruch urządzenia
+ const A=75,a=eo(lin(f,0,A));
+ let tx,ty,tz,rx,ry,rz,sc=1;
+ if(tel){tx=mix(-620,0,a);ty=mix(520,-40,a);tz=mix(-3200,0,a);rx=mix(28,4,a);ry=mix(55,-8,a);rz=mix(-22,0,a)}
+ else{tx=mix(700,0,a);ty=mix(-560,10,a);tz=mix(-3200,0,a);rx=mix(-26,3,a);ry=mix(-58,7,a);rz=mix(18,0,a)}
+ // delikatne kołysanie
+ const fl=lin(f,A-10,A+30);ry+=Math.sin((f-A)/55)*3*fl;rx+=Math.sin((f-A)/70)*1.6*fl;ty+=Math.sin((f-A)/45)*6*fl;
+ // obrót telefonu do poziomu przed kartką
+ const T1=298,T2=324,rot=tel?eio(lin(f,T1,T2)):0;
+ if(tel){rz+=-90*rot;sc=mix(1,1.12,rot);ty+=mix(0,-10,rot)}
+ // koniec: urządzenie odpływa
+ const E=tel?505:490,e=eio(lin(f,E,E+34));tz+=-1500*e;ty+=-260*e;rx+=-18*e;
+ $('dev').style.transform=`translate3d(${tx}px,${ty}px,${tz}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;
+ $('dev').style.opacity=1-lin(f,E+10,E+34);$('dev').style.filter=`blur(${mix(14,0,lin(f,0,A-15))+8*e}px)`;
+ $('gl').style.setProperty('--ga',(115+ry*1.5)+'deg');$('gl').style.opacity=.7+.3*Math.sin(f/40);
+ // ekran
+ const R0=A,AN=180,K0=tel?(T1+T2)/2:304;
+ $('lock').style.opacity=1-lin(f,A-18,A);
+ const ri=cl(f-R0,0,104),ai=cl(f-AN,0,117),ki=cl(f-K0+6,0,164);
+ src($('a'),`${p.seq.ring}/${pad(ri)}.jpg`);
+ const sl=eio(lin(f,AN,AN+12));src($('b'),f>=AN?`${p.seq.anim}/${pad(ai)}.jpg`:'');$('b').style.transform=`translateX(${(1-sl)*100}%)`;$('a').style.transform=`translateX(${-sl*30}%)`;$('b').style.visibility=f>=AN?'visible':'hidden';
+ const kf=lin(f,K0-8,K0+6);src($('k'),f>=K0-8?`f/kartka/${pad(ki)}.jpg`:'');$('k').style.opacity=kf;$('k').style.visibility=kf>0?'visible':'hidden';
+ // podpisy
+ const segs=[[A+6,AN-4],[AN+8,T1-6],[K0+6,E-4]],C=$('cap');let ci=-1,co=0;segs.forEach((s,i)=>{const o=Math.min(lin(f,s[0],s[0]+12),1-lin(f,s[1]-10,s[1]));if(o>0){ci=i;co=o}});
+ if(ci>=0){C.innerHTML=`${CAP[ci][0]}<small>${CAP[ci][1]}</small>`;C.style.opacity=co;C.style.transform=`translateY(${(1-co)*16}px)`}else C.style.opacity=0;
+ C.style.top=tel?(ci===2?'1040px':'1182px'):'1110px';if(!tel)C.style.top='1112px';
+ // hasło
+ const S=E+26;[['s1',S,S+22],['s2',S+20,S+42],['s3',S+40,S+62]].forEach(([id,a,b])=>{const t=lin(f,a,b);$(id).style.setProperty('--m',(t*110-8)+'%');$(id).style.transform=`translateY(${(1-eo(t))*18}px)`});
+ $('s3').style.setProperty('--sh',(mix(-20,120,lin(f,S+70,S+110)))+'%');
+ const lo=eo(lin(f,S+66,S+86));['s4','s5'].forEach(id=>{$(id).style.opacity=lo;$(id).style.transform=`translateY(${(1-lo)*20}px)`});
+ $('slog').style.display=f>=S?'block':'none';
+ await Promise.all(imgs.map(i=>i.getAttribute('src')?i.decode().catch(()=>{}):0));
+}
+</script></body></html>

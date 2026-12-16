@@ -11,6 +11,7 @@ Podgląd: https://mstyborski.github.io/quoz/strona-qmatura/
 - `strona.js` – wstawia wartości z konfiguracji, odlicza dni do matury, prowadzi napis w Minucie oddechu.
 - `styl.css` – paleta bazowa (Misa tybetańska) i bloki pozostałych skórek, tryb nocny według ustawień systemu.
 - `obrazy/` – logo w każdej skórce i zrzuty ekranu (WebP, 560 px szerokości).
+- `animacje/klip-telefon.mp4`, `klip-tablet.mp4` – dwa klipy w suwaku nagłówka strony głównej (2026-12-16): telefon, a potem tablet z drugiej strony, na ekranie prognoza, animacja i kartka z pisanym rozwiązaniem, na końcu hasło „Myśl na kartce. Mów pięknie. Licz na nas.”. Suwak przewija się palcem, strzałkami i kropkami; po końcu klipu pokazuje następny. Jak je odtworzyć: `matura/narzedzia/klipy/README.md`.
 - `animacje/` – nagrania z aplikacji (MP4 H.264 bez dźwięku, 560 px, z kadrem startowym JPG): rosnąca prognoza wyniku na ekranie startowym (w nagłówku strony), ruchomy rysunek, zakreślacz i wykres w kratce w każdej skórce, Minuta oddechu w skórkach Misa, Japonia i Alhambra. Strona odtwarza nagranie tylko wtedy, gdy jest na ekranie; przy ograniczeniu ruchu w systemie pokazuje kadr i przyciski odtwarzania.
 - `fonty/` – Caveat Brush (Stokrotki) i Zen Maru Gothic (Japonia), licencja OFL.
 

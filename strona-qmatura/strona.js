@@ -73,13 +73,44 @@
     v.querySelector('source').src = 'animacje/' + n + '-' + vs + '.mp4';
     v.load();
   });
-  all('video', function (v) {
+  all('video:not([data-klip])', function (v) {
     if (spokoj) { v.controls = true; return; }
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
       }, { threshold: 0.35 }).observe(v);
     } else v.play();
+  });
+
+  // suwak z klipami w nagłówku: odtwarza tylko widoczny klip, po jego końcu przechodzi do następnego;
+  // przesunięcie palcem, strzałki i kropki; przy ograniczeniu ruchu klipy czekają na odtworzenie przez użytkownika
+  all('[data-pokaz]', function (pk) {
+    var tor = pk.querySelector('.pokaz-tor'), vs = pk.querySelectorAll('video[data-klip]'), kr = pk.querySelectorAll('[data-pkn]');
+    var cur = 0, widac = false;
+    function ustaw(i) {
+      cur = i;
+      Array.prototype.forEach.call(kr, function (k, j) { if (j === i) k.setAttribute('aria-current', 'true'); else k.removeAttribute('aria-current'); });
+      Array.prototype.forEach.call(vs, function (v, j) {
+        if (j !== i) { v.pause(); return; }
+        if (!widac) { v.pause(); return; }
+        if (spokoj) return;
+        if (v.preload === 'none') v.preload = 'auto';
+        if (v.ended) v.currentTime = 0;
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      });
+    }
+    function idz(i) { i = (i + vs.length) % vs.length; tor.scrollTo({ left: i * tor.clientWidth, behavior: spokoj ? 'auto' : 'smooth' }); ustaw(i); }
+    var t;
+    tor.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(function () { var i = Math.round(tor.scrollLeft / tor.clientWidth); if (i !== cur) { vs[i].currentTime = 0; ustaw(i); } }, 120); });
+    Array.prototype.forEach.call(vs, function (v, j) {
+      if (spokoj) v.controls = true;
+      v.addEventListener('ended', function () { if (j === cur && !spokoj) { var n = (j + 1) % vs.length; vs[n].currentTime = 0; idz(n); } });
+    });
+    Array.prototype.forEach.call(pk.querySelectorAll('[data-pk]'), function (b) { b.addEventListener('click', function () { var n = (cur + +b.getAttribute('data-pk') + vs.length) % vs.length; vs[n].currentTime = 0; idz(n); }); });
+    Array.prototype.forEach.call(kr, function (b) { b.addEventListener('click', function () { var n = +b.getAttribute('data-pkn'); vs[n].currentTime = 0; idz(n); }); });
+    tor.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); var n = cur + (e.key === 'ArrowRight' ? 1 : -1); vs[(n + vs.length) % vs.length].currentTime = 0; idz(n); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { widac = e.isIntersecting; ustaw(cur); }); }, { threshold: 0.35 }).observe(tor);
+    else { widac = true; ustaw(0); }
   });
 
   // Minuta oddechu: wdech 4 s, wydech 6 s, zgodnie z animacją kręgu w styl.css

@@ -46,8 +46,18 @@
       </div>
       <div class="cena-mini">Jednorazowa opłata: <span data-cena-krotka><span class="uzup">cena do ustalenia</span></span> · dostęp do <span data-dostep>30 czerwca 2027</span></div>
     </div>
-    <figure class="tel-hero"><div class="tel"><video data-anim="prognoza" muted loop playsinline preload="auto" poster="animacje/prognoza-daltonizm.jpg" width="560" height="1212" aria-label="Nagranie: z każdym rozwiązanym zadaniem prognoza wyniku rośnie od 44% do 84%"><source src="animacje/prognoza-daltonizm.mp4" type="video/mp4"></video></div>
-      <figcaption>Z każdym zadaniem widzisz, ile punktów możesz zdobyć w maju.</figcaption></figure>
+    <figure class="pokaz" data-pokaz aria-roledescription="karuzela" aria-label="Q Matura w ruchu">
+      <div class="pokaz-tor" tabindex="0">
+        <div class="pokaz-slajd" role="group" aria-roledescription="slajd" aria-label="1 z 2: telefon"><video data-klip muted playsinline preload="metadata" poster="animacje/klip-telefon.jpg" width="720" height="900" aria-label="Klip: telefon zbliża się, a na ekranie rośnie prognoza wyniku, porusza się wykres funkcji kwadratowej i na kartce w kratkę powstaje rozwiązanie. Na końcu hasło: Myśl na kartce. Mów pięknie. Licz na nas."><source src="animacje/klip-telefon.mp4" type="video/mp4"></video></div>
+        <div class="pokaz-slajd" role="group" aria-roledescription="slajd" aria-label="2 z 2: tablet"><video data-klip muted playsinline preload="none" poster="animacje/klip-tablet.jpg" width="720" height="900" aria-label="Klip: tablet nadlatuje z drugiej strony i pokazuje to samo: prognozę wyniku, animację i rozwiązanie pisane na kartce. Na końcu hasło: Myśl na kartce. Mów pięknie. Licz na nas."><source src="animacje/klip-tablet.mp4" type="video/mp4"></video></div>
+      </div>
+      <div class="pokaz-ster">
+        <button type="button" data-pk="-1" aria-label="Poprzedni klip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="kropki"><button type="button" data-pkn="0" aria-label="Klip 1: telefon" aria-current="true"></button><button type="button" data-pkn="1" aria-label="Klip 2: tablet"></button></span>
+        <button type="button" data-pk="1" aria-label="Następny klip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <figcaption>Na telefonie i na tablecie: prognoza wyniku, animacje i rozwiązanie zapisane krok po kroku.</figcaption>
+    </figure>
   </div>
 </section>
 
