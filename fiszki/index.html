@@ -36,6 +36,7 @@ button,input,select{font:inherit}
 .deck{background:var(--card);border-radius:18px;padding:18px 20px;margin-top:14px}
 .deck h2{font-size:22px}
 .parts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}.part{font:inherit;font-size:16px;min-height:44px;min-width:52px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--btn);background:transparent;color:var(--text);cursor:pointer}.part.on{background:var(--btn);color:var(--btntext)}.part small{font-size:12px;opacity:.8;margin-left:2px}
+.pgh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.pgh .lnk{text-transform:none;letter-spacing:0;font-weight:400;font-size:14px}.pgrp .parts{margin-top:6px}
 .deck .meta{color:var(--muted);font-size:15px;margin:6px 0 12px;line-height:1.5}
 .deck .meta b{color:var(--text)}
 .boxes{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--bg);margin-bottom:14px}
@@ -286,17 +287,29 @@ function home(d){
   Array.prototype.forEach.call(app.querySelectorAll('[data-sp="'+si+'"]'),function(b){b.onclick=function(){var off=subjOff(S.name),p=b.getAttribute("data-p"),j=off.indexOf(p);
    if(j>=0)off.splice(j,1);else if(off.length<S.parts.length-1)off.push(p);else{toast("Zostaw zaznaczoną co najmniej jedną część.");return}
    ls("off|"+S.name,JSON.stringify(off));home(d)}});
+  Array.prototype.forEach.call(app.querySelectorAll('[data-sg="'+si+'"]'),function(b){b.onclick=function(){var g=b.getAttribute("data-g"),inG=S.parts.filter(function(x){return partGrp(x.part)===g}),off=subjOff(S.name);
+   var only=off.length===S.parts.length-inG.length&&inG.every(function(x){return off.indexOf(x.part)<0});
+   ls("off|"+S.name,JSON.stringify(only?[]:S.parts.filter(function(x){return partGrp(x.part)!==g}).map(function(x){return x.part})));home(d)}});
   Array.prototype.forEach.call(app.querySelectorAll('[data-sm][data-s="'+si+'"]'),function(b){b.onclick=function(){ls("welcome",null);var off=subjOff(S.name),on=S.parts.filter(function(x){return off.indexOf(x.part)<0});
    study(S.name+(on.length<S.parts.length?" · "+on.map(function(x){return x.part}).join(", "):""),b.getAttribute("data-sm"),on.map(function(x){return x.k.name}))}})});
 }
+// Części przedmiotu w grupach: „Wykłady” (W1, W2, …) i „Karty pracy” (KP1, …); nazwa „Grupa / część” ustala grupę wprost.
+function partGrp(p){var m=String(p).match(/^(.+?)\s+\/\s+/);if(m)return m[1];return/^KP\s*\d/i.test(p)?"Karty pracy":/^W\s*\d/i.test(p)?"Wykłady":""}
+function partLab(p){return String(p).replace(/^.+?\s+\/\s+/,"")}
 function subjOff(n){try{var a=JSON.parse(ls("off|"+n)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 // Blok przedmiotu: przełączniki części (np. wykładów) i wspólne podsumowanie zaznaczonych talii.
 function subjHtml(S,si,nmax){var off=subjOff(S.name),on=S.parts.filter(function(x){return off.indexOf(x.part)<0});if(!on.length){off=[];on=S.parts}
  var t={n:0,due:0,fresh:0,known:0,boxes:[0,0,0,0,0],next:""};
  on.forEach(function(x){var k=x.k;t.n+=k.n;t.due+=k.due;t.fresh+=k.fresh;t.known+=k.known;for(var b=0;b<5;b++)t.boxes[b]+=k.boxes[b]||0;if(k.next&&(!t.next||k.next<t.next))t.next=k.next});
  var seen=t.n-t.fresh,todo=t.due+Math.min(t.fresh,nmax),nmix=Math.min(MIXN,t.n);
- return'<div class="deck subj"><h2>'+esc(S.name)+'</h2><div class="parts" role="group" aria-label="Części do nauki">'+S.parts.map(function(x){var sel=off.indexOf(x.part)<0;
-   return'<button type="button" class="part'+(sel?" on":"")+'" data-sp="'+si+'" data-p="'+esc(x.part)+'" aria-pressed="'+sel+'">'+esc(x.part)+(x.k.due?' <small>'+x.k.due+'</small>':'')+'</button>'}).join("")+'</div>'+
+ var chip=function(x){var sel=off.indexOf(x.part)<0;
+   return'<button type="button" class="part'+(sel?" on":"")+'" data-sp="'+si+'" data-p="'+esc(x.part)+'" aria-pressed="'+sel+'">'+esc(partLab(x.part))+(x.k.due?' <small>'+x.k.due+'</small>':'')+'</button>'};
+ var G={},GO=[];S.parts.forEach(function(x){var g=partGrp(x.part);if(!G[g]){G[g]=[];GO.push(g)}G[g].push(x)});
+ GO.sort(function(a,b){var r=function(g){return g==="Wykłady"?0:g==="Karty pracy"?1:g?2:3};return r(a)-r(b)});
+ var partsH=GO.length===1&&!GO[0]?'<div class="parts" role="group" aria-label="Części do nauki">'+S.parts.map(chip).join("")+'</div>':
+  GO.map(function(g){var only=G[g].every(function(x){return off.indexOf(x.part)<0})&&on.length===G[g].length;
+   return'<div class="pgrp"><div class="pgh"><span>'+esc(g||"Pozostałe")+'</span>'+(GO.length>1?'<button type="button" class="lnk" data-sg="'+si+'" data-g="'+esc(g)+'">'+(only?'wszystkie części':'tylko '+esc((g||"pozostałe").toLowerCase()))+'</button>':'')+'</div><div class="parts" role="group" aria-label="'+esc(g||"Pozostałe")+'">'+G[g].map(chip).join("")+'</div></div>'}).join("");
+ return'<div class="deck subj"><h2>'+esc(S.name)+'</h2>'+partsH+
   termHtml(S.parts.map(function(x){return x.k.name}),function(k){return k.replace(/^.+?\s+\/\s+/,"")})+
   '<div class="meta">'+(on.length<S.parts.length?'Zaznaczone: '+on.length+' z '+S.parts.length+' · ':'')+t.n+' '+plK(t.n)+' · do powtórki <b>'+t.due+'</b> · nowe <b>'+t.fresh+'</b> · opanowane <b>'+t.known+'</b></div>'+boxesHtml(t.boxes,t.n)+
   (todo?'':'<p class="okline">✓ Na dziś zrobione.'+(t.next?' Następna powtórka '+fmtDay(t.next)+'.':'')+'</p>')+

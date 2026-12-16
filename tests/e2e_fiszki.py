@@ -341,6 +341,18 @@ with sync_playwright() as p:
         R = api({'type': 'admin', 'pin': '1213', 'op': 'ruch'})
         ok([x for x in R['users'] if x['name'] == 'Ala'][0]['mix'] == 3, 'seria przeplatana zapisana w dzienniku odpowiedzi')
         pg3.click('#bk'); pg3.wait_for_selector('.subj')
+        # części przedmiotu w grupach „Wykłady” i „Karty pracy”
+        api({'type': 'admin', 'pin': '1213', 'op': 'csave', 'deck': 'AM3 / KP1', 'f': 'Zadanie z karty pracy?', 'b': 'Odpowiedź'})
+        pg3.reload(); pg3.wait_for_selector('.subj .pgh')
+        ok([x.split('\n')[0].strip() for x in pg3.locator('.subj .pgh').all_inner_texts()] == ['WYKŁADY', 'KARTY PRACY'] or [x.split('\n')[0].strip().upper() for x in pg3.locator('.subj .pgh span').all_inner_texts()] == ['WYKŁADY', 'KARTY PRACY'], 'części w grupach: Wykłady, potem Karty pracy')
+        pg3.click('.subj [data-g="Karty pracy"]'); pg3.wait_for_selector('.subj .part[data-p="W8"][aria-pressed="false"]')
+        ok(pg3.locator('.subj .part.on').count() == 1 and pg3.locator('.subj .part[data-p="KP1"][aria-pressed="true"]').count() == 1, '„tylko karty pracy” zaznacza wyłącznie karty pracy')
+        if SHOTS: pg3.set_viewport_size({'width': 390, 'height': 844}); pg3.screenshot(path=SHOTS + '/fiszki_grupy_czesci.png', full_page=True)
+        pg3.click('.subj [data-g="Karty pracy"]'); pg3.wait_for_selector('.subj .part[data-p="W8"][aria-pressed="true"]')
+        ok(pg3.locator('.subj .part.on').count() == 3, 'drugie dotknięcie: wszystkie części')
+        kid = [c['id'] for c in api({'type': 'admin', 'pin': '1213', 'op': 'cards'})['cards'] if c['deck'] == 'AM3 / KP1']
+        api({'type': 'admin', 'pin': '1213', 'op': 'cdel', 'ids': kid})
+        pg3.reload(); pg3.wait_for_selector('.subj')
         # panel Dostęp: przedmiot w rozwijanej liście, „cały przedmiot” obejmuje też talie dodane później
         pg2.click('[data-t="stats"]'); pg2.click('[data-t="acc"]'); pg2.wait_for_selector('[data-gsubj="0"]')
         ok(pg2.locator('.gsubj[data-gsd="0|s0"] .sn').inner_text() == 'AM3' and pg2.locator('[data-gpart="0"]').count() == 2, 'Dostęp: przedmiot AM3 jako lista rozwijana z dwiema częściami')
