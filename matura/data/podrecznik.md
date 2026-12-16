@@ -64,6 +64,33 @@ Zbiór zadań pokazuje, ile punktów zdobyłeś. Q Matura zapisuje przy każdym 
 Te metody pochodzą z badań nad uczeniem się oraz z psychometrii, czyli nauki o mierzeniu wiedzy i umiejętności. Od Ciebie wymagają tylko dwóch kliknięć przy zadaniu: oceny pewności i krótkiej samooceny.
 :::
 
+### 1.1. Rozwiązanie na kartce
+
+Q Matura zachęca ucznia, by każde zadanie, także zamknięte, rozwiązywał na kartce: w całości, starannie i krok po kroku, tak jak w arkuszu egzaminacyjnym. Powód jest prosty. Egzaminator ocenia wyłącznie to, co zdający zapisał. Wiedza, intuicja i poczucie, że wie się, jak zadanie rozwiązać, przynoszą punkty dopiero wtedy, gdy przyjmą postać czytelnego rozwiązania.
+
+Dobrze to widać na przykładzie nauki języka obcego. Kto tylko czyta i słucha, rozumie coraz więcej, ale nie zaczyna przez to płynnie mówić ani pisać. Umiejętność wypowiedzi rozwija się dopiero wtedy, gdy uczący się sam buduje zdania i zauważa przy tym, czego mu brakuje (hipoteza wypowiedzi, Swain [czyt. słejn], 1985). W matematyce lektura opowieści i śledzenie cudzego rozwiązania odpowiadają czytaniu i słuchaniu, a samodzielny zapis na kartce to mówienie i pisanie. Rozwiązanie „w głowie” łatwo bierze się za umiejętność: gotowy tok rozumowania wydaje się oczywisty, więc uczeń przecenia to, co sam potrafi (Koriat i Bjork, 2005). Zapis ujawnia luki, których w myślach nie widać: brak założenia, pominięty przypadek, błąd rachunkowy, przejście bez uzasadnienia.
+
+W aplikacji służą temu cztery elementy. Na Starcie uczeń raz widzi kartę „Rozwiązuj na kartce” z odnośnikiem do opisu w zakładce „Jak to działa”. Seria, w której jest zadanie otwarte, zaczyna się od prośby o kartkę. Przy zadaniu otwartym aplikacja prosi o pełny zapis, a przy samoocenie według schematu CKE przypomina, że liczy się tylko to, co jest zapisane. Tryb „bez kartki” zostaje na chwile, gdy uczeń ma w ręku tylko telefon, ale nie zastępuje pracy z kartką. Na spotkaniu prowadzący może poprosić o pokazanie kartki. To dobry materiał do rozmowy o zapisie: o kolejności kroków, uzasadnieniach i odpowiedzi sformułowanej zdaniem.
+
+:::uczen kartka
+### Dlaczego warto pisać rozwiązania na kartce
+
+Na maturze egzaminator ocenia tylko to, co zapiszesz w arkuszu. Nie widzi, co wiesz, co rozumiesz ani co masz w głowie. Dlatego rozwiązuj zadania na kartce, w całości i starannie, tak jak na egzaminie.
+
+Pomyśl o nauce języka obcego. Kto tylko czyta i słucha, rozumie coraz więcej, ale nie zaczyna przez to swobodnie mówić. Mówienia uczy dopiero mówienie: budując własne zdania, zauważamy, których słów i konstrukcji nam brakuje. Z matematyką jest podobnie. Czytanie rozwiązań i śledzenie cudzego toku myślenia to czytanie i słuchanie. Samodzielny zapis na kartce to mówienie.
+
+Rozwiązanie „w głowie” często tylko wydaje się gotowe. Gdy zaczynasz je pisać, wychodzą na jaw brakujące kroki, pominięte przypadki i drobne błędy rachunkowe. Lepiej znaleźć je teraz niż w maju.
+
+Kilka zasad dobrego zapisu:
+
+- założenia i dziedzinę zapisz na początku;
+- każde przekształcenie umieść w osobnym wierszu, a przy ważniejszym kroku dodaj kilka słów o tym, skąd się wziął;
+- narysuj rysunek, gdy pomaga zobaczyć zadanie;
+- zakończ odpowiedzią sformułowaną pełnym zdaniem.
+
+Licz na kartce także w zadaniach zamkniętych. Rozwiązanie zadania otwartego oceniasz według schematu CKE tylko na podstawie tego, co masz zapisane.
+:::
+
 ## 2. Analityka uczenia się: źródła danych
 
 Panel prowadzącego opiera się na trzech zasadach.
@@ -613,6 +640,7 @@ Przy małej grupie odpowiedź otwartą da się czasem rozpoznać po treści, dla
 - Jamieson, J. P., Mendes, W. B., Blackstock, E., Schmader, T. (2010). Turning the knots in your stomach into bows: Reappraising arousal improves performance on the GRE. *Journal of Experimental Social Psychology*, 46(1), 208–212.
 - Kalman, R. E. (1960). A new approach to linear filtering and prediction problems. *Journal of Basic Engineering*, 82(1), 35–45.
 - Kalyuga, S., Ayres, P., Chandler, P., Sweller, J. (2003). The expertise reversal effect. *Educational Psychologist*, 38(1), 23–31.
+- Koriat, A., Bjork, R. A. (2005). Illusions of competence in monitoring one's knowledge during study. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 31(2), 187–194.
 - Kruger, J., Dunning, D. (1999). Unskilled and unaware of it. *Journal of Personality and Social Psychology*, 77(6), 1121–1134.
 - Lichtenstein, S., Fischhoff, B., Phillips, L. D. (1982). Calibration of probabilities: The state of the art to 1980. W: D. Kahneman, P. Slovic, A. Tversky (red.), *Judgment under Uncertainty: Heuristics and Biases*. Cambridge University Press.
 - Mueller, C. M., Dweck, C. S. (1998). Praise for intelligence can undermine children's motivation and performance. *Journal of Personality and Social Psychology*, 75(1), 33–52.
@@ -625,6 +653,7 @@ Przy małej grupie odpowiedź otwartą da się czasem rozpoznać po treści, dla
 - Rohrer, D., Dedrick, R. F., Hartwig, M. K., Cheung, C.-N. (2020). A randomized controlled trial of interleaved mathematics practice. *Journal of Educational Psychology*, 112(1), 40–52.
 - Rohrer, D., Taylor, K. (2007). The shuffling of mathematics problems improves learning. *Instructional Science*, 35, 481–498.
 - Sauro, J., Lewis, J. R. (2016). *Quantifying the User Experience: Practical Statistics for User Research* (wyd. 2). Morgan Kaufmann.
+- Swain, M. (1985). Communicative competence: Some roles of comprehensible input and comprehensible output in its development. W: S. M. Gass, C. G. Madden (red.), *Input in Second Language Acquisition* (s. 235–253). Newbury House.
 - Sweller, J., Cooper, G. A. (1985). The use of worked examples as a substitute for problem solving in learning algebra. *Cognition and Instruction*, 2(1), 59–89.
 - Walker, M. P., Stickgold, R. (2006). Sleep, memory, and plasticity. *Annual Review of Psychology*, 57, 139–166.
 - Wygotski, L. S. (1978). *Mind in Society: The Development of Higher Psychological Processes*. Harvard University Press.

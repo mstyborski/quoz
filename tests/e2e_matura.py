@@ -613,7 +613,11 @@ with sync_playwright() as p:
     ok('modelu Rascha' in pg.inner_text('main') and pg.locator('.guide[id^="m-"]').count() >= 7, 'zakładka „Metoda”: opis metod dla ucznia')
     pg.evaluate("go('mapa')"); ok('Twoja kalibracja' in pg.inner_text('main'), 'mapa: karta kalibracji ucznia')
     ok(pg.locator('.mapleg .mlr').count() == 5 and 'jeszcze nie ćwiczone' in pg.inner_text('.mapleg'), 'mapa: objaśnienie kolorów pól pod mapą')
-    pg.evaluate("go('start')"); ok('działa inaczej' in pg.inner_text('main'), 'start: zaproszenie do poznania metody')
+    pg.evaluate("go('start')"); ok('Rozwiązuj na kartce' in pg.inner_text('main') and 'działa inaczej' not in pg.inner_text('main'), 'start: najpierw zachęta do pisania na kartce')
+    pg.click('#kartGo'); pg.wait_for_selector('#m-kartka'); ok('mówienie' in pg.inner_text('#m-kartka'), 'zachęta prowadzi do opisu „Dlaczego warto pisać rozwiązania na kartce”')
+    pg.evaluate("session(TASKS.filter(t=>t.typ==='otwarte').slice(0,1),'Próba kartki')"); pg.wait_for_selector('#tc .sh')
+    ok('Przygotuj kartkę' in pg.inner_text('main') and 'Zapisz pełne rozwiązanie na kartce' in pg.inner_text('#tc'), 'seria z zadaniem otwartym zaczyna się od prośby o kartkę')
+    pg.evaluate("go('start')"); ok('Rozwiązuj na kartce' not in pg.inner_text('main') and 'działa inaczej' in pg.inner_text('main'), 'start: zachęta do kartki znika, pojawia się zaproszenie do poznania metody')
     pg.click('#metNo'); pg.wait_for_timeout(300); ok('działa inaczej' not in pg.inner_text('main'), 'zaproszenie można odłożyć')
     # --- quiz ABCD: wyniki wyłącznie w pamięci urządzenia ---
     pg.evaluate('flush()'); pg.wait_for_timeout(800); nP, nF, nE = len(sheet('Próby')), len(sheet('Zgłoszenia')), len(sheet('Zdarzenia'))

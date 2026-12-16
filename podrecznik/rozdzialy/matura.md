@@ -14,6 +14,8 @@ Przy zadaniu uczeń najpierw deklaruje **pewność** (zgaduję, raczej tak, na p
 
 ## Co widzi uczeń
 
+**Rozwiązanie na kartce**: aplikacja zachęca, by każde zadanie rozwiązywać na kartce, w całości i starannie, bo egzaminator ocenia tylko to, co zapisane. Służą temu jednorazowa karta „Rozwiązuj na kartce” na Starcie, opis w „Jak to działa”, prośba o kartkę na początku serii z zadaniem otwartym i przypomnienie przy samoocenie według schematu CKE (podręcznik metodologiczny, rozdz. 1.1).
+
 **Start**: karta „Teraz” z jednym głównym działaniem (kolejność: trwające spotkanie, ścieżka na dziś, zadania na tydzień przed lekcją, powtórki, zadania na tydzień, pierwsze zadania, dział z celu) i najwyżej dwiema propozycjami na więcej czasu, potem oś „Najbliższe dni”, spotkania i pierścień prognozy. **Ćwicz**: „Dobrane dla Ciebie”, działy, tematy, arkusze (próba generalna albo wybór zadań), „Rozpoznaj metodę”, „Znajdź błąd”; uczeń rozszerzenia przełącza poziom ćwiczeń. **Wzory**: wyszukiwarka w broszurze CKE i karta „Podstawy” z oznaczeniami; symbole w treści zadań mają dymki. **Postępy**: „Twoja droga do matury” (prognoza tydzień po tygodniu), Mapa umiejętności ze stanami wymagań, kalibracja. Dalej: **Animacje** (pomoce w siedmiu działach), **Quiz ABCD** (szybkie pytania; wyniki zostają w telefonie i nie liczą się do prognozy), „Jak to działa”, „O maturze” i Ustawienia (skórki, dostępność, cel, pytanie o pewność).
 
 Aplikacja dobiera formy gramatyczne do płci ucznia (domyślnie po imieniu, do zmiany w Ustawieniach). Nie ma rankingu ani upominania; przy zaległościach są tylko życzliwe słowa i wskazówki.
