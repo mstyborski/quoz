@@ -183,6 +183,9 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   `logo`) nie zawierają gości. Limit miejsc w zadaniu pilnuje transakcja z blokadą wiersza zadania. Logo w `qimpreza.loga`
   (do 200 KB, SVG bez skryptów, odpowiedź z nagłówkiem CSP `sandbox`). Wydarzenie po `usun_po` (domyślnie termin + 30 dni) serwer
   usuwa kaskadowo. Eksport pytań to wiersze karty Pytania Quizu (A–P); test sprawdza je funkcją `normQ` serwera Quizu.
+  Powiadomienie gospodarza o odpowiedzi gościa: `POST https://api.resend.com/emails` z sekretem `RESEND_API_KEY` (bez klucza
+  albo adresu w `wydarzenia.powiadom` nic nie wychodzi; limit 5 s, błąd tylko w dzienniku funkcji). Wiadomość zawiera imię gościa,
+  odpowiedź, liczbę osób, jedzenie i uwagę, więc Resend jest podmiotem przetwarzającym.
 
 ## 5. Model bezpieczeństwa
 

@@ -23,6 +23,8 @@ Nowe wydarzenie zakłada właściciel QUOZ swoim PIN-em (ten sam co w Q Maturze 
 
 **Odpowiedź**: „Będę”, „Nie będę” albo „Może”, liczba osób 1–5 i krótka uwaga (do 200 znaków, np. „wegetariańskie”). Uwagę widzi tylko gospodarz. Odpowiedź można zmieniać do terminu odpowiedzi; puste pole terminu oznacza początek spotkania. Odpowiedź „Nie będę” wypisuje gościa z zadań.
 
+**Co przyniesiesz do jedzenia**: gdy gospodarz włączy to w zakładce Wydarzenie, przy odpowiedzi „Będę” albo „Może” pojawia się pole (do 120 znaków). Pod nim są podpowiedzi gospodarza (dotknięcie wpisuje podpowiedź do pola, a przy wpisanym już tekście dopisuje ją po przecinku) i lista „Już zgłoszone przez gości”: same potrawy, bez imion, z liczbą zgłoszeń (np. „sernik ×2”; wielkość liter się nie liczy, własne zgłoszenie gościa nie wchodzi do listy). Przy „Nie będę” pole znika, a zapisana potrawa się kasuje.
+
 **Kto co przynosi**: lista zadań z wolnymi miejscami, „Biorę” i „Rezygnuję”. Pozycje „zapewnia gospodarz” są widoczne bez przycisku. Gość widzi tylko liczby zapisanych, bez imion. Zapisy trwają do początku spotkania.
 
 **Pytanie do Quizu**: jedno na gościa, typu A–D, Prawda/Fałsz albo liczba z tolerancją; treść do 200 znaków i nieobowiązkowa ciekawostka (jedno zdanie). Pole „Pokaż moje imię jako autora” jest domyślnie zaznaczone. Pod formularzem jest podgląd „Tak to zobaczą goście po odsłonięciu odpowiedzi”. Pytanie można poprawiać do terminu pytań albo do zatwierdzenia; poprawka po uwadze gospodarza wraca do stanu „nowe”. Gość widzi status i uwagę gospodarza.
@@ -31,7 +33,7 @@ Nowe wydarzenie zakłada właściciel QUOZ swoim PIN-em (ten sam co w Q Maturze 
 
 ## Panel gospodarza
 
-**Goście**: zestawienie (osoby potwierdzone, „może”, odmowy, bez odpowiedzi), dodawanie wielu gości naraz (imię z inicjałem albo pseudonim, każdy w osobnym wierszu), przy każdym gościu „Wyślij”: na telefonie otwiera wybór komunikatora, na komputerze kopiuje do schowka krótki tekst z osobistym linkiem. Tekst zaproszenia można zmienić (wstawki `{imie}`, `{nazwa}`, `{termin}`, `{link}`; zostaje na urządzeniu gospodarza). „✎” zmienia imię, wpisuje odpowiedź przekazaną telefonicznie albo nadaje nowy link (dawny przestaje działać). Zestawienie pobiera się w CSV.
+**Goście**: zestawienie (osoby potwierdzone, „może”, odmowy, bez odpowiedzi), dodawanie wielu gości naraz (imię z inicjałem albo pseudonim, każdy w osobnym wierszu), przy każdym gościu „Wyślij”: na telefonie otwiera wybór komunikatora, na komputerze kopiuje do schowka krótki tekst z osobistym linkiem. Tekst zaproszenia można zmienić (wstawki `{imie}`, `{nazwa}`, `{termin}`, `{link}`; zostaje na urządzeniu gospodarza). „✎” zmienia imię, wpisuje odpowiedź przekazaną telefonicznie (także to, co gość przyniesie) albo nadaje nowy link (dawny przestaje działać). Zestawienie pobiera się w CSV (kolumny: gość, odpowiedź, liczba osób, uwaga, jedzenie, zadania, pytanie, czas). Gdy goście zgłaszają jedzenie, karta „Jedzenie od gości” zbiera potrawy z imionami, a przy gościu na liście widać „🍽️ …”.
 
 **Zadania**: nazwa, opis, kategoria (jedzenie, inne), limit osób (0 = bez limitu), „zapewnia gospodarz”, kolejność. Panel pokazuje obsadę z imionami i braki; „×” przy imieniu wypisuje gościa.
 
@@ -39,21 +41,29 @@ Nowe wydarzenie zakłada właściciel QUOZ swoim PIN-em (ten sam co w Q Maturze 
 
 **Plik do Quizu**: „Pobierz plik do Quizu” zapisuje pytania **zatwierdzone** w kolumnach karty Pytania Quizu (A–P), w kolejności z panelu. Kategoria to nazwa wydarzenia, runda trafia do kolumny „Podkategoria” („Runda 1”, „Runda 2”), a autor („Pytanie od: Ania K.”) i ciekawostka do „Wyjaśnienia po odpowiedzi”, które Quiz pokazuje po odsłonięciu odpowiedzi. W Quizie: Panel → Pytania → „Wczytaj z pliku”, a w ustawieniach „Podkategorie do gry: Runda 1”. Zdjęcia do pytań gospodarz dodaje w Quizie ręcznie.
 
-**Wydarzenie**: nazwa, początek i koniec, miejsce, dress code, słowo od gospodarza, program, termin odpowiedzi, termin pytań, motyw (skórka QUOZ), strefa czasowa, data usunięcia danych, PIN gospodarza, logo (SVG, PNG, JPEG, WebP do 200 KB; SVG bez skryptów).
+**Wydarzenie**: nazwa, początek i koniec, miejsce, dress code, słowo od gospodarza, program, termin odpowiedzi, termin pytań, motyw (skórka QUOZ), strefa czasowa, data usunięcia danych, PIN gospodarza, „Pytaj gości, co przyniosą do jedzenia” z listą podpowiedzi (każda w osobnym wierszu, do 30), adresy do powiadomień (do trzech), logo (SVG, PNG, JPEG, WebP do 200 KB; SVG bez skryptów).
 
 **Sala i ogłoszenie**: tryb ekranu sali, moment odliczania, życzenia po zerze, ogłoszenie dla gości oraz skróty do paneli Quizu, Głosowań, Q Impo i Q Pytań.
 
+## Powiadomienia e-mailem
+
+Po każdej nowej albo zmienionej odpowiedzi gościa (odpowiedź, liczba osób, uwaga, jedzenie) serwer wysyła na adresy z zakładki Wydarzenie krótką wiadomość, np. temat „Sylwester 2026: nowa odpowiedź – Ania K. (Będę)”, w treści liczba osób, co przyniesie, uwaga i „Razem potwierdzonych osób”. Ponowne zapisanie tej samej odpowiedzi nie wysyła nic. Błąd wysyłki nie przeszkadza gościowi; widać go tylko w dziennikach funkcji w Supabase.
+
+Wysyłkę obsługuje Resend (dostawca poczty transakcyjnej). Włączenie, jednorazowo: konto na resend.com, klucz API (uprawnienie „Sending access”), w Supabase: Edge Functions → Secrets → `RESEND_API_KEY`. Bez zweryfikowanej domeny Resend wysyła tylko z adresu `onboarding@resend.dev` i tylko na adres, na który założono konto. Po weryfikacji własnej domeny można ustawić nadawcę w sekrecie `QIMPREZA_NADAWCA` (np. `Q Impreza <impreza@twojadomena.pl>`) i wysyłać na dowolne adresy. Panel pisze przy polu adresu, czy klucz jest ustawiony („Wysyłka działa.”).
+
 ## Ekran sali
 
-Tryb „Powitanie” pokazuje logo, nazwę i duży kod QR do zaproszenia. Tryb „Odliczanie” pokazuje zegar do wybranego momentu; domyślnie to północ po dniu wydarzenia w strefie wydarzenia. Po zerze pojawiają się życzenia (domyślnie „Szczęśliwego Nowego Roku!”, gdy cel wypada 1 stycznia). Ekran co 15 sekund pobiera tryb i czas serwera, więc zegar urządzenia nie musi być dokładny. Ekran ma motyw wydarzenia.
+Tryb „Powitanie” pokazuje logo, nazwę i duży kod QR do zaproszenia. Tryb „Odliczanie” pokazuje zegar do wybranego momentu; domyślnie to północ po dniu wydarzenia w strefie wydarzenia. Po zerze pojawiają się życzenia (domyślnie „Szczęśliwego Nowego Roku!”, gdy cel wypada 1 stycznia). Ekran co 15 sekund pobiera tryb i czas serwera, więc zegar urządzenia nie musi być dokładny. Ekran ma motyw wydarzenia; w skórce Gatsby zegar ma krój Poiret One.
 
 ## Skórka
 
 Strona gościa ma motyw wydarzenia, dopóki gość nie wybierze własnej skórki w profilu QUOZ; wtedy jego wybór ma pierwszeństwo.
 
+Skórka **Gatsby** (od 2026-12-18) powstała z myślą o przyjęciach: czerń i złoto, w tle wachlarze art déco, karty z podwójną złotą linią, nagłówki krojem Poiret One, złote przyciski z napisami wersalikami. Jest wybieralna w profilu w całym QUOZ (Quiz, Głosowania, Q Impo i pozostałe moduły), ale nie w Q Maturze.
+
 ## Dane i ich usuwanie
 
-Zbieramy tylko imię z inicjałem albo pseudonim, odpowiedź, liczbę osób, krótką uwagę, wybrane zadania i jedno pytanie. Bez nazwisk, telefonów i adresów: moduł nie wysyła wiadomości. Całe wydarzenie (goście, zadania, przydziały, pytania, logo) serwer usuwa sam po dacie usunięcia, domyślnie 30 dni po terminie. Gospodarz może wcześniej usunąć gościa albo całe wydarzenie (trzeba przepisać kod wydarzenia). Eksport CSV, usunięcia gości i wydarzeń trafiają do dziennika dostępu.
+Zbieramy tylko imię z inicjałem albo pseudonim, odpowiedź, liczbę osób, krótką uwagę, to, co gość przyniesie do jedzenia (gdy gospodarz o to pyta), wybrane zadania i jedno pytanie. Bez nazwisk, telefonów i adresów gości. Jedyny adres e-mail to adres gospodarza do powiadomień; wiadomość z imieniem gościa i jego odpowiedzią przechodzi przez Resend (przetwarzający w imieniu właściciela). Całe wydarzenie (goście, zadania, przydziały, pytania, logo) serwer usuwa sam po dacie usunięcia, domyślnie 30 dni po terminie. Gospodarz może wcześniej usunąć gościa albo całe wydarzenie (trzeba przepisać kod wydarzenia). Eksport CSV, usunięcia gości i wydarzeń trafiają do dziennika dostępu.
 
 ## Liczby w panelu
 
@@ -63,3 +73,4 @@ Zbieramy tylko imię z inicjałem albo pseudonim, odpowiedź, liczbę osób, kr�
 | „może” | suma liczby osób w odpowiedziach „Może” |
 | obsada zadania | zapisani / limit; brak = limit − zapisani, gdy limit > 0 |
 | pytania gości | goście z pytaniem / wszyscy goście |
+| już zgłoszone (u gościa) | potrawy innych gości z odpowiedzią „Będę” lub „Może”, zgrupowane bez względu na wielkość liter, z liczbą zgłoszeń |

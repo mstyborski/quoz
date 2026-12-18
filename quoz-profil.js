@@ -18,7 +18,9 @@
     japonia: { n: 'Japonia', d: 'Miękkie kolory, czerwone słońce, Fuji i kwiaty wiśni', p: { bg: '#F8F2EC', card: '#FFFCF9', text: '#3B3236', muted: '#76686C', accent: '#A9485A', btn: '#B5525F', btntext: '#FFFFFF', border: '#ECDFD7', bar: '#F9E6EA', ok: '#4F7A4B', bad: '#B5525F', mid: '#B7832F' } },
     misa: { n: 'Misa tybetańska', d: 'Piasek i mosiądz, Himalaje o zmierzchu', p: { bg: '#F6F0E6', card: '#FFFBF4', text: '#2F2A26', muted: '#6E645B', accent: '#8C3B33', btn: '#8C3B33', btntext: '#FFFFFF', border: '#E9DFD0', bar: '#F6E6DF', ok: '#3A7553', bad: '#A8443B', mid: '#8F621D' } },
     alhambra: { n: 'Alhambra', d: 'Zieleń zellige i ornament z cyrkla i linijki', p: { bg: '#F4EEE3', card: '#FFFAF1', text: '#2B2A2E', muted: '#67615A', accent: '#2E6B65', btn: '#2E6B65', btntext: '#FFFFFF', border: '#E6DCCB', bar: '#E2EEE9', ok: '#3A7553', bad: '#A8443B', mid: '#8F621D' } },
-    nokturn: { n: 'Nokturn', d: 'Ciemna: granat, przygaszony błękit i złoto', p: { bg: '#151B26', card: '#1D2533', text: '#E2E6ED', muted: '#A6B0C0', accent: '#8AB8E6', btn: '#8AB8E6', btntext: '#101A28', border: '#313C4F', bar: '#23324A', ok: '#4CC5A0', bad: '#F0A35E', mid: '#E3C06F' } }
+    nokturn: { n: 'Nokturn', d: 'Ciemna: granat, przygaszony błękit i złoto', p: { bg: '#151B26', card: '#1D2533', text: '#E2E6ED', muted: '#A6B0C0', accent: '#8AB8E6', btn: '#8AB8E6', btntext: '#101A28', border: '#313C4F', bar: '#23324A', ok: '#4CC5A0', bad: '#F0A35E', mid: '#E3C06F' } },
+    // Gatsby (2026-12-18, do Q Imprezy, wybieralna w całym QUOZ; poza Q Maturą): czerń, złoto i ornament art déco
+    gatsby: { n: 'Gatsby', d: 'Ciemna: czerń, złoto i wachlarze art déco', fnt: 'Poiret+One', p: { bg: '#0D0D0F', card: '#17161A', text: '#F3E9D2', muted: '#BFB29A', accent: '#D9B654', btn: '#D4AF37', btntext: '#111111', border: '#5A4B2A', bar: '#2A2416', ok: '#7FC8A9', bad: '#E89A7F', mid: '#E3C06F' } }
   };
   var DEF = { skin: 'morska', font: '', size: 1, calm: false, xmas: true };
   function season() { return !!(window.QSwieta && QSwieta.on()); }
@@ -30,6 +32,13 @@
   var last = null;
   // opt.map: { klucz palety: zmienna CSS modułu }; opt.base: paleta modułu (gdy skórka = „jak ustawił prowadzący”)
   var DEFMAP = {}; ['bg', 'card', 'text', 'muted', 'accent', 'btn', 'btntext', 'border', 'bar', 'ok', 'bad', 'mid'].forEach(function (k) { DEFMAP[k] = '--' + k; });
+  // krój ozdobny skórki (Stokrotki i Maki: Caveat Brush, Gatsby: Poiret One); woła go też moduł, który sam ustawia motyw
+  function fonts(key) {
+    var sk = SKINS[key], f = sk && (sk.fnt || (sk.deco ? 'Caveat+Brush' : ''));
+    if (!f || document.getElementById('q-font-' + f)) return;
+    var h = document.createElement('link'); h.id = 'q-font-' + f; h.rel = 'stylesheet';
+    h.href = 'https://fonts.googleapis.com/css2?family=' + f + '&display=swap'; (document.head || document.documentElement).appendChild(h);
+  }
   function apply(opt) {
     opt = opt || last || { map: DEFMAP }; last = opt;
     var pr = get(), ek = eff(pr), sk = SKINS[ek], root = document.documentElement, map = opt.map || {};
@@ -39,10 +48,7 @@
     root.classList.toggle('q-calm', !!pr.calm);
     root.classList.toggle('q-read', pr.font === 'a');
     root.style.setProperty('--qsize', String(pr.size || 1));
-    if (sk.deco && !document.getElementById('q-font-hand')) {
-      var h = document.createElement('link'); h.id = 'q-font-hand'; h.rel = 'stylesheet';
-      h.href = 'https://fonts.googleapis.com/css2?family=Caveat+Brush&display=swap'; (document.head || document.documentElement).appendChild(h);
-    }
+    fonts(ek);
     if (pr.font === 'a' && !document.getElementById('q-font-a')) {
       var l = document.createElement('link'); l.id = 'q-font-a'; l.rel = 'stylesheet';
       l.href = 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap'; (document.head || document.documentElement).appendChild(l);
@@ -78,12 +84,21 @@
     'html[data-qskin=alhambra] body{accent-color:#2e6b65;background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'56\' height=\'56\'%3E%3Cpath d=\'M56 28L47.8 36.2L47.8 47.8L36.2 47.8L28 56L19.8 47.8L8.2 47.8L8.2 36.2L0 28L8.2 19.8L8.2 8.2L19.8 8.2L28 0L36.2 8.2L47.8 8.2L47.8 19.8Z\' fill=\'%23ebe2d1\' fill-opacity=\'.55\'/%3E%3C/svg%3E");background-size:56px 56px}',
     // Nokturn: ciemna skórka, przeglądarka dobiera ciemne pola formularzy i paski przewijania
     'html[data-qskin=nokturn]{color-scheme:dark}',
-    'html[data-qskin=nokturn] body{accent-color:#8ab8e6}'
+    'html[data-qskin=nokturn] body{accent-color:#8ab8e6}',
+    // Gatsby: wachlarze art déco w tle, podwójna złota linia na kartach, nagłówki Poiret One, przyciski ze złota
+    'html[data-qskin=gatsby]{color-scheme:dark}',
+    'html[data-qskin=gatsby] body{accent-color:#d4af37;background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'64\' height=\'64\'%3E%3Cg fill=\'%230d0d0f\' stroke=\'%23d4af37\' stroke-opacity=\'.16\' stroke-width=\'1\'%3E%3Cpath d=\'M-32 64a32 32 0 0 1 64 0zM32 64a32 32 0 0 1 64 0z\'/%3E%3Cpath d=\'M-24 64a24 24 0 0 1 48 0M-16 64a16 16 0 0 1 32 0M40 64a24 24 0 0 1 48 0M48 64a16 16 0 0 1 32 0M0 64V32M0 64L22.6 41.4M0 64L32 64M64 64V32M64 64L41.4 41.4\' fill=\'none\'/%3E%3Cpath d=\'M0 32a32 32 0 0 1 64 0z\'/%3E%3Cpath d=\'M8 32a24 24 0 0 1 48 0M16 32a16 16 0 0 1 32 0M32 32V0M32 32L9.4 9.4M32 32L54.6 9.4\' fill=\'none\'/%3E%3C/g%3E%3C/svg%3E");background-size:64px 64px;background-attachment:fixed}',
+    'html[data-qskin=gatsby] :is(.card,.msg,.tile,.qn-pane){border:1px solid rgba(212,175,55,.55)!important;border-radius:3px!important;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px rgba(212,175,55,.28),0 10px 28px rgba(0,0,0,.45)!important}',
+    'html[data-qskin=gatsby]:not(.q-read) :is(h1,.big){font-family:"Poiret One","Futura","Century Gothic",sans-serif!important;font-weight:400!important;letter-spacing:.06em;color:var(--accent)}',
+    'html[data-qskin=gatsby]:not(.q-read) h2{text-transform:uppercase;letter-spacing:.16em;font-size:.95em;color:var(--accent)}',
+    'html[data-qskin=gatsby] :is(.btn,.qn-sub button):not(.ghost):not(.danger){background:linear-gradient(180deg,#ecd07a,#c49a2c)!important;color:#111!important;border-color:#8a6d1f!important}',
+    'html[data-qskin=gatsby] .btn{border-radius:3px!important;text-transform:uppercase;letter-spacing:.1em;font-size:.92em}',
+    'html[data-qskin=gatsby] .btn.ghost{border-color:rgba(212,175,55,.6)!important;color:var(--accent)!important}'
   ].join('\n');
   (document.head || document.documentElement).appendChild(css);
   window.addEventListener('storage', function (e) { if (e.key === K) apply(); });   // zmiana w innej karcie
   // Od razu przy wczytaniu (przed paletą modułu i w ekranach bez niej, np. panel prowadzącego);
   // moduł po ustawieniu swojej palety woła QProfil.apply() ponownie, żeby skórka uczestnika miała pierwszeństwo.
-  window.QProfil = { get: get, set: set, apply: apply, own: own, eff: function () { return eff(get()); }, season: season, SKINS: SKINS, url: function (back) { return ROOT + 'profil/' + (back ? '?wroc=' + encodeURIComponent(back) : ''); } };
+  window.QProfil = { get: get, set: set, apply: apply, own: own, fonts: fonts, eff: function () { return eff(get()); }, season: season, SKINS: SKINS, url: function (back) { return ROOT + 'profil/' + (back ? '?wroc=' + encodeURIComponent(back) : ''); } };
   apply();
 })();

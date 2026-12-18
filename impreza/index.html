@@ -91,6 +91,9 @@ textarea.in{resize:vertical;min-height:84px}
 .chip{display:inline-flex;align-items:center;gap:4px;background:var(--card);border-radius:999px;padding:4px 10px;font-size:14px;margin:4px 4px 0 0}
 .chip button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px;padding:0 0 0 2px}
 .brak{color:var(--mid);font-weight:700}
+.pjs{display:flex;flex-wrap:wrap;gap:6px}
+.pj{background:transparent;border:1px solid var(--accent);color:var(--text);border-radius:999px;padding:6px 12px;min-height:40px;font-size:15px;cursor:pointer}
+.pj.done{border-style:dashed;border-color:var(--border);color:var(--muted);cursor:default;min-height:0;padding:4px 10px;font-size:14px}
 .qcard{background:var(--bg);border-radius:14px;padding:14px;margin-top:10px}
 .qcard .qt{font-weight:700;font-size:17px;margin:4px 0}
 .qcard .qa{font-size:15px;color:var(--muted)}
@@ -109,6 +112,8 @@ html.sala :is(.qn-fab,.qn-bar){display:none!important}
 .sala .qrbox{background:#fff;padding:2vh;border-radius:2vh;line-height:0;margin-top:4vh;display:inline-block}
 .sala .hint{font-size:clamp(18px,2.6vh,32px);color:var(--muted);margin-top:2.4vh}
 .sala .clock{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:clamp(64px,22vh,260px);line-height:1;font-variant-numeric:tabular-nums;color:var(--accent);margin-top:3vh}
+html[data-qskin=gatsby].sala .clock{font-family:'Poiret One','Futura','Century Gothic',sans-serif;font-weight:400;letter-spacing:.04em}
+html[data-qskin=gatsby] :is(.choice button,.step,.in,.ib,.seg){border-radius:4px}
 .sala .days{font-size:clamp(24px,5vh,60px);color:var(--muted);margin-top:2vh}
 .sala .wish{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:clamp(48px,12vh,150px);line-height:1.1;color:var(--accent);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.04)}}
@@ -152,6 +157,7 @@ function skin(m, force) {
   var p = QProfil.SKINS[m].p, r = document.documentElement;
   for (var k in p) r.style.setProperty('--' + k, p[k]);
   r.setAttribute('data-qskin', m);
+  if (QProfil.fonts) QProfil.fonts(m);
   var mt = document.querySelector('meta[name=theme-color]'); if (mt) mt.content = p.bg;
 }
 
@@ -217,7 +223,7 @@ function guestDraw() {
   if (ev.termin) h += '<div class="row" style="margin-top:4px"><button class="btn ghost sm" id="bics">📆 Dodaj do kalendarza</button></div>';
   h += '</div>';
   if (me) h += answerHTML(d) + tasksHTML(d) + questionHTML(d) +
-    '<p class="note" style="margin-top:28px">Zapisujemy tylko imię, odpowiedź, liczbę osób, uwagę, wybrane zadania i pytanie. Po spotkaniu wszystkie dane znikają. ' +
+    '<p class="note" style="margin-top:28px">Zapisujemy tylko imię, odpowiedź, liczbę osób, uwagę, ' + (ev.jedzenie && ev.jedzenie.pyt ? 'to, co przyniesiesz, ' : '') + 'wybrane zadania i pytanie. Po spotkaniu wszystkie dane znikają. ' +
     '<a href="#" id="bdel">Usuń moje dane teraz</a>.</p>';
   else if (!d.warn) h += '<p class="note" style="margin-top:20px">Odpowiedzieć można z osobistego linku od gospodarza.</p>';
   $('app').innerHTML = h;
@@ -234,14 +240,22 @@ function guestDraw() {
 // Odpowiedź: Będę / Nie będę / Może, liczba osób i krótka uwaga
 var ODP = { tak: 'Będę', nie: 'Nie będę', moze: 'Może' };
 function answerHTML(d) {
-  var me = d.me, ev = d.ev, f = G.draft || { odp: me.odp, osoby: me.osoby, uwaga: me.uwaga }, can = d.mozna.odp;
+  var me = d.me, ev = d.ev, jz = ev.jedzenie || {}, f = G.draft || { odp: me.odp, osoby: me.osoby, uwaga: me.uwaga, jedzenie: me.jedzenie || '' }, can = d.mozna.odp;
   G.draft = f;
   var h = '<div class="card"><h2>Twoja odpowiedź</h2>';
-  if (me.odp) h += '<p class="sub" style="margin:0 0 6px">Zapisano: <span class="status ' + me.odp + '">' + ODP[me.odp] + '</span>' + (me.odp !== 'nie' ? ' · ' + me.osoby + ' ' + plOs(me.osoby) : '') + '</p>';
+  if (me.odp) h += '<p class="sub" style="margin:0 0 6px">Zapisano: <span class="status ' + me.odp + '">' + ODP[me.odp] + '</span>' + (me.odp !== 'nie' ? ' · ' + me.osoby + ' ' + plOs(me.osoby) : '') + (me.odp !== 'nie' && me.jedzenie ? ' · 🍽️ ' + esc(me.jedzenie) : '') + '</p>';
   h += '<div class="choice" role="group" aria-label="Odpowiedź">' + ['tak', 'nie', 'moze'].map(function (k) { return '<button data-o="' + k + '" class="' + (f.odp === k ? 'on' : '') + '"' + (can ? '' : ' disabled') + ' aria-pressed="' + (f.odp === k) + '">' + ODP[k] + '</button>'; }).join('') + '</div>';
-  if (f.odp && f.odp !== 'nie') h += '<label class="lab">Ile osób (razem z Tobą)?</label><div class="step"><button id="om" aria-label="Mniej"' + (can ? '' : ' disabled') + '>−</button><span id="on">' + f.osoby + '</span><button id="op" aria-label="Więcej"' + (can ? '' : ' disabled') + '>+</button></div>' +
-    '<label class="lab" for="ou">Uwaga dla gospodarza (nieobowiązkowa)</label><input class="in" id="ou" maxlength="200" value="' + esc(f.uwaga) + '" placeholder="np. wegetariańskie, bez glutenu, przyjadę później"' + (can ? '' : ' disabled') + '>' +
-    '<p class="note" style="margin:6px 0 0">Wystarczy ogólne słowo. Uwagę widzi tylko gospodarz.</p>';
+  if (f.odp && f.odp !== 'nie') {
+    h += '<label class="lab">Ile osób (razem z Tobą)?</label><div class="step"><button id="om" aria-label="Mniej"' + (can ? '' : ' disabled') + '>−</button><span id="on">' + f.osoby + '</span><button id="op" aria-label="Więcej"' + (can ? '' : ' disabled') + '>+</button></div>';
+    if (jz.pyt) {
+      h += '<label class="lab" for="oj">Co przyniesiesz do jedzenia?</label><input class="in" id="oj" maxlength="120" value="' + esc(f.jedzenie) + '" placeholder="np. sałatka grecka, sernik"' + (can ? '' : ' disabled') + '>';
+      if (can && jz.podp && jz.podp.length) h += '<p class="note" style="margin:8px 0 4px">Podpowiedzi gospodarza:</p><div class="pjs">' + jz.podp.map(function (x) { return '<button type="button" class="pj" data-pj="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>';
+      if (d.zgloszone && d.zgloszone.length) h += '<p class="note" style="margin:10px 0 4px">Już zgłoszone przez gości:</p><div class="pjs">' + d.zgloszone.map(function (x) { return '<span class="pj done">' + esc(x.co) + (x.n > 1 ? ' ×' + x.n : '') + '</span>'; }).join('') + '</div>';
+      else if (can) h += '<p class="note" style="margin:6px 0 0">Nikt jeszcze nic nie zgłosił.</p>';
+    }
+    h += '<label class="lab" for="ou">Uwaga dla gospodarza (nieobowiązkowa)</label><input class="in" id="ou" maxlength="200" value="' + esc(f.uwaga) + '" placeholder="np. wegetariańskie, bez glutenu, przyjadę później"' + (can ? '' : ' disabled') + '>' +
+      '<p class="note" style="margin:6px 0 0">Wystarczy ogólne słowo. Uwagę widzi tylko gospodarz' + (jz.pyt ? ', a to, co przyniesiesz, widzą też inni goście (bez imienia)' : '') + '.</p>';
+  }
   if (can) h += '<div class="row" style="margin-top:14px"><button class="btn wide" id="osave"' + (f.odp ? '' : ' disabled') + '>' + (me.odp ? 'Zapisz zmianę' : 'Zapisz odpowiedź') + '</button></div>' +
     '<p class="note" style="margin:8px 0 0">Odpowiedź można zmienić do ' + esc(fmtShort(ev.termin_odp, ev.strefa)) + '.</p>';
   else h += '<p class="note">Termin odpowiedzi minął' + (me.odp ? '' : ' i nie zapisaliśmy odpowiedzi') + '. Jeśli coś się zmieniło, napisz do gospodarza.</p>';
@@ -250,12 +264,13 @@ function answerHTML(d) {
 function answerWire(d) {
   var f = G.draft;
   Array.prototype.forEach.call(document.querySelectorAll('.choice button'), function (b) { b.onclick = function () { f.odp = b.getAttribute('data-o'); keepU(); guestDraw(); }; });
-  function keepU() { if ($('ou')) f.uwaga = $('ou').value; }
+  function keepU() { if ($('ou')) f.uwaga = $('ou').value; if ($('oj')) f.jedzenie = $('oj').value; }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pj]'), function (b) { b.onclick = function () { var v = b.getAttribute('data-pj'), i = $('oj'), t = i.value.trim(); i.value = !t ? v : t.toLowerCase().indexOf(v.toLowerCase()) >= 0 ? t : (t + ', ' + v).slice(0, 120); i.focus(); }; });
   if ($('om')) $('om').onclick = function () { keepU(); f.osoby = Math.max(1, f.osoby - 1); guestDraw(); };
   if ($('op')) $('op').onclick = function () { keepU(); f.osoby = Math.min(5, f.osoby + 1); guestDraw(); };
   if ($('osave')) $('osave').onclick = function () {
     keepU(); this.disabled = true;
-    guestOp({ op: 'odpowiedz', odp: f.odp, osoby: f.osoby, uwaga: f.uwaga }, f.odp === 'nie' ? 'Zapisano. Szkoda, że Cię nie będzie.' : 'Zapisano. Do zobaczenia!').then(function (r) { if (r.ok) G.draft = null; guestDraw(); });
+    guestOp({ op: 'odpowiedz', odp: f.odp, osoby: f.osoby, uwaga: f.uwaga, jedzenie: f.jedzenie || '' }, f.odp === 'nie' ? 'Zapisano. Szkoda, że Cię nie będzie.' : 'Zapisano. Do zobaczenia!').then(function (r) { if (r.ok) G.draft = null; guestDraw(); });
   };
 }
 // Kto co przynosi
@@ -436,11 +451,13 @@ function tabGuests() {
   gs.forEach(function (g) { if (g.odp === 'tak') { c.tak += g.osoby; c.takN++; } else if (g.odp === 'moze') { c.moze += g.osoby; c.mozeN++; } else if (g.odp === 'nie') c.nie++; else c.brak++; });
   var h = '<div class="card"><div class="sum"><div><b>' + c.tak + '</b><span>' + plOs(c.tak) + ' potwierdziło (' + c.takN + ' odp.)</span></div><div><b>' + c.moze + '</b><span>może (' + c.mozeN + ' odp.)</span></div><div><b>' + c.nie + '</b><span>nie będzie</span></div><div><b>' + c.brak + '</b><span>bez odpowiedzi</span></div></div>' +
     '<div class="row" style="margin-top:12px"><button class="btn ghost sm" id="gcsv">Pobierz zestawienie CSV</button></div></div>';
+  var jd = gs.filter(function (g) { return g.jedzenie && (g.odp === 'tak' || g.odp === 'moze'); });
+  if (d.ev.jedzenie && d.ev.jedzenie.pyt) h += '<div class="card"><h2>Jedzenie od gości</h2>' + (jd.length ? '<div class="glist">' + jd.map(function (g) { return '<div class="grow" style="grid-template-columns:1fr"><div><div class="nm">🍽️ ' + esc(g.jedzenie) + '</div><div class="dt">' + esc(g.imie) + (g.odp === 'moze' ? ' (może)' : '') + '</div></div></div>'; }).join('') + '</div>' : '<p class="note" style="margin-top:0">Nikt jeszcze nie zgłosił, co przyniesie.</p>') + '</div>';
   h += '<div class="card"><h2>Dodaj gości</h2><p class="note" style="margin-top:0">Każdy w osobnym wierszu: imię z inicjałem albo pseudonim (bez nazwisk i telefonów).</p><textarea class="in" id="gadd" rows="3" placeholder="Ania K.&#10;Bartek N."></textarea><div class="row" style="margin-top:10px"><button class="btn" id="gaddb">Dodaj</button></div></div>';
   h += '<div class="card"><h2>Goście (' + gs.length + ')</h2><p class="note" style="margin-top:0">„Wyślij” ' + (touch() ? 'otwiera wybór komunikatora' : 'kopiuje do schowka') + ' krótki tekst z osobistym linkiem gościa. <a href="#" id="gtpl">Zmień tekst zaproszenia</a></p><div class="glist">' +
     gs.map(function (g) {
       return '<div class="grow"><div><div class="nm">' + esc(g.imie) + ' <span class="status ' + (g.odp || '') + '">' + (g.odp ? ODP[g.odp] : 'bez odpowiedzi') + '</span></div><div class="dt">' +
-        (g.odp === 'tak' || g.odp === 'moze' ? g.osoby + ' ' + plOs(g.osoby) : '') + (g.uwaga ? ' · „' + esc(g.uwaga) + '”' : '') + (g.zadania.length ? ' · ' + esc(g.zadania.join(', ')) : '') +
+        (g.odp === 'tak' || g.odp === 'moze' ? g.osoby + ' ' + plOs(g.osoby) : '') + (g.uwaga ? ' · „' + esc(g.uwaga) + '”' : '') + (g.jedzenie && g.odp !== 'nie' ? ' · 🍽️ ' + esc(g.jedzenie) : '') + (g.zadania.length ? ' · ' + esc(g.zadania.join(', ')) : '') +
         (d.pytania.some(function (q) { return q.autor === g.id; }) ? ' · ❓ pytanie' : '') + '</div></div>' +
         '<div class="acts"><button class="btn sm" data-share="' + g.id + '">Wyślij</button><button class="ib" data-ged="' + g.id + '" title="Zmień" aria-label="Zmień: ' + esc(g.imie) + '">✎</button><button class="ib del" data-gdel="' + g.id + '" title="Usuń" aria-label="Usuń: ' + esc(g.imie) + '">🗑</button></div></div>';
     }).join('') + '</div></div>';
@@ -457,13 +474,14 @@ function guestEdit(g) {
   o.innerHTML = '<div class="card" role="dialog" aria-modal="true" style="max-width:480px;width:100%;margin:auto"><h2>' + esc(g.imie) + '</h2><label class="lab" for="ei">Imię z inicjałem albo pseudonim</label><input class="in" id="ei" maxlength="40" value="' + esc(g.imie) + '">' +
     '<label class="lab">Odpowiedź (np. przekazana telefonicznie)</label><div class="seg" id="eo">' + [['', 'brak'], ['tak', 'Będę'], ['moze', 'Może'], ['nie', 'Nie będę']].map(function (x) { return '<button data-v="' + x[0] + '" class="' + ((g.odp || '') === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
     '<label class="lab" for="en">Liczba osób</label><input class="in" id="en" type="number" min="1" max="5" value="' + g.osoby + '"><label class="lab" for="eu">Uwaga</label><input class="in" id="eu" maxlength="200" value="' + esc(g.uwaga) + '">' +
+    '<label class="lab" for="ej">Przyniesie do jedzenia</label><input class="in" id="ej" maxlength="120" value="' + esc(g.jedzenie || '') + '">' +
     '<label class="chk"><input type="checkbox" id="ek"><span>Nowy osobisty link<br><span class="note">Dawny link przestanie działać (np. gdy trafił do niewłaściwej osoby).</span></span></label>' +
     '<div class="row" style="margin-top:16px"><button class="btn" id="es">Zapisz</button><button class="btn ghost" id="ec">Anuluj</button></div></div>';
   document.body.appendChild(o);
   var odp = g.odp || '';
   Array.prototype.forEach.call(o.querySelectorAll('#eo button'), function (b) { b.onclick = function () { odp = b.getAttribute('data-v'); Array.prototype.forEach.call(o.querySelectorAll('#eo button'), function (x) { x.classList.toggle('on', x === b); }); }; });
   $('ec').onclick = function () { o.remove(); };
-  $('es').onclick = function () { run({ op: 'edytujGoscia', id: g.id, imie: $('ei').value, odp: odp, osoby: +$('en').value || 1, uwaga: $('eu').value, nowyKod: $('ek').checked }, 'Zapisano.').then(function (r) { if (r.ok) o.remove(); }); };
+  $('es').onclick = function () { run({ op: 'edytujGoscia', id: g.id, imie: $('ei').value, odp: odp, osoby: +$('en').value || 1, uwaga: $('eu').value, jedzenie: $('ej').value, nowyKod: $('ek').checked }, 'Zapisano.').then(function (r) { if (r.ok) o.remove(); }); };
 }
 function dl(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name.replace(/[\\\/:*?"<>|]/g, '-'); document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
 // --- Zadania ---
@@ -545,9 +563,10 @@ function quizExport(kind) {
   });
 }
 // --- Wydarzenie ---
-var SK = [['', 'Morska (domyślna)'], ['daltonizm', 'Bezpieczne dla daltonistów'], ['stokrotki', 'Stokrotki'], ['maki', 'Maki'], ['japonia', 'Japonia'], ['misa', 'Misa tybetańska'], ['alhambra', 'Alhambra'], ['nokturn', 'Nokturn']];
+var SK = [['', 'Morska (domyślna)'], ['daltonizm', 'Bezpieczne dla daltonistów'], ['stokrotki', 'Stokrotki'], ['maki', 'Maki'], ['japonia', 'Japonia'], ['misa', 'Misa tybetańska'], ['alhambra', 'Alhambra'], ['nokturn', 'Nokturn'], ['gatsby', 'Gatsby (art déco)']];
 function tabEvent() {
   var d = A.d, ev = d ? d.ev : { nazwa: '', termin_l: '', koniec_l: '', miejsce: '', opis: '', program: '', dress: '', motyw: '', strefa: 'Europe/Warsaw', termin_odp_l: '', termin_pytan_l: '', usun_po: '' };
+  var jz = ev.jedzenie || {};
   var inp = function (id, lab, v, t, ex) { return '<div><label class="lab" for="' + id + '">' + lab + '</label><input class="in" id="' + id + '" type="' + (t || 'text') + '" value="' + esc(v || '') + '"' + (ex || '') + '></div>'; };
   var h = '<div class="card"><h2>' + (d ? 'Dane wydarzenia' : 'Nowe wydarzenie') + '</h2><div class="grid2">' + inp('fn', 'Nazwa', ev.nazwa, 'text', ' maxlength="120"') + inp('fm', 'Miejsce (adres)', ev.miejsce, 'text', ' maxlength="200"') +
     inp('ft', 'Początek', ev.termin_l, 'datetime-local') + inp('fk', 'Koniec (nieobowiązkowy)', ev.koniec_l, 'datetime-local') +
@@ -558,13 +577,17 @@ function tabEvent() {
     '<div class="grid2">' + inp('fz', 'Strefa czasowa', ev.strefa, 'text') + inp('fu', 'Usuń dane po (puste = 30 dni po terminie)', ev.usun_po, 'date') +
     inp('fpin', d && d.ev.ma_pin ? 'Nowy PIN gospodarza (puste = bez zmiany)' : 'PIN gospodarza (8–20 cyfr)', '', 'password', ' inputmode="numeric" autocomplete="new-password"') + '</div>' +
     '<p class="note">PIN gospodarza otwiera panel tylko tego wydarzenia (razem z kodem wydarzenia). Właściciel QUOZ wchodzi swoim PIN-em.</p>' +
+    '<h2 style="margin-top:22px">Jedzenie od gości</h2><label class="chk"><input type="checkbox" id="fjp"' + (jz.pyt ? ' checked' : '') + '><span>Pytaj gości, co przyniosą do jedzenia<br><span class="note">Pole pojawia się przy odpowiedzi „Będę” albo „Może”. Goście widzą, co już zgłoszono, bez imion.</span></span></label>' +
+    '<label class="lab" for="fjl">Podpowiedzi (każda w osobnym wierszu, do 30)</label><textarea class="in" id="fjl" rows="6" placeholder="sałatka&#10;ciasto&#10;przekąski na zimno&#10;owoce">' + esc((jz.podp || []).join('\n')) + '</textarea>' +
+    '<h2 style="margin-top:22px">Powiadomienia e-mailem</h2><label class="lab" for="fmail">Adres gospodarza (do trzech, po przecinku)</label><input class="in" id="fmail" type="text" inputmode="email" autocomplete="email" maxlength="400" value="' + esc(ev.powiadom || '') + '" placeholder="gospodarz@example.com">' +
+    '<p class="note">Po każdej nowej lub zmienionej odpowiedzi gościa przychodzi krótka wiadomość: imię, odpowiedź, liczba osób, co przyniesie, uwaga. ' + (d && !d.ev.mail ? '<b>Wysyłka jest jeszcze wyłączona:</b> właściciel QUOZ musi dodać w Supabase sekret <code>RESEND_API_KEY</code> (podręcznik, rozdział Q Impreza). Do tego czasu adres tylko się zapisze.' : d ? 'Wysyłka działa.' : '') + '</p>' +
     '<div class="row" style="margin-top:12px"><button class="btn" id="fsave">' + (d ? 'Zapisz' : 'Utwórz wydarzenie') + '</button></div></div>';
   if (d) h += '<div class="card"><h2>Logo miejsca</h2><div class="row">' + (ev.logo ? logoTag(ev, 'logoprev') : '<span class="note">Bez logo (na zaproszeniu jest znak Q Imprezy).</span>') + '</div>' +
     '<div class="row" style="margin-top:12px"><button class="btn ghost sm" id="lup">Wczytaj plik (SVG, PNG, JPEG, WebP; do 200 KB)</button>' + (ev.logo ? '<button class="btn ghost sm" id="lrm">Usuń logo</button>' : '') + '</div></div>' +
     '<div class="danger-zone"><h2>Usuń wydarzenie</h2><p class="note" style="margin-top:0">Znikną goście, odpowiedzi, zadania, pytania i logo. Bez tego dane usuwają się same ' + (ev.usun_po ? esc(ev.usun_po) : 'po terminie') + '.</p><button class="btn danger sm" id="edel">Usuń wydarzenie i wszystkie dane</button></div>';
   $('tab').innerHTML = h;
   $('fsave').onclick = function () {
-    var e = { nazwa: $('fn').value, miejsce: $('fm').value, termin: $('ft').value, koniec: $('fk').value, dress: $('fd').value, motyw: $('fs').value, termin_odp: $('fo').value, termin_pytan: $('fp').value, opis: $('fe').value, program: $('fr').value, strefa: $('fz').value.trim() || 'Europe/Warsaw', usun_po: $('fu').value, pin: $('fpin').value };
+    var e = { nazwa: $('fn').value, miejsce: $('fm').value, termin: $('ft').value, koniec: $('fk').value, dress: $('fd').value, motyw: $('fs').value, termin_odp: $('fo').value, termin_pytan: $('fp').value, opis: $('fe').value, program: $('fr').value, strefa: $('fz').value.trim() || 'Europe/Warsaw', usun_po: $('fu').value, pin: $('fpin').value, jedzenie_pyt: $('fjp').checked, jedzenie_podp: $('fjl').value, powiadom: $('fmail').value };
     run({ op: 'zapiszWydarzenie', ev: e, w: d ? A.w : '' }, d ? 'Zapisano.' : 'Wydarzenie utworzone.').then(function (r) { if (r.ok && !d) { A.tab = 'goscie'; ls('tab', 'goscie'); adminDraw(); } });
   };
   if ($('lup')) $('lup').onclick = function () {

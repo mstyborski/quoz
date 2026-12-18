@@ -14,7 +14,7 @@ const ALF = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';   // bez znaków mylących (0/O, 
 const MAXLOGO = 200 * 1024;
 const MAXGOSCI = 300, MAXZADAN = 100;
 const DEF_DNI = 30;   // dane wydarzenia znikają domyślnie 30 dni po terminie
-const SKORKI = ['', 'morska', 'daltonizm', 'stokrotki', 'maki', 'japonia', 'misa', 'alhambra', 'nokturn'];
+const SKORKI = ['', 'morska', 'daltonizm', 'stokrotki', 'maki', 'japonia', 'misa', 'alhambra', 'nokturn', 'gatsby'];
 const TYPY = ['abcd', 'pf', 'liczba'];
 const STATUSY = ['nowe', 'zatwierdzone', 'do_poprawy', 'odrzucone'];
 
@@ -47,7 +47,7 @@ export async function cleanup(sql: Sql, force = false): Promise<number> {
 
 // ---------- wydarzenie ----------
 const EVCOLS = `w.id, w.kod, w.nazwa, w.termin, w.koniec, w.strefa, w.miejsce, w.opis, w.program, w.dress_code, w.motyw, w.pin_hash,
-  w.termin_odp, w.termin_pytan, w.sala, w.ogloszenie, w.ogloszenie_od, w.usun_po::text as usun_po, w.utworzono,
+  w.termin_odp, w.termin_pytan, w.sala, w.ogloszenie, w.ogloszenie_od, w.usun_po::text as usun_po, w.utworzono, w.jedzenie_pyt, w.jedzenie_podp, w.powiadom,
   to_char(w.termin at time zone w.strefa, 'YYYY-MM-DD"T"HH24:MI') as termin_l,
   to_char(w.koniec at time zone w.strefa, 'YYYY-MM-DD"T"HH24:MI') as koniec_l,
   to_char(w.termin_odp at time zone w.strefa, 'YYYY-MM-DD"T"HH24:MI') as odp_l,
@@ -74,6 +74,7 @@ function pub(w: O): O {
     logo: w.logo ? Number(w.logo) : 0, termin_odp: iso(w.termin_odp || w.termin), odp_l: w.odp_l || w.termin_l || '',
     termin_pytan: iso(w.termin_pytan || w.termin), pyt_l: w.pyt_l || w.termin_l || '',
     ogloszenie: w.ogloszenie || '', ogloszenie_od: iso(w.ogloszenie_od),
+    jedzenie: { pyt: !!w.jedzenie_pyt, podp: w.jedzenie_podp || [] },
   };
 }
 function sala(w: O): O {
@@ -82,13 +83,44 @@ function sala(w: O): O {
     cel: s.cel ? String(s.cel) : iso(w.polnoc), cel_l: s.cel_l || '', zyczenia: s.zyczenia || '', strefa: w.strefa, termin: iso(w.termin) };
 }
 
+// ---------- powiadomienie gospodarza e-mailem (Resend) ----------
+// Działa, gdy w sekretach funkcji jest RESEND_API_KEY, a w wydarzeniu adres w polu „powiadom”. Nadawca: QIMPREZA_NADAWCA
+// (bez własnej domeny w Resend tylko onboarding@resend.dev i tylko na adres konta Resend). Błąd wysyłki nie psuje odpowiedzi gościa.
+export const ODPN: O = { tak: 'Będę', nie: 'Nie będę', moze: 'Może' };
+export function mailOf(w: O, g: O, n: O, razem: number): { subject: string; text: string } {
+  const zm = g.odp ? 'zmiana odpowiedzi' : 'nowa odpowiedź';
+  const lines = [`${n.imie}: ${ODPN[n.odp]}` + (n.odp !== 'nie' ? ` (${n.osoby} ${n.osoby === 1 ? 'osoba' : n.osoby < 5 ? 'osoby' : 'osób'})` : '') + '.'];
+  if (g.odp && g.odp !== n.odp) lines.push(`Wcześniej: ${ODPN[g.odp]}.`);
+  const kr = (t: string) => /[.!?…]$/.test(t) ? t : t + '.';
+  if (n.jedzenie) lines.push(kr(`Przyniesie: ${n.jedzenie}`));
+  if (n.uwaga) lines.push(kr(`Uwaga: ${n.uwaga}`));
+  lines.push('', `Razem potwierdzonych osób: ${razem}.`, 'Pełne zestawienie jest w panelu gospodarza Q Imprezy.');
+  return { subject: `${w.nazwa}: ${zm} – ${n.imie} (${ODPN[n.odp]})`, text: lines.join('\n') };
+}
+export const adresy = (s: unknown) => String(s ?? '').split(/[,;\s]+/).map((x) => x.trim()).filter(Boolean);
+const mailOk = (s: string) => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(s) && s.length <= 120;
+async function notify(sql: Sql, env: Env, w: O, g: O, n: O) {
+  const key = env('RESEND_API_KEY'), to = adresy(w.powiadom).filter(mailOk);
+  if (!key || !to.length) return;
+  try {
+    const [st] = await sql`select coalesce(sum(osoby) filter (where odp = 'tak'), 0)::int as tak from qimpreza.goscie where wydarzenie = ${w.id}`;
+    const m = mailOf(w, g, n, st.tak);
+    const r = await fetch(env('QIMPREZA_MAIL_URL') || 'https://api.resend.com/emails', {
+      method: 'POST', signal: AbortSignal.timeout(5000),
+      headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: env('QIMPREZA_NADAWCA') || 'Q Impreza <onboarding@resend.dev>', to, subject: m.subject, text: m.text }),
+    });
+    if (!r.ok) console.error('powiadomienie e-mail:', r.status, (await r.text()).slice(0, 200));
+  } catch (e) { console.error('powiadomienie e-mail:', e); }
+}
+
 // ---------- gość ----------
 const BLAD_GOSC = 'Nie znaleziono zaproszenia. Sprawdź link od gospodarza.';
 async function guest(sql: Sql, d: O, ip: string): Promise<O> {
   if (await peek(sql, 'qi_blad|' + ip) >= 30) return { error: 'Zbyt wiele nieudanych prób. Spróbuj ponownie za 10 minut.' };
   const wk = ckey(d.w), gk = ckey(d.g);
   const w = gk.length >= 10 ? await evByCode(sql, wk) : null;
-  const [g] = w ? await sql`select id, imie, kod, odp, osoby, uwaga, odp_czas from qimpreza.goscie where kod = ${gk} and wydarzenie = ${w.id}` : [];
+  const [g] = w ? await sql`select id, imie, kod, odp, osoby, uwaga, jedzenie, odp_czas from qimpreza.goscie where kod = ${gk} and wydarzenie = ${w.id}` : [];
   if (!w || !g || !safeEq(g.kod, gk)) { await bump(sql, 'qi_blad|' + ip, 600); return { error: BLAD_GOSC }; }
   return { w, g };
 }
@@ -98,10 +130,14 @@ async function guestView(sql: Sql, w: O, g: O): Promise<O> {
       exists (select 1 from qimpreza.przydzialy p where p.zadanie = z.id and p.gosc = ${g.id}) as moje
     from qimpreza.zadania z where z.wydarzenie = ${w.id} order by z.poz, z.id`;
   const [q] = await sql`select id, typ, tresc, warianty, poprawna, tolerancja, ciekawostka, pokaz_autora, status, uwaga from qimpreza.pytania where autor = ${g.id}`;
+  // potrawy zgłoszone przez innych gości (bez imion), żeby uniknąć powtórzeń
+  const jz = w.jedzenie_pyt ? await sql`select min(jedzenie) as co, count(*)::int as n from qimpreza.goscie
+    where wydarzenie = ${w.id} and id <> ${g.id} and jedzenie <> '' and odp in ('tak', 'moze') group by lower(jedzenie) order by min(jedzenie)` : [];
   const [st] = await sql`select coalesce(sum(osoby) filter (where odp = 'tak'), 0)::int as tak, count(*) filter (where odp is not null)::int as odp from qimpreza.goscie where wydarzenie = ${w.id}`;
   return {
     ok: 1, ev: pub(w),
-    me: { imie: g.imie, odp: g.odp || '', osoby: g.osoby, uwaga: g.uwaga, odp_czas: iso(g.odp_czas) },
+    me: { imie: g.imie, odp: g.odp || '', osoby: g.osoby, uwaga: g.uwaga, jedzenie: g.jedzenie || '', odp_czas: iso(g.odp_czas) },
+    zgloszone: jz.map((r: O) => ({ co: r.co, n: r.n })),
     zadania: zs.map((z: O) => ({ id: Number(z.id), nazwa: z.nazwa, opis: z.opis, kategoria: z.kategoria, limit: z.limit_osob, zajete: z.zajete, gospodarz: z.gospodarz, moje: z.moje })),
     pytanie: q ? { id: Number(q.id), typ: q.typ, tresc: q.tresc, warianty: q.warianty, poprawna: q.poprawna, tolerancja: q.tolerancja, ciekawostka: q.ciekawostka,
       pokaz_autora: q.pokaz_autora, status: q.status, uwaga: q.uwaga } : null,
@@ -144,7 +180,7 @@ export function normQ(d: O): { q?: O; error?: string } {
   return { q };
 }
 
-async function guestOp(sql: Sql, d: O, ip: string): Promise<O> {
+async function guestOp(sql: Sql, d: O, ip: string, env: Env): Promise<O> {
   const a = await guest(sql, d, ip);
   if (a.error) return { ok: 0, error: a.error };
   const w: O = a.w, g: O = a.g, op = String(d.op || 'ja');
@@ -155,9 +191,12 @@ async function guestOp(sql: Sql, d: O, ip: string): Promise<O> {
     if (['tak', 'nie', 'moze'].indexOf(odp) < 0) return { ok: 0, error: 'Wybierz odpowiedź.' };
     const osoby = Math.min(5, Math.max(1, int(d.osoby) || 1));
     const uwaga = clean(d.uwaga, 200);
-    await sql`update qimpreza.goscie set odp = ${odp}, osoby = ${osoby}, uwaga = ${uwaga}, odp_czas = now() where id = ${g.id}`;
+    const jedzenie = odp === 'nie' || !w.jedzenie_pyt ? '' : clean(d.jedzenie, 120);
+    await sql`update qimpreza.goscie set odp = ${odp}, osoby = ${osoby}, uwaga = ${uwaga}, jedzenie = ${jedzenie}, odp_czas = now() where id = ${g.id}`;
     if (odp === 'nie') await sql`delete from qimpreza.przydzialy where gosc = ${g.id}`;   // kto nie przyjdzie, nie przyniesie
-    return await guestView(sql, w, { ...g, odp, osoby, uwaga, odp_czas: new Date() });
+    const nowy = { ...g, odp, osoby, uwaga, jedzenie, odp_czas: new Date() };
+    if (g.odp !== odp || g.osoby !== osoby || g.uwaga !== uwaga || (g.jedzenie || '') !== jedzenie) await notify(sql, env, w, g, nowy);
+    return await guestView(sql, w, nowy);
   }
   if (op === 'wezZadanie' || op === 'oddajZadanie') {
     if (!open(w, null)) return { ok: 0, error: 'Spotkanie już się zaczęło, zapisy na zadania są zamknięte.' };
@@ -240,8 +279,8 @@ async function hostAuth(sql: Sql, d: O, ip: string): Promise<O> {
   return { error: 'pin' };
 }
 
-async function panel(sql: Sql, w: O, owner: boolean): Promise<O> {
-  const gs = await sql`select g.id, g.imie, g.kod, g.odp, g.osoby, g.uwaga, g.odp_czas,
+async function panel(sql: Sql, w: O, owner: boolean, env: Env = () => undefined): Promise<O> {
+  const gs = await sql`select g.id, g.imie, g.kod, g.odp, g.osoby, g.uwaga, g.jedzenie, g.odp_czas,
       coalesce((select array_agg(z.nazwa order by z.poz, z.id) from qimpreza.przydzialy p join qimpreza.zadania z on z.id = p.zadanie where p.gosc = g.id), '{}') as zadania
     from qimpreza.goscie g where g.wydarzenie = ${w.id} order by g.poz, g.id`;
   const zs = await sql`select z.id, z.nazwa, z.opis, z.kategoria, z.limit_osob, z.gospodarz,
@@ -252,8 +291,8 @@ async function panel(sql: Sql, w: O, owner: boolean): Promise<O> {
   const ev = pub(w);
   return {
     ok: 1, owner, ev: { ...ev, id: Number(w.id), ma_pin: !!w.pin_hash, usun_po: w.usun_po || '', sala: sala(w),
-      termin_odp_l: w.odp_l || '', termin_pytan_l: w.pyt_l || '' },
-    goscie: gs.map((g: O) => ({ id: Number(g.id), imie: g.imie, kod: g.kod, odp: g.odp || '', osoby: g.osoby, uwaga: g.uwaga, odp_czas: iso(g.odp_czas), zadania: g.zadania })),
+      termin_odp_l: w.odp_l || '', termin_pytan_l: w.pyt_l || '', powiadom: w.powiadom || '', mail: !!env('RESEND_API_KEY') },
+    goscie: gs.map((g: O) => ({ id: Number(g.id), imie: g.imie, kod: g.kod, odp: g.odp || '', osoby: g.osoby, uwaga: g.uwaga, jedzenie: g.jedzenie || '', odp_czas: iso(g.odp_czas), zadania: g.zadania })),
     zadania: zs.map((z: O) => ({ id: Number(z.id), nazwa: z.nazwa, opis: z.opis, kategoria: z.kategoria, limit: z.limit_osob, gospodarz: z.gospodarz, kto: z.kto })),
     pytania: qs.map((q: O) => ({ id: Number(q.id), autor: Number(q.autor), autor_imie: q.autor_imie, typ: q.typ, tresc: q.tresc, warianty: q.warianty, poprawna: q.poprawna,
       tolerancja: q.tolerancja, ciekawostka: q.ciekawostka, pokaz_autora: q.pokaz_autora, status: q.status, uwaga: q.uwaga, runda: q.runda, zmiana: iso(q.zmiana) })),
@@ -266,11 +305,11 @@ const safeC = (c: unknown) => { const s = String(c ?? ''); return /^[=+\-@]/.tes
 const csvCell = (c: unknown) => { const s = safeC(c); return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
 const ODP: O = { tak: 'będzie', nie: 'nie będzie', moze: 'może', '': 'bez odpowiedzi' };
 export function csvOf(P: O): string {
-  const rows = [['Gość', 'Odpowiedź', 'Liczba osób', 'Uwaga', 'Zadania', 'Pytanie do Quizu', 'Czas odpowiedzi']];
+  const rows = [['Gość', 'Odpowiedź', 'Liczba osób', 'Uwaga', 'Jedzenie', 'Zadania', 'Pytanie do Quizu', 'Czas odpowiedzi']];
   const st: O = { nowe: 'nowe', zatwierdzone: 'zatwierdzone', do_poprawy: 'do poprawy', odrzucone: 'odrzucone' };
   P.goscie.forEach((g: O) => {
     const q = P.pytania.find((x: O) => x.autor === g.id);
-    rows.push([g.imie, ODP[g.odp || ''], g.odp === 'tak' || g.odp === 'moze' ? String(g.osoby) : '', g.uwaga, (g.zadania || []).join(', '),
+    rows.push([g.imie, ODP[g.odp || ''], g.odp === 'tak' || g.odp === 'moze' ? String(g.osoby) : '', g.uwaga, g.jedzenie || '', (g.zadania || []).join(', '),
       q ? st[q.status] : '', g.odp_czas ? g.odp_czas.slice(0, 16).replace('T', ' ') + ' UTC' : '']);
   });
   return rows.map((r) => r.map(csvCell).join(';')).join('\r\n');
@@ -309,7 +348,7 @@ function parseLogo(s: unknown): { typ?: string; dane?: Uint8Array; error?: strin
   return { typ: m[1], dane: b };
 }
 
-async function hostOp(sql: Sql, d: O, ip: string): Promise<O> {
+async function hostOp(sql: Sql, d: O, ip: string, env: Env): Promise<O> {
   const a = await hostAuth(sql, d, ip);
   if (a.error) return { ok: 0, error: a.error };
   await cleanup(sql);
@@ -343,6 +382,11 @@ async function hostOp(sql: Sql, d: O, ip: string): Promise<O> {
       if (!/^\d{8,20}$/.test(p)) return { ok: 0, error: 'PIN gospodarza: od 8 do 20 cyfr.' };
       pinH = await hashPin(p);
     }
+    const podp = (Array.isArray(e.jedzenie_podp) ? e.jedzenie_podp : String(e.jedzenie_podp || '').split('\n')).map((x: unknown) => clean(x, 60)).filter(Boolean).slice(0, 30);
+    const pow = adresy(e.powiadom);
+    if (pow.length > 3) return { ok: 0, error: 'Powiadomienia: najwyżej 3 adresy e-mail.' };
+    if (pow.some((a) => !mailOk(a))) return { ok: 0, error: 'Sprawdź adres e-mail do powiadomień.' };
+    const jpyt = !!e.jedzenie_pyt, powS = pow.join(', ');
     const f = { nazwa, strefa, miejsce: clean(e.miejsce, 200), opis: text(e.opis, 2000), program: text(e.program, 2000), dress: clean(e.dress, 200), motyw };
     if (!w) {
       let kod = '';
@@ -351,24 +395,25 @@ async function hostOp(sql: Sql, d: O, ip: string): Promise<O> {
         values (${kod}, ${f.nazwa}, ${strefa}, ${termin}::timestamp at time zone ${strefa}, ${koniec}::timestamp at time zone ${strefa}, ${f.miejsce}, ${f.opis}, ${f.program}, ${f.dress}, ${f.motyw},
           ${todp}::timestamp at time zone ${strefa}, ${tpyt}::timestamp at time zone ${strefa}, ${pinH ?? null},
           coalesce(${usun}::date, (${termin}::timestamp)::date + ${DEF_DNI}::int)) returning id`;
+      await sql`update qimpreza.wydarzenia set jedzenie_pyt = ${jpyt}, jedzenie_podp = ${podp}, powiadom = ${powS} where id = ${r.id}`;
       await log(sql, M, kto, 'nowe wydarzenie', kod);
       w = await evById(sql, Number(r.id));
     } else {
       await sql`update qimpreza.wydarzenia set nazwa = ${f.nazwa}, strefa = ${strefa}, termin = ${termin}::timestamp at time zone ${strefa},
           koniec = ${koniec}::timestamp at time zone ${strefa}, miejsce = ${f.miejsce}, opis = ${f.opis}, program = ${f.program}, dress_code = ${f.dress}, motyw = ${f.motyw},
           termin_odp = ${todp}::timestamp at time zone ${strefa}, termin_pytan = ${tpyt}::timestamp at time zone ${strefa},
-          pin_hash = coalesce(${pinH ?? null}, pin_hash), usun_po = coalesce(${usun}::date, (${termin}::timestamp)::date + ${DEF_DNI}::int), zmiana = now()
+          pin_hash = coalesce(${pinH ?? null}, pin_hash), jedzenie_pyt = ${jpyt}, jedzenie_podp = ${podp}, powiadom = ${powS}, usun_po = coalesce(${usun}::date, (${termin}::timestamp)::date + ${DEF_DNI}::int), zmiana = now()
         where id = ${w.id}`;
       if (pinH) await log(sql, M, kto, 'zmiana PIN-u gospodarza', w.kod);
       w = await evById(sql, Number(w.id));
     }
-    return await panel(sql, w!, owner);
+    return await panel(sql, w!, owner, env);
   }
   if (!w) return { ok: 0, error: 'Wybierz wydarzenie.' };
   const wid = Number(w.id);
-  const again = async () => await panel(sql, (await evById(sql, wid))!, owner);
+  const again = async () => await panel(sql, (await evById(sql, wid))!, owner, env);
   switch (op) {
-    case 'zestawienie': return await panel(sql, w, owner);
+    case 'zestawienie': return await panel(sql, w, owner, env);
     case 'zapiszLogo': {
       if (!d.dane) { await sql`delete from qimpreza.loga where wydarzenie = ${wid}`; return await again(); }
       const l = parseLogo(d.dane);
@@ -387,15 +432,16 @@ async function hostOp(sql: Sql, d: O, ip: string): Promise<O> {
       return await again();
     }
     case 'edytujGoscia': {
-      const [g] = await sql`select id, imie, odp, osoby, uwaga from qimpreza.goscie where id = ${int(d.id)} and wydarzenie = ${wid}`;
+      const [g] = await sql`select id, imie, odp, osoby, uwaga, jedzenie from qimpreza.goscie where id = ${int(d.id)} and wydarzenie = ${wid}`;
       if (!g) return { ok: 0, error: 'Nie ma takiego gościa.' };
       const imie = d.imie !== undefined ? clean(d.imie, 40) : g.imie;
       if (!imie) return { ok: 0, error: 'Wpisz imię z inicjałem albo pseudonim.' };
       const odp = d.odp !== undefined ? (['tak', 'nie', 'moze'].indexOf(String(d.odp)) >= 0 ? String(d.odp) : null) : g.odp;
       const osoby = d.osoby !== undefined ? Math.min(5, Math.max(1, int(d.osoby) || 1)) : g.osoby;
       const uwaga = d.uwaga !== undefined ? clean(d.uwaga, 200) : g.uwaga;
+      const jedz = d.jedzenie !== undefined ? clean(d.jedzenie, 120) : g.jedzenie;
       const odpZm = odp !== g.odp || osoby !== g.osoby;
-      await sql`update qimpreza.goscie set imie = ${imie}, odp = ${odp}, osoby = ${osoby}, uwaga = ${uwaga},
+      await sql`update qimpreza.goscie set imie = ${imie}, odp = ${odp}, osoby = ${osoby}, uwaga = ${uwaga}, jedzenie = ${jedz},
         odp_czas = case when ${odpZm} then now() else odp_czas end, kod = case when ${!!d.nowyKod} then ${newCode(12)} else kod end where id = ${g.id}`;
       return await again();
     }
@@ -448,12 +494,12 @@ async function hostOp(sql: Sql, d: O, ip: string): Promise<O> {
       return await again();
     }
     case 'eksportCsv': {
-      const P = await panel(sql, w, owner);
+      const P = await panel(sql, w, owner, env);
       await log(sql, M, kto, 'eksport odpowiedzi', w.kod);
       return { ok: 1, csv: csvOf(P), nazwa: w.nazwa };
     }
     case 'eksportQuiz': {
-      const P = await panel(sql, w, owner);
+      const P = await panel(sql, w, owner, env);
       return { ok: 1, rows: quizRows(P, int(d.runda)), nazwa: w.nazwa };
     }
     case 'trybSali': {
@@ -487,7 +533,7 @@ async function hostOp(sql: Sql, d: O, ip: string): Promise<O> {
 }
 
 // ---------- wejście ----------
-export async function handle(req: Request, sql: Sql, _env: Env): Promise<Response> {
+export async function handle(req: Request, sql: Sql, env: Env): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'content-type' } });
   const ip = ipOf(req);
   try {
@@ -514,8 +560,8 @@ export async function handle(req: Request, sql: Sql, _env: Env): Promise<Respons
     if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
     const big = d.type === 'admin' && d.op === 'zapiszLogo';   // logo do 200 KB (w base64 około 270 KB)
     const g = await gate(sql, req, big ? '' : body, M); if (g) return json(g);
-    if (d.type === 'admin') return json(await hostOp(sql, d, ip));
-    if (d.type === 'gosc') return json(await guestOp(sql, d, ip));
+    if (d.type === 'admin') return json(await hostOp(sql, d, ip, env));
+    if (d.type === 'gosc') return json(await guestOp(sql, d, ip, env));
     return json({ ok: 0, error: 'unknown type' });
   } catch (err) {
     console.error(err);

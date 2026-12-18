@@ -16,7 +16,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("[getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(),document.documentElement.dataset.qskin]") == ['#0F2A43', 'morska'], 'bez profilu Q Test w skórce Morskiej')
     pg.goto(BASE + '/profil/?wroc=/test/'); pg.wait_for_selector('.sk')
     ks = pg.eval_on_selector_all('.sk', "e=>e.map(x=>x.dataset.k)")
-    ok(ks == ['morska', 'daltonizm', 'stokrotki', 'maki', 'japonia', 'misa', 'alhambra', 'nokturn'], 'Morska i skórki Q Matury, bez „Jak ustawił prowadzący”: ' + ','.join(ks))
+    ok(ks == ['morska', 'daltonizm', 'stokrotki', 'maki', 'japonia', 'misa', 'alhambra', 'nokturn', 'gatsby'], 'Morska, skórki Q Matury i Gatsby, bez „Jak ustawił prowadzący”: ' + ','.join(ks))
     pg.click('.sk[data-k=misa]'); pg.wait_for_timeout(200)
     ok(pg.locator('.qm-scene').count() == 1, 'Misa: scena z misą i chorągiewkami')
     pg.click('.sk[data-k=nokturn]')

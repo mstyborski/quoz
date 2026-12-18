@@ -68,6 +68,38 @@ const local = (ms) => { const t = new Date(Date.now() + ms + 3600e3); return t.t
   ok((await gs(D, 'ja')).mozna.odp === false, 'po terminie: mozna.odp = false');
   await host('zapiszWydarzenie', { ev: { ...E } });
 
+  // jedzenie przy odpowiedzi i powiadomienie gospodarza e-mailem
+  await fetch(BASE + '/__maile');
+  ok(((await host('zapiszWydarzenie', { ev: { ...E, powiadom: 'zly-adres' } })).error || '').includes('e-mail'), 'zły adres powiadomień odrzucony');
+  Object.assign(E, { jedzenie_pyt: true, jedzenie_podp: 'sałatka\nciasto\n\n' + 'x'.repeat(80), powiadom: 'gospodarz@example.com; drugi@example.com' });
+  P = await host('zapiszWydarzenie', { ev: E });
+  ok(P.ok && P.ev.jedzenie.pyt && P.ev.jedzenie.podp.length === 3 && P.ev.jedzenie.podp[2].length === 60 && P.ev.powiadom === 'gospodarz@example.com, drugi@example.com' && P.ev.mail === true,
+    'ustawienia: pytanie o jedzenie, podpowiedzi, adresy ' + JSON.stringify(P.ev && P.ev.jedzenie));
+  const pubE = await get('action=wydarzenie&w=' + W);
+  ok(pubE.ev.jedzenie.pyt && pubE.ev.jedzenie.podp[0] === 'sałatka' && !JSON.stringify(pubE).includes('example.com'), 'podpowiedzi w zaproszeniu, adres powiadomień niewidoczny');
+  J = await gs(A, 'odpowiedz', { odp: 'tak', osoby: 2, uwaga: 'wegetariańskie', jedzenie: 'Sernik' });
+  ok(J.ok && J.me.jedzenie === 'Sernik', 'gość zapisuje, co przyniesie');
+  await gs(C, 'odpowiedz', { odp: 'tak', osoby: 1, jedzenie: 'sernik' });
+  J = await gs(D, 'ja');
+  ok(J.zgloszone.length === 1 && J.zgloszone[0].n === 2 && !JSON.stringify(J.zgloszone).includes('Ania'), 'zgłoszone jedzenie bez imion, bez względu na wielkość liter: ' + JSON.stringify(J.zgloszone));
+  ok((await gs(A, 'ja')).zgloszone[0].n === 1, 'własne jedzenie nie liczy się w zgłoszonych');
+  J = await gs(B, 'odpowiedz', { odp: 'nie', jedzenie: 'Tort' });
+  ok(J.ok && J.me.jedzenie === '', 'przy „Nie będę” jedzenie się nie zapisuje');
+  await gs(A, 'odpowiedz', { odp: 'tak', osoby: 2, uwaga: 'wegetariańskie', jedzenie: 'Sernik' });
+  let M = await (await fetch(BASE + '/__maile')).json();
+  ok(M.length === 2, 'dwie wiadomości: zmiany Ani i Celiny (bez zmian nie ma wiadomości): ' + M.length);
+  const m0 = M[0] || {};
+  ok(JSON.stringify(m0.to) === '["gospodarz@example.com","drugi@example.com"]' && m0.subject === 'Sylwester testowy: zmiana odpowiedzi – Ania K. (Będę)', 'adresaci i temat: ' + m0.subject);
+  ok(/Ania K\.: Będę \(2 osoby\)\./.test(m0.text) && m0.text.includes('Przyniesie: Sernik.') && m0.text.includes('Uwaga: wegetariańskie.') && m0.text.includes('Razem potwierdzonych osób: 3.'), 'treść wiadomości: ' + JSON.stringify(m0.text));
+  await gs(D, 'odpowiedz', { odp: 'moze', osoby: 1 });
+  M = await (await fetch(BASE + '/__maile')).json();
+  ok(M.length === 1 && M[0].subject.includes('nowa odpowiedź – Darek P. (Może)') && !M[0].text.includes('Wcześniej'), 'nowa odpowiedź: ' + (M[0] || {}).subject);
+  await fetch(BASE + '/__maile?klucz=0');
+  await gs(D, 'odpowiedz', { odp: 'tak', osoby: 1 });
+  M = await (await fetch(BASE + '/__maile?klucz=1')).json();
+  ok(M.length === 0, 'bez klucza Resend nie ma wysyłki, a odpowiedź się zapisuje');
+  ok((await host('edytujGoscia', { id: D.id, imie: D.imie, odp: 'tak', osoby: 1, uwaga: '', jedzenie: 'Owoce' })).goscie.find((g) => g.id === D.id).jedzenie === 'Owoce', 'gospodarz poprawia jedzenie gościa');
+
   // zadania i limit przy jednoczesnych zapisach
   P = await host('zapiszZadanie', { nazwa: 'Sałatka', kategoria: 'jedzenie', limit: 1 });
   P = await host('zapiszZadanie', { nazwa: 'Szampan', kategoria: 'inne', limit: 0, gospodarz: true });
@@ -134,7 +166,7 @@ const local = (ms) => { const t = new Date(Date.now() + ms + 3600e3); return t.t
 
   // zestawienie CSV
   const csv = await host('eksportCsv');
-  ok(csv.ok && csv.csv.split('\r\n').length === 21 && csv.csv.includes('Ania K.;będzie;2;wegetariańskie') && csv.csv.includes('Bartek N.;nie będzie'), 'CSV z odpowiedziami ' + (csv.csv || '').split('\r\n')[1]);
+  ok(csv.ok && csv.csv.split('\r\n').length === 21 && csv.csv.includes('Ania K.;będzie;2;wegetariańskie;Sernik;') && csv.csv.includes('Bartek N.;nie będzie'), 'CSV z odpowiedziami ' + (csv.csv || '').split('\r\n')[1]);
 
   // logo
   const svg = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle r="4" cx="5" cy="5"/></svg>').toString('base64');
