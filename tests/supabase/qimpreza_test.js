@@ -98,6 +98,25 @@ const local = (ms) => { const t = new Date(Date.now() + ms + 3600e3); return t.t
   await gs(D, 'odpowiedz', { odp: 'tak', osoby: 1 });
   M = await (await fetch(BASE + '/__maile?klucz=1')).json();
   ok(M.length === 0, 'bez klucza Resend nie ma wysyłki, a odpowiedź się zapisuje');
+  // WhatsApp (CallMeBot): numer i klucz, klucz nie wraca do przeglądarki
+  ok(((await host('zapiszWydarzenie', { ev: { ...E, whatsapp: [{ tel: '600 100 200', klucz: '123456' }] } })).error || '').includes('kierunkowym'), 'WhatsApp: numer bez kierunkowego odrzucony');
+  ok(((await host('zapiszWydarzenie', { ev: { ...E, whatsapp: [{ tel: '+48 600 100 200', klucz: '' }] } })).error || '').includes('klucz'), 'WhatsApp: nowy numer bez klucza odrzucony');
+  P = await host('zapiszWydarzenie', { ev: { ...E, whatsapp: [{ tel: '+48 600 100 200', klucz: '7654321' }, { tel: '0048 601 200 300', klucz: 'ab12' }] } });
+  ok(P.ok && JSON.stringify(P.ev.whatsapp) === '[{"tel":"+48600100200"},{"tel":"+48601200300"}]' && !JSON.stringify(P).includes('7654321'), 'WhatsApp: dwa numery, klucz niewidoczny w panelu: ' + JSON.stringify(P.ev && P.ev.whatsapp));
+  ok(!JSON.stringify(await get('action=wydarzenie&w=' + W)).includes('600100200'), 'numer WhatsApp niewidoczny publicznie');
+  await host('zapiszWydarzenie', { ev: { ...E, whatsapp: [{ tel: '+48600100200', klucz: '' }] } });   // puste pole: klucz zostaje, drugi numer znika
+  await host('zapiszWydarzenie', { ev: { ...E } });   // bez pola whatsapp: bez zmian
+  await fetch(BASE + '/__maile');
+  await gs(D, 'odpowiedz', { odp: 'moze', osoby: 2 });
+  M = await (await fetch(BASE + '/__maile')).json();
+  const wa = M.filter((x) => x.wa);
+  ok(wa.length === 1 && wa[0].phone === '+48600100200' && wa[0].apikey === '7654321' && wa[0].text.startsWith('*Sylwester testowy: zmiana odpowiedzi – Darek P. (Może)*\n') && wa[0].text.includes('Darek P.: Może (2 osoby).'),
+    'wiadomość WhatsApp: ' + JSON.stringify(wa));
+  ok(M.filter((x) => !x.wa).length === 1, 'e-mail wysłany obok WhatsAppa');
+  await fetch(BASE + '/__maile?klucz=0');
+  await gs(D, 'odpowiedz', { odp: 'tak', osoby: 1 });
+  M = await (await fetch(BASE + '/__maile?klucz=1')).json();
+  ok(M.length === 1 && M[0].wa, 'WhatsApp działa także bez klucza Resend');
   ok((await host('edytujGoscia', { id: D.id, imie: D.imie, odp: 'tak', osoby: 1, uwaga: '', jedzenie: 'Owoce' })).goscie.find((g) => g.id === D.id).jedzenie === 'Owoce', 'gospodarz poprawia jedzenie gościa');
 
   // zadania i limit przy jednoczesnych zapisach

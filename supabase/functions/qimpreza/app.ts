@@ -47,7 +47,7 @@ export async function cleanup(sql: Sql, force = false): Promise<number> {
 
 // ---------- wydarzenie ----------
 const EVCOLS = `w.id, w.kod, w.nazwa, w.termin, w.koniec, w.strefa, w.miejsce, w.opis, w.program, w.dress_code, w.motyw, w.pin_hash,
-  w.termin_odp, w.termin_pytan, w.sala, w.ogloszenie, w.ogloszenie_od, w.usun_po::text as usun_po, w.utworzono, w.jedzenie_pyt, w.jedzenie_podp, w.powiadom,
+  w.termin_odp, w.termin_pytan, w.sala, w.ogloszenie, w.ogloszenie_od, w.usun_po::text as usun_po, w.utworzono, w.jedzenie_pyt, w.jedzenie_podp, w.powiadom, w.whatsapp,
   to_char(w.termin at time zone w.strefa, 'YYYY-MM-DD"T"HH24:MI') as termin_l,
   to_char(w.koniec at time zone w.strefa, 'YYYY-MM-DD"T"HH24:MI') as koniec_l,
   to_char(w.termin_odp at time zone w.strefa, 'YYYY-MM-DD"T"HH24:MI') as odp_l,
@@ -99,18 +99,37 @@ export function mailOf(w: O, g: O, n: O, razem: number): { subject: string; text
 }
 export const adresy = (s: unknown) => String(s ?? '').split(/[,;\s]+/).map((x) => x.trim()).filter(Boolean);
 const mailOk = (s: string) => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(s) && s.length <= 120;
+// WhatsApp przez CallMeBot (bezpłatne, tylko na własny numer): każdy odbiorca sam aktywuje klucz u bota i wpisuje
+// numer z kluczem w panelu. Klucz nie wraca do przeglądarki. QIMPREZA_WA_URL podmienia adres w testach.
+export const telOk = (s: string) => /^\+\d{8,15}$/.test(s);
+export const normTel = (s: unknown) => { const t = String(s ?? '').replace(/[\s()-]/g, ''); return t.startsWith('00') ? '+' + t.slice(2) : t; };
+const waList = (w: O): O[] => (Array.isArray(w.whatsapp) ? w.whatsapp : []).filter((x: O) => x && telOk(String(x.tel)) && x.klucz);
+async function sendWa(env: Env, wa: O[], m: { subject: string; text: string }) {
+  const text = '*' + m.subject + '*\n' + m.text;
+  await Promise.all(wa.map(async (x) => {
+    try {
+      const u = (env('QIMPREZA_WA_URL') || 'https://api.callmebot.com/whatsapp.php') + '?phone=' + encodeURIComponent(x.tel) + '&text=' + encodeURIComponent(text) + '&apikey=' + encodeURIComponent(x.klucz);
+      const r = await fetch(u, { signal: AbortSignal.timeout(6000) });
+      const b = (await r.text()).slice(0, 300);
+      if (!r.ok || (/error|invalid/i.test(b) && !/queued|sent/i.test(b))) console.error('powiadomienie WhatsApp:', r.status, b.replace(/apikey=\w+/gi, 'apikey=…'));
+    } catch (e) { console.error('powiadomienie WhatsApp:', e); }
+  }));
+}
 async function notify(sql: Sql, env: Env, w: O, g: O, n: O) {
-  const key = env('RESEND_API_KEY'), to = adresy(w.powiadom).filter(mailOk);
-  if (!key || !to.length) return;
+  const key = env('RESEND_API_KEY'), to = adresy(w.powiadom).filter(mailOk), wa = waList(w);
+  if ((!key || !to.length) && !wa.length) return;
   try {
     const [st] = await sql`select coalesce(sum(osoby) filter (where odp = 'tak'), 0)::int as tak from qimpreza.goscie where wydarzenie = ${w.id}`;
     const m = mailOf(w, g, n, st.tak);
+    const waP = wa.length ? sendWa(env, wa, m) : Promise.resolve();
+    if (!key || !to.length) { await waP; return; }
     const r = await fetch(env('QIMPREZA_MAIL_URL') || 'https://api.resend.com/emails', {
       method: 'POST', signal: AbortSignal.timeout(5000),
       headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
       body: JSON.stringify({ from: env('QIMPREZA_NADAWCA') || 'Q Impreza <onboarding@resend.dev>', to, subject: m.subject, text: m.text }),
     });
     if (!r.ok) console.error('powiadomienie e-mail:', r.status, (await r.text()).slice(0, 200));
+    await waP;
   } catch (e) { console.error('powiadomienie e-mail:', e); }
 }
 
@@ -291,7 +310,7 @@ async function panel(sql: Sql, w: O, owner: boolean, env: Env = () => undefined)
   const ev = pub(w);
   return {
     ok: 1, owner, ev: { ...ev, id: Number(w.id), ma_pin: !!w.pin_hash, usun_po: w.usun_po || '', sala: sala(w),
-      termin_odp_l: w.odp_l || '', termin_pytan_l: w.pyt_l || '', powiadom: w.powiadom || '', mail: !!env('RESEND_API_KEY') },
+      termin_odp_l: w.odp_l || '', termin_pytan_l: w.pyt_l || '', powiadom: w.powiadom || '', mail: !!env('RESEND_API_KEY'), whatsapp: waList(w).map((x) => ({ tel: x.tel })) },
     goscie: gs.map((g: O) => ({ id: Number(g.id), imie: g.imie, kod: g.kod, odp: g.odp || '', osoby: g.osoby, uwaga: g.uwaga, jedzenie: g.jedzenie || '', odp_czas: iso(g.odp_czas), zadania: g.zadania })),
     zadania: zs.map((z: O) => ({ id: Number(z.id), nazwa: z.nazwa, opis: z.opis, kategoria: z.kategoria, limit: z.limit_osob, gospodarz: z.gospodarz, kto: z.kto })),
     pytania: qs.map((q: O) => ({ id: Number(q.id), autor: Number(q.autor), autor_imie: q.autor_imie, typ: q.typ, tresc: q.tresc, warianty: q.warianty, poprawna: q.poprawna,
@@ -387,6 +406,21 @@ async function hostOp(sql: Sql, d: O, ip: string, env: Env): Promise<O> {
     if (pow.length > 3) return { ok: 0, error: 'Powiadomienia: najwyżej 3 adresy e-mail.' };
     if (pow.some((a) => !mailOk(a))) return { ok: 0, error: 'Sprawdź adres e-mail do powiadomień.' };
     const jpyt = !!e.jedzenie_pyt, powS = pow.join(', ');
+    // WhatsApp: [{ tel, klucz }]; puste pole klucza przy znanym numerze zostawia zapisany klucz
+    let waJ: string | null = null;
+    if (e.whatsapp !== undefined) {
+      const stare = w ? waList(w) : [], nowe: O[] = [];
+      for (const x of (Array.isArray(e.whatsapp) ? e.whatsapp : []).slice(0, 5)) {
+        const tel = normTel(x && x.tel); if (!tel) continue;
+        if (!telOk(tel)) return { ok: 0, error: 'WhatsApp: numer z kierunkowym kraju, np. +48 600 100 200.' };
+        const kl = String(x.klucz ?? '').trim(), dawny = stare.find((y) => y.tel === tel);
+        if (kl && !/^[A-Za-z0-9]{3,40}$/.test(kl)) return { ok: 0, error: 'WhatsApp: klucz CallMeBot to same cyfry i litery.' };
+        if (!kl && !dawny) return { ok: 0, error: 'WhatsApp: podaj klucz CallMeBot dla numeru ' + tel + '.' };
+        if (!nowe.some((y) => y.tel === tel)) nowe.push({ tel, klucz: kl || dawny!.klucz });
+      }
+      if (nowe.length > 3) return { ok: 0, error: 'WhatsApp: najwyżej 3 numery.' };
+      waJ = JSON.stringify(nowe);
+    }
     const f = { nazwa, strefa, miejsce: clean(e.miejsce, 200), opis: text(e.opis, 2000), program: text(e.program, 2000), dress: clean(e.dress, 200), motyw };
     if (!w) {
       let kod = '';
@@ -395,14 +429,14 @@ async function hostOp(sql: Sql, d: O, ip: string, env: Env): Promise<O> {
         values (${kod}, ${f.nazwa}, ${strefa}, ${termin}::timestamp at time zone ${strefa}, ${koniec}::timestamp at time zone ${strefa}, ${f.miejsce}, ${f.opis}, ${f.program}, ${f.dress}, ${f.motyw},
           ${todp}::timestamp at time zone ${strefa}, ${tpyt}::timestamp at time zone ${strefa}, ${pinH ?? null},
           coalesce(${usun}::date, (${termin}::timestamp)::date + ${DEF_DNI}::int)) returning id`;
-      await sql`update qimpreza.wydarzenia set jedzenie_pyt = ${jpyt}, jedzenie_podp = ${podp}, powiadom = ${powS} where id = ${r.id}`;
+      await sql`update qimpreza.wydarzenia set jedzenie_pyt = ${jpyt}, jedzenie_podp = ${podp}, powiadom = ${powS}, whatsapp = coalesce(${waJ}::text::jsonb, whatsapp) where id = ${r.id}`;
       await log(sql, M, kto, 'nowe wydarzenie', kod);
       w = await evById(sql, Number(r.id));
     } else {
       await sql`update qimpreza.wydarzenia set nazwa = ${f.nazwa}, strefa = ${strefa}, termin = ${termin}::timestamp at time zone ${strefa},
           koniec = ${koniec}::timestamp at time zone ${strefa}, miejsce = ${f.miejsce}, opis = ${f.opis}, program = ${f.program}, dress_code = ${f.dress}, motyw = ${f.motyw},
           termin_odp = ${todp}::timestamp at time zone ${strefa}, termin_pytan = ${tpyt}::timestamp at time zone ${strefa},
-          pin_hash = coalesce(${pinH ?? null}, pin_hash), jedzenie_pyt = ${jpyt}, jedzenie_podp = ${podp}, powiadom = ${powS}, usun_po = coalesce(${usun}::date, (${termin}::timestamp)::date + ${DEF_DNI}::int), zmiana = now()
+          pin_hash = coalesce(${pinH ?? null}, pin_hash), jedzenie_pyt = ${jpyt}, jedzenie_podp = ${podp}, powiadom = ${powS}, whatsapp = coalesce(${waJ}::text::jsonb, whatsapp), usun_po = coalesce(${usun}::date, (${termin}::timestamp)::date + ${DEF_DNI}::int), zmiana = now()
         where id = ${w.id}`;
       if (pinH) await log(sql, M, kto, 'zmiana PIN-u gospodarza', w.kod);
       w = await evById(sql, Number(w.id));

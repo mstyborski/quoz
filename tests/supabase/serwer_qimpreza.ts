@@ -1,6 +1,6 @@
 // Lokalny serwer testowy Q Imprezy na Postgresie: ten sam kod co Edge Function (supabase/functions/qimpreza/app.ts),
 // strony z repozytorium z adresem serwera podmienionym na /exec. /__reset czyści schemat qimpreza i ustawia PIN właściciela 1213
-// (wyłącznie dane testowe). /__cleanup wymusza usunięcie wydarzeń po dacie usunięcia. Powiadomienia e-mail trafiają
+// (wyłącznie dane testowe). /__cleanup wymusza usunięcie wydarzeń po dacie usunięcia. Powiadomienia e-mail i WhatsApp trafiają
 // zamiast do Resend na /__mail (klucz testowy); GET /__maile oddaje i czyści zebrane wiadomości, ?klucz=0 wyłącza klucz.
 // Użycie: bash tests/supabase/uruchom.sh qimpreza
 import postgres from 'npm:postgres@3.4.5';
@@ -22,7 +22,7 @@ await reset();
 
 let klucz = true;
 const maile: unknown[] = [];
-const ENV: Record<string, string> = { RESEND_API_KEY: 'test-bez-wysylki', QIMPREZA_MAIL_URL: `http://localhost:${PORT}/__mail` };
+const ENV: Record<string, string> = { RESEND_API_KEY: 'test-bez-wysylki', QIMPREZA_MAIL_URL: `http://localhost:${PORT}/__mail`, QIMPREZA_WA_URL: `http://localhost:${PORT}/__wa` };
 const env = (k: string) => (k === 'RESEND_API_KEY' && !klucz ? undefined : ENV[k]);
 
 const CT: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ics': 'text/calendar',
@@ -34,6 +34,10 @@ Deno.serve({ port: PORT, onListen: () => console.log(`Q Impreza na Postgresie: h
     return await handle(r, sql, env);
   }
   if (u.pathname === '/__reset') { klucz = true; maile.length = 0; return Response.json(await reset()); }
+  if (u.pathname === '/__wa') {   // jak CallMeBot: GET z phone, text, apikey
+    maile.push({ wa: 1, phone: u.searchParams.get('phone'), text: u.searchParams.get('text'), apikey: u.searchParams.get('apikey') });
+    return new Response('Message queued. You will receive it in a few seconds.');
+  }
   if (u.pathname === '/__mail') {
     if (req.headers.get('authorization') !== 'Bearer ' + ENV.RESEND_API_KEY) return new Response('{}', { status: 401 });
     maile.push(await req.json()); return Response.json({ id: 'test' });

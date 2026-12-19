@@ -185,7 +185,8 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   usuwa kaskadowo. Eksport pytań to wiersze karty Pytania Quizu (A–P); test sprawdza je funkcją `normQ` serwera Quizu.
   Powiadomienie gospodarza o odpowiedzi gościa: `POST https://api.resend.com/emails` z sekretem `RESEND_API_KEY` (bez klucza
   albo adresu w `wydarzenia.powiadom` nic nie wychodzi; limit 5 s, błąd tylko w dzienniku funkcji). Wiadomość zawiera imię gościa,
-  odpowiedź, liczbę osób, jedzenie i uwagę, więc Resend jest podmiotem przetwarzającym.
+  odpowiedź, liczbę osób, jedzenie i uwagę, więc Resend jest podmiotem przetwarzającym. Ten sam tekst idzie GET-em do
+  `api.callmebot.com/whatsapp.php` na numery z `wydarzenia.whatsapp` (klucz CallMeBot zapisany przy wydarzeniu, nie wraca do przeglądarki).
 
 ## 5. Model bezpieczeństwa
 
