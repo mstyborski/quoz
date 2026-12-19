@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nowy PIN właściciela QUOZ</title>
+<style>
+:root{--bg:#0F2A43;--card:#17395A;--text:#F4F1EA;--muted:#C9D6E2;--accent:#F09A5E;--btn:#E8742B;--border:#4A6A8A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 Inter,Arial,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:24px;margin:8px 0 4px}h2{font-size:18px;margin:0 0 8px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-top:16px}
+.note{color:var(--muted);font-size:15px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input{width:100%;font:inherit;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;background:var(--btn);color:#0F2A43;cursor:pointer;margin-top:12px}
+pre{white-space:pre-wrap;word-break:break-all;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:13px}
+a{color:var(--accent)}.err{color:#FF9A8A;font-weight:600}
+ol{padding-left:20px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Nowy PIN właściciela QUOZ</h1>
+<p class="note">PIN właściciela otwiera panele Q Matury, Q Koła i Q Imprezy. Ta strona liczy jego skrót w przeglądarce (PBKDF2, ten sam zapis co serwer). Sam PIN nigdzie nie jest wysyłany ani zapisywany; do bazy trafia tylko skrót.</p>
+<div class="card">
+<h2>1. Wpisz nowy PIN</h2>
+<label for="p1">Nowy PIN (8–20 cyfr)</label><input id="p1" type="password" inputmode="numeric" autocomplete="new-password">
+<label for="p2">Powtórz PIN</label><input id="p2" type="password" inputmode="numeric" autocomplete="new-password">
+<button id="go">Przygotuj polecenie</button>
+<p id="msg" class="err" role="alert"></p>
+</div>
+<div class="card" id="out" hidden>
+<h2>2. Wklej polecenie w Supabase</h2>
+<ol>
+<li>Otwórz <a href="https://supabase.com/dashboard/project/gdpleiaywthxlvdpnhml/sql/new" target="_blank" rel="noopener">SQL Editor projektu quoz</a> (logowanie do Supabase).</li>
+<li>Skopiuj polecenie poniżej, wklej je i naciśnij „Run”.</li>
+<li>Na dole pojawi się lista wydarzeń Q Imprezy z kodami. Potem wejdź do panelu nowym PIN-em.</li>
+</ol>
+<pre id="sql"></pre>
+<button id="cp">Kopiuj polecenie</button>
+<p class="note">Polecenie ustawia skrót nowego PIN-u, zdejmuje blokadę po błędnych próbach i wypisuje kody wydarzeń. Dawny PIN przestaje działać.</p>
+</div>
+</div>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  function b64(a) { return btoa(String.fromCharCode.apply(null, new Uint8Array(a))); }
+  // ten sam zapis co hashPin w supabase/functions/_shared/wspolne.ts: iteracje$sól$skrót (base64)
+  function hash(pin) {
+    var salt = crypto.getRandomValues(new Uint8Array(16)), it = 60000;
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']).then(function (k) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: it }, k, 256);
+    }).then(function (bits) { return it + '$' + b64(salt) + '$' + b64(bits); });
+  }
+  $('go').onclick = function () {
+    var p = $('p1').value.trim();
+    $('msg').textContent = '';
+    if (!/^\d{8,20}$/.test(p)) { $('msg').textContent = 'PIN musi mieć od 8 do 20 cyfr.'; return; }
+    if (p !== $('p2').value.trim()) { $('msg').textContent = 'Oba wpisy muszą być takie same.'; return; }
+    if (!window.crypto || !crypto.subtle) { $('msg').textContent = 'Ta przeglądarka nie liczy skrótów. Otwórz stronę w aktualnym Chrome, Safari albo Firefoksie.'; return; }
+    hash(p).then(function (h) {
+      $('sql').textContent =
+        "insert into wspolne.prowadzacy (login, rola, imie, pin_hash) values ('', 'owner', 'właściciel', '" + h + "')\n" +
+        "  on conflict (login) do update set pin_hash = excluded.pin_hash;\n" +
+        "delete from wspolne.limity where klucz like 'qi_pin%' or klucz like 'qm_pin%' or klucz like 'qk_pin%';\n" +
+        "select kod as \"kod wydarzenia\", nazwa, termin from qimpreza.wydarzenia order by utworzono;";
+      $('out').hidden = false; $('p1').value = ''; $('p2').value = '';
+      $('out').scrollIntoView({ behavior: 'smooth' });
+    });
+  };
+  $('cp').onclick = function () {
+    var t = $('sql').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $('cp').textContent = 'Skopiowano'; }, function () {
+      var r = document.createRange(); r.selectNodeContents($('sql')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); $('cp').textContent = 'Zaznaczono – skopiuj';
+    });
+  };
+})();
+</script>
+</body>
+</html>
