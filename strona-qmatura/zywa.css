@@ -57,8 +57,16 @@ html:not(.tryb-roboczy) .robocza,html:not(.tryb-roboczy) .tylko-robocza{display:
 
 /* nagłówek: scena na całą szerokość, nad nią fragmenty aplikacji */
 .hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 520px at 78% 30%,#0f6fae 0%,#0a4f84 38%,var(--granat) 75%) var(--granat);padding:120px 0 72px}
-/* miejsce na zdjęcie: wystarczy ustawić --foto, np. style="--foto:url(obrazy/hero.webp)" przy .hero */
-.hero.z-foto{background:var(--granat) var(--foto) center/cover no-repeat}
+/* zdjęcie w nagłówku (prośba właściciela z 2026-12-19): obraz wygenerowany, osoba fikcyjna; na telefonie kadr pionowy */
+.hero.z-foto{background:var(--granat) url(obrazy/hero.webp?v=1) 70% center/cover no-repeat}
+@media (max-width:900px){
+  .hero.z-foto{background:radial-gradient(700px 420px at 70% 75%,#0f6fae 0%,#0a4f84 38%,var(--granat) 75%) var(--granat)}
+  .hero.z-foto::before{display:none}
+  .hero.z-foto .scena{margin:0 -20px}
+  .hero.z-foto .scena::before{content:"";position:absolute;inset:-24px 0;background:url(obrazy/hero-telefon.webp?v=1) 60% center/cover no-repeat;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent)}
+  .hero.z-foto .f1{left:20px}.hero.z-foto .f2{right:20px}.hero.z-foto .f3{left:20px}
+}
 .hero.z-foto::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,37,63,.86) 0%,rgba(4,37,63,.55) 45%,rgba(4,37,63,.1) 75%)}
 .hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .hero h1{font-size:clamp(2.8rem,6.6vw,5.4rem);margin:14px 0 22px}
@@ -191,3 +199,24 @@ footer{background:var(--granat);color:#9fc4de;border-top:1px solid rgba(255,255,
 footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-right:auto}
 footer a{color:#e3eff8}
+
+/* klipy z telefonem i tabletem: osobna sekcja w kolorze tła nagrań, klip wtopiony w stronę (prośba właściciela z 2026-12-19) */
+.klipy{background:#04253f;color:#fff;text-align:center}
+.sek.klipy .wst{color:#bfdcf0}
+.suwak{margin:0 auto;width:min(440px,100%)}
+.pokaz-tor{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:4px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+.pokaz-tor::-webkit-scrollbar{display:none}
+.pokaz-slajd{flex:0 0 100%;scroll-snap-align:center}
+.pokaz-slajd video{display:block;width:100%;height:auto;aspect-ratio:4/5;background:#04253f}
+.pokaz-ster{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.pokaz-ster>button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:grid;place-items:center}
+.pokaz-ster svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.kropki{display:flex;gap:4px}
+.kropki button{width:28px;height:44px;border:0;background:none;cursor:pointer;padding:0;position:relative}
+.kropki button::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:5px;background:rgba(255,255,255,.3);transition:width .25s,margin .25s,background .25s}
+.kropki button[aria-current]::after{width:24px;margin-left:-12px;background:#fff}
+@media (min-width:861px){.suwak{width:min(1040px,100%)}.pokaz-slajd video{aspect-ratio:16/9}
+  .pokaz-tor{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}}
+@media (max-width:860px){.suwak{width:calc(100% + 40px);margin-left:-20px;margin-right:-20px}}

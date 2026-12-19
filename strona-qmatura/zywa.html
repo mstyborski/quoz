@@ -30,8 +30,8 @@
 </header>
 
 <main>
-<!-- Zdjęcie: dodać class="hero z-foto" i style="--foto:url(obrazy/hero.webp)"; wtedy klip się chowa, a fragmenty aplikacji unoszą się nad zdjęciem. -->
-<section class="hero">
+<!-- Zdjęcie wygenerowane (Canva AI, osoba fikcyjna); klipy z telefonem i tabletem są w sekcji #klipy. -->
+<section class="hero z-foto">
   <div class="w">
     <div>
       <div class="etyk">Matura z matematyki 2027 · poziom podstawowy i rozszerzony</div>
@@ -45,7 +45,6 @@
       </div>
     </div>
     <div class="scena" aria-hidden="true">
-      <video muted loop playsinline preload="metadata" poster="animacje/klip-telefon.jpg?v=2"><source src="animacje/klip-telefon.mp4?v=2" type="video/mp4"></video>
       <div class="frag prog f1">
         <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#e6f1f8" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="#f2b632" stroke-width="7" stroke-linecap="round" stroke-dasharray="111 164" transform="rotate(-90 32 32)"/></svg>
         <div><small>Prognoza PP</small><b>68%</b>zakres 61–74%</div>
@@ -53,6 +52,24 @@
       <div class="frag dymek prawy f2"><small>Powtórka</small>Zadanie 12 wraca jutro z&nbsp;innymi liczbami.<span class="btn-w">Rozwiąż bliźniaka</span></div>
       <div class="frag dymek f3"><small>Podpowiedź 1 z 2</small>Zauważmy, że wierzchołek paraboli leży w&nbsp;przedziale <span class="m">⟨<b>0</b>; <b>5</b>⟩</span>.</div>
     </div>
+  </div>
+</section>
+
+<section class="sek klipy" id="klipy">
+  <div class="w">
+    <h2>Telefon i tablet</h2>
+    <p class="wst">Ta sama nauka na każdym ekranie: prognoza wyniku, animacje i rozwiązanie zapisane krok po kroku.</p>
+  <figure class="suwak" data-pokaz aria-roledescription="karuzela" aria-label="Q Matura w ruchu">
+    <div class="pokaz-tor" tabindex="0">
+      <div class="pokaz-slajd" role="group" aria-roledescription="slajd" aria-label="1 z 2: telefon"><video data-klip="telefon" muted playsinline preload="metadata" poster="animacje/klip-telefon.jpg?v=2" width="720" height="900" aria-label="Klip: telefon zbliża się, a na ekranie rośnie prognoza wyniku, porusza się wykres funkcji kwadratowej i na kartce w kratkę powstaje rozwiązanie. Na końcu hasło: Myśl. Nazywaj. Licz."><source src="animacje/klip-telefon.mp4?v=2" type="video/mp4"></video></div>
+      <div class="pokaz-slajd" role="group" aria-roledescription="slajd" aria-label="2 z 2: tablet"><video data-klip="tablet" muted playsinline preload="none" poster="animacje/klip-tablet.jpg?v=2" width="720" height="900" aria-label="Klip: tablet nadlatuje z drugiej strony i pokazuje to samo: prognozę wyniku, animację i rozwiązanie pisane na kartce. Na końcu hasło: Myśl. Nazywaj. Licz."><source src="animacje/klip-tablet.mp4?v=2" type="video/mp4"></video></div>
+    </div>
+    <div class="pokaz-ster">
+      <button type="button" data-pk="-1" aria-label="Poprzedni klip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="kropki"><button type="button" data-pkn="0" aria-label="Klip 1: telefon" aria-current="true"></button><button type="button" data-pkn="1" aria-label="Klip 2: tablet"></button></span>
+      <button type="button" data-pk="1" aria-label="Następny klip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </figure>
   </div>
 </section>
 
