@@ -33,7 +33,9 @@ h2{font-size:20px;margin:0 0 10px}
 .btn.danger{background:transparent;color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .hero{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.hero img{width:76px;height:76px;object-fit:contain;border-radius:14px;background:#fff;padding:6px;flex:none}
+.hero img{width:76px;height:76px;object-fit:contain;border-radius:14px;padding:6px;flex:none}
+.hero.wide{display:block}.hero.wide img{display:block;width:auto;height:auto;max-width:min(100%,420px);max-height:120px;margin:0 auto 16px;padding:0}.hero.wide .eyebrow,.hero.wide h1{text-align:center}
+img.plate-w{background:#fff}img.plate-d{background:#111}.hero.wide img.plate-w,.hero.wide img.plate-d,.sala .slogo.plate-w,.sala .slogo.plate-d{padding:10px 14px;border-radius:12px}
 .hero svg{width:56px;height:56px;flex:none}
 .greet{font-size:20px;font-weight:600;margin:14px 0 0}
 .facts{display:grid;gap:12px}
@@ -100,7 +102,7 @@ textarea.in{resize:vertical;min-height:84px}
 .qcard .qa b{color:var(--ok)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 16px}
 .danger-zone{border:2px solid var(--bad);border-radius:14px;padding:14px;margin-top:22px}
-.logoprev{width:96px;height:96px;object-fit:contain;background:#fff;border-radius:12px;padding:6px}
+.logoprev{max-width:220px;max-height:110px;object-fit:contain;border-radius:12px;padding:6px}
 .evlist .grow{cursor:pointer}
 .ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:5vh 12px;overflow:auto}
 /* Ekran sali */
@@ -176,7 +178,24 @@ function ics(ev) {
   document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 var QMARK = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0F2A43"/><circle cx="31" cy="30" r="17" fill="none" stroke="#F4F1EA" stroke-width="8"/><path d="M31 19.5 L33.4 27.6 L41.5 30 L33.4 32.4 L31 40.5 L28.6 32.4 L20.5 30 L28.6 27.6 Z" fill="#E8742B"/><path d="M38 38 L50 50" stroke="#E8742B" stroke-width="9" stroke-linecap="round"/></svg>';
-function logoTag(ev, cls) { return ev.logo ? '<img class="' + (cls || '') + '" src="' + esc(API + '?action=logo&w=' + ev.kod + '&v=' + ev.logo) + '" alt="Logo: ' + esc(ev.nazwa) + '">' : QMARK; }
+function logoTag(ev, cls) { return ev.logo ? '<img class="' + (cls || '') + '" crossorigin="anonymous" onload="logoPlate(this)" src="' + esc(API + '?action=logo&w=' + ev.kod + '&v=' + ev.logo) + '" alt="Logo: ' + esc(ev.nazwa) + '">' : QMARK; }
+// Logo z przezroczystym tłem: gdy jasność logo jest zbliżona do tła strony, pod logo pojawia się kontrastowa plakietka
+// (białe logo na jasnej skórce dostaje ciemną, ciemne logo na ciemnej skórce – białą). Szerokie logo w zaproszeniu stoi nad nazwą.
+function lum(r, g, b) { return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; }
+function logoPlate(img) {
+  var hero = img.parentNode && img.parentNode.classList && img.parentNode.classList.contains('hero') ? img.parentNode : null;
+  if (hero && img.naturalWidth > img.naturalHeight * 1.3) hero.classList.add('wide');
+  try {
+    var c = document.createElement('canvas'), W = 48, H = Math.max(1, Math.round(48 * img.naturalHeight / Math.max(1, img.naturalWidth)));
+    c.width = W; c.height = H; var x = c.getContext('2d'); x.drawImage(img, 0, 0, W, H);
+    var d = x.getImageData(0, 0, W, H).data, s = 0, n = 0, tr = 0;
+    for (var i = 0; i < d.length; i += 4) { if (d[i + 3] > 128) { s += lum(d[i], d[i + 1], d[i + 2]); n++; } else tr++; }
+    if (!n || tr < d.length / 4 * 0.05) return;   // logo bez przezroczystości ma własne tło
+    var bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(), m = /^#?([0-9a-f]{6})$/i.exec(bg);
+    var lb = m ? lum(parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4, 6), 16)) : 0.1, ll = s / n;
+    if (Math.abs(ll - lb) < 0.4) img.classList.add(ll > 0.5 ? 'plate-d' : 'plate-w');
+  } catch (e) { img.classList.add('plate-w'); }
+}
 
 /* =================== GOŚĆ =================== */
 var G = { w: '', g: '', d: null, ev: null, form: null, draft: null };

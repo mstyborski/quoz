@@ -41,7 +41,7 @@ Nowe wydarzenie zakłada właściciel QUOZ swoim PIN-em (ten sam co w Q Maturze 
 
 **Plik do Quizu**: „Pobierz plik do Quizu” zapisuje pytania **zatwierdzone** w kolumnach karty Pytania Quizu (A–P), w kolejności z panelu. Kategoria to nazwa wydarzenia, runda trafia do kolumny „Podkategoria” („Runda 1”, „Runda 2”), a autor („Pytanie od: Ania K.”) i ciekawostka do „Wyjaśnienia po odpowiedzi”, które Quiz pokazuje po odsłonięciu odpowiedzi. W Quizie: Panel → Pytania → „Wczytaj z pliku”, a w ustawieniach „Podkategorie do gry: Runda 1”. Zdjęcia do pytań gospodarz dodaje w Quizie ręcznie.
 
-**Wydarzenie**: nazwa, początek i koniec, miejsce, dress code, słowo od gospodarza, program, termin odpowiedzi, termin pytań, motyw (skórka QUOZ), strefa czasowa, data usunięcia danych, PIN gospodarza, „Pytaj gości, co przyniosą do jedzenia” z listą podpowiedzi (każda w osobnym wierszu, do 30), adresy do powiadomień (do trzech), logo (SVG, PNG, JPEG, WebP do 200 KB; SVG bez skryptów).
+**Wydarzenie**: nazwa, początek i koniec, miejsce, dress code, słowo od gospodarza, program, termin odpowiedzi, termin pytań, motyw (skórka QUOZ), strefa czasowa, data usunięcia danych, PIN gospodarza, „Pytaj gości, co przyniosą do jedzenia” z listą podpowiedzi (każda w osobnym wierszu, do 30), adresy do powiadomień (do trzech), logo (SVG, PNG, JPEG, WebP do 200 KB; SVG bez skryptów). Szerokie logo stoi w zaproszeniu nad nazwą, wąskie obok niej. Logo z przezroczystym tłem dostaje kontrastową plakietkę tylko wtedy, gdy jego jasność jest zbliżona do tła skórki (np. białe logo na jasnej skórce).
 
 **Sala i ogłoszenie**: tryb ekranu sali, moment odliczania, życzenia po zerze, ogłoszenie dla gości oraz skróty do paneli Quizu, Głosowań, Q Impo i Q Pytań.
 
