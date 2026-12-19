@@ -19,7 +19,7 @@ Nowe wydarzenie zakłada właściciel QUOZ swoim PIN-em (ten sam co w Q Maturze 
 
 ## Gość
 
-**Zaproszenie**: logo (jeśli jest), nazwa, dzień i godzina w strefie wydarzenia, miejsce z odnośnikiem do mapy, dress code, słowo od gospodarza, program i przycisk „Dodaj do kalendarza” (plik `.ics`). Ogłoszenie gospodarza wyświetla się na górze strony.
+**Zaproszenie**: logo (jeśli jest), nazwa, powitanie („Witajcie”, gdy w imieniu jest „i”, „oraz”, „&” albo „+”), słowo od gospodarza, a pod nim karta z: dzień i godzina w strefie wydarzenia, miejsce z odnośnikiem do mapy, dress code, program i przycisk „Dodaj do kalendarza” (plik `.ics`). Ogłoszenie gospodarza wyświetla się na górze strony.
 
 **Odpowiedź**: „Będę”, „Nie będę” albo „Może”, liczba osób 1–5 i krótka uwaga (do 200 znaków, np. „wegetariańskie”). Uwagę widzi tylko gospodarz. Odpowiedź można zmieniać do terminu odpowiedzi; puste pole terminu oznacza początek spotkania. Odpowiedź „Nie będę” wypisuje gościa z zadań.
 

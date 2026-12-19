@@ -95,6 +95,9 @@ textarea.in{resize:vertical;min-height:84px}
 .chip{display:inline-flex;align-items:center;gap:4px;background:var(--card);border-radius:999px;padding:4px 10px;font-size:14px;margin:4px 4px 0 0}
 .chip button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px;padding:0 0 0 2px}
 .brak{color:var(--mid);font-weight:700}
+.lead{font-size:19px;line-height:1.55;margin:6px 2px 18px}
+html[data-qskin=gatsby] .greet{text-align:center}
+html[data-qskin=gatsby] .lead{text-align:center;font-size:20px;color:var(--text);padding:0 6px}
 .pjs{display:flex;flex-wrap:wrap;gap:6px}
 .pj{background:transparent;border:1px solid var(--accent);color:var(--text);border-radius:999px;padding:6px 12px;min-height:40px;font-size:15px;cursor:pointer}
 .pj.done{border-style:dashed;border-color:var(--border);color:var(--muted);cursor:default;min-height:0;padding:4px 10px;font-size:14px}
@@ -233,13 +236,13 @@ function guestDraw() {
   var d = G.d, ev = d.ev, me = d.me, h = '';
   if (ev.ogloszenie) h += '<div class="banner" role="status">📣 ' + esc(ev.ogloszenie) + '</div>';
   h += '<div class="hero" style="margin-top:14px">' + logoTag(ev) + '<div><p class="eyebrow">Zaproszenie</p><h1>' + esc(ev.nazwa) + '</h1></div></div>';
-  if (me) h += '<p class="greet">Witaj, ' + esc(me.imie) + '!</p>';
+  if (me) h += '<p class="greet">' + (/\s(i|oraz)\s|&|\+/i.test(me.imie) ? 'Witajcie' : 'Witaj') + ', ' + esc(me.imie) + '!</p>';
   if (d.warn) h += '<div class="card note">Ten link nie otwiera już osobistego zaproszenia. Poproś gospodarza o nowy link, żeby odpowiedzieć.</div>';
+  if (ev.opis) h += '<div class="lead pre">' + esc(ev.opis) + '</div>';   // najpierw słowo od gospodarza, potem kiedy i gdzie
   h += '<div class="card facts">';
   if (ev.termin) h += '<div class="fact"><span class="ic">📅</span><div>' + esc(fmtLong(ev.termin, ev.strefa)) + (ev.koniec ? '<small>do ' + esc(fmtShort(ev.koniec, ev.strefa)) + '</small>' : '') + '</div></div>';
   if (ev.miejsce) h += '<div class="fact"><span class="ic">📍</span><div>' + esc(ev.miejsce) + '<small><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.miejsce) + '" target="_blank" rel="noopener">Pokaż na mapie</a></small></div></div>';
   if (ev.dress) h += '<div class="fact"><span class="ic">👔</span><div><small>Dress code</small>' + esc(ev.dress) + '</div></div>';
-  if (ev.opis) h += '<div class="fact"><span class="ic">✉️</span><div class="pre">' + esc(ev.opis) + '</div></div>';
   if (ev.program) h += '<div class="fact"><span class="ic">🕗</span><div><small>Program</small><div class="pre">' + esc(ev.program) + '</div></div></div>';
   if (ev.termin) h += '<div class="row" style="margin-top:4px"><button class="btn ghost sm" id="bics">📆 Dodaj do kalendarza</button></div>';
   h += '</div>';
