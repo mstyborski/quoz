@@ -33,6 +33,7 @@ Zestawienie wszystkich liczb, które pokazują panele. Szczegóły i przykłady 
 | potwierdzone osoby | suma liczby osób w odpowiedziach „Będę” |
 | obsada zadania | zapisani / limit (limit 0 = bez limitu) |
 | pytania gości | goście z pytaniem / wszyscy goście |
+| ciekawostki „Kto to?” | wpisy gości „Będę”/„Może”; do eksportu rundy co najmniej 4 różne imiona |
 
 ## Q Test
 

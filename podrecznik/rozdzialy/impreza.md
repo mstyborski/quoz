@@ -25,6 +25,8 @@ Nowe wydarzenie zakłada właściciel QUOZ swoim PIN-em (ten sam co w Q Maturze 
 
 **Co przyniesiesz do jedzenia**: gdy gospodarz włączy to w zakładce Wydarzenie, przy odpowiedzi „Będę” albo „Może” pojawia się pole (do 120 znaków). Pod nim są podpowiedzi gospodarza (dotknięcie wpisuje podpowiedź do pola, a przy wpisanym już tekście dopisuje ją po przecinku) i lista „Już zgłoszone przez gości”: same potrawy, bez imion, z liczbą zgłoszeń (np. „sernik ×2”; wielkość liter się nie liczy, własne zgłoszenie gościa nie wchodzi do listy). Przy „Nie będę” pole znika, a zapisana potrawa się kasuje.
 
+**Kto to? Ciekawostka o Tobie** (od 2026-12-20): gdy gospodarz włączy zabawę w zakładce Wydarzenie, gość z odpowiedzią „Będę” albo „Może” wpisuje jedno prawdziwe zdanie o sobie, którego większość gości nie wie (do 200 znaków). Karta wyjaśnia zabawę, podaje cztery przykłady i przypomina, by nie wpisywać niczego, o czym nie chce się opowiadać przy wszystkich. Przy liczbie osób 2 i więcej są dwa zestawy pól: imię osoby i jej ciekawostka (druga nieobowiązkowa); pojedynczy gość podaje tylko zdanie, a imieniem jest imię z zaproszenia. Wpis można zmieniać do terminu pytań. Inni goście nie widzą ciekawostek przed zabawą.
+
 **Kto co przynosi**: lista zadań z wolnymi miejscami, „Biorę” i „Rezygnuję”. Pozycje „zapewnia gospodarz” są widoczne bez przycisku. Gość widzi tylko liczby zapisanych, bez imion. Zapisy trwają do początku spotkania.
 
 **Pytanie do Quizu**: jedno na gościa, typu A–D, Prawda/Fałsz albo liczba z tolerancją; treść do 200 znaków i nieobowiązkowa ciekawostka (jedno zdanie). Pole „Pokaż moje imię jako autora” jest domyślnie zaznaczone. Pod formularzem jest podgląd „Tak to zobaczą goście po odsłonięciu odpowiedzi”. Pytanie można poprawiać do terminu pytań albo do zatwierdzenia; poprawka po uwadze gospodarza wraca do stanu „nowe”. Gość widzi status i uwagę gospodarza.
@@ -41,7 +43,9 @@ Nowe wydarzenie zakłada właściciel QUOZ swoim PIN-em (ten sam co w Q Maturze 
 
 **Plik do Quizu**: „Pobierz plik do Quizu” zapisuje pytania **zatwierdzone** w kolumnach karty Pytania Quizu (A–P), w kolejności z panelu. Kategoria to nazwa wydarzenia, runda trafia do kolumny „Podkategoria” („Runda 1”, „Runda 2”), a autor („Pytanie od: Ania K.”) i ciekawostka do „Wyjaśnienia po odpowiedzi”, które Quiz pokazuje po odsłonięciu odpowiedzi. W Quizie: Panel → Pytania → „Wczytaj z pliku”, a w ustawieniach „Podkategorie do gry: Runda 1”. Zdjęcia do pytań gospodarz dodaje w Quizie ręcznie.
 
-**Wydarzenie**: nazwa, początek i koniec, miejsce, dress code, słowo od gospodarza, program, termin odpowiedzi, termin pytań, motyw (skórka QUOZ), strefa czasowa, data usunięcia danych, PIN gospodarza, „Pytaj gości, co przyniosą do jedzenia” z listą podpowiedzi (każda w osobnym wierszu, do 30), adresy do powiadomień (do trzech), logo (SVG, PNG, JPEG, WebP do 200 KB; SVG bez skryptów). Szerokie logo stoi w zaproszeniu nad nazwą, wąskie obok niej. Logo z przezroczystym tłem dostaje kontrastową plakietkę tylko wtedy, gdy jego jasność jest zbliżona do tła skórki (np. białe logo na jasnej skórce).
+**Kto to?**: pod listą pytań lista ciekawostek z imionami (w nawiasie wpis gościa, gdy ciekawostka dotyczy drugiej osoby z pary) i przycisk „Pobierz rundę „Kto to?” do Quizu” (XLSX albo CSV). Potrzeba ciekawostek od co najmniej 4 różnych osób. Każda ciekawostka staje się pytaniem A–D: treść „Kto to? …”, cztery imiona do wyboru (autor i trzy losowe osoby z listy), po odsłonięciu „Historię opowie: …”, podkategoria „Kto to?”. Kolejność pytań i imion losuje się przy każdym pobraniu. W Quizie: „Wczytaj z pliku”, w ustawieniach „Podkategorie do gry: Kto to?”. Ciekawostka trafia też do kolumny „Kto to?” w zestawieniu CSV gości.
+
+**Wydarzenie**: nazwa, początek i koniec, miejsce, dress code, słowo od gospodarza, program, termin odpowiedzi, termin pytań, motyw (skórka QUOZ), strefa czasowa, data usunięcia danych, PIN gospodarza, zabawa „Kto to?”, „Pytaj gości, co przyniosą do jedzenia” z listą podpowiedzi (każda w osobnym wierszu, do 30), adresy do powiadomień (do trzech), logo (SVG, PNG, JPEG, WebP do 200 KB; SVG bez skryptów). Szerokie logo stoi w zaproszeniu nad nazwą, wąskie obok niej. Logo z przezroczystym tłem dostaje kontrastową plakietkę tylko wtedy, gdy jego jasność jest zbliżona do tła skórki (np. białe logo na jasnej skórce).
 
 **Sala i ogłoszenie**: tryb ekranu sali, moment odliczania, życzenia po zerze, ogłoszenie dla gości oraz skróty do paneli Quizu, Głosowań, Q Impo i Q Pytań.
 
@@ -65,7 +69,7 @@ Skórka **Gatsby** (od 2026-12-18) powstała z myślą o przyjęciach: czerń i 
 
 ## Dane i ich usuwanie
 
-Zbieramy tylko imię z inicjałem albo pseudonim, odpowiedź, liczbę osób, krótką uwagę, to, co gość przyniesie do jedzenia (gdy gospodarz o to pyta), wybrane zadania i jedno pytanie. Bez nazwisk, telefonów i adresów gości. Jedyny adres e-mail to adres gospodarza do powiadomień; wiadomość z imieniem gościa i jego odpowiedzią przechodzi przez Resend (przetwarzający w imieniu właściciela). Całe wydarzenie (goście, zadania, przydziały, pytania, logo) serwer usuwa sam po dacie usunięcia, domyślnie 30 dni po terminie. Gospodarz może wcześniej usunąć gościa albo całe wydarzenie (trzeba przepisać kod wydarzenia). Eksport CSV, usunięcia gości i wydarzeń trafiają do dziennika dostępu.
+Zbieramy tylko imię z inicjałem albo pseudonim, odpowiedź, liczbę osób, krótką uwagę, to, co gość przyniesie do jedzenia (gdy gospodarz o to pyta), wybrane zadania, jedno pytanie i ciekawostkę do zabawy „Kto to?” (gdy gospodarz ją włączy; gość sam decyduje, co napisze). Bez nazwisk, telefonów i adresów gości. Jedyny adres e-mail to adres gospodarza do powiadomień; wiadomość z imieniem gościa i jego odpowiedzią przechodzi przez Resend (przetwarzający w imieniu właściciela). Całe wydarzenie (goście, zadania, przydziały, pytania, logo) serwer usuwa sam po dacie usunięcia, domyślnie 30 dni po terminie. Gospodarz może wcześniej usunąć gościa albo całe wydarzenie (trzeba przepisać kod wydarzenia). Eksport CSV, usunięcia gości i wydarzeń trafiają do dziennika dostępu.
 
 ## Liczby w panelu
 
@@ -76,3 +80,4 @@ Zbieramy tylko imię z inicjałem albo pseudonim, odpowiedź, liczbę osób, kr�
 | obsada zadania | zapisani / limit; brak = limit − zapisani, gdy limit > 0 |
 | pytania gości | goście z pytaniem / wszyscy goście |
 | już zgłoszone (u gościa) | potrawy innych gości z odpowiedzią „Będę” lub „Może”, zgrupowane bez względu na wielkość liter, z liczbą zgłoszeń |
+| ciekawostki „Kto to?” | wpisy gości z odpowiedzią „Będę” lub „Może”; osoby = różne imiona w tych wpisach (do eksportu co najmniej 4) |

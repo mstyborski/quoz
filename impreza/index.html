@@ -95,6 +95,7 @@ textarea.in{resize:vertical;min-height:84px}
 .chip{display:inline-flex;align-items:center;gap:4px;background:var(--card);border-radius:999px;padding:4px 10px;font-size:14px;margin:4px 4px 0 0}
 .chip button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px;padding:0 0 0 2px}
 .brak{color:var(--mid);font-weight:700}
+.kto-ex{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6;margin:8px 0}
 .lead{font-size:19px;line-height:1.55;margin:6px 2px 18px}
 html[data-qskin=gatsby] .greet{text-align:center}
 html[data-qskin=gatsby] .lead{text-align:center;font-size:20px;color:var(--text);padding:0 6px}
@@ -246,13 +247,13 @@ function guestDraw() {
   if (ev.program) h += '<div class="fact"><span class="ic">🕗</span><div><small>Program</small><div class="pre">' + esc(ev.program) + '</div></div></div>';
   if (ev.termin) h += '<div class="row" style="margin-top:4px"><button class="btn ghost sm" id="bics">📆 Dodaj do kalendarza</button></div>';
   h += '</div>';
-  if (me) h += answerHTML(d) + tasksHTML(d) + questionHTML(d) +
-    '<p class="note" style="margin-top:28px">Zapisujemy tylko imię, odpowiedź, liczbę osób, uwagę, ' + (ev.jedzenie && ev.jedzenie.pyt ? 'to, co przyniesiesz, ' : '') + 'wybrane zadania i pytanie. Po spotkaniu wszystkie dane znikają. ' +
+  if (me) h += answerHTML(d) + ktoHTML(d) + tasksHTML(d) + questionHTML(d) +
+    '<p class="note" style="margin-top:28px">Zapisujemy tylko imię, odpowiedź, liczbę osób, uwagę, ' + (ev.jedzenie && ev.jedzenie.pyt ? 'to, co przyniesiesz, ' : '') + (ev.kto ? 'ciekawostkę do „Kto to?”, ' : '') + 'wybrane zadania i pytanie. Po spotkaniu wszystkie dane znikają. ' +
     '<a href="#" id="bdel">Usuń moje dane teraz</a>.</p>';
   else if (!d.warn) h += '<p class="note" style="margin-top:20px">Odpowiedzieć można z osobistego linku od gospodarza.</p>';
   $('app').innerHTML = h;
   if ($('bics')) $('bics').onclick = function () { ics(ev); };
-  if (me) { answerWire(d); tasksWire(d); questionWire(d); }
+  if (me) { answerWire(d); ktoWire(d); tasksWire(d); questionWire(d); }
   if ($('bdel')) $('bdel').onclick = function (e) {
     e.preventDefault();
     QOkno.pytaj({ tytul: 'Usunąć Twoje dane?', tekst: 'Zniknie odpowiedź, zapisy na zadania i pytanie. Link przestanie działać.', ok: 'Usuń', grozne: true }).then(function (y) {
@@ -352,6 +353,36 @@ function qWire(f, name, redraw) {
   qPrev(f, name);
 }
 function qPayload(f) { qRead(f); return { typ: f.typ, tresc: f.tresc, warianty: f.warianty, poprawna: f.typ === 'liczba' ? String(f.poprawna).replace(',', '.') : f.poprawna, tolerancja: String(f.tolerancja || '').replace(',', '.'), ciekawostka: f.ciekawostka, pokaz_autora: f.pokaz_autora }; }
+// „Kto to?”: ciekawostka o sobie do zabawy w zgadywanie (para może wpisać dwie, każdą z imieniem)
+function ktoHTML(d) {
+  var me = d.me, ev = d.ev;
+  if (!ev.kto || (me.odp !== 'tak' && me.odp !== 'moze')) return '';
+  var can = d.mozna.pytanie, two = me.osoby >= 2, f = G.kto || (me.kto || []).map(function (k) { return { imie: k.imie, tekst: k.tekst }; });
+  while (f.length < (two ? 2 : 1)) f.push({ imie: '', tekst: '' });
+  if (!two) f = f.slice(0, 1);
+  G.kto = f;
+  var h = '<div class="card" id="ktocard"><h2>Kto to? Ciekawostka o ' + (two ? 'Was' : 'Tobie') + '</h2>' +
+    '<p style="margin-top:0">Podczas imprezy zagramy w „Kto to?”. Na ekranie pojawi się zdanie bez imienia, a goście na telefonach zgadną, czyje jest. Potem autor w minutę opowiada tę historię.</p>' +
+    '<p>Wpisz jedno prawdziwe zdanie o sobie, którego większość gości nie wie: nietypowe hobby, przygoda z podróży, dawna praca, mały rekord, zabawne zdarzenie.</p>' +
+    '<div class="kto-ex"><b>Na przykład:</b><br>„W liceum zdobyłem medal w szermierce.”<br>„Jako dziecko wystąpiłam w reklamie jogurtu.”<br>„Przepłynąłem kajakiem z Helu do Gdyni.”<br>„Raz zgubiłam się w Wenecji na całą noc.”</div>' +
+    '<p class="note">Nie wpisuj niczego, o czym nie chcesz opowiadać przy wszystkich. Gospodarz widzi zdanie z imieniem, a inni goście poznają je dopiero w czasie zabawy.</p>';
+  f.forEach(function (k, i) {
+    if (two) h += '<label class="lab" for="kti' + i + '">' + (i ? 'Druga osoba: imię (nieobowiązkowo)' : 'Imię osoby') + '</label><input class="in" id="kti' + i + '" maxlength="30" value="' + esc(k.imie) + '"' + (can ? '' : ' disabled') + ' placeholder="np. ' + (i ? 'Marcin' : 'Sylwia') + '">';
+    h += '<label class="lab" for="ktt' + i + '">' + (two ? 'Jej lub jego ciekawostka' : 'Twoja ciekawostka') + '</label><textarea class="in" id="ktt' + i + '" rows="2" maxlength="200"' + (can ? '' : ' disabled') + ' placeholder="Jedno zdanie, do 200 znaków">' + esc(k.tekst) + '</textarea>';
+  });
+  if (can) h += '<div class="row" style="margin-top:12px"><button class="btn" id="ktsave">' + ((me.kto || []).length ? 'Zapisz zmianę' : 'Zapisz ciekawostkę') + '</button></div><p class="note" style="margin:8px 0 0">' + ((me.kto || []).length ? 'Zapisano. ' : '') + 'Można ją zmienić do ' + esc(fmtShort(ev.termin_pytan, ev.strefa)) + '.</p>';
+  else h += '<p class="note">' + ((me.kto || []).length ? 'Ciekawostka zapisana. ' : '') + 'Termin wpisywania minął.</p>';
+  return h + '</div>';
+}
+function ktoWire(d) {
+  if (!$('ktocard')) return;
+  var keep = function () { G.kto.forEach(function (k, i) { if ($('kti' + i)) k.imie = $('kti' + i).value; if ($('ktt' + i)) k.tekst = $('ktt' + i).value; }); };
+  Array.prototype.forEach.call(document.querySelectorAll('#ktocard .in'), function (el) { el.oninput = keep; });
+  if ($('ktsave')) $('ktsave').onclick = function () {
+    keep(); this.disabled = true;
+    guestOp({ op: 'zapiszKto', kto: G.kto }, 'Zapisano ciekawostkę.').then(function (r) { if (r.ok) G.kto = null; guestDraw(); });
+  };
+}
 function questionHTML(d) {
   var q = d.pytanie, can = d.mozna.pytanie && !(q && q.status === 'zatwierdzone'), ev = d.ev;
   var h = '<div class="card"><h2>Twoje pytanie do Quizu</h2>';
@@ -481,7 +512,7 @@ function tabGuests() {
   h += '<div class="card"><h2>Goście (' + gs.length + ')</h2><p class="note" style="margin-top:0">„Wyślij” ' + (touch() ? 'otwiera wybór komunikatora' : 'kopiuje do schowka') + ' krótki tekst z osobistym linkiem gościa. <a href="#" id="gtpl">Zmień tekst zaproszenia</a></p><div class="glist">' +
     gs.map(function (g) {
       return '<div class="grow"><div><div class="nm">' + esc(g.imie) + ' <span class="status ' + (g.odp || '') + '">' + (g.odp ? ODP[g.odp] : 'bez odpowiedzi') + '</span></div><div class="dt">' +
-        (g.odp === 'tak' || g.odp === 'moze' ? g.osoby + ' ' + plOs(g.osoby) : '') + (g.uwaga ? ' · „' + esc(g.uwaga) + '”' : '') + (g.jedzenie && g.odp !== 'nie' ? ' · 🍽️ ' + esc(g.jedzenie) : '') + (g.zadania.length ? ' · ' + esc(g.zadania.join(', ')) : '') +
+        (g.odp === 'tak' || g.odp === 'moze' ? g.osoby + ' ' + plOs(g.osoby) : '') + (g.uwaga ? ' · „' + esc(g.uwaga) + '”' : '') + (g.jedzenie && g.odp !== 'nie' ? ' · 🍽️ ' + esc(g.jedzenie) : '') + ((g.kto || []).length ? ' · 🎭 Kto to?' : '') + (g.zadania.length ? ' · ' + esc(g.zadania.join(', ')) : '') +
         (d.pytania.some(function (q) { return q.autor === g.id; }) ? ' · ❓ pytanie' : '') + '</div></div>' +
         '<div class="acts"><button class="btn sm" data-share="' + g.id + '">Wyślij</button><button class="ib" data-ged="' + g.id + '" title="Zmień" aria-label="Zmień: ' + esc(g.imie) + '">✎</button><button class="ib del" data-gdel="' + g.id + '" title="Usuń" aria-label="Usuń: ' + esc(g.imie) + '">🗑</button></div></div>';
     }).join('') + '</div></div>';
@@ -557,7 +588,7 @@ function tabQuestions() {
       '<label class="lab" for="qu' + q.id + '">Uwaga dla autora</label><div class="row" style="flex-wrap:nowrap"><input class="in" id="qu' + q.id + '" maxlength="300" value="' + esc(q.uwaga) + '"><button class="btn ghost sm" data-qnote="' + q.id + '">Zapisz</button></div>' +
       '<div class="row" style="margin-top:10px">' + [['zatwierdzone', 'Zatwierdź'], ['do_poprawy', 'Do poprawy'], ['odrzucone', 'Odrzuć'], ['nowe', 'Cofnij do nowych']].filter(function (x) { return x[0] !== q.status; }).map(function (x) { return '<button class="btn ' + (x[0] === 'zatwierdzone' ? '' : 'ghost ') + 'sm" data-qs="' + q.id + ':' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<button class="btn ghost sm" data-qed="' + q.id + '">Popraw tekst</button></div></div>';
   });
-  $('tab').innerHTML = h;
+  $('tab').innerHTML = h + ktoPanel(d);
   Array.prototype.forEach.call(document.querySelectorAll('[data-f]'), function (b) { b.onclick = function () { A.qfilter = b.getAttribute('data-f'); adminDraw(); }; });
   Array.prototype.forEach.call(document.querySelectorAll('[data-qs]'), function (b) { b.onclick = function () { var p = b.getAttribute('data-qs').split(':'), o = { op: 'moderujPytanie', id: +p[0], status: p[1] }; var u = $('qu' + p[0]); if (u) o.uwaga = u.value; run(o, 'Zapisano.'); }; });
   Array.prototype.forEach.call(document.querySelectorAll('[data-qnote]'), function (b) { b.onclick = function () { var id = +b.getAttribute('data-qnote'); run({ op: 'moderujPytanie', id: id, uwaga: $('qu' + id).value }, 'Uwaga zapisana.'); }; });
@@ -572,15 +603,25 @@ function tabQuestions() {
   }
   $('xq').onclick = function () { quizExport('xlsx'); };
   $('xqc').onclick = function () { quizExport('csv'); };
+  if ($('kx')) { $('kx').onclick = function () { quizExport('xlsx', 'kto'); }; $('kxc').onclick = function () { quizExport('csv', 'kto'); }; }
+}
+function ktoPanel(d) {
+  if (!d.ev.kto) return '';
+  var L = []; d.goscie.forEach(function (g) { if (g.odp === 'tak' || g.odp === 'moze') (g.kto || []).forEach(function (k) { L.push({ k: k, g: g }); }); });
+  var osob = {}; L.forEach(function (x) { osob[x.k.imie] = 1; });
+  return '<div class="card"><h2>Kto to?</h2><p class="sub" style="margin-top:0">Ciekawostek: <b>' + L.length + '</b> od ' + Object.keys(osob).length + ' osób (potrzeba co najmniej 4).</p>' +
+    (L.length ? '<div class="glist">' + L.map(function (x) { return '<div class="grow" style="grid-template-columns:1fr"><div><div class="nm">' + esc(x.k.tekst) + '</div><div class="dt">' + esc(x.k.imie) + (x.k.imie !== x.g.imie ? ' (' + esc(x.g.imie) + ')' : '') + '</div></div></div>'; }).join('') + '</div>' : '') +
+    '<div class="row" style="margin-top:12px"><button class="btn" id="kx">Pobierz rundę „Kto to?” do Quizu (XLSX)</button><button class="btn ghost sm" id="kxc">CSV</button></div>' +
+    '<p class="note">Każda ciekawostka to pytanie A–D: zdanie na ekranie, cztery imiona do wyboru (autor i trzy losowe osoby), po odsłonięciu „Historię opowie: …”. Kolejność i imiona losują się przy każdym pobraniu. W Quizie: „Wczytaj z pliku”, a w ustawieniach „Podkategorie do gry: Kto to?”.</p></div>';
 }
 function xlsxLib() { return window.XLSX ? Promise.resolve(window.XLSX) : new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = '../vendor/xlsx.full.min.js'; sc.onload = function () { window.XLSX ? ok(window.XLSX) : no(); }; sc.onerror = no; document.head.appendChild(sc); }); }
 function safeC(c) { c = String(c == null ? '' : c); return /^[=+\-@]/.test(c) && !/^[-+]?\d+([.,]\d+)?$/.test(c) ? "'" + c : c; }
-function quizExport(kind) {
-  var r = +$('xr').value;
-  aop({ op: 'eksportQuiz', runda: r }).then(function (x) {
+function quizExport(kind, co) {
+  var r = co ? 0 : +$('xr').value;
+  aop(co ? { op: 'eksportKto' } : { op: 'eksportQuiz', runda: r }).then(function (x) {
     if (!x.ok) return toast(x.error, 1);
     if (x.rows.length < 2) return toast('Nie ma zatwierdzonych pytań' + (r ? ' w rundzie ' + r : '') + '.', 1);
-    var name = 'Pytania do Quizu – ' + x.nazwa + (r ? ' – runda ' + r : '');
+    var name = (co ? 'Kto to – ' + x.nazwa : 'Pytania do Quizu – ' + x.nazwa + (r ? ' – runda ' + r : ''));
     if (kind === 'csv') return dl(new Blob(['﻿' + x.rows.map(function (row) { return row.map(function (c) { c = safeC(c); return /[";\n\r]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' }), name + '.csv');
     xlsxLib().then(function (X) { var wb = X.utils.book_new(), ws = X.utils.aoa_to_sheet(x.rows); ws['!cols'] = [22, 50, 18, 18, 18, 18, 9, 8, 12, 22, 22, 16, 40, 12, 10, 14].map(function (w) { return { wch: w }; }); X.utils.book_append_sheet(wb, ws, 'Pytania'); X.writeFile(wb, name.replace(/[\\\/:*?"<>|]/g, '-') + '.xlsx'); toast('Plik pobrany: ' + (x.rows.length - 1) + ' pytań.'); })
       .catch(function () { toast('Nie udało się przygotować pliku XLSX. Pobierz CSV.', 1); });
@@ -603,6 +644,7 @@ function tabEvent() {
     '<p class="note">PIN gospodarza otwiera panel tylko tego wydarzenia (razem z kodem wydarzenia). Właściciel QUOZ wchodzi swoim PIN-em.</p>' +
     '<h2 style="margin-top:22px">Jedzenie od gości</h2><label class="chk"><input type="checkbox" id="fjp"' + (jz.pyt ? ' checked' : '') + '><span>Pytaj gości, co przyniosą do jedzenia<br><span class="note">Pole pojawia się przy odpowiedzi „Będę” albo „Może”. Goście widzą, co już zgłoszono, bez imion.</span></span></label>' +
     '<label class="lab" for="fjl">Podpowiedzi (każda w osobnym wierszu, do 30)</label><textarea class="in" id="fjl" rows="6" placeholder="sałatka&#10;ciasto&#10;przekąski na zimno&#10;owoce">' + esc((jz.podp || []).join('\n')) + '</textarea>' +
+    '<h2 style="margin-top:22px">Zabawa „Kto to?”</h2><label class="chk"><input type="checkbox" id="fkto"' + (ev.kto ? ' checked' : '') + '><span>Goście wpisują ciekawostkę o sobie<br><span class="note">Pole z podpowiedzią i przykładami pojawia się po odpowiedzi „Będę” albo „Może”, do terminu pytań do Quizu. Z ciekawostek powstaje runda Quizu (zakładka Pytania).</span></span></label>' +
     '<h2 style="margin-top:22px">Powiadomienia e-mailem</h2><label class="lab" for="fmail">Adres gospodarza (do trzech, po przecinku)</label><input class="in" id="fmail" type="text" inputmode="email" autocomplete="email" maxlength="400" value="' + esc(ev.powiadom || '') + '" placeholder="gospodarz@example.com">' +
     '<p class="note">Po każdej nowej lub zmienionej odpowiedzi gościa przychodzi krótka wiadomość: imię, odpowiedź, liczba osób, co przyniesie, uwaga. ' + (d && !d.ev.mail ? '<b>Wysyłka jest jeszcze wyłączona:</b> właściciel QUOZ musi dodać w Supabase sekret <code>RESEND_API_KEY</code> (podręcznik, rozdział Q Impreza). Do tego czasu adres tylko się zapisze.' : d ? 'Wysyłka działa.' : '') + '</p>' +
     '<h2 style="margin-top:22px">Powiadomienia przez WhatsApp</h2><p class="note" style="margin-top:0">Bezpłatny bot CallMeBot wysyła te same wiadomości na Twój WhatsApp. Jednorazowo: dodaj do kontaktów numer bota ze strony <a href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" target="_blank" rel="noopener">callmebot.com</a>, wyślij mu „I allow callmebot to send me messages” i wpisz poniżej swój numer oraz klucz (APIKEY) z odpowiedzi. Każda osoba robi to ze swojego telefonu.</p>' +
@@ -614,7 +656,7 @@ function tabEvent() {
     '<div class="danger-zone"><h2>Usuń wydarzenie</h2><p class="note" style="margin-top:0">Znikną goście, odpowiedzi, zadania, pytania i logo. Bez tego dane usuwają się same ' + (ev.usun_po ? esc(ev.usun_po) : 'po terminie') + '.</p><button class="btn danger sm" id="edel">Usuń wydarzenie i wszystkie dane</button></div>';
   $('tab').innerHTML = h;
   $('fsave').onclick = function () {
-    var e = { nazwa: $('fn').value, miejsce: $('fm').value, termin: $('ft').value, koniec: $('fk').value, dress: $('fd').value, motyw: $('fs').value, termin_odp: $('fo').value, termin_pytan: $('fp').value, opis: $('fe').value, program: $('fr').value, strefa: $('fz').value.trim() || 'Europe/Warsaw', usun_po: $('fu').value, pin: $('fpin').value, jedzenie_pyt: $('fjp').checked, jedzenie_podp: $('fjl').value, powiadom: $('fmail').value, whatsapp: [0, 1].map(function (i) { return { tel: $('fwt' + i).value.trim(), klucz: $('fwk' + i).value.trim() }; }).filter(function (x) { return x.tel; }) };
+    var e = { nazwa: $('fn').value, miejsce: $('fm').value, termin: $('ft').value, koniec: $('fk').value, dress: $('fd').value, motyw: $('fs').value, termin_odp: $('fo').value, termin_pytan: $('fp').value, opis: $('fe').value, program: $('fr').value, strefa: $('fz').value.trim() || 'Europe/Warsaw', usun_po: $('fu').value, pin: $('fpin').value, jedzenie_pyt: $('fjp').checked, jedzenie_podp: $('fjl').value, powiadom: $('fmail').value, kto_pyt: $('fkto').checked, whatsapp: [0, 1].map(function (i) { return { tel: $('fwt' + i).value.trim(), klucz: $('fwk' + i).value.trim() }; }).filter(function (x) { return x.tel; }) };
     run({ op: 'zapiszWydarzenie', ev: e, w: d ? A.w : '' }, d ? 'Zapisano.' : 'Wydarzenie utworzone.').then(function (r) { if (r.ok && !d) { A.tab = 'goscie'; ls('tab', 'goscie'); adminDraw(); } });
   };
   if ($('lup')) $('lup').onclick = function () {
