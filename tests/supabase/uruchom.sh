@@ -96,7 +96,7 @@ if [[ "${1:-}" == qimpreza ]]; then   # Q Impreza: serwer na porcie 8801, test A
   FAIL=0
   node tests/supabase/qimpreza_test.js http://localhost:8801 || FAIL=1
   # plik z eksportu pytań przechodzi przez tę samą walidację co wczytanie pliku w panelu Quizu (normQ)
-  "$DENO" eval "import { normQ } from './supabase/functions/qquiz/app.ts'; const r = JSON.parse(Deno.readTextFileSync('/tmp/qimpreza_quiz.json')); const e = r.slice(1).map((x) => normQ(x).error).filter(Boolean); if (r.length < 2 || e.length) { console.log('Eksport do Quizu: ' + (e.join('; ') || 'brak pytań')); Deno.exit(1); } console.log('Eksport do Quizu: ' + (r.length - 1) + ' pytania przyjęte przez normQ Quizu.');" || FAIL=1
+  "$DENO" eval "import { normQ } from './supabase/functions/qquiz/app.ts'; const r = JSON.parse(Deno.readTextFileSync('/tmp/qimpreza_quiz.json')); const e = r.slice(1).map((x) => normQ(x).error).filter(Boolean); if (r.length < 2 || e.length) { console.log('Eksport do Quizu: ' + (e.join('; ') || 'brak pytań')); Deno.exit(1); } console.log('Eksport do Quizu: ' + (r.length - 1) + ' pytania przyjęte przez normQ Quizu.'); const k = JSON.parse(Deno.readTextFileSync('/tmp/qimpreza_kto.json')); const ek = k.slice(1).map((x) => normQ(x).error).filter(Boolean); if (k.length < 2 || ek.length) { console.log('Runda Kto to: ' + (ek.join('; ') || 'brak')); Deno.exit(1); } console.log('Runda Kto to: ' + (k.length - 1) + ' pytania przyjęte przez normQ Quizu.');" || FAIL=1
   python3 tests/e2e_impreza.py http://localhost:8801 ${IMPREZA_SHOTS:-} || FAIL=1
   exit $FAIL
 fi

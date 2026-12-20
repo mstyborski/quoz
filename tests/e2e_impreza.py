@@ -216,7 +216,7 @@ with sync_playwright() as p:
     with pg.expect_download() as dl:
         pg.click('#gcsv')
     gcsv = open(dl.value.path(), encoding='utf-8-sig').read()
-    ok('Ania K.;będzie;2;wegetariańskie;Sernik;Sałatka' in gcsv, 'CSV zestawienia: ' + gcsv.split('\n')[1])
+    ok('Ania K.;będzie;2;wegetariańskie;Sernik;;Sałatka' in gcsv, 'CSV zestawienia: ' + gcsv.split('\n')[1])
     shot(pg, 'panel-goscie')
 
     # ---------- termin odpowiedzi minął ----------

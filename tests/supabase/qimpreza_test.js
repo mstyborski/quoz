@@ -117,6 +117,24 @@ const local = (ms) => { const t = new Date(Date.now() + ms + 3600e3); return t.t
   await gs(D, 'odpowiedz', { odp: 'tak', osoby: 1 });
   M = await (await fetch(BASE + '/__maile?klucz=1')).json();
   ok(M.length === 1 && M[0].wa, 'WhatsApp działa także bez klucza Resend');
+  // „Kto to?”: ciekawostki gości i runda do Quizu
+  ok((await gs(A, 'zapiszKto', { kto: [{ tekst: 'Raz' }] })).error.includes('nie zbiera'), 'Kto to?: wyłączone w wydarzeniu');
+  E.kto_pyt = true; P = await host('zapiszWydarzenie', { ev: E });
+  ok(P.ev.kto === true && (await get('action=wydarzenie&w=' + W)).ev.kto === true, 'Kto to?: włączone');
+  ok((await gs(B, 'zapiszKto', { kto: [{ tekst: 'Coś' }] })).error.includes('Najpierw'), 'Kto to?: tylko po odpowiedzi „Będę” albo „Może”');
+  J = await gs(A, 'zapiszKto', { kto: [{ tekst: 'W liceum zdobyłam medal w szermierce.' }] });
+  ok(J.ok && J.me.kto.length === 1 && J.me.kto[0].imie === 'Ania K.', 'jedna ciekawostka: imię z zaproszenia');
+  ok((await gs(C, 'zapiszKto', { kto: [{ imie: 'Celina', tekst: 'A' }, { imie: 'celina', tekst: 'B' }] })).error.includes('różnych'), 'dwie ciekawostki tej samej osoby odrzucone');
+  J = await gs(C, 'zapiszKto', { kto: [{ imie: 'Celina', tekst: 'Jako dziecko wystąpiłam w reklamie.' }, { imie: 'Cezary', tekst: 'Przepłynąłem kajakiem z Helu do Gdyni.' }] });
+  ok(J.ok && J.me.kto.length === 2, 'para: dwie ciekawostki z imionami');
+  ok(!JSON.stringify(await gs(D, 'ja')).includes('szermierce'), 'cudza ciekawostka niewidoczna dla gościa');
+  ok(((await host('eksportKto')).error || '').includes('co najmniej 4'), 'runda wymaga 4 osób');
+  await gs(D, 'zapiszKto', { kto: [{ tekst: 'Raz zgubiłem się w Wenecji na całą noc.' }] });
+  const KX = await host('eksportKto');
+  ok(KX.ok && KX.rows.length === 5 && KX.rows.slice(1).every((r) => r[1].startsWith('Kto to? ') && r[11] === 'A–D' && r[15] === 'Kto to?' && r[12].replace(/\.$/, '') === 'Historię opowie: ' + r[2 + 'ABCD'.indexOf(r[6])].replace(/\.$/, '') && !r[12].endsWith('..') && new Set(r.slice(2, 6)).size === 4),
+    'runda „Kto to?” do Quizu ' + JSON.stringify(KX.rows && KX.rows[1]));
+  require('fs').writeFileSync('/tmp/qimpreza_kto.json', JSON.stringify(KX.rows || []));
+  ok((await host('zestawienie')).goscie.find((g) => g.id === A.id).kto[0].tekst.includes('szermierce'), 'gospodarz widzi ciekawostkę z imieniem');
   ok((await host('edytujGoscia', { id: D.id, imie: D.imie, odp: 'tak', osoby: 1, uwaga: '', jedzenie: 'Owoce' })).goscie.find((g) => g.id === D.id).jedzenie === 'Owoce', 'gospodarz poprawia jedzenie gościa');
 
   // zadania i limit przy jednoczesnych zapisach

@@ -47,7 +47,7 @@ export async function cleanup(sql: Sql, force = false): Promise<number> {
 
 // ---------- wydarzenie ----------
 const EVCOLS = `w.id, w.kod, w.nazwa, w.termin, w.koniec, w.strefa, w.miejsce, w.opis, w.program, w.dress_code, w.motyw, w.pin_hash,
-  w.termin_odp, w.termin_pytan, w.sala, w.ogloszenie, w.ogloszenie_od, w.usun_po::text as usun_po, w.utworzono, w.jedzenie_pyt, w.jedzenie_podp, w.powiadom, w.whatsapp,
+  w.termin_odp, w.termin_pytan, w.sala, w.ogloszenie, w.ogloszenie_od, w.usun_po::text as usun_po, w.utworzono, w.jedzenie_pyt, w.jedzenie_podp, w.powiadom, w.whatsapp, w.kto_pyt,
   to_char(w.termin at time zone w.strefa, 'YYYY-MM-DD"T"HH24:MI') as termin_l,
   to_char(w.koniec at time zone w.strefa, 'YYYY-MM-DD"T"HH24:MI') as koniec_l,
   to_char(w.termin_odp at time zone w.strefa, 'YYYY-MM-DD"T"HH24:MI') as odp_l,
@@ -75,6 +75,7 @@ function pub(w: O): O {
     termin_pytan: iso(w.termin_pytan || w.termin), pyt_l: w.pyt_l || w.termin_l || '',
     ogloszenie: w.ogloszenie || '', ogloszenie_od: iso(w.ogloszenie_od),
     jedzenie: { pyt: !!w.jedzenie_pyt, podp: w.jedzenie_podp || [] },
+    kto: !!w.kto_pyt,
   };
 }
 function sala(w: O): O {
@@ -139,7 +140,7 @@ async function guest(sql: Sql, d: O, ip: string): Promise<O> {
   if (await peek(sql, 'qi_blad|' + ip) >= 30) return { error: 'Zbyt wiele nieudanych prób. Spróbuj ponownie za 10 minut.' };
   const wk = ckey(d.w), gk = ckey(d.g);
   const w = gk.length >= 10 ? await evByCode(sql, wk) : null;
-  const [g] = w ? await sql`select id, imie, kod, odp, osoby, uwaga, jedzenie, odp_czas from qimpreza.goscie where kod = ${gk} and wydarzenie = ${w.id}` : [];
+  const [g] = w ? await sql`select id, imie, kod, odp, osoby, uwaga, jedzenie, kto, odp_czas from qimpreza.goscie where kod = ${gk} and wydarzenie = ${w.id}` : [];
   if (!w || !g || !safeEq(g.kod, gk)) { await bump(sql, 'qi_blad|' + ip, 600); return { error: BLAD_GOSC }; }
   return { w, g };
 }
@@ -155,7 +156,7 @@ async function guestView(sql: Sql, w: O, g: O): Promise<O> {
   const [st] = await sql`select coalesce(sum(osoby) filter (where odp = 'tak'), 0)::int as tak, count(*) filter (where odp is not null)::int as odp from qimpreza.goscie where wydarzenie = ${w.id}`;
   return {
     ok: 1, ev: pub(w),
-    me: { imie: g.imie, odp: g.odp || '', osoby: g.osoby, uwaga: g.uwaga, jedzenie: g.jedzenie || '', odp_czas: iso(g.odp_czas) },
+    me: { imie: g.imie, odp: g.odp || '', osoby: g.osoby, uwaga: g.uwaga, jedzenie: g.jedzenie || '', kto: g.kto || [], odp_czas: iso(g.odp_czas) },
     zgloszone: jz.map((r: O) => ({ co: r.co, n: r.n })),
     zadania: zs.map((z: O) => ({ id: Number(z.id), nazwa: z.nazwa, opis: z.opis, kategoria: z.kategoria, limit: z.limit_osob, zajete: z.zajete, gospodarz: z.gospodarz, moje: z.moje })),
     pytanie: q ? { id: Number(q.id), typ: q.typ, tresc: q.tresc, warianty: q.warianty, poprawna: q.poprawna, tolerancja: q.tolerancja, ciekawostka: q.ciekawostka,
@@ -163,6 +164,31 @@ async function guestView(sql: Sql, w: O, g: O): Promise<O> {
     mozna: { odp: open(w, w.termin_odp), zadania: open(w, null), pytanie: open(w, w.termin_pytan) },
     razem: { osoby: st.tak, odpowiedzi: st.odp },
   };
+}
+
+// „Kto to?”: lista { imie, tekst }; przy jednej ciekawostce bez imienia bierzemy imię z zaproszenia.
+export function ktoNorm(x: unknown, g: O): { kto?: O[]; error?: string } {
+  const a = (Array.isArray(x) ? x : []).slice(0, 2).map((y: O) => ({ imie: clean(y && y.imie, 30), tekst: clean(y && y.tekst, 200) })).filter((y) => y.tekst);
+  if (a.length === 1 && !a[0].imie) a[0].imie = clean(g.imie, 30);
+  if (a.some((y) => !y.imie)) return { error: 'Przy każdej ciekawostce wpisz imię osoby, której dotyczy.' };
+  if (a.length === 2 && a[0].imie.toLowerCase() === a[1].imie.toLowerCase()) return { error: 'Dwie ciekawostki muszą dotyczyć dwóch różnych osób.' };
+  return { kto: a };
+}
+// Runda „Kto to?” w kolumnach karty Pytania Quizu: zdanie jako treść, cztery imiona (autor i trzy inne osoby), wyjaśnienie
+// „Historię opowie: …”. Potrzeba co najmniej czterech różnych imion.
+export function ktoRows(P: O, rnd: () => number = Math.random): { rows?: string[][]; error?: string } {
+  const all: O[] = [];
+  P.goscie.filter((g: O) => g.odp === 'tak' || g.odp === 'moze').forEach((g: O) => (g.kto || []).forEach((k: O) => all.push(k)));
+  const imiona = [...new Set(all.map((k) => k.imie))];
+  if (imiona.length < 4) return { error: 'Do rundy „Kto to?” potrzeba ciekawostek od co najmniej 4 osób (teraz: ' + imiona.length + ').' };
+  const kat = clean(P.ev.nazwa, 60) || 'Impreza', out: string[][] = [QHEAD], L = 'ABCD';
+  const mix = <T>(t: T[]) => { const a = t.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  mix(all).forEach((k) => {
+    const opcje = mix([k.imie, ...mix(imiona.filter((x) => x !== k.imie)).slice(0, 3)]);
+    out.push([kat, 'Kto to? ' + k.tekst, opcje[0], opcje[1], opcje[2], opcje[3], L[opcje.indexOf(k.imie)], 'TAK', 'Tekst', '', '', 'A–D',
+      'Historię opowie: ' + k.imie + (/[.!?]$/.test(k.imie) ? '' : '.'), '', '', 'Kto to?']);
+  });
+  return { rows: out };
 }
 
 // Pytanie do Quizu: te same zasady dla gościa i dla moderatora.
@@ -239,6 +265,15 @@ async function guestOp(sql: Sql, d: O, ip: string, env: Env): Promise<O> {
     if (err) return { ...(await guestView(sql, w, g)), ok: 0, error: err };
     return await guestView(sql, w, g);
   }
+  if (op === 'zapiszKto') {   // „Kto to?”: do dwóch ciekawostek (para), każda z imieniem osoby; termin jak dla pytań
+    if (!w.kto_pyt) return { ok: 0, error: 'Gospodarz nie zbiera ciekawostek.' };
+    if (!open(w, w.termin_pytan)) return { ok: 0, error: 'Termin wpisywania ciekawostek minął.' };
+    if (g.odp !== 'tak' && g.odp !== 'moze') return { ok: 0, error: 'Najpierw odpowiedz „Będę” albo „Może”.' };
+    const r = ktoNorm(d.kto, g);
+    if (r.error) return { ok: 0, error: r.error };
+    await sql`update qimpreza.goscie set kto = ${JSON.stringify(r.kto)}::text::jsonb where id = ${g.id}`;
+    return await guestView(sql, w, (await sql`select * from qimpreza.goscie where id = ${g.id}`)[0]);
+  }
   if (op === 'zapiszPytanie' || op === 'usunPytanie') {
     if (!open(w, w.termin_pytan)) return { ok: 0, error: 'Termin dodawania pytań minął.' };
     const [cur] = await sql`select id, status from qimpreza.pytania where autor = ${g.id}`;
@@ -299,7 +334,7 @@ async function hostAuth(sql: Sql, d: O, ip: string): Promise<O> {
 }
 
 async function panel(sql: Sql, w: O, owner: boolean, env: Env = () => undefined): Promise<O> {
-  const gs = await sql`select g.id, g.imie, g.kod, g.odp, g.osoby, g.uwaga, g.jedzenie, g.odp_czas,
+  const gs = await sql`select g.id, g.imie, g.kod, g.odp, g.osoby, g.uwaga, g.jedzenie, g.kto, g.odp_czas,
       coalesce((select array_agg(z.nazwa order by z.poz, z.id) from qimpreza.przydzialy p join qimpreza.zadania z on z.id = p.zadanie where p.gosc = g.id), '{}') as zadania
     from qimpreza.goscie g where g.wydarzenie = ${w.id} order by g.poz, g.id`;
   const zs = await sql`select z.id, z.nazwa, z.opis, z.kategoria, z.limit_osob, z.gospodarz,
@@ -311,7 +346,7 @@ async function panel(sql: Sql, w: O, owner: boolean, env: Env = () => undefined)
   return {
     ok: 1, owner, ev: { ...ev, id: Number(w.id), ma_pin: !!w.pin_hash, usun_po: w.usun_po || '', sala: sala(w),
       termin_odp_l: w.odp_l || '', termin_pytan_l: w.pyt_l || '', powiadom: w.powiadom || '', mail: !!env('RESEND_API_KEY'), whatsapp: waList(w).map((x) => ({ tel: x.tel })) },
-    goscie: gs.map((g: O) => ({ id: Number(g.id), imie: g.imie, kod: g.kod, odp: g.odp || '', osoby: g.osoby, uwaga: g.uwaga, jedzenie: g.jedzenie || '', odp_czas: iso(g.odp_czas), zadania: g.zadania })),
+    goscie: gs.map((g: O) => ({ id: Number(g.id), imie: g.imie, kod: g.kod, odp: g.odp || '', osoby: g.osoby, uwaga: g.uwaga, jedzenie: g.jedzenie || '', kto: g.kto || [], odp_czas: iso(g.odp_czas), zadania: g.zadania })),
     zadania: zs.map((z: O) => ({ id: Number(z.id), nazwa: z.nazwa, opis: z.opis, kategoria: z.kategoria, limit: z.limit_osob, gospodarz: z.gospodarz, kto: z.kto })),
     pytania: qs.map((q: O) => ({ id: Number(q.id), autor: Number(q.autor), autor_imie: q.autor_imie, typ: q.typ, tresc: q.tresc, warianty: q.warianty, poprawna: q.poprawna,
       tolerancja: q.tolerancja, ciekawostka: q.ciekawostka, pokaz_autora: q.pokaz_autora, status: q.status, uwaga: q.uwaga, runda: q.runda, zmiana: iso(q.zmiana) })),
@@ -324,11 +359,11 @@ const safeC = (c: unknown) => { const s = String(c ?? ''); return /^[=+\-@]/.tes
 const csvCell = (c: unknown) => { const s = safeC(c); return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
 const ODP: O = { tak: 'będzie', nie: 'nie będzie', moze: 'może', '': 'bez odpowiedzi' };
 export function csvOf(P: O): string {
-  const rows = [['Gość', 'Odpowiedź', 'Liczba osób', 'Uwaga', 'Jedzenie', 'Zadania', 'Pytanie do Quizu', 'Czas odpowiedzi']];
+  const rows = [['Gość', 'Odpowiedź', 'Liczba osób', 'Uwaga', 'Jedzenie', 'Kto to?', 'Zadania', 'Pytanie do Quizu', 'Czas odpowiedzi']];
   const st: O = { nowe: 'nowe', zatwierdzone: 'zatwierdzone', do_poprawy: 'do poprawy', odrzucone: 'odrzucone' };
   P.goscie.forEach((g: O) => {
     const q = P.pytania.find((x: O) => x.autor === g.id);
-    rows.push([g.imie, ODP[g.odp || ''], g.odp === 'tak' || g.odp === 'moze' ? String(g.osoby) : '', g.uwaga, g.jedzenie || '', (g.zadania || []).join(', '),
+    rows.push([g.imie, ODP[g.odp || ''], g.odp === 'tak' || g.odp === 'moze' ? String(g.osoby) : '', g.uwaga, g.jedzenie || '', (g.kto || []).map((k: O) => k.imie + ': ' + k.tekst).join(' | '), (g.zadania || []).join(', '),
       q ? st[q.status] : '', g.odp_czas ? g.odp_czas.slice(0, 16).replace('T', ' ') + ' UTC' : '']);
   });
   return rows.map((r) => r.map(csvCell).join(';')).join('\r\n');
@@ -405,7 +440,7 @@ async function hostOp(sql: Sql, d: O, ip: string, env: Env): Promise<O> {
     const pow = adresy(e.powiadom);
     if (pow.length > 3) return { ok: 0, error: 'Powiadomienia: najwyżej 3 adresy e-mail.' };
     if (pow.some((a) => !mailOk(a))) return { ok: 0, error: 'Sprawdź adres e-mail do powiadomień.' };
-    const jpyt = !!e.jedzenie_pyt, powS = pow.join(', ');
+    const jpyt = !!e.jedzenie_pyt, powS = pow.join(', '), ktoP = e.kto_pyt === undefined ? null : !!e.kto_pyt;
     // WhatsApp: [{ tel, klucz }]; puste pole klucza przy znanym numerze zostawia zapisany klucz
     let waJ: string | null = null;
     if (e.whatsapp !== undefined) {
@@ -429,14 +464,14 @@ async function hostOp(sql: Sql, d: O, ip: string, env: Env): Promise<O> {
         values (${kod}, ${f.nazwa}, ${strefa}, ${termin}::timestamp at time zone ${strefa}, ${koniec}::timestamp at time zone ${strefa}, ${f.miejsce}, ${f.opis}, ${f.program}, ${f.dress}, ${f.motyw},
           ${todp}::timestamp at time zone ${strefa}, ${tpyt}::timestamp at time zone ${strefa}, ${pinH ?? null},
           coalesce(${usun}::date, (${termin}::timestamp)::date + ${DEF_DNI}::int)) returning id`;
-      await sql`update qimpreza.wydarzenia set jedzenie_pyt = ${jpyt}, jedzenie_podp = ${podp}, powiadom = ${powS}, whatsapp = coalesce(${waJ}::text::jsonb, whatsapp) where id = ${r.id}`;
+      await sql`update qimpreza.wydarzenia set jedzenie_pyt = ${jpyt}, jedzenie_podp = ${podp}, powiadom = ${powS}, whatsapp = coalesce(${waJ}::text::jsonb, whatsapp), kto_pyt = coalesce(${ktoP}::boolean, kto_pyt) where id = ${r.id}`;
       await log(sql, M, kto, 'nowe wydarzenie', kod);
       w = await evById(sql, Number(r.id));
     } else {
       await sql`update qimpreza.wydarzenia set nazwa = ${f.nazwa}, strefa = ${strefa}, termin = ${termin}::timestamp at time zone ${strefa},
           koniec = ${koniec}::timestamp at time zone ${strefa}, miejsce = ${f.miejsce}, opis = ${f.opis}, program = ${f.program}, dress_code = ${f.dress}, motyw = ${f.motyw},
           termin_odp = ${todp}::timestamp at time zone ${strefa}, termin_pytan = ${tpyt}::timestamp at time zone ${strefa},
-          pin_hash = coalesce(${pinH ?? null}, pin_hash), jedzenie_pyt = ${jpyt}, jedzenie_podp = ${podp}, powiadom = ${powS}, whatsapp = coalesce(${waJ}::text::jsonb, whatsapp), usun_po = coalesce(${usun}::date, (${termin}::timestamp)::date + ${DEF_DNI}::int), zmiana = now()
+          pin_hash = coalesce(${pinH ?? null}, pin_hash), jedzenie_pyt = ${jpyt}, jedzenie_podp = ${podp}, powiadom = ${powS}, whatsapp = coalesce(${waJ}::text::jsonb, whatsapp), kto_pyt = coalesce(${ktoP}::boolean, kto_pyt), usun_po = coalesce(${usun}::date, (${termin}::timestamp)::date + ${DEF_DNI}::int), zmiana = now()
         where id = ${w.id}`;
       if (pinH) await log(sql, M, kto, 'zmiana PIN-u gospodarza', w.kod);
       w = await evById(sql, Number(w.id));
@@ -531,6 +566,12 @@ async function hostOp(sql: Sql, d: O, ip: string, env: Env): Promise<O> {
       const P = await panel(sql, w, owner, env);
       await log(sql, M, kto, 'eksport odpowiedzi', w.kod);
       return { ok: 1, csv: csvOf(P), nazwa: w.nazwa };
+    }
+    case 'eksportKto': {
+      const r = ktoRows(await panel(sql, w, owner, env));
+      if (r.error) return { ok: 0, error: r.error };
+      await log(sql, M, kto, 'eksport rundy Kto to', w.kod);
+      return { ok: 1, rows: r.rows, nazwa: w.nazwa };
     }
     case 'eksportQuiz': {
       const P = await panel(sql, w, owner, env);
