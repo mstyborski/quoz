@@ -27,7 +27,7 @@ Nowe wydarzenie zakłada właściciel QUOZ swoim PIN-em (ten sam co w Q Maturze 
 
 **Słowo od gospodarza** (od 2026-12-20): pierwszy akapit pola (do pierwszego pustego wiersza) stoi w nagłówku zaproszenia pod powitaniem, reszta w osobnej karcie „Słowo od gospodarza” pod terminem, miejscem i programem. Krótki wiersz (do 40 znaków) bez kropki na końcu, np. „Sprawy organizacyjne”, rozpoczynający akapit, staje się śródtytułem.
 
-**Kolejność na stronie gościa** (od 2026-12-20): najpierw sprawy organizacyjne (odpowiedź z jedzeniem, „Kto co przynosi”), potem pod złotą kreską osobna sekcja „Wspólna zabawa” z ciekawostką do „Kto to?” i pytaniem do Quizu. Podpowiedzi potraw są opisane jako przykłady: gość może wpisać cokolwiek innego.
+**Kolejność na stronie gościa** (od 2026-12-20): najpierw sprawy organizacyjne (odpowiedź z jedzeniem, „Kto co przynosi”), potem osobna sekcja „Wspólna zabawa” w złotej ramce z ciekawostką do „Kto to?” i pytaniem do Quizu. Przed odpowiedzią gość widzi tam tylko pytanie do Quizu i zdanie, że ciekawostkę wpisze po potwierdzeniu obecności. Podpowiedzi potraw są opisane jako przykłady: gość może wpisać cokolwiek innego.
 
 **Kto to? Ciekawostka o Tobie** (od 2026-12-20): gdy gospodarz włączy zabawę w zakładce Wydarzenie, gość z odpowiedzią „Będę” albo „Może” wpisuje jedno prawdziwe zdanie o sobie, o którym większość gości nie wie (do 200 znaków). Karta wyjaśnia zabawę, podaje cztery przykłady i przypomina, by nie wpisywać niczego, o czym nie chce się opowiadać przy wszystkich. Przy liczbie osób 2 i więcej są dwa zestawy pól: imię osoby i jej ciekawostka (druga nieobowiązkowa); pojedynczy gość podaje tylko zdanie, a imieniem jest imię z zaproszenia. Wpis można zmieniać do terminu pytań. Inni goście nie widzą ciekawostek przed zabawą.
 

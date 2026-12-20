@@ -101,7 +101,8 @@ textarea.in{resize:vertical;min-height:84px}
 html[data-qskin=gatsby] .greet{text-align:center}
 html[data-qskin=gatsby] .lead{text-align:center;font-size:20px;color:var(--text);padding:0 6px}
 .pjs{display:flex;flex-wrap:wrap;gap:6px}
-.sekcja{margin:34px 0 12px;padding-top:18px;border-top:2px solid var(--accent);text-align:center}.sekcja h2{margin:0 0 4px;color:var(--accent)}.sekcja p{margin:0;color:var(--muted);font-size:15px}
+.zabawa{margin:30px 0 12px;padding:16px 12px 4px;border:2px solid var(--accent);border-radius:18px}.zabawa .card:last-child{margin-bottom:12px}
+.sekcja{margin:0 0 12px;text-align:center}.sekcja h2{margin:0 0 4px;color:var(--accent)}.sekcja p{margin:0;color:var(--muted);font-size:15px}
 .pj{background:transparent;border:1px solid var(--accent);color:var(--text);border-radius:999px;padding:6px 12px;min-height:40px;font-size:15px;cursor:pointer}
 .pj.done{border-style:dashed;border-color:var(--border);color:var(--muted);cursor:default;min-height:0;padding:4px 10px;font-size:14px}
 .qcard{background:var(--bg);border-radius:14px;padding:14px;margin-top:10px}
@@ -237,6 +238,12 @@ function guestOp(o, msg) {
 }
 // Słowo od gospodarza: pierwszy akapit trafia do nagłówka, reszta do karty pod „kiedy i gdzie”.
 // Krótki wiersz bez kropki na końcu (np. „Sprawy organizacyjne”) staje się śródtytułem.
+// Wstęp sekcji „Wspólna zabawa”: karta „Kto to?” pojawia się dopiero po odpowiedzi „Będę” albo „Może”.
+function zabawaIntro(ev, me) {
+  if (!ev.kto || me.odp === 'nie') return 'Przed spotkaniem możesz dodać pytanie do wspólnego Quizu.';
+  if (me.odp === 'tak' || me.odp === 'moze') return 'Dwie rzeczy do wpisania przed spotkaniem: ciekawostka o sobie do „Kto to?” i pytanie do Quizu.';
+  return 'Pytanie do Quizu możesz dodać już teraz. Ciekawostkę o sobie do „Kto to?” wpiszesz po potwierdzeniu obecności.';
+}
 function opisParts(t) {
   t = String(t || '').replace(/\r/g, '').trim();
   if (!t) return { lead: '', rest: '' };
@@ -266,8 +273,8 @@ function guestDraw() {
   h += '</div>';
   if (op.rest) h += '<div class="card slowo"><h2>Słowo od gospodarza</h2>' + op.rest + '</div>';
   if (me) h += answerHTML(d) + tasksHTML(d) +
-    '<div class="sekcja" id="zabawa"><h2>Wspólna zabawa</h2><p>' + (ev.kto ? 'Dwie rzeczy do wpisania przed spotkaniem: ciekawostka o sobie do „Kto to?” i pytanie do Quizu.' : 'Przed spotkaniem możesz dodać pytanie do wspólnego Quizu.') + '</p></div>' +
-    ktoHTML(d) + questionHTML(d) +
+    '<section class="zabawa" id="zabawa"><div class="sekcja"><h2>Wspólna zabawa</h2><p>' + zabawaIntro(ev, me) + '</p></div>' +
+    ktoHTML(d) + questionHTML(d) + '</section>' +
     '<p class="note" style="margin-top:28px">Zapisujemy tylko imię, odpowiedź, liczbę osób, uwagę, ' + (ev.jedzenie && ev.jedzenie.pyt ? 'to, co przyniesiesz, ' : '') + (ev.kto ? 'ciekawostkę do „Kto to?”, ' : '') + 'wybrane zadania i pytanie. Po spotkaniu wszystkie dane znikają. ' +
     '<a href="#" id="bdel">Usuń moje dane teraz</a>.</p>';
   else if (!d.warn) h += '<p class="note" style="margin-top:20px">Odpowiedzieć można z osobistego linku od gospodarza.</p>';
