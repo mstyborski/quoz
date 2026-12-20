@@ -37,6 +37,14 @@ Punktację można wyłączyć („Liczenie punktów przez całą grę”). Gdy j
 
 Odgadywanie hasła jest możliwe tylko w grze ze słowami wpisywanymi w aplikacji i poza wariantem Tajniak. Impostor ujawnia się wtedy przyciskiem i ma jedną próbę; przy porównaniu nie liczą się wielkość liter, polskie znaki, spacje ani znaki przestankowe.
 
+## Gra na jednym telefonie
+
+`impo/#jeden` (PIN; na pulpicie prowadzącego przycisk „Gra na jednym telefonie”) to gra bez dołączania, gdy przy stole jest jeden telefon. Prowadzący wpisuje imiona w kolejności, w jakiej gracze siedzą, zgodnie z ruchem wskazówek zegara (strzałka przesuwa osobę wyżej), i wybiera wariant, kategorie, liczbę impostorów oraz liczbę kolejek. Po „Rozdaj karty” telefon wędruje z rąk do rąk: ekran pokazuje imię osoby, która ma go teraz wziąć, ta dotyka karty, zapamiętuje hasło albo rolę i przyciskiem „Zakryj i podaj telefon dalej” zasłania ją przed następną osobą. Odświeżenie strony zawsze zakrywa kartę.
+
+Gdy wszyscy znają swoje karty, aplikacja losuje osobę, która zaczyna (każdy z jednakowym prawdopodobieństwem), i wypisuje kolejkę od niej zgodnie z ruchem wskazówek zegara; „Gotowe, następna osoba” przesuwa wskazanie. Impostora gracze wskazują wspólnie przy stole, a „Odkryj impostora” pokazuje go razem z hasłem. „Następna runda” losuje nowe hasło, nowych impostorów i nową osobę zaczynającą.
+
+Hasła pochodzą z bazy haseł; losuje je telefon, który zachowuje kopię bazy i listę ostatnich 150 haseł, żeby się nie powtarzały. Kolejne rundy działają więc także bez internetu. Tryb nie ma głosowania ani punktów, a rundy nie trafiają do karty Historia rund.
+
 ## Baza haseł
 
 `impo/#admin` (PIN) to baza haseł w kategoriach: dodawanie pojedynczo albo wielu naraz („jedno hasło w linii, po średniku podobne”), podobne hasła dla impostora, włączanie i wyłączanie haseł i całych kategorii. Arkusz Q Impo co kilka minut pobiera kopię haseł (karta Hasła) i historię rund (karta Historia rund: czas, gra, runda, kategoria, hasło, podobne hasło, impostorzy, gracze).

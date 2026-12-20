@@ -47,6 +47,7 @@ bash tests/supabase/uruchom.sh moduly serwer   # tylko baza i serwery: http://lo
 ```
 GS=impo/apps_script.gs FIX=tests/impo_fixture.json node tests/server.js 8788   # http://localhost:8788/impo/  (#host, #admin; PIN 1213)
 python3 tests/e2e_impo.py http://localhost:8788 [katalog_na_zrzuty]          # QRJS=<ścieżka do qrcode.min.js> rysuje kody QR bez CDN
+python3 tests/e2e_impo_jeden.py http://localhost:8788 [katalog_na_zrzuty]    # gra na jednym telefonie (#jeden): imiona, karty po kolei, kto zaczyna
 ```
 
 ## Q Fiszki

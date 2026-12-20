@@ -67,6 +67,7 @@ if [[ "${1:-}" == moduly ]]; then   # Q Impo, Q Pytania, Q Fiszki: serwery na po
   if [[ "${2:-}" == serwer ]]; then echo "Serwery: http://localhost:8797/impo/ :8798/pytania/ :8799/fiszki/  (Ctrl+C kończy)"; wait; exit; fi
   export QQ_DENO=1; FAIL=0
   echo "== e2e_impo"; python3 tests/e2e_impo.py http://localhost:8797 || FAIL=1
+  echo "== e2e_impo_jeden"; python3 tests/e2e_impo_jeden.py http://localhost:8797 || FAIL=1
   echo "== e2e_pytania"; XLSXJS=vendor/xlsx.full.min.js python3 tests/e2e_pytania.py http://localhost:8798 || FAIL=1
   echo "== e2e_fiszki"; KATEX=vendor/katex python3 tests/e2e_fiszki.py http://localhost:8799 ${FISZKI_SHOTS:-} || FAIL=1
   "$DENO" run --allow-env --allow-read --allow-net tests/supabase/qfiszki_terminy_test.ts || FAIL=1

@@ -12,7 +12,7 @@
   var MODS = [
     { k: 'v2', n: 'Quiz', u: 'v2/', ic: 'quiz', h: [['Panel', 'v2/#admin'], ['Ekran dla sali', 'v2/#tv'], ['Grand Prix', 'v2/#gp']] },
     { k: 'glos', n: 'Głosowanie i opinie', u: 'v2/?glosowanie', ic: 'glos', h: [['Panel', 'v2/#admin/glosowanie'], ['Ekran dla sali', 'v2/?glosowanie#tv'], ['Historia wyników', 'v2/#historia']] },
-    { k: 'impo', n: 'Impostor', u: 'impo/', ic: 'impo', h: [['Prowadzenie gry', 'impo/#host'], ['Baza haseł', 'impo/#admin']] },
+    { k: 'impo', n: 'Impostor', u: 'impo/', ic: 'impo', h: [['Prowadzenie gry', 'impo/#host'], ['Gra na jednym telefonie', 'impo/#jeden'], ['Baza haseł', 'impo/#admin']] },
     { k: 'test', n: 'Sprawdzian', u: 'test/', ic: 'test', h: [['Panel', 'test/#host']] },
     { k: 'fiszki', n: 'Fiszki', u: 'fiszki/', ic: 'fisz', h: [['Postępy uczestników', 'fiszki/#admin']] },
     { k: 'pytania', n: 'Pytania z sali', u: 'pytania/', ic: 'pyt', h: [['Panel', 'pytania/#host']] },

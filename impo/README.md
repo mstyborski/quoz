@@ -2,7 +2,7 @@
 
 Gra „Impostor” z platformy QUOZ. Osobny adres (`/impo/`), osobny projekt Apps Script i osobny arkusz, więc wdrożenia nie dotykają quizu.
 
-Adresy: `impo/` (gracz, link z kodem `?g=ABCD`), `impo/#host` (prowadzenie gry, także na telefonie), `impo/#sala/KOD` (ekran dla sali na rzutnik: kod QR, gracze, zasady, punkty; bez PIN-u i bez przycisków, nigdy nie pokazuje hasła), `impo/#admin` (baza haseł).
+Adresy: `impo/` (gracz, link z kodem `?g=ABCD`), `impo/#host` (prowadzenie gry, także na telefonie), `impo/#sala/KOD` (ekran dla sali na rzutnik: kod QR, gracze, zasady, punkty; bez PIN-u i bez przycisków, nigdy nie pokazuje hasła), `impo/#admin` (baza haseł), `impo/#jeden` (gra na jednym telefonie: imiona graczy, telefon podawany z rąk do rąk, losowanie osoby zaczynającej i kolejka zgodnie z ruchem wskazówek zegara; PIN prowadzącego, hasła losowane na urządzeniu z kopii bazy, bez zapisu na serwerze).
 
 Warianty gry: Klasyczny (impostor nie zna hasła), Z podpowiedzią (dostaje podobne słowo i kategorię), Tajniak (dostaje podobne słowo jako swoje hasło). Liczba impostorów jest ograniczona do mniej niż połowy graczy. Punkty (od 2026-12-10, serwer Supabase): udane zgadnięcie hasła albo nieodkryty impostor daje impostorom 2 punkty, odkrycie impostora albo chybione zgadywanie daje pozostałym 1 punkt; punktację wyłącza się w „Więcej ustawień”.
 

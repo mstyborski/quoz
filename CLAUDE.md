@@ -16,7 +16,7 @@ Rodzina narzędzi dla grup i do nauki pod `https://mstyborski.github.io/quoz/` (
 |---|---|---|
 | `index.html` | strona startowa z kafelkami | – |
 | `v2/` | Quiz, Głosowanie i opinie, historia wyników | `supabase/functions/qquiz` (arkusz `v2/apps_script.gs` jako raport) |
-| `impo/` | Q Impo (Impostor) | `supabase/functions/qimpo` (arkusz `impo/apps_script.gs` jako raport) |
+| `impo/` | Q Impo (Impostor; `#jeden` – gra na jednym telefonie podawanym z rąk do rąk, prośba właściciela z 2026-12-20, test `tests/e2e_impo_jeden.py`) | `supabase/functions/qimpo` (arkusz `impo/apps_script.gs` jako raport) |
 | `fiszki/` | Q Fiszki | `supabase/functions/qfiszki` (arkusz `fiszki/apps_script.gs`: Sterowanie, Karty, raport) |
 | `pytania/` | Q Pytania (pytania z sali) | `supabase/functions/qpytania` (arkusz `pytania/apps_script.gs`: Sterowanie, raport) |
 | `test/` | Q Test (sprawdzian na telefonie) | `test/apps_script.gs` |

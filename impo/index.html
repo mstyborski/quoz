@@ -162,6 +162,8 @@ html[data-qskin]:not([data-qskin=mod]) .hbar{background:var(--card);box-shadow:0
 details.more{margin-top:14px}
 details.more summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:15px}
 .step button:disabled{opacity:.35;cursor:default}
+.jeden .wrap{padding-bottom:130px}
+.cl .ci.lrow{align-items:center;padding:6px 8px 6px 14px}.lrow .lno{color:var(--muted);font-variant-numeric:tabular-nums}.lrow .lact{display:flex;gap:6px}.lrow .ib{width:40px;height:40px;font-size:18px}
 .score{margin-top:16px}
 .score h3{font-size:18px;margin:0 0 8px}
 .score .sr{display:flex;justify-content:space-between;gap:12px;padding:6px 12px;border-radius:10px;font-size:17px}
@@ -325,7 +327,7 @@ function hostPage(code){
  function start(){if(!code)home();else{loadCats();poll()}}
  function home(){
   var last=ls("hostg");
-  show(brand("Prowadzenie gry")+'<h1 class="big">Nowa gra Impostor</h1><p class="sub">Powstanie gra z kodem i kodem QR. Gracze dołączają z telefonów, a hasła rozdaje się stąd. Na rzutnik albo telewizor otwórz „Ekran dla sali”.</p><p style="margin-top:22px" class="row"><button class="btn" id="new">Utwórz grę</button>'+(last?'<a class="btn ghost" href="#host/'+esc(last)+'">Wróć do gry '+esc(last)+'</a>':'')+'<a class="btn ghost" href="#admin">Baza haseł</a></p>');
+  show(brand("Prowadzenie gry")+'<h1 class="big">Nowa gra Impostor</h1><p class="sub">Powstanie gra z kodem i kodem QR. Gracze dołączają z telefonów, a hasła rozdaje się stąd. Na rzutnik albo telewizor otwórz „Ekran dla sali”.</p><p style="margin-top:22px" class="row"><button class="btn" id="new">Utwórz grę</button>'+(last?'<a class="btn ghost" href="#host/'+esc(last)+'">Wróć do gry '+esc(last)+'</a>':'')+'<a class="btn ghost" href="#admin">Baza haseł</a></p><div class="panel" style="margin-top:28px;max-width:720px"><h2>Gra na jednym telefonie</h2><p class="sub" style="font-size:16px">Bez dołączania: wpisujesz imiona graczy, telefon wędruje z rąk do rąk i każdy po kolei odkrywa swoją kartę. Potem aplikacja losuje, kto zaczyna.</p><p style="margin-top:14px"><a class="btn" id="one" href="#jeden">Gra na jednym telefonie</a></p></div>');
   $("new").onclick=function(){this.disabled=true;api({cmd:"create"}).then(function(d){if(!d.ok){toast(d.error||"Błąd",1);home();return}ls("hostg",d.code);location.hash="host/"+d.code}).catch(function(){toast("Brak połączenia z serwerem.",1);home()})}}
  function loadCats(){get("action=cats").then(function(d){cats=d.cats||[];sig="";draw()}).catch(function(){})}
  function poll(){if(busy)return;busy=true;get("action=hstate&g="+encodeURIComponent(code)).then(function(d){busy=false;if(!d.ok){theme(d);if(d.error==="nogame")ended();return}theme(d);OFF=d.now-Date.now();st=d;if(!O){O=JSON.parse(JSON.stringify(d.opt));O.turns=O.turns||"off";O.laps=O.laps||1;if(O.pts===undefined)O.pts=true}if(openOpts===null)openOpts=!d.round;draw()}).catch(function(){busy=false})}
@@ -457,12 +459,108 @@ function adminPage(){
  if(pin)load();else pinLogin("Baza haseł",function(p){pin=p;load()});
 }
 
+/* ---------- Gra na jednym telefonie (#jeden) ----------
+   Telefon prowadzącego wędruje z rąk do rąk: każdy po kolei odkrywa swoją kartę, potem aplikacja losuje,
+   kto zaczyna, i wskazuje kolejkę zgodnie z ruchem wskazówek zegara (w kolejności wpisanych imion).
+   Hasła pochodzą z bazy (PIN prowadzącego), losowanie odbywa się na urządzeniu; kopia bazy zostaje na
+   urządzeniu, więc kolejne rundy działają także bez internetu. Serwer nie zapisuje tych rund. */
+function localPage(){
+ document.body.className="jeden";setTitle("Gra na jednym telefonie");
+ var pin=ls("pin"),W=null,L,openOpts=false;
+ try{L=JSON.parse(ls("loc")||"null")}catch(e){L=null}
+ if(!L||!Array.isArray(L.names))L={names:[],o:{cats:[],imp:1,clue:"hint",showCat:true,laps:1},r:null};
+ if(L.r&&L.r.ph==="card")L.r.ph="pass";   // po odświeżeniu strony karta jest zakryta
+ function keep(){ls("loc",JSON.stringify(L))}
+ function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+ function nk(s){return String(s).toLocaleLowerCase("pl").replace(/\s+/g," ").trim()}
+ function words(){
+  try{var c=JSON.parse(ls("lw")||"null");if(c&&c.length)W=c}catch(e){}
+  if(!pin){if(W){draw();return}pinLogin("Gra na jednym telefonie",function(p){pin=p;words()});return}
+  if(!W)show(brand("Gra na jednym telefonie")+'<p class="sub">Wczytywanie haseł…</p>');
+  postJ({type:"admin",op:"load",pin:pin}).then(function(d){
+   if(!d.ok){if(d.error==="pin"){ls("pin","");pin="";pinLogin("Gra na jednym telefonie",function(p){pin=p;words()},"Nieprawidłowy PIN.")}else if(!W)fail(d.error);else draw();return}
+   theme(d);W=(d.words||[]).filter(function(w){return w.on}).map(function(w){return[w.cat,w.word,w.alt||[]]});ls("lw",JSON.stringify(W));draw()
+  }).catch(function(){if(W)draw();else fail("Brak połączenia z serwerem.")})}
+ function fail(m){show(brand("Gra na jednym telefonie")+'<h1 class="big">Nie udało się wczytać haseł</h1><div class="msg">'+esc(m||"Błąd serwera.")+'</div><p style="margin-top:20px"><button class="btn" id="lre">Spróbuj ponownie</button></p>');$("lre").onclick=words}
+ function catsOf(){var m={},out=[];(W||[]).forEach(function(w){if(!m[w[0]]){m[w[0]]={name:w[0],n:0};out.push(m[w[0]])}m[w[0]].n++});return out}
+ function deal(){
+  var o=L.o,n=L.names.length,ws=(W||[]).filter(function(w){return!o.cats.length||o.cats.indexOf(w[0])>=0});
+  if(!ws.length){toast("Brak aktywnych haseł w wybranych kategoriach.",1);return}
+  var used=[];try{used=JSON.parse(ls("lused")||"[]")}catch(e){}
+  var pool=ws.filter(function(w){return used.indexOf(w[0]+"|"+w[1])<0});if(!pool.length){used=[];pool=ws}
+  var w=rnd(pool);used.push(w[0]+"|"+w[1]);ls("lused",JSON.stringify(used.slice(-150)));
+  var h="";if(w[2].length)h=rnd(w[2]);else{var same=(W||[]).filter(function(x){return x[0]===w[0]&&nk(x[1])!==nk(w[1])});if(same.length)h=rnd(same)[1]}
+  var idx=L.names.map(function(_,i){return i});for(var i=idx.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t}
+  var clue=o.clue==="under"&&!h?"none":o.clue;
+  L.r={n:(L.r?L.r.n:0)+1,w:w[1],c:w[0],h:h,clue:clue,showCat:o.showCat||clue==="under",imps:idx.slice(0,Math.min(o.imp,maxImp(n))),i:0,ph:"pass",start:Math.floor(Math.random()*n),t:0,laps:o.laps||1};
+  keep();draw();window.scrollTo(0,0)}
+ function setupHtml(){var o=L.o,n=L.names.length,mx=maxImp(n),cs=catsOf();if(o.imp>mx)o.imp=mx;
+  var h=brand("Gra na jednym telefonie")+'<p class="eyebrow">Jeden telefon dla wszystkich</p><h1 class="big">Kto gra?</h1><p class="sub">Wpiszcie imiona w kolejności, w jakiej siedzicie, zgodnie z ruchem wskazówek zegara. Potem telefon wędruje z rąk do rąk i każdy po kolei odkrywa swoją kartę.</p>';
+  h+='<div class="tbox"><div class="row" style="margin-top:0"><input class="name" id="lnm" maxlength="20" autocomplete="off" placeholder="Imię gracza"><button class="btn" id="ladd">Dodaj</button></div></div>';
+  h+=n?'<div class="cl" id="llist">'+L.names.map(function(x,i){return'<div class="ci lrow"><span><span class="lno">'+(i+1)+'.</span> '+esc(x)+'</span><span class="lact">'+(i?'<button class="ib" data-up="'+i+'" title="Przesuń wyżej" aria-label="Przesuń wyżej: '+esc(x)+'">↑</button>':'')+'<button class="ib del" data-del="'+i+'" title="Usuń" aria-label="Usuń: '+esc(x)+'">×</button></span></div>'}).join("")+'</div>':'';
+  h+='<p class="sub" style="font-size:15px">'+(n<3?'Potrzeba co najmniej 3 graczy.':'Graczy: '+n+'. Strzałka przesuwa osobę wyżej, gdyby kolejność przy stole była inna.')+'</p>';
+  var v=VARS.filter(function(x){return x[0]===o.clue})[0];
+  if(!openOpts)h+='<div class="panel" style="margin-top:18px"><div class="sumline"><div><h2>Ustawienia</h2><div class="sv">'+esc((o.cats.length?o.cats.join(", "):"wszystkie kategorie")+' · '+o.imp+' '+(o.imp===1?'impostor':'impostorów')+' · '+(v?v[1]:'')+(o.laps>1?' · '+o.laps+' kolejki':''))+'</div></div><button class="btn ghost" id="lopen" style="font-size:15px;padding:10px 14px">Zmień</button></div></div>';
+  else{h+='<div class="panel" style="margin-top:18px"><div class="sumline"><h2>Ustawienia</h2><button class="btn ghost" id="lclose" style="font-size:15px;padding:8px 12px">Zwiń</button></div>';
+   h+='<div class="opt"><span class="alab">Wariant gry</span><div class="seg" id="lclue">'+VARS.map(function(c){return'<button data-v="'+c[0]+'" class="'+(o.clue===c[0]?"on":"")+'">'+c[1]+'</button>'}).join("")+'</div><div class="vdesc">'+esc(varDesc(o))+'</div></div>';
+   h+='<div class="opt"><span class="alab">Kategorie</span><div class="seg" id="lcat"><button data-c="" class="'+(o.cats.length?"":"on")+'">Wszystkie</button>'+cs.map(function(c){return'<button data-c="'+esc(c.name)+'" class="'+(o.cats.indexOf(c.name)>=0?"on":"")+'">'+esc(c.name)+'<small>'+c.n+'</small></button>'}).join("")+'</div></div>';
+   h+='<div class="row" style="gap:28px;align-items:flex-start"><div class="opt"><span class="alab">Liczba impostorów</span><div class="step"><button id="lim-"'+(o.imp<=1?' disabled':'')+' aria-label="Mniej">−</button><span>'+o.imp+'</span><button id="lim+"'+(o.imp>=mx?' disabled':'')+' aria-label="Więcej">+</button></div>'+(n>=3?'<div class="ainfo" style="margin-top:6px;font-size:13px">Przy '+n+' graczach najwyżej '+mx+'.</div>':'')+'</div>';
+   h+='<div class="opt"><span class="alab">Liczba kolejek</span><div class="seg" id="llaps">'+[1,2,3].map(function(k){return'<button data-n="'+k+'" class="'+(o.laps===k?"on":"")+'">'+k+'</button>'}).join("")+'</div></div></div>';
+   h+='<div class="opt"><label class="swl"><span class="sw"><input type="checkbox" id="lshow"'+(o.showCat||o.clue==="under"?" checked":"")+(o.clue==="under"?" disabled":"")+'><span></span></span>Impostor widzi kategorię</label></div></div>'}
+  h+='<p style="margin-top:22px"><button class="btn wide" id="lgo"'+(n<3?' disabled':'')+'>Rozdaj karty</button></p>';
+  h+='<p style="margin-top:18px;text-align:center"><a class="linkbtn" href="#host">Gra z telefonami wszystkich graczy</a></p>';
+  return h}
+ function wireSetup(){var o=L.o,i=$("lnm");
+  function add(){var v=i.value.replace(/\s+/g," ").trim().slice(0,20);if(!v){i.focus();return}
+   if(L.names.some(function(x){return nk(x)===nk(v)})){toast("To imię już jest na liście. Dodaj na przykład inicjał nazwiska.",1);i.focus();return}
+   if(L.names.length>=20){toast("Najwyżej 20 graczy.",1);return}
+   L.names.push(v);keep();draw();$("lnm").focus()}
+  $("ladd").onclick=add;i.onkeydown=function(e){if(e.key==="Enter")add()};
+  Array.prototype.forEach.call(document.querySelectorAll("[data-up]"),function(b){b.onclick=function(){var k=+b.getAttribute("data-up"),t=L.names[k];L.names[k]=L.names[k-1];L.names[k-1]=t;keep();draw()}});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-del]"),function(b){b.onclick=function(){L.names.splice(+b.getAttribute("data-del"),1);keep();draw()}});
+  var x=$("lopen");if(x)x.onclick=function(){openOpts=true;draw()};x=$("lclose");if(x)x.onclick=function(){openOpts=false;draw()};
+  Array.prototype.forEach.call(document.querySelectorAll("#lclue button"),function(b){b.onclick=function(){o.clue=b.getAttribute("data-v");keep();draw()}});
+  Array.prototype.forEach.call(document.querySelectorAll("#lcat button"),function(b){b.onclick=function(){var c=b.getAttribute("data-c");if(!c)o.cats=[];else{var k=o.cats.indexOf(c);if(k>=0)o.cats.splice(k,1);else o.cats.push(c)}keep();draw()}});
+  Array.prototype.forEach.call(document.querySelectorAll("#llaps button"),function(b){b.onclick=function(){o.laps=+b.getAttribute("data-n");keep();draw()}});
+  x=$("lim-");if(x)x.onclick=function(){o.imp=Math.max(1,o.imp-1);keep();draw()};x=$("lim+");if(x)x.onclick=function(){o.imp=Math.min(maxImp(L.names.length),o.imp+1);keep();draw()};
+  x=$("lshow");if(x)x.onchange=function(){o.showCat=x.checked;keep();draw()};
+  $("lgo").onclick=deal}
+ function order(){var r=L.r,n=L.names.length,out=[];for(var k=0;k<n;k++)out.push(L.names[(r.start+k)%n]);return out}
+ function draw(){var r=L.r;
+  if(!r){show(setupHtml());wireSetup();return}
+  var n=L.names.length,head='<p class="eyebrow">Runda '+r.n+(r.ph==="pass"||r.ph==="card"?' · karta '+(r.i+1)+' z '+n:'')+'</p>',nm=L.names[r.i];
+  if(r.ph==="pass"){
+   show(brand("Gra na jednym telefonie")+head+'<h1 class="big">Podaj telefon: '+esc(nm)+'</h1><p class="sub">Tylko '+esc(nm)+' patrzy teraz na ekran.</p><button class="card cover" id="lshowc"><span class="in"><span class="lbl">Karta dla</span><span class="word" style="font-size:clamp(30px,9vw,48px)">'+esc(nm)+'</span><span class="tap">Dotknij, aby zobaczyć</span></span></button><p style="margin-top:26px;text-align:center"><button class="linkbtn" id="lstop">Przerwij rundę</button></p>');
+   $("lshowc").onclick=function(){r.ph="card";draw()};$("lstop").onclick=stop;return}
+  if(r.ph==="card"){var imp=r.imps.indexOf(r.i)>=0,inner;
+   if(imp&&r.clue!=="under")inner='<span class="lbl">'+esc(nm)+', twoja rola</span><span class="word">Jesteś impostorem</span>'+(r.showCat?'<span class="hint">Kategoria: <b>'+esc(r.c)+'</b></span>':'<span class="hint">Nie znasz kategorii.</span>')+(r.clue==="hint"&&r.h?'<span class="hint">Podpowiedź: <b>'+esc(r.h)+'</b></span>':'')+(r.imps.length>1?'<span class="hint">W tej rundzie jest więcej niż jeden impostor.</span>':'');
+   else inner='<span class="lbl">'+esc(nm)+', twoje hasło</span><span class="word">'+esc(imp?r.h:r.w)+'</span><span class="hint">Kategoria: <b>'+esc(r.c)+'</b></span>';
+   var last=r.i>=n-1;
+   show(head+'<div class="card'+(imp&&r.clue!=="under"?' imp':'')+'" id="lcard"><span class="in">'+inner+'</span></div><p style="margin-top:18px"><button class="btn wide" id="lhide">'+(last?'Zakryj kartę':'Zakryj i podaj telefon dalej')+'</button></p>'+(last?'':'<p class="sub" style="font-size:15px;text-align:center">Następnie: '+esc(L.names[r.i+1])+'</p>'));
+   $("lhide").onclick=function(){if(last){r.ph="talk";r.t=0}else{r.i++;r.ph="pass"}keep();draw();window.scrollTo(0,0)};return}
+  if(r.ph==="talk"){var od=order(),tot=n*r.laps,cur=r.t<tot?od[r.t%n]:null,cl='<div class="cl">';
+   for(var t=0;t<tot;t++){if(r.laps>1&&t%n===0)cl+='<div class="lap">Kolejka '+(t/n+1)+'</div>';cl+='<div class="ci'+(t===r.t?' cur':'')+(t>r.t?' todo':'')+'"><span>'+esc(od[t%n])+'</span><span class="w">'+(t<r.t?'✓':(t===r.t?'mówi teraz':''))+'</span></div>'}
+   cl+='</div>';
+   show(brand("Gra na jednym telefonie")+head+'<p class="eyebrow" style="color:var(--muted)">Wszyscy znają swoje karty</p><h1 class="big">Zaczyna: '+esc(od[0])+'</h1><p class="sub">Dalej zgodnie z ruchem wskazówek zegara. Każdy mówi jedno słowo kojarzące się z hasłem, tak żeby swoi poznali, że zna hasło, a impostor się nie domyślił.</p>'
+    +(cur?'<div class="tbox mine"><b>Teraz: '+esc(cur)+'</b><div class="row"><button class="btn wide" id="lnext">Gotowe, następna osoba</button></div></div>':'<div class="tbox">Wszyscy się wypowiedzieli. Wskażcie razem, kto jest impostorem, na przykład na trzy-cztery palcem.</div>')
+    +cl+'<p style="margin-top:22px"><button class="btn'+(cur?' ghost':'')+' wide" id="lrev">Odkryj impostora</button></p><p style="margin-top:18px;text-align:center"><button class="linkbtn" id="lstop">Przerwij rundę</button></p>');
+   var b=$("lnext");if(b)b.onclick=function(){r.t++;keep();draw()};
+   $("lrev").onclick=function(){QOkno.pytaj({tytul:"Odkryć impostora?",tekst:"Telefon pokaże impostora i hasło wszystkim przy stole.",ok:"Odkryj"}).then(function(y){if(y){r.ph="reveal";keep();draw();window.scrollTo(0,0)}})};
+   $("lstop").onclick=stop;return}
+  var one=r.imps.length===1,ni=r.imps.map(function(k){return L.names[k]});
+  show(brand("Gra na jednym telefonie")+head+'<p class="eyebrow" style="color:var(--muted)">'+(one?'Impostor w tej rundzie':'Impostorzy w tej rundzie')+'</p><div class="reveal" style="font-size:clamp(32px,10vw,56px)">'+esc(ni.join(", "))+'</div><div class="msg">Hasło: <b>'+esc(r.w)+'</b> <span style="color:var(--muted)">('+esc(r.c)+')</span>'+(r.h&&r.clue!=="none"?'<br>Impostor '+(r.clue==="under"?'dostał hasło':'dostał podpowiedź')+': <b>'+esc(r.h)+'</b>':'')+'</div><p style="margin-top:22px"><button class="btn wide" id="lagain">Następna runda</button></p><p style="margin-top:10px"><button class="btn ghost wide" id="lset">Zmień graczy lub ustawienia</button></p>');
+  $("lagain").onclick=deal;$("lset").onclick=function(){L.r=null;keep();draw()}}
+ function stop(){QOkno.pytaj({tytul:"Przerwać rundę?",tekst:"Wrócisz do listy graczy, a hasło nie zostanie ujawnione.",ok:"Przerwij rundę",grozne:true}).then(function(y){if(y){L.r=null;keep();draw()}})}
+ words();
+}
+
 /* ---------- Start ---------- */
 function route(){
  tickers.forEach(clearInterval);tickers=[];document.body.className="";
  var h=location.hash.replace("#","");
  if(!SCRIPT_URL){show(brand()+'<h1 class="big">Gra nie jest jeszcze podłączona</h1><div class="msg">Brak adresu serwera (SCRIPT_URL w pliku impo/index.html).</div>');return}
  if(h==="admin"){adminPage();return}
+ if(h==="jeden"){localPage();return}
  if(h==="host"||h.indexOf("host/")===0){hostPage(code4(h.split("/")[1]||""));return}
  if(h.indexOf("sala")===0){salaPage(code4(h.split("/")[1]||""));return}
  var m=location.search.match(/[?&]g=([^&]+)/);
