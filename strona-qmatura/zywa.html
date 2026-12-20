@@ -147,7 +147,7 @@
     <h2>Trzy kroki na start</h2>
     <p class="wst">Pierwsze zadanie rozwiążesz kilka minut po zakupie.</p>
     <ol class="kroki">
-      <li><h3>Kup dostęp</h3><p>Jedna opłata do 30 czerwca 2027. BLIK, Przelewy24 albo karta.</p></li>
+      <li><h3>Kup dostęp</h3><p>Jedna opłata, dostęp do 31 sierpnia 2027. BLIK, Przelewy24 albo karta.</p></li>
       <li><h3>Ustaw cel i termin</h3><p>Wybierz poziom, docelowy wynik i liczbę arkuszy do matury.</p></li>
       <li><h3>Rozwiązuj zadania z planu</h3><p>Karta „Teraz” podpowiada, od czego zacząć dziś.</p></li>
     </ol>
@@ -157,20 +157,47 @@
 <section class="sek" id="cena">
   <div class="w">
     <h2>Cena</h2>
-    <p class="wst">Jeden dostęp na cały rok szkolny. Bez abonamentu i bez ukrytych opłat.</p>
-    <div class="cena">
-      <div style="font-weight:600">Q Matura 2027</div>
-      <div data-promo-etykieta hidden class="promo"></div>
-      <div class="kwota" data-kwota><b><span class="uzup">cena do ustalenia</span></b></div>
-      <div class="pod">jednorazowo, z VAT · dostęp do <span data-dostep>30 czerwca 2027</span></div>
-      <ul>
-        <li>Poziom podstawowy i rozszerzony</li>
-        <li>Wszystkie zadania, podpowiedzi i rozwiązania</li>
-        <li>Plan pracy i prognoza wyniku</li>
-        <li>Nowe zadania dodawane w trakcie roku</li>
-      </ul>
-      <a class="btn" data-kup href="#cena" aria-disabled="true">Zakup będzie dostępny wkrótce</a>
-      <p class="pod">BLIK · Przelewy24 · karta płatnicza</p>
+    <p class="wst">Jedna opłata, bez abonamentu. Dostęp trwa do 31 sierpnia 2027, więc obejmuje także sierpniową poprawkę.</p>
+    <!-- Ceny z propozycji cennika z 2026-12-20 (do zatwierdzenia przez właściciela). Bez przekreślania ceny regularnej (dyrektywa Omnibus). -->
+    <div class="pakiety" data-cennik>
+      <article class="pakiet">
+        <h3>Poziom podstawowy</h3>
+        <div class="okres" data-okres>Cena na start do 15 stycznia</div>
+        <div class="kwota"><b data-pp>169 zł</b></div>
+        <div class="pod">jednorazowo, z VAT · dostęp do 31 sierpnia 2027</div>
+        <ul>
+          <li>Wszystkie zadania z arkuszy CKE dla poziomu podstawowego</li>
+          <li>Podpowiedzi i rozwiązania opowiedziane zdaniami</li>
+          <li>Plan pracy, powtórki i prognoza wyniku</li>
+        </ul>
+        <a class="btn obrys" data-kup href="#cena" aria-disabled="true">Zakup wkrótce</a>
+      </article>
+      <article class="pakiet glowny">
+        <div class="wstega">Zawiera poziom podstawowy</div>
+        <h3>Poziom rozszerzony</h3>
+        <div class="okres" data-okres>Cena na start do 15 stycznia</div>
+        <div class="kwota"><b data-pr>219 zł</b></div>
+        <div class="pod">jednorazowo, z VAT · dostęp do 31 sierpnia 2027</div>
+        <ul>
+          <li>Wszystko z pakietu podstawowego</li>
+          <li>Zadania z arkuszy CKE dla poziomu rozszerzonego</li>
+          <li>Osobna prognoza wyniku dla każdego poziomu</li>
+        </ul>
+        <a class="btn" data-kup href="#cena" aria-disabled="true">Zakup wkrótce</a>
+      </article>
+    </div>
+    <div class="harmonogram">
+      <h3>Jak zmienia się cena</h3>
+      <table>
+        <thead><tr><th>Okres</th><th><span class="dl">Podstawowy</span><span class="kr">PP</span></th><th><span class="dl">Rozszerzony</span><span class="kr">PR</span></th></tr></thead>
+        <tbody>
+          <tr data-od="2026-01-01" data-do="2027-01-15"><td><b>Cena na start</b><span>do 15 stycznia 2027</span></td><td>169 zł</td><td>219 zł</td></tr>
+          <tr data-od="2027-01-16" data-do="2027-04-15"><td><b>Cena regularna</b><span>16 stycznia – 15 kwietnia</span></td><td>199 zł</td><td>259 zł</td></tr>
+          <tr data-od="2027-04-16" data-do="2027-05-11"><td><b>Ostatnia prosta</b><span>16 kwietnia – 11 maja, krótszy dostęp przed maturą</span></td><td>119 zł</td><td>149 zł</td></tr>
+          <tr data-od="2027-07-01" data-do="2027-08-20"><td><b>Poprawka</b><span>1 lipca – 20 sierpnia, dla nowych użytkowników</span></td><td>99 zł</td><td>–</td></tr>
+        </tbody>
+      </table>
+      <p class="pod">Z kodem nauczyciela: 149 zł za poziom podstawowy i 199 zł za rozszerzony. Płatność BLIK, Przelewy24 albo kartą.</p>
     </div>
   </div>
 </section>
@@ -181,7 +208,7 @@
     <p class="wst">Najczęstsze pytania przed zakupem.</p>
     <div class="pyt">
       <details><summary>Czy trzeba coś instalować?</summary><p>Nie. Q Matura działa w przeglądarce na telefonie, tablecie i komputerze. Możesz ją też dodać do ekranu głównego telefonu i otwierać jak zwykłą aplikację.</p></details>
-      <details><summary>Co się stanie po 30 czerwca 2027?</summary><p>Dostęp wygaśnie. Nie odnawia się sam i nie pobiera dalszych opłat. <span class="uzup tylko-robocza">Do uzupełnienia: co dzieje się z kontem i danymi po zakończeniu dostępu.</span></p></details>
+      <details><summary>Co się stanie po 31 sierpnia 2027?</summary><p>Dostęp wygaśnie. Nie odnawia się sam i nie pobiera dalszych opłat. <span class="uzup tylko-robocza">Do uzupełnienia: co dzieje się z kontem i danymi po zakończeniu dostępu.</span></p></details>
       <details><summary>Czy mogę zrezygnować po zakupie?</summary><p><span class="uzup">Do uzupełnienia po opinii prawnej: prawo odstąpienia od umowy i zasady zwrotu.</span></p></details>
       <details><summary>Jakie dane zbieracie?</summary><p>Tylko adres e-mail do logowania i imię, którym aplikacja zwraca się do ucznia. Dane przechowujemy na serwerach w Unii Europejskiej. Szczegóły są w <a href="prywatnosc.html">polityce prywatności</a>.</p></details>
       <details><summary>Jestem nauczycielem. Czy mogę korzystać z Q Matury z uczniami?</summary><p>Tak. Nauczyciel widzi postępy swoich uczniów i raport przed każdym spotkaniem. Szczegóły są na stronie <a href="jak-to-dziala.html#nauczyciel">dla nauczycieli i szkół</a>.</p></details>
@@ -211,6 +238,19 @@
 
 <script src="strona.js"></script>
 <script>
+// cennik: zaznacza bieżący okres i wpisuje jego ceny do pakietów (czas polski)
+(function () {
+  var t = new Date(), w = document.querySelectorAll('[data-cennik] ~ .harmonogram tr[data-od]'), r = null;
+  for (var i = 0; i < w.length; i++) {
+    if (t >= new Date(w[i].dataset.od + 'T00:00:00+01:00') && t <= new Date(w[i].dataset.do + 'T23:59:59+02:00')) r = w[i];
+  }
+  if (!r) return;
+  r.classList.add('teraz');
+  var c = r.querySelectorAll('td'), nazwa = r.querySelector('b').textContent, kiedy = r.querySelector('span').textContent.split(',')[0];
+  document.querySelector('[data-pp]').textContent = c[1].textContent;
+  if (c[2].textContent !== '–') document.querySelector('[data-pr]').textContent = c[2].textContent;
+  document.querySelectorAll('[data-okres]').forEach(function (e) { e.textContent = nazwa + ' · ' + kiedy; });
+})();
 // przenikanie zdjęć w nagłówku: raz dziewczyna, raz chłopak; przy ograniczeniu ruchu zostaje pierwsze zdjęcie
 (function () {
   var f = document.querySelectorAll('.fotos .ft');
