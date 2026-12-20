@@ -47,7 +47,7 @@ export async function cleanup(sql: Sql, force = false): Promise<number> {
 
 // ---------- wydarzenie ----------
 const EVCOLS = `w.id, w.kod, w.nazwa, w.termin, w.koniec, w.strefa, w.miejsce, w.opis, w.program, w.dress_code, w.motyw, w.pin_hash,
-  w.termin_odp, w.termin_pytan, w.sala, w.ogloszenie, w.ogloszenie_od, w.usun_po::text as usun_po, w.utworzono, w.jedzenie_pyt, w.jedzenie_podp, w.powiadom, w.whatsapp, w.kto_pyt,
+  w.termin_odp, w.termin_pytan, w.sala, w.ogloszenie, w.ogloszenie_od, w.usun_po::text as usun_po, w.utworzono, w.jedzenie_pyt, w.jedzenie_podp, w.powiadom, w.whatsapp, w.kto_pyt, w.podglad,
   to_char(w.termin at time zone w.strefa, 'YYYY-MM-DD"T"HH24:MI') as termin_l,
   to_char(w.koniec at time zone w.strefa, 'YYYY-MM-DD"T"HH24:MI') as koniec_l,
   to_char(w.termin_odp at time zone w.strefa, 'YYYY-MM-DD"T"HH24:MI') as odp_l,
@@ -345,7 +345,7 @@ async function panel(sql: Sql, w: O, owner: boolean, env: Env = () => undefined)
   const ev = pub(w);
   return {
     ok: 1, owner, ev: { ...ev, id: Number(w.id), ma_pin: !!w.pin_hash, usun_po: w.usun_po || '', sala: sala(w),
-      termin_odp_l: w.odp_l || '', termin_pytan_l: w.pyt_l || '', powiadom: w.powiadom || '', mail: !!env('RESEND_API_KEY'), whatsapp: waList(w).map((x) => ({ tel: x.tel })) },
+      termin_odp_l: w.odp_l || '', termin_pytan_l: w.pyt_l || '', powiadom: w.powiadom || '', mail: !!env('RESEND_API_KEY'), whatsapp: waList(w).map((x) => ({ tel: x.tel })), podglad: w.podglad || '' },
     goscie: gs.map((g: O) => ({ id: Number(g.id), imie: g.imie, kod: g.kod, odp: g.odp || '', osoby: g.osoby, uwaga: g.uwaga, jedzenie: g.jedzenie || '', kto: g.kto || [], odp_czas: iso(g.odp_czas), zadania: g.zadania })),
     zadania: zs.map((z: O) => ({ id: Number(z.id), nazwa: z.nazwa, opis: z.opis, kategoria: z.kategoria, limit: z.limit_osob, gospodarz: z.gospodarz, kto: z.kto })),
     pytania: qs.map((q: O) => ({ id: Number(q.id), autor: Number(q.autor), autor_imie: q.autor_imie, typ: q.typ, tresc: q.tresc, warianty: q.warianty, poprawna: q.poprawna,
@@ -562,6 +562,12 @@ async function hostOp(sql: Sql, d: O, ip: string, env: Env): Promise<O> {
       if (d.runda !== undefined) await sql`update qimpreza.pytania set runda = ${int(d.runda) === 2 ? 2 : 1} where id = ${q.id}`;
       return await again();
     }
+    case 'podglad': {   // link podglądu dla współgospodarza: nowy kod (dawny przestaje działać) albo wyłączenie
+      const k = d.wlacz ? newCode(16) : null;
+      await sql`update qimpreza.wydarzenia set podglad = ${k}, zmiana = now() where id = ${wid}`;
+      await log(sql, M, kto, k ? 'nowy link podglądu' : 'wyłączenie linku podglądu', w.kod);
+      return await again();
+    }
     case 'eksportCsv': {
       const P = await panel(sql, w, owner, env);
       await log(sql, M, kto, 'eksport odpowiedzi', w.kod);
@@ -608,6 +614,21 @@ async function hostOp(sql: Sql, d: O, ip: string, env: Env): Promise<O> {
 }
 
 // ---------- wejście ----------
+// Podgląd współgospodarza (kod wydarzenia + kod podglądu): goście, odpowiedzi, jedzenie i zadania, tylko do odczytu.
+// Bez osobistych kodów gości, pytań do Quizu, ciekawostek „Kto to?”, PIN-u i ustawień powiadomień.
+export async function podglad(sql: Sql, d: O, ip: string): Promise<O> {
+  if (await peek(sql, 'qi_blad|' + ip) >= 30) return { ok: 0, error: 'Zbyt wiele nieudanych prób. Spróbuj ponownie za 10 minut.' };
+  await cleanup(sql);
+  const w = await evByCode(sql, ckey(d.w)), k = ckey(d.k);
+  if (!w || !w.podglad || k.length < 12 || !safeEq(w.podglad, k)) { await bump(sql, 'qi_blad|' + ip, 600); return { ok: 0, error: 'Ten link podglądu nie działa. Poproś gospodarza o nowy.' }; }
+  const P = await panel(sql, w, false);
+  return {
+    ok: 1, ev: pub(w), teraz: new Date().toISOString(),
+    goscie: P.goscie.map((g: O) => ({ imie: g.imie, odp: g.odp, osoby: g.osoby, uwaga: g.uwaga, jedzenie: g.jedzenie, zadania: g.zadania, odp_czas: g.odp_czas })),
+    zadania: P.zadania.map((z: O) => ({ nazwa: z.nazwa, opis: z.opis, kategoria: z.kategoria, limit: z.limit, gospodarz: z.gospodarz, kto: (z.kto || []).map((x: O) => x.imie) })),
+  };
+}
+
 export async function handle(req: Request, sql: Sql, env: Env): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'content-type' } });
   const ip = ipOf(req);
@@ -637,6 +658,7 @@ export async function handle(req: Request, sql: Sql, env: Env): Promise<Response
     const g = await gate(sql, req, big ? '' : body, M); if (g) return json(g);
     if (d.type === 'admin') return json(await hostOp(sql, d, ip, env));
     if (d.type === 'gosc') return json(await guestOp(sql, d, ip, env));
+    if (d.type === 'podglad') return json(await podglad(sql, d, ip));
     return json({ ok: 0, error: 'unknown type' });
   } catch (err) {
     console.error(err);

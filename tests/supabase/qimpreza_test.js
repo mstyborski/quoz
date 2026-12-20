@@ -137,6 +137,22 @@ const local = (ms) => { const t = new Date(Date.now() + ms + 3600e3); return t.t
   ok((await host('zestawienie')).goscie.find((g) => g.id === A.id).kto[0].tekst.includes('szermierce'), 'gospodarz widzi ciekawostkę z imieniem');
   ok((await host('edytujGoscia', { id: D.id, imie: D.imie, odp: 'tak', osoby: 1, uwaga: '', jedzenie: 'Owoce' })).goscie.find((g) => g.id === D.id).jedzenie === 'Owoce', 'gospodarz poprawia jedzenie gościa');
 
+  // podgląd współgospodarza
+  const pv = (k) => post({ type: 'podglad', w: W, k });
+  ok((await pv('AAAAAAAAAAAAAAAA')).ok === 0, 'podgląd: wyłączony bez linku');
+  let PV = await host('podglad', { wlacz: true });
+  const K1 = PV.ev.podglad;
+  ok(PV.ok && /^[A-Z0-9]{16}$/.test(K1), 'podgląd: gospodarz tworzy link');
+  let V = await pv(K1), VS = JSON.stringify(V);
+  ok(V.ok && V.goscie.length >= 4 && V.goscie.some((g) => g.jedzenie === 'Owoce') && Array.isArray(V.zadania), 'podgląd: goście, jedzenie, zadania');
+  ok(!VS.includes('szermierce') && !VS.includes(A.kod) && !/"pytania"|"kod":"[A-Z0-9]{12}"|pin|powiadom|whatsapp/.test(VS), 'podgląd: bez ciekawostek, pytań, kodów gości i ustawień');
+  ok((await pv(K1.slice(0, 15) + (K1[15] === 'A' ? 'B' : 'A'))).ok === 0, 'podgląd: zły kod odrzucony');
+  PV = await host('podglad', { wlacz: true });
+  ok(PV.ev.podglad !== K1 && (await pv(K1)).ok === 0 && (await pv(PV.ev.podglad)).ok === 1, 'podgląd: nowy link unieważnia dawny');
+  PV = await host('podglad', { wlacz: false });
+  ok(PV.ev.podglad === '' && (await pv(K1)).ok === 0, 'podgląd: wyłączenie');
+  await host('podglad', { wlacz: true });
+
   // zadania i limit przy jednoczesnych zapisach
   P = await host('zapiszZadanie', { nazwa: 'Sałatka', kategoria: 'jedzenie', limit: 1 });
   P = await host('zapiszZadanie', { nazwa: 'Szampan', kategoria: 'inne', limit: 0, gospodarz: true });

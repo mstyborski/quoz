@@ -9,6 +9,7 @@ Organizacja spotkania towarzyskiego: strona z zaproszeniem, potwierdzanie obecno
 | gość z osobistym linkiem | `impreza/?w=KOD#g=OSOBISTY_KOD` | zaproszenie ze swoim imieniem, odpowiedź, zadania, swoje pytanie |
 | ktoś z samym kodem wydarzenia | `impreza/?w=KOD` | tylko zaproszenie, bez możliwości odpowiedzi |
 | gospodarz | `impreza/#admin` | panel wydarzenia (kod wydarzenia i PIN gospodarza) |
+| współgospodarz | `impreza/#podglad/KOD/KOD_PODGLĄDU` | podgląd tylko do odczytu: liczby, goście z odpowiedziami i uwagami, jedzenie, zadania; bez Quizu |
 | sala | `impreza/#sala/KOD` | powitanie z kodem QR albo odliczanie; bez imion i bez PIN-u |
 
 Osobisty kod (12 znaków) jest we fragmencie adresu po `#`, więc nie trafia do logów serwera WWW. Strona zapamiętuje go na telefonie gościa i usuwa z paska adresu; kolejne wejście z samym `?w=KOD` rozpoznaje gościa. Kod wydarzenia ma 8 znaków bez liter i cyfr mylących (0/O, 1/I/L).
@@ -40,6 +41,8 @@ Nowe wydarzenie zakłada właściciel QUOZ swoim PIN-em (ten sam co w Q Maturze 
 ## Panel gospodarza
 
 **Goście**: zestawienie (osoby potwierdzone, „może”, odmowy, bez odpowiedzi), dodawanie wielu gości naraz (imię z inicjałem albo pseudonim, każdy w osobnym wierszu), przy każdym gościu „Wyślij”: na telefonie otwiera wybór komunikatora, na komputerze kopiuje do schowka krótki tekst z osobistym linkiem. Tekst zaproszenia można zmienić (wstawki `{imie}`, `{nazwa}`, `{termin}`, `{link}`; zostaje na urządzeniu gospodarza). „✎” zmienia imię, wpisuje odpowiedź przekazaną telefonicznie (także to, co gość przyniesie) albo nadaje nowy link (dawny przestaje działać). Zestawienie pobiera się w CSV (kolumny: gość, odpowiedź, liczba osób, uwaga, jedzenie, zadania, pytanie, czas). Gdy goście zgłaszają jedzenie, karta „Jedzenie od gości” zbiera potrawy z imionami, a przy gościu na liście widać „🍽️ …”.
+
+**Podgląd dla współgospodarza** (od 2026-12-20, karta w zakładce Goście): „Utwórz link podglądu” daje link tylko do odczytu, np. dla drugiej osoby organizującej. Pokazuje zestawienie odpowiedzi, kto co przynosi do jedzenia, obsadę zadań i listę gości z odpowiedzią, liczbą osób, uwagą i zadaniami; odświeża się co minutę. Nie pokazuje pytań do Quizu, ciekawostek „Kto to?”, osobistych linków gości ani ustawień. „Wyślij link” otwiera wybór komunikatora, „Nowy link” unieważnia dawny, „Wyłącz” zamyka podgląd. Kod podglądu (16 znaków) jest we fragmencie adresu, więc nie trafia do logów serwera WWW; utworzenie i wyłączenie trafiają do dziennika dostępu.
 
 **Zadania**: nazwa, opis, kategoria (jedzenie, inne), limit osób (0 = bez limitu), „zapewnia gospodarz”, kolejność. Panel pokazuje obsadę z imionami i braki; „×” przy imieniu wypisuje gościa.
 

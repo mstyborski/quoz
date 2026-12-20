@@ -96,6 +96,7 @@ textarea.in{resize:vertical;min-height:84px}
 .chip button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px;padding:0 0 0 2px}
 .brak{color:var(--mid);font-weight:700}
 .kto-ex{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6;margin:8px 0}
+.pvh{margin:14px 0 6px;font-size:15px;color:var(--accent)}.pvh:first-of-type{margin-top:4px}
 .slowo h3{margin:16px 0 4px;font-size:16px;color:var(--accent)}.slowo h3:first-of-type{margin-top:4px}.slowo p{margin:0 0 6px;line-height:1.55}
 .lead{font-size:19px;line-height:1.55;margin:6px 2px 18px}
 html[data-qskin=gatsby] .greet{text-align:center}
@@ -152,12 +153,14 @@ function post(o) { return fetch(API, { method: 'POST', headers: { 'Content-Type'
 function toast(t, bad) { var e = document.createElement('div'); e.className = 'toast' + (bad ? ' bad' : ''); e.setAttribute('role', 'status'); e.textContent = t; document.body.appendChild(e); setTimeout(function () { e.remove(); }, bad ? 4200 : 2600); }
 var NET = 'Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.';
 var touch = function () { return window.matchMedia && matchMedia('(pointer:coarse)').matches; };
+function pvUrl(w, k) { return location.origin + location.pathname + '#podglad/' + w + '/' + k; }
 function pageUrl(w) { return location.origin + location.pathname + '?w=' + w; }
 
 // ---------- daty w strefie wydarzenia ----------
 function fmt(iso, tz, o) { if (!iso) return ''; try { return new Intl.DateTimeFormat('pl-PL', Object.assign({ timeZone: tz || 'Europe/Warsaw' }, o)).format(new Date(iso)); } catch (e) { return iso; } }
 function fmtLong(iso, tz) { return fmt(iso, tz, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ', godz. ' + fmt(iso, tz, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); }
 function fmtShort(iso, tz) { return fmt(iso, tz, { day: 'numeric', month: 'long' }) + ', ' + fmt(iso, tz, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); }
+function potw(n) { var f = plOs(n); return f === 'osoba' ? 'potwierdziła' : f === 'osoby' ? 'potwierdziły' : 'potwierdziło'; }
 function plOs(n) { return n === 1 ? 'osoba' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'osoby' : 'osób'; }
 
 // ---------- skórka: profil uczestnika ma pierwszeństwo; bez profilu – motyw wydarzenia ----------
@@ -533,8 +536,12 @@ function shareText(t, who) {
 function tabGuests() {
   var d = A.d, gs = d.goscie, c = { tak: 0, takN: 0, moze: 0, mozeN: 0, nie: 0, brak: 0 };
   gs.forEach(function (g) { if (g.odp === 'tak') { c.tak += g.osoby; c.takN++; } else if (g.odp === 'moze') { c.moze += g.osoby; c.mozeN++; } else if (g.odp === 'nie') c.nie++; else c.brak++; });
-  var h = '<div class="card"><div class="sum"><div><b>' + c.tak + '</b><span>' + plOs(c.tak) + ' potwierdziło (' + c.takN + ' odp.)</span></div><div><b>' + c.moze + '</b><span>może (' + c.mozeN + ' odp.)</span></div><div><b>' + c.nie + '</b><span>nie będzie</span></div><div><b>' + c.brak + '</b><span>bez odpowiedzi</span></div></div>' +
+  var h = '<div class="card"><div class="sum"><div><b>' + c.tak + '</b><span>' + plOs(c.tak) + ' ' + potw(c.tak) + ' (' + c.takN + ' odp.)</span></div><div><b>' + c.moze + '</b><span>może (' + c.mozeN + ' odp.)</span></div><div><b>' + c.nie + '</b><span>nie będzie</span></div><div><b>' + c.brak + '</b><span>bez odpowiedzi</span></div></div>' +
     '<div class="row" style="margin-top:12px"><button class="btn ghost sm" id="gcsv">Pobierz zestawienie CSV</button></div></div>';
+  var pk = d.ev.podglad;
+  h += '<div class="card"><h2>Podgląd dla współgospodarza</h2><p class="note" style="margin-top:0">Link tylko do odczytu: liczba gości, odpowiedzi, uwagi, kto co przynosi i obsada zadań. Bez pytań do Quizu, ciekawostek „Kto to?” i osobistych linków gości.</p>' +
+    (pk ? '<div class="row"><button class="btn sm" id="pvs">Wyślij link</button><a class="btn ghost sm" href="' + esc(pvUrl(d.ev.kod, pk)) + '" target="_blank">Otwórz ↗</a><button class="btn ghost sm" id="pvn">Nowy link</button><button class="btn ghost sm" id="pvx">Wyłącz</button></div>'
+      : '<div class="row"><button class="btn" id="pvn">Utwórz link podglądu</button></div>') + '</div>';
   var jd = gs.filter(function (g) { return g.jedzenie && (g.odp === 'tak' || g.odp === 'moze'); });
   if (d.ev.jedzenie && d.ev.jedzenie.pyt) h += '<div class="card"><h2>Jedzenie od gości</h2>' + (jd.length ? '<div class="glist">' + jd.map(function (g) { return '<div class="grow" style="grid-template-columns:1fr"><div><div class="nm">🍽️ ' + esc(g.jedzenie) + '</div><div class="dt">' + esc(g.imie) + (g.odp === 'moze' ? ' (może)' : '') + '</div></div></div>'; }).join('') + '</div>' : '<p class="note" style="margin-top:0">Nikt jeszcze nie zgłosił, co przyniesie.</p>') + '</div>';
   h += '<div class="card"><h2>Dodaj gości</h2><p class="note" style="margin-top:0">Każdy w osobnym wierszu: imię z inicjałem albo pseudonim (bez nazwisk i telefonów).</p><textarea class="in" id="gadd" rows="3" placeholder="Ania K.&#10;Bartek N."></textarea><div class="row" style="margin-top:10px"><button class="btn" id="gaddb">Dodaj</button></div></div>';
@@ -546,6 +553,13 @@ function tabGuests() {
         '<div class="acts"><button class="btn sm" data-share="' + g.id + '">Wyślij</button><button class="ib" data-ged="' + g.id + '" title="Zmień" aria-label="Zmień: ' + esc(g.imie) + '">✎</button><button class="ib del" data-gdel="' + g.id + '" title="Usuń" aria-label="Usuń: ' + esc(g.imie) + '">🗑</button></div></div>';
     }).join('') + '</div></div>';
   $('tab').innerHTML = h;
+  if ($('pvs')) $('pvs').onclick = function () { QOkno.udostepnij(pvUrl(d.ev.kod, pk), 'Podgląd: ' + d.ev.nazwa); };
+  $('pvn').onclick = function () {
+    var go = function () { run({ op: 'podglad', wlacz: true }, 'Link podglądu gotowy.'); };
+    if (!pk) return go();
+    QOkno.pytaj({ tytul: 'Utworzyć nowy link podglądu?', tekst: 'Dawny link przestanie działać.', ok: 'Nowy link' }).then(function (y) { if (y) go(); });
+  };
+  if ($('pvx')) $('pvx').onclick = function () { QOkno.pytaj({ tytul: 'Wyłączyć podgląd?', tekst: 'Link przestanie działać. Można później utworzyć nowy.', ok: 'Wyłącz', grozne: true }).then(function (y) { if (y) run({ op: 'podglad', wlacz: false }, 'Podgląd wyłączony.'); }); };
   $('gaddb').onclick = function () { var n = $('gadd').value.split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean); if (n.length) run({ op: 'dodajGoscia', imiona: n }, 'Dodano: ' + n.length + '.'); };
   $('gcsv').onclick = function () { aop({ op: 'eksportCsv' }).then(function (r) { if (!r.ok) return toast(r.error, 1); dl(new Blob(['﻿' + r.csv], { type: 'text/csv;charset=utf-8' }), 'Goście – ' + r.nazwa + '.csv'); }); };
   $('gtpl').onclick = function (e) { e.preventDefault(); QOkno.wpisz({ tytul: 'Tekst zaproszenia', tekst: 'Wstawki: {imie}, {nazwa}, {termin}, {link}. Tekst zostaje na tym urządzeniu.', wartosc: tplSaved() || SZABLON, max: 400, ok: 'Zapisz' }).then(function (t) { if (t) { ls('szablon', t.indexOf('{link}') >= 0 ? t : t + ' {link}'); toast('Zapisano tekst zaproszenia.'); } }); };
@@ -762,17 +776,55 @@ function salaDraw() {
   tick(); S.t = setInterval(tick, 250);
 }
 
+/* =================== PODGLĄD WSPÓŁGOSPODARZA (#podglad/KOD/KOD_PODGLĄDU) =================== */
+function podgladStart(w, k) {
+  var load = function () {
+    post({ type: 'podglad', w: w, k: k }).then(function (d) {
+      if (!d.ok) { $('app').innerHTML = '<div class="hero">' + QMARK + '<div><p class="eyebrow">Q Impreza</p><h1>Podgląd</h1></div></div><p class="sub">' + esc(d.error) + '</p>'; return; }
+      skin(d.ev.motyw); document.title = 'Podgląd: ' + d.ev.nazwa; podgladDraw(d);
+    }).catch(function () { toast(NET, 1); });
+  };
+  load(); setInterval(function () { if (!document.hidden) load(); }, 60000);
+  window.podgladLoad = load;
+}
+function podgladDraw(d) {
+  var ev = d.ev, gs = d.goscie, c = { tak: 0, takN: 0, moze: 0, mozeN: 0, nie: 0, brak: 0 };
+  gs.forEach(function (g) { if (g.odp === 'tak') { c.tak += g.osoby; c.takN++; } else if (g.odp === 'moze') { c.moze += g.osoby; c.mozeN++; } else if (g.odp === 'nie') c.nie++; else c.brak++; });
+  var line = function (g) {
+    return '<div class="grow" style="grid-template-columns:1fr"><div><div class="nm">' + esc(g.imie) + ' <span class="status ' + (g.odp || '') + '">' + (g.odp ? ODP[g.odp] : 'bez odpowiedzi') + '</span></div><div class="dt">' +
+      [(g.odp === 'tak' || g.odp === 'moze') ? g.osoby + ' ' + plOs(g.osoby) : '', g.uwaga ? '„' + esc(g.uwaga) + '”' : '', g.jedzenie && g.odp !== 'nie' ? '🍽️ ' + esc(g.jedzenie) : '', g.zadania.length ? esc(g.zadania.join(', ')) : ''].filter(Boolean).join(' · ') + '</div></div></div>';
+  };
+  var grp = function (t, L) { return L.length ? '<h3 class="pvh">' + t + ' (' + L.length + ')</h3><div class="glist">' + L.map(line).join('') + '</div>' : ''; };
+  var by = function (o) { return gs.filter(function (g) { return (g.odp || '') === o; }); };
+  var h = '<div class="hero">' + logoTag(ev) + '<div><p class="eyebrow">Podgląd dla współgospodarza</p><h1>' + esc(ev.nazwa) + '</h1><p class="sub" style="margin-top:4px">' + esc(fmtLong(ev.termin, ev.strefa)) + '</p></div></div>';
+  h += '<div class="card"><div class="sum"><div><b>' + c.tak + '</b><span>' + plOs(c.tak) + ' ' + potw(c.tak) + ' (' + c.takN + ' odp.)</span></div><div><b>' + c.moze + '</b><span>może (' + c.mozeN + ' odp.)</span></div><div><b>' + c.nie + '</b><span>nie będzie</span></div><div><b>' + c.brak + '</b><span>bez odpowiedzi</span></div></div>' +
+    '<p class="note" style="margin:12px 0 0">Stan z ' + esc(fmt(d.teraz, ev.strefa, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })) + '. Strona odświeża się co minutę. <a href="#" id="pvr">Odśwież teraz</a></p></div>';
+  var jd = gs.filter(function (g) { return g.jedzenie && (g.odp === 'tak' || g.odp === 'moze'); });
+  if (ev.jedzenie && ev.jedzenie.pyt) h += '<div class="card"><h2>Kto co przynosi do jedzenia</h2>' + (jd.length ? '<div class="glist">' + jd.map(function (g) { return '<div class="grow" style="grid-template-columns:1fr"><div><div class="nm">🍽️ ' + esc(g.jedzenie) + '</div><div class="dt">' + esc(g.imie) + (g.odp === 'moze' ? ' (może)' : '') + '</div></div></div>'; }).join('') + '</div>' : '<p class="note" style="margin-top:0">Nikt jeszcze nie zgłosił, co przyniesie.</p>') + '</div>';
+  if (d.zadania.length) h += '<div class="card"><h2>Zadania</h2><div class="glist">' + d.zadania.map(function (z) {
+    var brak = z.limit > 0 ? z.limit - z.kto.length : 0;
+    return '<div class="grow" style="grid-template-columns:1fr"><div><div class="nm">' + esc(z.nazwa) + (z.gospodarz ? ' <span class="note">(zapewnia gospodarz)</span>' : '') + '</div><div class="dt">' +
+      (z.gospodarz ? '' : (z.kto.length ? esc(z.kto.join(', ')) : 'nikt jeszcze') + (z.limit > 0 ? ' · ' + z.kto.length + '/' + z.limit + (brak > 0 ? ' · <span class="brak">brakuje ' + brak + '</span>' : '') : '')) + '</div></div></div>';
+  }).join('') + '</div></div>';
+  h += '<div class="card"><h2>Goście (' + gs.length + ')</h2>' + grp('Będą', by('tak')) + grp('Może', by('moze')) + grp('Nie będą', by('nie')) + grp('Bez odpowiedzi', by('')) + '</div>';
+  h += '<p class="note" style="margin-top:20px">Ten link pokazuje dane gości. Nie przekazuj go dalej. Uwagi gości są przeznaczone tylko dla gospodarzy.</p>';
+  $('app').innerHTML = h;
+  $('pvr').onclick = function (e) { e.preventDefault(); window.podgladLoad(); };
+}
+
 /* =================== start =================== */
 (function () {
   if (!API) { $('app').innerHTML = '<p class="sub">Brak adresu serwera Q Imprezy (quoz-config.js).</p>'; return; }
   var h = location.hash, w = (new URLSearchParams(location.search).get('w') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   var m = /^#sala\/([A-Za-z0-9]+)/.exec(h);
   if (m) return salaStart(m[1].toUpperCase());
+  var pv = /^#podglad\/([A-Za-z0-9]+)\/([A-Za-z0-9]+)/.exec(h);
+  if (pv) return podgladStart(pv[1].toUpperCase(), pv[2].toUpperCase());
   if (/^#admin/.test(h)) return adminStart();
   if (w) return guestStart(w);
   $('app').innerHTML = '<div class="hero">' + QMARK + '<div><p class="eyebrow">QUOZ</p><h1>Q Impreza</h1></div></div><p class="sub">Zaproszenie, potwierdzanie obecności, kto co przynosi i pytania gości do wspólnego Quizu. Otwórz link z zaproszenia od gospodarza.</p>';
 })();
-window.addEventListener('hashchange', function () { if (/^#(admin|sala)/.test(location.hash)) location.reload(); });
+window.addEventListener('hashchange', function () { if (/^#(admin|sala|podglad)/.test(location.hash)) location.reload(); });
 </script>
 </body>
 </html>

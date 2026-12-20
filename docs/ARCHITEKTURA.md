@@ -187,6 +187,8 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   albo adresu w `wydarzenia.powiadom` nic nie wychodzi; limit 5 s, błąd tylko w dzienniku funkcji). Wiadomość zawiera imię gościa,
   odpowiedź, liczbę osób, jedzenie i uwagę, więc Resend jest podmiotem przetwarzającym. Ten sam tekst idzie GET-em do
   `api.callmebot.com/whatsapp.php` na numery z `wydarzenia.whatsapp` (klucz CallMeBot zapisany przy wydarzeniu, nie wraca do przeglądarki).
+  Podgląd współgospodarza (`type: podglad`): kod wydarzenia i 16-znakowy kod z `wydarzenia.podglad` (fragment adresu), ten sam
+  limit błędnych prób co u gości; zwraca odpowiedzi, uwagi, jedzenie i zadania gości, bez ich kodów, pytań i ciekawostek.
 
 ## 5. Model bezpieczeństwa
 
