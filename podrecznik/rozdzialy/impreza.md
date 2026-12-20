@@ -25,6 +25,8 @@ Nowe wydarzenie zakłada właściciel QUOZ swoim PIN-em (ten sam co w Q Maturze 
 
 **Co przyniesiesz do jedzenia**: gdy gospodarz włączy to w zakładce Wydarzenie, przy odpowiedzi „Będę” albo „Może” pojawia się pole (do 120 znaków). Pod nim są podpowiedzi gospodarza (dotknięcie wpisuje podpowiedź do pola, a przy wpisanym już tekście dopisuje ją po przecinku) i lista „Już zgłoszone przez gości”: same potrawy, bez imion, z liczbą zgłoszeń (np. „sernik ×2”; wielkość liter się nie liczy, własne zgłoszenie gościa nie wchodzi do listy). Przy „Nie będę” pole znika, a zapisana potrawa się kasuje.
 
+**Kolejność na stronie gościa** (od 2026-12-20): najpierw sprawy organizacyjne (odpowiedź z jedzeniem, „Kto co przynosi”), potem pod złotą kreską osobna sekcja „Wspólna zabawa” z ciekawostką do „Kto to?” i pytaniem do Quizu. Podpowiedzi potraw są opisane jako przykłady: gość może wpisać cokolwiek innego.
+
 **Kto to? Ciekawostka o Tobie** (od 2026-12-20): gdy gospodarz włączy zabawę w zakładce Wydarzenie, gość z odpowiedzią „Będę” albo „Może” wpisuje jedno prawdziwe zdanie o sobie, którego większość gości nie wie (do 200 znaków). Karta wyjaśnia zabawę, podaje cztery przykłady i przypomina, by nie wpisywać niczego, o czym nie chce się opowiadać przy wszystkich. Przy liczbie osób 2 i więcej są dwa zestawy pól: imię osoby i jej ciekawostka (druga nieobowiązkowa); pojedynczy gość podaje tylko zdanie, a imieniem jest imię z zaproszenia. Wpis można zmieniać do terminu pytań. Inni goście nie widzą ciekawostek przed zabawą.
 
 **Kto co przynosi**: lista zadań z wolnymi miejscami, „Biorę” i „Rezygnuję”. Pozycje „zapewnia gospodarz” są widoczne bez przycisku. Gość widzi tylko liczby zapisanych, bez imion. Zapisy trwają do początku spotkania.

@@ -100,6 +100,7 @@ textarea.in{resize:vertical;min-height:84px}
 html[data-qskin=gatsby] .greet{text-align:center}
 html[data-qskin=gatsby] .lead{text-align:center;font-size:20px;color:var(--text);padding:0 6px}
 .pjs{display:flex;flex-wrap:wrap;gap:6px}
+.sekcja{margin:34px 0 12px;padding-top:18px;border-top:2px solid var(--accent);text-align:center}.sekcja h2{margin:0 0 4px;color:var(--accent)}.sekcja p{margin:0;color:var(--muted);font-size:15px}
 .pj{background:transparent;border:1px solid var(--accent);color:var(--text);border-radius:999px;padding:6px 12px;min-height:40px;font-size:15px;cursor:pointer}
 .pj.done{border-style:dashed;border-color:var(--border);color:var(--muted);cursor:default;min-height:0;padding:4px 10px;font-size:14px}
 .qcard{background:var(--bg);border-radius:14px;padding:14px;margin-top:10px}
@@ -247,7 +248,9 @@ function guestDraw() {
   if (ev.program) h += '<div class="fact"><span class="ic">🕗</span><div><small>Program</small><div class="pre">' + esc(ev.program) + '</div></div></div>';
   if (ev.termin) h += '<div class="row" style="margin-top:4px"><button class="btn ghost sm" id="bics">📆 Dodaj do kalendarza</button></div>';
   h += '</div>';
-  if (me) h += answerHTML(d) + ktoHTML(d) + tasksHTML(d) + questionHTML(d) +
+  if (me) h += answerHTML(d) + tasksHTML(d) +
+    '<div class="sekcja" id="zabawa"><h2>Wspólna zabawa</h2><p>' + (ev.kto ? 'Dwie rzeczy do wpisania przed spotkaniem: ciekawostka o sobie do „Kto to?” i pytanie do Quizu.' : 'Przed spotkaniem możesz dodać pytanie do wspólnego Quizu.') + '</p></div>' +
+    ktoHTML(d) + questionHTML(d) +
     '<p class="note" style="margin-top:28px">Zapisujemy tylko imię, odpowiedź, liczbę osób, uwagę, ' + (ev.jedzenie && ev.jedzenie.pyt ? 'to, co przyniesiesz, ' : '') + (ev.kto ? 'ciekawostkę do „Kto to?”, ' : '') + 'wybrane zadania i pytanie. Po spotkaniu wszystkie dane znikają. ' +
     '<a href="#" id="bdel">Usuń moje dane teraz</a>.</p>';
   else if (!d.warn) h += '<p class="note" style="margin-top:20px">Odpowiedzieć można z osobistego linku od gospodarza.</p>';
@@ -274,7 +277,7 @@ function answerHTML(d) {
     h += '<label class="lab">Ile osób (razem z Tobą)?</label><div class="step"><button id="om" aria-label="Mniej"' + (can ? '' : ' disabled') + '>−</button><span id="on">' + f.osoby + '</span><button id="op" aria-label="Więcej"' + (can ? '' : ' disabled') + '>+</button></div>';
     if (jz.pyt) {
       h += '<label class="lab" for="oj">Co przyniesiesz do jedzenia?</label><input class="in" id="oj" maxlength="120" value="' + esc(f.jedzenie) + '" placeholder="np. sałatka grecka, sernik"' + (can ? '' : ' disabled') + '>';
-      if (can && jz.podp && jz.podp.length) h += '<p class="note" style="margin:8px 0 4px">Podpowiedzi gospodarza:</p><div class="pjs">' + jz.podp.map(function (x) { return '<button type="button" class="pj" data-pj="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>';
+      if (can && jz.podp && jz.podp.length) h += '<p class="note" style="margin:8px 0 4px">Podpowiedzi gospodarza. To tylko przykłady, możesz wpisać cokolwiek innego:</p><div class="pjs">' + jz.podp.map(function (x) { return '<button type="button" class="pj" data-pj="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>';
       if (d.zgloszone && d.zgloszone.length) h += '<p class="note" style="margin:10px 0 4px">Już zgłoszone przez gości:</p><div class="pjs">' + d.zgloszone.map(function (x) { return '<span class="pj done">' + esc(x.co) + (x.n > 1 ? ' ×' + x.n : '') + '</span>'; }).join('') + '</div>';
       else if (can) h += '<p class="note" style="margin:6px 0 0">Nikt jeszcze nic nie zgłosił.</p>';
     }
