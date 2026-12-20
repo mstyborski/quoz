@@ -510,10 +510,12 @@ function run(o, msg) {
   }).catch(function (e) { if (e.message !== 'pin') toast(NET, 1); return { ok: 0 }; });
 }
 // --- Goście ---
-var SZABLON = '{imie}, zapraszam na „{nazwa}” – {termin}. Szczegóły i potwierdzenie obecności: {link}';
+var SZABLON_STARY = '{imie}, zapraszam na „{nazwa}” – {termin}. Szczegóły i potwierdzenie obecności: {link}';
+function tplSaved() { var t = ls('szablon'); return t && t !== SZABLON_STARY ? t : ''; }   // dawny domyślny tekst zastępuje nowy
+var SZABLON = '{imie}, zapraszamy na „{nazwa}” – {termin}. Szczegóły i potwierdzenie obecności: {link}';
 function inviteText(g) {
   var ev = A.d.ev, link = pageUrl(ev.kod) + '#g=' + g.kod;
-  return (ls('szablon') || SZABLON).replace(/\{imie\}/g, g.imie).replace(/\{nazwa\}/g, ev.nazwa).replace(/\{termin\}/g, fmtLong(ev.termin, ev.strefa)).replace(/\{link\}/g, link);
+  return (tplSaved() || SZABLON).replace(/\{imie\}/g, g.imie).replace(/\{nazwa\}/g, ev.nazwa).replace(/\{termin\}/g, fmtLong(ev.termin, ev.strefa)).replace(/\{link\}/g, link);
 }
 function shareText(t, who) {
   if (navigator.share && touch()) return navigator.share({ text: t }).catch(function () {});
@@ -539,7 +541,7 @@ function tabGuests() {
   $('tab').innerHTML = h;
   $('gaddb').onclick = function () { var n = $('gadd').value.split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean); if (n.length) run({ op: 'dodajGoscia', imiona: n }, 'Dodano: ' + n.length + '.'); };
   $('gcsv').onclick = function () { aop({ op: 'eksportCsv' }).then(function (r) { if (!r.ok) return toast(r.error, 1); dl(new Blob(['﻿' + r.csv], { type: 'text/csv;charset=utf-8' }), 'Goście – ' + r.nazwa + '.csv'); }); };
-  $('gtpl').onclick = function (e) { e.preventDefault(); QOkno.wpisz({ tytul: 'Tekst zaproszenia', tekst: 'Wstawki: {imie}, {nazwa}, {termin}, {link}. Tekst zostaje na tym urządzeniu.', wartosc: ls('szablon') || SZABLON, max: 400, ok: 'Zapisz' }).then(function (t) { if (t) { ls('szablon', t.indexOf('{link}') >= 0 ? t : t + ' {link}'); toast('Zapisano tekst zaproszenia.'); } }); };
+  $('gtpl').onclick = function (e) { e.preventDefault(); QOkno.wpisz({ tytul: 'Tekst zaproszenia', tekst: 'Wstawki: {imie}, {nazwa}, {termin}, {link}. Tekst zostaje na tym urządzeniu.', wartosc: tplSaved() || SZABLON, max: 400, ok: 'Zapisz' }).then(function (t) { if (t) { ls('szablon', t.indexOf('{link}') >= 0 ? t : t + ' {link}'); toast('Zapisano tekst zaproszenia.'); } }); };
   Array.prototype.forEach.call(document.querySelectorAll('[data-share]'), function (b) { b.onclick = function () { var g = gs.find(function (x) { return x.id === +b.getAttribute('data-share'); }); shareText(inviteText(g), g.imie); }; });
   Array.prototype.forEach.call(document.querySelectorAll('[data-gdel]'), function (b) { b.onclick = function () { var g = gs.find(function (x) { return x.id === +b.getAttribute('data-gdel'); }); QOkno.pytaj({ tytul: 'Usunąć gościa „' + g.imie + '”?', tekst: 'Zniknie odpowiedź, zapisy na zadania i pytanie. Link gościa przestanie działać.', ok: 'Usuń', grozne: true }).then(function (y) { if (y) run({ op: 'usunGoscia', id: g.id }, 'Usunięto.'); }); }; });
   Array.prototype.forEach.call(document.querySelectorAll('[data-ged]'), function (b) { b.onclick = function () { guestEdit(gs.find(function (x) { return x.id === +b.getAttribute('data-ged'); })); }; });
