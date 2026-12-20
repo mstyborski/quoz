@@ -96,6 +96,7 @@ textarea.in{resize:vertical;min-height:84px}
 .chip button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px;padding:0 0 0 2px}
 .brak{color:var(--mid);font-weight:700}
 .kto-ex{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6;margin:8px 0}
+.slowo h3{margin:16px 0 4px;font-size:16px;color:var(--accent)}.slowo h3:first-of-type{margin-top:4px}.slowo p{margin:0 0 6px;line-height:1.55}
 .lead{font-size:19px;line-height:1.55;margin:6px 2px 18px}
 html[data-qskin=gatsby] .greet{text-align:center}
 html[data-qskin=gatsby] .lead{text-align:center;font-size:20px;color:var(--text);padding:0 6px}
@@ -234,13 +235,28 @@ function guestOp(o, msg) {
     guestDraw(); return d;
   }).catch(function () { toast(NET, 1); return { ok: 0 }; });
 }
+// Słowo od gospodarza: pierwszy akapit trafia do nagłówka, reszta do karty pod „kiedy i gdzie”.
+// Krótki wiersz bez kropki na końcu (np. „Sprawy organizacyjne”) staje się śródtytułem.
+function opisParts(t) {
+  t = String(t || '').replace(/\r/g, '').trim();
+  if (!t) return { lead: '', rest: '' };
+  var i = t.search(/\n\s*\n/);
+  if (i < 0) return { lead: t, rest: '' };
+  var rest = t.slice(i).trim().split(/\n\s*\n/).map(function (par) {
+    var L = par.split('\n'), h = '';
+    if (L.length && L[0].length <= 40 && !/[.!?:;,…]$/.test(L[0].trim()) && !/^[•\-–*]/.test(L[0].trim())) h = '<h3>' + esc(L.shift().trim()) + '</h3>';
+    return h + (L.length ? '<p class="pre">' + esc(L.join('\n')) + '</p>' : '');
+  }).join('');
+  return { lead: t.slice(0, i).trim(), rest: rest };
+}
 function guestDraw() {
   var d = G.d, ev = d.ev, me = d.me, h = '';
   if (ev.ogloszenie) h += '<div class="banner" role="status">📣 ' + esc(ev.ogloszenie) + '</div>';
   h += '<div class="hero" style="margin-top:14px">' + logoTag(ev) + '<div><p class="eyebrow">Zaproszenie</p><h1>' + esc(ev.nazwa) + '</h1></div></div>';
   if (me) h += '<p class="greet">' + (/\s(i|oraz)\s|&|\+/i.test(me.imie) ? 'Witajcie' : 'Witaj') + ', ' + esc(me.imie) + '!</p>';
   if (d.warn) h += '<div class="card note">Ten link nie otwiera już osobistego zaproszenia. Poproś gospodarza o nowy link, żeby odpowiedzieć.</div>';
-  if (ev.opis) h += '<div class="lead pre">' + esc(ev.opis) + '</div>';   // najpierw słowo od gospodarza, potem kiedy i gdzie
+  var op = opisParts(ev.opis);
+  if (op.lead) h += '<div class="lead pre">' + esc(op.lead) + '</div>';   // w nagłówku tylko pierwszy akapit (zdanie zapraszające)
   h += '<div class="card facts">';
   if (ev.termin) h += '<div class="fact"><span class="ic">📅</span><div>' + esc(fmtLong(ev.termin, ev.strefa)) + (ev.koniec ? '<small>do ' + esc(fmtShort(ev.koniec, ev.strefa)) + '</small>' : '') + '</div></div>';
   if (ev.miejsce) h += '<div class="fact"><span class="ic">📍</span><div>' + esc(ev.miejsce) + '<small><a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.miejsce) + '" target="_blank" rel="noopener">Pokaż na mapie</a></small></div></div>';
@@ -248,6 +264,7 @@ function guestDraw() {
   if (ev.program) h += '<div class="fact"><span class="ic">🕗</span><div><small>Program</small><div class="pre">' + esc(ev.program) + '</div></div></div>';
   if (ev.termin) h += '<div class="row" style="margin-top:4px"><button class="btn ghost sm" id="bics">📆 Dodaj do kalendarza</button></div>';
   h += '</div>';
+  if (op.rest) h += '<div class="card slowo"><h2>Słowo od gospodarza</h2>' + op.rest + '</div>';
   if (me) h += answerHTML(d) + tasksHTML(d) +
     '<div class="sekcja" id="zabawa"><h2>Wspólna zabawa</h2><p>' + (ev.kto ? 'Dwie rzeczy do wpisania przed spotkaniem: ciekawostka o sobie do „Kto to?” i pytanie do Quizu.' : 'Przed spotkaniem możesz dodać pytanie do wspólnego Quizu.') + '</p></div>' +
     ktoHTML(d) + questionHTML(d) +
