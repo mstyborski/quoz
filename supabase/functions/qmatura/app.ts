@@ -11,7 +11,7 @@ type O = Record<string, any>;
 export const HEAD: Record<string, string[]> = {
   Sterowanie: ['Ustawienie', 'Wartość'],
   Uczniowie: ['Kod', 'Imię i nazwisko', 'Poziom', 'Tryb', 'Aktywny', 'E-mail Google (na później)', 'Utworzono', 'Ostatnia aktywność', 'Data lekcji (puste = domyślna)', 'Pula (nie edytuj)', 'Pula od', 'Ustawienia (nie edytuj)', 'Uwagi', 'Nauczyciel (login; puste = właściciel)', 'Widzi spotkania (TAK/NIE)', 'Oznaczenie', 'Dostęp do (puste = bez terminu)'],
-  Nauczyciele: ['Login', 'Imię i nazwisko', 'PIN', 'Aktywny', 'E-mail', 'Utworzono', 'Ostatnie logowanie', 'Data lekcji (domyślna)', 'Liczba zadań w puli', 'Uwagi'],
+  Nauczyciele: ['Login', 'Imię i nazwisko', 'PIN', 'Aktywny', 'E-mail', 'Utworzono', 'Ostatnie logowanie', 'Data lekcji (domyślna)', 'Liczba zadań w puli', 'Uwagi', 'Oznaczenie', 'Szkoła lub miasto', 'Dostęp do (puste = bez terminu)', 'Limit uczniów (puste = bez limitu)'],
   'Próby': ['Kod', 'Zadanie', 'Data', 'Znacznik czasu', 'Punkty', 'Maks.', 'Czas rozwiązywania (s)', 'Podpowiedzi', 'Wykryty błąd', 'Id (nie zmieniaj)', 'Pewność (1–3)', 'Tryb'],
   'Zgłoszenia': ['Kod', 'Zadanie', 'Data', 'Odczucie', 'Powody', 'Notatka ucznia', 'Punkty', 'Maks.', 'Wykryty błąd', 'Omówione', 'Id (nie zmieniaj)'],
   Zdarzenia: ['Kod', 'Rodzaj', 'Zadanie', 'Data', 'Typ zadania', 'Id (nie zmieniaj)'],
@@ -105,13 +105,20 @@ export async function cleanup(sql: Sql, env: Env, force = false): Promise<number
   if (!force && Date.now() - lastClean < 600000) return 0;
   lastClean = Date.now();
   const old = await sql`select kod from qmatura.uczniowie where dostep_do is not null and dostep_do + ${KEEP}::int < ${today()}::date`;
-  if (!old.length) return 0;
+  // konta nauczycieli z terminem (np. dostęp próbny) znikają tego samego dnia co ich uczniowie; uczeń z dłuższym terminem przechodzi do właściciela
+  const tch = (await sql`select login, ustawienia->${M}->>'do' as do from wspolne.prowadzacy where rola = 'teacher'`)
+    .filter((t: O) => day(t.do) && delDay(day(t.do)) < today()).map((t: O) => t.login);
+  if (tch.length) {
+    await sql`delete from wspolne.prowadzacy where rola = 'teacher' and login = any(${tch})`;
+    await log(sql, M, 'system', 'usunięcie kont nauczycieli po końcu dostępu', String(tch.length));
+  }
+  if (!old.length) return tch.length;
   const kody = old.map((r: O) => r.kod);
   const acc = (await sql`select auth_id::text as id from qmatura.konta where kod = any(${kody})`).map((r: O) => r.id);
   await sql`delete from qmatura.uczniowie where kod = any(${kody})`;
   await log(sql, M, 'system', 'usunięcie po końcu dostępu', String(kody.length));
   await dropAuth(env, acc);
-  return kody.length;
+  return kody.length + tch.length;
 }
 const tag = (v: unknown) => clean(v, 30);
 
@@ -296,17 +303,19 @@ async function sync(sql: Sql, d: O) {
 }
 
 // ---------- prowadzący ----------
-type Me = { role: 'owner' | 'teacher'; login: string; name: string };
+type Me = { role: 'owner' | 'teacher'; login: string; name: string; tag?: string; until?: string; del?: string };
 async function who(sql: Sql, d: O): Promise<Me | { error: string }> {
   if (await peek(sql, 'qm_pin_blad') >= 10) return { error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
   const login = String(d.login ?? '').trim().toLowerCase(), pin = String(d.pin ?? '').trim();
-  const [t] = await sql`select login, rola, imie, pin_hash, aktywny from wspolne.prowadzacy where login = ${login}`;
+  const [t] = await sql`select login, rola, imie, pin_hash, aktywny, ustawienia from wspolne.prowadzacy where login = ${login}`;
   if (!login && (!t || !t.pin_hash)) return { error: 'Nie ustawiono PIN-u prowadzącego.' };
   if (t && await checkPin(pin, t.pin_hash)) {
     if (t.rola === 'owner') return { role: 'owner', login: '', name: 'właściciel' };
-    if (!t.aktywny) return { error: 'Twoje konto jest wyłączone. Skontaktuj się z właścicielem Q Matura.' };
+    if (!t.aktywny) return { error: 'Twoje konto jest wyłączone. Skontaktuj się z właścicielem Q Matury.' };
+    const tu = tuntil(t);
+    if (tu && today() > tu) return { error: `Dostęp Twojego konta nauczyciela był ważny do ${plDay(tu)} Twoje konto i konta Twoich uczniów zostaną usunięte ${plDay(delDay(tu))}, chyba że dostęp zostanie przedłużony. Jeśli chcesz pracować dalej, napisz do właściciela Q Matury.` };
     await sql`update wspolne.prowadzacy set ostatnio = now() where login = ${login}`;
-    return { role: 'teacher', login: t.login, name: t.imie };
+    return { role: 'teacher', login: t.login, name: t.imie, tag: tq(t).tag || '', ...(tu ? { until: tu, del: delDay(tu) } : {}) };
   }
   await bump(sql, 'qm_pin_blad', 600); return { error: 'pin' };
 }
@@ -334,6 +343,21 @@ async function roster(sql: Sql, c: Cfg, me: Me) {
 // Nauczyciel nie zmienia go sam (op `defaults` dopisuje tylko lekcję i pulę). Liczą się wszyscy uczniowie przypisani do nauczyciela,
 // także wyłączeni; obniżenie limitu poniżej obecnej liczby nikogo nie usuwa, blokuje tylko dodawanie.
 const tlimit = (t: O | undefined) => { const n = Math.floor(num(t?.ustawienia?.[M]?.limit)); return n > 0 ? n : 0; };
+// Dane konta nauczyciela w Q Maturze (ustawienia.qmatura): oznaczenie `tag` (np. „Próba FB”), ostatni dzień dostępu `do`
+// i szkoła lub miasto `szkola`. Uczniowie nauczyciela z terminem dziedziczą oznaczenie i termin (najwyżej do dnia nauczyciela).
+const LIMERR = 'Limit uczniów musi być liczbą całkowitą od 1 do 10000. Puste pole oznacza brak limitu.';
+const limitOf = (v: unknown): number | null => { const raw = String(v ?? '').trim(), n = raw === '' ? 0 : Number(raw); return Number.isInteger(n) && n >= 0 && n <= 10000 ? n : null; };
+const tq = (t: O | undefined): O => t?.ustawienia?.[M] || {};
+const tuntil = (t: O | undefined) => day(tq(t).do);
+async function tinfo(sql: Sql, login: string | null): Promise<O> {
+  if (!login) return {};
+  const [t] = await sql`select ustawienia from wspolne.prowadzacy where login = ${login} and rola = 'teacher'`;
+  return { tag: String(tq(t).tag || ''), until: tuntil(t) };
+}
+const capDay = (d: string, max: string) => !max ? d : !d || d > max ? max : d;
+async function tset(sql: Sql, login: string, q: O) {
+  await sql`update wspolne.prowadzacy set ustawienia = jsonb_set(ustawienia, '{qmatura}', coalesce(ustawienia->'qmatura', '{}'::jsonb) || ${sql.json(q)}) where login = ${login}`;
+}
 // Sprawdza limit w transakcji z blokadą wiersza nauczyciela, żeby dwa równoczesne dodania nie przekroczyły limitu.
 async function underLimit(tx: Sql, login: string, me: Me): Promise<string> {
   const [t] = await tx`select imie, ustawienia from wspolne.prowadzacy where login = ${login} and rola = 'teacher' for update`;
@@ -345,8 +369,9 @@ async function underLimit(tx: Sql, login: string, me: Me): Promise<string> {
     : `Limit uczniów na Twoim koncie (${lim}) jest już wykorzystany. Aby dodać kolejnego ucznia, usuń konto ucznia, który już nie korzysta z Q Matury, albo poproś o zwiększenie limitu.`;
 }
 async function tlist(sql: Sql) {
-  return (await sql`select login, imie, aktywny, email, utworzono, ostatnio, ustawienia from wspolne.prowadzacy where rola = 'teacher' order by utworzono, login`)
-    .map((t: O) => ({ login: t.login, name: t.imie, on: t.aktywny, email: t.email, created: stamp(t.utworzono), last: stamp(t.ostatnio), limit: tlimit(t) }));
+  return (await sql`select login, imie, aktywny, email, utworzono, ostatnio, uwagi, ustawienia from wspolne.prowadzacy where rola = 'teacher' order by utworzono, login`)
+    .map((t: O) => { const tu = tuntil(t); return { login: t.login, name: t.imie, on: t.aktywny, email: t.email, created: stamp(t.utworzono), last: stamp(t.ostatnio), limit: tlimit(t),
+      tag: String(tq(t).tag || ''), school: String(tq(t).szkola || ''), note: t.uwagi, until: tu, ended: tu && today() > tu ? 1 : 0, del: delDay(tu) }; });
 }
 
 // Statystyki dla właściciela: surowe sumy (zadanie × nauczyciel, tydzień × nauczyciel, powody zgłoszeń, animacje).
@@ -477,13 +502,14 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
   if (op === 'add') {
     const name = clean(d.name, 60); if (name.length < 2) return { ok: 0, error: 'Podaj imię ucznia.' };
     const t = owner ? clean(d.teacher, 40).toLowerCase() || null : me.login;
+    const ti = await tinfo(sql, t), utag = tag(d.tag) || ti.tag || '', uday = capDay(day(d.until), ti.until || '');
     const r = await sql.begin(async (tx: any) => {
       const full = t ? await underLimit(tx, t, me) : ''; if (full) return { error: full, full: 1 };
       for (let i = 0; i < 20; i++) {
         const code = newCode();
         const ins = await tx`insert into qmatura.uczniowie (kod, klucz, imie, poziom, tryb, nauczyciel, etykieta, dostep_do)
           select ${code}, ${ckey(code)}, ${name}, ${d.level === 'PR' ? 'PR' : 'PP'}, ${d.mode === 'konsultacje' ? 'konsultacje' : 'kurs'},
-            (select login from wspolne.prowadzacy where login = ${t} and rola = 'teacher'), ${tag(d.tag)}, ${day(d.until) || null}
+            (select login from wspolne.prowadzacy where login = ${t} and rola = 'teacher'), ${utag}, ${uday || null}
           on conflict do nothing returning kod`;
         if (ins.length) return { code };
       }
@@ -506,7 +532,7 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
     if (d.note !== undefined) s.uwagi = String(d.note).slice(0, 1000);
     if (d.mv !== undefined) s.widzi_spotkania = !!d.mv;
     if (d.tag !== undefined) s.etykieta = tag(d.tag);
-    if (d.until !== undefined) s.dostep_do = day(d.until) || null;
+    if (d.until !== undefined) s.dostep_do = (owner ? day(d.until) : capDay(day(d.until), me.until || '')) || null;
     if (d.email !== undefined) {   // adres do połączenia konta przy pierwszym logowaniu (Google, Apple, e-mail)
       const e = clean(d.email, 200).toLowerCase();
       if (e && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return { ok: 0, error: 'Nieprawidłowy adres e-mail.' };
@@ -516,6 +542,11 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
       const t = clean(d.teacher, 40).toLowerCase();
       const [x] = t ? await sql`select login from wspolne.prowadzacy where login = ${t} and rola = 'teacher'` : [];
       s.nauczyciel = x ? x.login : null;
+      if (x && x.login !== u.nauczyciel) {   // uczeń przechodzi do nauczyciela z terminem: dostaje jego termin (krótszy własny zostaje) i oznaczenie, jeśli nie miał
+        const ti = await tinfo(sql, x.login), cur = s.dostep_do !== undefined ? s.dostep_do || '' : u.dostep_do || '';
+        if (ti.until && capDay(cur, ti.until) !== cur) s.dostep_do = ti.until;
+        if (ti.tag && !(s.etykieta ?? u.etykieta)) s.etykieta = ti.tag;
+      }
     }
     if (Object.keys(s).length) {
       // przeniesienie ucznia do innego nauczyciela też podlega limitowi
@@ -540,12 +571,14 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
     if (d.poolN !== undefined) await setCfg(sql, 'pulaN', clamp(num(d.poolN) || 8, 3, 20));
     const c2 = await cfg(sql); return { ok: 1, lesson: c2.lesson, poolN: c2.poolN, students: await roster(sql, c2, me) };
   }
-  if (op === 'addTeacher' && owner) {
+  if (op === 'addTeacher' && owner) {   // konto z limitem, oznaczeniem i terminem od razu (np. „Próba FB”, 10 uczniów, do 31 I)
     const nm = clean(d.name, 60); if (nm.length < 3) return { ok: 0, error: 'Podaj imię i nazwisko nauczyciela.' };
     const have: O = {}; (await sql`select login from wspolne.prowadzacy`).forEach((x: O) => { have[x.login] = 1; });
     const base = slug(nm); let lg = base, i = 2; while (have[lg]) lg = base + (i++);
-    const pin = newPin();
-    await sql`insert into wspolne.prowadzacy (login, rola, imie, pin_hash, email) values (${lg}, 'teacher', ${nm}, ${await hashPin(pin)}, ${clean(d.email, 120)})`;
+    const pin = newPin(), lim = limitOf(d.limit); if (lim === null) return { ok: 0, error: LIMERR };
+    const em = clean(d.email, 120); if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return { ok: 0, error: 'Nieprawidłowy adres e-mail.' };
+    await sql`insert into wspolne.prowadzacy (login, rola, imie, pin_hash, email, uwagi, ustawienia) values (${lg}, 'teacher', ${nm}, ${await hashPin(pin)}, ${em},
+      ${String(d.note ?? '').slice(0, 1000)}, ${sql.json({ [M]: { limit: lim || null, tag: tag(d.tag), do: day(d.until) || null, szkola: clean(d.school, 80) } })})`;
     await log(sql, M, me.login, 'nowe konto nauczyciela', lg);
     return { ok: 1, login: lg, pin, teachers: await tlist(sql) };
   }
@@ -555,10 +588,32 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
     const res: O = { ok: 1 };
     if (d.on !== undefined) await sql`update wspolne.prowadzacy set aktywny = ${!!d.on} where login = ${tl}`;
     if (d.limit !== undefined) {   // limit uczniów: liczba całkowita 1–10000, pusto lub 0 = bez ograniczeń
-      const raw = String(d.limit ?? '').trim(), n = raw === '' ? 0 : Number(raw);
-      if (!Number.isInteger(n) || n < 0 || n > 10000) return { ok: 0, error: 'Limit uczniów musi być liczbą całkowitą od 1 do 10000. Puste pole oznacza brak limitu.' };
-      await sql`update wspolne.prowadzacy set ustawienia = jsonb_set(ustawienia, '{qmatura}', coalesce(ustawienia->'qmatura', '{}'::jsonb) || ${sql.json({ limit: n || null })}) where login = ${tl}`;
+      const n = limitOf(d.limit); if (n === null) return { ok: 0, error: LIMERR };
+      await tset(sql, tl, { limit: n || null });
       await log(sql, M, me.login, 'limit uczniów nauczyciela', tl + ': ' + (n || 'bez limitu'));
+    }
+    if (d.name !== undefined) { const nm = clean(d.name, 60); if (nm.length < 3) return { ok: 0, error: 'Podaj imię i nazwisko nauczyciela.' }; await sql`update wspolne.prowadzacy set imie = ${nm} where login = ${tl}`; }
+    if (d.email !== undefined) {
+      const em = clean(d.email, 120); if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return { ok: 0, error: 'Nieprawidłowy adres e-mail.' };
+      await sql`update wspolne.prowadzacy set email = ${em} where login = ${tl}`;
+    }
+    if (d.note !== undefined) await sql`update wspolne.prowadzacy set uwagi = ${String(d.note).slice(0, 1000)} where login = ${tl}`;
+    if (d.school !== undefined) await tset(sql, tl, { szkola: clean(d.school, 80) });
+    if (d.tag !== undefined || d.until !== undefined) {
+      // uczniowie dziedziczą zmianę: nowe oznaczenie dostają uczniowie bez oznaczenia albo z dawnym oznaczeniem nauczyciela,
+      // nowy termin – uczniowie z dawnym terminem nauczyciela, bez terminu albo z terminem późniejszym niż nowy
+      const old = await tinfo(sql, tl);
+      if (d.tag !== undefined) {
+        const nt = tag(d.tag); await tset(sql, tl, { tag: nt });
+        if (nt !== old.tag) await sql`update qmatura.uczniowie set etykieta = ${nt} where nauczyciel = ${tl} and (etykieta = '' or etykieta = ${old.tag})`;
+      }
+      if (d.until !== undefined) {
+        const nu = day(d.until); await tset(sql, tl, { do: nu || null });
+        if (nu) await sql`update qmatura.uczniowie set dostep_do = ${nu} where nauczyciel = ${tl} and (dostep_do is null or dostep_do > ${nu} or dostep_do = ${old.until || null})`;
+        else if (old.until) await sql`update qmatura.uczniowie set dostep_do = null where nauczyciel = ${tl} and dostep_do = ${old.until}`;
+        await log(sql, M, me.login, 'termin konta nauczyciela', tl + ': ' + (nu || 'bez terminu'));
+      }
+      res.students = await roster(sql, c, me);
     }
     if (d.newPin) { res.pin = newPin(); await sql`update wspolne.prowadzacy set pin_hash = ${await hashPin(res.pin)} where login = ${tl}`; }
     await log(sql, M, me.login, 'zmiana konta nauczyciela', tl);
@@ -687,7 +742,7 @@ export async function importSheets(sql: Sql, sh: O, force = false) {
       await tx`insert into wspolne.prowadzacy (login, rola, imie, pin_hash, aktywny, email, utworzono, ostatnio, uwagi, ustawienia)
         values (${lg}, 'teacher', ${clean(r[1], 60)}, ${pin ? await hashPin(pin) : ''}, ${String(r[3]).toUpperCase() !== 'NIE'}, ${clean(r[4], 120)},
           coalesce(${ts(r[5])}::timestamp at time zone 'Europe/Warsaw', now()), ${ts(r[6])}::timestamp at time zone 'Europe/Warsaw', ${String(r[9] ?? '')},
-          ${tx.json({ [M]: { lekcja: day(r[7]), pulaN: num(r[8]) || null } })})`;
+          ${tx.json({ [M]: { lekcja: day(r[7]), pulaN: num(r[8]) || null, tag: tag(r[10]), szkola: clean(r[11], 80), do: day(r[12]) || null, limit: limitOf(r[13]) || null } })})`;
       n.Nauczyciele = (n.Nauczyciele || 0) + 1;
     }
     const kody: O = {};
@@ -770,7 +825,8 @@ export async function exportSheets(sql: Sql): Promise<Record<string, unknown[][]
     u.aktywny ? 'TAK' : 'NIE', u.email, stamp(u.utworzono), stamp(u.ostatnio), u.data_lekcji || '', u.pula.join('; '), u.pula_od || '',
     Object.keys(u.ustawienia || {}).length ? JSON.stringify(u.ustawienia) : '', u.uwagi, u.nauczyciel || '', u.widzi_spotkania ? 'TAK' : 'NIE', u.etykieta, u.dostep_do || ''])];
   out.Nauczyciele = [HEAD.Nauczyciele, ...(await sql`select * from wspolne.prowadzacy where rola = 'teacher' order by utworzono, login`).map((t: O) => [t.login, t.imie, '',
-    t.aktywny ? 'TAK' : 'NIE', t.email, stamp(t.utworzono), stamp(t.ostatnio), t.ustawienia?.[M]?.lekcja || '', t.ustawienia?.[M]?.pulaN || '', t.uwagi])];
+    t.aktywny ? 'TAK' : 'NIE', t.email, stamp(t.utworzono), stamp(t.ostatnio), t.ustawienia?.[M]?.lekcja || '', t.ustawienia?.[M]?.pulaN || '', t.uwagi,
+    tq(t).tag || '', tq(t).szkola || '', tuntil(t), tlimit(t) || ''])];
   const ev = await sql`select kod, rodzaj, zadanie, dzien::text as dzien, ts, dane, uid from qmatura.zdarzenia order by id`;
   out['Próby'] = [HEAD['Próby'], ...ev.filter((e: O) => e.rodzaj === 'attempt').map((e: O) => [e.kod, e.zadanie, e.dzien, num(e.ts), num(e.dane.p), num(e.dane.pkt),
     e.dane.dt ?? '', num(e.dane.h), e.dane.diag || '', e.uid, e.dane.c || '', TRYB[e.dane.tr] || ''])];

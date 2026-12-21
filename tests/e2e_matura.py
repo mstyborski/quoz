@@ -744,7 +744,7 @@ with sync_playwright() as p:
     pg.evaluate("delete navigator.share;Object.defineProperty(navigator,'share',{value:undefined,configurable:true})"); pg.click('.modal [data-shr]')
     ok('mailto:jan%40example.com' in pg.inner_html('.modal [data-shrv]'), 'nauczyciel: „Prześlij” e-mailem na podany adres')
     if SHOTS: pg.screenshot(path=os.path.join(SHOTS, 'matura_nauczyciel_dane.png'))
-    pg.click('.modal [data-x]'); pg.click('[data-pin="akowalska"]'); pg.wait_for_selector('.modal [data-shr]')
+    pg.click('.modal [data-x]'); pg.click('[data-ted="akowalska"]'); pg.click('[data-pin="akowalska"]'); pg.wait_for_selector('.modal [data-shr]')
     ok('Nowy PIN nauczyciela' in pg.inner_text('.modal'), 'nowy PIN: to samo okno z danymi do przesłania'); pg.click('.modal [data-x]')
     pg.evaluate("go('opow')"); pg.wait_for_selector('details.opv'); pg.click('details.opv[data-id="PR-2025-05-6"] summary'); pg.wait_for_selector('details.opv[data-id="PR-2025-05-6"] .opow .katex')
     ok('Rozwiązania opowiedziane zdaniami' in pg.inner_text('main') and pg.locator('details.opv').count() >= 3 and 'Zapis skrócony' in pg.inner_text('details.opv[data-id="PR-2025-05-6"]'), 'właściciel: zakładka Opowieści z listą i podglądem opowieści')
