@@ -10,7 +10,7 @@ type O = Record<string, any>;
 // ---------- stałe zgodne z arkuszem ----------
 export const HEAD: Record<string, string[]> = {
   Sterowanie: ['Ustawienie', 'Wartość'],
-  Uczniowie: ['Kod', 'Imię i nazwisko', 'Poziom', 'Tryb', 'Aktywny', 'E-mail Google (na później)', 'Utworzono', 'Ostatnia aktywność', 'Data lekcji (puste = domyślna)', 'Pula (nie edytuj)', 'Pula od', 'Ustawienia (nie edytuj)', 'Uwagi', 'Nauczyciel (login; puste = właściciel)', 'Widzi spotkania (TAK/NIE)'],
+  Uczniowie: ['Kod', 'Imię i nazwisko', 'Poziom', 'Tryb', 'Aktywny', 'E-mail Google (na później)', 'Utworzono', 'Ostatnia aktywność', 'Data lekcji (puste = domyślna)', 'Pula (nie edytuj)', 'Pula od', 'Ustawienia (nie edytuj)', 'Uwagi', 'Nauczyciel (login; puste = właściciel)', 'Widzi spotkania (TAK/NIE)', 'Oznaczenie', 'Dostęp do (puste = bez terminu)'],
   Nauczyciele: ['Login', 'Imię i nazwisko', 'PIN', 'Aktywny', 'E-mail', 'Utworzono', 'Ostatnie logowanie', 'Data lekcji (domyślna)', 'Liczba zadań w puli', 'Uwagi'],
   'Próby': ['Kod', 'Zadanie', 'Data', 'Znacznik czasu', 'Punkty', 'Maks.', 'Czas rozwiązywania (s)', 'Podpowiedzi', 'Wykryty błąd', 'Id (nie zmieniaj)', 'Pewność (1–3)', 'Tryb'],
   'Zgłoszenia': ['Kod', 'Zadanie', 'Data', 'Odczucie', 'Powody', 'Notatka ucznia', 'Punkty', 'Maks.', 'Wykryty błąd', 'Omówione', 'Id (nie zmieniaj)'],
@@ -75,7 +75,7 @@ async function tcfg(sql: Sql, login: string | null, c: Cfg): Promise<Cfg> {
 }
 
 // ---------- uczniowie ----------
-const UCOLS = 'kod, klucz, imie, poziom, tryb, aktywny, email, utworzono, ostatnio, data_lekcji::text as data_lekcji, pula, pula_od::text as pula_od, ustawienia, uwagi, nauczyciel, widzi_spotkania';
+const UCOLS = 'kod, klucz, imie, poziom, tryb, aktywny, email, utworzono, ostatnio, data_lekcji::text as data_lekcji, pula, pula_od::text as pula_od, ustawienia, uwagi, nauczyciel, widzi_spotkania, etykieta, dostep_do::text as dostep_do';
 async function userByKey(sql: Sql, key: string): Promise<O | undefined> {
   const [u] = await sql.unsafe(`select ${UCOLS} from qmatura.uczniowie where klucz = $1`, [key]);
   return u;
@@ -87,8 +87,15 @@ async function auth(sql: Sql, d: O): Promise<O> {
   const u = await userByKey(sql, key);
   if (!u) { await bump(sql, 'qm_kod_blad', 600); return { error: 'Nie znam tego kodu. Sprawdź go albo zapytaj prowadzącego.' }; }
   if (!u.aktywny) return { error: 'Twój dostęp jest wyłączony. Skontaktuj się z prowadzącym.' };
+  if (ended(u)) return { error: ENDED(u) };
   return u;
 }
+// Termin dostępu (np. dostęp próbny do 31 stycznia): ostatni dzień działa w całości, od następnego serwer odmawia jak przy wyłączonym uczniu.
+const MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+const plDay = (d: string) => +d.slice(8, 10) + ' ' + MIES[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4) + ' r.';
+const ended = (u: O) => !!u.dostep_do && today() > u.dostep_do;
+const ENDED = (u: O) => `Twój dostęp do Q Matury był ważny do ${plDay(u.dostep_do)} Jeśli chcesz ćwiczyć dalej, napisz do prowadzącego.`;
+const tag = (v: unknown) => clean(v, 30);
 
 // Najnowsza samoocena każdego zadania (jak jeden wiersz na zadanie w karcie Zgłoszenia) z informacją o omówieniu.
 async function feels(sql: Sql, kod: string | null) {
@@ -211,6 +218,7 @@ async function loginAuth(sql: Sql, d: O, c: Cfg, env: Env) {
   }
   if (!u) return { ok: 0, unknown: 1, email: a.email, error: '' };
   if (!u.aktywny) return { ok: 0, error: 'Twój dostęp jest wyłączony. Skontaktuj się z prowadzącym.' };
+  if (ended(u)) return { ok: 0, error: ENDED(u) };
   await sql`update qmatura.konta set ostatnio = now() where auth_id = ${a.id}`;
   return { ok: 1, today: today(), state: await state(sql, u, c) };
 }
@@ -298,7 +306,8 @@ async function roster(sql: Sql, c: Cfg, me: Me) {
   for (const u of us) {
     const k = u.nauczyciel || ''; if (!(k in tc)) tc[k] = await tcfg(sql, u.nauczyciel, c);
     out.push({ code: u.kod, name: u.imie, level: u.poziom, mode: u.tryb, on: u.aktywny, last: stamp(u.ostatnio), attempts: n[u.kod] || 0, open: f[u.kod] || 0,
-      lesson: u.data_lekcji || tc[k].lesson, note: u.uwagi, teacher: u.nauczyciel || '', mv: u.widzi_spotkania, email: u.email, acc: na[u.kod] || 0 });
+      lesson: u.data_lekcji || tc[k].lesson, note: u.uwagi, teacher: u.nauczyciel || '', mv: u.widzi_spotkania, email: u.email, acc: na[u.kod] || 0,
+      tag: u.etykieta, until: u.dostep_do || '', ended: ended(u) ? 1 : 0 });
   }
   return out;
 }
@@ -453,9 +462,9 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
       const full = t ? await underLimit(tx, t, me) : ''; if (full) return { error: full, full: 1 };
       for (let i = 0; i < 20; i++) {
         const code = newCode();
-        const ins = await tx`insert into qmatura.uczniowie (kod, klucz, imie, poziom, tryb, nauczyciel)
+        const ins = await tx`insert into qmatura.uczniowie (kod, klucz, imie, poziom, tryb, nauczyciel, etykieta, dostep_do)
           select ${code}, ${ckey(code)}, ${name}, ${d.level === 'PR' ? 'PR' : 'PP'}, ${d.mode === 'konsultacje' ? 'konsultacje' : 'kurs'},
-            (select login from wspolne.prowadzacy where login = ${t} and rola = 'teacher')
+            (select login from wspolne.prowadzacy where login = ${t} and rola = 'teacher'), ${tag(d.tag)}, ${day(d.until) || null}
           on conflict do nothing returning kod`;
         if (ins.length) return { code };
       }
@@ -477,6 +486,8 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
     if (d.pool !== undefined) { s.pula = (Array.isArray(d.pool) ? d.pool : []).map(tid).filter(String).slice(0, 20); s.pula_od = today(); }
     if (d.note !== undefined) s.uwagi = String(d.note).slice(0, 1000);
     if (d.mv !== undefined) s.widzi_spotkania = !!d.mv;
+    if (d.tag !== undefined) s.etykieta = tag(d.tag);
+    if (d.until !== undefined) s.dostep_do = day(d.until) || null;
     if (d.email !== undefined) {   // adres do połączenia konta przy pierwszym logowaniu (Google, Apple, e-mail)
       const e = clean(d.email, 200).toLowerCase();
       if (e && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return { ok: 0, error: 'Nieprawidłowy adres e-mail.' };
@@ -665,11 +676,11 @@ export async function importSheets(sql: Sql, sh: O, force = false) {
       const key = ckey(r[0]); if (!key) continue;
       let st = {}; try { st = JSON.parse(String(r[11] || '{}')); } catch { st = {}; }
       const t = String(r[13] ?? '').trim().toLowerCase();
-      const ins = await tx`insert into qmatura.uczniowie (kod, klucz, imie, poziom, tryb, aktywny, email, utworzono, ostatnio, data_lekcji, pula, pula_od, ustawienia, uwagi, nauczyciel, widzi_spotkania)
+      const ins = await tx`insert into qmatura.uczniowie (kod, klucz, imie, poziom, tryb, aktywny, email, utworzono, ostatnio, data_lekcji, pula, pula_od, ustawienia, uwagi, nauczyciel, widzi_spotkania, etykieta, dostep_do)
         values (${String(r[0]).trim()}, ${key}, ${clean(r[1], 60)}, ${String(r[2]).toUpperCase() === 'PR' ? 'PR' : 'PP'}, ${String(r[3]).toLowerCase().startsWith('konsult') ? 'konsultacje' : 'kurs'},
           ${String(r[4]).toUpperCase() !== 'NIE'}, ${clean(r[5], 120)}, coalesce(${ts(r[6])}::timestamp at time zone 'Europe/Warsaw', now()),
           ${ts(r[7])}::timestamp at time zone 'Europe/Warsaw', ${day(r[8]) || null}, ${tx.array(String(r[9] ?? '').split(/[;,\s]+/).filter(tid))}::text[], ${day(r[10]) || null},
-          ${tx.json(st)}, ${String(r[12] ?? '')}, (select login from wspolne.prowadzacy where login = ${t} and rola = 'teacher'), ${yes(r[14])})
+          ${tx.json(st)}, ${String(r[12] ?? '')}, (select login from wspolne.prowadzacy where login = ${t} and rola = 'teacher'), ${yes(r[14])}, ${tag(r[15])}, ${day(r[16]) || null})
         on conflict do nothing returning kod`;
       if (ins.length) { kody[key] = ins[0].kod; n.Uczniowie = (n.Uczniowie || 0) + 1; }
     }
@@ -738,7 +749,7 @@ export async function exportSheets(sql: Sql): Promise<Record<string, unknown[][]
     ['Liczba zadań w puli tygodnia', c.poolN], ['Logowanie Google', c.providers.includes('google') ? 'Włączone' : 'Wyłączone']];
   out.Uczniowie = [HEAD.Uczniowie, ...(await sql.unsafe(`select ${UCOLS} from qmatura.uczniowie order by utworzono, kod`)).map((u: O) => [u.kod, u.imie, u.poziom, u.tryb,
     u.aktywny ? 'TAK' : 'NIE', u.email, stamp(u.utworzono), stamp(u.ostatnio), u.data_lekcji || '', u.pula.join('; '), u.pula_od || '',
-    Object.keys(u.ustawienia || {}).length ? JSON.stringify(u.ustawienia) : '', u.uwagi, u.nauczyciel || '', u.widzi_spotkania ? 'TAK' : 'NIE'])];
+    Object.keys(u.ustawienia || {}).length ? JSON.stringify(u.ustawienia) : '', u.uwagi, u.nauczyciel || '', u.widzi_spotkania ? 'TAK' : 'NIE', u.etykieta, u.dostep_do || ''])];
   out.Nauczyciele = [HEAD.Nauczyciele, ...(await sql`select * from wspolne.prowadzacy where rola = 'teacher' order by utworzono, login`).map((t: O) => [t.login, t.imie, '',
     t.aktywny ? 'TAK' : 'NIE', t.email, stamp(t.utworzono), stamp(t.ostatnio), t.ustawienia?.[M]?.lekcja || '', t.ustawienia?.[M]?.pulaN || '', t.uwagi])];
   const ev = await sql`select kod, rodzaj, zadanie, dzien::text as dzien, ts, dane, uid from qmatura.zdarzenia order by id`;
