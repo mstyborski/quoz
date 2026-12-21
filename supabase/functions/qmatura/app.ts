@@ -94,7 +94,25 @@ async function auth(sql: Sql, d: O): Promise<O> {
 const MIES = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
 const plDay = (d: string) => +d.slice(8, 10) + ' ' + MIES[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4) + ' r.';
 const ended = (u: O) => !!u.dostep_do && today() > u.dostep_do;
-const ENDED = (u: O) => `Twój dostęp do Q Matury był ważny do ${plDay(u.dostep_do)} Jeśli chcesz ćwiczyć dalej, napisz do prowadzącego.`;
+// Dane ucznia z dostępem czasowym serwer usuwa KEEP dni po ostatnim dniu dostępu (decyzja właściciela z 2026-12-21);
+// uczeń wie o tym z ekranu logowania, z karty na Starcie i z wiadomości z kodem. Przedłużenie dostępu przesuwa datę.
+const KEEP = 30;
+const delDay = (d: string) => d ? new Date(Date.parse(d + 'T12:00:00Z') + KEEP * 864e5).toISOString().slice(0, 10) : '';
+const ENDED = (u: O) => `Twój dostęp do Q Matury był ważny do ${plDay(u.dostep_do)} Konto i zapisane rozwiązania zostaną usunięte ${plDay(delDay(u.dostep_do))}, chyba że dostęp zostanie przedłużony. Jeśli chcesz ćwiczyć dalej, napisz do prowadzącego.`;
+// Usuwa uczniów KEEP dni po końcu dostępu (razem z dziennikiem, spotkaniami i połączonymi kontami). Najwyżej co 10 minut na instancję.
+let lastClean = 0;
+export async function cleanup(sql: Sql, env: Env, force = false): Promise<number> {
+  if (!force && Date.now() - lastClean < 600000) return 0;
+  lastClean = Date.now();
+  const old = await sql`select kod from qmatura.uczniowie where dostep_do is not null and dostep_do + ${KEEP}::int < ${today()}::date`;
+  if (!old.length) return 0;
+  const kody = old.map((r: O) => r.kod);
+  const acc = (await sql`select auth_id::text as id from qmatura.konta where kod = any(${kody})`).map((r: O) => r.id);
+  await sql`delete from qmatura.uczniowie where kod = any(${kody})`;
+  await log(sql, M, 'system', 'usunięcie po końcu dostępu', String(kody.length));
+  await dropAuth(env, acc);
+  return kody.length;
+}
 const tag = (v: unknown) => clean(v, 30);
 
 // Najnowsza samoocena każdego zadania (jak jeden wiersz na zadanie w karcie Zgłoszenia) z informacją o omówieniu.
@@ -132,11 +150,12 @@ async function state(sql: Sql, u: O, c0: Cfg): Promise<O> {
   return {
     name: u.imie, code: u.kod, level: u.poziom, mode: u.tryb, attempts, feel, skips, early, met: met.slice(-1000), days: Object.keys(days).filter(String),
     lesson, poolN: c.poolN, pool: u.pula.length ? { ids: u.pula, since: u.pula_od || '', lesson } : null, settings: u.ustawienia || {},
-    last: stamp(u.ostatnio), mv: u.widzi_spotkania, meet: u.widzi_spotkania ? await smeets(sql, u) : [],
+    last: stamp(u.ostatnio), mv: u.widzi_spotkania, ...(u.dostep_do ? { until: u.dostep_do, del: delDay(u.dostep_do) } : {}), meet: u.widzi_spotkania ? await smeets(sql, u) : [],
   };
 }
 
 async function login(sql: Sql, d: O, c: Cfg, env: Env) {
+  await cleanup(sql, env);
   if (d.auth) return await loginAuth(sql, d, c, env);
   const u = await auth(sql, d); if (u.error) return { ok: 0, error: u.error };
   return { ok: 1, today: today(), state: await state(sql, u, c) };
@@ -307,7 +326,7 @@ async function roster(sql: Sql, c: Cfg, me: Me) {
     const k = u.nauczyciel || ''; if (!(k in tc)) tc[k] = await tcfg(sql, u.nauczyciel, c);
     out.push({ code: u.kod, name: u.imie, level: u.poziom, mode: u.tryb, on: u.aktywny, last: stamp(u.ostatnio), attempts: n[u.kod] || 0, open: f[u.kod] || 0,
       lesson: u.data_lekcji || tc[k].lesson, note: u.uwagi, teacher: u.nauczyciel || '', mv: u.widzi_spotkania, email: u.email, acc: na[u.kod] || 0,
-      tag: u.etykieta, until: u.dostep_do || '', ended: ended(u) ? 1 : 0 });
+      tag: u.etykieta, until: u.dostep_do || '', ended: ended(u) ? 1 : 0, del: delDay(u.dostep_do || '') });
   }
   return out;
 }
@@ -414,7 +433,7 @@ async function smeet(sql: Sql, d: O) {
 async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
   const me0 = await who(sql, d); if ('error' in me0) return { ok: 0, error: me0.error };
   const me = me0, op = String(d.op || ''), owner = me.role === 'owner';
-  if (op === 'load') { const cc = await tcfg(sql, me.login || null, c); return { ok: 1, title: c.title, lesson: cc.lesson, poolN: cc.poolN, students: await roster(sql, c, me), me, teachers: owner ? await tlist(sql) : [], meetings: await meets(sql, me),
+  if (op === 'load') { await cleanup(sql, env); const cc = await tcfg(sql, me.login || null, c); return { ok: 1, title: c.title, lesson: cc.lesson, poolN: cc.poolN, students: await roster(sql, c, me), me, teachers: owner ? await tlist(sql) : [], meetings: await meets(sql, me),
     limit: owner ? 0 : tlimit((await sql`select ustawienia from wspolne.prowadzacy where login = ${me.login} and rola = 'teacher'`)[0]),
     auth: { p: c.providers, ready: !!(authBase(env) && authKey(env)) } }; }
   // Logowanie przez konta zewnętrzne: które sposoby widzą uczniowie (włącza właściciel po skonfigurowaniu dostawców w Supabase).

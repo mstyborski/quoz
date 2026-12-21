@@ -22,14 +22,15 @@ wczoraj, jutro = (dzis - datetime.timedelta(days=1)).isoformat(), (dzis + dateti
 # serwer: dodanie z oznaczeniem i terminem, logowanie do ostatniego dnia włącznie, potem odmowa
 a = api(dict(OW, op='add', name='Ola Próbna', level='PR', tag='  Próba   FB ', until=jutro))
 u = next(x for x in a['students'] if x['code'] == a['code'])
-ok(u['tag'] == 'Próba FB' and u['until'] == jutro and not u['ended'], 'dodanie ucznia z oznaczeniem i terminem dostępu')
-ok(api({'type': 'login', 'code': a['code']})['ok'] == 1, 'logowanie przed końcem dostępu')
+ok(u['tag'] == 'Próba FB' and u['until'] == jutro and not u['ended'] and u['del'] == (dzis + datetime.timedelta(days=60)).isoformat(), 'dodanie ucznia z oznaczeniem i terminem dostępu')
+La = api({'type': 'login', 'code': a['code']})
+ok(La['ok'] == 1 and La['state']['until'] == jutro and La['state']['del'] == (dzis + datetime.timedelta(days=60)).isoformat(), 'logowanie przed końcem dostępu; uczeń zna termin i datę usunięcia')
 b2 = api(dict(OW, op='add', name='Igor Próbny', tag='Próba FB', until=dzis.isoformat()))
 ok(api({'type': 'login', 'code': b2['code']})['ok'] == 1, 'ostatni dzień dostępu działa w całości')
 r = api(dict(OW, op='set', code=b2['code'], until=wczoraj))
 ok(next(x for x in r['students'] if x['code'] == b2['code'])['ended'] == 1, 'po terminie lista uczniów pokazuje koniec dostępu')
 L = api({'type': 'login', 'code': b2['code']})
-ok(L['ok'] == 0 and 'był ważny do' in L['error'] and 'napisz do prowadzącego' in L['error'], 'po terminie serwer odmawia logowania: ' + L.get('error', ''))
+ok(L['ok'] == 0 and 'był ważny do' in L['error'] and 'zostaną usunięte' in L['error'] and 'napisz do prowadzącego' in L['error'], 'po terminie serwer odmawia logowania: ' + L.get('error', ''))
 S = api({'type': 'sync', 'code': b2['code'], 'items': []})
 ok(S['ok'] == 0, 'po terminie serwer nie przyjmuje wyników')
 api(dict(OW, op='set', code=b2['code'], until=''))
@@ -37,6 +38,14 @@ ok(api({'type': 'login', 'code': b2['code']})['ok'] == 1, 'puste pole daty przyw
 api(dict(OW, op='set', code=b2['code'], until=wczoraj))
 zw = api(dict(OW, op='add', name='Zenon Zwykły'))
 ok(next(x for x in zw['students'] if x['code'] == zw['code'])['tag'] == '' and api({'type': 'login', 'code': zw['code']})['ok'] == 1, 'uczeń bez oznaczenia i terminu jak dotąd')
+d30, d31 = (dzis - datetime.timedelta(days=30)).isoformat(), (dzis - datetime.timedelta(days=31)).isoformat()
+c30 = api(dict(OW, op='add', name='Ewa Trzydzieści', until=d30))['code']
+c31 = api(dict(OW, op='add', name='Adam Trzydzieści Jeden', until=d31))['code']
+ok(api({'type': 'sync', 'code': a['code'], 'items': [{'k': 'attempt', 'uid': 'x1', 'id': 'PP-2024-12-1', 'p': 1, 'pkt': 1}]})['ok'] == 1, 'wynik ucznia z dostępem w terminie')
+n = json.loads(urllib.request.urlopen(BASE + '/__cleanup').read())['n']
+kody = [x['code'] for x in api(dict(OW, op='load'))['students']]
+ok(n == 1 and c31 not in kody and c30 in kody and a['code'] in kody and b2['code'] in kody, 'serwer usuwa ucznia 31 dni po końcu dostępu, 30. dzień jeszcze nie')
+api(dict(OW, op='delStudent', code=c30, confirm=c30))
 U = json.loads(urllib.request.urlopen(BASE + '/__sheet?n=Uczniowie').read())
 ok(U[0][-2:] == ['Oznaczenie', 'Dostęp do (puste = bez terminu)'] and next(x for x in U if x[0] == a['code'])[-2:] == ['Próba FB', jutro], 'raport: kolumny „Oznaczenie” i „Dostęp do”')
 
@@ -45,7 +54,14 @@ with sync_playwright() as p:
     # uczeń po terminie widzi zrozumiały komunikat
     pg = br.new_page(viewport={'width': 360, 'height': 800}); pg.route('https://fonts.googleapis.com/**', lambda rt: rt.abort())
     pg.goto(BASE + '/matura/?k=' + b2['code'].replace('-', '')); pg.wait_for_selector('#code'); pg.click('#go'); pg.wait_for_timeout(1200)
-    ok('był ważny do' in pg.inner_text('body'), 'uczeń po terminie widzi komunikat o końcu dostępu')
+    ok('był ważny do' in pg.inner_text('body') and 'zostaną usunięte' in pg.inner_text('body'), 'uczeń po terminie widzi komunikat o końcu dostępu i dacie usunięcia')
+    ok('30 dni po jego zakończeniu' in pg.inner_text('body'), 'ekran logowania uprzedza o usuwaniu danych przy dostępie czasowym')
+    p3 = br.new_page(viewport={'width': 360, 'height': 800}); p3.route('https://fonts.googleapis.com/**', lambda rt: rt.abort())
+    p3.goto(BASE + '/matura/?k=' + a['code'].replace('-', '')); p3.wait_for_selector('#code'); p3.click('#go'); p3.wait_for_selector('#dostep')
+    ok('Twój dostęp trwa do' in p3.inner_text('#dostep') and 'zostaną usunięte' in p3.inner_text('#dostep'), 'Start: karta powitalna podaje termin dostępu i datę usunięcia')
+    if SHOTS: p3.locator('.hero').first.screenshot(path=os.path.join(SHOTS, 'dostep_start.png'))
+    zw_p = br.new_page(); zw_p.goto(BASE + '/matura/?k=' + zw['code'].replace('-', '')); zw_p.wait_for_selector('#code'); zw_p.click('#go'); zw_p.wait_for_selector('.hero')
+    ok(zw_p.locator('#dostep').count() == 0, 'uczeń bez terminu nie widzi tej informacji')
     if SHOTS: pg.screenshot(path=os.path.join(SHOTS, 'dostep_koniec.png'))
     # panel: oznaczenie na liście, filtr, formularz, karta „Dane ucznia”
     pa = br.new_page(viewport={'width': 390, 'height': 900}); pa.route('https://fonts.googleapis.com/**', lambda rt: rt.abort())
@@ -63,7 +79,7 @@ with sync_playwright() as p:
     # dodanie kolejnej osoby: oznaczenie i termin zostają w formularzu
     pa.fill('#nn', 'Ala Trzecia'); pa.fill('#ntg', 'Próba FB'); pa.fill('#ndo', jutro); pa.click('#add'); pa.wait_for_selector('.modal')
     msg = pa.evaluate("[...document.querySelectorAll('.modal [data-cpy]')].map(b=>b.dataset.cpy).find(x=>x.includes('Twój kod'))")
-    ok('Dostęp działa do' in msg, 'wiadomość z kodem podaje termin dostępu')
+    ok('Dostęp działa do' in msg and 'zostaną usunięte' in msg, 'wiadomość z kodem podaje termin dostępu')
     pa.click('.modal [data-x]'); pa.wait_for_timeout(200)
     ok(pa.input_value('#ntg') == 'Próba FB' and pa.input_value('#ndo') == jutro, 'formularz pamięta oznaczenie i termin')
     st = api(dict(OW, op='load'))['students']
