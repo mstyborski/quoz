@@ -132,6 +132,7 @@ node tests/supabase/import_test.js http://localhost:$PORT
 python3 tests/e2e_matura_logowanie.py http://localhost:$PORT
 python3 tests/e2e_matura_poziomy.py http://localhost:$PORT
 python3 tests/e2e_matura_odswiez.py http://localhost:$PORT
+python3 tests/e2e_matura_ekran.py http://localhost:$PORT
 python3 tests/e2e_matura_dostep.py http://localhost:$PORT
 python3 tests/e2e_matura_nauczyciele.py http://localhost:$PORT
 python3 tests/e2e_matura_opinie.py http://localhost:$PORT

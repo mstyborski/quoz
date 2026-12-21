@@ -15,3 +15,7 @@ Skrypty pracują w katalogu `/tmp/kd` (skopiuj tam `scene.html`, `rec.js`, `film
 Tło (2026-12-16, prośba właściciela): jednolity kolor nagłówka strony `#04253f` i jedna poświata za urządzeniem, gasnąca przed krawędziami kadru. Na stronie w skórce Niebieskiej klip nie ma ramki, a jego krawędzie przechodzą w nagłówek (maska w `styl.css`), więc telefon i tablet wyjeżdżają ze strony. Przy zmianie koloru nagłówka trzeba zmienić kolor w `scene.html` i nagrać klipy ponownie. Po nowym nagraniu podnieś `KV` w `strona.js` i `?v=` w `index.html` i `ostra.html`.
 
 W kontenerze bez Chromium z Playwrighta dopisz w `rec.js` i `film.js` `chromium.launch({executablePath:'/usr/bin/google-chrome'})`.
+
+## Film „Q Matura na ekranie”
+
+`python3 matura/narzedzia/klipy/ekran.py wynik.mp4 [iphone ipad android]` nagrywa z `matura/ekran.js` film 1080×1350 z krokami dodawania aplikacji do ekranu. Po zmianie kroków w `ekran.js` nagraj go od nowa.

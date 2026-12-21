@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q Matura na ekranie telefonu i tabletu</title>
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Q Matura"><meta name="theme-color" content="#00466e">
+<style>
+:root{--bg:#f3f6f6;--card:#fff;--ink:#1c2526;--mut:#5d6b6d;--acc:#0072b2;--acc2:#e6f1f8;--line:#d6e2e4}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151b26;--card:#1d2533;--ink:#e2e6ed;--mut:#a6b0c0;--acc:#8ab8e6;--acc2:#23324a;--line:#313c4f}.btn{color:#101a28!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:18px 16px 32px}h1{font-size:1.35em;margin:0 0 6px;text-wrap:balance}.mut{color:var(--mut);margin:0}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:11px 18px;font:inherit;text-decoration:none;cursor:pointer}
+</style></head><body><main>
+<h1>Q Matura na ekranie telefonu i tabletu</h1>
+<p class="mut">Q Maturę można otwierać z ikony, jak zwykłą aplikację. Zajmuje wtedy cały ekran, bez paska adresu. Zacznij od otwarcia Q Matury w przeglądarce, a potem wykonaj kroki z animacji.</p>
+<div id="tu"></div>
+<p style="text-align:center;margin:22px 0 0"><a class="btn" href="./">Otwórz Q Maturę</a></p>
+</main><script src="ekran.js?v=1"></script><script>QEkran.pokaz(document.getElementById('tu'),{os:new URLSearchParams(location.search).get('os')||''})</script></body></html>

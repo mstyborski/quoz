@@ -4,7 +4,9 @@ Kurs przygotowujący do matury z matematyki (poziom podstawowy i rozszerzony, ma
 
 ## Logowanie
 
-Uczeń loguje się kodem `XXX-XXX` od prowadzącego (link `matura/?k=KOD` wpisuje kod sam). Właściciel może włączyć dodatkowe logowanie przez Google, Apple albo link z wiadomości e-mail (panel → Konta → Logowanie uczniów). Konto zewnętrzne jest tylko drugim kluczem połączonym z kodem; kod działa zawsze. Aplikację można zainstalować na ekranie głównym telefonu.
+Uczeń loguje się kodem `XXX-XXX` od prowadzącego (link `matura/?k=KOD` wpisuje kod sam). Właściciel może włączyć dodatkowe logowanie przez Google, Apple albo link z wiadomości e-mail (panel → Konta → Logowanie uczniów). Konto zewnętrzne jest tylko drugim kluczem połączonym z kodem; kod działa zawsze.
+
+**Q Matura na ekranie telefonu i tabletu.** Aplikację można dodać do ekranu i otwierać z ikony; zajmuje wtedy cały ekran, bez paska adresu. Animacja pokazuje kolejne kroki na iPhonie, iPadzie i w Androidzie. Otwiera ją pozycja „Q Matura na ekranie” w menu ucznia i prowadzącego oraz odnośnik na ekranie logowania w telefonie i tablecie. Na Starcie ucznia i na Pulpicie prowadzącego jest też karta z propozycją; znika po obejrzeniu animacji albo po wyborze „Nie teraz”. W aplikacji otwartej z ikony tych miejsc nie ma. Na iPhonie i iPadzie przy pierwszym otwarciu z ikony trzeba zalogować się ponownie, dlatego uczeń widzi przy animacji swój kod. Tę samą animację można wysłać linkiem `matura/ekran.html`.
 
 ## Zadania
 
