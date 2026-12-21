@@ -163,9 +163,52 @@ async function state(sql: Sql, u: O, c0: Cfg): Promise<O> {
 
 async function login(sql: Sql, d: O, c: Cfg, env: Env) {
   await cleanup(sql, env);
-  if (d.auth) return await loginAuth(sql, d, c, env);
+  const r: O = d.auth ? await loginAuth(sql, d, c, env) : await loginCode(sql, d, c);
+  if (r.ok) r.state.opn = await visit(sql, 'kod', r.state.code);
+  return r;
+}
+async function loginCode(sql: Sql, d: O, c: Cfg) {
   const u = await auth(sql, d); if (u.error) return { ok: 0, error: u.error };
   return { ok: 1, today: today(), state: await state(sql, u, c) };
+}
+
+// ---------- opinie osób z dostępem próbnym ----------
+// Aplikacja prosi o opinię od czwartego wejścia (wejście = otwarcie po co najmniej 30 minutach przerwy). „Nie teraz” odkłada
+// prośbę o trzy wejścia, drugie „Nie teraz” kończy proszenie, wysłana opinia też. Prosimy uczniów z terminem dostępu albo
+// oznaczeniem i wszystkich nauczycieli; napisać z menu może każdy. Opinie czyta tylko właściciel.
+type Kto = 'kod' | 'login';
+const OPN_MAX = 20;   // tyle opinii może wysłać jedna osoba
+async function visit(sql: Sql, col: Kto, id: string): Promise<number> {
+  try {
+    const [v] = await sql`insert into qmatura.prosby (${sql(col)}) values (${id}) on conflict (${sql(col)}) do update set
+      wejscia = prosby.wejscia + case when prosby.ostatnie < now() - interval '30 minutes' then 1 else 0 end, ostatnie = now() returning wejscia, od`;
+    if (v.od === null || v.wejscia < v.od) return 0;
+    const [q] = await sql`select exists (select 1 from qmatura.opinie where ${sql(col)} = ${id}) as jest,
+      ${col === 'login'} or exists (select 1 from qmatura.uczniowie where kod = ${id} and (dostep_do is not null or etykieta <> '')) as proba`;
+    return q.proba && !q.jest ? 1 : 0;
+  } catch (e) { console.error('opinie', e); return 0; }   // prośba o opinię nigdy nie blokuje logowania
+}
+async function opinia(sql: Sql, col: Kto, id: string, d: O) {
+  if (d.later) {
+    await sql`update qmatura.prosby set odlozono = odlozono + 1, od = case when odlozono = 0 then wejscia + 3 end where ${sql(col)} = ${id}`;
+    return { ok: 1 };
+  }
+  const r = Number(d.r), t = (v: unknown) => String(v ?? '').trim().slice(0, 1000);
+  if (!(Number.isInteger(r) && r >= 1 && r <= 5)) return { ok: 0, error: 'Zaznacz ocenę od 1 do 5.' };
+  const [n] = await sql`select count(*)::int as n from qmatura.opinie where ${sql(col)} = ${id}`;
+  if (n.n >= OPN_MAX) return { ok: 0, error: 'Mamy już od Ciebie bardzo dużo opinii. Dziękujemy!' };
+  await sql`insert into qmatura.opinie (rola, ${sql(col)}, ocena, pomaga, zmienic) values (${col === 'kod' ? 'uczen' : 'nauczyciel'}, ${id}, ${r}, ${t(d.t1)}, ${t(d.t2)})`;
+  return { ok: 1 };
+}
+async function opinie(sql: Sql) {
+  const L = (await sql`select o.id::text as id, o.kiedy, o.rola, o.ocena, o.pomaga, o.zmienic, o.nowa, o.kod, o.login, u.imie as uimie, u.poziom, u.etykieta, u.nauczyciel, p.imie as pimie, p.ustawienia
+    from qmatura.opinie o left join qmatura.uczniowie u on u.kod = o.kod left join wspolne.prowadzacy p on p.login = o.login order by o.id desc limit 500`)
+    .map((o: O) => ({ id: o.id, d: stamp(o.kiedy), role: o.rola, r: o.ocena, t1: o.pomaga, t2: o.zmienic, isNew: o.nowa, code: o.kod || '', login: o.login || '',
+      name: o.uimie || o.pimie || '', level: o.poziom || '', tag: o.etykieta || String(tq(o).tag || ''), teacher: o.nauczyciel || '' }));
+  // ile osób zobaczyło już prośbę (co najmniej cztery wejścia) i ile z nich napisało
+  const [n] = await sql`select count(*)::int as asked, count(*) filter (where exists (select 1 from qmatura.opinie o where o.kod = q.kod or o.login = q.login))::int as wrote
+    from qmatura.prosby q left join qmatura.uczniowie u on u.kod = q.kod where q.wejscia >= 4 and (q.login is not null or u.dostep_do is not null or u.etykieta <> '')`;
+  return { list: L, asked: n.asked, wrote: n.wrote };
 }
 
 // ---------- konta zewnętrzne: Google, Apple, link z e-maila (Supabase Auth) ----------
@@ -460,7 +503,15 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
   const me = me0, op = String(d.op || ''), owner = me.role === 'owner';
   if (op === 'load') { await cleanup(sql, env); const cc = await tcfg(sql, me.login || null, c); return { ok: 1, title: c.title, lesson: cc.lesson, poolN: cc.poolN, students: await roster(sql, c, me), me, teachers: owner ? await tlist(sql) : [], meetings: await meets(sql, me),
     limit: owner ? 0 : tlimit((await sql`select ustawienia from wspolne.prowadzacy where login = ${me.login} and rola = 'teacher'`)[0]),
-    auth: { p: c.providers, ready: !!(authBase(env) && authKey(env)) } }; }
+    auth: { p: c.providers, ready: !!(authBase(env) && authKey(env)) },
+    ...(owner ? { opnew: (await sql`select count(*)::int as n from qmatura.opinie where nowa`)[0].n } : { opn: await visit(sql, 'login', me.login) }) }; }
+  if (op === 'opinia') return owner ? { ok: 0, error: 'Opinie wysyłają uczniowie i nauczyciele.' } : await opinia(sql, 'login', me.login, d);
+  if (op === 'opinie') {   // lista dla właściciela; po wyświetleniu opinie przestają być nowe
+    if (!owner) return { ok: 0, error: 'Opinie widzi tylko właściciel.' };
+    if (d.del) { await sql`delete from qmatura.opinie where id::text = ${String(d.del)}`; await log(sql, M, me.login, 'usunięcie opinii', String(d.del).slice(0, 20)); }
+    const o = await opinie(sql); await sql`update qmatura.opinie set nowa = false where nowa and id::text = any(${o.list.map((x: O) => x.id)})`;
+    return { ok: 1, ...o };
+  }
   // Logowanie przez konta zewnętrzne: które sposoby widzą uczniowie (włącza właściciel po skonfigurowaniu dostawców w Supabase).
   if (op === 'logowanie') {
     if (!owner) return { ok: 0, error: 'Sposoby logowania ustawia właściciel.' };
@@ -671,6 +722,7 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
       from qmatura.zdarzenia where kod = ${ux.kod}`;
     const [m] = await sql`select count(*)::int as n from qmatura.spotkania where kod = ${ux.kod}`;
     const acc = (await sql`select auth_id::text as id from qmatura.konta where kod = ${ux.kod}`).map((r: O) => r.id);
+    await sql`delete from qmatura.opinie where kod = ${ux.kod}`;   // na żądanie usuwamy też opinie; po końcu dostępu zostają bez nazwiska
     await sql`delete from qmatura.uczniowie where kod = ${ux.kod}`;
     await log(sql, M, me.login, 'usunięcie ucznia', ux.kod);
     await dropAuth(env, acc);
@@ -682,7 +734,10 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
     await log(sql, M, me.login, 'eksport danych ucznia', ux.kod);
     const ev = await sql`select rodzaj, zadanie, dzien::text as dzien, ts, dane, przyjeto from qmatura.zdarzenia where kod = ${ux.kod} order by id`;
     const sp = await sql.unsafe(`select ${MCOLS} from qmatura.spotkania where kod = $1`, [ux.kod]);
-    return { ok: 1, student: ux, events: ev, meetings: sp, accounts: await accounts(sql, ux.kod) };
+    // opinia trafia tylko do właściciela, więc nauczyciel nie dostaje jej w eksporcie
+    const op_ = owner ? await sql`select kiedy, ocena, pomaga, zmienic from qmatura.opinie where kod = ${ux.kod} order by id` : [];
+    const [ws] = await sql`select wejscia, ostatnie from qmatura.prosby where kod = ${ux.kod}`;
+    return { ok: 1, student: ux, events: ev, meetings: sp, accounts: await accounts(sql, ux.kod), opinions: op_, visits: ws || null };
   }
   return { ok: 0, error: 'Nieznana operacja' };
 }
@@ -867,6 +922,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     if (d.type === 'sync') return json(await sync(sql, d));
     if (d.type === 'admin') return json(await admin(sql, d, c, env));
     if (d.type === 'survey') return json(await survey(sql, d));
+    if (d.type === 'opinia') { const u = await auth(sql, d); return json(u.error ? { ok: 0, error: u.error } : await opinia(sql, 'kod', u.kod, d)); }
     if (d.type === 'meet') return json(await smeet(sql, d));
     if (d.type === 'import' || d.type === 'export') {
       const tok = env(d.type === 'import' ? 'QUOZ_IMPORT_TOKEN' : 'QUOZ_EXPORT_TOKEN') || '';

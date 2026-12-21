@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Testy Q Matury na Postgresie (bez Supabase i bez Dockera): lokalny klaster Postgres 16, migracje z supabase/migrations,
 # serwer tests/supabase/serwer.ts (Deno) i ten sam test e2e co dla Apps Script.
-# Użycie: bash tests/supabase/uruchom.sh            (Q Matura: zakłada bazę, uruchamia serwer, e2e_matura, import, logowanie, poziomy, odświeżanie, termin dostępu)
+# Użycie: bash tests/supabase/uruchom.sh            (Q Matura: zakłada bazę, uruchamia serwer, e2e_matura, import, logowanie, poziomy, odświeżanie, termin dostępu, nauczyciele, opinie)
 #         bash tests/supabase/uruchom.sh qtest      (Q Test: e2e_test.py, 65 osób naraz, tryb ćwiczeń, czas testu, zakończenie za uczestnika, link ogólny, zadania z krokami; „qtest serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh moduly     (Q Impo, Q Pytania, Q Fiszki: e2e, arkusz ↔ baza, obciążenie; „moduly serwer” – same serwery)
 #         bash tests/supabase/uruchom.sh qquiz      (Q Quiz: testy e2e Quizu i Głosowań, 65 graczy, arkusz; „qquiz serwer” – sam serwer)
@@ -134,3 +134,4 @@ python3 tests/e2e_matura_poziomy.py http://localhost:$PORT
 python3 tests/e2e_matura_odswiez.py http://localhost:$PORT
 python3 tests/e2e_matura_dostep.py http://localhost:$PORT
 python3 tests/e2e_matura_nauczyciele.py http://localhost:$PORT
+python3 tests/e2e_matura_opinie.py http://localhost:$PORT
