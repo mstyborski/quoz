@@ -26,7 +26,7 @@
     test: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 12l2 2 4-4"/>', fisz: '<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/>',
     pyt: '<path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.3"/>', mat: '<path d="M5 19L19 5"/><path d="M5 7h4M7 5v4M15 17h4"/>',
     kolo: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
-    impr: '<path d="M8 3h8l-1 7a3 3 0 0 1-6 0z"/><path d="M12 13v7M8 21h8"/>',
+    impr: '<path d="M3.5 20.5l5-12.5 7.5 7.5z"/><path d="M6 14.2l3.8 3.8"/><path d="M14 3.5l.5 2M19.5 4.5l-2 2M20.5 10l-2 .5M12 8c1-2 0-3.5-1-4M16 12c2-1 3.5 0 4 1"/>',   // tuba z konfetti (decyzja właściciela 2026-12-21: bez kieliszka)
     look: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h2"/>',
     book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', out: '<path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/>'
