@@ -2,7 +2,8 @@
 // strony z repozytorium z podmienionym SCRIPT_URL i pomocnicze adresy testów jak w tests/server.js:
 // /__reset (pusta baza + dane z tests/matura_fixture.json przez import z arkusza), /__sheet?n=<karta> (eksport do arkusza),
 // /__cleanup (wymuszone usunięcie uczniów 30 dni po końcu dostępu),
-// /__przerwa (31 minut bez aktywności: następne otwarcie aplikacji liczy się jako nowe wejście), /__dni?n=14 (pytania o opinię zamknięte n dni wcześniej).
+// /__przerwa (31 minut bez aktywności: następne otwarcie aplikacji liczy się jako nowe wejście), /__dni?n=14 (pytania o opinię zamknięte n dni wcześniej),
+// /__nabor?n=29 (prośby o dostęp wysłane n dni wcześniej).
 // Użycie: bash tests/supabase/uruchom.sh   (zakłada lokalny Postgres i uruchamia ten serwer na porcie 8794)
 import postgres from 'npm:postgres@3.4.5';
 import { cleanup, exportSheets, handle, importSheets } from '../../supabase/functions/qmatura/app.ts';
@@ -99,6 +100,10 @@ Deno.serve({ port: PORT, onListen: () => console.log(`Q Matura na Postgresie: ht
   if (u.pathname === '/__dni') {   // cofa daty zamknięcia pytań o n dni
     await sql`update qmatura.prosby set pytania = (select jsonb_object_agg(key, (value::date - ${Number(u.searchParams.get('n')) || 0}::int)::text) from jsonb_each_text(pytania)) where pytania <> '{}'`;
     return Response.json({ ok: 1 });
+  }
+  if (u.pathname === '/__nabor') {   // cofa prośby o dostęp o n dni
+    const n = Number(u.searchParams.get('n')) || 0;
+    await sql`update qmatura.nabor set utworzono = utworzono - make_interval(days => ${n}), rozpatrzono = rozpatrzono - make_interval(days => ${n})`; return Response.json({ ok: 1 });
   }
   if (u.pathname === '/__sheet') return Response.json((await exportSheets(sql))[u.searchParams.get('n') || ''] ?? null);
   let f = u.pathname === '/' ? '/matura/index.html' : decodeURIComponent(u.pathname);

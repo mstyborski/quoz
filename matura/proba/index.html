@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Q Matura – prośba o bezpłatny dostęp</title>
+<meta property="og:title" content="Q Matura – bezpłatny dostęp próbny"><meta property="og:description" content="Matura z matematyki, poziom podstawowy i rozszerzony. Wypełnij krótki formularz, a po zatwierdzeniu prośby odbierz tu swój kod.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://mstyborski.github.io/quoz/matura/proba/"><meta property="og:image" content="https://mstyborski.github.io/quoz/matura/icon-512.png">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2"><meta name="theme-color" content="#00466e">
+<script src="../../quoz-config.js"></script>
+<style>
+:root{--bg:#f3f6f6;--card:#fff;--ink:#1c2526;--mut:#5d6b6d;--acc:#0072b2;--on:#fff;--acc2:#e6f1f8;--line:#c5d5d9;--bad:#a63d00;--bad2:#fdeee4}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151b26;--card:#1d2533;--ink:#e2e6ed;--mut:#a6b0c0;--acc:#8ab8e6;--on:#101a28;--acc2:#23324a;--line:#46536a;--bad:#f0b48a;--bad2:#3a2a22}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:520px;margin:0 auto;padding:22px 16px 40px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}.top img{width:48px;height:48px}.top b{font-size:1.15em;display:block;line-height:1.2}
+h1{font-size:1.45em;line-height:1.25;margin:0 0 8px;text-wrap:balance}h2{font-size:1.2em;margin:0 0 6px}p{margin:0 0 12px}.mut{color:var(--mut)}.sm{font-size:.88em}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-top:16px}
+label.f,legend{font-weight:600;display:block;margin:0 0 6px;padding:0}
+input[type=text]{width:100%;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+fieldset{border:0;margin:18px 0;padding:0}.lv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lv label{position:relative;display:block;border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}.lv input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.lv b{display:block}.lv label:has(:checked){border-color:var(--acc);background:var(--acc2);box-shadow:inset 0 0 0 1px var(--acc)}
+:focus-visible,.lv label:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:block;width:100%;text-align:center;background:var(--acc);color:var(--on);border:1.5px solid var(--acc);border-radius:12px;padding:13px 16px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}.btn:disabled{opacity:.6}
+.btn.sec{background:none;color:var(--acc)}.btn+.btn{margin-top:10px}.lnk{background:none;border:0;padding:8px 0;font:inherit;color:var(--acc);text-decoration:underline;cursor:pointer}
+.err{background:var(--bad2);color:var(--bad);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.kod{font:700 2em/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-align:center;background:var(--acc2);border-radius:12px;padding:14px;margin:12px 0;user-select:all}
+.pul{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style></head><body><main>
+<div class="top"><img src="../favicon.svg?v=2" alt=""><div><b>Q Matura</b><span class="mut sm">Matura z matematyki</span></div></div>
+<div id="tu"><p class="mut">Wczytuję…</p></div>
+<noscript><p>Formularz wymaga włączonej obsługi JavaScriptu.</p></noscript>
+</main>
+<script>
+'use strict';
+// Prośba o dostęp próbny. Klucz ucznia (losowy) leży w adresie po znaku # i na urządzeniu; do serwera idzie w treści żądania, nigdy w adresie.
+// Zabezpieczenie przed botami działa w tle: przeglądarka rozwiązuje krótkie zadanie obliczeniowe z podpisanym przez serwer początkiem (nabCheck w app.ts).
+const API=QUOZ_API.matura,T=document.getElementById('tu'),$=q=>T.querySelector(q);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const MG=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'],dz=(d,y)=>d?+d.slice(8,10)+' '+MG[+d.slice(5,7)-1]+(y?' '+d.slice(0,4)+' r.':''):'';
+const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem('qm_proba_'+k)||'';if(v===null)localStorage.removeItem('qm_proba_'+k);else localStorage.setItem('qm_proba_'+k,v)}catch(e){return ''}};
+const post=o=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({type:'nabor'},o))}).then(r=>r.json());
+const info=()=>fetch(API+'?action=nabor',{cache:'no-store'}).then(r=>r.json());
+const NET='Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.';
+const inHash=()=>(location.hash.match(/^#([A-Za-z0-9_-]{22,64})$/)||[])[1]||'';
+const myUrl=()=>location.href.split('#')[0]+'#'+KEY;
+let KEY=inHash()||mem('klucz'),WORK=null,TICK=0;
+
+// zadanie obliczeniowe: szukamy liczby, dla której skrót SHA-256 zaczyna się od ustalonej liczby zer
+async function solve(ch,bits){const E=new TextEncoder();for(let n=0;;n+=256){const A=await Promise.all(Array.from({length:256},(_,i)=>crypto.subtle.digest('SHA-256',E.encode(ch+':'+(n+i)))));
+ const i=A.findIndex(b=>!(new DataView(b).getUint32(0)>>>(32-bits)));if(i>=0)return String(n+i);await new Promise(r=>setTimeout(r))}}
+function prep(c){const t0=Date.now();WORK=solve(c.ch,c.bits).then(async pow=>{const w=c.min*1000+500-(Date.now()-t0);if(w>0)await new Promise(r=>setTimeout(r,w));return {ch:c.ch,pow}});WORK.catch(()=>{})}
+
+function form(c){if(!c.open){T.innerHTML=`<h1>Zgłoszenia są zamknięte</h1><p>Dziękuję za zainteresowanie Q Maturą. ${c.do?`Prośby o bezpłatny dostęp próbny można było wysyłać do ${dz(c.do)}. `:''}Jeśli Twoja prośba została już wysłana, otwórz zapisany link do tej strony albo wejdź tu z tej samej przeglądarki co poprzednio.</p>`;return}
+ prep(c);
+ T.innerHTML=`<h1>Poproś o bezpłatny dostęp</h1><p>${c.until?`Dostęp próbny działa do ${dz(c.until)}. `:''}Wypełnij formularz, a gdy zatwierdzę prośbę, na tej stronie pojawi się Twój kod.${c.do?` Zgłoszenia przyjmuję do ${dz(c.do)}.`:''}</p>
+ <form class="card" novalidate><label class="f" for="im">Imię i nazwisko</label><input type="text" id="im" maxlength="60" autocomplete="name" autocapitalize="words" aria-describedby="imh"><p class="mut sm" id="imh" style="margin:6px 0 0">Jeśli piszesz do mnie z Facebooka, podaj je tak jak w swoim profilu. Łatwiej Cię wtedy rozpoznam.</p>
+ <fieldset><legend>Do jakiej matury się przygotowujesz?</legend><div class="lv"><label><input type="radio" name="lv" value="PP"><b>Podstawowej</b><span class="mut sm">tylko poziom podstawowy</span></label><label><input type="radio" name="lv" value="PR"><b>Rozszerzonej</b><span class="mut sm">razem z podstawą</span></label></div></fieldset>
+ <div class="pul" aria-hidden="true"><label>Zostaw to pole puste<input type="text" id="www" tabindex="-1" autocomplete="off"></label></div>
+ <div class="err" id="er" role="alert" hidden></div><button class="btn" id="ws">Wyślij prośbę</button>
+ <p class="mut sm" style="margin:14px 0 0">Formularz prowadzi Marcin Styborski, autor Q Matury. Zapisuję imię i nazwisko oraz wybrany poziom, a użyję ich tylko do założenia konta. ${c.del?`Konto z dostępem próbnym zostanie usunięte ${dz(c.del,1)}`:'Konto zostanie usunięte 30 dni po zakończeniu dostępu.'} Prośby bez przyznanego dostępu znikają po 30 dniach, a swoją możesz wycofać wcześniej.</p></form>
+ <p class="mut sm" style="margin-top:16px">Uczysz matematyki? Ten formularz jest dla uczniów. Napisz do mnie na Facebooku, a założę Ci konto nauczyciela.</p>`;
+ const err=t=>{$('#er').textContent=t;$('#er').hidden=!t;$('#ws').disabled=false;$('#ws').textContent='Wyślij prośbę'};
+ $('form').onsubmit=async e=>{e.preventDefault();if($('#ws').disabled)return;const name=$('#im').value.replace(/\s+/g,' ').trim(),lv=$('[name=lv]:checked');
+  if(!/^\S+( \S+)+$/.test(name)){err('Wpisz imię i nazwisko.');return $('#im').focus()}if(!lv){err('Wybierz poziom matury.');return $('[name=lv]').focus()}
+  err('');$('#ws').disabled=true;$('#ws').textContent='Wysyłam…';
+  if(!KEY){KEY=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('')}mem('klucz',KEY);
+  try{let d;for(let i=0;i<2;i++){d=await post(Object.assign({op:'wyslij',key:KEY,name,level:lv.value,www:$('#www').value},await WORK));if(d.ok||!d.again)break;
+    const n=await info();if(!n.open){d={ok:0,closed:1};break}prep(n)}
+   if(d.ok){history.replaceState(null,'','#'+KEY);return show(d,1)}
+   if(d.closed)return form({open:0,do:c.do});err(d.error||'Nie udało się wysłać prośby. Spróbuj ponownie.');info().then(n=>n.open&&prep(n)).catch(()=>{})}catch(x){err(NET)}};
+}
+async function copy(b,t){try{await navigator.clipboard.writeText(t);const o=b.textContent;b.textContent='Skopiowane';setTimeout(()=>b.textContent=o,1800)}catch(e){prompt('Skopiuj:',t)}}
+function show(d,fresh){clearInterval(TICK);const lv=d.level==='PR'?'poziom rozszerzony':'poziom podstawowy';
+ if(d.st==='przyjeta'){const k=d.code.replace(/[^A-Z0-9]/g,'');
+  T.innerHTML=`<h1>Masz dostęp do Q Matury</h1><p>${esc(d.name)}, ${lv}.${d.until?` Dostęp działa do ${dz(d.until,1)}`:''}</p><div class="card"><h2>Twój kod</h2><div class="kod">${esc(d.code)}</div><a class="btn" href="../?k=${k}">Otwórz Q Maturę</a><button class="btn sec" id="ck">Kopiuj kod</button><p class="mut sm" style="margin:12px 0 0">Kod wpisze się sam, wystarczy nacisnąć „Zaczynam”. Zapisz go, bo przyda się na drugim urządzeniu. Nie przekazuj go innym: pod tym kodem zapisują się Twoje wyniki.</p></div>
+  <p class="mut sm" style="margin-top:16px">Aplikacja wciąż powstaje i część funkcji jeszcze nie działa. Za każdą uwagę będę wdzięczny, wystarczy wybrać w menu „Napisz opinię”.${d.del?` Jeśli dostęp nie zostanie przedłużony, konto i zapisane wyniki zostaną usunięte ${dz(d.del,1)}`:''}</p>`;
+  $('#ck').onclick=()=>copy($('#ck'),d.code);return}
+ if(d.st==='odrzucona'){T.innerHTML=`<h1>Prośba nie została przyjęta</h1><p>Jeśli to pomyłka, napisz do mnie na Facebooku albo wyślij prośbę jeszcze raz.</p><button class="btn sec" id="wy">Wypełnij formularz ponownie</button>`;$('#wy').onclick=drop;return}
+ T.innerHTML=`<h1>${fresh?'Prośba wysłana':'Prośba czeka na zatwierdzenie'}</h1><p>${esc(d.name)}, ${lv}.</p><div class="card"><h2>Tu pojawi się Twój kod</h2><p>Każdą prośbę zatwierdzam osobiście, więc może to chwilę potrwać. Zapisz link do tej strony i zajrzyj tu później.</p>${navigator.share?'<button class="btn" id="sh">Zapisz lub wyślij sobie link</button>':''}<button class="btn${navigator.share?' sec':''}" id="cl">Kopiuj link</button><p class="mut sm" style="margin:12px 0 0">Link jest tylko dla Ciebie, bo prowadzi do Twojego kodu.</p></div><p style="margin-top:10px"><button class="lnk sm" id="wy">Wycofaj prośbę</button></p><div class="err" id="er" role="alert" hidden></div>`;
+ $('#cl').onclick=()=>copy($('#cl'),myUrl());if($('#sh'))$('#sh').onclick=()=>navigator.share({title:'Q Matura – mój kod',url:myUrl()}).catch(()=>{});
+ $('#wy').onclick=()=>{if(confirm('Wycofać prośbę i usunąć podane dane?'))drop()};
+ TICK=setInterval(check,60000)}
+function drop(){post({op:'wycofaj',key:KEY}).then(()=>{mem('klucz',null);KEY='';history.replaceState(null,'',location.pathname+location.search);boot()}).catch(()=>{const e=$('#er');if(e){e.textContent=NET;e.hidden=false}else alert(NET)})}
+// po powrocie na stronę i co minutę: czy prośba jest już rozpatrzona
+function check(){if(!KEY||document.hidden)return;post({op:'stan',key:KEY}).then(d=>{if(d.ok&&d.st!=='czeka')show(d);else if(d.none)boot()}).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(TICK)check()});window.addEventListener('hashchange',()=>{const k=inHash();if(k&&k!==KEY){KEY=k;boot()}});
+function boot(){clearInterval(TICK);TICK=0;const fail=()=>{T.innerHTML=`<div class="err">${NET}</div><button class="btn" id="re">Spróbuj ponownie</button>`;$('#re').onclick=boot};
+ const f=()=>info().then(c=>c&&c.ok?form(c):fail());
+ if(!KEY)return f().catch(fail);
+ post({op:'stan',key:KEY}).then(d=>{if(d.ok){mem('klucz',KEY);if(!inHash())history.replaceState(null,'','#'+KEY);return show(d)}
+  if(!d.none)return fail();mem('klucz',null);KEY='';history.replaceState(null,'',location.pathname+location.search);return f()}).catch(fail)}
+boot();
+</script></body></html>

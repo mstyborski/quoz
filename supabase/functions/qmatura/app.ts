@@ -112,6 +112,8 @@ export async function cleanup(sql: Sql, env: Env, force = false): Promise<number
     await sql`delete from wspolne.prowadzacy where rola = 'teacher' and login = any(${tch})`;
     await log(sql, M, 'system', 'usunięcie kont nauczycieli po końcu dostępu', String(tch.length));
   }
+  // prośby o dostęp, które nie zakończyły się założeniem konta; przyjęte znikają razem z uczniem
+  await sql`delete from qmatura.nabor where stan <> 'przyjeta' and coalesce(rozpatrzono, utworzono) < now() - make_interval(days => ${KEEP})`;
   if (!old.length) return tch.length;
   const kody = old.map((r: O) => r.kod);
   const acc = (await sql`select auth_id::text as id from qmatura.konta where kod = any(${kody})`).map((r: O) => r.id);
@@ -245,6 +247,122 @@ async function opinie(sql: Sql) {
   (await sql`select k.q, count(*)::int as n from qmatura.prosby p, jsonb_object_keys(p.pytania) as k(q)
     where p.kod is not null and not exists (select 1 from qmatura.opinie o where o.kod = p.kod and o.pytanie = k.q::int) group by k.q`).forEach((r: O) => { skip[r.q] = r.n; });
   return { list: L, skip };
+}
+
+// ---------- prośby o dostęp próbny (formularz matura/proba/) ----------
+// Formularz jest publiczny, więc chronią go: podpisane zadanie obliczeniowe dla przeglądarki (jednorazowe, ważne 2 godziny,
+// niewidoczne dla ucznia), najkrótszy czas wypełniania, pole-pułapka oraz limity na adres i łącznie. Konto powstaje dopiero po decyzji
+// właściciela. Uczeń ma losowy klucz (w linku, po znaku #); serwer zna tylko jego skrót i na tej podstawie pokazuje stan prośby i kod.
+export const NAB = { bits: 15, minSec: 3, maxSec: 7200, perIp: 30, perHour: 400, pending: 2000 };
+type Nab = { on: boolean; do: string; until: string; tag: string };
+const NABDEF: Nab = { on: true, do: '2026-12-30', until: '2027-01-31', tag: 'Próba FB' };
+async function nabCfg(sql: Sql): Promise<Nab> {
+  const [r] = await sql`select wartosc from wspolne.ustawienia where modul = ${M} and klucz = 'nabor'`;
+  return { ...NABDEF, ...(r?.wartosc || {}) };
+}
+const nabOpen = (n: Nab) => n.on && (!n.do || today() <= n.do) && (!n.until || today() <= n.until);
+const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+const sha256 = (s: string) => crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+async function nabSign(sql: Sql, txt: string): Promise<string> {
+  const get = async () => (await sql`select wartosc from wspolne.ustawienia where modul = ${M} and klucz = 'naborKlucz'`)[0]?.wartosc;
+  let k = await get();
+  if (!k) {
+    await sql`insert into wspolne.ustawienia (modul, klucz, wartosc) values (${M}, 'naborKlucz', ${sql.json(hex(crypto.getRandomValues(new Uint8Array(32)).buffer))}) on conflict do nothing`;
+    k = await get();
+  }
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(k)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return hex(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(txt))).slice(0, 32);
+}
+async function nabInfo(sql: Sql) {
+  const n = await nabCfg(sql), t = Date.now().toString(36) + '.' + hex(crypto.getRandomValues(new Uint8Array(9)).buffer);
+  return { ok: 1, open: nabOpen(n) ? 1 : 0, do: n.do, until: n.until, del: delDay(n.until), ...(nabOpen(n) ? { ch: t + '.' + await nabSign(sql, t), bits: NAB.bits, min: NAB.minSec } : {}) };
+}
+// again: strona pobiera nowe zadanie i sama ponawia wysłanie
+async function nabCheck(sql: Sql, d: O): Promise<O | null> {
+  const ch = String(d.ch ?? ''), [t, r, sig] = ch.split('.'), again = (error: string) => ({ ok: 0, again: 1, error });
+  if (ch.length > 100 || !t || !r || !sig || !safeEq(sig, await nabSign(sql, t + '.' + r))) return again('Odśwież stronę i spróbuj ponownie.');
+  const age = (Date.now() - parseInt(t, 36)) / 1000;
+  if (age > NAB.maxSec) return again('Formularz był otwarty zbyt długo. Odśwież stronę i spróbuj ponownie.');
+  if (age < NAB.minSec) return { ok: 0, error: 'Odczekaj kilka sekund i spróbuj ponownie.' };
+  const h = new DataView(await sha256(ch + ':' + String(d.pow ?? '').slice(0, 20))).getUint32(0);
+  if (h >>> (32 - NAB.bits)) return again('Nie udało się sprawdzić formularza. Odśwież stronę i spróbuj ponownie.');
+  if (await bump(sql, 'qm_nab|' + r, NAB.maxSec + 60) > 1) return again('Ten formularz już wysłano. Odśwież stronę i spróbuj ponownie.');
+  return null;
+}
+const nabKey = async (k: unknown) => /^[A-Za-z0-9_-]{22,64}$/.test(String(k ?? '')) ? hex(await sha256('nabor|' + k)) : '';
+async function nabState(sql: Sql, key: string): Promise<O> {
+  const [r] = key ? await sql`select n.id, n.imie, n.poziom, n.stan, n.kod, n.odebrano, u.dostep_do::text as do from qmatura.nabor n left join qmatura.uczniowie u using (kod) where n.klucz = ${key}` : [];
+  if (!r) return { ok: 0, none: 1, error: 'Nie ma takiej prośby.' };
+  if (r.kod && !r.odebrano) await sql`update qmatura.nabor set odebrano = now() where id = ${r.id}`;
+  return { ok: 1, st: r.stan, name: r.imie, level: r.poziom, ...(r.kod ? { code: r.kod, until: r.do || '', del: delDay(r.do || '') } : {}) };
+}
+async function nabor(sql: Sql, d: O, req: Request): Promise<O> {
+  const key = await nabKey(d.key); if (!key) return { ok: 0, error: 'Odśwież stronę i spróbuj ponownie.' };
+  if (d.op === 'stan') return await nabState(sql, key);
+  if (d.op === 'wycofaj') { await sql`delete from qmatura.nabor where klucz = ${key} and stan <> 'przyjeta'`; return { ok: 1 }; }
+  if (d.op !== 'wyslij') return { ok: 0, error: 'Nieznana operacja.' };
+  const was = await nabState(sql, key); if (was.ok) return was;   // ponowne wysłanie po zerwanym połączeniu
+  if (!nabOpen(await nabCfg(sql))) return { ok: 0, closed: 1, error: 'Zgłoszenia do bezpłatnej próby są już zamknięte.' };
+  if (String(d.www ?? '')) return { ok: 0, error: 'Formularz wypełnił automat. Odśwież stronę i wpisz dane ręcznie.' };
+  const name = clean(d.name, 60);
+  if (!/^\p{L}[\p{L}\p{M}'’.-]*( [\p{L}\p{M}'’.()-]+)+$/u.test(name) || name.length < 5) return { ok: 0, error: 'Wpisz imię i nazwisko.' };
+  if (d.level !== 'PP' && d.level !== 'PR') return { ok: 0, error: 'Wybierz poziom matury.' };
+  const bad = await nabCheck(sql, d); if (bad) return bad;
+  const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'brak', busy = { ok: 0, error: 'Teraz wpływa bardzo dużo zgłoszeń. Spróbuj ponownie za godzinę.' };
+  if (await bump(sql, 'qm_nab_ip|' + await hsh('nab|' + ip), 3600) > NAB.perIp) return busy;
+  if (await bump(sql, 'qm_nab_h', 3600) > NAB.perHour) return busy;
+  if ((await sql`select count(*)::int as n from qmatura.nabor where stan = 'czeka'`)[0].n >= NAB.pending) return busy;
+  await sql`insert into qmatura.nabor (klucz, imie, poziom) values (${key}, ${name}, ${d.level}) on conflict (klucz) do nothing`;
+  return await nabState(sql, key);
+}
+// Lista dla właściciela. in – uczeń już się zalogował; same – inne konto albo inna prośba na to samo nazwisko.
+async function nabList(sql: Sql) {
+  const list = (await sql`select n.id::text as id, n.imie, n.poziom, n.stan, n.kod, n.utworzono, n.rozpatrzono, n.odebrano,
+      exists (select 1 from qmatura.prosby p where p.kod = n.kod) as weszlo,
+      (select u.kod from qmatura.uczniowie u where lower(u.imie) = lower(n.imie) and u.kod is distinct from n.kod limit 1) as konto,
+      (select count(*)::int from qmatura.nabor m where m.id <> n.id and m.stan = 'czeka' and lower(m.imie) = lower(n.imie)) as inne
+    from qmatura.nabor n order by n.utworzono desc, n.id desc limit 3000`)
+    .map((r: O) => ({ id: r.id, name: r.imie, level: r.poziom, st: r.stan, code: r.kod || '', d: stamp(r.utworzono), dec: stamp(r.rozpatrzono), got: stamp(r.odebrano), in: r.weszlo ? 1 : 0, acc: r.konto || '', same: r.inne }));
+  const n = await nabCfg(sql); return { list, cfg: { ...n, open: nabOpen(n) ? 1 : 0 } };
+}
+async function nabAdmin(sql: Sql, d: O, c: Cfg, me: Me): Promise<O> {
+  if (d.set && typeof d.set === 'object') {
+    const n: Nab = { on: !!d.set.on, do: day(d.set.do), until: day(d.set.until), tag: tag(d.set.tag) };
+    if (n.until && n.until < today()) return { ok: 0, error: 'Ostatni dzień dostępu już minął. Wybierz późniejszą datę.' };
+    if (n.do && n.until && n.do > n.until) return { ok: 0, error: 'Zgłoszenia nie mogą trwać dłużej niż dostęp.' };
+    await setCfg(sql, 'nabor', n); await log(sql, M, me.login, 'ustawienia formularza próby');
+  }
+  const ids = (Array.isArray(d.ids) ? d.ids : []).map(String).filter((x: string) => /^\d{1,15}$/.test(x)).slice(0, 500), codes: string[] = [];
+  if (d.no && ids.length) {
+    await sql`update qmatura.nabor set stan = 'odrzucona', rozpatrzono = now() where id::text = any(${ids}) and stan = 'czeka'`;
+    await log(sql, M, me.login, 'odrzucenie próśb o dostęp', String(ids.length));
+  }
+  if (d.yes && ids.length) {
+    const n = await nabCfg(sql);
+    if (n.until && n.until < today()) return { ok: 0, error: 'Ostatni dzień dostępu w ustawieniach formularza już minął. Zmień go przed zatwierdzeniem próśb.' };
+    for (const id of ids) {   // każda prośba w osobnej transakcji; blokada wiersza sprawia, że dwa kliknięcia nie założą dwóch kont
+      const code = await sql.begin(async (tx: any) => {
+        const [r] = await tx`select imie, poziom from qmatura.nabor where id::text = ${id} and stan <> 'przyjeta' for update`; if (!r) return '';
+        const k = await newStudent(tx, { name: r.imie, level: r.poziom, mode: 'kurs', teacher: null, tag: n.tag, until: n.until });
+        if (!k) throw new Error('nabór: brak wolnego kodu');
+        await tx`update qmatura.nabor set stan = 'przyjeta', kod = ${k}, rozpatrzono = now() where id::text = ${id}`; return k;
+      });
+      if (code) { codes.push(code); await log(sql, M, me.login, 'dodanie ucznia z formularza', code); }
+    }
+  }
+  return { ok: 1, ...await nabList(sql), codes, ...(codes.length ? { students: await roster(sql, c, me) } : {}) };
+}
+// Zakłada konto ucznia z nowym kodem; '' = nie udało się znaleźć wolnego kodu.
+async function newStudent(tx: any, o: { name: string; level: string; mode: string; teacher: string | null; tag: string; until: string }): Promise<string> {
+  for (let i = 0; i < 20; i++) {
+    const code = newCode();
+    const ins = await tx`insert into qmatura.uczniowie (kod, klucz, imie, poziom, tryb, nauczyciel, etykieta, dostep_do)
+      select ${code}, ${ckey(code)}, ${o.name}, ${o.level === 'PR' ? 'PR' : 'PP'}, ${o.mode === 'konsultacje' ? 'konsultacje' : 'kurs'},
+        (select login from wspolne.prowadzacy where login = ${o.teacher} and rola = 'teacher'), ${o.tag}, ${o.until || null}
+      on conflict do nothing returning kod`;
+    if (ins.length) return code;
+  }
+  return '';
 }
 
 // ---------- konta zewnętrzne: Google, Apple, link z e-maila (Supabase Auth) ----------
@@ -540,7 +658,7 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
   if (op === 'load') { await cleanup(sql, env); const cc = await tcfg(sql, me.login || null, c); return { ok: 1, title: c.title, lesson: cc.lesson, poolN: cc.poolN, students: await roster(sql, c, me), me, teachers: owner ? await tlist(sql) : [], meetings: await meets(sql, me),
     limit: owner ? 0 : tlimit((await sql`select ustawienia from wspolne.prowadzacy where login = ${me.login} and rola = 'teacher'`)[0]),
     auth: { p: c.providers, ready: !!(authBase(env) && authKey(env)) },
-    ...(owner ? { opnew: (await sql`select count(*)::int as n from qmatura.opinie where nowa`)[0].n } : { opn: await visit(sql, 'login', me.login) }) }; }
+    ...(owner ? { opnew: (await sql`select count(*)::int as n from qmatura.opinie where nowa`)[0].n, nabn: (await sql`select count(*)::int as n from qmatura.nabor where stan = 'czeka'`)[0].n } : { opn: await visit(sql, 'login', me.login) }) }; }
   if (op === 'opinia') return owner ? { ok: 0, error: 'Opinie wysyłają uczniowie i nauczyciele.' } : await opiniaNauczyciela(sql, me.login, d);
   if (op === 'opinie') {   // lista dla właściciela; po wyświetleniu opinie przestają być nowe
     if (!owner) return { ok: 0, error: 'Opinie widzi tylko właściciel.' };
@@ -548,6 +666,7 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
     const o = await opinie(sql); await sql`update qmatura.opinie set nowa = false where nowa and id::text = any(${o.list.map((x: O) => x.id)})`;
     return { ok: 1, ...o };
   }
+  if (op === 'nabor') return owner ? await nabAdmin(sql, d, c, me) : { ok: 0, error: 'Prośby o dostęp rozpatruje tylko właściciel.' };
   // Logowanie przez konta zewnętrzne: które sposoby widzą uczniowie (włącza właściciel po skonfigurowaniu dostawców w Supabase).
   if (op === 'logowanie') {
     if (!owner) return { ok: 0, error: 'Sposoby logowania ustawia właściciel.' };
@@ -592,14 +711,8 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
     const ti = await tinfo(sql, t), utag = tag(d.tag) || ti.tag || '', uday = capDay(day(d.until), ti.until || '');
     const r = await sql.begin(async (tx: any) => {
       const full = t ? await underLimit(tx, t, me) : ''; if (full) return { error: full, full: 1 };
-      for (let i = 0; i < 20; i++) {
-        const code = newCode();
-        const ins = await tx`insert into qmatura.uczniowie (kod, klucz, imie, poziom, tryb, nauczyciel, etykieta, dostep_do)
-          select ${code}, ${ckey(code)}, ${name}, ${d.level === 'PR' ? 'PR' : 'PP'}, ${d.mode === 'konsultacje' ? 'konsultacje' : 'kurs'},
-            (select login from wspolne.prowadzacy where login = ${t} and rola = 'teacher'), ${utag}, ${uday || null}
-          on conflict do nothing returning kod`;
-        if (ins.length) return { code };
-      }
+      const code = await newStudent(tx, { name, level: d.level, mode: d.mode, teacher: t, tag: utag, until: uday });
+      if (code) return { code };
       return { error: 'Nie udało się nadać kodu. Spróbuj ponownie.' };
     });
     if (r.error) return { ok: 0, error: r.error, ...(r.full ? { full: 1 } : {}) };
@@ -773,7 +886,8 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
     // opinia trafia tylko do właściciela, więc nauczyciel nie dostaje jej w eksporcie
     const op_ = owner ? await sql`select kiedy, pytanie, odp, uwaga, ocena, pomaga, zmienic from qmatura.opinie where kod = ${ux.kod} order by id` : [];
     const [ws] = await sql`select wejscia, ostatnie, pytania from qmatura.prosby where kod = ${ux.kod}`;
-    return { ok: 1, student: ux, events: ev, meetings: sp, accounts: await accounts(sql, ux.kod), opinions: op_, visits: ws || null };
+    const [nb] = await sql`select imie, poziom, stan, utworzono, rozpatrzono, odebrano from qmatura.nabor where kod = ${ux.kod}`;
+    return { ok: 1, student: ux, events: ev, meetings: sp, accounts: await accounts(sql, ux.kod), opinions: op_, visits: ws || null, request: nb || null };
   }
   return { ok: 0, error: 'Nieznana operacja' };
 }
@@ -945,6 +1059,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
         // auth: adres Supabase Auth i klucz publiczny (przeznaczony dla przeglądarki) oraz włączone sposoby logowania
         return json({ ok: 1, title: c.title, google: c.providers.includes('google'), auth: c.providers.length && base && key ? { url: base, key, p: c.providers } : null });
       }
+      if (p.get('action') === 'nabor') return json(await nabInfo(sql));
       return json({ ok: 0, error: 'unknown action' });
     }
     const body = await req.text();
@@ -959,6 +1074,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     if (d.type === 'admin') return json(await admin(sql, d, c, env));
     if (d.type === 'survey') return json(await survey(sql, d));
     if (d.type === 'opinia') { const u = await auth(sql, d); return json(u.error ? { ok: 0, error: u.error } : await opiniaUcznia(sql, u.kod, d)); }
+    if (d.type === 'nabor') return json(await nabor(sql, d, req));
     if (d.type === 'meet') return json(await smeet(sql, d));
     if (d.type === 'import' || d.type === 'export') {
       const tok = env(d.type === 'import' ? 'QUOZ_IMPORT_TOKEN' : 'QUOZ_EXPORT_TOKEN') || '';
