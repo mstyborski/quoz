@@ -12,7 +12,7 @@ window.QM_STRONA = {
   cena: null,
   cenaPromo: null,
   // ostatni dzień ceny promocyjnej w formacie RRRR-MM-DD; po tym dniu strona sama pokaże cenę regularną
-  promoDo: null,
+  promoDo: '2027-02-07',
 
   // dostęp dla nauczycieli: cena dla ucznia z kodem nauczyciela i cena jednego miejsca w pakiecie (złote); null = do ustalenia
   cenaKod: null,
@@ -28,5 +28,5 @@ window.QM_STRONA = {
   // termin matury z matematyki (poziom podstawowy) do odliczania dni
   matura: '2027-05-05T09:00:00+02:00',
   // koniec dostępu (tekst na stronie)
-  dostepDo: '30 czerwca 2027'
+  dostepDo: '31 sierpnia 2027'
 };
