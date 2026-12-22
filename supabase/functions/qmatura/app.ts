@@ -173,42 +173,78 @@ async function loginCode(sql: Sql, d: O, c: Cfg) {
 }
 
 // ---------- opinie osób z dostępem próbnym ----------
-// Aplikacja prosi o opinię od czwartego wejścia (wejście = otwarcie po co najmniej 30 minutach przerwy). „Nie teraz” odkłada
-// prośbę o trzy wejścia, drugie „Nie teraz” kończy proszenie, wysłana opinia też. Prosimy uczniów z terminem dostępu albo
-// oznaczeniem i wszystkich nauczycieli; napisać z menu może każdy. Opinie czyta tylko właściciel.
+// Wejście = otwarcie aplikacji po co najmniej 30 minutach przerwy. Opinie czyta tylko właściciel; napisać z menu może każdy.
+// Nauczyciel: od czwartego wejścia prośba o ocenę i dwa zdania. „Nie teraz” odkłada ją o trzy wejścia, drugie „Nie teraz” ją kończy.
+// Uczeń z terminem dostępu albo oznaczeniem: trzy krótkie pytania, po jednym naraz (pytanieDla). „Nie teraz” zamyka pytanie.
 type Kto = 'kod' | 'login';
 const OPN_MAX = 20;   // tyle opinii może wysłać jedna osoba
+const PYT: Record<number, string[]> = { 1: ['start', 'trudne', 'latwe', 'rozw', 'blad', 'nic'], 2: ['rozw', 'podp', 'anim', 'powt', 'naucz', 'nic'], 3: ['tak', 'niewiem', 'nie'] };
+const dniMiedzy = (a: string, b: string) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
+// 1: od czwartego wejścia; 2: 14 dni po zamknięciu pierwszego; 3: w ostatnim tygodniu dostępu (bez terminu: 14 dni po drugim).
+// Gdy do końca dostępu zostały najwyżej dwa tygodnie, pytań 1 i 2 już nie zadajemy, żeby trzecie nie przyszło zaraz po nich.
+export function pytanieDla(wejscia: number, P: Record<string, string>, koniec: string, dzis: string): number {
+  const zostalo = koniec ? dniMiedzy(dzis, koniec) : null, minelo = (n: number) => !!P[n] && dniMiedzy(P[n], dzis) >= 14;
+  if (zostalo !== null && zostalo <= 6) return !P[3] && wejscia >= 2 ? 3 : 0;
+  if (zostalo !== null && zostalo <= 14) return 0;
+  if (!P[1]) return wejscia >= 4 ? 1 : 0;
+  if (!P[2]) return minelo(1) ? 2 : 0;
+  return zostalo === null && !P[3] && minelo(2) ? 3 : 0;
+}
 async function visit(sql: Sql, col: Kto, id: string): Promise<number> {
   try {
     const [v] = await sql`insert into qmatura.prosby (${sql(col)}) values (${id}) on conflict (${sql(col)}) do update set
-      wejscia = prosby.wejscia + case when prosby.ostatnie < now() - interval '30 minutes' then 1 else 0 end, ostatnie = now() returning wejscia, od`;
+      wejscia = prosby.wejscia + case when prosby.ostatnie < now() - interval '30 minutes' then 1 else 0 end, ostatnie = now() returning wejscia, od, pytania`;
+    if (col === 'kod') {
+      const [u] = await sql`select dostep_do::text as koniec, etykieta from qmatura.uczniowie where kod = ${id}`;
+      return u && (u.koniec || u.etykieta) ? pytanieDla(v.wejscia, v.pytania || {}, u.koniec || '', today()) : 0;
+    }
     if (v.od === null || v.wejscia < v.od) return 0;
-    const [q] = await sql`select exists (select 1 from qmatura.opinie where ${sql(col)} = ${id}) as jest,
-      ${col === 'login'} or exists (select 1 from qmatura.uczniowie where kod = ${id} and (dostep_do is not null or etykieta <> '')) as proba`;
-    return q.proba && !q.jest ? 1 : 0;
+    const [q] = await sql`select exists (select 1 from qmatura.opinie where login = ${id}) as jest`;
+    return q.jest ? 0 : 1;
   } catch (e) { console.error('opinie', e); return 0; }   // prośba o opinię nigdy nie blokuje logowania
 }
-async function opinia(sql: Sql, col: Kto, id: string, d: O) {
+const otekst = (v: unknown) => String(v ?? '').trim().slice(0, 1000);
+async function zamknij(sql: Sql, kod: string, q: number) {
+  await sql`insert into qmatura.prosby (kod, pytania) values (${kod}, ${sql.json({ [q]: today() })}) on conflict (kod) do update set pytania = excluded.pytania || prosby.pytania`;
+}
+async function opiniaUcznia(sql: Sql, kod: string, d: O) {
+  const q = Number(d.q ?? (d.later ? 1 : 0));
+  if (q && !PYT[q]) return { ok: 0, error: 'Nie ma takiego pytania.' };
+  if (d.later) { await zamknij(sql, kod, q); return { ok: 1 }; }
+  if (q) {
+    if (!PYT[q].includes(String(d.a))) return { ok: 0, error: 'Wybierz jedną z odpowiedzi.' };
+    await sql`insert into qmatura.opinie (rola, kod, pytanie, odp, uwaga) values ('uczen', ${kod}, ${q}, ${String(d.a)}, ${otekst(d.t)})
+      on conflict (kod, pytanie) where pytanie is not null do update set odp = excluded.odp, uwaga = excluded.uwaga, kiedy = now(), nowa = true`;
+    await zamknij(sql, kod, q); return { ok: 1 };
+  }
+  if (!otekst(d.t)) return { ok: 0, error: 'Napisz choć jedno zdanie.' };
+  if (await zaDuzo(sql, 'kod', kod)) return { ok: 0, error: OPN_ERR };
+  await sql`insert into qmatura.opinie (rola, kod, uwaga) values ('uczen', ${kod}, ${otekst(d.t)})`;
+  return { ok: 1 };
+}
+const OPN_ERR = 'Mamy już od Ciebie bardzo dużo opinii. Dziękujemy!';
+async function zaDuzo(sql: Sql, col: Kto, id: string) { return (await sql`select count(*)::int as n from qmatura.opinie where ${sql(col)} = ${id} and pytanie is null`)[0].n >= OPN_MAX; }
+async function opiniaNauczyciela(sql: Sql, login: string, d: O) {
   if (d.later) {
-    await sql`update qmatura.prosby set odlozono = odlozono + 1, od = case when odlozono = 0 then wejscia + 3 end where ${sql(col)} = ${id}`;
+    await sql`update qmatura.prosby set odlozono = odlozono + 1, od = case when odlozono = 0 then wejscia + 3 end where login = ${login}`;
     return { ok: 1 };
   }
-  const r = Number(d.r), t = (v: unknown) => String(v ?? '').trim().slice(0, 1000);
+  const r = Number(d.r);
   if (!(Number.isInteger(r) && r >= 1 && r <= 5)) return { ok: 0, error: 'Zaznacz ocenę od 1 do 5.' };
-  const [n] = await sql`select count(*)::int as n from qmatura.opinie where ${sql(col)} = ${id}`;
-  if (n.n >= OPN_MAX) return { ok: 0, error: 'Mamy już od Ciebie bardzo dużo opinii. Dziękujemy!' };
-  await sql`insert into qmatura.opinie (rola, ${sql(col)}, ocena, pomaga, zmienic) values (${col === 'kod' ? 'uczen' : 'nauczyciel'}, ${id}, ${r}, ${t(d.t1)}, ${t(d.t2)})`;
+  if (await zaDuzo(sql, 'login', login)) return { ok: 0, error: OPN_ERR };
+  await sql`insert into qmatura.opinie (rola, login, ocena, pomaga, zmienic) values ('nauczyciel', ${login}, ${r}, ${otekst(d.t1)}, ${otekst(d.t2)})`;
   return { ok: 1 };
 }
 async function opinie(sql: Sql) {
-  const L = (await sql`select o.id::text as id, o.kiedy, o.rola, o.ocena, o.pomaga, o.zmienic, o.nowa, o.kod, o.login, u.imie as uimie, u.poziom, u.etykieta, u.nauczyciel, p.imie as pimie, p.ustawienia
-    from qmatura.opinie o left join qmatura.uczniowie u on u.kod = o.kod left join wspolne.prowadzacy p on p.login = o.login order by o.id desc limit 500`)
-    .map((o: O) => ({ id: o.id, d: stamp(o.kiedy), role: o.rola, r: o.ocena, t1: o.pomaga, t2: o.zmienic, isNew: o.nowa, code: o.kod || '', login: o.login || '',
+  const L = (await sql`select o.id::text as id, o.kiedy, o.rola, o.ocena, o.pomaga, o.zmienic, o.pytanie, o.odp, o.uwaga, o.nowa, o.kod, o.login, u.imie as uimie, u.poziom, u.etykieta, u.nauczyciel, p.imie as pimie, p.ustawienia
+    from qmatura.opinie o left join qmatura.uczniowie u on u.kod = o.kod left join wspolne.prowadzacy p on p.login = o.login order by o.kiedy desc, o.id desc limit 1000`)
+    .map((o: O) => ({ id: o.id, d: stamp(o.kiedy), role: o.rola, r: o.ocena, t1: o.pomaga, t2: o.zmienic, q: o.pytanie || 0, a: o.odp, t: o.uwaga, isNew: o.nowa, code: o.kod || '', login: o.login || '',
       name: o.uimie || o.pimie || '', level: o.poziom || '', tag: o.etykieta || String(tq(o).tag || ''), teacher: o.nauczyciel || '' }));
-  // ile osób zobaczyło już prośbę (co najmniej cztery wejścia) i ile z nich napisało
-  const [n] = await sql`select count(*)::int as asked, count(*) filter (where exists (select 1 from qmatura.opinie o where o.kod = q.kod or o.login = q.login))::int as wrote
-    from qmatura.prosby q left join qmatura.uczniowie u on u.kod = q.kod where q.wejscia >= 4 and (q.login is not null or u.dostep_do is not null or u.etykieta <> '')`;
-  return { list: L, asked: n.asked, wrote: n.wrote };
+  // „Nie teraz”: uczniowie, którzy zamknęli pytanie bez odpowiedzi
+  const skip: O = { 1: 0, 2: 0, 3: 0 };
+  (await sql`select k.q, count(*)::int as n from qmatura.prosby p, jsonb_object_keys(p.pytania) as k(q)
+    where p.kod is not null and not exists (select 1 from qmatura.opinie o where o.kod = p.kod and o.pytanie = k.q::int) group by k.q`).forEach((r: O) => { skip[r.q] = r.n; });
+  return { list: L, skip };
 }
 
 // ---------- konta zewnętrzne: Google, Apple, link z e-maila (Supabase Auth) ----------
@@ -505,7 +541,7 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
     limit: owner ? 0 : tlimit((await sql`select ustawienia from wspolne.prowadzacy where login = ${me.login} and rola = 'teacher'`)[0]),
     auth: { p: c.providers, ready: !!(authBase(env) && authKey(env)) },
     ...(owner ? { opnew: (await sql`select count(*)::int as n from qmatura.opinie where nowa`)[0].n } : { opn: await visit(sql, 'login', me.login) }) }; }
-  if (op === 'opinia') return owner ? { ok: 0, error: 'Opinie wysyłają uczniowie i nauczyciele.' } : await opinia(sql, 'login', me.login, d);
+  if (op === 'opinia') return owner ? { ok: 0, error: 'Opinie wysyłają uczniowie i nauczyciele.' } : await opiniaNauczyciela(sql, me.login, d);
   if (op === 'opinie') {   // lista dla właściciela; po wyświetleniu opinie przestają być nowe
     if (!owner) return { ok: 0, error: 'Opinie widzi tylko właściciel.' };
     if (d.del) { await sql`delete from qmatura.opinie where id::text = ${String(d.del)}`; await log(sql, M, me.login, 'usunięcie opinii', String(d.del).slice(0, 20)); }
@@ -735,8 +771,8 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
     const ev = await sql`select rodzaj, zadanie, dzien::text as dzien, ts, dane, przyjeto from qmatura.zdarzenia where kod = ${ux.kod} order by id`;
     const sp = await sql.unsafe(`select ${MCOLS} from qmatura.spotkania where kod = $1`, [ux.kod]);
     // opinia trafia tylko do właściciela, więc nauczyciel nie dostaje jej w eksporcie
-    const op_ = owner ? await sql`select kiedy, ocena, pomaga, zmienic from qmatura.opinie where kod = ${ux.kod} order by id` : [];
-    const [ws] = await sql`select wejscia, ostatnie from qmatura.prosby where kod = ${ux.kod}`;
+    const op_ = owner ? await sql`select kiedy, pytanie, odp, uwaga, ocena, pomaga, zmienic from qmatura.opinie where kod = ${ux.kod} order by id` : [];
+    const [ws] = await sql`select wejscia, ostatnie, pytania from qmatura.prosby where kod = ${ux.kod}`;
     return { ok: 1, student: ux, events: ev, meetings: sp, accounts: await accounts(sql, ux.kod), opinions: op_, visits: ws || null };
   }
   return { ok: 0, error: 'Nieznana operacja' };
@@ -922,7 +958,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     if (d.type === 'sync') return json(await sync(sql, d));
     if (d.type === 'admin') return json(await admin(sql, d, c, env));
     if (d.type === 'survey') return json(await survey(sql, d));
-    if (d.type === 'opinia') { const u = await auth(sql, d); return json(u.error ? { ok: 0, error: u.error } : await opinia(sql, 'kod', u.kod, d)); }
+    if (d.type === 'opinia') { const u = await auth(sql, d); return json(u.error ? { ok: 0, error: u.error } : await opiniaUcznia(sql, u.kod, d)); }
     if (d.type === 'meet') return json(await smeet(sql, d));
     if (d.type === 'import' || d.type === 'export') {
       const tok = env(d.type === 'import' ? 'QUOZ_IMPORT_TOKEN' : 'QUOZ_EXPORT_TOKEN') || '';
