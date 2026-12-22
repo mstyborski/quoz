@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Q Matura – prośba o bezpłatny dostęp</title>
-<meta property="og:title" content="Q Matura – bezpłatny dostęp próbny"><meta property="og:description" content="Matura z matematyki, poziom podstawowy i rozszerzony. Wypełnij krótki formularz, a po zatwierdzeniu prośby odbierz tu swój kod.">
+<title>Wyślij prośbę o bezpłatny dostęp – Q Matura</title>
+<meta property="og:title" content="Wyślij prośbę o bezpłatny dostęp – Q Matura"><meta property="og:description" content="Matura z matematyki, poziom podstawowy i rozszerzony. Wypełnij krótki formularz, a po zatwierdzeniu prośby odbierz tu swój kod.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://mstyborski.github.io/quoz/matura/proba/"><meta property="og:image" content="https://mstyborski.github.io/quoz/matura/icon-512.png">
 <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2"><meta name="theme-color" content="#00466e">
 <script src="../../quoz-config.js"></script>
@@ -53,7 +53,7 @@ function prep(c){const t0=Date.now();WORK=solve(c.ch,c.bits).then(async pow=>{co
 
 function form(c){if(!c.open){T.innerHTML=`<h1>Zgłoszenia są zamknięte</h1><p>Dziękuję za zainteresowanie Q Maturą. ${c.do?`Prośby o bezpłatny dostęp próbny można było wysyłać do ${dz(c.do)}. `:''}Jeśli Twoja prośba została już wysłana, otwórz zapisany link do tej strony albo wejdź tu z tej samej przeglądarki co poprzednio.</p>`;return}
  prep(c);
- T.innerHTML=`<h1>Poproś o bezpłatny dostęp</h1><p>${c.until?`Dostęp próbny działa do ${dz(c.until)}. `:''}Wypełnij formularz, a gdy zatwierdzę prośbę, na tej stronie pojawi się Twój kod.${c.do?` Zgłoszenia przyjmuję do ${dz(c.do)}.`:''}</p>
+ T.innerHTML=`<h1>Wyślij prośbę o bezpłatny dostęp</h1><p>${c.until?`Dostęp próbny działa do ${dz(c.until)}. `:''}Wypełnij formularz, a gdy zatwierdzę prośbę, na tej stronie pojawi się Twój kod.${c.do?` Zgłoszenia przyjmuję do ${dz(c.do)}.`:''}</p>
  <form class="card" novalidate><label class="f" for="im">Imię i nazwisko</label><input type="text" id="im" maxlength="60" autocomplete="name" autocapitalize="words" aria-describedby="imh"><p class="mut sm" id="imh" style="margin:6px 0 0">Jeśli piszesz do mnie z Facebooka, podaj je tak jak w swoim profilu. Łatwiej Cię wtedy rozpoznam.</p>
  <fieldset><legend>Do jakiej matury się przygotowujesz?</legend><div class="lv"><label><input type="radio" name="lv" value="PP"><b>Podstawowej</b><span class="mut sm">tylko poziom podstawowy</span></label><label><input type="radio" name="lv" value="PR"><b>Rozszerzonej</b><span class="mut sm">razem z podstawą</span></label></div></fieldset>
  <div class="pul" aria-hidden="true"><label>Zostaw to pole puste<input type="text" id="www" tabindex="-1" autocomplete="off"></label></div>
