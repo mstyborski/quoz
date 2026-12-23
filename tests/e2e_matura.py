@@ -238,7 +238,7 @@ with sync_playwright() as p:
     ok(len(re.findall(r'PP-20\d\d-(?:\d\dS?|Q\d+)-', sheet('Uczniowie')[1][9])) == 6, 'pula tygodnia wylosowana i zapisana na serwerze (6 zadań)')
     pg.click('[data-q="1"]'); pg.wait_for_selector('#tc')
     t = pg.evaluate('SES.list[0]')
-    if pg.locator('#hb').count(): pg.click('#hb')
+    if pg.locator('#hb').count(): pg.click('#pmc [data-pm="w"]'); pg.click('#hb'); pg.click('#pmz')
     if t['typ'] == 'wybor': pg.click('button.o[data-k="%s"]' % t['poprawna'])
     elif t['typ'] == 'pf':
         for j, ch in enumerate(t['poprawna']): pg.locator('.pf .b').nth(j).locator('button', has_text=ch).click()
@@ -412,9 +412,9 @@ with sync_playwright() as p:
     pg.click('[data-tp="sinusow"]'); pg.wait_for_selector('#tc')
     ok(all('VII.3' in t['wym_szczegolowe'] or 'sinusów' in t['tresc'] or 'cosinusów' in t['tresc'] for t in pg.evaluate('SES.list')), 'zestaw tematyczny zawiera tylko zadania z tematu')
     ok(pg.evaluate("SES.list.every(t=>t.poziom!=='PR')"), 'uczeń PP nie dostaje zadań PR w zwykłych zestawach')
-    pg.click('#wzb'); pg.wait_for_selector('.modal .wzl'); pg.locator('.modal .wzl').first.click(); pg.wait_for_selector('.modal .crop img')
-    ok('strona' in pg.inner_text('.modal') and 'papierową wersję' in pg.inner_text('.modal'), 'Wybrane wzory: wycinek strony, dział i numer strony w broszurze')
-    pg.click('.modal [data-wzt="pd"]'); pg.wait_for_selector('.modal #pd-przedzialy')
+    pg.click('#wzb'); pg.wait_for_selector('#pmc .wzl'); pg.locator('#pmc .wzl').first.click(); pg.wait_for_selector('#pmc .crop img')
+    ok('strona' in pg.inner_text('#pmc') and 'papierową wersję' in pg.inner_text('#pmc'), 'Wybrane wzory: wycinek strony, dział i numer strony w broszurze')
+    pg.click('#pmz'); pg.evaluate("wzory()"); pg.click('.modal [data-wzt="pd"]'); pg.wait_for_selector('.modal #pd-przedzialy')
     ok(pg.locator('.modal .pdc').count() >= 17 and pg.locator('.modal .pdc .katex').count() > 100 and 'Ile jest liczb wymiernych' in pg.inner_text('.modal') and pg.locator('.modal .pdc .katex-error').count() == 0, 'Podstawy w oknie wzorów: karty z KaTeX bez błędów i ciekawostka o równoliczności')
     pg.click('#wx')
     pd = pg.evaluate(r"""(()=>{const d=document.createElement('div');d.className='pdt';d.innerHTML='<p>Dla $x\\in\\mathbb{R}\\setminus\\{1\\}$, w przedziale $[2,5)$, oraz $\\sqrt[3]{8}=2$.</p>';document.getElementById('tc').appendChild(d);rend(d);pdMark(d);
@@ -435,8 +435,8 @@ with sync_playwright() as p:
     # --- pomoce dydaktyczne ---
     ok('kwadratowa' in pg.evaluate("pomFor(TASKS.find(t=>t.wym_szczegolowe.includes('V.8'))).map(o=>o.id)") and 'liniowa' in pg.evaluate("pomFor(TASKS.find(t=>t.wym_szczegolowe.includes('V.5'))).map(o=>o.id)"), 'pomoce przypisane do zadań według wymagań')
     ok(pg.evaluate("['III.4','XIII'].every(k=>TASKS.filter(t=>t.wym_szczegolowe.includes(k)).every(t=>pomFor(t).some(o=>o.id==='kwadratowa')))"), 'pomoc „Funkcja kwadratowa” przy nierównościach kwadratowych i optymalizacji')
-    pg.evaluate("session([TASKS.find(t=>t.wym_szczegolowe.includes('V.8'))],'x')"); pg.wait_for_selector('#tc .pomb[data-pom="kwadratowa"]')
-    pg.click('#tc .pomb[data-pom="kwadratowa"]'); pg.wait_for_selector('.sheet.pom iframe'); fr = pg.frame_locator('.sheet.pom iframe')
+    pg.evaluate("session([TASKS.find(t=>t.wym_szczegolowe.includes('V.8'))],'x')"); pg.wait_for_selector('#pmc')
+    pg.click('#pmc [data-pm="a"]'); pg.click('#pmc [data-pma="kwadratowa"]'); pg.click('#pmd[data-pom="kwadratowa"]'); pg.wait_for_selector('.sheet.pom iframe'); fr = pg.frame_locator('.sheet.pom iframe')
     fr.locator('#p').wait_for(); fr.locator('#p').fill('-2'); fr.locator('#p').dispatch_event('input')
     ok('(x + 2)²' in fr.locator('#info').evaluate('e=>plainText(e)') and fr.locator('svg.pl path.c1').count() == 1, 'animacja funkcji kwadratowej: suwak p zmienia wzór i wykres')
     narz(fr, 'pascal'); fr.locator('#tri .pc').first.wait_for()

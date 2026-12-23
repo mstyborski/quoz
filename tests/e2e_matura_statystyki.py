@@ -72,7 +72,7 @@ with sync_playwright() as p:
     pg.goto(BASE + '/matura/?k=' + kod); pg.wait_for_selector('#code'); pg.click('#go'); pg.wait_for_selector('[data-q="1"]'); pg.evaluate("celebrate=()=>{}")
     ids = [W[3]['id'], W[1]['id']]
     pg.evaluate("ids=>{S.settings.inter=false;S.settings.conf=false;session(ids.map(i=>byId[i]),'Dobrane dla Ciebie')}", ids); pg.wait_for_selector('#tc button.o')
-    pg.click('#wzb'); pg.wait_for_timeout(200); pg.evaluate("document.querySelectorAll('.modal,.sheet').forEach(e=>e.remove())")
+    pg.click('#wzb'); pg.wait_for_selector('#pmc .wzl'); pg.click('#pmz')
     bad = next(k for k in W[3]['opcje'] if k != W[3]['poprawna'])
     pg.click('#tc button.o[data-k="%s"]' % bad); pg.wait_for_selector('#rozw'); pg.click('#rozw > summary'); pg.wait_for_timeout(3300); pg.click('#nx')
     pg.wait_for_selector('#tc button.o'); pg.click('#tc button.o[data-k="%s"]' % W[1]['poprawna']); pg.wait_for_selector('#nx'); pg.click('#nx'); pg.wait_for_selector('#hm')

@@ -93,6 +93,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .calm *{animation:none!important;transition:none!important}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 18px}
 body.emb footer{display:none}
+body.kol header{display:none}   /* emb=2: w kolumnie pomocy przy zadaniu animację wybiera się nad ramką */
 .quad{fill:var(--acc);opacity:.07}
 .score{font-weight:700;color:var(--acc)}
 .sol{fill:none;stroke:var(--ink);stroke-width:1.8} .dim{stroke:var(--lv4);stroke-width:1.6;stroke-dasharray:4 3}
@@ -162,7 +163,7 @@ body.emb footer{display:none}
 <script>
 'use strict';
 const Q=new URLSearchParams(location.search);
-if(Q.get('emb'))document.body.classList.add('emb');
+if(Q.get('emb'))document.body.classList.add('emb');if(Q.get('emb')==='2')document.body.classList.add('kol');
 if(Q.get('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('calm');
 const CALM=()=>document.body.classList.contains('calm');
 const M=document.getElementById('M');
