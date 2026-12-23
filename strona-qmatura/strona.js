@@ -5,6 +5,9 @@
   function all(sel, f) { Array.prototype.forEach.call(d.querySelectorAll(sel), f); }
   function zl(n) { return String(n).replace('.', ',') + ' zł'; }
 
+  // przeprowadzka: stary adres na GitHub Pages przenosi pod nowy, z zachowaniem podstrony, parametrów (?od=…) i kotwicy
+  if (C.nowyAdres && /\.github\.io$/.test(location.hostname)) { location.replace(C.nowyAdres + location.pathname.replace(/^.*\//, '').replace(/^index\.html$/, '') + location.search + location.hash); return; }
+
   if (!C.robocza) d.documentElement.classList.remove('tryb-roboczy');
 
   // skórka strony: ?skora=… (podgląd) albo QM_STRONA.skora; logo i ekran startowy w hero w tej samej skórce

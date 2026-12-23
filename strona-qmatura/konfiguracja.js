@@ -20,6 +20,8 @@ window.QM_STRONA = {
 
   // adres strony płatności (np. Stripe Checkout albo własny endpoint po migracji); pusty = przycisk nieaktywny
   zakupUrl: '',
+  // nowy adres tej strony, np. 'https://qmatura.pl/'; wpisany przekierowuje ze starego adresu na GitHub Pages, pusty = bez przekierowania
+  nowyAdres: '',
   // adres aplikacji, do którego prowadzi „Mam już dostęp”
   aplikacjaUrl: '../matura/',
   // adres kontaktowy pokazywany w stopce; pusty = miejsce do uzupełnienia

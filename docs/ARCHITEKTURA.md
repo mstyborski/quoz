@@ -244,6 +244,8 @@ Cloudflare Pages z tego samego repozytorium (gałąź `main`, polecenie `node ma
 
 Skrypt kopiuje `matura/` do katalogu głównego domeny, dokłada wspólne pliki i `vendor/`, a adresy podmienia tylko w kopii, więc strony na GitHub Pages
 działają bez zmian. Jeżeli w źródłach zmieni się podmieniany adres albo powstanie odwołanie do pliku spoza kopii, budowanie kończy się błędem i na
-domenie zostaje poprzednia wersja. Dane przeglądarki (kod ucznia, kolejka wyników, zakreślenia, PIN) są przypisane do adresu; przekierowanie ze starego
-adresu musi je najpierw wysłać lub przekazać.
+domenie zostaje poprzednia wersja. Dane przeglądarki (kod ucznia, kolejka wyników, zakreślenia, PIN) są przypisane do adresu. `matura/przenosiny.js`
+czeka, aż niewysłane wyniki trafią na serwer, sprawdza, czy nowy adres odpowiada, i przekazuje kod, ustawienia i zakreślenia we fragmencie adresu (po `#`).
+Nowy adres przyjmuje je tylko od `mstyborski.github.io` i od razu usuwa z paska. PIN-y i loginy nie są przenoszone. Aplikacja otwarta z ikony pokazuje
+wiadomość z nowym adresem i kodem ucznia.
 

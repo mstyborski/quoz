@@ -65,7 +65,7 @@ writeFileSync(join(S, '_headers'), NAGL + PODGLAD);
 const zle = [];
 for (const d of [A, S]) for (const f of pliki(d).filter((f) => /\.(html|js|css|webmanifest)$/.test(f) && !f.includes(join('aplikacja', 'vendor')))) {
   const t = readFileSync(f, 'utf8'), kat = dirname(f), n = relative(DIST, f);
-  for (const m of t.matchAll(/mstyborski\.github\.io[^"'`<\s)]*/g)) if (!/^mstyborski\.github\.io\/quoz\/(podrecznik\/#matura)?$/.test(m[0])) zle.push(`${n}: stary adres ${m[0]}`);
+  if (n !== join('aplikacja', 'przenosiny.js')) for (const m of t.matchAll(/mstyborski\.github\.io[^"'`<\s)]*/g)) if (!/^mstyborski\.github\.io\/quoz\/(podrecznik\/#matura)?$/.test(m[0])) zle.push(`${n}: stary adres ${m[0]}`);
   for (const m of t.matchAll(/(?:src|href)="((?!https?:|data:|mailto:|sms:|tel:|#|\/\/)[^"$?#{}'+]+)/g)) {
     if (!/(\.\w+|\/)$/.test(m[1])) continue;                             // fragment szablonu w kodzie strony, nie adres pliku
     let c = resolve('/', relative(d, kat), m[1]);                       // przeglądarka nie wychodzi ponad katalog główny
