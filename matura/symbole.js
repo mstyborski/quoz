@@ -37,6 +37,7 @@
     kratkaw: L('<rect x="9" y="10" width="46" height="38" rx="2" fill="' + W + '"/>') + L(st('M10 44C30 43 40 36 47 12', M, 3.2)) + L(st('M14 12C20 36 28 42 52 43', T, 3.2)) + L('<circle cx="31" cy="40" r="3.2" fill="' + B + '"/>'),
     sinusy: L('<circle cx="32" cy="28" r="18" fill="none" stroke="' + T + '" stroke-width="3.4"/>') + L('<path d="M32 10L15 34H49Z" fill="' + M + '"/>') + L('<circle cx="32" cy="28" r="2.6" fill="' + W + '"/>'),
     kosinusy: L('<path d="M9 46H55L22 13Z" fill="' + T + '"/>') + L(st('M55 46L22 13', M, 3.4)) + L(st('M20 46A11 11 0 0 0 16.8 38.2', B, 3)),
+    pitagoras: L('<rect x="10" y="22" width="15" height="15" rx="1" fill="' + T + '"/>') + L('<rect x="25" y="37" width="14" height="14" rx="1" fill="' + W + '"/>') + L('<path d="M25 37V22L39 37Z" fill="' + M + '"/>') + L('<path d="M25 22L39 37L54 23L40 8Z" fill="' + B + '"/>'),
     redukcyjne: L(st('M6 30C13 13 20 13 27 30S41 47 48 30', P, 4)) + L(st('M15 30C22 13 29 13 36 30S50 47 57 30', M, 4)),
     granica: '<path d="M45 8V50" stroke="' + P + '" stroke-width="2" stroke-dasharray="3 3"/>' + L(st('M7 46C27 44 39 38 42 9', M, 4.5)) + L('<circle cx="42" cy="12" r="3.4" fill="' + W + '" stroke="' + B + '" stroke-width="2.2"/>'),
     darboux: L(st('M8 34H56', M, 3.4)) + L(st('M10 52C26 50 34 40 37 32S46 14 55 11', T, 4.5)) + L('<circle cx="36.5" cy="34" r="4.4" fill="' + B + '"/>'),
