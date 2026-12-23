@@ -23,6 +23,8 @@ export const HEAD: Record<string, string[]> = {
 const TRYB: Record<string, string> = { a: 'arkusz po kolei', w: 'wybór ucznia', r: 'po opowieści', g: 'przykład z luką' };
 const FEELS: Record<string, string> = { ok: 'Rozumiem', doubt: 'Mam wątpliwość', talk: 'Chcę omówić', slip: 'Rozumiem, pomyłka' };
 const PSRC: Record<string, 1> = { zadanie: 1, menu: 1, ciekawostka: 1 };
+// rodzaje serii zadań (zdarzenie sesja); nazwy dla prowadzącego ma SEST w index.html
+const SEST = ['proba', 'sciezka', 'tydzien', 'powtorki', 'dobrane', 'dzial', 'wybor', 'szybka', 'krok', 'wyzwania'];
 const MST: Record<string, 1> = { 'pasuje': 1, 'nie pasuje': 1, 'do wyboru': 1, 'prośba': 1 };
 const DURS = [15, 30, 45, 60, 90];
 const ANKN = 13;
@@ -197,6 +199,8 @@ async function visit(sql: Sql, col: Kto, id: string): Promise<number> {
     const [v] = await sql`insert into qmatura.prosby (${sql(col)}) values (${id}) on conflict (${sql(col)}) do update set
       wejscia = prosby.wejscia + case when prosby.ostatnie < now() - interval '30 minutes' then 1 else 0 end, ostatnie = now() returning wejscia, od, pytania`;
     if (col === 'kod') {
+      // każde wejście to także jedno zdarzenie w dzienniku; uid z numerem wejścia nie pozwala zapisać go dwa razy
+      await sql`insert into qmatura.zdarzenia (uid, kod, rodzaj, dzien, ts) values (${'w' + v.wejscia}, ${id}, 'wejscie', ${today()}, ${Date.now()}) on conflict (kod, uid) do nothing`;
       const [u] = await sql`select dostep_do::text as koniec, etykieta from qmatura.uczniowie where kod = ${id}`;
       return u && (u.koniec || u.etykieta) ? pytanieDla(v.wejscia, v.pytania || {}, u.koniec || '', today()) : 0;
     }
@@ -471,6 +475,8 @@ async function sync(sql: Sql, d: O) {
     if (it.k === 'attempt' && id) {
       row('attempt', id, { p: Math.max(0, num(it.p)), pkt: Math.max(1, num(it.pkt) || 1), dt: num(it.dt) || null, h: clamp(num(it.h), 0, 3), diag: clean(it.diag, 300) || null,
         c: clamp(Math.round(num(it.c)), 0, 3) || null, tr: TRYB[String(it.tr)] ? String(it.tr) : null,
+        // o – wybrana odpowiedź (A–D, P/F) albo wpisane liczby; wpis ze słowami pomijamy, żeby nie trafił tu przypadkowy tekst
+        ...(/^[-+−0-9A-Za-z.,;:/*^√π∞∪()<>⟨⟩=\[\]{} ]{1,60}$/.test(String(it.o ?? '')) && !/[A-Za-z]{4}/.test(String(it.o)) ? { o: String(it.o) } : {}),
         ...(tid(it.rv) ? { rv: tid(it.rv) } : {}),   // rv – rodzina zadania, której dotyczy powtórka (zadanie podane w zastępstwie)
         // wg – liczba kroków zasłoniętych w przykładzie z luką, wo – ocena każdego z nich przez ucznia (s: to samo, d: inną drogą, n: nie wyszło)
         ...(it.tr === 'g' && clamp(Math.round(num(it.wg)), 0, 5) ? { wg: clamp(Math.round(num(it.wg)), 1, 5), wo: /^[sdn]{1,5}$/.test(String(it.wo)) ? String(it.wo) : '' } : {}) }, num(it.ts) || now);
@@ -480,6 +486,10 @@ async function sync(sql: Sql, d: O) {
     else if (it.k === 'metoda' && id && /^[a-z]{2,20}$/.test(String(it.p))) {   // „Rozpoznaj metodę”: wybór pierwszego kroku
       row('metoda', id, { p: String(it.p), ok: it.ok ? 1 : 0, w: it.ok ? 0 : clamp(Math.round(num(it.w)), 1, 3), dt: clamp(Math.round(num(it.dt)), 0, 600) || null }, num(it.ts) || now);
     }
+    else if (it.k === 'sesja' && SEST.includes(String(it.t))) row('sesja', null, { t: String(it.t), n: clamp(Math.round(num(it.n)), 1, 200), z: clamp(Math.round(num(it.z)), 0, 200),
+      got: Math.max(0, num(it.got)), max: Math.max(0, num(it.max)), s: clamp(Math.round(num(it.s)), 0, 14400), w: ['k', 'p', 'z'].includes(it.w) ? it.w : 'z' }, num(it.ts) || now);
+    else if (it.k === 'rozw' && id) row('rozw', id, { s: clamp(Math.round(num(it.s)), 1, 1800), src: it.src === 'czytanie' ? 'czytanie' : 'zadanie' }, num(it.ts) || now);
+    else if (it.k === 'wzor' && id) row('wzor', id, {}, num(it.ts) || now);
     else if (it.k === 'early') row('early', null, {});
     else if (it.k === 'pom' && /^[a-z]{2,20}$/.test(String(it.t))) row('pom', id || null, { t: String(it.t), s: clamp(Math.round(num(it.s)), 1, 3600), src: PSRC[it.src] ? it.src : 'menu' });
     else if (it.k === 'pool') row('pool', null, { ids: (Array.isArray(it.ids) ? it.ids : []).map(tid).filter(String).slice(0, 20), lesson: day(it.lesson) });
@@ -571,42 +581,52 @@ async function tlist(sql: Sql) {
       tag: String(tq(t).tag || ''), school: String(tq(t).szkola || ''), note: t.uwagi, until: tu, ended: tu && today() > tu ? 1 : 0, del: delDay(tu) }; });
 }
 
-// Statystyki dla właściciela: surowe sumy (zadanie × nauczyciel, tydzień × nauczyciel, powody zgłoszeń, animacje).
-async function stats(sql: Sql) {
-  const T: O = {}, byKod: O = {};
-  for (const u of await sql`select kod, poziom, nauczyciel from qmatura.uczniowie`) {
-    const t = u.nauczyciel || ''; byKod[u.kod] = t;
-    T[t] = T[t] || { students: 0, active7: 0, attempts: 0, a7: 0, a30: 0, got: 0, max: 0, hints: 0, open: 0, levels: { PP: 0, PR: 0 } };
-    T[t].students++; T[t].levels[u.poziom]++;
+// Statystyki dla właściciela. Serwer oddaje dane bez kodów i imion: uczeń to numer w tablicy `u`. Zestawienia i filtry
+// (poziom, nauczyciel, oznaczenie) liczy panel, bo tylko on zna katalog zadań; `dni` zawęża okres (0 = od początku).
+//   u    [nauczyciel, poziom, oznaczenie, dzień założenia, dzień ostatniej aktywności, wejścia łącznie]
+//   akt  [uczeń, dzień, próby, punkty, maks., czas (s), próby z podpowiedzią, wejścia]        – od początku, do trendów
+//   zad  [uczeń, zadanie, próby, punkty, maks., podpowiedzi, czas, pewność, tryb, błąd (numer w `diag`), odpowiedź] – pierwsza próba w okresie
+//   zgl  [uczeń, zadanie, samoocena, powody, omówione, dzień]   – najnowsza samoocena zadania
+//   pom  [uczeń, zadanie] pominięcia; rozw [uczeń, zadanie, otwarcia, sekundy, przed rozwiązaniem]; wzor [uczeń, zadanie, otwarcia]
+//   ses  [uczeń, rodzaj, zaplanowane, rozwiązane, czas, zakończenie]; met [uczeń, para, wybory, trafne]
+//   anim [uczeń, animacja, skąd, otwarcia, sekundy]; godz [uczeń, dzień tygodnia 1–7, godzina, próby]
+async function stats(sql: Sql, dni: number) {
+  const td = today(), od = dni ? new Date(Date.parse(td + 'T12:00:00Z') - (dni - 1) * 864e5).toISOString().slice(0, 10) : '2000-01-01';
+  const nr: Record<string, number> = {}, u: unknown[][] = [];
+  for (const r of await sql`select u.kod, u.poziom, u.nauczyciel, u.etykieta, u.utworzono, u.ostatnio, p.wejscia
+      from qmatura.uczniowie u left join qmatura.prosby p on p.kod = u.kod order by u.utworzono, u.kod`) {
+    nr[r.kod] = u.length;
+    u.push([r.nauczyciel || '', r.poziom, r.etykieta, stamp(r.utworzono).slice(0, 10), stamp(r.ostatnio).slice(0, 10), r.wejscia || 0]);
   }
-  const td = today(), back = (k: number) => new Date(Date.parse(td + 'T12:00:00Z') - k * 864e5).toISOString().slice(0, 10), d7 = back(7), d30 = back(30);
-  const wk = (d: string) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
-  const tasks: O = {}, weeks: O = {}, last: O = {};
-  for (const r of await sql`select kod, zadanie, dzien::text as dzien, dane from qmatura.zdarzenia where rodzaj = 'attempt'`) {
-    if (!(r.kod in byKod)) continue;
-    const t = byKod[r.kod], g = T[t], p = num(r.dane.p), m = Math.max(1, num(r.dane.pkt) || 1);
-    g.attempts++; g.got += p; g.max += m; if (num(r.dane.h) > 0) g.hints++;
-    if (r.dzien >= d7) { g.a7++; last[r.kod] = 1; } if (r.dzien >= d30) g.a30++;
-    const k = r.zadanie + '|' + t; tasks[k] = tasks[k] || [0, 0, 0]; tasks[k][0]++; tasks[k][1] += p; tasks[k][2] += m;
-    const w = wk(r.dzien) + '|' + t; weeks[w] = (weeks[w] || 0) + 1;
+  const akt = (await sql`select kod, dzien::text as dzien, count(*) filter (where rodzaj = 'attempt')::int as n,
+      coalesce(sum((dane->>'p')::numeric) filter (where rodzaj = 'attempt'), 0)::float as p,
+      coalesce(sum((dane->>'pkt')::numeric) filter (where rodzaj = 'attempt'), 0)::float as m,
+      coalesce(sum(least((dane->>'dt')::numeric, 3600)) filter (where rodzaj = 'attempt'), 0)::float as s,
+      count(*) filter (where rodzaj = 'attempt' and (dane->>'h')::numeric > 0)::int as h, count(*) filter (where rodzaj = 'wejscie')::int as w
+    from qmatura.zdarzenia where rodzaj in ('attempt', 'wejscie') group by kod, dzien order by dzien`)
+    .map((r: O) => [nr[r.kod], r.dzien, r.n, r.p, r.m, Math.round(r.s), r.h, r.w]);
+  const Z: Record<string, any[]> = {}, zad: any[][] = [], diag: string[] = [], dn: Record<string, number> = {};
+  for (const r of await sql`select kod, zadanie, dane from qmatura.zdarzenia where rodzaj = 'attempt' and dzien >= ${od} order by ts nulls first, id`) {
+    const k = r.kod + '|' + r.zadanie, x = r.dane || {}; if (Z[k]) { Z[k][2]++; continue; }
+    let e = -1; if (x.diag) { if (!(x.diag in dn)) { dn[x.diag] = diag.length; diag.push(x.diag); } e = dn[x.diag]; }
+    zad.push(Z[k] = [nr[r.kod], r.zadanie, 1, num(x.p), Math.max(1, num(x.pkt) || 1), num(x.h), num(x.dt), num(x.c), x.tr || '', e, x.o || '']);
   }
-  Object.keys(last).forEach((k) => { T[byKod[k]].active7++; });
-  const reasons: O = {};
-  for (const r of await feels(sql, null)) {
-    if (!(r.kod in byKod) || r.dane.f === 'ok') continue; const t = byKod[r.kod];
-    if (r.dane.f === 'slip') { T[t].slips = (T[t].slips || 0) + 1; continue; }
-    if (!r.omowione) T[t].open++;
-    (r.dane.r || []).forEach((x: string) => { const k = x + '|' + t; reasons[k] = (reasons[k] || 0) + 1; });
-  }
-  const pom: O = {}, pst: O = {};
-  for (const r of await sql`select kod, dzien::text as dzien, dane from qmatura.zdarzenia where rodzaj = 'pom' order by id`) {
-    if (!(r.kod in byKod)) continue;
-    const k = r.dane.t + '|' + byKod[r.kod], src = PSRC[r.dane.src] ? r.dane.src : 'menu';
-    const o = pom[k] = pom[k] || { n: 0, s: 0, st: 0, zadanie: 0, menu: 0, ciekawostka: 0, d7: 0 };
-    o.n++; o.s += num(r.dane.s); o[src]++; if (r.dzien >= d7) o.d7++;
-    if (!pst[k + '|' + r.kod]) { pst[k + '|' + r.kod] = 1; o.st++; }
-  }
-  return { teachers: T, tasks, weeks, reasons, pom, names: await tlist(sql), today: td };
+  const zgl = (await feels(sql, null)).map((f: O) => [nr[f.kod], f.zadanie, f.dane.f, f.dane.r || [], f.omowione ? 1 : 0, f.dzien]);
+  const pom = (await sql`select distinct kod, zadanie from qmatura.zdarzenia where rodzaj = 'skip' and zadanie is not null and dzien >= ${od}`).map((r: O) => [nr[r.kod], r.zadanie]);
+  const rozw = (await sql`select kod, zadanie, count(*)::int as n, sum((dane->>'s')::int)::int as s, max((dane->>'src' = 'czytanie')::int) as c
+    from qmatura.zdarzenia where rodzaj = 'rozw' and dzien >= ${od} group by kod, zadanie`).map((r: O) => [nr[r.kod], r.zadanie, r.n, r.s, r.c]);
+  const wzor = (await sql`select kod, zadanie, count(*)::int as n from qmatura.zdarzenia where rodzaj = 'wzor' and dzien >= ${od} group by kod, zadanie`)
+    .map((r: O) => [nr[r.kod], r.zadanie, r.n]);
+  const ses = (await sql`select kod, dane from qmatura.zdarzenia where rodzaj = 'sesja' and dzien >= ${od} order by id`)
+    .map((r: O) => [nr[r.kod], r.dane.t, num(r.dane.n), num(r.dane.z), num(r.dane.s), r.dane.w]);
+  const met = (await sql`select kod, dane->>'p' as p, count(*)::int as n, count(*) filter (where dane->>'ok' = '1')::int as ok
+    from qmatura.zdarzenia where rodzaj = 'metoda' and dzien >= ${od} group by 1, 2`).map((r: O) => [nr[r.kod], r.p, r.n, r.ok]);
+  const anim = (await sql`select kod, dane->>'t' as t, dane->>'src' as src, count(*)::int as n, sum((dane->>'s')::numeric)::float as s
+    from qmatura.zdarzenia where rodzaj = 'pom' and dzien >= ${od} group by 1, 2, 3`).map((r: O) => [nr[r.kod], r.t, PSRC[r.src] ? r.src : 'menu', r.n, r.s]);
+  const godz = (await sql`select kod, extract(isodow from t)::int as d, extract(hour from t)::int as h, count(*)::int as n
+    from (select kod, to_timestamp(ts / 1000.0) at time zone 'Europe/Warsaw' as t from qmatura.zdarzenia where rodzaj = 'attempt' and ts > 0 and dzien >= ${od}) x
+    group by 1, 2, 3`).map((r: O) => [nr[r.kod], r.d, r.h, r.n]);
+  return { u, akt, zad, diag, zgl, pom, rozw, wzor, ses, met, anim, godz, names: await tlist(sql), today: td, dni, od: dni ? od : '' };
 }
 
 // ---------- spotkania ----------
@@ -690,7 +710,7 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
       .map((r: O) => ({ t: r.dane.t, d: r.dzien, s: num(r.dane.s), src: r.dane.src, id: r.zadanie || '' }));
     return { ok: 1, today: today(), state: await state(sql, u, c), pom };
   }
-  if (op === 'stats') return owner ? { ok: 1, stats: await stats(sql) } : { ok: 0, error: 'Statystyki zbiorcze widzi tylko właściciel.' };
+  if (op === 'stats') return owner ? { ok: 1, stats: await stats(sql, clamp(Math.round(num(d.dni)), 0, 366)) } : { ok: 0, error: 'Statystyki zbiorcze widzi tylko właściciel.' };
   if (op === 'survey') return owner ? { ok: 1, survey: await surveyStats(sql) } : { ok: 0, error: 'Wyniki ankiety widzi tylko właściciel.' };
   if (op === 'opowLoad') {
     if (!owner) return { ok: 0, error: 'Korektę opowieści prowadzi tylko właściciel.' };

@@ -95,9 +95,10 @@ ok(len(O['students']) == 4 and O['me']['role'] == 'owner' and O['teachers'][0]['
 api({'type': 'sync', 'code': nt['code'].replace('-', ''), 'items': [{'k': 'attempt', 'uid': 'n1', 'id': 'PP-2025-05-1', 'p': 1, 'pkt': 1, 'd': '2026-12-01'}]})
 ok(api({'type': 'sync', 'code': 'ABC234', 'items': [{'k': 'pom', 'uid': 'pm1', 't': 'pochodna', 's': 95, 'src': 'zadanie', 'id': 'PP-2026-05-4'}, {'k': 'pom', 'uid': 'pm2', 't': 'X<script>', 's': 5}]})['saved'] == 1, 'użycie pomocy zapisane (zła nazwa narzędzia odrzucona)')
 S2 = api({'type': 'admin', 'pin': '1213', 'op': 'stats'})['stats']
-ok(S2['pom']['pochodna|']['n'] == 1 and S2['pom']['pochodna|']['s'] == 95 and S2['pom']['pochodna|']['zadanie'] == 1 and S2['pom']['pochodna|']['st'] == 1, 'statystyki pomocy: otwarcia, czas, źródło, uczniowie')
+ok([a[1:] for a in S2['anim']] == [['pochodna', 'zadanie', 1, 95]], 'statystyki pomocy: otwarcia, czas, źródło, uczniowie')
 ok(api({'type': 'admin', 'pin': '1213', 'op': 'student', 'code': 'ABC-234'})['pom'][0]['t'] == 'pochodna', 'raport ucznia: lista użytych pomocy')
-ok(S2['teachers']['akowalska']['attempts'] == 1 and S2['teachers']['']['attempts'] == 3 and 'PP-2025-05-1|akowalska' in S2['tasks'], 'statystyki zbiorcze rozdzielone na grupy nauczycieli')
+_prob = lambda t: sum(a[2] for a in S2['akt'] if S2['u'][a[0]][0] == t)
+ok(_prob('akowalska') == 1 and _prob('') == 3 and any(z[1] == 'PP-2025-05-1' and S2['u'][z[0]][0] == 'akowalska' for z in S2['zad']), 'statystyki zbiorcze rozdzielone na grupy nauczycieli')
 ok(api(dict(T, op='stats'))['ok'] == 0, 'nauczyciel nie widzi statystyk zbiorczych')
 OW = {'type': 'admin', 'pin': '1213'}
 ok(api(dict(OW, op='opowSet', id='PR-2025-05-6', h='abc', on=1))['ok'] == 1 and api(dict(OW, op='opowLoad'))['rev']['PR-2025-05-6']['h'] == 'abc', 'korekta opowieści: właściciel zaznacza „sprawdzona”, serwer pamięta skrót treści')
@@ -731,8 +732,8 @@ with sync_playwright() as p:
     pg.click('nav button[data-v="lista"]'); pg.click('#out'); pg.wait_for_selector('#pin')
     ok(pg.evaluate("localStorage.getItem('qm_pin')") is None, 'prowadzący wylogowuje się')
     pg.fill('#lg', ''); pg.fill('#pin', '1213'); pg.click('#go'); pg.wait_for_selector('[data-c]')
-    pg.click('nav button[data-v="stat"]'); pg.wait_for_selector('.heat')
-    ok('Grupy nauczycieli' in pg.inner_text('main') and pg.locator('svg rect').count() > 0, 'właściciel widzi statystyki zbiorcze z wykresami')
+    pg.click('nav button[data-v="stat"]'); pg.wait_for_selector('#stf'); pg.click('[data-st="gru"]'); pg.wait_for_selector('.stt')
+    ok('Grupy nauczycieli' in pg.inner_text('main'), 'właściciel widzi statystyki zbiorcze'); pg.click('[data-st="ank"]')
     pg.wait_for_selector('#ankst table')
     ok('średni wynik SUS' in pg.inner_text('#ankst') and 'Kalibracja pewności' in pg.inner_text('#ankst'), 'właściciel widzi wyniki ankiety w Statystykach')
     if SHOTS: pg.screenshot(path=os.path.join(SHOTS, 'matura_statystyki.png'), full_page=True)

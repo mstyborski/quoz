@@ -112,7 +112,7 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   role `anon` i `authenticated` nie mają uprawnień. PIN-y są haszowane (PBKDF2), nie leżą w bazie jawnym tekstem.
 - **Wdrażanie wyłącznie przez GitHub Actions** (`.github/workflows/supabase.yml`) po pushu na `main`. Sekrety leżą
   tylko w ustawieniach repozytorium. Środowisko Claude nie łączy się z Supabase i nie widzi danych produkcyjnych.
-- **Dziennik zdarzeń ucznia** (`qmatura.zdarzenia`): próby, samoocena, pominięcia, animacje, zmiany puli i ustawień,
+- **Dziennik zdarzeń ucznia** (`qmatura.zdarzenia`): próby, samoocena, pominięcia, animacje, wejścia, serie zadań, czytanie rozwiązań, wzory, zmiany puli i ustawień,
   tylko dopisywane, z unikalnym `uid` w obrębie ucznia. Stan ucznia, karta Zgłoszenia (najnowsza samoocena zadania)
   i statystyki liczą się z dziennika; to podstawa pod odstępy powtórek i opanowanie wymagań.
 - **Import i eksport.** Operacje `import` i `export` (token z sekretów funkcji `QUOZ_IMPORT_TOKEN`,

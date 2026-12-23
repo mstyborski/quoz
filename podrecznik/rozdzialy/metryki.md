@@ -62,6 +62,12 @@ Zestawienie wszystkich liczb, które pokazują panele. Szczegóły i przykłady 
 | stan wymagania | opanowane: ≥ 70% punktów, samodzielnie w 3 różnych dniach z 2 zadań; utrwalone: potwierdzone ≥ 7 dni później |
 | strefa najbliższego rozwoju | mnożnik wagi $0{,}5+\exp(-((P-0{,}7)/0{,}2)^2)$ |
 | normy czasu | zamknięte 120 s, krótka odpowiedź 150 s, uzupełnianie 60 s + 90 s/pkt, otwarte 240 s/pkt |
+| trudność z zadaniem (Statystyki) | uczeń, który przy pierwszej próbie w okresie nie zdobył kompletu punktów, użył podpowiedzi, pominął zadanie albo zgłosił wątpliwość; zadanie razem z bliźniakami |
+| wynik w dziale i umiejętności (Statystyki) | punkty / maksimum z pierwszych prób w okresie; punkt odniesienia: łatwość CKE albo szacowana tych samych zadań, ważona punktami |
+| typowy czas (Statystyki) | mediana |
+| wejście (Q Matura) | otwarcie aplikacji po ≥ 30 minutach przerwy |
+| seria do końca | uczeń przeszedł przez wszystkie zadania serii; seria porzucona = aplikacja zamknięta w trakcie |
+| czytanie rozwiązania | czas z rozwiązaniem otwartym na ekranie, od 3 s do 30 min |
 | powtórki | po błędzie 2, 5, 12 dni; podtrzymujące co 15% dni do matury (3–21 dni) |
 
 ## Q Koło

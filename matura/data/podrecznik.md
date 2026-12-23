@@ -115,7 +115,9 @@ Z historii prób aplikacja wylicza jeszcze trzy rzeczy. Pierwsza to typ błędu:
 :::uczen sygnaly
 ### Co aplikacja zapisuje i po co
 
-Przy każdym zadaniu aplikacja zapisuje wynik, czas, użyte podpowiedzi, Twoją pewność przed sprawdzeniem i samoocenę po rozwiązaniu. Razem pozwalają zauważyć na przykład takie sytuacje:
+Przy każdym zadaniu aplikacja zapisuje wynik, czas, użyte podpowiedzi, Twoją pewność przed sprawdzeniem i samoocenę po rozwiązaniu. Zapisuje też odpowiedź, którą wybierasz w zadaniu zamkniętym, wejścia do aplikacji, przebieg serii zadań, czas czytania rozwiązania i to, czy podczas zadania otwierasz wzory. Dzięki temu autor Q Matury widzi, które zadania sprawiają uczniom najwięcej trudności i co warto poprawić. W tych zestawieniach nie ma imion ani kodów.
+
+Informacje o zadaniach pozwalają zauważyć na przykład takie sytuacje:
 
 - **szybko i błędnie** – często pośpiech albo nieuważne czytanie treści;
 - **poprawnie, ale bardzo wolno** – umiesz, ale jeszcze nie płynnie, a czas na maturze jest ograniczony;
