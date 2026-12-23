@@ -1,4 +1,4 @@
-// Q Matura pod własną domeną: składa z repozytorium dwie gotowe strony dla Cloudflare Pages.
+// Q Matura pod własną domeną: składa z repozytorium dwie gotowe strony dla Cloudflare Workers (same pliki statyczne).
 //   dist/aplikacja  → app.qmatura.pl  (katalog matura/ w katalogu głównym domeny, obok wspólne pliki QUOZ i vendor/)
 //   dist/strona     → qmatura.pl      (katalog strona-qmatura/)
 // Użycie: node matura/narzedzia/domena/buduj.mjs            (bez zależności, Node 18+)
@@ -56,8 +56,8 @@ for (const f of pliki(S).filter((f) => /\.(html|js)$/.test(f))) {
 
 // ---- nagłówki: panel i aplikacji nie wolno osadzać w cudzej stronie (docs/ARCHITEKTURA.md, „Nagłówki”) ----
 const NAGL = '/*\n  X-Frame-Options: SAMEORIGIN\n  Content-Security-Policy: frame-ancestors \'self\'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n';
-// podglądy *.pages.dev nie powinny trafiać do wyszukiwarek
-const PODGLAD = 'https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n';
+// adresy *.workers.dev nie powinny trafiać do wyszukiwarek
+const PODGLAD = 'https://:projekt.:konto.workers.dev/*\n  X-Robots-Tag: noindex\n';
 writeFileSync(join(A, '_headers'), NAGL + '  X-Robots-Tag: noindex, nofollow\n');   // bez robots.txt: Facebook musi móc odczytać podgląd linku do formularza
 writeFileSync(join(S, '_headers'), NAGL + PODGLAD);
 

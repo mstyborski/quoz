@@ -235,9 +235,10 @@ i usunąć tę zgodę. Czcionki Google można też przenieść do `vendor/`, wte
 ## 6a. Q Matura pod qmatura.pl (w przygotowaniu, od 2026-12-23)
 
 Domena `qmatura.pl` (OVHcloud, DNS w Cloudflare): `qmatura.pl` – strona sprzedażowa, `app.qmatura.pl` – aplikacja, formularz i panel. Oba adresy obsługuje
-Cloudflare Pages z tego samego repozytorium (gałąź `main`, polecenie `node matura/narzedzia/domena/buduj.mjs`):
+Cloudflare Workers (same pliki statyczne) z tego samego repozytorium: gałąź `main`, Build command `node matura/narzedzia/domena/buduj.mjs`,
+Deploy command `npx wrangler deploy -c matura/narzedzia/domena/<aplikacja albo strona>.jsonc`:
 
-| Projekt Pages | Katalog wynikowy | Domena |
+| Projekt | Katalog wynikowy | Domena |
 |---|---|---|
 | `qmatura-app` | `dist/aplikacja` | `app.qmatura.pl` |
 | `qmatura-strona` | `dist/strona` | `qmatura.pl` |

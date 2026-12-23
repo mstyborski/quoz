@@ -1,0 +1,8 @@
+// Cloudflare Workers, same pliki statyczne: projekt qmatura-strona (docs/ARCHITEKTURA.md, 6a).
+// Deploy command: npx wrangler deploy -c matura/narzedzia/domena/strona.jsonc
+{
+  "name": "qmatura-strona",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "../../../dist/strona", "html_handling": "auto-trailing-slash", "not_found_handling": "none" }
+}
