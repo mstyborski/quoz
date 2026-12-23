@@ -1,0 +1,528 @@
+{
+ "arkusz": {
+  "id": "PP-2026-Q1",
+  "nazwa": "Zadania autorskie Q Matury PP, zestaw 1",
+  "poziom": "PP",
+  "pkt": 30,
+  "kolejnosc": 90,
+  "autorskie": 1
+ },
+ "tasks": [
+  {
+   "id": "PP-2026-Q1-1",
+   "zrodlo": "Q Matura – zadanie autorskie (PP, zestaw 1), zad. 1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "I.8",
+    "II.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-Q1",
+   "nr": "1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Bank przygotował dwie oferty lokaty na dwa lata. W obu odsetki dopisuje się do lokaty po każdym roku.\n\n- Oferta A: oprocentowanie wynosi $6\\%$ w pierwszym i $6\\%$ w drugim roku.\n- Oferta B: oprocentowanie wynosi $5\\%$ w pierwszym i $7\\%$ w drugim roku.\n\nKlient wpłaca $10\\,000$ zł. Podatek od odsetek pomijamy.\n\n**Oblicz, która oferta da po dwóch latach większą kwotę i o ile złotych większą.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny wynik: oferta A, o $1$ zł."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Poprawna kwota końcowa dla jednej z ofert: $11\\,236$ zł (A) albo $11\\,235$ zł (B)."
+    }
+   ],
+   "odpowiedz": "Oferta A, o $1$ zł.",
+   "hint": [
+    "Wzrost o $6\\%$ to mnożenie przez $1{,}06$. Dwa kolejne lata to dwa mnożenia.",
+    "Porównaj $10\\,000\\cdot1{,}06^2$ z $10\\,000\\cdot1{,}05\\cdot1{,}07$."
+   ],
+   "rozwiazanie": "A: $10\\,000\\cdot1{,}06^2=11\\,236$ zł. B: $10\\,000\\cdot1{,}05\\cdot1{,}07=11\\,235$ zł. Oferta A daje o $1$ zł więcej.",
+   "latwosc_est": 0.63,
+   "opowiesc": "Mamy porównać dwie lokaty i powiedzieć, która po dwóch latach da więcej. Na pierwszy rzut oka oferty są równie dobre, bo $6+6=5+7$. Procenty z kolejnych lat się jednak nie dodają: w drugim roku odsetki nalicza się także od odsetek z pierwszego roku. Obliczymy więc obie kwoty końcowe i je porównamy.\n\n---\n\nWzrost o $6\\%$ to mnożenie przez $1{,}06$. W ofercie A mnożymy tak dwa razy:\n$$10\\,000\\cdot1{,}06^2=11\\,236.$$\nW ofercie B najpierw mnożymy przez $1{,}05$, a potem przez $1{,}07$:\n$$10\\,000\\cdot1{,}05\\cdot1{,}07=11\\,235.$$\n\n---\n\nOferta A da po dwóch latach $11\\,236$ zł, a oferta B $11\\,235$ zł, więc korzystniejsza jest oferta A, dokładnie o $1$ zł.\n\nTa złotówka nie wzięła się z przypadku. Zauważmy, że $1{,}05=1{,}06-0{,}01$ i $1{,}07=1{,}06+0{,}01$, więc ze wzoru na różnicę kwadratów\n$$1{,}05\\cdot1{,}07=1{,}06^2-0{,}01^2.$$\nIloczyn dwóch liczb o ustalonej sumie jest największy wtedy, gdy liczby są równe. Dlatego dwa równe oprocentowania zawsze wygrywają z dwoma różnymi o tej samej sumie."
+  },
+  {
+   "id": "PP-2026-Q1-2",
+   "zrodlo": "Q Matura – zadanie autorskie (PP, zestaw 1), zad. 2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "II.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-Q1",
+   "nr": "2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPole prostokąta jest równe $12a^2b+8ab^2+4ab$, gdzie $a>0$ i $b>0$. Jeden z boków tego prostokąta ma długość $4ab$. Drugi bok ma długość",
+   "opcje": {
+    "A": "$3a+2b$",
+    "B": "$3a+2b+1$",
+    "C": "$3a+2b+4ab$",
+    "D": "$8a+4b$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Zginął ostatni składnik: iloraz $4ab:4ab$ jest równy $1$.",
+    "C": "Ostatni składnik też trzeba podzielić przez $4ab$: $4ab:4ab=1$.",
+    "D": "Współczynniki zostały odjęte ($12-4$, $8-4$), a trzeba je podzielić."
+   },
+   "hint": [
+    "Drugi bok to pole podzielone przez $4ab$. Wyłącz $4ab$ przed nawias.",
+    "Każdy z trzech składników dzielisz przez $4ab$, także ostatni."
+   ],
+   "rozwiazanie": "$12a^2b+8ab^2+4ab=4ab(3a+2b+1)$, więc drugi bok ma długość $3a+2b+1$.",
+   "latwosc_est": 0.72,
+   "opowiesc": "Znamy pole prostokąta i długość jednego boku, a szukamy drugiego boku. Pole jest iloczynem boków, więc drugi bok otrzymamy, dzieląc pole przez $4ab$. Najwygodniej zrobić to przez wyłączenie $4ab$ przed nawias.\n\n---\n\nDzielimy przez $4ab$ każdy z trzech składników. Mamy $12a^2b:4ab=3a$ oraz $8ab^2:4ab=2b$, a ostatni składnik podzielony przez samego siebie daje $1$. Stąd\n$$\\begin{aligned}&12a^2b+8ab^2+4ab\\\\&=4ab(3a+2b+1).\\end{aligned}$$\n\n---\n\nDrugi bok ma długość $3a+2b+1$, czyli poprawna jest odpowiedź B. Najłatwiej zgubić tu jedynkę. Aby się upewnić, że wszystko jest na miejscu, mnożymy nawias z powrotem: $4ab\\cdot1$ przywraca trzeci składnik pola."
+  },
+  {
+   "id": "PP-2026-Q1-3",
+   "zrodlo": "Q Matura – zadanie autorskie (PP, zestaw 1), zad. 3",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "III.1",
+    "III.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-Q1",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Rozwiąż równanie**\n$$\\frac{x}{x-3}=\\frac{x+6}{x^2-3x}.$$\nZapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $x=-2$, z odrzuceniem liczby $3$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Rozwiązania równania kwadratowego: $x=-2$ oraz $x=3$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Założenia $x\\ne0$ i $x\\ne3$ albo równanie $x^2=x+6$."
+    }
+   ],
+   "odpowiedz": "$x=-2$",
+   "hint": [
+    "Zacznij od dziedziny: $x^2-3x=x(x-3)$.",
+    "Pomnóż obie strony przez $x(x-3)$ i sprawdź, które rozwiązania należą do dziedziny."
+   ],
+   "rozwiazanie": "$x\\ne0$, $x\\ne3$. Po pomnożeniu przez $x(x-3)$: $x^2=x+6$, czyli $(x-3)(x+2)=0$. Liczba $3$ nie należy do dziedziny, więc $x=-2$.",
+   "latwosc_est": 0.67,
+   "opowiesc": "Mamy rozwiązać równanie, w którym niewiadoma występuje w mianownikach. Zaczniemy od ustalenia, jakie liczby wolno podstawić, potem pozbędziemy się ułamków, a na końcu sprawdzimy, które z otrzymanych liczb należą do dziedziny.\n\n---\n\nPrawy mianownik rozkłada się na czynniki: $x^2-3x=x(x-3)$. Oba mianowniki są różne od zera wtedy, gdy $x\\ne0$ i $x\\ne3$. To jest dziedzina równania.\n\n---\n\nMnożymy obie strony przez $x(x-3)$, czyli przez liczbę różną od zera. Po lewej stronie skraca się $x-3$, a po prawej cały mianownik:\n$$x^2=x+6.$$\nPo przeniesieniu wszystkiego na jedną stronę otrzymujemy $x^2-x-6=0$, a po rozkładzie na czynniki\n$$(x-3)(x+2)=0.$$\nStąd $x=3$ lub $x=-2$.\n\n---\n\nLiczba $3$ nie należy do dziedziny, bo dla $x=3$ oba mianowniki są równe zeru. Liczba $-2$ należy do dziedziny. Sprawdźmy ją: lewa strona jest równa $\\frac{-2}{-5}=\\frac25$, a prawa $\\frac{4}{10}=\\frac25$.\n\nJedynym rozwiązaniem równania jest $x=-2$."
+  },
+  {
+   "id": "PP-2026-Q1-4",
+   "zrodlo": "Q Matura – zadanie autorskie (PP, zestaw 1), zad. 4",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IV.2",
+    "IV.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-Q1",
+   "nr": "4",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Pociąg jedzie ze stałą prędkością. Obok słupa stojącego przy torze przejeżdża w ciągu $8$ sekund. Przez most o długości $300$ m przejeżdża w ciągu $20$ sekund, licząc od chwili, gdy na most wjeżdża czoło pociągu, do chwili, gdy zjeżdża z niego koniec ostatniego wagonu.\n\n**Oblicz długość pociągu oraz jego prędkość w kilometrach na godzinę.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $200$ m oraz $90$ km/h."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Rozwiązanie układu: $d=200$ m, $v=25$ m/s (bez zamiany jednostki albo z błędem w zamianie)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Poprawny układ równań, np. $d=8v$ i $d+300=20v$."
+    }
+   ],
+   "odpowiedz": "$200$ m, $90$ km/h",
+   "hint": [
+    "Obok słupa pociąg pokonuje drogę równą własnej długości. Jaką drogę pokonuje czoło pociągu podczas przejazdu przez most?",
+    "Oznacz długość przez $d$, a prędkość w metrach na sekundę przez $v$: $d=8v$, $d+300=20v$."
+   ],
+   "rozwiazanie": "$d=8v$, $d+300=20v$, stąd $12v=300$, $v=25$ m/s $=90$ km/h, $d=200$ m.",
+   "latwosc_est": 0.44,
+   "opowiesc": "Mamy znaleźć długość pociągu i jego prędkość, a znamy tylko dwa czasy i długość mostu. Mamy dwie niewiadome, więc szukamy dwóch równań. Każde z nich zapiszemy, odpowiadając na pytanie, jaką drogę pokonuje w danym czasie czoło pociągu.\n\n---\n\nOznaczmy długość pociągu w metrach przez $d$, a prędkość w metrach na sekundę przez $v$. Od chwili, gdy czoło mija słup, do chwili, gdy mija go koniec, pociąg przesuwa się o własną długość. Zatem $d=8v$.\n\nNa moście czoło pociągu pokonuje najpierw $300$ m, a potem jeszcze drogę równą długości pociągu, bo czekamy, aż z mostu zjedzie ostatni wagon. Zatem $d+300=20v$.\n\n---\n\nMamy układ równań\n$$\\begin{cases}d=8v\\\\ d+300=20v.\\end{cases}$$\nPodstawiamy $8v$ w miejsce $d$ w drugim równaniu i otrzymujemy $8v+300=20v$, czyli $12v=300$. Stąd $v=25$ oraz $d=8\\cdot25=200$.\n\n---\n\nPrędkość jest równa $25$ metrów na sekundę. W ciągu godziny, czyli $3600$ sekund, pociąg przejeżdża $25\\cdot3600=90\\,000$ metrów, a to $90$ kilometrów.\n\nPociąg ma długość $200$ m i jedzie z prędkością $90$ km/h. Różnica obu czasów, czyli $12$ sekund, to dokładnie czas potrzebny na pokonanie $300$ metrów mostu. Z tego spostrzeżenia prędkość można odczytać nawet bez układu równań."
+  },
+  {
+   "id": "PP-2026-Q1-5",
+   "zrodlo": "Q Matura – zadanie autorskie (PP, zestaw 1), zad. 5",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.10",
+    "V.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-Q1",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=-x^2+6x+c$. Największa wartość tej funkcji w przedziale $[0,2]$ jest równa $5$.\n\n**Oblicz współczynnik $c$ oraz najmniejszą wartość funkcji $f$ w przedziale $[0,2]$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $c=-3$, najmniejsza wartość $-3$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie $f(2)=5$, czyli $8+c=5$, z uzasadnieniem wyboru $x=2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pierwsza współrzędna wierzchołka $p=3$ i stwierdzenie, że nie należy ona do przedziału $[0,2]$."
+    }
+   ],
+   "odpowiedz": "$c=-3$, najmniejsza wartość: $-3$",
+   "hint": [
+    "Sprawdź najpierw, czy wierzchołek paraboli leży nad przedziałem $[0,2]$.",
+    "Wierzchołek ma pierwszą współrzędną $3$, więc w przedziale $[0,2]$ funkcja rośnie."
+   ],
+   "rozwiazanie": "$p=3\\notin[0,2]$, ramiona w dół, więc $f$ rośnie w $[0,2]$. $f(2)=8+c=5$, $c=-3$. Najmniejsza wartość: $f(0)=-3$.",
+   "latwosc_est": 0.58,
+   "opowiesc": "Mamy wyznaczyć współczynnik $c$, gdy znamy największą wartość funkcji w przedziale $[0,2]$, a potem znaleźć wartość najmniejszą. Najważniejsze pytanie brzmi: dla jakiego argumentu z tego przedziału funkcja przyjmuje wartość największą? Odpowie na nie położenie wierzchołka paraboli.\n\n---\n\nWspółczynnik przy $x^2$ jest ujemny, więc ramiona paraboli są skierowane w dół. Pierwsza współrzędna wierzchołka to\n$$p=\\frac{-6}{2\\cdot(-1)}=3.$$\nLiczba $3$ leży poza przedziałem $[0,2]$, na prawo od niego. Na lewo od wierzchołka funkcja rośnie, więc rośnie w całym przedziale $[0,2]$. Wartość największą przyjmuje zatem na jego prawym końcu, a najmniejszą na lewym.\n\n---\n\nNajwiększa wartość to\n$$f(2)=-4+12+c=8+c.$$\nZ warunku zadania $8+c=5$, więc $c=-3$.\n\n---\n\nNajmniejsza wartość to $f(0)=c=-3$.\n\nSzukany współczynnik to $c=-3$, a najmniejsza wartość funkcji w przedziale $[0,2]$ jest równa $-3$. Gdybyśmy bez sprawdzenia przyjęli, że największa wartość jest w wierzchołku, otrzymalibyśmy $9+c=5$, czyli błędny wynik $c=-4$. Dlatego pracę z przedziałem zaczynamy od pytania, po której jego stronie leży wierzchołek."
+  },
+  {
+   "id": "PP-2026-Q1-6",
+   "zrodlo": "Q Matura – zadanie autorskie (PP, zestaw 1), zad. 6",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.1",
+    "VI.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-Q1",
+   "nr": "6",
+   "typ": "krotka",
+   "pkt": 2,
+   "tresc": "Ciąg $(a_n)$ jest określony wzorem $a_n=n^2-9n$ dla każdej liczby naturalnej $n\\ge1$.\n\n**Uzupełnij zdania.** Wpisz odpowiednie liczby w wykropkowanych miejscach, aby zdania były prawdziwe.",
+   "luki": [
+    {
+     "etykieta": "1. Najmniejszy wyraz tego ciągu jest równy",
+     "odpowiedz": "-20",
+     "akceptowane": [
+      "-20"
+     ]
+    },
+    {
+     "etykieta": "2. Liczba wszystkich $n\\ge1$, dla których $a_{n+1}<a_n$, jest równa",
+     "odpowiedz": "3",
+     "akceptowane": [
+      "3"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "-20,25": "To najmniejsza wartość funkcji $x^2-9x$, przyjmowana dla $x=4{,}5$. Numer wyrazu jest liczbą naturalną.",
+     "4": "To numer najmniejszego wyrazu, a pytamy o jego wartość."
+    },
+    "2": {
+     "4": "Dla $n=4$ wyrazy $a_4$ i $a_5$ są równe, więc nierówność $a_5<a_4$ nie zachodzi."
+    }
+   },
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne obie liczby: $-20$ oraz $3$."
+    }
+   ],
+   "hint": [
+    "Oblicz kilka pierwszych wyrazów albo zbadaj znak różnicy $a_{n+1}-a_n$.",
+    "$a_{n+1}-a_n=2n-8$. Dla jakich $n$ ta różnica jest ujemna, a dla jakich równa zeru?"
+   ],
+   "rozwiazanie": "$a_{n+1}-a_n=2n-8<0$ dla $n\\in\\{1,2,3\\}$, a dla $n=4$ różnica jest równa $0$. Najmniejsze wyrazy: $a_4=a_5=-20$.",
+   "latwosc_est": 0.72,
+   "opowiesc": "Mamy znaleźć najmniejszy wyraz ciągu i policzyć, ile razy następny wyraz jest mniejszy od poprzedniego. Oba pytania dotyczą tego, kiedy ciąg maleje, a kiedy rośnie. Zbadamy więc różnicę sąsiednich wyrazów.\n\n---\n\nObliczamy\n$$\\begin{aligned}a_{n+1}&=(n+1)^2-9(n+1)\\\\&=n^2-7n-8.\\end{aligned}$$\nStąd\n$$a_{n+1}-a_n=2n-8.$$\n\n---\n\nRóżnica $2n-8$ jest ujemna dla $n<4$, czyli dla $n=1$, $n=2$ i $n=3$. Są to trzy liczby i one odpowiadają na drugie pytanie. Dla $n=4$ różnica jest równa zeru, więc $a_5=a_4$. Dla $n>4$ różnica jest dodatnia i wyrazy rosną.\n\n---\n\nCiąg maleje do czwartego wyrazu, piąty jest taki sam, a dalej wyrazy są coraz większe. Najmniejsza wartość to\n$$a_4=16-36=-20.$$\n\nW pierwszą lukę wpisujemy $-20$, a w drugą $3$. Wykres funkcji $y=x^2-9x$ ma wierzchołek dla $x=4{,}5$, dokładnie w połowie drogi między $4$ a $5$. To dlatego wyrazy o tych numerach są równe."
+  },
+  {
+   "id": "PP-2026-Q1-7",
+   "zrodlo": "Q Matura – zadanie autorskie (PP, zestaw 1), zad. 7",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-Q1",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "W trójkącie $ABC$ dane są $|AC|=5$ i $|BC|=8$. Pole tego trójkąta jest równe $10\\sqrt3$.\n\n**Oblicz długość boku $AB$. Rozważ wszystkie możliwe przypadki.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawne oba wyniki: $7$ oraz $\\sqrt{129}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna długość boku $AB$ w jednym z przypadków."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obie miary kąta: $60^\\circ$ oraz $120^\\circ$ (albo $\\cos\\gamma=\\pm\\frac12$)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $\\sin\\gamma=\\frac{\\sqrt3}{2}$, gdzie $\\gamma=|\\sphericalangle ACB|$."
+    }
+   ],
+   "odpowiedz": "$|AB|=7$ albo $|AB|=\\sqrt{129}$",
+   "hint": [
+    "Ze wzoru $P=\\frac12ab\\sin\\gamma$ obliczysz sinus kąta $ACB$.",
+    "Ten sam sinus mają kąt ostry i kąt rozwarty: $60^\\circ$ i $120^\\circ$. W każdym przypadku użyj twierdzenia cosinusów."
+   ],
+   "rozwiazanie": "$\\frac12\\cdot5\\cdot8\\sin\\gamma=10\\sqrt3$, $\\sin\\gamma=\\frac{\\sqrt3}2$, $\\gamma=60^\\circ$ albo $\\gamma=120^\\circ$. $|AB|^2=89-80\\cos\\gamma$, czyli $49$ albo $129$. Stąd $|AB|=7$ albo $|AB|=\\sqrt{129}$.",
+   "latwosc_est": 0.42,
+   "opowiesc": "Znamy dwa boki trójkąta i jego pole, a szukamy trzeciego boku. Gdybyśmy znali kąt między danymi bokami, wystarczyłoby twierdzenie cosinusów. Ten kąt wyznaczymy z pola. Okaże się, że pasują dwa kąty, więc odpowiedzi też będą dwie.\n\n---\n\nOznaczmy $\\gamma=|\\sphericalangle ACB|$. Jest to kąt między bokami o długościach $5$ i $8$, więc\n$$\\frac12\\cdot5\\cdot8\\cdot\\sin\\gamma=10\\sqrt3.$$\nStąd $20\\sin\\gamma=10\\sqrt3$, czyli $\\sin\\gamma=\\frac{\\sqrt3}2$.\n\n---\n\nKąt trójkąta ma miarę od $0^\\circ$ do $180^\\circ$. W tym zakresie sinus równy $\\frac{\\sqrt3}2$ mają dwa kąty: $60^\\circ$ oraz $180^\\circ-60^\\circ=120^\\circ$. Treść zadania nie wyklucza żadnego z nich.\n\n---\n\nZapisujemy twierdzenie cosinusów:\n$$\\begin{aligned}|AB|^2&=5^2+8^2-2\\cdot5\\cdot8\\cos\\gamma\\\\&=89-80\\cos\\gamma.\\end{aligned}$$\nDla $\\gamma=60^\\circ$ mamy $\\cos\\gamma=\\frac12$, więc $|AB|^2=89-40=49$ i $|AB|=7$.\n\nDla $\\gamma=120^\\circ$ mamy $\\cos\\gamma=-\\frac12$, więc $|AB|^2=89+40=129$ i $|AB|=\\sqrt{129}$.\n\n---\n\nBok $AB$ ma długość $7$ albo $\\sqrt{129}$. Pole i dwa boki nie wyznaczają trójkąta jednoznacznie: przy tej samej podstawie i tej samej wysokości trójkąt może się pochylić do środka albo na zewnątrz."
+  },
+  {
+   "id": "PP-2026-Q1-8",
+   "zrodlo": "Q Matura – zadanie autorskie (PP, zestaw 1), zad. 8",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VIII.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-Q1",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Ramię wycieraczki samochodowej obraca się wokół punktu $O$ o kąt $120^\\circ$. Pióro wycieraczki ma długość $40$ cm i leży na przedłużeniu ramienia. Koniec pióra bliższy punktowi $O$ jest od niego oddalony o $20$ cm (zobacz rysunek).\n\n**Oblicz pole powierzchni szyby, którą wyciera pióro.** Zapisz obliczenia.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 190\" width=\"300\" height=\"190\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><path d=\"M33.1 97.5 A135 135 0 0 1 266.9 97.5 L189.0 142.5 A45 45 0 0 0 111.0 142.5 Z\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"150\" y1=\"165\" x2=\"111\" y2=\"142.5\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"150\" y1=\"165\" x2=\"189\" y2=\"142.5\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"189\" y1=\"142.5\" x2=\"266.9\" y2=\"97.5\" stroke=\"#222\" stroke-width=\"3.4\"/><path d=\"M150 165 L136.1 157 A16 16 0 0 1 163.9 157 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\"/><circle cx=\"150\" cy=\"165\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"150\" y=\"142\" text-anchor=\"middle\" font-size=\"14\">120°</text><text x=\"150\" y=\"183\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">O</text><text x=\"187.1\" y=\"166\" text-anchor=\"middle\" font-size=\"12\">20 cm</text><text x=\"251.9\" y=\"132\" text-anchor=\"middle\" font-size=\"12\">40 cm</text></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny wynik: $\\frac{3200\\pi}{3}$ cm²."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pole wycinka o promieniu $60$ cm ($1200\\pi$ cm²) albo wycinka o promieniu $20$ cm ($\\frac{400\\pi}3$ cm²)."
+    }
+   ],
+   "odpowiedz": "$\\frac{3200\\pi}{3}$ cm²",
+   "hint": [
+    "Wytarta część szyby to większy wycinek koła bez mniejszego wycinka.",
+    "Promienie wycinków to $60$ cm i $20$ cm, a kąt $120^\\circ$ to jedna trzecia kąta pełnego."
+   ],
+   "rozwiazanie": "$P=\\frac{120}{360}\\pi\\cdot60^2-\\frac{120}{360}\\pi\\cdot20^2=\\frac13\\pi(3600-400)=\\frac{3200\\pi}3$ cm².",
+   "latwosc_est": 0.45,
+   "opowiesc": "Mamy obliczyć pole tej części szyby, po której przesuwa się pióro wycieraczki. Ma ona kształt wycinka koła z wyciętym mniejszym wycinkiem przy punkcie $O$, bo krótki odcinek ramienia obok $O$ szyby nie wyciera. Obliczymy więc różnicę pól dwóch wycinków o tym samym kącie.\n\n---\n\nBliższy koniec pióra jest oddalony od $O$ o $20$ cm, a dalszy o $20+40=60$ cm. Są to promienie obu wycinków. Kąt $120^\\circ$ stanowi $\\frac{120}{360}=\\frac13$ kąta pełnego, więc każdy wycinek zajmuje jedną trzecią swojego koła.\n\n---\n\nPole wytartej części jest równe\n$$\\begin{aligned}P&=\\frac13\\pi\\cdot60^2-\\frac13\\pi\\cdot20^2\\\\&=\\frac13\\pi(3600-400)\\\\&=\\frac{3200\\pi}3.\\end{aligned}$$\n\nPióro wyciera $\\frac{3200\\pi}3$ cm² szyby, czyli około $0{,}34$ m². Zauważmy, że kwadraty promieni trzeba odjąć osobno. Wycinek o promieniu $60-20=40$ cm miałby pole równe tylko $\\frac{1600\\pi}3$ cm²."
+  },
+  {
+   "id": "PP-2026-Q1-9",
+   "zrodlo": "Q Matura – zadanie autorskie (PP, zestaw 1), zad. 9",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "IX.5",
+    "IX.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-Q1",
+   "nr": "9",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nOkrąg $\\mathcal O$ ma równanie $(x-3)^2+(y+2)^2=5$. Obrazem okręgu $\\mathcal O$ w symetrii względem osi $Oy$ jest okrąg o równaniu",
+   "opcje": {
+    "A": "$(x-3)^2+(y-2)^2=5$",
+    "B": "$(x+3)^2+(y-2)^2=5$",
+    "C": "$(x+3)^2+(y+2)^2=5$",
+    "D": "$(x+3)^2+(y+2)^2=25$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "To obraz w symetrii względem osi $Ox$: zmieniła się druga współrzędna środka.",
+    "B": "Zmieniły się obie współrzędne środka. Tak działa symetria względem początku układu współrzędnych.",
+    "D": "Środek jest poprawny, ale symetria nie zmienia promienia, a po prawej stronie stoi już $r^2=5$."
+   },
+   "hint": [
+    "Odczytaj środek okręgu $\\mathcal O$ i znajdź jego obraz.",
+    "Symetria względem osi $Oy$ zmienia znak pierwszej współrzędnej: $(3,-2)\\to(-3,-2)$."
+   ],
+   "rozwiazanie": "Środek $(3,-2)$ przechodzi na $(-3,-2)$, a promień się nie zmienia, więc obraz ma równanie $(x+3)^2+(y+2)^2=5$.",
+   "latwosc_est": 0.66,
+   "opowiesc": "Mamy znaleźć równanie obrazu okręgu w symetrii względem osi $Oy$. Okrąg jest wyznaczony przez środek i promień. Symetria zachowuje odległości, więc promień się nie zmieni. Wystarczy znaleźć obraz środka.\n\n---\n\nZ równania $(x-3)^2+(y+2)^2=5$ odczytujemy środek $(3,-2)$ i promień $\\sqrt5$. Symetria względem osi $Oy$ przenosi punkt na drugą stronę tej osi, na tę samą wysokość. Zmienia się więc znak pierwszej współrzędnej, a druga zostaje: środkiem obrazu jest punkt $(-3,-2)$.\n\n---\n\nOkrąg o środku $(-3,-2)$ i promieniu $\\sqrt5$ ma równanie\n$$(x+3)^2+(y+2)^2=5,$$\nwięc poprawna jest odpowiedź C."
+  },
+  {
+   "id": "PP-2026-Q1-10",
+   "zrodlo": "Q Matura – zadanie autorskie (PP, zestaw 1), zad. 10",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-Q1",
+   "nr": "10",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPuste naczynie ma kształt stożka ustawionego wierzchołkiem w dół. Gdy wlano do niego $3$ pełne szklanki wody, jej powierzchnia znalazła się dokładnie w połowie wysokości naczynia (zobacz rysunek). Aby wypełnić naczynie po brzegi, trzeba dolać jeszcze",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 210\" width=\"220\" height=\"210\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><path d=\"M72.5 112.5 A37.5 8.0 0 0 0 147.5 112.5 L110 190 Z\" fill=\"#d9d9d9\" stroke=\"none\"/><ellipse cx=\"110\" cy=\"35\" rx=\"75\" ry=\"16\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"35\" y1=\"35\" x2=\"110\" y2=\"190\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"185\" y1=\"35\" x2=\"110\" y2=\"190\" stroke=\"#222\" stroke-width=\"1.4\"/><path d=\"M72.5 112.5 A37.5 8 0 0 0 147.5 112.5\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><path d=\"M72.5 112.5 A37.5 8 0 0 1 147.5 112.5\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"205\" y1=\"35\" x2=\"205\" y2=\"190\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"201\" y1=\"35\" x2=\"209\" y2=\"35\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"201\" y1=\"190\" x2=\"209\" y2=\"190\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"201\" y1=\"112.5\" x2=\"209\" y2=\"112.5\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"194\" y=\"77.8\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">½h</text><text x=\"194\" y=\"155.2\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">½h</text></svg>",
+   "opcje": {
+    "A": "$3$ takie szklanki wody.",
+    "B": "$9$ takich szklanek wody.",
+    "C": "$21$ takich szklanek wody.",
+    "D": "$24$ takie szklanki wody."
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Połowa wysokości nie oznacza połowy objętości: naczynie rozszerza się ku górze.",
+    "B": "Skala $2$ podniesiona do kwadratu opisuje stosunek pól. Stosunek objętości to $2^3=8$.",
+    "D": "Tyle szklanek mieści całe naczynie, a trzy już w nim są."
+   },
+   "hint": [
+    "Woda ma kształt stożka podobnego do całego naczynia. Jaka jest skala podobieństwa?",
+    "Skala jest równa $2$, więc objętość naczynia jest $2^3=8$ razy większa od objętości wody."
+   ],
+   "rozwiazanie": "Skala podobieństwa naczynia do stożka wody jest równa $2$, więc naczynie mieści $2^3\\cdot3=24$ szklanki. Trzeba dolać $24-3=21$ szklanek.",
+   "latwosc_est": 0.63,
+   "opowiesc": "Mamy ustalić, ile wody trzeba dolać do stożkowego naczynia, w którym woda sięga połowy wysokości. Naczynie rozszerza się ku górze, więc górna połowa mieści znacznie więcej niż dolna. Porównamy objętości dwóch stożków podobnych: tego, który tworzy woda, i całego naczynia.\n\n---\n\nOba stożki mają wspólny wierzchołek i tę samą oś, a powierzchnia wody jest równoległa do brzegu naczynia. Są to więc bryły podobne. Naczynie jest dwa razy wyższe od stożka wody, zatem skala podobieństwa jest równa $2$.\n\n---\n\nObjętości brył podobnych mają się do siebie jak sześcian skali, więc naczynie mieści $2^3=8$ razy więcej wody, niż już wlano. To $8\\cdot3=24$ szklanki.\n\n---\n\nTrzy szklanki są już w naczyniu, więc trzeba dolać $24-3=21$ szklanek. Poprawna jest odpowiedź C. Warto to zapamiętać przy deserze: pucharek w kształcie stożka napełniony do połowy wysokości zawiera zaledwie jedną ósmą całej porcji."
+  },
+  {
+   "id": "PP-2026-Q1-11",
+   "zrodlo": "Q Matura – zadanie autorskie (PP, zestaw 1), zad. 11",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XI.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-Q1",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "W portmonetce jest dużo monet o nominałach $1$ zł, $2$ zł i $5$ zł.\n\n**Oblicz, na ile sposobów można zapłacić tymi monetami dokładnie $10$ zł.** Dwa sposoby są różne, jeśli różnią się liczbą monet któregoś nominału. Nie trzeba używać wszystkich nominałów. Zapisz obliczenia lub rozumowanie.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny wynik: $10$, z pełnym rozumowaniem."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Uporządkowane zliczanie z poprawną liczbą sposobów w co najmniej dwóch z trzech przypadków, np. względem liczby pięciozłotówek ($6$, $3$, $1$)."
+    }
+   ],
+   "odpowiedz": "$10$",
+   "hint": [
+    "Uporządkuj zliczanie: zacznij od największego nominału.",
+    "Przy ustalonej liczbie pięciozłotówek wystarczy wybrać liczbę dwuzłotówek, bo resztę dopełnią monety jednozłotowe."
+   ],
+   "rozwiazanie": "Bez pięciozłotówek: od $0$ do $5$ dwuzłotówek, $6$ sposobów. Jedna pięciozłotówka: zostaje $5$ zł, od $0$ do $2$ dwuzłotówek, $3$ sposoby. Dwie pięciozłotówki: $1$ sposób. Razem $6+3+1=10$.",
+   "latwosc_est": 0.56,
+   "opowiesc": "Mamy policzyć, na ile sposobów można złożyć $10$ zł z monet jednozłotowych, dwuzłotowych i pięciozłotowych. Sposobów jest niewiele, więc wystarczy je wypisać, ale w ustalonym porządku. Dzięki niemu żadnego nie pominiemy i żadnego nie policzymy dwa razy.\n\n---\n\nPorządkujemy sposoby według liczby pięciozłotówek, bo największy nominał daje najmniej możliwości. Może ich być $0$, $1$ albo $2$. W każdym z tych przypadków wybieramy liczbę dwuzłotówek, a brakującą kwotę dopełniają monety jednozłotowe, i to zawsze na jeden sposób.\n\n---\n\nGdy nie używamy pięciozłotówek, liczba dwuzłotówek może być równa $0$, $1$, $2$, $3$, $4$ albo $5$. To $6$ sposobów.\n\nGdy używamy jednej pięciozłotówki, do zapłacenia zostaje $5$ zł. Dwuzłotówek może być $0$, $1$ albo $2$, czyli mamy $3$ sposoby.\n\nGdy używamy dwóch pięciozłotówek, kwota jest już zapłacona. To $1$ sposób.\n\n---\n\nŁącznie mamy $6+3+1=10$ sposobów zapłacenia $10$ zł."
+  },
+  {
+   "id": "PP-2026-Q1-12",
+   "zrodlo": "Q Matura – zadanie autorskie (PP, zestaw 1), zad. 12",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XII.1",
+    "XI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-Q1",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Ścianki symetrycznej kostki w kształcie ośmiościanu foremnego są ponumerowane liczbami od $1$ do $8$. Rzucamy tą kostką dwa razy.\n\n**Oblicz prawdopodobieństwo zdarzenia polegającego na tym, że w drugim rzucie wypadnie większa liczba niż w pierwszym.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny wynik: $\\frac7{16}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Liczba wszystkich zdarzeń elementarnych $64$ albo liczba zdarzeń sprzyjających $28$."
+    }
+   ],
+   "odpowiedz": "$\\frac{7}{16}$",
+   "hint": [
+    "Wszystkich par wyników jest $8\\cdot8$. W ilu z nich obie liczby są równe?",
+    "Par z większą drugą liczbą jest tyle samo co par z większą pierwszą."
+   ],
+   "rozwiazanie": "$|\\Omega|=64$. Remisów jest $8$, a pozostałe $56$ par dzieli się po równo: $|A|=28$. $P(A)=\\frac{28}{64}=\\frac7{16}$.",
+   "latwosc_est": 0.61,
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo tego, że drugi wynik będzie większy od pierwszego. Kostka jest symetryczna, więc wszystkie pary wyników są jednakowo prawdopodobne i możemy skorzystać z klasycznej definicji prawdopodobieństwa. Zdarzeń sprzyjających nie będziemy wypisywać. Policzymy je dzięki symetrii.\n\n---\n\nW każdym rzucie może wypaść jedna z ośmiu liczb, więc wszystkich par wyników jest $8\\cdot8=64$.\n\n---\n\nPary dzielą się na trzy rodzaje: w drugim rzucie wypada więcej, w drugim rzucie wypada mniej albo wyniki są równe. Równych wyników jest $8$, od $(1,1)$ do $(8,8)$. Zostają $64-8=56$ par. Jeśli w parze $(a,b)$ druga liczba jest większa, to w parze $(b,a)$ jest mniejsza, więc oba pozostałe rodzaje są równie liczne. Par z większą drugą liczbą jest zatem $56:2=28$.\n\n---\n\nSzukane prawdopodobieństwo jest równe\n$$\\frac{28}{64}=\\frac7{16}.$$\nWynik jest nieco mniejszy od $\\frac12$ i tak być powinno, bo część szans zabierają remisy."
+  },
+  {
+   "id": "PP-2026-Q1-13",
+   "zrodlo": "Q Matura – zadanie autorskie (PP, zestaw 1), zad. 13",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII",
+    "V.11"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-Q1",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Gdy bilet do małego kina kosztuje $30$ zł, na seans przychodzi $120$ widzów. Właściciel zauważył, że każda obniżka ceny o $1$ zł zwiększa liczbę widzów o $6$. Cenę biletu można obniżyć **tylko o wielokrotność $2$ zł**, bo na takie ceny pozwala automat biletowy. W sali jest $300$ miejsc.\n\n**Wyznacz wszystkie ceny biletu, przy których przychód ze sprzedaży biletów na seans jest największy. Oblicz ten przychód.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $26$ zł i $24$ zł, przychód $3744$ zł."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Pierwsza współrzędna wierzchołka $p=5$ oraz stwierdzenie, że obniżka musi być liczbą parzystą."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Pierwsza współrzędna wierzchołka $p=5$ albo miejsca zerowe $30$ i $-20$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wzór na przychód: $P(x)=(30-x)(120+6x)$, gdzie $x$ to obniżka w złotych."
+    }
+   ],
+   "odpowiedz": "$26$ zł i $24$ zł; przychód $3744$ zł",
+   "hint": [
+    "Oznacz obniżkę przez $x$. Cena to $30-x$, a liczba widzów to $120+6x$.",
+    "Wierzchołek paraboli wypada dla $x=5$, ale $x$ musi być liczbą parzystą. Skorzystaj z symetrii paraboli."
+   ],
+   "rozwiazanie": "$P(x)=(30-x)(120+6x)=6(30-x)(20+x)$, $p=\\frac{30-20}2=5$. Obniżka jest parzysta, a najbliżej $5$ leżą $4$ i $6$, tak samo odległe od osi symetrii: $P(4)=26\\cdot144=3744$, $P(6)=24\\cdot156=3744$. Ceny: $26$ zł i $24$ zł.",
+   "latwosc_est": 0.52,
+   "opowiesc": "Mamy znaleźć ceny biletu, przy których kino zarobi na seansie najwięcej. Niższa cena przyciąga widzów, ale każdy z nich płaci mniej. Zapiszemy przychód jako funkcję obniżki, znajdziemy wierzchołek paraboli, a potem uwzględnimy to, że cenę zmienia się tylko o wielokrotność $2$ zł.\n\n---\n\nOznaczmy obniżkę w złotych przez $x$. Bilet kosztuje wtedy $30-x$ złotych, a na seans przychodzi $120+6x$ widzów. Przychód to iloczyn ceny i liczby widzów:\n$$P(x)=(30-x)(120+6x).$$\nObniżka jest liczbą parzystą. Nie może być ujemna ani większa od $30$, a warunek $120+6x\\le300$, wynikający z liczby miejsc, także daje $x\\le30$.\n\n---\n\nWyłączamy szóstkę z drugiego nawiasu: $P(x)=6(30-x)(20+x)$. Miejscami zerowymi funkcji kwadratowej o tym wzorze są $30$ i $-20$, a wierzchołek leży w połowie drogi między nimi:\n$$p=\\frac{30+(-20)}2=5.$$\nRamiona paraboli są skierowane w dół, więc im bliżej liczby $5$ leży argument, tym większa jest wartość.\n\n---\n\nObniżki o $5$ zł automat nie przyjmie. Najbliższe liczby parzyste to $4$ i $6$. Obie są odległe od osi symetrii o $1$, więc dają ten sam przychód:\n$$\\begin{aligned}P(4)&=26\\cdot144=3744,\\\\P(6)&=24\\cdot156=3744.\\end{aligned}$$\nPozostałe parzyste obniżki leżą dalej od $5$, więc dają mniejszy przychód.\n\n---\n\nNajwiększy przychód, równy $3744$ zł, kino osiąga przy cenie $26$ zł oraz przy cenie $24$ zł. Gdyby cenę wolno było ustalić dowolnie, najlepsza byłaby cena $25$ zł z przychodem $3750$ zł. Automat biletowy kosztuje więc właściciela $6$ zł na każdym seansie."
+  }
+ ]
+}

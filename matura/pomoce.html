@@ -170,7 +170,7 @@ const M=document.getElementById('M');
 const GROUPS=[['Funkcje',[['kartezjusz','Układ współrzędnych'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['viete','Wzory Viète’a'],['wektor','Przesunięcie wykresu o wektor'],['kratkah','Funkcja homograficzna w kratce'],['kratkaw','Funkcja wykładnicza i logarytmiczna w kratce']]],
  ['Trygonometria',[['tryg','Funkcje trygonometryczne na okręgu'],['kratka','Wykresy trygonometryczne w kratce'],['redukcyjne','Wzory redukcyjne'],['sinusy','Twierdzenie sinusów'],['kosinusy','Twierdzenie cosinusów']]],
  ['Liczby i wielomiany',[['przedzialy','Przedziały na osi liczbowej'],['reszty','Reszty z dzielenia i przypadki'],['newton','Dwumian Newtona'],['horner','Schemat Hornera'],['bezout','Twierdzenie Bézouta']]],
- ['Ciągi i pochodne',[['ciagi','Ciąg arytmetyczny i geometryczny'],['ciagm','Ciąg trzywyrazowy z parametrem'],['granica','Granica funkcji'],['pochodna','Pochodna']]],
+ ['Ciągi i pochodne',[['ciagi','Ciąg arytmetyczny i geometryczny'],['ciagm','Ciąg trzywyrazowy z parametrem'],['granica','Granica funkcji'],['darboux','Własność Darboux'],['pochodna','Pochodna']]],
  ['Geometria',[['okrag','Równanie okręgu'],['okregi','Położenie dwóch okręgów'],['symetrie','Symetria osiowa i środkowa'],['bryly','Bryły: objętości i pola'],['przekroje','Z bryły na płaszczyznę'],['cavalieri','Zasada Cavalieriego'],['podobne','Podobieństwo: pola i objętości']]],
  ['Prawdopodobieństwo',[['pascal','Trójkąt Pascala'],['kombi','Schematy kombinatoryczne'],['prawd','Prawdopodobieństwo klasyczne'],['kostki','Dwie kostki: tablica zdarzeń'],['calk','Prawdopodobieństwo całkowite'],['bernoulli','Schemat Bernoulliego'],['oczek','Wartość oczekiwana'],['srednie','Średnie']]],
  ['Dla dociekliwych',[['fraktale','Fraktale'],['buffon','Liczba π losowo'],['kulen','Kule w wyższych wymiarach']]]];
@@ -1131,6 +1131,41 @@ function tGranica(){const S={fn:'dziura',mode:'heine',n:3,side:'p',eps:1};
  document.querySelectorAll('#gf .chip').forEach(b=>b.onclick=()=>{S.fn=b.dataset.f;S.n=3;ctls();draw()});document.querySelectorAll('#gm .chip').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;ctls();draw()});
  ctls();draw()}
 
+// =================== WŁASNOŚĆ DARBOUX (połowienie przedziału) ===================
+const DBF={wiel:{t:'x^3+x-3',f:x=>x*x*x+x-3,a:1,b:2,P:{x0:-5.5,x1:6.5,y0:-4,y1:7.5},ok:1},
+ cosx:{t:'\\cos x-x',f:x=>Math.cos(x)-x,a:0,b:1,P:{x0:-2,x1:3,y0:-2.5,y1:2.5},ok:1},
+ trzy:{t:'x^3-4x+1',f:x=>x*x*x-4*x+1,a:-3,b:3,P:{x0:-4,x1:4,y0:-6,y1:6},ok:1,
+  uw:'Własność Darboux mówi, że miejsce zerowe istnieje. Nie mówi, ile ich jest: tutaj w przedziale [−3, 3] są trzy, a połowienie doprowadzi do jednego z nich.'},
+ hip:{t:'\\frac{1}{x-1}',f:x=>1/(x-1),a:0,b:3,P:{x0:-3,x1:5,y0:-4,y1:4},ok:0}};
+function tDarboux(){const S={fn:'wiel',n:0};
+ M.innerHTML=`<div class="card"><h1>Własność Darboux</h1><div class="mut">Jeśli funkcja jest ciągła w przedziale [a, b], a liczby f(a) i f(b) mają różne znaki, to między a i b leży miejsce zerowe. Darboux <span class="wym" title="wymowa">[czyt. darbu]</span> to francuski matematyk (1842–1917).</div></div>
+ <div class="lay"><div class="card"><div id="pl"></div><div class="mut" style="margin-top:8px;font-size:.88em">Kolejne przedziały, od początkowego:</div><div id="zm"></div></div><div class="card"><div class="chips" id="df">${Object.entries(DBF).map(([k,o])=>`<button class="chip" data-f="${k}">${KX('f(x)='+o.t)}</button>`).join('')}</div>
+  <p class="mut" style="margin:4px 0">Połowimy przedział i zostawiamy tę połowę, na której końcach funkcja nadal ma różne znaki.</p>
+  ${ctl('n','krok',0,12,1,0,'ca')}<div class="chips"><button class="btn" id="dn">Połowa przedziału</button><button class="btn sec" id="d0">Od nowa</button></div><div id="info"></div></div></div>`;
+ // przedziały po kolejnych krokach; z = trafiony środek (dokładne miejsce zerowe)
+ function kroki(o,n){const L=[[o.a,o.b]];for(let i=0;i<n;i++){const [a,b]=L[L.length-1],m=(a+b)/2,y=o.f(m);if(!isFinite(y))break;L.push(o.f(a)*y<=0?[a,m]:[m,b])}return L}
+ const kol=y=>y<0?'var(--lv3)':'var(--lv4)';
+ function draw(){const o=DBF[S.fn],P=plane(Object.assign({W:480},o.P)),L=kroki(o,S.n),[a,b]=L[L.length-1],ya=o.f(a),yb=o.f(b),m=(a+b)/2;
+  document.querySelectorAll('#df .chip').forEach(c=>c.classList.toggle('on',c.dataset.f===S.fn));document.getElementById('dn').disabled=S.n>=12;
+  let g=`<rect x="${P.X(a)}" y="0" width="${Math.max(1.5,P.X(b)-P.X(a))}" height="${P.H}" style="fill:var(--acc);opacity:.13"/>`;
+  g+=o.ok?P.fn(o.f,'c1'):P.fn(o.f,'c1',P.x0,1-1e-6)+P.fn(o.f,'c1',1+1e-6,P.x1)+P.seg([1,P.y0],[1,P.y1],'dsh');
+  [[a,ya],[b,yb]].forEach(([x,y])=>{const v=Math.max(P.y0,Math.min(P.y1,y));g+=P.seg([x,0],[x,v],'dsh')+P.dot([x,0],kol(y),4);if(P.inside([x,y]))g+=P.dot([x,y],kol(y),5)});
+  if(S.n===0)g+=P.txt([a,0],'a',0,ya<0?-9:28,'middle')+P.txt([b,0],'b',0,yb<0?-9:28,'middle');
+  document.getElementById('pl').innerHTML=P.svg(g);
+  // kolejne przedziały jeden pod drugim, w skali przedziału początkowego
+  const W=480,x0=20,w=W-40,X=x=>x0+(x-o.a)/(o.b-o.a)*w,rows=L.slice(0,9),H=rows.length*15+8;
+  document.getElementById('zm').innerHTML=`<svg class="pl" viewBox="0 0 ${W} ${H}" role="img" aria-label="Kolejne przedziały, każdy dwa razy krótszy od poprzedniego">${rows.map(([p,q],i)=>`<line x1="${x0}" x2="${x0+w}" y1="${12+i*15}" y2="${12+i*15}" class="gr"/><line x1="${X(p)}" x2="${Math.max(X(q),X(p)+2)}" y1="${12+i*15}" y2="${12+i*15}" style="stroke:var(--acc);stroke-width:6"/>`).join('')}</svg>`;
+  const zn=y=>y<0?'&lt; 0':'&gt; 0',ro=y=>Math.abs(y-+y.toFixed(3))<1e-9?'=':'≈',d=S.n<4?3:5;
+  let h=`<div class="fx">f(${F(a,d)}) ${ro(ya)} ${F(ya,3)} ${zn(ya)}<br>f(${F(b,d)}) ${ro(yb)} ${F(yb,3)} ${zn(yb)}</div>`;
+  if(o.ok){h+=`<div class="note">Miejsce zerowe leży w przedziale (${F(a,d)}; ${F(b,d)}) o długości <b>${F(b-a,5)}</b>.${S.n?` Po ${S.n} ${S.n===1?'kroku':'krokach'} przedział jest ${2**S.n} razy krótszy niż na początku.`:''}</div>`;
+   if(S.n>=12)h+=`<div class="note warn">Przybliżona wartość miejsca zerowego: <b>${F(m,3)}</b>. Każdy krok zmniejsza przedział o połowę, więc dziesięć kroków skraca go ponad tysiąc razy.</div>`;
+   if(o.uw)h+=`<div class="mut" style="margin-top:6px">${o.uw}</div>`}
+  else h+=`<div class="nom">Wartości na końcach mają różne znaki, a miejsca zerowego nie ma. Funkcja nie jest określona w punkcie 1, więc nie jest ciągła w przedziale [0, 3] i własność Darboux jej nie dotyczy.</div><div class="mut" style="margin-top:6px">Połowienie zbliża się tu do liczby 1, a wartości funkcji na końcach przedziału stają się coraz większe co do wartości bezwzględnej. Dlatego w rozwiązaniu maturalnym zawsze zapisz, że funkcja jest ciągła.</div>`;
+  document.getElementById('info').innerHTML=h}
+ bindCtl(M,S,draw);
+ document.getElementById('dn').onclick=()=>{setCtl('n',Math.min(12,S.n+1),S);draw()};document.getElementById('d0').onclick=()=>{setCtl('n',0,S);draw()};
+ document.querySelectorAll('#df .chip').forEach(c=>c.onclick=()=>{S.fn=c.dataset.f;setCtl('n',0,S);draw()});draw()}
+
 // =================== BRYŁY I ZASADA CAVALIERIEGO ===================
 const BR={walec:{n:'Walec',v:'V=\\pi r^2H',p:'P_c=2\\pi r^2+2\\pi rH',V:(r,h)=>Math.PI*r*r*h,Pc:(r,h)=>2*Math.PI*r*r+2*Math.PI*r*h},
  stozek:{n:'Stożek',v:'V=\\tfrac13\\pi r^2H',p:'P_c=\\pi r^2+\\pi rl,\\ l=\\sqrt{r^2+H^2}',V:(r,h)=>Math.PI*r*r*h/3,Pc:(r,h)=>Math.PI*r*r+Math.PI*r*Math.hypot(r,h)},
@@ -1775,7 +1810,7 @@ function tPodobne(){const S=PD;
  ctls();if(S.st<0&&!CALM())play();else{if(S.st<0)S.st=N();draw(false)}}
 
 // ---------- nawigacja ----------
-const VIEWS={kratka:()=>tKratka('sin'),kratkah:()=>tKratka('h1'),kratkaw:()=>tKratka('e2'),viete:tViete,prawd:tPrawd,kostki:tKostki,calk:tCalk,oczek:tOczek,ciagi:tCiagi,ciagm:tCiagm,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,reszty:tReszty,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,przekroje:tPrzekroje,cavalieri:tCavalieri,podobne:tPodobne,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi,fraktale:tFraktale,buffon:tBuffon};
+const VIEWS={kratka:()=>tKratka('sin'),kratkah:()=>tKratka('h1'),kratkaw:()=>tKratka('e2'),viete:tViete,prawd:tPrawd,kostki:tKostki,calk:tCalk,oczek:tOczek,ciagi:tCiagi,ciagm:tCiagm,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,reszty:tReszty,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,darboux:tDarboux,bryly:tBryly,przekroje:tPrzekroje,cavalieri:tCavalieri,podobne:tPodobne,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi,fraktale:tFraktale,buffon:tBuffon};
 // skróty z ciekawostek: otwierają narzędzie od razu we właściwym trybie
 const ALIAS={cantor:['fraktale','cantor'],koch:['fraktale','koch'],sierpinski:['fraktale','sier'],igla:['buffon','igla'],montecarlo:['buffon','mc']};
 function route(){clearT();onTheme=null;let k=(location.hash||'#pascal').slice(1),md;if(ALIAS[k])[k,md]=ALIAS[k];const v=VIEWS[k]?k:'pascal';

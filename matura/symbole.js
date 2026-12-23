@@ -39,6 +39,7 @@
     kosinusy: L('<path d="M9 46H55L22 13Z" fill="' + T + '"/>') + L(st('M55 46L22 13', M, 3.4)) + L(st('M20 46A11 11 0 0 0 16.8 38.2', B, 3)),
     redukcyjne: L(st('M6 30C13 13 20 13 27 30S41 47 48 30', P, 4)) + L(st('M15 30C22 13 29 13 36 30S50 47 57 30', M, 4)),
     granica: '<path d="M45 8V50" stroke="' + P + '" stroke-width="2" stroke-dasharray="3 3"/>' + L(st('M7 46C27 44 39 38 42 9', M, 4.5)) + L('<circle cx="42" cy="12" r="3.4" fill="' + W + '" stroke="' + B + '" stroke-width="2.2"/>'),
+    darboux: L(st('M8 34H56', M, 3.4)) + L(st('M10 52C26 50 34 40 37 32S46 14 55 11', T, 4.5)) + L('<circle cx="36.5" cy="34" r="4.4" fill="' + B + '"/>'),
     pochodna: L(st('M8 46C18 9 46 9 56 46', T, 4.5)) + L(st('M11 18.5H53', M, 3.4)) + L('<circle cx="32" cy="18.5" r="4.4" fill="' + B + '"/>'),
     bryly: L('<path d="M13 22H39V48H13Z" fill="' + W + '"/>') + L('<path d="M13 22L24 11H50L39 22Z" fill="' + B + '"/>') + L('<path d="M39 22L50 11V37L39 48Z" fill="' + M + '"/>'),
     przekroje: L('<path d="M32 7L11 45L42 50Z" fill="' + B + '"/>') + L('<path d="M32 7L42 50L54 39Z" fill="' + M + '"/>') + L('<path d="M32 7L27 47.5L37 43Z" fill="' + W + '"/>'),

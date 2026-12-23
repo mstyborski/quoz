@@ -12,6 +12,8 @@ Uczeń loguje się kodem `XXX-XXX` od prowadzącego (link `matura/?k=KOD` wpisuj
 
 Baza obejmuje 26 arkuszy CKE z różnych sesji i lat oraz zadania bliźniacze (znak ◇): ten sam typ, punktacja i wymagania, inne dane. Typy: zamknięte, prawda/fałsz, krótka odpowiedź, do uzupełnienia i otwarte (rozwiązanie na kartce, samoocena według schematu punktowania CKE). Zadanie ma kody wymagań podstawy programowej z 2024 r., dwie podpowiedzi (kierunek, pierwszy krok), diagnozę każdej błędnej odpowiedzi w zadaniu zamkniętym, zapis skrócony rozwiązania i **opowieść**, czyli pełne rozwiązanie opowiedziane zdaniami, czasem z ruchomym rysunkiem. W opowieściach działa zakreślacz (zapis tylko w telefonie ucznia).
 
+**Zadania autorskie.** Zestawy zadań własnych Q Matury, których nie było na maturze. Są w osobnej karcie zakładki „Ćwicz”; w zestawie jest co najmniej jedno zadanie z każdego działu danego poziomu. Trafiają też do doboru zadań, działów, tematów i powtórek. Zestaw nie jest arkuszem maturalnym, dlatego nie ma go w próbie generalnej ani na ścieżce. Zadania wybrane z zestawu liczą się do prognozy z połową wagi, a ich łatwość jest szacowana z modelu.
+
 Przy zadaniu uczeń najpierw deklaruje **pewność** (zgaduję, raczej tak, na pewno), potem sprawdza odpowiedź, a na końcu zaznacza **samoocenę**: rozumiem, mam wątpliwość albo chcę omówić, z powodem i notatką. Zgłoszenia trafiają do agendy prowadzącego.
 
 ## Co widzi uczeń

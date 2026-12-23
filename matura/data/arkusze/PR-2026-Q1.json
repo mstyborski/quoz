@@ -1,0 +1,565 @@
+{
+ "arkusz": {
+  "id": "PR-2026-Q1",
+  "nazwa": "Zadania autorskie Q Matury PR, zestaw 1",
+  "poziom": "PR",
+  "pkt": 46,
+  "kolejnosc": 91,
+  "autorskie": 1
+ },
+ "tasks": [
+  {
+   "id": "PR-2026-Q1-1",
+   "zrodlo": "Q Matura – zadanie autorskie (PR, zestaw 1), zad. 1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.R",
+    "I.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-Q1",
+   "nr": "1",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Dla każdej liczby naturalnej $n\\ge2$ określamy iloczyn\n$$P_n=\\log_23\\cdot\\log_34\\cdot\\ldots\\cdot\\log_n(n+1).$$\n**Oblicz, dla ilu liczb naturalnych $n$ spełniających warunek $2\\le n\\le1000$ iloczyn $P_n$ jest liczbą całkowitą.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $8$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Stwierdzenie, że $P_n$ jest liczbą całkowitą dokładnie wtedy, gdy $n+1$ jest potęgą dwójki o wykładniku całkowitym."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Uproszczenie iloczynu: $P_n=\\log_2(n+1)$."
+    }
+   ],
+   "odpowiedz": "$8$",
+   "hint": [
+    "Zapisz każdy czynnik za pomocą logarytmów o podstawie $2$ i zobacz, co się skraca.",
+    "$P_n=\\log_2(n+1)$. Kiedy ten logarytm jest liczbą całkowitą?"
+   ],
+   "rozwiazanie": "$P_n=\\log_23\\cdot\\frac{\\log_24}{\\log_23}\\cdot\\ldots\\cdot\\frac{\\log_2(n+1)}{\\log_2n}=\\log_2(n+1)$. Jest to liczba całkowita, gdy $n+1=2^k$. Z $3\\le n+1\\le1001$ mamy $k\\in\\{2,3,\\ldots,9\\}$, czyli $8$ liczb.",
+   "latwosc_est": 0.46,
+   "opowiesc": "Mamy sprawdzić, dla ilu liczb $n$ długi iloczyn logarytmów jest liczbą całkowitą. Podstawa każdego logarytmu jest liczbą logarytmowaną w logarytmie poprzednim. To zachęca, by przejść do jednej podstawy, bo wtedy sąsiednie czynniki powinny się skrócić. Najpierw uprościmy więc iloczyn, a potem policzymy odpowiednie liczby.\n\n---\n\nZamieniamy podstawy wszystkich logarytmów na $2$. Dla każdego $k\\ge2$ mamy\n$$\\log_k(k+1)=\\frac{\\log_2(k+1)}{\\log_2k}.$$\nLicznik każdego ułamka skraca się z mianownikiem następnego, więc z całego iloczynu zostaje tylko ostatni licznik podzielony przez $\\log_22=1$:\n$$P_n=\\log_2(n+1).$$\n\n---\n\nLiczba $\\log_2(n+1)$ jest całkowita dokładnie wtedy, gdy $n+1=2^k$ dla pewnej liczby całkowitej $k$. Z warunku $2\\le n\\le1000$ wynika, że $3\\le n+1\\le1001$. W tym zakresie leżą potęgi\n$$4,\\ 8,\\ 16,\\ 32,\\ 64,\\ 128,\\ 256,\\ 512,$$\nczyli $2^k$ dla $k$ od $2$ do $9$. Następna potęga, $1024$, jest już za duża.\n\n---\n\nIloczyn $P_n$ jest liczbą całkowitą dla $8$ liczb $n$. Są to liczby o jeden mniejsze od wypisanych potęg: $3$, $7$, $15$ i tak dalej, aż do $511$."
+  },
+  {
+   "id": "PR-2026-Q1-2",
+   "zrodlo": "Q Matura – zadanie autorskie (PR, zestaw 1), zad. 2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "II.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-Q1",
+   "nr": "2",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Reszta z dzielenia wielomianu $W(x)$ przez dwumian $x-1$ jest równa $3$, a reszta z dzielenia tego wielomianu przez dwumian $x+2$ jest równa $-6$.\n\n**Wyznacz resztę z dzielenia wielomianu $W(x)$ przez wielomian $(x-1)(x+2)$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $R(x)=3x$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Układ równań $a+b=3$, $-2a+b=-6$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis $W(x)=(x-1)(x+2)\\cdot Q(x)+ax+b$ albo równości $W(1)=3$, $W(-2)=-6$."
+    }
+   ],
+   "odpowiedz": "$R(x)=3x$",
+   "hint": [
+    "Dzielimy przez wielomian stopnia $2$, więc reszta ma postać $ax+b$.",
+    "Podstaw $x=1$ oraz $x=-2$ do równości $W(x)=(x-1)(x+2)Q(x)+ax+b$."
+   ],
+   "rozwiazanie": "$W(1)=3$, $W(-2)=-6$. Z $W(x)=(x-1)(x+2)Q(x)+ax+b$: $a+b=3$, $-2a+b=-6$, stąd $a=3$, $b=0$. Reszta: $3x$.",
+   "latwosc_est": 0.42,
+   "opowiesc": "Mamy znaleźć resztę z dzielenia wielomianu, którego wzoru nie znamy. Wystarczą nam jednak dwie wskazówki. Twierdzenie o reszcie zamieni je na wartości wielomianu w punktach $1$ i $-2$, a te wartości wyznaczą szukaną resztę.\n\n---\n\nReszta z dzielenia wielomianu $W(x)$ przez dwumian $x-a$ jest równa $W(a)$. Informacje z zadania oznaczają zatem, że $W(1)=3$ oraz $W(-2)=-6$.\n\n---\n\nDzielimy przez wielomian $(x-1)(x+2)$, który ma stopień $2$, więc reszta ma stopień co najwyżej $1$. Zapiszmy ją jako $ax+b$. Wtedy\n$$W(x)=(x-1)(x+2)Q(x)+ax+b,$$\ngdzie $Q(x)$ jest pewnym wielomianem. Nie musimy go znać, bo dla $x=1$ i dla $x=-2$ pierwszy składnik znika.\n\n---\n\nPodstawiamy obie liczby i otrzymujemy układ równań\n$$\\begin{cases}a+b=3\\\\-2a+b=-6.\\end{cases}$$\nOdejmujemy drugie równanie od pierwszego: $3a=9$, więc $a=3$ i $b=0$.\n\nReszta z dzielenia wielomianu $W(x)$ przez $(x-1)(x+2)$ jest równa $3x$. Sprawdzamy: dla $x=1$ otrzymujemy $3$, a dla $x=-2$ otrzymujemy $-6$, zgodnie z treścią zadania."
+  },
+  {
+   "id": "PR-2026-Q1-3",
+   "zrodlo": "Q Matura – zadanie autorskie (PR, zestaw 1), zad. 3",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "III.R6",
+    "III.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-Q1",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż nierówność**\n$$\\frac{3}{x-1}\\ge x+1.$$\nZapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $x\\in(-\\infty,-2]\\cup(1,2]$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Postać iloczynowa, np. $(2-x)(2+x)(x-1)\\ge0$, z poprawnymi pierwiastkami $-2$, $1$, $2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $\\frac{4-x^2}{x-1}\\ge0$ albo rozważenie obu przypadków: $x>1$ i $x<1$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Założenie $x\\ne1$ i przeniesienie wszystkich wyrażeń na jedną stronę albo pomnożenie nierówności przez $(x-1)^2$."
+    }
+   ],
+   "odpowiedz": "$x\\in(-\\infty,-2]\\cup(1,2]$",
+   "hint": [
+    "Nie znamy znaku wyrażenia $x-1$, dlatego nie mnożymy przez nie obu stron. Przenieś wszystko na jedną stronę.",
+    "Po sprowadzeniu do wspólnego mianownika otrzymasz $\\frac{4-x^2}{x-1}\\ge0$."
+   ],
+   "rozwiazanie": "$x\\ne1$. $\\frac{3-(x+1)(x-1)}{x-1}\\ge0\\iff\\frac{4-x^2}{x-1}\\ge0\\iff(2-x)(2+x)(x-1)\\ge0$ i $x\\ne1$. Stąd $x\\in(-\\infty,-2]\\cup(1,2]$.",
+   "latwosc_est": 0.44,
+   "opowiesc": "Mamy rozwiązać nierówność z niewiadomą w mianowniku. Kusi, by pomnożyć obie strony przez $x-1$, ale nie wiemy, czy to wyrażenie jest dodatnie, czy ujemne, a od tego zależy zwrot nierówności. Bezpieczniejsza droga prowadzi przez przeniesienie wszystkiego na jedną stronę i zbadanie znaku ilorazu.\n\n---\n\nMianownik nie może być zerem, więc $x\\ne1$. Przenosimy $x+1$ na lewą stronę i sprowadzamy do wspólnego mianownika:\n$$\\frac{3-(x+1)(x-1)}{x-1}\\ge0.$$\nW liczniku mamy $3-(x^2-1)=4-x^2$, więc nierówność przyjmuje postać\n$$\\frac{4-x^2}{x-1}\\ge0.$$\n\n---\n\nIloraz ma ten sam znak co iloczyn licznika i mianownika. Dla $x\\ne1$ nierówność jest więc równoważna nierówności\n$$(2-x)(2+x)(x-1)\\ge0.$$\nWielomian po lewej stronie ma pierwiastki $-2$, $1$ i $2$, każdy jednokrotny, a współczynnik przy $x^3$ jest równy $-1$.\n\n---\n\nWykres wielomianu zaczyna się więc z lewej strony nad osią i przecina ją w każdym pierwiastku. Wartości są dodatnie dla $x<-2$, ujemne między $-2$ a $1$, dodatnie między $1$ a $2$ i ujemne dla $x>2$. Do zbioru rozwiązań dołączamy liczby $-2$ i $2$, dla których licznik jest zerem. Liczby $1$ nie dołączamy, bo nie należy do dziedziny.\n\nRozwiązaniem nierówności jest zbiór $(-\\infty,-2]\\cup(1,2]$. Mnożenie przez $x-1$ bez rozważenia znaku dałoby $x^2\\le4$, czyli przedział $[-2,2]$. Wystarczy sprawdzić $x=0$, by zobaczyć, że coś się nie zgadza: $-3$ nie jest większe od $1$."
+  },
+  {
+   "id": "PR-2026-Q1-4",
+   "zrodlo": "Q Matura – zadanie autorskie (PR, zestaw 1), zad. 4",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-Q1",
+   "nr": "4",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Wyznacz wszystkie wartości parametru $m$, dla których równanie**\n$$x^2-2mx+m+2=0$$\n**ma dwa różne rozwiązania rzeczywiste, z których każde jest większe od $1$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $m\\in(2,3)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Poprawne rozwiązanie dwóch warunków, w tym warunku $\\Delta>0$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Komplet warunków, np. $\\Delta>0$, $p>1$, $f(1)>0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Rozwiązanie warunku $\\Delta>0$: $m\\in(-\\infty,-1)\\cup(2,+\\infty)$."
+    }
+   ],
+   "uwagi": [
+    "Zastąpienie warunku „oba rozwiązania są większe od $1$” warunkami $x_1+x_2>2$ i $x_1x_2>1$ jest błędem: spełniają je na przykład liczby $\\frac12$ i $4$."
+   ],
+   "odpowiedz": "$m\\in(2,3)$",
+   "hint": [
+    "Narysuj parabolę o ramionach skierowanych w górę, której oba miejsca zerowe leżą na prawo od $1$. Gdzie jest jej wierzchołek i jaki znak ma $f(1)$?",
+    "Warunki: $\\Delta>0$, $p=m>1$ oraz $f(1)=3-m>0$."
+   ],
+   "rozwiazanie": "$f(x)=x^2-2mx+m+2$. $\\Delta>0\\iff m^2-m-2>0\\iff m<-1$ lub $m>2$; $p=m>1$; $f(1)=3-m>0\\iff m<3$. Część wspólna: $m\\in(2,3)$.",
+   "latwosc_est": 0.31,
+   "opowiesc": "Mamy znaleźć wartości parametru $m$, dla których oba rozwiązania równania są większe od $1$. Można by wyznaczyć rozwiązania i pracować z pierwiastkami, ale prościej spojrzeć na parabolę. Zapytamy, jak musi leżeć, żeby przecięła oś $Ox$ w dwóch punktach na prawo od jedynki.\n\n---\n\nNiech $f(x)=x^2-2mx+m+2$. Ramiona paraboli są skierowane w górę. Oba miejsca zerowe leżą na prawo od $1$ wtedy i tylko wtedy, gdy spełnione są trzy warunki. Parabola przecina oś w dwóch punktach, czyli $\\Delta>0$. Jej wierzchołek leży na prawo od $1$, czyli $p>1$. W samej jedynce wykres jest nad osią, czyli $f(1)>0$.\n\n---\n\nObliczamy wyróżnik: $\\Delta=4m^2-4(m+2)=4(m^2-m-2)$. Warunek $\\Delta>0$ oznacza, że\n$$(m+1)(m-2)>0,$$\nczyli $m<-1$ lub $m>2$.\n\nPierwsza współrzędna wierzchołka to $p=m$, więc drugi warunek ma postać $m>1$.\n\nWreszcie $f(1)=1-2m+m+2=3-m$, więc trzeci warunek daje $m<3$.\n\n---\n\nWszystkie trzy warunki muszą zachodzić jednocześnie. Warunek $m>1$ odrzuca liczby mniejsze od $-1$, więc zostaje $m>2$ i $m<3$.\n\nSzukane wartości parametru to $m\\in(2,3)$. Każdy warunek jest potrzebny. Bez warunku na wierzchołek przyjęlibyśmy na przykład $m=-2$, a wtedy równanie $x^2+4x=0$ ma rozwiązania $0$ i $-4$, oba mniejsze od $1$. Bez warunku $f(1)>0$ przyjęlibyśmy $m=4$, a wtedy jedno z rozwiązań równania $x^2-8x+6=0$ jest mniejsze od $1$."
+  },
+  {
+   "id": "PR-2026-Q1-5",
+   "zrodlo": "Q Matura – zadanie autorskie (PR, zestaw 1), zad. 5",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.13",
+    "V.12",
+    "II.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-Q1",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{x+1}{x-3}$ dla każdej liczby rzeczywistej $x\\ne3$.\n\n**Wyznacz wszystkie punkty wykresu funkcji $f$, których obie współrzędne są liczbami całkowitymi.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Wszystkie sześć punktów: $(-1,0)$, $(1,-1)$, $(2,-3)$, $(4,5)$, $(5,3)$, $(7,2)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Stwierdzenie, że $x-3$ musi być dzielnikiem liczby $4$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Przekształcenie wzoru do postaci $f(x)=1+\\frac4{x-3}$."
+    }
+   ],
+   "odpowiedz": "$(-1,0)$, $(1,-1)$, $(2,-3)$, $(4,5)$, $(5,3)$, $(7,2)$",
+   "hint": [
+    "Zapisz licznik jako $(x-3)+4$ i rozdziel ułamek.",
+    "$f(x)=1+\\frac4{x-3}$. Dla jakich całkowitych $x$ ułamek $\\frac4{x-3}$ jest liczbą całkowitą? Pamiętaj o dzielnikach ujemnych."
+   ],
+   "rozwiazanie": "$f(x)=\\frac{(x-3)+4}{x-3}=1+\\frac4{x-3}$, więc $x-3\\in\\{-4,-2,-1,1,2,4\\}$. Punkty: $(-1,0)$, $(1,-1)$, $(2,-3)$, $(4,5)$, $(5,3)$, $(7,2)$.",
+   "latwosc_est": 0.38,
+   "opowiesc": "Mamy znaleźć wszystkie punkty hiperboli o obu współrzędnych całkowitych. Liczb całkowitych jest nieskończenie wiele, więc podstawianie po kolei nie da pewności, że to już wszystkie. Zapiszemy wzór funkcji tak, by niewiadoma została tylko w mianowniku, a wtedy kandydatów będzie skończenie wielu.\n\n---\n\nW liczniku wydzielamy wyrażenie z mianownika: $x+1=(x-3)+4$. Stąd\n$$f(x)=\\frac{(x-3)+4}{x-3}=1+\\frac4{x-3}.$$\n\n---\n\nDla całkowitego $x$ wartość $f(x)$ jest całkowita dokładnie wtedy, gdy całkowity jest ułamek $\\frac4{x-3}$, czyli gdy $x-3$ jest dzielnikiem liczby $4$. Dzielniki mogą być także ujemne, więc\n$$x-3\\in\\{-4,-2,-1,1,2,4\\}.$$\n\n---\n\nDla kolejnych dzielników otrzymujemy $x$ równe $-1$, $1$, $2$, $4$, $5$, $7$, a po podstawieniu do wzoru wartości $0$, $-1$, $-3$, $5$, $3$, $2$.\n\nNa wykresie leży sześć takich punktów: $(-1,0)$, $(1,-1)$, $(2,-3)$, $(4,5)$, $(5,3)$ i $(7,2)$. Układają się w trzy pary symetryczne względem punktu $(3,1)$, w którym przecinają się asymptoty, na przykład $(4,5)$ i $(2,-3)$. Ta symetria pozwala szybko sprawdzić, czy niczego nie brakuje."
+  },
+  {
+   "id": "PR-2026-Q1-6",
+   "zrodlo": "Q Matura – zadanie autorskie (PR, zestaw 1), zad. 6",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "VI.R1",
+    "VI.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-Q1",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Dla każdej liczby naturalnej $n\\ge1$ określamy\n$$a_n=\\frac{1+3+5+\\ldots+(2n-1)}{2+5+8+\\ldots+(3n-1)}.$$\n**Oblicz granicę ciągu $(a_n)$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $\\frac23$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $a_n=\\frac{2n^2}{3n^2+n}$ albo równoważna."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Suma w liczniku $n^2$ albo suma w mianowniku $\\frac{n(3n+1)}2$."
+    }
+   ],
+   "odpowiedz": "$\\frac23$",
+   "hint": [
+    "W liczniku i w mianowniku stoją sumy ciągów arytmetycznych, każda ma $n$ składników.",
+    "Licznik jest równy $n^2$, a mianownik $\\frac{(2+3n-1)n}2$."
+   ],
+   "rozwiazanie": "$a_n=\\frac{n^2}{\\frac{(3n+1)n}2}=\\frac{2n}{3n+1}=\\frac{2}{3+\\frac1n}\\to\\frac23$.",
+   "latwosc_est": 0.48,
+   "opowiesc": "Mamy obliczyć granicę ilorazu dwóch sum. Liczba składników rośnie razem z $n$, więc nie możemy przejść do granicy w każdym składniku osobno. Najpierw zwiniemy obie sumy do krótkich wzorów, a potem obliczymy granicę zwykłego ilorazu.\n\n---\n\nW liczniku stoi suma $n$ początkowych wyrazów ciągu arytmetycznego o pierwszym wyrazie $1$ i ostatnim $2n-1$:\n$$\\frac{1+(2n-1)}2\\cdot n=n^2.$$\nW mianowniku także mamy $n$ składników, od $2$ do $3n-1$:\n$$\\frac{2+(3n-1)}2\\cdot n=\\frac{(3n+1)n}2.$$\n\n---\n\nZatem\n$$a_n=\\frac{2n^2}{n(3n+1)}=\\frac{2n}{3n+1}.$$\nDzielimy licznik i mianownik przez $n$:\n$$a_n=\\frac2{3+\\frac1n}.$$\nGdy $n$ rośnie nieograniczenie, $\\frac1n$ dąży do zera, więc mianownik dąży do $3$.\n\nGranica ciągu $(a_n)$ jest równa $\\frac23$. To także stosunek różnic obu ciągów arytmetycznych, czyli liczb $2$ i $3$. Przy bardzo długich sumach pierwsze wyrazy przestają mieć znaczenie i liczy się tylko to, jak szybko rosną składniki."
+  },
+  {
+   "id": "PR-2026-Q1-7",
+   "zrodlo": "Q Matura – zadanie autorskie (PR, zestaw 1), zad. 7",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R7",
+    "VII.R5",
+    "VII.R8"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-Q1",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "W trójkącie $ABC$ dane są $|BC|=4$ i $|AC|=6$. Kąt $ABC$ jest dwa razy większy od kąta $BAC$.\n\n**Oblicz długość boku $AB$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $5$, z uzasadnieniem odrzucenia liczby $4$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązania równania kwadratowego: $4$ oraz $5$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $\\cos\\alpha=\\frac34$, gdzie $\\alpha=|\\sphericalangle BAC|$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równość z twierdzenia sinusów: $\\frac4{\\sin\\alpha}=\\frac6{\\sin2\\alpha}$."
+    }
+   ],
+   "odpowiedz": "$|AB|=5$",
+   "hint": [
+    "Oznacz $|\\sphericalangle BAC|=\\alpha$ i zapisz twierdzenie sinusów. Przyda się wzór $\\sin2\\alpha=2\\sin\\alpha\\cos\\alpha$.",
+    "Gdy znasz $\\cos\\alpha$, zapisz twierdzenie cosinusów dla boku $BC$. Oba rozwiązania sprawdź z warunkiem o kątach."
+   ],
+   "rozwiazanie": "$\\frac4{\\sin\\alpha}=\\frac6{2\\sin\\alpha\\cos\\alpha}$, $\\cos\\alpha=\\frac34$. Dla $c=|AB|$: $16=36+c^2-9c$, $c^2-9c+20=0$, $c=4$ lub $c=5$. Gdy $c=4=|BC|$, kąty przy $A$ i $C$ są równe $\\alpha$, więc $4\\alpha=180^\\circ$ i $\\cos\\alpha=\\frac{\\sqrt2}2\\ne\\frac34$. Zatem $|AB|=5$.",
+   "latwosc_est": 0.31,
+   "opowiesc": "Mamy obliczyć długość boku $AB$ trójkąta, w którym znamy dwa boki, a o kątach wiemy tylko tyle, że jeden jest dwa razy większy od drugiego. Bok $AC$ leży naprzeciw kąta $ABC$, a bok $BC$ naprzeciw kąta $BAC$. Dwa boki i kąty naprzeciw nich łączy twierdzenie sinusów, więc od niego zaczniemy. Potem twierdzenie cosinusów da równanie z szukanym bokiem.\n\n---\n\nNiech $\\alpha=|\\sphericalangle BAC|$, a wtedy $|\\sphericalangle ABC|=2\\alpha$. Z twierdzenia sinusów\n$$\\frac4{\\sin\\alpha}=\\frac6{\\sin2\\alpha}.$$\nPodstawiamy $\\sin2\\alpha=2\\sin\\alpha\\cos\\alpha$. Sinus kąta trójkąta jest różny od zera, więc po skróceniu otrzymujemy $4=\\frac3{\\cos\\alpha}$, czyli\n$$\\cos\\alpha=\\frac34.$$\n\n---\n\nOznaczmy $c=|AB|$. Bok $BC$ leży naprzeciw kąta $\\alpha$, więc twierdzenie cosinusów daje\n$$4^2=6^2+c^2-2\\cdot6\\cdot c\\cdot\\frac34.$$\nPo uporządkowaniu mamy $c^2-9c+20=0$, czyli $(c-4)(c-5)=0$. Zatem $c=4$ lub $c=5$.\n\n---\n\nObie liczby spełniają równanie, ale to jeszcze nie znaczy, że obie spełniają warunki zadania. Sprawdźmy $c=4$. Wtedy $|AB|=|BC|=4$, więc trójkąt jest równoramienny i kąt przy wierzchołku $C$ też ma miarę $\\alpha$. Suma kątów to $\\alpha+2\\alpha+\\alpha=4\\alpha=180^\\circ$, czyli $\\alpha=45^\\circ$. Cosinus tego kąta jest równy $\\frac{\\sqrt2}2$, a miał być równy $\\frac34$. Ten przypadek odpada.\n\nDla $c=5$ obliczamy cosinus kąta przy wierzchołku $B$:\n$$\\frac{4^2+5^2-6^2}{2\\cdot4\\cdot5}=\\frac18.$$\nZgadza się to z wartością $\\cos2\\alpha=2\\cdot\\left(\\frac34\\right)^2-1=\\frac18$, więc kąt przy wierzchołku $B$ rzeczywiście ma miarę $2\\alpha$.\n\nBok $AB$ ma długość $5$. Trójkąt o bokach $4$, $5$, $6$ to najmniejszy trójkąt o bokach całkowitych, w którym jeden kąt jest dwa razy większy od drugiego."
+  },
+  {
+   "id": "PR-2026-Q1-8",
+   "zrodlo": "Q Matura – zadanie autorskie (PR, zestaw 1), zad. 8",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1",
+    "VIII.11"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-Q1",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "W trapez równoramienny o podstawach długości $a$ i $b$, gdzie $a>b$, wpisano okrąg.\n\n**Wykaż, że promień tego okręgu jest równy** $\\dfrac{\\sqrt{ab}}2$.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie wysokości trapezu: $h^2=ab$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Długość ramienia $\\frac{a+b}2$ z warunku opisania czworokąta na okręgu."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "W czworokącie opisanym na okręgu sumy długości przeciwległych boków są równe. Oblicz stąd długość ramienia.",
+    "Poprowadź wysokość z końca krótszej podstawy: odcina ona odcinek długości $\\frac{a-b}2$. Średnica okręgu jest równa wysokości trapezu."
+   ],
+   "rozwiazanie": "Ramię $c$ spełnia $2c=a+b$, więc $c=\\frac{a+b}2$. Z twierdzenia Pitagorasa $h^2=\\left(\\frac{a+b}2\\right)^2-\\left(\\frac{a-b}2\\right)^2=ab$. Okrąg jest styczny do obu podstaw, więc $2r=h=\\sqrt{ab}$, czyli $r=\\frac{\\sqrt{ab}}2$.",
+   "latwosc_est": 0.34,
+   "opowiesc": "Mamy wykazać wzór na promień okręgu wpisanego w trapez równoramienny. Okrąg jest styczny do obu podstaw, a podstawy są równoległe, więc jego średnica jest równa wysokości trapezu. Wystarczy zatem wyznaczyć wysokość. Zrobimy to za pomocą twierdzenia Pitagorasa, ale najpierw potrzebujemy długości ramienia.\n\n---\n\nW czworokącie opisanym na okręgu sumy długości przeciwległych boków są równe. Oznaczmy długość ramienia przez $c$. Ramiona są równe, więc $c+c=a+b$, a stąd\n$$c=\\frac{a+b}2.$$\n\n---\n\nZ końców krótszej podstawy prowadzimy wysokości na dłuższą podstawę. Trapez jest równoramienny, więc odcinają one po obu stronach odcinki tej samej długości, równej $\\frac{a-b}2$. Powstaje trójkąt prostokątny o przyprostokątnych $h$ i $\\frac{a-b}2$ oraz przeciwprostokątnej $\\frac{a+b}2$.\n\n---\n\nZ twierdzenia Pitagorasa\n$$h^2=\\left(\\frac{a+b}2\\right)^2-\\left(\\frac{a-b}2\\right)^2.$$\nPrawa strona to różnica kwadratów, więc rozkładamy ją na czynniki:\n$$\\begin{aligned}h^2&=\\left(\\frac{a+b}2-\\frac{a-b}2\\right)\\left(\\frac{a+b}2+\\frac{a-b}2\\right)\\\\&=b\\cdot a.\\end{aligned}$$\n\n---\n\nZatem $h=\\sqrt{ab}$, a promień jest połową wysokości:\n$$r=\\frac{\\sqrt{ab}}2,$$\nco należało wykazać.\n\nPrzy okazji zobaczyliśmy na jednym rysunku dwie średnie: ramię trapezu jest średnią arytmetyczną podstaw, a wysokość ich średnią geometryczną. Wysokość jest krótsza od ramienia, więc rysunek dowodzi także, że $\\sqrt{ab}<\\frac{a+b}2$ dla $a>b$."
+  },
+  {
+   "id": "PR-2026-Q1-9",
+   "zrodlo": "Q Matura – zadanie autorskie (PR, zestaw 1), zad. 9",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.R2",
+    "IX.3",
+    "IX.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-Q1",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dane są okręgi $\\mathcal O_1:\\ x^2+y^2=25$ oraz $\\mathcal O_2:\\ (x-4)^2+(y-2)^2=5$.\n\n**Oblicz współrzędne punktów wspólnych tych okręgów i wykaż, że odcinek łączący te punkty jest średnicą okręgu $\\mathcal O_2$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Punkty $(3,4)$ i $(5,0)$ oraz pełne uzasadnienie, że łączy je średnica okręgu $\\mathcal O_2$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Oba punkty wspólne: $(3,4)$ i $(5,0)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie z jedną niewiadomą, np. $x^2-8x+15=0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie prostej przechodzącej przez punkty wspólne: $2x+y=10$."
+    }
+   ],
+   "odpowiedz": "Punkty $(3,4)$ i $(5,0)$; dowód",
+   "hint": [
+    "Rozwiń drugie równanie i odejmij równania stronami. Zostanie równanie prostej.",
+    "Po podstawieniu $y=10-2x$ otrzymasz $x^2-8x+15=0$. Porównaj środek odcinka ze środkiem okręgu $\\mathcal O_2$."
+   ],
+   "rozwiazanie": "$x^2+y^2-8x-4y+15=0$ i $x^2+y^2=25$ dają $2x+y=10$. Stąd $x^2+(10-2x)^2=25\\iff x^2-8x+15=0$, czyli $x=3$, $y=4$ lub $x=5$, $y=0$. Środkiem odcinka jest $\\left(\\frac{3+5}2,\\frac{4+0}2\\right)=(4,2)$, czyli środek okręgu $\\mathcal O_2$, więc ta cięciwa jest średnicą.",
+   "latwosc_est": 0.34,
+   "opowiesc": "Mamy znaleźć punkty wspólne dwóch okręgów i sprawdzić, że łączy je średnica jednego z nich. Punkty wspólne spełniają oba równania jednocześnie. Oba równania zawierają $x^2+y^2$, więc gdy odejmiemy je stronami, kwadraty znikną i zostanie równanie prostej przechodzącej przez szukane punkty.\n\n---\n\nRozwijamy drugie równanie:\n$$x^2-8x+16+y^2-4y+4=5,$$\nczyli $x^2+y^2-8x-4y+15=0$. Z pierwszego równania wiemy, że $x^2+y^2=25$. Po podstawieniu mamy $40-8x-4y=0$, a stąd\n$$2x+y=10.$$\n\n---\n\nPodstawiamy $y=10-2x$ do równania pierwszego okręgu:\n$$x^2+(10-2x)^2=25.$$\nPo uporządkowaniu i podzieleniu przez $5$ otrzymujemy $x^2-8x+15=0$, czyli $(x-3)(x-5)=0$. Dla $x=3$ mamy $y=4$, a dla $x=5$ mamy $y=0$. Okręgi przecinają się w punktach $(3,4)$ i $(5,0)$.\n\n---\n\nŚrodek odcinka o tych końcach ma współrzędne\n$$\\left(\\frac{3+5}2,\\ \\frac{4+0}2\\right)=(4,2).$$\nJest to środek okręgu $\\mathcal O_2$. Oba końce odcinka leżą na tym okręgu, a sam odcinek przechodzi przez jego środek, więc jest średnicą okręgu $\\mathcal O_2$, co należało wykazać.\n\nDla sprawdzenia: długość odcinka to $\\sqrt{2^2+4^2}=2\\sqrt5$, czyli dwa promienie okręgu $\\mathcal O_2$."
+  },
+  {
+   "id": "PR-2026-Q1-10",
+   "zrodlo": "Q Matura – zadanie autorskie (PR, zestaw 1), zad. 10",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.R5",
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-Q1",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dany jest sześcian $ABCDEFGH$ o krawędzi długości $6$. Punkty $K$, $L$, $M$ są środkami krawędzi $AB$, $BC$ i $CG$ (zobacz rysunek). Sześcian przecięto płaszczyzną $KLM$.\n\n**Narysuj otrzymany przekrój, uzasadnij, że jest on sześciokątem foremnym, i oblicz jego pole.** Zapisz obliczenia.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 250\" width=\"270\" height=\"250\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"30\" y1=\"220\" x2=\"180\" y2=\"220\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"220\" x2=\"242\" y2=\"172\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"70\" x2=\"180\" y2=\"70\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"70\" x2=\"242\" y2=\"22\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"242\" y1=\"22\" x2=\"92\" y2=\"22\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"92\" y1=\"22\" x2=\"30\" y2=\"70\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"220\" x2=\"30\" y2=\"70\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"220\" x2=\"180\" y2=\"70\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"242\" y1=\"172\" x2=\"242\" y2=\"22\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"220\" x2=\"92\" y2=\"172\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"92\" y1=\"172\" x2=\"242\" y2=\"172\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"92\" y1=\"172\" x2=\"92\" y2=\"22\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><text x=\"20\" y=\"232\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"186\" y=\"236\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"255\" y=\"178\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"82\" y=\"168\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"19\" y=\"72\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">E</text><text x=\"170\" y=\"86\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">F</text><text x=\"254\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">G</text><text x=\"88\" y=\"15\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">H</text><circle cx=\"105\" cy=\"220\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"105\" y=\"237\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">K</text><circle cx=\"211\" cy=\"196\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"223\" y=\"206\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">L</text><circle cx=\"242\" cy=\"97\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"256\" y=\"102\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">M</text></svg>",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny rysunek, uzasadnienie i pole $27\\sqrt3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Uzasadnienie, że przekrój jest sześciokątem foremnym o boku $3\\sqrt2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równe boki przekroju długości $3\\sqrt2$, bez uzasadnienia równości kątów."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Poprawny przekrój: sześciokąt, którego wierzchołki są środkami krawędzi $AB$, $BC$, $CG$, $GH$, $HE$, $EA$."
+    }
+   ],
+   "odpowiedz": "$27\\sqrt3$",
+   "hint": [
+    "Płaszczyzna przecina przeciwległe ściany sześcianu wzdłuż odcinków równoległych. Zacznij od odcinków $KL$ i $LM$.",
+    "Wierzchołki przekroju są środkami sześciu krawędzi. Każdy bok jest połową przekątnej ściany."
+   ],
+   "rozwiazanie": "Przekrój ma wierzchołki w środkach krawędzi $AB$, $BC$, $CG$, $GH$, $HE$, $EA$. Każdy bok jest równy $\\frac12\\cdot6\\sqrt2=3\\sqrt2$, a każdy wierzchołek jest odległy od środka sześcianu o $3\\sqrt2$. Sześciokąt składa się więc z sześciu trójkątów równobocznych o boku $3\\sqrt2$, czyli jest foremny. $P=6\\cdot\\frac{(3\\sqrt2)^2\\sqrt3}4=27\\sqrt3$.",
+   "latwosc_est": 0.3,
+   "opowiesc": "Mamy narysować przekrój sześcianu płaszczyzną przechodzącą przez środki trzech krawędzi, uzasadnić jego kształt i obliczyć pole. Rysunek zbudujemy, korzystając z tego, że płaszczyzna przecina przeciwległe ściany wzdłuż odcinków równoległych. Potem sprawdzimy, że przekrój składa się z sześciu trójkątów równobocznych.\n\n---\n\nProsta $KL$ leży w płaszczyźnie dolnej podstawy i przecina przedłużenie krawędzi $DC$ w punkcie $X$. Trójkąty prostokątne $KBL$ i $XCL$ są przystające, bo $|BL|=|CL|$, a kąty przy $L$ są wierzchołkowe. Zatem $|CX|=|KB|=3$. Prosta $XM$ leży w płaszczyźnie ściany $CDHG$. Ponieważ $|CX|=|CM|=3$, tworzy ona z krawędzią $CD$ kąt $45^\\circ$, więc przecina krawędź $GH$ w jej środku.\n\nPozostałe wierzchołki znajdziemy dzięki równoległości ścian. W górnej podstawie prowadzimy przez środek krawędzi $GH$ odcinek równoległy do $KL$ i trafiamy w środek krawędzi $HE$. W ścianie $ADHE$ prowadzimy z tego punktu odcinek równoległy do $LM$ i trafiamy w środek krawędzi $EA$. Przekrój jest więc sześciokątem, którego wierzchołki są środkami krawędzi $AB$, $BC$, $CG$, $GH$, $HE$ i $EA$.\n\n---\n\nKażdy bok tego sześciokąta łączy środki dwóch sąsiednich krawędzi jednej ściany, więc jest połową przekątnej ściany:\n$$\\frac12\\cdot6\\sqrt2=3\\sqrt2.$$\n\nNiech $S$ będzie środkiem sześcianu. Odległość punktu $S$ od środka dowolnej krawędzi także jest równa połowie przekątnej ściany, czyli $3\\sqrt2$. Punkt $S$ leży w płaszczyźnie przekroju, bo jest środkiem odcinka łączącego środki krawędzi $AB$ i $GH$.\n\n---\n\nOdcinki łączące $S$ z wierzchołkami dzielą przekrój na sześć trójkątów, w których wszystkie boki mają długość $3\\sqrt2$. Są to trójkąty równoboczne, więc każdy kąt przekroju ma miarę $60^\\circ+60^\\circ=120^\\circ$. Wszystkie boki i wszystkie kąty przekroju są równe, zatem jest on sześciokątem foremnym.\n\n---\n\nPole przekroju to sześć pól trójkąta równobocznego o boku $3\\sqrt2$:\n$$P=6\\cdot\\frac{(3\\sqrt2)^2\\sqrt3}4=27\\sqrt3.$$\n\nPrzekrój jest sześciokątem foremnym o polu $27\\sqrt3$. W bryle złożonej z samych kwadratów kryje się więc sześciokąt foremny."
+  },
+  {
+   "id": "PR-2026-Q1-11",
+   "zrodlo": "Q Matura – zadanie autorskie (PR, zestaw 1), zad. 11",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XI.R1",
+    "XI.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-Q1",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Rozważamy liczby naturalne pięciocyfrowe, w których każda cyfra, począwszy od drugiej, jest większa od poprzedniej (na przykład $13\\,479$), oraz takie, w których każda cyfra, począwszy od drugiej, jest mniejsza od poprzedniej (na przykład $97\\,430$).\n\n**Oblicz, ile jest wszystkich takich liczb.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $378$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna liczba liczb jednego rodzaju: $\\binom95=126$ (cyfry rosnące) albo $\\binom{10}5=252$ (cyfry malejące)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Spostrzeżenie, że wybór pięciu różnych cyfr wyznacza dokładnie jedną liczbę o cyfrach rosnących albo malejących."
+    }
+   ],
+   "odpowiedz": "$378$",
+   "hint": [
+    "Wybierz pięć różnych cyfr. Na ile sposobów można je ustawić rosnąco?",
+    "Sprawdź, w którym z dwóch rodzajów liczb może wystąpić cyfra $0$."
+   ],
+   "rozwiazanie": "Rosnące: zero nie może wystąpić, więc wybieramy $5$ z $9$ cyfr: $\\binom95=126$. Malejące: zero może stać na końcu, więc wybieramy $5$ z $10$ cyfr: $\\binom{10}5=252$. Razem $378$.",
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy policzyć liczby pięciocyfrowe, których cyfry ułożone są rosnąco albo malejąco. Wygląda to na zadanie z wieloma warunkami, ale jedno spostrzeżenie bardzo je upraszcza: gdy cyfry są już wybrane, ich kolejność jest wyznaczona. Wystarczy więc policzyć wybory cyfr.\n\n---\n\nZacznijmy od liczb o cyfrach rosnących. Wszystkie cyfry są różne. Zero nie może się pojawić, bo jako najmniejsza cyfra musiałoby stanąć na początku. Wybieramy zatem pięć cyfr spośród dziewięciu, a każdy wybór można ustawić rosnąco na jeden sposób. Takich liczb jest\n$$\\binom95=126.$$\n\n---\n\nW liczbach o cyfrach malejących najmniejsza cyfra stoi na końcu, więc zero jest dozwolone. Wybieramy pięć cyfr spośród wszystkich dziesięciu i ustawiamy je malejąco, znów na jeden sposób. Takich liczb jest\n$$\\binom{10}5=252.$$\n\n---\n\nŻadna liczba nie należy do obu rodzajów jednocześnie, więc wyniki dodajemy: $126+252=378$.\n\nWszystkich takich liczb jest $378$. Różnica między oboma wynikami to liczby malejące zakończone zerem. Jest ich $\\binom94=126$, czyli tyle, ile wyborów czterech pozostałych cyfr, i rzeczywiście $252-126=126$."
+  },
+  {
+   "id": "PR-2026-Q1-12",
+   "zrodlo": "Q Matura – zadanie autorskie (PR, zestaw 1), zad. 12",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-Q1",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Ada i Bruno grają w tenisa stołowego. Mecz wygrywa osoba, która pierwsza wygra trzy sety. Ada wygrywa każdy set z prawdopodobieństwem $\\frac23$, niezależnie od wyników pozostałych setów. Seta nie można zremisować.\n\n**Oblicz prawdopodobieństwo zdarzenia polegającego na tym, że Ada wygra mecz.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $\\frac{64}{81}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Poprawne prawdopodobieństwa wygranej w trzech, czterech i pięciu setach: $\\frac8{27}$, $\\frac8{27}$, $\\frac{16}{81}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne prawdopodobieństwo wygranej w czterech albo w pięciu setach."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Podział na przypadki według liczby setów albo prawdopodobieństwo wygranej w trzech setach: $\\frac8{27}$."
+    }
+   ],
+   "odpowiedz": "$\\frac{64}{81}$",
+   "hint": [
+    "Mecz może trwać trzy, cztery albo pięć setów. Kto wygrywa ostatni set, jeśli mecz wygrywa Ada?",
+    "Gdy mecz kończy się w czwartym secie, Ada wygrywa dokładnie dwa z trzech pierwszych setów, a potem czwarty."
+   ],
+   "rozwiazanie": "$\\left(\\frac23\\right)^3+\\binom32\\left(\\frac23\\right)^2\\frac13\\cdot\\frac23+\\binom42\\left(\\frac23\\right)^2\\left(\\frac13\\right)^2\\cdot\\frac23=\\frac8{27}+\\frac8{27}+\\frac{16}{81}=\\frac{64}{81}$.",
+   "latwosc_est": 0.4,
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo wygrania meczu do trzech wygranych setów. Mecz może trwać trzy, cztery albo pięć setów, dlatego rozważymy te przypadki osobno i dodamy ich prawdopodobieństwa. Pomoże nam jedno spostrzeżenie: jeśli mecz wygrywa Ada, to ona wygrywa ostatni set.\n\n---\n\nMecz kończy się po trzech setach, gdy Ada wygrywa wszystkie trzy. Prawdopodobieństwo jest równe\n$$\\left(\\frac23\\right)^3=\\frac8{27}.$$\n\n---\n\nMecz kończy się po czterech setach, gdy Ada wygrywa dokładnie dwa z trzech pierwszych setów, a potem czwarty. Pierwszą część opisuje schemat Bernoullego:\n$$\\binom32\\left(\\frac23\\right)^2\\cdot\\frac13=\\frac49.$$\nMnożymy to przez prawdopodobieństwo wygrania czwartego seta i otrzymujemy $\\frac49\\cdot\\frac23=\\frac8{27}$.\n\n---\n\nMecz kończy się po pięciu setach, gdy po czterech jest remis $2:2$, a piąty set wygrywa Ada:\n$$\\binom42\\left(\\frac23\\right)^2\\left(\\frac13\\right)^2\\cdot\\frac23=\\frac{24}{81}\\cdot\\frac23=\\frac{16}{81}.$$\n\n---\n\nPrzypadki się wykluczają, więc dodajemy:\n$$\\frac8{27}+\\frac8{27}+\\frac{16}{81}=\\frac{24+24+16}{81}=\\frac{64}{81}.$$\n\nAda wygra mecz z prawdopodobieństwem $\\frac{64}{81}$, czyli około $0{,}79$. To więcej niż $\\frac23$, z którym wygrywa pojedynczy set. Im dłuższa rywalizacja, tym częściej zwycięża lepszy zawodnik, bo pojedyncze niepowodzenie ma mniejsze znaczenie."
+  },
+  {
+   "id": "PR-2026-Q1-13",
+   "zrodlo": "Q Matura – zadanie autorskie (PR, zestaw 1), zad. 13",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R2",
+    "XIII.R4",
+    "XIII.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-Q1",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Funkcja $f$ jest określona wzorem $f(x)=x^3+x-3$ dla każdej liczby rzeczywistej $x$.\n\n**Wykaż, że funkcja $f$ ma dokładnie jedno miejsce zerowe $x_0$. Wyznacz dwie liczby różniące się o $0{,}1$, zapisane z jedną cyfrą po przecinku, między którymi leży $x_0$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Pełne rozumowanie oraz wynik $1{,}2<x_0<1{,}3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Pełny dowód, że miejsce zerowe jest dokładnie jedno."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Uzasadnienie istnienia miejsca zerowego: ciągłość funkcji i wartości różnych znaków, np. $f(1)<0<f(2)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Uzasadnienie, że $f$ jest rosnąca, np. $f'(x)=3x^2+1>0$, albo wskazanie dwóch argumentów, dla których $f$ ma wartości różnych znaków."
+    }
+   ],
+   "odpowiedz": "$1{,}2<x_0<1{,}3$; dowód",
+   "hint": [
+    "Są tu dwie sprawy: istnienie miejsca zerowego (własność Darboux) i jego jedyność (monotoniczność).",
+    "Oblicz $f(1)$ i $f(2)$, a potem sprawdzaj znaki wartości w punktach pośrednich, np. $f(1{,}2)$ i $f(1{,}3)$."
+   ],
+   "rozwiazanie": "$f'(x)=3x^2+1>0$, więc $f$ jest rosnąca i ma najwyżej jedno miejsce zerowe. $f$ jest ciągła, $f(1{,}2)=-0{,}072<0$ i $f(1{,}3)=0{,}497>0$, więc z własności Darboux istnieje $x_0\\in(1{,}2;\\,1{,}3)$, dla którego $f(x_0)=0$.",
+   "latwosc_est": 0.42,
+   "opowiesc": "Mamy wykazać, że funkcja ma dokładnie jedno miejsce zerowe, i ustalić je z dokładnością do jednej dziesiątej. Dowód składa się z dwóch części. Najpierw pokażemy, że miejsce zerowe jest najwyżej jedno, a potem, że istnieje. Dokładnego wzoru na $x_0$ nie potrzebujemy.\n\n---\n\nPochodna funkcji $f$ to\n$$f'(x)=3x^2+1.$$\nJest ona dodatnia dla każdego $x$, więc funkcja $f$ jest rosnąca w całym zbiorze liczb rzeczywistych. Funkcja rosnąca każdą wartość przyjmuje najwyżej raz, więc wartość $0$ także.\n\n---\n\nFunkcja $f$ jest wielomianem, więc jest ciągła. Mamy $f(1)=1+1-3=-1<0$ oraz $f(2)=8+2-3=7>0$. Wykres przechodzi spod osi $Ox$ nad oś, a wykres funkcji ciągłej nie może tej osi przeskoczyć. Tę obserwację zapisuje własność Darboux [czyt. darbu]: funkcja ciągła, która na końcach przedziału ma wartości różnych znaków, ma w nim miejsce zerowe. Istnieje więc $x_0\\in(1,2)$ takie, że $f(x_0)=0$. Razem z poprzednim krokiem oznacza to, że miejsce zerowe jest dokładnie jedno.\n\n---\n\nTeraz zawężamy przedział. Wartość $f(1)=-1$ jest bliższa zeru niż $f(2)=7$, więc szukamy bliżej jedynki. Obliczamy\n$$\\begin{aligned}f(1{,}2)&=1{,}728+1{,}2-3=-0{,}072,\\\\f(1{,}3)&=2{,}197+1{,}3-3=0{,}497.\\end{aligned}$$\nWartości mają różne znaki, więc z własności Darboux miejsce zerowe leży między tymi argumentami.\n\nFunkcja $f$ ma dokładnie jedno miejsce zerowe i spełnia ono warunek $1{,}2<x_0<1{,}3$. W ten sam sposób można znaleźć dowolnie wiele cyfr po przecinku. Kalkulator, który rozwiązuje równania, postępuje podobnie, tylko bez narzekania na rachunki."
+  }
+ ]
+}

@@ -185,7 +185,7 @@ details{margin-top:8px} details.przypis{margin:10px 0;padding:8px 12px;border-le
 [data-theme=misa] .tile{border-radius:18px}
 [data-theme=misa] body:not(.font-a) :is(h1,h2){font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:700;letter-spacing:.005em}
 .qm-start{margin-top:8px;background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(243,215,154,.7);border-radius:999px;padding:8px 14px;font:inherit;font-size:.95em;min-height:44px;cursor:pointer}
-.atl{--ppb:#e4f3ea;--ppl:#c5e3d1;--ppt:#24593f;--prb:#ede7f8;--prl:#d6cbef;--prt:#46377a;position:relative;padding-left:16px}
+.atl,.autl{--ppb:#e4f3ea;--ppl:#c5e3d1;--ppt:#24593f;--prb:#ede7f8;--prl:#d6cbef;--prt:#46377a;position:relative;padding-left:16px}
 .atl:before{content:"";position:absolute;left:4px;top:10px;bottom:14px;width:2px;background:var(--line);border-radius:1px}
 .atl .ay{position:relative;font-weight:800;font-size:1.05em;margin:14px 0 6px;color:var(--ink)}.atl .ay:first-child{margin-top:2px}
 .atl .ay:before{content:"";position:absolute;left:-16px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--acc)}
@@ -197,7 +197,7 @@ details{margin-top:8px} details.przypis{margin:10px 0;padding:8px 12px;border-le
 .atl .ak.pr{border-color:var(--prl);background:var(--prb);color:var(--prt)}
 .atl .ak small{display:block;font-weight:400;font-size:.8em;opacity:.85;margin-top:2px}
 .atl .ak:hover{box-shadow:0 3px 10px rgba(0,0,0,.08)}.atl .ak:active{transform:scale(.97)}.atl .ak:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-[data-theme=misa] .atl{--ppb:#e6f0ea;--ppl:#c7ddd2;--ppt:#245f5b;--prb:#f7e7df;--prl:#ebcdbf;--prt:#7e3730}
+[data-theme=misa] .atl,[data-theme=misa] .autl{--ppb:#e6f0ea;--ppl:#c7ddd2;--ppt:#245f5b;--prb:#f7e7df;--prl:#ebcdbf;--prt:#7e3730}
 [data-theme=misa] .atl .ak{border-radius:18px}[data-theme=misa] .atl .ay{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
 @media (max-width:360px){.atl .as{grid-template-columns:74px minmax(0,1fr)}.atl .ak{padding:8px 9px;font-size:.88em}}
 .tln{position:relative;margin:8px 0 0;padding-left:26px}.tln:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
@@ -205,6 +205,9 @@ details{margin-top:8px} details.przypis{margin:10px 0;padding:8px 12px;border-le
 .tln .ev.now:before{background:var(--acc)}.tln .ev.done:before{background:var(--ok);border-color:var(--ok)}.tln .ev.big:before{width:16px;height:16px;left:-24px;top:3px;background:var(--warn);border-color:var(--warn)}.tln .ev.alert:before{border-color:var(--no)}.tln .ev.quiet:before{border-color:var(--line)}
 .amode{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}.amode p{margin:4px 0 10px}.amode.w{background:var(--bg)}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin:10px 0}
+/* zadania autorskie: kafelki zestawów i lista zadań z nazwami działów */
+.autl{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.autl .ak{min-height:56px;min-width:0;padding:8px 10px;border-radius:14px;border:1.5px solid var(--ppl);background:var(--ppb);color:var(--ppt);font:inherit;font-weight:600;font-size:.9em;line-height:1.2;text-align:left;cursor:pointer}.autl .ak.pr{border-color:var(--prl);background:var(--prb);color:var(--prt)}.autl .ak small{display:block;font-weight:400;font-size:.85em;margin-top:3px}.autl .ak:only-child{grid-column:1/-1}.autl .ak:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.agrid.au{grid-template-columns:1fr}.agrid.au .az{display:flex;align-items:center;gap:10px;padding:7px 34px 7px 12px;min-height:44px;text-align:left}.agrid.au .az b{flex:0 0 1.6em}.agrid.au .az span{flex:1;min-width:0}
 .az{position:relative;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;padding:7px 2px;min-height:50px;cursor:pointer;line-height:1.15}.az b{display:block;font-size:1.1em}.az small{color:var(--mut);font-size:.72em}.az i{position:absolute;top:1px;right:3px;font-style:normal;font-size:.72em}
 .az.dn{border-color:var(--ok)}.az.on{background:var(--acc);border-color:var(--acc);color:#fff}.az.on small{color:inherit;opacity:.9}
 .goal{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.25)}.goal .lnk{color:inherit}.goal .btn.sec{background:rgba(255,255,255,.92);color:var(--hero,#1f5f6b);border-color:transparent}
@@ -257,7 +260,7 @@ main:has(>.rap){max-width:1240px} .rap>.card,.rcol>.card{margin:8px 0;padding:12
 [data-theme=alhambra] .hero>*{position:relative;z-index:1}
 [data-theme=alhambra] .btn{border-radius:999px} [data-theme=alhambra] .tile{border-radius:18px}
 [data-theme=alhambra] body:not(.font-a) :is(h1,h2){font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:700;letter-spacing:.005em}
-[data-theme=alhambra] .atl{--ppb:#e2eee9;--ppl:#c3dad2;--ppt:#245652;--prb:#f6e7dd;--prl:#ebcdb9;--prt:#8a4528}
+[data-theme=alhambra] .atl,[data-theme=alhambra] .autl{--ppb:#e2eee9;--ppl:#c3dad2;--ppt:#245652;--prb:#f6e7dd;--prl:#ebcdb9;--prt:#8a4528}
 [data-theme=alhambra] .atl .ak{border-radius:18px}[data-theme=alhambra] .atl .ay{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
 /* skórki „Stokrotki” i „Maki”: papier, kreska kredki, wycinanki; nagłówki pisane ręcznie (wyłącza je „Czytelna czcionka”) */
 [data-theme=stokrotki],[data-theme=maki]{--bg:#f4efe4;--card:#fffdf8;--ink:#24304a;--mut:#5f6472;--line:#e3dac8;--acc:#24468f;--acc2:#fbf3d8;--fig:#24468f;--hero:#24468f;--ok:#5b8f2e;--okb:#eef4e2;--no:#c2452d;--nob:#fbe9e3;--warn:#b7791f;--lv1:#f1c232;--lv2:#5b8f2e;--lv3:#3d72c9;--lv4:#e07a3f;--rtrack:#e7dfcd;--rfg:#f1c232;--hand:#24468f}
@@ -426,7 +429,7 @@ h3.pcat{font-size:1em;margin:0 0 10px}
 /* skany z arkuszy CKE: odwrócone jasności, żeby nie świeciły bielą */
 :is([data-theme=nokturn],[data-theme=morska]) .crop{filter:invert(.9) hue-rotate(180deg) brightness(.95)}
 :is([data-theme=nokturn],[data-theme=morska]) .cell.m2{background:#3a321b;color:#f1dca0}
-:is([data-theme=nokturn],[data-theme=morska]) .atl{--ppb:#1c3530;--ppl:#2f5a50;--ppt:#bfe7da;--prb:#2a2440;--prl:#4a4070;--prt:#ddd4f6}
+:is([data-theme=nokturn],[data-theme=morska]) .atl,:is([data-theme=nokturn],[data-theme=morska]) .autl{--ppb:#1c3530;--ppl:#2f5a50;--ppt:#bfe7da;--prb:#2a2440;--prl:#4a4070;--prt:#ddd4f6}
 :is([data-theme=nokturn],[data-theme=morska]) .atl .ay{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
 /* zakreślacz: mniej nasycone kolory, żeby jasny tekst pozostał czytelny */
 :is([data-theme=nokturn],[data-theme=morska]) mark.qhl.c1{background:rgba(255,212,0,.26)}:is([data-theme=nokturn],[data-theme=morska]) mark.qhl.c2{background:rgba(70,200,110,.26)}:is([data-theme=nokturn],[data-theme=morska]) mark.qhl.c3{background:rgba(255,100,170,.26)}
@@ -468,7 +471,7 @@ var SCRIPT_URL="https://script.google.com/macros/s/AKfycbyFzNfZ644DbjbxnXLrgidUf
 // i wysyłają się same po zakończeniu prac. Uczeń z zapisanymi danymi pracuje dalej jak bez internetu.
 var SERWIS=(window.QUOZ_SERWIS&&QUOZ_SERWIS.matura)||'';
 if(SERWIS)document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.id='serwis';b.setAttribute('role','status');b.textContent='🛠 '+SERWIS;b.style.cssText='position:sticky;top:0;z-index:50;background:#fff4d6;color:#4a3b00;border-bottom:1px solid #e8d48a;padding:10px 14px;text-align:center;font-size:.95em;line-height:1.4';document.body.prepend(b)});
-let RADY=[],CIEK=[],WZ=null,PD=null,WZT='cke',TOPICS=[],ALOGIN=ls('login'),ME=null;
+let ZEST=[],RADY=[],CIEK=[],WZ=null,PD=null,WZT='cke',TOPICS=[],ALOGIN=ls('login'),ME=null;
 let TASKS=[],KB={},WYM={},HINTS={},QUOTES=[],METHODS=[],byId={},ARKS=[],FACTS=[],OMAT={},IDX={kol:[],wiersze:[]},DRIVE='';
 const GEN={"I":"Sprawność rachunkowa","II":"Informacje","III":"Reprezentacje","IV":"Rozumowanie"};
 const DZ={"I":"Liczby rzeczywiste","II":"Wyrażenia algebraiczne","III":"Równania i nierówności","IV":"Układy równań","V":"Funkcje","VI":"Ciągi","VII":"Trygonometria","VIII":"Planimetria","IX":"Geometria analityczna","X":"Stereometria","XI":"Kombinatoryka","XII":"Statystyka i prawdopodobieństwo","XIII":"Optymalizacja"};
@@ -514,9 +517,11 @@ function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'
 function nextLessonDefault(){const d=new Date();d.setDate(d.getDate()+((7+4-d.getDay())%7||7));return ymd(d)}
 // ---------- modele ----------
 const MS={'P':'arkusz przykładowy','01':'styczeń','03':'marzec','05':'maj','06':'czerwiec','08':'sierpień','09':'wrzesień','12':'grudzień'};
-function arkN(id){const a=id.split('-'),f=(a[2].match(/[SX]$/)||[''])[0],m=a[2].replace(/[SX]$/,'');return (MS[m]||m)+' '+a[1]+(f==='S'?' (f. 2015)':f==='X'?' (arkusz II)':'')}
+// zestaw autorski (id PP-2026-Q1, PR-2026-Q1…): zadania własne Q Matury, poza osią arkuszy, próbą generalną, ścieżką i zadaniami referencyjnymi prognozy
+const AUTA=id=>/-Q\d+$/.test(id||'');
+function arkN(id){if(AUTA(id))return 'zestaw autorski '+id.split('-Q')[1];const a=id.split('-'),f=(a[2].match(/[SX]$/)||[''])[0],m=a[2].replace(/[SX]$/,'');return (MS[m]||m)+' '+a[1]+(f==='S'?' (f. 2015)':f==='X'?' (arkusz II)':'')}
 function lbl(t,cap){return (cap?'Zad. ':'zad. ')+t.nr+(t.blizniak_od?' ◇':'')+(t.arkusz?' · '+arkN(t.arkusz):'')}
-const CKE=t=>!t.blizniak_od;
+const CKE=t=>!t.blizniak_od&&!AUTA(t.arkusz);
 // poziom: uczeń PP widzi zadania PP (zadania PR tylko jako „wyzwanie”), uczeń PR – oba poziomy
 const LVL=()=>(S&&S.level)||'PP',MYT=()=>TASKS.filter(t=>t.poziom!=='PR'||LVL()==='PR');
 // uczeń PR: prognozę oglądamy dla jednego z dwóch poziomów (FVL), a ćwiczenia może zawęzić do jednego poziomu (CWL, MYC)
@@ -650,7 +655,7 @@ function revStart(n){const R=reviews().slice(0,n||5),ex=new Set(),rv={},rvi={},l
 // opis powtórki nad zadaniem
 function revNote(t){const x=SES&&SES.rvi&&SES.rvi[t.id];if(!x)return '';const ago=x.ago===0?'dziś':x.ago===1?'wczoraj':x.ago+' dni temu',same=t.id===x.t.id;
  const why=x.m?'Wracamy do umiejętności, którą masz już opanowaną, żeby pozostała pewna aż do matury.':(same?'W tym zadaniu':'W podobnym zadaniu')+(x.quiz?' w quizie ':' ')+ago+' pojawił się błąd.';
- const how=same?(x.m?'':'Wraca to samo zadanie, bo innej wersji nie ma jeszcze w bazie.'):FAM(t)!==x.F?'To zadanie z innego arkusza, które sprawdza tę samą umiejętność.':t.blizniak_od?'To zadanie bliźniacze: ten sam pomysł, inne liczby.':'To oryginalne zadanie z matury: ten sam pomysł, inne liczby.';
+ const how=same?(x.m?'':'Wraca to samo zadanie, bo innej wersji nie ma jeszcze w bazie.'):FAM(t)!==x.F?(AUTA(t.arkusz)?'To zadanie autorskie Q Matury,':'To zadanie z innego arkusza,')+' które sprawdza tę samą umiejętność.':t.blizniak_od?'To zadanie bliźniacze: ten sam pomysł, inne liczby.':'To oryginalne zadanie z matury: ten sam pomysł, inne liczby.';
  return `<div class="rvn mut" style="font-size:.88em;margin-top:4px">🔁 ${x.m?'<b>Powtórka podtrzymująca.</b> ':''}${why} ${how}</div>`}
 // przykłady z wygaszaniem kroków (podręcznik 7.1; Renkl i Atkinson 2003). Kreski --- dzielą opowieść na fragmenty: pierwszy (wstęp z planem)
 // jest zawsze widoczny, kolejne to kroki. Krótki fragment końcowy bez wzoru wyświetlanego (odpowiedź, uwaga na koniec) należy do poprzedniego kroku.
@@ -948,7 +953,7 @@ function bindGoal(root){(root||document).querySelectorAll('[data-goal]').forEach
 const TRW={a:1,w:.5,r:.25,g:.25},MGEN=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
 function rdList(){try{return JSON.parse(ls('rd_'+CODE)||'[]')}catch(e){return []}}
 function rdAdd(id){const L=rdList();if(!L.includes(id)){L.push(id);ls('rd_'+CODE,JSON.stringify(L.slice(-300)))}}
-function arkTasks(id){return TASKS.filter(t=>CKE(t)&&t.arkusz===id)}
+function arkTasks(id){return TASKS.filter(t=>!t.blizniak_od&&t.arkusz===id)}
 function arkLvl(id){return id.startsWith('PR')?'rozszerzony':'podstawowy'}
 // arkusz dzielimy na kolejne części po ok. 45 minut pracy (czas zadania szacowany jak w sygnałach: norm_t)
 function arkParts(id){const L=arkTasks(id),tot=L.reduce((s,t)=>s+norm_t(t),0),k=Math.max(1,Math.round(tot/2700)),P=[[]];let acc=0;
@@ -1053,16 +1058,16 @@ function pathAfter(i){const I=pathItems(),it=I[i];if(!it)return '';const Z=pathS
  if(!it.done)return `<div class="card"><b>Ścieżka:</b> w tej części ${pl(it.ids.length-it.n,'zostało','zostały','zostało')} ${it.ids.length-it.n} ${pl(it.ids.length-it.n,'zadanie','zadania','zadań')}. Wrócisz do ${it.ids.length-it.n===1?'niego':'nich'}, kiedy zechcesz – plan na Ciebie poczeka.</div>`;
  return `<div class="card warm-c"><b>${itemName(it)[0].toUpperCase()+itemName(it).slice(1)} za Tobą.</b> ${!Z.U.length?'To była ostatnia część ścieżki. Gratuluję wytrwałości!':Z.weekDone?'Plan na ten tydzień jest zrobiony. Teraz możesz ćwiczyć to, na co masz ochotę.':Z.todo.length?`Na dziś ${pl(Z.todo.length,'została jeszcze','zostały jeszcze','zostało jeszcze')} ${Z.todo.length} ${pl(Z.todo.length,'część','części','części')}, ale nie musisz robić wszystkiego naraz.`:Z.next?`Następna część według planu: ${dTxt(Z.next.date)}.`:''}</div>`}
 // arkusz: próba generalna albo wybór zadań
-function arkSheet(id){const L=arkTasks(id),done=L.filter(t=>(S.attempts[t.id]||[]).length).length,ops=L.filter(t=>t.op);let sel=new Set(),onlyOp=false;
+function arkSheet(id){const aut=AUTA(id),L=arkTasks(id),done=L.filter(t=>(S.attempts[t.id]||[]).length).length,ops=L.filter(t=>t.op);let sel=new Set(),onlyOp=false;
  const d=document.createElement('div');d.className='sheet';document.body.appendChild(d);const close=()=>d.remove();d.onclick=e=>{if(e.target===d)close()};
- const draw=()=>{d.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="ash"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><h2 id="ash" style="margin:0">Arkusz ${arkN(id)}<small class="mut" style="display:block;font-weight:400;font-size:.62em;margin-top:2px">poziom ${arkLvl(id)} · ${L.length} ${pl(L.length,'zadanie','zadania','zadań')}${done?` · rozwiązane wcześniej: ${done}`:''}</small></h2><button class="btn sec" id="asx">Zamknij</button></div>
- <div class="amode"><b>Próba generalna</b><p>Wszystkie zadania po kolei, z odliczaniem 180 minut, tak jak na maturze. Zadanie, które stawia opór, możesz odłożyć na koniec. Wynik ma <b>pełną wagę</b> w prognozie.</p><button class="btn" id="arkAll">Zacznij próbę generalną</button></div>
+ const draw=()=>{d.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="ash"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><h2 id="ash" style="margin:0">${aut?arkN(id).replace(/^z/,'Z'):'Arkusz '+arkN(id)}<small class="mut" style="display:block;font-weight:400;font-size:.62em;margin-top:2px">poziom ${arkLvl(id)} · ${L.length} ${pl(L.length,'zadanie','zadania','zadań')}${done?` · rozwiązane wcześniej: ${done}`:''}</small></h2><button class="btn sec" id="asx">Zamknij</button></div>
+ ${aut?`<div class="amode"><b>Cały zestaw</b><p>Zadania po kolei, bez limitu czasu. W każdej chwili możesz przerwać i wrócić później.</p><button class="btn" id="arkAll">Rozwiąż po kolei</button></div>`:`<div class="amode"><b>Próba generalna</b><p>Wszystkie zadania po kolei, z odliczaniem 180 minut, tak jak na maturze. Zadanie, które stawia opór, możesz odłożyć na koniec. Wynik ma <b>pełną wagę</b> w prognozie.</p><button class="btn" id="arkAll">Zacznij próbę generalną</button></div>`}
  <div class="amode w"><b>Wybierz zadania</b><p>Dobre na trening. Zadania wybrane samodzielnie liczą się jednak do prognozy <b>z połową wagi</b>: zwykle sięgamy po to, co już znamy, więc taki wynik mniej mówi o tym, jak poszłoby na maturze.</p>
- ${ops.length?`<button class="chip${onlyOp?' on':''}" id="aop">📖 tylko z opowieścią (${ops.length})</button>`:''}
- <div class="agrid">${L.filter(t=>!onlyOp||t.op).map(t=>{const a=lastScore(t.id);return `<button class="az${sel.has(t.id)?' on':''}${a?' dn':''}" data-id="${t.id}" aria-pressed="${sel.has(t.id)}" aria-label="Zadanie ${t.nr}${t.op?', z opowieścią':''}${a?', rozwiązane':''}"><b>${t.nr}</b><small>${t.pkt} pkt${a?` · ${a.p}/${t.pkt}`:''}</small>${t.op?'<i aria-hidden="true">📖</i>':''}</button>`}).join('')}</div>
+ ${ops.length&&!aut?`<button class="chip${onlyOp?' on':''}" id="aop">📖 tylko z opowieścią (${ops.length})</button>`:''}
+ <div class="agrid${aut?' au':''}">${L.filter(t=>!onlyOp||t.op).map(t=>{const a=lastScore(t.id);return `<button class="az${sel.has(t.id)?' on':''}${a?' dn':''}" data-id="${t.id}" aria-pressed="${sel.has(t.id)}" aria-label="Zadanie ${t.nr}${t.op?', z opowieścią':''}${a?', rozwiązane':''}"><b>${t.nr}</b>${aut?`<span>${DZ[dzOf(t.wym_szczegolowe[0])[0]]||''}</span>`:''}<small>${t.pkt} pkt${a?` · ${a.p}/${t.pkt}`:''}</small>${t.op?'<i aria-hidden="true">📖</i>':''}</button>`}).join('')}</div>
  <button class="btn" id="arkSel" ${sel.size?'':'disabled'}>Rozwiąż ${sel.size?sel.size+' '+pl(sel.size,'wybrane zadanie','wybrane zadania','wybranych zadań'):'wybrane zadania'}</button>
  ${ops.length?`<p class="mut" style="margin:12px 0 0">📖 Opowieść to pełne rozwiązanie opowiedziane zdaniami. Przeczytaj: ${ops.map(t=>`<button class="lnk" data-rd="${t.id}">zad. ${t.nr}</button>`).join(', ')}</p>`:''}</div></div>`;
-  d.querySelector('#asx').onclick=close;d.querySelector('#arkAll').onclick=()=>{close();session(L,'Próba generalna · '+arkN(id)+' · poziom '+arkLvl(id),{tr:'a',ark:id,lim:180*60})};
+  d.querySelector('#asx').onclick=close;d.querySelector('#arkAll').onclick=()=>{close();if(aut){session(L,'Zadania autorskie · '+arkN(id),{tr:'w'});return}session(L,'Próba generalna · '+arkN(id)+' · poziom '+arkLvl(id),{tr:'a',ark:id,lim:180*60})};
   const ao=d.querySelector('#aop');if(ao)ao.onclick=()=>{onlyOp=!onlyOp;draw()};
   d.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{const k=b.dataset.id;sel.has(k)?sel.delete(k):sel.add(k);draw()});
   d.querySelector('#arkSel').onclick=()=>{if(!sel.size)return;close();session(L.filter(t=>sel.has(t.id)),'Wybrane zadania · '+arkN(id),{tr:'w'})};
@@ -1149,6 +1154,7 @@ const POM=[
  {id:'sinusy',e:'🔺',n:'Twierdzenie sinusów',d:'a / sin α = 2R z okręgiem opisanym',c:['VII.R5','VIII.R2'],k:'okręgu opisanego|twierdzeni\\w* sinusów',s:['VII','VIII']},
  {id:'kosinusy',e:'📐',n:'Twierdzenie cosinusów',d:'a² = b² + c² − 2bc cos α; związek z Pitagorasem',c:['VII.3'],k:'cosinusów',s:['VII','VIII']},
  {id:'granica',e:'🎯',n:'Granica funkcji',d:'Ciągi argumentów (Heine) i pas ε–δ; granice jednostronne i asymptoty',c:['XIII.R1'],k:'granic\\w* funkcji|\\\\lim_\\{x',s:['XIII','V']},
+ {id:'darboux',e:'🔍',n:'Własność Darboux',d:'Zmiana znaku i ciągłość: połowienie przedziału prowadzi do miejsca zerowego',c:['XIII.R2'],k:'Darboux',s:['XIII']},
  {id:'bryly',e:'🧊',n:'Bryły: objętości i pola',d:'Objętości i pola: walec, stożek, kula, ostrosłup, graniastosłup',c:['X.5','X.6'],k:'objętoś|pole powierzchni',s:['X']},
  {id:'przekroje',e:'📐',n:'Z bryły na płaszczyznę',d:'Ostrosłup: który trójkąt wyciągnąć, by policzyć wysokość, krawędź i kąt',c:['X.2','X.3','X.R2'],k:'ostrosłup|graniastosłup|przekrój',s:['X']},
  {id:'podobne',e:'🍕',n:'Podobieństwo: pola i objętości',d:'Skala k: długości ×k, pola ×k², objętości ×k³ na kostkach; zadanie z pizzą',c:['VIII.9','X.6'],k:'podobn|w skali',s:['VIII','X']},
@@ -1183,7 +1189,7 @@ function pomoc(id,src='menu',tid=''){const d=document.createElement('div');d.cla
  const onVis=()=>{tick();tr.hid=document.visibilityState==='hidden'};addEventListener('message',onMsg);document.addEventListener('visibilitychange',onVis);
  const close=()=>{tick();removeEventListener('message',onMsg);document.removeEventListener('visibilitychange',onVis);Object.entries(tr.acc).forEach(([t,sec])=>{if(sec>=2&&/^[a-z]{2,20}$/.test(t))push({k:'pom',t,s:Math.round(sec),src,id:tid||undefined})});d.remove();document.removeEventListener('keydown',esc)},esc=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc);d.querySelector('#pomx').onclick=close;d.onclick=e=>{if(e.target===d)close()}}
 // kategorie animacji w kolejności działów maturalnych (krótka nazwa na przycisku, pełna w śródtytule); ta sama lista w pomoce.html
-const POMG=[['fun','Funkcje','Funkcje i wykresy',['kartezjusz','liniowa','kwadratowa','viete','wektor','kratkah','kratkaw']],['tryg','Trygonometria','Trygonometria',['tryg','kratka','redukcyjne','sinusy','kosinusy']],['alg','Liczby i wielomiany','Liczby i wielomiany',['przedzialy','reszty','newton','horner','bezout']],['an','Ciągi i pochodne','Ciągi, granice i pochodne',['ciagi','ciagm','granica','pochodna']],['geo','Geometria','Geometria',['okrag','okregi','symetrie','bryly','przekroje','cavalieri','podobne']],['pr','Prawdopodobieństwo','Kombinatoryka, prawdopodobieństwo i statystyka',['pascal','kombi','prawd','kostki','calk','bernoulli','oczek','srednie']],['dla','Dla dociekliwych','Dla dociekliwych',['fraktale','buffon','kulen']]];
+const POMG=[['fun','Funkcje','Funkcje i wykresy',['kartezjusz','liniowa','kwadratowa','viete','wektor','kratkah','kratkaw']],['tryg','Trygonometria','Trygonometria',['tryg','kratka','redukcyjne','sinusy','kosinusy']],['alg','Liczby i wielomiany','Liczby i wielomiany',['przedzialy','reszty','newton','horner','bezout']],['an','Ciągi i pochodne','Ciągi, granice i pochodne',['ciagi','ciagm','granica','darboux','pochodna']],['geo','Geometria','Geometria',['okrag','okregi','symetrie','bryly','przekroje','cavalieri','podobne']],['pr','Prawdopodobieństwo','Kombinatoryka, prawdopodobieństwo i statystyka',['pascal','kombi','prawd','kostki','calk','bernoulli','oczek','srednie']],['dla','Dla dociekliwych','Dla dociekliwych',['fraktale','buffon','kulen']]];
 // „R”: wszystkie wymagania animacji pochodzą z poziomu rozszerzonego
 const pomR=o=>{const w=o.c.filter(c=>c[0]!=='=');return w.length>0&&w.every(c=>c.includes('.R'))};
 let pomCat='';
@@ -1226,8 +1232,11 @@ function arkTL(ark){const ses={},rodz=n=>/diagnost/i.test(n)?'diagnostyczna':/pr
   h+=`<div class="as"><div class="am">${z.m==='P'?'arkusz<small>przykładowy</small>':MS[z.m]||z.m}${z.rodz?`<small>${z.rodz}</small>`:''}</div><div class="at">${z.a.map(a=>{const f=/S$/.test(a.id)?'formuła 2015':/X$/.test(a.id)?'arkusz II':'';
    return `<button class="ak ${a.poziom==='PR'?'pr':'pp'}" data-ark="${a.id}" title="${(a.nazwa||'')} · 180 minut">poziom ${a.poziom==='PR'?'rozszerzony':'podstawowy'}${f?`<small>${f}</small>`:''}</button>`}).join('')}</div></div>`});
  return h+'</div>'}
+// zadania autorskie Q Matury: osobna karta pod arkuszami
+function autCard(cw){const L=ZEST.filter(a=>(a.poziom==='PP'||LVL()==='PR')&&(!cw||a.poziom===cw));if(!L.length)return '';
+ return `<div class="card" id="autc"><h2>Zadania autorskie</h2><p class="mut" style="margin-top:0">Nowe zadania, których nie było na żadnej maturze. W każdym zestawie jest co najmniej jedno zadanie z każdego działu tego poziomu.</p><div class="autl">${L.map(a=>{const T=arkTasks(a.id),n=T.filter(t=>(S.attempts[t.id]||[]).length).length;return `<button class="ak ${a.poziom==='PR'?'pr':'pp'}" data-ark="${a.id}">poziom ${arkLvl(a.id)}<small>zestaw ${a.id.split('-Q')[1]} · ${T.length} ${pl(T.length,'zadanie','zadania','zadań')}${n?` · rozwiązane: ${n}`:''}</small></button>`}).join('')}</div></div>`}
 function vCwicz(){const prOK=LVL()==='PR',cw=CWL(),ark=ARKS.filter(a=>(a.poziom==='PP'||prOK)&&(!cw||a.poziom===cw));
- let h=`<div class="card"><h2>Ćwicz</h2>${cwHTML()}<div class="row"><button class="btn" id="w">Dobrane dla Ciebie · 5 zadań</button></div><p class="mut" style="margin:6px 0 0">Z działów, które sprawiają Ci najwięcej trudności.</p></div>${metCard()}${zbCard()}${ark.length?pathCard()+`<div class="card" id="arkc"><h2>Arkusze maturalne</h2><p class="mut" style="margin-top:0">Dotknij arkusza, aby rozwiązać go w całości jako próbę generalną albo wybrać pojedyncze zadania.</p>${arkTL(ark)}</div>`:''}
+ let h=`<div class="card"><h2>Ćwicz</h2>${cwHTML()}<div class="row"><button class="btn" id="w">Dobrane dla Ciebie · 5 zadań</button></div><p class="mut" style="margin:6px 0 0">Z działów, które sprawiają Ci najwięcej trudności.</p></div>${metCard()}${zbCard()}${ark.length?pathCard()+`<div class="card" id="arkc"><h2>Arkusze maturalne</h2><p class="mut" style="margin-top:0">Dotknij arkusza, aby rozwiązać go w całości jako próbę generalną albo wybrać pojedyncze zadania.</p>${arkTL(ark)}</div>`:''}${autCard(cw)}
  <div class="card"><h2>Czego chcesz poćwiczyć?</h2><input id="tq" placeholder="np. twierdzenie sinusów, logarytmy, ciąg geometryczny, okrąg…" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--ink)"><div id="tl" class="chips"></div><div id="tw" class="mut" style="margin-top:8px"></div></div>`;
  if(!prOK)h+=`<div class="card"><h2>Zmierz się z poziomem rozszerzonym</h2><p class="mut">Dla chętnych: zadanie z matury rozszerzonej. Nie wpływa na Twoją prognozę z poziomu podstawowego.</p><button class="btn sec" id="prc">Jedno zadanie z poziomu rozszerzonego</button></div>`;
  h+=`<div class="card"><h2>Wybierz dział</h2><div class="map">`;
@@ -1640,7 +1649,7 @@ function showTask(){document.body.dataset.zadanie='1';const t=SES.list[SES.i];co
  if(t.typ==='wybor')h+='<div class="opts'+(t.szerokie?' w':'')+'">'+Object.entries(t.opcje).map(([k,v])=>`<button class="o" data-k="${k}"><b>${k}.</b> ${v}</button>`).join('')+'</div>';
  if(t.typ==='pf')h+=t.stwierdzenia.map((s,i)=>`<div class="pf"><div>${mdi(s)}</div><div class="b" data-i="${i}"><button>P</button><button>F</button></div></div>`).join('')+'<div style="margin-top:8px"><button class="btn chk">Sprawdź</button></div>';
  if(t.typ==='uzupelnij'||t.typ==='krotka')h+=t.luki.map((l,i)=>`<div class="luka">${mdi(l.etykieta)} <input data-i="${i}" inputmode="text"> .</div>`).join('')+'<button class="btn chk">Sprawdź</button>';
- if(FN)h+=fadeHTML(t,FN);else if(t.typ==='otwarte')h+=`<div class="mut" style="margin-top:8px">Zapisz pełne rozwiązanie na kartce, starannie i krok po kroku, tak jak w arkuszu maturalnym. Gdy skończysz, oceń je według schematu CKE.</div><button class="btn sh" style="margin-top:8px">Oceń swoje rozwiązanie</button><div class="sch" style="display:none"><p>Zaznacz najwyższy poziom, który spełnia rozwiązanie zapisane na kartce. Egzaminator ocenia tylko to, co jest zapisane, więc kroku, który masz w głowie, nie licz.</p>${t.schemat.map(s=>`<label><input type="radio" name="sc" value="${s.pkt}"> <b>${s.pkt} pkt</b> – ${mdi(s.kryterium)}</label>`).join('')}<label><input type="radio" name="sc" value="0"> <b>0 pkt</b> – żadne z powyższych</label>${t.uwagi?'<p class="mut"><i>Uwagi CKE:</i> '+t.uwagi.map(mdi).join(' ')+'</p>':''}</div>`;
+ if(FN)h+=fadeHTML(t,FN);else if(t.typ==='otwarte')h+=`<div class="mut" style="margin-top:8px">Zapisz pełne rozwiązanie na kartce, starannie i krok po kroku, tak jak w arkuszu maturalnym. Gdy skończysz, oceń je według schematu ${AUTA(t.arkusz)?'punktowania':'CKE'}.</div><button class="btn sh" style="margin-top:8px">Oceń swoje rozwiązanie</button><div class="sch" style="display:none"><p>Zaznacz najwyższy poziom, który spełnia rozwiązanie zapisane na kartce. Egzaminator ocenia tylko to, co jest zapisane, więc kroku, który masz w głowie, nie licz.</p>${t.schemat.map(s=>`<label><input type="radio" name="sc" value="${s.pkt}"> <b>${s.pkt} pkt</b> – ${mdi(s.kryterium)}</label>`).join('')}<label><input type="radio" name="sc" value="0"> <b>0 pkt</b> – żadne z powyższych</label>${t.uwagi?'<p class="mut"><i>Uwagi CKE:</i> '+t.uwagi.map(mdi).join(' ')+'</p>':''}</div>`;
  const H=t.hint||(t.arkusz==='PP-2026-05'?HINTS[t.nr]:null);h+=`<div id="cfh"></div><div id="hints" class="row" style="margin-top:12px">${H&&!FN?'<button class="btn sec" id="hb">💡 Podpowiedź 1: kierunek</button>':''}<button class="btn sec" id="wzb">📘 Wzory</button><button class="btn sec" id="skip">${SES.tr==='a'&&!SES.back[t.id]&&SES.i+1<n?'Wrócę później':'Pomiń'}</button></div><div id="hx"></div><div id="fb"></div><div id="after"></div></div>`;M.innerHTML=h;rend(M);document.querySelectorAll('#tc .pdt,#tc>.wst').forEach(pdMark);{let wzn=0;document.getElementById('wzb').onclick=()=>{if(!wzn++)push({k:'wzor',id:t.id,ts:Date.now()});wzory({codes:t.wym_szczegolowe})}}const c=document.getElementById('tc'),fb=document.getElementById('fb');const t0=Date.now();let hl=0,CF=0,TA=0;const cfh=document.getElementById('cfh');
  const hb=document.getElementById('hb');if(hb)hb.onclick=()=>{hl++;const hx=document.getElementById('hx');hx.innerHTML+=`<div class="wst" style="margin-top:8px"><b>Podpowiedź ${hl}:</b> ${mdi(H[hl-1])}</div>`;rend(hx);if(hl>=2)hb.remove();else hb.textContent='💡 Podpowiedź 2: pierwszy krok'};
  wymBind(t);tmrTick();document.getElementById('skip').onclick=()=>{if(SES.tr==='a'&&!SES.back[t.id]&&SES.i+1<n){SES.back[t.id]=1;SES.list.splice(SES.i,1);SES.list.push(t);showTask();return}S.skips.push({id:t.id,d:today(),typ:t.typ});push({k:'skip',id:t.id,typ:t.typ});SES.i++;SES.i<SES.list.length?maybeInter(showTask):finish()};
@@ -1802,10 +1811,10 @@ const dDo=d=>d?+d.slice(8,10)+' '+MGEN[+d.slice(5,7)-1]+' '+d.slice(0,4)+' r.':'
 function adm(o){o.type='admin';o.pin=ADMIN;o.login=ALOGIN;return postJ(o).then(d=>{if(d&&d.error==='pin'){ls('pin',null);ADMIN=null;adminLogin('Błędny login albo PIN.');return {ok:0}}if(d&&d.me)ME=d.me;if(d&&!d.ok&&d.error)alert(d.error);return d})}
 // Baza zadań: jeden wiersz na zestaw (arkusz w aplikacji albo źródło z samym kluczem w indeksie)
 const MIES=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
-function zestawTyp(t){t=t.toLowerCase();return /poprawkow/.test(t)?'poprawkowa':/próbn/.test(t)?'próbna':/diagnostyczn/.test(t)?'diagnostyczna':/przykładow/.test(t)?'przykładowa':/zbiór/.test(t)?'zbiór':'matura'}
-const ZTYP={matura:'Matura',poprawkowa:'Matura poprawkowa',próbna:'Próbna CKE',diagnostyczna:'Diagnostyczna CKE',przykładowa:'Arkusz przykładowy CKE',zbiór:'Zbiór zadań CKE'};
+function zestawTyp(t){t=t.toLowerCase();return /autorsk/.test(t)?'autorskie':/poprawkow/.test(t)?'poprawkowa':/próbn/.test(t)?'próbna':/diagnostyczn/.test(t)?'diagnostyczna':/przykładow/.test(t)?'przykładowa':/zbiór/.test(t)?'zbiór':'matura'}
+const ZTYP={autorskie:'Zadania autorskie Q Matury',matura:'Matura',poprawkowa:'Matura poprawkowa',próbna:'Próbna CKE',diagnostyczna:'Diagnostyczna CKE',przykładowa:'Arkusz przykładowy CKE',zbiór:'Zbiór zadań CKE'};
 function bazaRows(){const R=[],key=r=>[r.poz,r.typ,r.m,r.y,r.f].join('|'),seen={};
- ARKS.forEach(a=>{const p=a.id.split('-'),f=/S$/.test(p[2])?'2015':/X$/.test(p[2])?'2002':'',mm=p[2].replace(/[SX]$/,''),T=TASKS.filter(t=>t.arkusz===a.id),O=T.filter(t=>!t.blizniak_od);
+ ARKS.concat(ZEST).forEach(a=>{const p=a.id.split('-'),f=/S$/.test(p[2])?'2015':/X$/.test(p[2])?'2002':'',mm=p[2].replace(/[SX]$/,''),T=TASKS.filter(t=>t.arkusz===a.id),O=T.filter(t=>!t.blizniak_od);
   const r={poz:a.poziom,typ:zestawTyp(a.nazwa),y:+p[1],m:/^\d+$/.test(mm)?+mm:0,f,n:O.length,pkt:O.reduce((s,t)=>s+t.pkt,0),app:1,bl:T.length-O.length,id:a.id};R.push(r);seen[key(r)]=1});
  const K=IDX.kol,ii=k=>K.indexOf(k),G={};
  IDX.wiersze.forEach(w=>{const z=w[ii('zrodlo')];if(/bliźniacze/.test(z))return;const g=w[ii('poziom')]+'|'+z;(G[g]||(G[g]={poz:w[ii('poziom')],z,n:0,pkt:0}));G[g].n++;G[g].pkt+=w[ii('pkt')]});
@@ -2321,7 +2330,7 @@ function loadErr(retry){M.innerHTML='<div class="card"><h2>Nie udało się wczyt
 function boot(){let loc={};try{loc=JSON.parse(ls('set')||'{}')}catch(e){}S={settings:Object.assign({},SDEF,loc)};applySettings();S=null;
  fetch('data/wzory.json?v=1').then(r=>r.json()).then(w=>{WZ=w;if(view==='wzory')vWzory()}).catch(()=>{});
  fetch('data/podstawy.json?v=2026-12-11a').then(r=>r.json()).then(p=>{p.symbole.forEach(x=>{if(x.re!=='BRK')x.R=new RegExp(x.re)});PD=p;if(view==='wzory')vWzory()}).catch(()=>{});
- loadCatalog().then(c=>{KB=c.kb;WYM=c.wym;ZAL=c.zal||{};WYMK=c.wymk||{};RST=null;HINTS=c.hints||{};QUOTES=c.quotes;METHODS=c.methods;FACTS=c.fakty||[];OMAT=c.omaturze||{};IDX=c.indeks||IDX;DRIVE=c.zrodla_dysk||'';ARKS=c.arkusze||[];TOPICS=c.tematy||[];RADY=c.rady||[];CIEK=c.ciekawostki||[];byId=Object.fromEntries(TASKS.map(t=>[t.id,t]));
+ loadCatalog().then(c=>{KB=c.kb;WYM=c.wym;ZAL=c.zal||{};WYMK=c.wymk||{};RST=null;HINTS=c.hints||{};QUOTES=c.quotes;METHODS=c.methods;FACTS=c.fakty||[];OMAT=c.omaturze||{};IDX=c.indeks||IDX;DRIVE=c.zrodla_dysk||'';ARKS=(c.arkusze||[]).filter(a=>!a.autorskie);ZEST=(c.arkusze||[]).filter(a=>a.autorskie);TOPICS=c.tematy||[];RADY=c.rady||[];CIEK=c.ciekawostki||[];byId=Object.fromEntries(TASKS.map(t=>[t.id,t]));
   if(!SCRIPT_URL){M.innerHTML='<div class="card"><h2>Q Matura nie jest jeszcze podłączona</h2><p class="mut">Brak adresu serwera (SCRIPT_URL w pliku matura/index.html).</p></div>';return}
   if(location.hash==='#admin'){const p=ls('pin');ALOGIN=ls('login');if(p){ADMIN=p;adm({op:'load'}).then(d=>{if(d.ok){ROSTER=d;go('pulpit')}})}else adminLogin();return}
   if(PREVIEW){S=fromServer({name:'Podgląd ucznia',code:'',level:'PP',mode:'kurs',lesson:nextLessonDefault(),poolN:8});applySettings();

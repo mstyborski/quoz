@@ -32,7 +32,8 @@ const DEF = { nazwa: 'Q Matura', lekcja: '', pulaN: 8, google: false };
 const quiet = (f: string) => f === 'ok' || f === 'slip';
 
 export const ckey = (s: unknown) => String(s ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-export const tid = (s: unknown) => /^(P[PR]-\d{4}-\d{2}S?|ZB-P[PR])-\d+(\.\d+)?(-B\d?)?$/.test(String(s)) ? String(s) : '';
+// sufiksy arkuszy: S – formuła 2015, X – dawny arkusz II, P w miejscu miesiąca – arkusz przykładowy, Q<n> – zestaw autorski
+export const tid = (s: unknown) => /^(P[PR]-\d{4}-(?:\d{2}[SX]?|P|Q\d{1,2})|ZB-P[PR])-\d+(\.\d+)?(-B\d?)?$/.test(String(s)) ? String(s) : '';
 const oid = (s: unknown) => /^[A-Z]{2}-\d{4}-[0-9P]{1,2}[SX]?-\d+(\.\d+)?(-B\d?)?$/.test(String(s)) ? String(s) : '';
 const num = (v: unknown, d = 0) => { const x = Number(v); return isFinite(x) ? x : d; };
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
