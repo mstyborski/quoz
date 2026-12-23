@@ -478,7 +478,7 @@ with sync_playwright() as p:
     narz(fr, 'darboux')
     for _ in range(3): fr.locator('#dn').click()
     ok('(1,125; 1,25)' in fr.locator('#info').evaluate('e=>plainText(e)'), 'własność Darboux: po trzech połowieniach miejsce zerowe w (1,125; 1,25)')
-    fr.locator('#df [data-f="hip"]').click(); ok('nie jest ciągła' in fr.locator('#info').inner_text(), 'własność Darboux: bez ciągłości miejsca zerowego może nie być')
+    fr.locator('#df [data-f="hip"]').click(); ok('nie jest określona w całym przedziale' in fr.locator('#info').inner_text(), 'własność Darboux: bez ciągłości miejsca zerowego może nie być')
     narz(fr, 'cavalieri'); fr.locator('#t').evaluate("e=>{e.value=0.6;e.oninput()}")
     ok('2,011' in fr.locator('#info').inner_text() and 'Cavalier' in fr.locator('main').inner_text(), 'zasada Cavalieriego: równe przekroje π(1 − 0,36) ≈ 2,011')
     narz(fr, 'kulen'); fr.locator('#n').evaluate("e=>{e.value=5;e.oninput()}")

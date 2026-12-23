@@ -101,10 +101,10 @@ t('12', 'otwarte', 4, 'III', 'XII.R2', 'Ada i Bruno grają w tenisa stołowego. 
   rozwiazanie='$\\left(\\frac23\\right)^3+\\binom32\\left(\\frac23\\right)^2\\frac13\\cdot\\frac23+\\binom42\\left(\\frac23\\right)^2\\left(\\frac13\\right)^2\\cdot\\frac23=\\frac8{27}+\\frac8{27}+\\frac{16}{81}=\\frac{64}{81}$.')
 
 t('13', 'otwarte', 4, 'IV', 'XIII.R2 XIII.R4 XIII.R5', 'Funkcja $f$ jest określona wzorem $f(x)=x^3+x-3$ dla każdej liczby rzeczywistej $x$.\n\n**Wykaż, że funkcja $f$ ma dokładnie jedno miejsce zerowe $x_0$. Wyznacz dwie liczby różniące się o $0{,}1$, zapisane z jedną cyfrą po przecinku, między którymi leży $x_0$.** ' + Z,
-  schemat=[{'pkt': 4, 'kryterium': 'Pełne rozumowanie oraz wynik $1{,}2<x_0<1{,}3$.'}, {'pkt': 3, 'kryterium': 'Pełny dowód, że miejsce zerowe jest dokładnie jedno.'}, {'pkt': 2, 'kryterium': 'Uzasadnienie istnienia miejsca zerowego: ciągłość funkcji i wartości różnych znaków, np. $f(1)<0<f(2)$.'}, {'pkt': 1, 'kryterium': 'Uzasadnienie, że $f$ jest rosnąca, np. $f\'(x)=3x^2+1>0$, albo wskazanie dwóch argumentów, dla których $f$ ma wartości różnych znaków.'}],
+  schemat=[{'pkt': 4, 'kryterium': 'Pełne rozumowanie oraz wynik $1{,}2<x_0<1{,}3$.'}, {'pkt': 3, 'kryterium': 'Pełny dowód, że miejsce zerowe jest dokładnie jedno.'}, {'pkt': 2, 'kryterium': 'Uzasadnienie istnienia miejsca zerowego: ciągłość funkcji w całym przedziale i wartości różnych znaków na jego końcach, np. w $[1,2]$: $f(1)<0<f(2)$.'}, {'pkt': 1, 'kryterium': 'Uzasadnienie, że $f$ jest rosnąca, np. $f\'(x)=3x^2+1>0$, albo wskazanie dwóch argumentów, dla których $f$ ma wartości różnych znaków.'}],
   odpowiedz='$1{,}2<x_0<1{,}3$; dowód',
   hint=['Są tu dwie sprawy: istnienie miejsca zerowego (własność Darboux) i jego jedyność (monotoniczność).', 'Oblicz $f(1)$ i $f(2)$, a potem sprawdzaj znaki wartości w punktach pośrednich, np. $f(1{,}2)$ i $f(1{,}3)$.'],
-  rozwiazanie='$f\'(x)=3x^2+1>0$, więc $f$ jest rosnąca i ma najwyżej jedno miejsce zerowe. $f$ jest ciągła, $f(1{,}2)=-0{,}072<0$ i $f(1{,}3)=0{,}497>0$, więc z własności Darboux istnieje $x_0\\in(1{,}2;\\,1{,}3)$, dla którego $f(x_0)=0$.')
+  rozwiazanie='$f\'(x)=3x^2+1>0$, więc $f$ jest rosnąca i ma najwyżej jedno miejsce zerowe. Wielomian $f$ jest określony i ciągły w całym zbiorze $\\mathbb{R}$, więc także w przedziale $[1{,}2;\\,1{,}3]$. Ponadto $f(1{,}2)=-0{,}072<0$ i $f(1{,}3)=0{,}497>0$. Z własności Darboux wynika, że istnieje $x_0\\in(1{,}2;\\,1{,}3)$, dla którego $f(x_0)=0$.')
 
 # ---------- sprawdzenie wyników ----------
 n1, p = [], 1.0
