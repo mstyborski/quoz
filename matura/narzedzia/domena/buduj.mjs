@@ -44,7 +44,7 @@ podmien(join(A, 'index.html'), [
 podmien(join(A, 'proba', 'index.html'), [[QUOZ + 'matura/', APP, 2]]);
 podmien(join(A, 'ekran.js'), [['mstyborski.github.io', 'app.qmatura.pl', 5]]);
 
-writeFileSync(join(A, '_redirects'), '/matura/* /:splat 301\n');
+writeFileSync(join(A, '_redirects'), '/panel /#admin 302\n/panel/ /#admin 302\n/matura/* /:splat 301\n');
 
 // ---- strona sprzedażowa ----
 const W = join(REPO, 'strona-qmatura');

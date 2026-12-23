@@ -243,6 +243,8 @@ Deploy command `npx wrangler deploy -c matura/narzedzia/domena/<aplikacja albo s
 | `qmatura-app` | `dist/aplikacja` | `app.qmatura.pl` |
 | `qmatura-strona` | `dist/strona` | `qmatura.pl` |
 
+Panel prowadzącego: `app.qmatura.pl/panel` (przekierowanie na `/#admin`), bo pod nową domeną nie ma strony głównej QUOZ z „Wejściem dla prowadzących”.
+
 Skrypt kopiuje `matura/` do katalogu głównego domeny, dokłada wspólne pliki i `vendor/`, a adresy podmienia tylko w kopii, więc strony na GitHub Pages
 działają bez zmian. Jeżeli w źródłach zmieni się podmieniany adres albo powstanie odwołanie do pliku spoza kopii, budowanie kończy się błędem i na
 domenie zostaje poprzednia wersja. Dane przeglądarki (kod ucznia, kolejka wyników, zakreślenia, PIN) są przypisane do adresu. `matura/przenosiny.js`
