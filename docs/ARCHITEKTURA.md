@@ -231,3 +231,19 @@ add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsaf
 
 `'unsafe-inline'` jest potrzebne, dopóki skrypty stron są w plikach HTML. Docelowo warto je wydzielić do plików `.js`
 i usunąć tę zgodę. Czcionki Google można też przenieść do `vendor/`, wtedy z CSP znikają domeny Google.
+
+## 6a. Q Matura pod qmatura.pl (w przygotowaniu, od 2026-12-23)
+
+Domena `qmatura.pl` (OVHcloud, DNS w Cloudflare): `qmatura.pl` – strona sprzedażowa, `app.qmatura.pl` – aplikacja, formularz i panel. Oba adresy obsługuje
+Cloudflare Pages z tego samego repozytorium (gałąź `main`, polecenie `node matura/narzedzia/domena/buduj.mjs`):
+
+| Projekt Pages | Katalog wynikowy | Domena |
+|---|---|---|
+| `qmatura-app` | `dist/aplikacja` | `app.qmatura.pl` |
+| `qmatura-strona` | `dist/strona` | `qmatura.pl` |
+
+Skrypt kopiuje `matura/` do katalogu głównego domeny, dokłada wspólne pliki i `vendor/`, a adresy podmienia tylko w kopii, więc strony na GitHub Pages
+działają bez zmian. Jeżeli w źródłach zmieni się podmieniany adres albo powstanie odwołanie do pliku spoza kopii, budowanie kończy się błędem i na
+domenie zostaje poprzednia wersja. Dane przeglądarki (kod ucznia, kolejka wyników, zakreślenia, PIN) są przypisane do adresu; przekierowanie ze starego
+adresu musi je najpierw wysłać lub przekazać.
+
