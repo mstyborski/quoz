@@ -130,7 +130,6 @@ Wszystkie testy jednym poleceniem: `bash tests/wszystkie.sh` (albo tylko wybrane
 
 ## Do zrobienia / otwarte sprawy
 
-- Zadania spoza podstawy w arkuszach `PR-2002-05X`, `PR-2003-01X`, `PR-2003-05X`: do decyzji, czy wyłączyć je z losowania w ćwiczeniach.
 - Redakcja językowa komunikatów, które uczeń widzi w aplikacji Q Matura (podręcznik już po redakcji).
 - Kwestia praw autorskich do treści CKE – do opinii prawnej.
 - Q Lekcja (lekcje online 1:1, iPad z rysikiem): koncepcja w `docs/Q_LEKCJA.md`, czeka na decyzje właściciela (sekcja 10) i na projekt Supabase.

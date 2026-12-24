@@ -1401,6 +1401,1373 @@
    "rozwiazanie": "$4x+6y=36\\Rightarrow x=9-\\tfrac32y$, gdzie $y\\in(0,6)$. Suma pól: $P(y)=3xy=3y\\left(9-\\tfrac32y\\right)=-\\tfrac92y^2+27y$. Parabola ma ramiona w dół, a jej wierzchołek leży w $y=\\dfrac{-27}{2\\cdot\\left(-\\frac92\\right)}=3\\in(0,6)$. Wtedy $x=9-4{,}5=4{,}5$. Wymiary: $x=4{,}5$ m, $y=3$ m.",
    "latwosc_est": 0.49,
    "opowiesc": "Mamy tak dobrać wymiary $x$ i $y$ wybiegu, aby trzy jednakowe wybiegi miały razem jak największe pole przy zużyciu $36$ metrów siatki. Długość siatki pozwoli nam wyrazić $x$ przez $y$. Pole stanie się wtedy funkcją kwadratową jednej zmiennej, a jej największą wartość znajdziemy w wierzchołku paraboli.\n\n---\n\nLiczymy odcinki siatki na rysunku. Pionowych, o długości $x$, jest cztery: dwa na brzegach i dwa między wybiegami. Poziomych, o długości $y$, jest sześć: trzy u góry i trzy na dole. Razem\n$$4x+6y=36.$$\nWyznaczamy stąd $x$:\n$$x=9-\\tfrac32y.$$\n\n---\n\nSuma pól trzech wybiegów jest równa $3xy$. Podstawiamy wyrażenie na $x$:\n$$\\begin{aligned}P(y)&=3y\\left(9-\\tfrac32y\\right)\\\\&=-\\tfrac92y^2+27y.\\end{aligned}$$\nOba wymiary muszą być dodatnie. Z warunku $9-\\frac32y>0$ otrzymujemy $y<6$, więc $y\\in(0,6)$.\n\n---\n\nWspółczynnik przy $y^2$ jest ujemny, dlatego parabola ma ramiona skierowane w dół i największą wartość w wierzchołku. Jego pierwsza współrzędna to\n$$y=\\frac{-27}{2\\cdot\\left(-\\frac92\\right)}=3.$$\nLiczba $3$ należy do przedziału $(0,6)$, więc pole jest wtedy rzeczywiście największe. Obliczamy drugi wymiar:\n$$x=9-\\tfrac32\\cdot3=4{,}5.$$\n\n---\n\nSuma pól jest największa, gdy $x=4{,}5$ m oraz $y=3$ m.\n\nSprawdźmy zużycie siatki: $4\\cdot4{,}5+6\\cdot3=18+18=36$. Na odcinki pionowe i poziome poszło po tyle samo siatki. To częsty znak rozpoznawczy najlepszego rozwiązania w zadaniach o ogrodzeniach."
+  },
+  {
+   "id": "PP-2024-05-1-B",
+   "blizniak_od": "PP-2024-05-1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 1 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "I.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dana jest nierówność $$|x+2|\\le3$$ Na którym rysunku poprawnie zaznaczono na osi liczbowej zbiór wszystkich liczb rzeczywistych spełniających powyższą nierówność? Wybierz właściwą odpowiedź spośród podanych.",
+   "szerokie": 1,
+   "opcje": {
+    "A": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 56\" width=\"280\" height=\"56\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><rect x=\"14\" y=\"18\" width=\"86\" height=\"14\" fill=\"#d9d9d9\"/><line x1=\"14\" y1=\"18\" x2=\"100\" y2=\"18\" stroke=\"#222\" stroke-width=\"1.1\"/><rect x=\"180\" y=\"18\" width=\"70\" height=\"14\" fill=\"#d9d9d9\"/><line x1=\"180\" y1=\"18\" x2=\"250\" y2=\"18\" stroke=\"#222\" stroke-width=\"1.1\"/><line x1=\"100\" y1=\"18\" x2=\"100\" y2=\"32\" stroke=\"#222\" stroke-width=\"1.1\"/><line x1=\"180\" y1=\"18\" x2=\"180\" y2=\"32\" stroke=\"#222\" stroke-width=\"1.1\"/><line x1=\"8\" y1=\"32\" x2=\"266\" y2=\"32\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><circle cx=\"100\" cy=\"32\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"180\" cy=\"32\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"100\" y=\"50\" text-anchor=\"middle\" font-size=\"14\">−5</text><text x=\"180\" y=\"50\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"262\" y=\"50\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text></svg>",
+    "B": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 56\" width=\"280\" height=\"56\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><rect x=\"100\" y=\"18\" width=\"80\" height=\"14\" fill=\"#d9d9d9\"/><line x1=\"100\" y1=\"18\" x2=\"180\" y2=\"18\" stroke=\"#222\" stroke-width=\"1.1\"/><line x1=\"100\" y1=\"18\" x2=\"100\" y2=\"32\" stroke=\"#222\" stroke-width=\"1.1\"/><line x1=\"180\" y1=\"18\" x2=\"180\" y2=\"32\" stroke=\"#222\" stroke-width=\"1.1\"/><line x1=\"8\" y1=\"32\" x2=\"266\" y2=\"32\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><circle cx=\"100\" cy=\"32\" r=\"3.2\" fill=\"white\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"180\" cy=\"32\" r=\"3.2\" fill=\"white\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"100\" y=\"50\" text-anchor=\"middle\" font-size=\"14\">−5</text><text x=\"180\" y=\"50\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"262\" y=\"50\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text></svg>",
+    "C": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 56\" width=\"280\" height=\"56\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><rect x=\"100\" y=\"18\" width=\"80\" height=\"14\" fill=\"#d9d9d9\"/><line x1=\"100\" y1=\"18\" x2=\"180\" y2=\"18\" stroke=\"#222\" stroke-width=\"1.1\"/><line x1=\"100\" y1=\"18\" x2=\"100\" y2=\"32\" stroke=\"#222\" stroke-width=\"1.1\"/><line x1=\"180\" y1=\"18\" x2=\"180\" y2=\"32\" stroke=\"#222\" stroke-width=\"1.1\"/><line x1=\"8\" y1=\"32\" x2=\"266\" y2=\"32\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><circle cx=\"100\" cy=\"32\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"180\" cy=\"32\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"100\" y=\"50\" text-anchor=\"middle\" font-size=\"14\">−5</text><text x=\"180\" y=\"50\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"262\" y=\"50\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text></svg>",
+    "D": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 56\" width=\"280\" height=\"56\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><rect x=\"14\" y=\"18\" width=\"86\" height=\"14\" fill=\"#d9d9d9\"/><line x1=\"14\" y1=\"18\" x2=\"100\" y2=\"18\" stroke=\"#222\" stroke-width=\"1.1\"/><rect x=\"180\" y=\"18\" width=\"70\" height=\"14\" fill=\"#d9d9d9\"/><line x1=\"180\" y1=\"18\" x2=\"250\" y2=\"18\" stroke=\"#222\" stroke-width=\"1.1\"/><line x1=\"100\" y1=\"18\" x2=\"100\" y2=\"32\" stroke=\"#222\" stroke-width=\"1.1\"/><line x1=\"180\" y1=\"18\" x2=\"180\" y2=\"32\" stroke=\"#222\" stroke-width=\"1.1\"/><line x1=\"8\" y1=\"32\" x2=\"266\" y2=\"32\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><circle cx=\"100\" cy=\"32\" r=\"3.2\" fill=\"white\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"180\" cy=\"32\" r=\"3.2\" fill=\"white\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"100\" y=\"50\" text-anchor=\"middle\" font-size=\"14\">−5</text><text x=\"180\" y=\"50\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"262\" y=\"50\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text></svg>"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "To rozwiązanie nierówności $|x+2|\\ge3$: liczby odległe od $-2$ co najmniej o $3$.",
+    "B": "Nierówność jest nieostra, więc liczby $-5$ i $1$ też ją spełniają.",
+    "D": "To rozwiązanie nierówności $|x+2|>3$."
+   },
+   "hint": [
+    "$|x+2|$ to odległość liczby $x$ od liczby $-2$ na osi.",
+    "Szukamy liczb odległych od $-2$ najwyżej o $3$: od $-2-3$ do $-2+3$."
+   ],
+   "rozwiazanie": "$|x+2|\\le3$, gdy $-3\\le x+2\\le3$, czyli $x\\in[-5,1]$. Końce należą do zbioru, bo nierówność jest nieostra.",
+   "opowiesc": "Mamy wskazać rysunek, na którym zaznaczono zbiór rozwiązań nierówności $|x+2|\\le3$. Wyrażenie $|x+2|$ to odległość liczby $x$ od liczby $-2$ na osi liczbowej, bo $x+2=x-(-2)$. Szukamy więc liczb, które leżą blisko $-2$.\n\n---\n\nLiczby odległe od $-2$ dokładnie o $3$ to\n$$-2-3=-5\\quad\\text{oraz}\\quad-2+3=1.$$\n\n---\n\nOdległość ma być równa najwyżej $3$, więc wybieramy liczby leżące między $-5$ a $1$. Nierówność jest nieostra, dlatego oba końce też należą do zbioru rozwiązań:\n$$x\\in[-5,1].$$\n\nPoprawna jest odpowiedź C. Można to sprawdzić na liczbie $-2$: jej odległość od niej samej jest równa $0$, więc musi się znaleźć w zaznaczonej części osi."
+  },
+  {
+   "id": "PP-2024-05-2-B",
+   "blizniak_od": "PP-2024-05-2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 2 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\left(\\dfrac1{27}\\right)^4\\cdot9^{10}$ jest równa",
+   "opcje": {
+    "A": "$3^8$",
+    "B": "$3^6$",
+    "C": "$3^{32}$",
+    "D": "$3^{-2}$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Wykładniki $4$ i $10$ odjęto, choć podstawy potęg są różne. Najpierw zapisz obie liczby jako potęgi trójki.",
+    "C": "Pominięty minus: $\\left(\\tfrac1{27}\\right)^4=3^{-12}$.",
+    "D": "To byłby wynik przy $9^{10}=3^{10}$; tymczasem $(3^2)^{10}=3^{20}$."
+   },
+   "hint": [
+    "Zapisz obie liczby jako potęgi trójki: $\\tfrac1{27}=3^{-3}$, $9=3^2$.",
+    "$3^{-3\\cdot4}\\cdot3^{2\\cdot10}$."
+   ],
+   "rozwiazanie": "$\\left(3^{-3}\\right)^4\\cdot\\left(3^2\\right)^{10}=3^{-12}\\cdot3^{20}=3^8$.",
+   "opowiesc": "Mamy zapisać liczbę $\\left(\\frac1{27}\\right)^4\\cdot9^{10}$ jako potęgę trójki. Zamienimy oba czynniki na potęgi o podstawie $3$ i dodamy wykładniki.\n\n---\n\nPonieważ $27=3^3$, mamy $\\frac1{27}=3^{-3}$. Podobnie $9=3^2$. Przy potęgowaniu potęgi wykładniki się mnoży:\n$$\\begin{aligned}\\left(3^{-3}\\right)^4&=3^{-12},\\\\\\left(3^2\\right)^{10}&=3^{20}.\\end{aligned}$$\n\n---\n\nMnożymy potęgi o tej samej podstawie:\n$$3^{-12}\\cdot3^{20}=3^{-12+20}=3^8.$$\n\nPoprawna jest odpowiedź A. Wykładników $4$ i $10$ nie można było połączyć od razu, bo na początku podstawy potęg były różne."
+  },
+  {
+   "id": "PP-2024-05-3-B",
+   "blizniak_od": "PP-2024-05-3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 3 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wykaż, że dla każdej liczby naturalnej $n\\ge1$ liczba $n^2+(n+1)^2+(n+2)^2+(n+3)^2$ przy dzieleniu przez $4$ daje resztę $2$.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Pełne rozumowanie: postać $4(n^2+3n+3)+2$ z uzasadnieniem, że $n^2+3n+3$ jest liczbą całkowitą, albo postać $4n^2+12n+14$ z uzasadnieniem, że $4n^2$ i $12n$ dzielą się przez $4$, a $14$ daje resztę $2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Poprawne rozwinięcie kwadratów i redukcja do postaci $4n^2+12n+14$."
+    }
+   ],
+   "uwagi": [
+    "Sprawdzenie tezy tylko dla wybranych $n$ daje $0$ pkt."
+   ],
+   "hint": [
+    "Rozwiń kwadraty i zredukuj wyrazy podobne.",
+    "Otrzymasz $4n^2+12n+14$; zapisz $14=12+2$ i wyłącz $4$ przed nawias."
+   ],
+   "rozwiazanie": "$n^2+(n^2+2n+1)+(n^2+4n+4)+(n^2+6n+9)=4n^2+12n+14=4(n^2+3n+3)+2$. Liczba $n^2+3n+3$ jest całkowita, więc reszta z dzielenia przez $4$ jest równa $2$.",
+   "opowiesc": "Mamy wykazać, że suma kwadratów czterech kolejnych liczb naturalnych daje przy dzieleniu przez $4$ resztę $2$. Wystarczy zapisać ją w postaci $4k+2$, gdzie $k$ jest liczbą całkowitą.\n\n---\n\nRozwijamy trzy kwadraty sumy:\n$$\\begin{aligned}(n+1)^2&=n^2+2n+1,\\\\(n+2)^2&=n^2+4n+4,\\\\(n+3)^2&=n^2+6n+9.\\end{aligned}$$\nPo dodaniu ich do $n^2$ otrzymujemy\n$$4n^2+12n+14.$$\n\n---\n\nSkładniki $4n^2$ i $12n$ dzielą się przez $4$. Liczba $14$ się nie dzieli, więc zapisujemy ją jako $12+2$:\n$$\\begin{aligned}4n^2+12n+14&=4n^2+12n+12+2\\\\&=4\\left(n^2+3n+3\\right)+2.\\end{aligned}$$\n\nLiczba $n$ jest naturalna, więc $n^2+3n+3$ jest liczbą całkowitą. Suma kwadratów jest zatem o $2$ większa od wielokrotności czwórki, czyli przy dzieleniu przez $4$ daje resztę $2$, co należało wykazać.\n\nDla $n=1$ mamy $1+4+9+16=30$, a $30=4\\cdot7+2$. Taki przykład nie zastępuje dowodu, ale pozwala wykryć pomyłkę w rachunkach."
+  },
+  {
+   "id": "PP-2024-05-4-B",
+   "blizniak_od": "PP-2024-05-4",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 4 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "4",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\log_{\\sqrt2}8$ jest równa",
+   "opcje": {
+    "A": "$3$",
+    "B": "$4$",
+    "C": "$8$",
+    "D": "$6$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "To $\\log_28$. Tutaj podstawą jest $\\sqrt2$.",
+    "B": "$(\\sqrt2)^4=4$, a potrzebujemy $8$.",
+    "C": "To liczba logarytmowana; logarytm jest wykładnikiem potęgi."
+   },
+   "hint": [
+    "Do jakiej potęgi trzeba podnieść $\\sqrt2$, aby otrzymać $8$?",
+    "$(\\sqrt2)^2=2$, a $2^3=8$."
+   ],
+   "rozwiazanie": "$(\\sqrt2)^6=\\left((\\sqrt2)^2\\right)^3=2^3=8$, więc $\\log_{\\sqrt2}8=6$.",
+   "opowiesc": "Mamy obliczyć $\\log_{\\sqrt2}8$, czyli znaleźć wykładnik, do którego trzeba podnieść $\\sqrt2$, aby otrzymać $8$. Zaczniemy od kwadratu, bo wtedy znika pierwiastek.\n\n---\n\nWiemy, że\n$$\\left(\\sqrt2\\right)^2=2\\quad\\text{oraz}\\quad2^3=8.$$\n\n---\n\nŁączymy te dwie równości. Dwójkę w drugiej z nich zastępujemy kwadratem liczby $\\sqrt2$:\n$$8=2^3=\\left(\\left(\\sqrt2\\right)^2\\right)^3=\\left(\\sqrt2\\right)^6.$$\n\nSzukanym wykładnikiem jest $6$, więc $\\log_{\\sqrt2}8=6$ i poprawna jest odpowiedź D. Wynik jest dwa razy większy niż $\\log_28=3$, bo $\\sqrt2$ to dwójka podniesiona do potęgi $\\frac12$."
+  },
+  {
+   "id": "PP-2024-05-5-B",
+   "blizniak_od": "PP-2024-05-5",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 5 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "II.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "5",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDla każdej liczby rzeczywistej $a$ i dla każdej liczby rzeczywistej $b$ wartość wyrażenia $(a+3b)^2-(a-3b)^2$ jest równa wartości wyrażenia",
+   "opcje": {
+    "A": "$6ab$",
+    "B": "$-12ab$",
+    "C": "$18b^2$",
+    "D": "$12ab$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Podwojony iloczyn występuje w obu kwadratach: $6ab-(-6ab)=12ab$.",
+    "B": "Błąd znaku: $6ab-(-6ab)=12ab$.",
+    "C": "Wyrazy $9b^2$ się redukują: $9b^2-9b^2=0$."
+   },
+   "hint": [
+    "Rozwiń oba kwadraty albo użyj wzoru $x^2-y^2=(x-y)(x+y)$.",
+    "$(a^2+6ab+9b^2)-(a^2-6ab+9b^2)$."
+   ],
+   "rozwiazanie": "$(a^2+6ab+9b^2)-(a^2-6ab+9b^2)=12ab$.",
+   "opowiesc": "Mamy uprościć wyrażenie $(a+3b)^2-(a-3b)^2$. Jest to różnica kwadratów, więc tym razem skorzystamy ze wzoru $x^2-y^2=(x-y)(x+y)$ i nie będziemy rozwijać nawiasów.\n\n---\n\nPrzyjmujemy $x=a+3b$ oraz $y=a-3b$. Obliczamy różnicę i sumę tych wyrażeń:\n$$\\begin{aligned}x-y&=a+3b-a+3b=6b,\\\\x+y&=a+3b+a-3b=2a.\\end{aligned}$$\n\n---\n\nMnożymy otrzymane wyniki:\n$$(x-y)(x+y)=6b\\cdot2a=12ab.$$\n\nPoprawna jest odpowiedź D. Rozwinięcie obu kwadratów prowadzi do tego samego: wyrazy $a^2$ i $9b^2$ się redukują, a zostaje $6ab+6ab$."
+  },
+  {
+   "id": "PP-2024-05-6-B",
+   "blizniak_od": "PP-2024-05-6",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 6 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "6",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nZbiorem wszystkich rozwiązań nierówności $$2-\\frac43x>\\frac12-x$$ jest przedział",
+   "opcje": {
+    "A": "$\\left(-\\infty,-\\tfrac92\\right)$",
+    "B": "$\\left(-\\infty,\\tfrac92\\right)$",
+    "C": "$\\left(-\\tfrac92,+\\infty\\right)$",
+    "D": "$\\left(\\tfrac92,+\\infty\\right)$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Iloraz dwóch liczb ujemnych $-9$ i $-2$ jest dodatni.",
+    "C": "Błąd znaku i zwrotu: z $-2x>-9$ wynika $x<\\tfrac92$.",
+    "D": "Przy dzieleniu przez liczbę ujemną zwrot nierówności się zmienia."
+   },
+   "hint": [
+    "Pomnóż obie strony przez $6$, aby pozbyć się ułamków.",
+    "$12-8x>3-6x$, czyli $-2x>-9$."
+   ],
+   "rozwiazanie": "$12-8x>3-6x$, $-2x>-9$, $x<\\tfrac92$. Zbiór rozwiązań: $\\left(-\\infty,\\tfrac92\\right)$.",
+   "opowiesc": "Mamy rozwiązać nierówność $2-\\frac43x>\\frac12-x$. Najpierw usuniemy ułamki, potem zbierzemy wyrazy z niewiadomą po jednej stronie. Na końcu podzielimy przez współczynnik przy $x$, zwracając uwagę na jego znak.\n\n---\n\nMianowniki to $3$ i $2$, więc mnożymy obie strony przez $6$:\n$$12-8x>3-6x.$$\n\n---\n\nPrzenosimy $6x$ na lewą stronę, a $12$ na prawą:\n$$\\begin{aligned}-8x+6x&>3-12\\\\-2x&>-9.\\end{aligned}$$\nDzielimy przez $-2$. Liczba jest ujemna, więc zwrot nierówności się zmienia:\n$$x<\\tfrac92.$$\n\n---\n\nZbiorem rozwiązań jest przedział $\\left(-\\infty,\\frac92\\right)$, czyli poprawna jest odpowiedź B. Sprawdźmy jedną liczbę z tego przedziału, na przykład $x=0$: po lewej stronie mamy $2$, po prawej $\\frac12$, a $2>\\frac12$."
+  },
+  {
+   "id": "PP-2024-05-7-B",
+   "blizniak_od": "PP-2024-05-7",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 7 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "7",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nRównanie $\\dfrac{x-4}{(x+1)(x-5)}=0$ w zbiorze liczb rzeczywistych",
+   "opcje": {
+    "A": "nie ma rozwiązania.",
+    "B": "ma dokładnie dwa rozwiązania: $(-1)$ oraz $5$.",
+    "C": "ma dokładnie jedno rozwiązanie: $4$.",
+    "D": "ma dokładnie trzy rozwiązania: $(-1)$, $4$ oraz $5$."
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Licznik zeruje się dla $x=4$, a mianownik jest wtedy różny od zera.",
+    "B": "To miejsca zerowe mianownika; dla nich wyrażenie nie ma sensu.",
+    "D": "Liczby $-1$ i $5$ nie należą do dziedziny równania."
+   },
+   "hint": [
+    "Ułamek jest równy zero, gdy jego licznik jest zerem, a mianownik nie.",
+    "$x-4=0$ daje $x=4$; sprawdź mianownik dla tej liczby."
+   ],
+   "rozwiazanie": "Dziedzina: $x\\ne-1$ i $x\\ne5$. Licznik: $x-4=0$, więc $x=4$. Mianownik dla $x=4$ jest równy $5\\cdot(-1)=-5\\ne0$, więc $4$ jest jedynym rozwiązaniem.",
+   "opowiesc": "Mamy ustalić, ile rozwiązań ma równanie $\\frac{x-4}{(x+1)(x-5)}=0$. Ułamek jest równy zero tylko wtedy, gdy zerem jest licznik, a mianownik jest od zera różny.\n\n---\n\nMianownik zeruje się dla $x=-1$ i dla $x=5$. Tych dwóch liczb nie ma w dziedzinie równania.\n\n---\n\nLicznik zeruje się, gdy\n$$x-4=0,\\quad\\text{czyli}\\quad x=4.$$\nLiczba $4$ należy do dziedziny, bo mianownik jest dla niej równy $(4+1)(4-5)=-5$.\n\nRównanie ma dokładnie jedno rozwiązanie, liczbę $4$, i poprawna jest odpowiedź C. Sprawdzenie dziedziny było potrzebne: gdyby miejsce zerowe licznika było zarazem miejscem zerowym mianownika, równanie nie miałoby rozwiązań."
+  },
+  {
+   "id": "PP-2024-05-8-B",
+   "blizniak_od": "PP-2024-05-8",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 8 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "II.2",
+    "III.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "8",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Oceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "wstep": "Dany jest wielomian $W(x)=2x^3-8x^2+6x$.",
+   "stwierdzenia": [
+    "Wielomian $W$ jest iloczynem wielomianów $F(x)=2x$ i $G(x)=x^2-4x+6$.",
+    "Liczba $3$ jest rozwiązaniem równania $W(x)=0$."
+   ],
+   "poprawna": "FP",
+   "bledy_pf": {
+    "1": "$2x(x^2-4x+6)=2x^3-8x^2+12x$, a w $W(x)$ jest $6x$.",
+    "2": "$W(3)=54-72+18=0$."
+   },
+   "hint": [
+    "Pomnóż $2x$ przez każdy składnik wielomianu $G$.",
+    "Oblicz $W(3)=2\\cdot27-8\\cdot9+6\\cdot3$."
+   ],
+   "rozwiazanie": "$2x(x^2-4x+6)=2x^3-8x^2+12x\\ne W(x)$ (F). $W(3)=54-72+18=0$ (P).",
+   "opowiesc": "Mamy ocenić dwa stwierdzenia o wielomianie $W(x)=2x^3-8x^2+6x$. Pierwsze sprawdzimy, mnożąc podane wielomiany, a drugie, obliczając wartość $W(3)$.\n\n---\n\nMnożymy $2x$ przez każdy składnik wielomianu $G(x)=x^2-4x+6$:\n$$2x\\left(x^2-4x+6\\right)=2x^3-8x^2+12x.$$\nDwa pierwsze wyrazy zgadzają się z $W(x)$, ale ostatni nie: jest $12x$, a powinno być $6x$. Pierwsze stwierdzenie jest fałszywe.\n\n---\n\nPodstawiamy $x=3$ do wzoru wielomianu $W$:\n$$\\begin{aligned}W(3)&=2\\cdot27-8\\cdot9+6\\cdot3\\\\&=54-72+18=0.\\end{aligned}$$\nLiczba $3$ jest więc rozwiązaniem równania $W(x)=0$ i drugie stwierdzenie jest prawdziwe.\n\nPoprawna odpowiedź to FP. Prawidłowy rozkład ma postać $W(x)=2x\\left(x^2-4x+3\\right)$. Przy porównywaniu wielomianów trzeba sprawdzić wszystkie wyrazy, także ostatni."
+  },
+  {
+   "id": "PP-2024-05-9-B",
+   "blizniak_od": "PP-2024-05-9",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 9 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "III.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Rozwiąż równanie** $$x^3+4x^2-5x-20=0$$ **Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wszystkie rozwiązania: $-4$, $-\\sqrt5$, $\\sqrt5$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $(x+4)(x^2-5)=0$ i rozwiązanie jednego z równań: $x=-4$ albo $x=\\pm\\sqrt5$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis lewej strony jako iloczynu, np. $(x+4)(x^2-5)$, albo jedno rozwiązanie ze sprawdzeniem, że spełnia równanie."
+    }
+   ],
+   "uwagi": [
+    "Podzielenie obu stron przez $x+4$ bez założenia $x\\ne-4$ gubi rozwiązanie i kosztuje punkty."
+   ],
+   "hint": [
+    "Pogrupuj wyrazy: dwa pierwsze i dwa ostatnie.",
+    "$x^2(x+4)-5(x+4)=(x+4)(x^2-5)$."
+   ],
+   "rozwiazanie": "$x^2(x+4)-5(x+4)=0$, $(x+4)(x^2-5)=0$. Stąd $x+4=0$ lub $x^2=5$, czyli $x=-4$, $x=\\sqrt5$ lub $x=-\\sqrt5$.",
+   "opowiesc": "Mamy rozwiązać równanie $x^3+4x^2-5x-20=0$. Zapiszemy lewą stronę jako iloczyn, grupując wyrazy parami, a potem sprawdzimy, kiedy zeruje się każdy z czynników.\n\n---\n\nZ dwóch pierwszych wyrazów wyłączamy $x^2$, a z dwóch ostatnich $-5$:\n$$x^2(x+4)-5(x+4)=0.$$\nWspólny czynnik $x+4$ wyłączamy przed nawias:\n$$(x+4)\\left(x^2-5\\right)=0.$$\n\n---\n\nIloczyn jest równy zero, gdy zerem jest co najmniej jeden z czynników:\n$$x+4=0\\quad\\text{lub}\\quad x^2-5=0.$$\nZ pierwszego równania mamy $x=-4$. Drugie, zapisane jako $x^2=5$, ma dwa rozwiązania: $x=\\sqrt5$ oraz $x=-\\sqrt5$.\n\n---\n\nRównanie ma trzy rozwiązania: $-4$, $-\\sqrt5$ oraz $\\sqrt5$.\n\nLiczbę $-4$ łatwo sprawdzić przez podstawienie: $-64+64+20-20=0$. Równanie $x^2=5$ ma także rozwiązanie ujemne, o którym nietrudno zapomnieć."
+  },
+  {
+   "id": "PP-2024-05-10-B",
+   "blizniak_od": "PP-2024-05-10",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IV.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "10",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "We wrześniu do dwóch sklepów dostarczono łącznie $2100$ zeszytów. Po tygodniu okazało się, że w pierwszym sklepie sprzedano $20\\%$ dostarczonych zeszytów, a w drugim $10\\%$. Nowych zeszytów nie dowożono. Liczba zeszytów, które pozostały w drugim sklepie, stanowiła $75\\%$ liczby zeszytów, które pozostały w pierwszym sklepie.\n\nNiech $x$ oraz $y$ oznaczają liczby zeszytów dostarczonych – odpowiednio – do pierwszego i drugiego sklepu.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nUkładem równań, którego poprawne rozwiązanie prowadzi do obliczenia liczb $x$ oraz $y$, jest",
+   "szerokie": 1,
+   "opcje": {
+    "A": "$\\begin{cases}x+y=2100\\\\0{,}8x=0{,}75\\cdot0{,}9y\\end{cases}$",
+    "B": "$\\begin{cases}x+y=2100\\\\0{,}2x\\cdot0{,}75=0{,}1y\\end{cases}$",
+    "C": "$\\begin{cases}x+y=2100\\\\0{,}25\\cdot0{,}8x=0{,}9y\\end{cases}$",
+    "D": "$\\begin{cases}x+y=2100\\\\0{,}75\\cdot0{,}8x=0{,}9y\\end{cases}$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Odwrócona zależność: to w drugim sklepie zostało $75\\%$ tego, co w pierwszym.",
+    "B": "Zapisane zeszyty sprzedane ($20\\%$ i $10\\%$), a warunek dotyczy tych, które pozostały.",
+    "C": "W drugim sklepie zostało $75\\%$ tego, co w pierwszym, czyli o $25\\%$ mniej."
+   },
+   "hint": [
+    "W pierwszym sklepie zostało $0{,}8x$ zeszytów, a w drugim $0{,}9y$.",
+    "Liczba zeszytów w drugim sklepie to $75\\%$ liczby zeszytów w pierwszym."
+   ],
+   "rozwiazanie": "Pozostało $0{,}8x$ zeszytów w pierwszym i $0{,}9y$ w drugim sklepie. Warunek: $0{,}9y=0{,}75\\cdot0{,}8x$; razem dostarczono $x+y=2100$. Rozwiązanie: $x=1260$, $y=840$.",
+   "opowiesc": "Mamy wybrać układ równań, który opisuje dostawę zeszytów do dwóch sklepów. Jedno równanie wyniknie z liczby zeszytów dostarczonych, a drugie z liczby zeszytów, które pozostały po tygodniu.\n\n---\n\nDo obu sklepów dostarczono łącznie $2100$ zeszytów:\n$$x+y=2100.$$\n\n---\n\nW pierwszym sklepie sprzedano $20\\%$ zeszytów, więc pozostało $80\\%$, czyli $0{,}8x$. W drugim sprzedano $10\\%$, pozostało $0{,}9y$. Liczba zeszytów w drugim sklepie stanowi $75\\%$ liczby zeszytów w pierwszym, zatem\n$$0{,}75\\cdot0{,}8x=0{,}9y.$$\n\nPoprawna jest odpowiedź D. Rozwiązaniem układu jest $x=1260$ i $y=840$. Pozostało więc $1008$ zeszytów w pierwszym sklepie i $756$ w drugim, a $0{,}75\\cdot1008=756$. W treści mowa o zeszytach sprzedanych, ale warunek dotyczy tych, które zostały."
+  },
+  {
+   "id": "PP-2024-05-11-B",
+   "blizniak_od": "PP-2024-05-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "IV.1",
+    "IX.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "11",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Na rysunku, w kartezjańskim układzie współrzędnych $(x,y)$, przedstawiono dwie proste równoległe, które są interpretacją geometryczną jednego z poniższych układów równań A–D.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nUkładem równań, którego interpretację geometryczną przedstawiono na rysunku, jest",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 288 288\" width=\"288\" height=\"288\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"18\" y1=\"168\" x2=\"274\" y2=\"168\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"144\" y1=\"270\" x2=\"144\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"276\" y=\"184\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"156\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><line x1=\"24\" y1=\"165\" x2=\"24\" y2=\"171\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"48\" y1=\"165\" x2=\"48\" y2=\"171\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"72\" y1=\"165\" x2=\"72\" y2=\"171\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"96\" y1=\"165\" x2=\"96\" y2=\"171\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"120\" y1=\"165\" x2=\"120\" y2=\"171\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"144\" y1=\"165\" x2=\"144\" y2=\"171\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"168\" y1=\"165\" x2=\"168\" y2=\"171\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"192\" y1=\"165\" x2=\"192\" y2=\"171\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"216\" y1=\"165\" x2=\"216\" y2=\"171\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"240\" y1=\"165\" x2=\"240\" y2=\"171\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"141\" y1=\"264\" x2=\"147\" y2=\"264\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"141\" y1=\"240\" x2=\"147\" y2=\"240\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"141\" y1=\"216\" x2=\"147\" y2=\"216\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"141\" y1=\"192\" x2=\"147\" y2=\"192\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"141\" y1=\"168\" x2=\"147\" y2=\"168\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"141\" y1=\"144\" x2=\"147\" y2=\"144\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"141\" y1=\"120\" x2=\"147\" y2=\"120\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"141\" y1=\"96\" x2=\"147\" y2=\"96\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"141\" y1=\"72\" x2=\"147\" y2=\"72\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"141\" y1=\"48\" x2=\"147\" y2=\"48\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"24\" y1=\"180\" x2=\"259.2\" y2=\"62.4\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"96\" y1=\"264\" x2=\"264\" y2=\"180\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"168\" y=\"184\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"153\" y=\"148\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"136\" y=\"184\" text-anchor=\"middle\" font-size=\"13\">0</text></svg>",
+   "opcje": {
+    "A": "$\\begin{cases}y=-\\frac12x+2\\\\[4pt] y=-\\frac12x-3\\end{cases}$",
+    "B": "$\\begin{cases}y=\\frac12x+2\\\\[4pt] y=-2x-3\\end{cases}$",
+    "C": "$\\begin{cases}y=\\frac12x+2\\\\[4pt] y=\\frac12x-3\\end{cases}$",
+    "D": "$\\begin{cases}y=\\frac12x-2\\\\[4pt] y=\\frac12x+3\\end{cases}$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Te proste są równoległe, ale to wykresy funkcji malejących; na rysunku obie funkcje rosną.",
+    "B": "Te proste mają różne współczynniki kierunkowe, więc nie są równoległe (są prostopadłe).",
+    "D": "Wyrazy wolne to miejsca przecięcia z osią $Oy$: na rysunku $2$ i $-3$, a nie $-2$ i $3$."
+   },
+   "hint": [
+    "Proste równoległe mają równe współczynniki kierunkowe.",
+    "Odczytaj z rysunku, w jakich punktach proste przecinają oś $Oy$."
+   ],
+   "rozwiazanie": "Obie proste są wykresami funkcji rosnących i są równoległe, więc mają ten sam dodatni współczynnik kierunkowy: zostają układy C i D. Proste przecinają oś $Oy$ w punktach $(0,2)$ i $(0,-3)$, więc jest to układ C.",
+   "opowiesc": "Mamy dopasować układ równań do rysunku z dwiema prostymi równoległymi. Odczytamy z rysunku dwie cechy: nachylenie prostych i punkty, w których przecinają oś $Oy$.\n\n---\n\nObie proste wznoszą się, gdy przesuwamy się w prawo, więc ich współczynniki kierunkowe są dodatnie. Proste są równoległe, zatem współczynniki są równe. Oba warunki spełniają układy C i D, w których współczynnik kierunkowy jest równy $\\frac12$.\n\n---\n\nUkłady C i D różnią się wyrazami wolnymi. Na rysunku jedna prosta przecina oś $Oy$ w punkcie $(0,2)$, a druga w punkcie $(0,-3)$. Są to więc proste\n$$y=\\tfrac12x+2\\quad\\text{oraz}\\quad y=\\tfrac12x-3.$$\n\nPoprawna jest odpowiedź C. Układ D ma te same liczby z przeciwnymi znakami, dlatego punkty na osi $Oy$ trzeba odczytać starannie."
+  },
+  {
+   "id": "PP-2024-05-12-B",
+   "blizniak_od": "PP-2024-05-12",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "12",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Funkcja liniowa $f$ jest określona wzorem $f(x)=(3k-4)x+k+2$, gdzie $k\\in\\mathbb R$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nFunkcja $f$ jest rosnąca dla każdej liczby $k$ należącej do przedziału",
+   "opcje": {
+    "A": "$(-2,+\\infty)$",
+    "B": "$(-\\infty,-2)$",
+    "C": "$\\left(\\tfrac43,+\\infty\\right)$",
+    "D": "$\\left(-\\infty,\\tfrac43\\right)$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Badany wyraz wolny $k+2$, a o monotoniczności decyduje współczynnik przy $x$.",
+    "B": "Badany wyraz wolny $k+2$, a o monotoniczności decyduje współczynnik przy $x$.",
+    "D": "Dla tych liczb $3k-4<0$, więc funkcja jest malejąca."
+   },
+   "hint": [
+    "Funkcja liniowa jest rosnąca, gdy jej współczynnik kierunkowy jest dodatni.",
+    "$3k-4>0$."
+   ],
+   "rozwiazanie": "$3k-4>0\\Rightarrow3k>4\\Rightarrow k>\\tfrac43$, czyli $k\\in\\left(\\tfrac43,+\\infty\\right)$.",
+   "opowiesc": "Mamy znaleźć wszystkie liczby $k$, dla których funkcja $f(x)=(3k-4)x+k+2$ jest rosnąca. Monotoniczność funkcji liniowej zależy wyłącznie od współczynnika przy $x$, więc wyraz wolny $k+2$ możemy pominąć.\n\n---\n\nFunkcja liniowa jest rosnąca, gdy jej współczynnik kierunkowy jest dodatni:\n$$3k-4>0.$$\n\n---\n\nDodajemy $4$ do obu stron i dzielimy przez $3$. Dzielimy przez liczbę dodatnią, więc zwrot nierówności się nie zmienia:\n$$\\begin{aligned}3k&>4\\\\k&>\\tfrac43.\\end{aligned}$$\n\nFunkcja $f$ jest rosnąca dla $k\\in\\left(\\frac43,+\\infty\\right)$, więc poprawna jest odpowiedź C. Dla $k=\\frac43$ współczynnik jest równy zero i funkcja jest stała, dlatego ta liczba nie należy do przedziału."
+  },
+  {
+   "id": "PP-2024-05-13-B",
+   "blizniak_od": "PP-2024-05-13",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "13",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Funkcje liniowe $f$ oraz $g$, określone wzorami $f(x)=2x-8$ oraz $g(x)=ax+6$, mają to samo miejsce zerowe.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWspółczynnik $a$ we wzorze funkcji $g$ jest równy",
+   "opcje": {
+    "A": "$\\left(-\\tfrac32\\right)$",
+    "B": "$\\left(-\\tfrac23\\right)$",
+    "C": "$\\tfrac23$",
+    "D": "$\\tfrac32$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Odwrócony ułamek: z $4a=-6$ wynika $a=-\\tfrac32$.",
+    "C": "Odwrócony ułamek i błąd znaku: $4a=-6$.",
+    "D": "Błąd znaku: $4a+6=0$ daje $4a=-6$."
+   },
+   "hint": [
+    "Znajdź miejsce zerowe funkcji $f$.",
+    "$f(4)=0$, więc także $g(4)=4a+6=0$."
+   ],
+   "rozwiazanie": "$2x-8=0\\Rightarrow x=4$. $g(4)=4a+6=0\\Rightarrow a=-\\tfrac64=-\\tfrac32$.",
+   "opowiesc": "Mamy obliczyć współczynnik $a$ funkcji $g(x)=ax+6$, która ma to samo miejsce zerowe co funkcja $f(x)=2x-8$. Najpierw znajdziemy miejsce zerowe funkcji $f$, a potem podstawimy je do wzoru funkcji $g$.\n\n---\n\nRozwiązujemy równanie $f(x)=0$:\n$$2x-8=0,\\quad\\text{czyli}\\quad x=4.$$\n\n---\n\nFunkcja $g$ także przyjmuje wartość zero dla $x=4$:\n$$\\begin{aligned}4a+6&=0\\\\4a&=-6\\\\a&=-\\tfrac32.\\end{aligned}$$\n\nPoprawna jest odpowiedź A. Znak wyniku można przewidzieć. Wykres funkcji $g$ przecina oś $Oy$ na wysokości $6$, a oś $Ox$ na prawo od zera, więc funkcja musi być malejąca."
+  },
+  {
+   "id": "PP-2024-05-14.1-B",
+   "blizniak_od": "PP-2024-05-14.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14.1 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "14.1",
+   "typ": "krotka",
+   "pkt": 1,
+   "tresc": "**Uzupełnij zdanie.** Wpisz odpowiedni przedział w wykropkowanym miejscu tak, aby zdanie było prawdziwe.",
+   "wstep": "W kartezjańskim układzie współrzędnych $(x,y)$ przedstawiono fragment paraboli, która jest wykresem funkcji kwadratowej $f$ (zobacz rysunek). Wierzchołek tej paraboli oraz punkty przecięcia paraboli z osiami układu współrzędnych mają obie współrzędne całkowite.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 288 368\" width=\"288\" height=\"368\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"12\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"344\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"44\" y1=\"344\" x2=\"44\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"64\" y1=\"344\" x2=\"64\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"84\" y1=\"344\" x2=\"84\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"104\" y1=\"344\" x2=\"104\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"124\" y1=\"344\" x2=\"124\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"144\" y1=\"344\" x2=\"144\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"164\" y1=\"344\" x2=\"164\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"184\" y1=\"344\" x2=\"184\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"204\" y1=\"344\" x2=\"204\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"224\" y1=\"344\" x2=\"224\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"244\" y1=\"344\" x2=\"244\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"264\" y1=\"344\" x2=\"264\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"344\" x2=\"264\" y2=\"344\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"324\" x2=\"264\" y2=\"324\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"304\" x2=\"264\" y2=\"304\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"284\" x2=\"264\" y2=\"284\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"264\" x2=\"264\" y2=\"264\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"244\" x2=\"264\" y2=\"244\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"224\" x2=\"264\" y2=\"224\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"204\" x2=\"264\" y2=\"204\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"184\" x2=\"264\" y2=\"184\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"164\" x2=\"264\" y2=\"164\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"144\" x2=\"264\" y2=\"144\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"124\" x2=\"264\" y2=\"124\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"104\" x2=\"264\" y2=\"104\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"84\" x2=\"264\" y2=\"84\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"64\" x2=\"264\" y2=\"64\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"44\" x2=\"264\" y2=\"44\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"264\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"224\" x2=\"274\" y2=\"224\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"164\" y1=\"350\" x2=\"164\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"276\" y=\"240\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">x</text><text x=\"176\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">y</text><text x=\"44\" y=\"237\" text-anchor=\"middle\" font-size=\"12\">−6</text><text x=\"84\" y=\"237\" text-anchor=\"middle\" font-size=\"12\">−4</text><text x=\"124\" y=\"237\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"204\" y=\"237\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"244\" y=\"237\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"159\" y=\"348\" text-anchor=\"end\" font-size=\"12\">−6</text><text x=\"169\" y=\"308\" text-anchor=\"start\" font-size=\"12\">−4</text><text x=\"159\" y=\"268\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"159\" y=\"188\" text-anchor=\"end\" font-size=\"12\">2</text><text x=\"159\" y=\"148\" text-anchor=\"end\" font-size=\"12\">4</text><text x=\"159\" y=\"108\" text-anchor=\"end\" font-size=\"12\">6</text><text x=\"159\" y=\"68\" text-anchor=\"end\" font-size=\"12\">8</text><text x=\"159\" y=\"28\" text-anchor=\"end\" font-size=\"12\">10</text><text x=\"159\" y=\"237\" text-anchor=\"end\" font-size=\"12\">0</text><polyline points=\"69.6,27.2 71.5,40.9 73.3,54.2 75.2,67.2 77,79.8 78.9,92.1 80.8,104 82.6,115.6 84.5,126.9 86.3,137.8 88.2,148.3 90.1,158.5 91.9,168.4 93.8,177.9 95.6,187.1 97.5,195.9 99.4,204.4 101.2,212.5 103.1,220.3 104.9,227.7 106.8,234.8 108.7,241.6 110.5,248 112.4,254 114.2,259.7 116.1,265.1 118,270.1 119.8,274.8 121.7,279.1 123.5,283.1 125.4,286.7 127.3,290 129.1,292.9 131,295.5 132.8,297.8 134.7,299.7 136.6,301.2 138.4,302.4 140.3,303.3 142.1,303.8 144,304 145.9,303.8 147.7,303.3 149.6,302.4 151.4,301.2 153.3,299.7 155.2,297.8 157,295.5 158.9,292.9 160.7,290 162.6,286.7 164.5,283.1 166.3,279.1 168.2,274.8 170,270.1 171.9,265.1 173.8,259.7 175.6,254 177.5,248 179.3,241.6 181.2,234.8 183.1,227.7 184.9,220.3 186.8,212.5 188.6,204.4 190.5,195.9 192.4,187.1 194.2,177.9 196.1,168.4 197.9,158.5 199.8,148.3 201.7,137.8 203.5,126.9 205.4,115.6 207.2,104 209.1,92.1 211,79.8 212.8,67.2 214.7,54.2 216.5,40.9 218.4,27.2\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"236\" y=\"156\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y = f(x)</text></svg>",
+   "schemat": [
+    {
+     "pkt": 1,
+     "kryterium": "Poprawne uzupełnienie zdania."
+    }
+   ],
+   "luki": [
+    {
+     "etykieta": "Zbiorem wszystkich rozwiązań nierówności $f(x)\\le0$ jest przedział",
+     "odpowiedz": "[-3,1]",
+     "akceptowane": [
+      "[-3,1]",
+      "<-3,1>"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "(-3,1)": "Nierówność jest nieostra, więc miejsca zerowe $-3$ i $1$ też ją spełniają.",
+     "[-4,0]": "To wartości, a pytamy o argumenty $x$, dla których wykres leży pod osią $Ox$ lub na niej."
+    }
+   },
+   "hint": [
+    "Szukamy argumentów, dla których wykres leży pod osią $Ox$ lub na niej.",
+    "Miejsca zerowe to $-3$ i $1$."
+   ],
+   "rozwiazanie": "Miejsca zerowe funkcji $f$ to $-3$ i $1$, a między nimi wykres leży pod osią $Ox$. Nierówność jest nieostra, więc $f(x)\\le0$ dla $x\\in[-3,1]$.",
+   "opowiesc": "Mamy odczytać z wykresu zbiór rozwiązań nierówności $f(x)\\le0$. Szukamy argumentów $x$, dla których wykres leży pod osią $Ox$ lub ma z nią punkt wspólny.\n\n---\n\nParabola przecina oś $Ox$ w punktach $(-3,0)$ i $(1,0)$. Ma ramiona skierowane w górę, więc pod osią leży ta część wykresu, która znajduje się między miejscami zerowymi.\n\n---\n\nNierówność jest nieostra, dlatego argumenty $-3$ i $1$, dla których wartość jest równa zero, także ją spełniają. Zbiorem rozwiązań jest przedział $[-3,1]$.\n\nGdyby nierówność miała postać $f(x)<0$, przedział byłby otwarty: $(-3,1)$."
+  },
+  {
+   "id": "PP-2024-05-14.2-B",
+   "blizniak_od": "PP-2024-05-14.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14.2 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "14.2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nFunkcja kwadratowa $f$ jest określona wzorem",
+   "wstep": "W kartezjańskim układzie współrzędnych $(x,y)$ przedstawiono fragment paraboli, która jest wykresem funkcji kwadratowej $f$ (zobacz rysunek). Wierzchołek tej paraboli oraz punkty przecięcia paraboli z osiami układu współrzędnych mają obie współrzędne całkowite.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 288 368\" width=\"288\" height=\"368\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"12\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"344\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"44\" y1=\"344\" x2=\"44\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"64\" y1=\"344\" x2=\"64\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"84\" y1=\"344\" x2=\"84\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"104\" y1=\"344\" x2=\"104\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"124\" y1=\"344\" x2=\"124\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"144\" y1=\"344\" x2=\"144\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"164\" y1=\"344\" x2=\"164\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"184\" y1=\"344\" x2=\"184\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"204\" y1=\"344\" x2=\"204\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"224\" y1=\"344\" x2=\"224\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"244\" y1=\"344\" x2=\"244\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"264\" y1=\"344\" x2=\"264\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"344\" x2=\"264\" y2=\"344\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"324\" x2=\"264\" y2=\"324\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"304\" x2=\"264\" y2=\"304\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"284\" x2=\"264\" y2=\"284\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"264\" x2=\"264\" y2=\"264\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"244\" x2=\"264\" y2=\"244\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"224\" x2=\"264\" y2=\"224\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"204\" x2=\"264\" y2=\"204\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"184\" x2=\"264\" y2=\"184\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"164\" x2=\"264\" y2=\"164\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"144\" x2=\"264\" y2=\"144\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"124\" x2=\"264\" y2=\"124\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"104\" x2=\"264\" y2=\"104\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"84\" x2=\"264\" y2=\"84\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"64\" x2=\"264\" y2=\"64\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"44\" x2=\"264\" y2=\"44\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"264\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"224\" x2=\"274\" y2=\"224\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"164\" y1=\"350\" x2=\"164\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"276\" y=\"240\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">x</text><text x=\"176\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">y</text><text x=\"44\" y=\"237\" text-anchor=\"middle\" font-size=\"12\">−6</text><text x=\"84\" y=\"237\" text-anchor=\"middle\" font-size=\"12\">−4</text><text x=\"124\" y=\"237\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"204\" y=\"237\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"244\" y=\"237\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"159\" y=\"348\" text-anchor=\"end\" font-size=\"12\">−6</text><text x=\"169\" y=\"308\" text-anchor=\"start\" font-size=\"12\">−4</text><text x=\"159\" y=\"268\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"159\" y=\"188\" text-anchor=\"end\" font-size=\"12\">2</text><text x=\"159\" y=\"148\" text-anchor=\"end\" font-size=\"12\">4</text><text x=\"159\" y=\"108\" text-anchor=\"end\" font-size=\"12\">6</text><text x=\"159\" y=\"68\" text-anchor=\"end\" font-size=\"12\">8</text><text x=\"159\" y=\"28\" text-anchor=\"end\" font-size=\"12\">10</text><text x=\"159\" y=\"237\" text-anchor=\"end\" font-size=\"12\">0</text><polyline points=\"69.6,27.2 71.5,40.9 73.3,54.2 75.2,67.2 77,79.8 78.9,92.1 80.8,104 82.6,115.6 84.5,126.9 86.3,137.8 88.2,148.3 90.1,158.5 91.9,168.4 93.8,177.9 95.6,187.1 97.5,195.9 99.4,204.4 101.2,212.5 103.1,220.3 104.9,227.7 106.8,234.8 108.7,241.6 110.5,248 112.4,254 114.2,259.7 116.1,265.1 118,270.1 119.8,274.8 121.7,279.1 123.5,283.1 125.4,286.7 127.3,290 129.1,292.9 131,295.5 132.8,297.8 134.7,299.7 136.6,301.2 138.4,302.4 140.3,303.3 142.1,303.8 144,304 145.9,303.8 147.7,303.3 149.6,302.4 151.4,301.2 153.3,299.7 155.2,297.8 157,295.5 158.9,292.9 160.7,290 162.6,286.7 164.5,283.1 166.3,279.1 168.2,274.8 170,270.1 171.9,265.1 173.8,259.7 175.6,254 177.5,248 179.3,241.6 181.2,234.8 183.1,227.7 184.9,220.3 186.8,212.5 188.6,204.4 190.5,195.9 192.4,187.1 194.2,177.9 196.1,168.4 197.9,158.5 199.8,148.3 201.7,137.8 203.5,126.9 205.4,115.6 207.2,104 209.1,92.1 211,79.8 212.8,67.2 214.7,54.2 216.5,40.9 218.4,27.2\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"236\" y=\"156\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y = f(x)</text></svg>",
+   "opcje": {
+    "A": "$f(x)=(x-1)^2-4$",
+    "B": "$f(x)=(x+1)^2+4$",
+    "C": "$f(x)=(x+1)^2-4$",
+    "D": "$f(x)=(x-1)^2+4$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Wierzchołek tej paraboli to $(1,-4)$; dla $p=-1$ w nawiasie jest $x+1$.",
+    "B": "Druga współrzędna wierzchołka to $-4$, więc na końcu wzoru stoi $-4$.",
+    "D": "Wierzchołek tej paraboli to $(1,4)$, a na rysunku $(-1,-4)$."
+   },
+   "hint": [
+    "Odczytaj wierzchołek paraboli i skorzystaj z postaci kanonicznej $a(x-p)^2+q$.",
+    "Wierzchołek to $(-1,-4)$, a ramiona są skierowane w górę."
+   ],
+   "rozwiazanie": "Wierzchołek $(-1,-4)$, więc $f(x)=a(x+1)^2-4$. Z $f(1)=0$ mamy $4a-4=0$, $a=1$, zatem $f(x)=(x+1)^2-4$.",
+   "opowiesc": "Mamy rozpoznać wzór funkcji kwadratowej na podstawie wykresu. Odpowiedzi zapisano w postaci kanonicznej $f(x)=a(x-p)^2+q$, więc zaczniemy od odczytania wierzchołka $(p,q)$.\n\n---\n\nWierzchołkiem paraboli jest punkt $(-1,-4)$, zatem $p=-1$ i $q=-4$. Podstawiamy te liczby:\n$$\\begin{aligned}f(x)&=a\\left(x-(-1)\\right)^2-4\\\\&=a(x+1)^2-4.\\end{aligned}$$\n\n---\n\nWspółczynnik $a$ wyznaczymy z punktu $(1,0)$, przez który przechodzi wykres:\n$$\\begin{aligned}a\\cdot(1+1)^2-4&=0\\\\4a&=4\\\\a&=1.\\end{aligned}$$\n\nZatem $f(x)=(x+1)^2-4$ i poprawna jest odpowiedź C. Pierwsza współrzędna wierzchołka jest ujemna, a mimo to w nawiasie stoi plus: wyrażenie $x+1$ zeruje się właśnie dla $x=-1$."
+  },
+  {
+   "id": "PP-2024-05-14.3-B",
+   "blizniak_od": "PP-2024-05-14.3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14.3 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.3",
+    "V.11"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "14.3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDla funkcji $f$ prawdziwa jest równość",
+   "wstep": "W kartezjańskim układzie współrzędnych $(x,y)$ przedstawiono fragment paraboli, która jest wykresem funkcji kwadratowej $f$ (zobacz rysunek). Wierzchołek tej paraboli oraz punkty przecięcia paraboli z osiami układu współrzędnych mają obie współrzędne całkowite.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 288 368\" width=\"288\" height=\"368\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"12\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"344\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"44\" y1=\"344\" x2=\"44\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"64\" y1=\"344\" x2=\"64\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"84\" y1=\"344\" x2=\"84\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"104\" y1=\"344\" x2=\"104\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"124\" y1=\"344\" x2=\"124\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"144\" y1=\"344\" x2=\"144\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"164\" y1=\"344\" x2=\"164\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"184\" y1=\"344\" x2=\"184\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"204\" y1=\"344\" x2=\"204\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"224\" y1=\"344\" x2=\"224\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"244\" y1=\"344\" x2=\"244\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"264\" y1=\"344\" x2=\"264\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"344\" x2=\"264\" y2=\"344\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"324\" x2=\"264\" y2=\"324\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"304\" x2=\"264\" y2=\"304\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"284\" x2=\"264\" y2=\"284\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"264\" x2=\"264\" y2=\"264\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"244\" x2=\"264\" y2=\"244\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"224\" x2=\"264\" y2=\"224\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"204\" x2=\"264\" y2=\"204\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"184\" x2=\"264\" y2=\"184\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"164\" x2=\"264\" y2=\"164\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"144\" x2=\"264\" y2=\"144\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"124\" x2=\"264\" y2=\"124\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"104\" x2=\"264\" y2=\"104\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"84\" x2=\"264\" y2=\"84\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"64\" x2=\"264\" y2=\"64\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"44\" x2=\"264\" y2=\"44\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"264\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"224\" x2=\"274\" y2=\"224\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"164\" y1=\"350\" x2=\"164\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"276\" y=\"240\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">x</text><text x=\"176\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">y</text><text x=\"44\" y=\"237\" text-anchor=\"middle\" font-size=\"12\">−6</text><text x=\"84\" y=\"237\" text-anchor=\"middle\" font-size=\"12\">−4</text><text x=\"124\" y=\"237\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"204\" y=\"237\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"244\" y=\"237\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"159\" y=\"348\" text-anchor=\"end\" font-size=\"12\">−6</text><text x=\"169\" y=\"308\" text-anchor=\"start\" font-size=\"12\">−4</text><text x=\"159\" y=\"268\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"159\" y=\"188\" text-anchor=\"end\" font-size=\"12\">2</text><text x=\"159\" y=\"148\" text-anchor=\"end\" font-size=\"12\">4</text><text x=\"159\" y=\"108\" text-anchor=\"end\" font-size=\"12\">6</text><text x=\"159\" y=\"68\" text-anchor=\"end\" font-size=\"12\">8</text><text x=\"159\" y=\"28\" text-anchor=\"end\" font-size=\"12\">10</text><text x=\"159\" y=\"237\" text-anchor=\"end\" font-size=\"12\">0</text><polyline points=\"69.6,27.2 71.5,40.9 73.3,54.2 75.2,67.2 77,79.8 78.9,92.1 80.8,104 82.6,115.6 84.5,126.9 86.3,137.8 88.2,148.3 90.1,158.5 91.9,168.4 93.8,177.9 95.6,187.1 97.5,195.9 99.4,204.4 101.2,212.5 103.1,220.3 104.9,227.7 106.8,234.8 108.7,241.6 110.5,248 112.4,254 114.2,259.7 116.1,265.1 118,270.1 119.8,274.8 121.7,279.1 123.5,283.1 125.4,286.7 127.3,290 129.1,292.9 131,295.5 132.8,297.8 134.7,299.7 136.6,301.2 138.4,302.4 140.3,303.3 142.1,303.8 144,304 145.9,303.8 147.7,303.3 149.6,302.4 151.4,301.2 153.3,299.7 155.2,297.8 157,295.5 158.9,292.9 160.7,290 162.6,286.7 164.5,283.1 166.3,279.1 168.2,274.8 170,270.1 171.9,265.1 173.8,259.7 175.6,254 177.5,248 179.3,241.6 181.2,234.8 183.1,227.7 184.9,220.3 186.8,212.5 188.6,204.4 190.5,195.9 192.4,187.1 194.2,177.9 196.1,168.4 197.9,158.5 199.8,148.3 201.7,137.8 203.5,126.9 205.4,115.6 207.2,104 209.1,92.1 211,79.8 212.8,67.2 214.7,54.2 216.5,40.9 218.4,27.2\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"236\" y=\"156\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y = f(x)</text></svg>",
+   "opcje": {
+    "A": "$f(-5)=f(2)$",
+    "B": "$f(-5)=f(3)$",
+    "C": "$f(-5)=f(4)$",
+    "D": "$f(-5)=f(5)$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Liczby $-5$ i $2$ nie są równo odległe od $-1$: odległości to $4$ i $3$.",
+    "C": "Liczby $-5$ i $4$ nie są równo odległe od $-1$: odległości to $4$ i $5$.",
+    "D": "Osią symetrii jest prosta $x=-1$, a nie oś $Oy$."
+   },
+   "hint": [
+    "Parabola jest symetryczna względem prostej $x=-1$.",
+    "Liczba $-5$ jest odległa od $-1$ o $4$. Która liczba po drugiej stronie też?"
+   ],
+   "rozwiazanie": "Osią symetrii paraboli jest prosta $x=-1$. Liczby $-5$ i $3$ są od $-1$ równo odległe (o $4$), więc $f(-5)=f(3)$. Obie wartości są równe $12$.",
+   "opowiesc": "Mamy wskazać argument, dla którego funkcja $f$ przyjmuje tę samą wartość co dla $-5$. Wykorzystamy symetrię paraboli.\n\n---\n\nOś symetrii przechodzi przez wierzchołek $(-1,-4)$, więc jest nią prosta $x=-1$. Równe wartości funkcja przyjmuje dla argumentów jednakowo odległych od $-1$.\n\n---\n\nLiczba $-5$ leży o $4$ jednostki na lewo od $-1$. O $4$ jednostki na prawo leży liczba\n$$-1+4=3.$$\n\nZatem $f(-5)=f(3)$ i poprawna jest odpowiedź B. Rachunek to potwierdza: $(-5+1)^2-4=12$ oraz $(3+1)^2-4=12$. Odpowiedź D byłaby poprawna, gdyby osią symetrii była oś $Oy$."
+  },
+  {
+   "id": "PP-2024-05-14.4-B",
+   "blizniak_od": "PP-2024-05-14.4",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14.4 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.12"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "14.4",
+   "typ": "uzupelnij",
+   "pkt": 2,
+   "tresc": "Funkcje kwadratowe $g$ oraz $h$ są określone za pomocą funkcji $f$ następująco: $g(x)=f(x-2)$, $h(x)=f(x)+2$. Na rysunkach A–F przedstawiono, w kartezjańskim układzie współrzędnych $(x,y)$, fragmenty wykresów różnych funkcji – w tym fragment wykresu funkcji $g$ oraz fragment wykresu funkcji $h$.\n\n**Każdej z funkcji $g$ oraz $h$ przyporządkuj fragment jej wykresu.** Wpisz właściwą odpowiedź, wybraną spośród oznaczonych literami A–F.",
+   "wstep": "Wykresem funkcji kwadratowej $f$ jest parabola o wierzchołku $(-1,-4)$, która przecina oś $Ox$ w punktach $(-3,0)$ i $(1,0)$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 384 828\" width=\"384\" height=\"828\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><svg x=\"6\" y=\"4\" width=\"184\" height=\"268\" viewBox=\"0 0 184 268\" font-size=\"11\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"22\" y1=\"246\" x2=\"22\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"36\" y1=\"246\" x2=\"36\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"246\" x2=\"50\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"64\" y1=\"246\" x2=\"64\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"78\" y1=\"246\" x2=\"78\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"92\" y1=\"246\" x2=\"92\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"106\" y1=\"246\" x2=\"106\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"246\" x2=\"120\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"134\" y1=\"246\" x2=\"134\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"148\" y1=\"246\" x2=\"148\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"162\" y1=\"246\" x2=\"162\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"246\" x2=\"162\" y2=\"246\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"232\" x2=\"162\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"218\" x2=\"162\" y2=\"218\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"204\" x2=\"162\" y2=\"204\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"190\" x2=\"162\" y2=\"190\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"176\" x2=\"162\" y2=\"176\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"162\" x2=\"162\" y2=\"162\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"148\" x2=\"162\" y2=\"148\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"134\" x2=\"162\" y2=\"134\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"120\" x2=\"162\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"106\" x2=\"162\" y2=\"106\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"92\" x2=\"162\" y2=\"92\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"78\" x2=\"162\" y2=\"78\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"64\" x2=\"162\" y2=\"64\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"50\" x2=\"162\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"36\" x2=\"162\" y2=\"36\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"22\" x2=\"162\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"16\" y1=\"162\" x2=\"172\" y2=\"162\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"134\" y1=\"252\" x2=\"134\" y2=\"12\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"174\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\">x</text><text x=\"146\" y=\"18\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\">y</text><text x=\"22\" y=\"175\" text-anchor=\"middle\" font-size=\"11\">−8</text><text x=\"50\" y=\"175\" text-anchor=\"middle\" font-size=\"11\">−6</text><text x=\"78\" y=\"175\" text-anchor=\"middle\" font-size=\"11\">−4</text><text x=\"106\" y=\"175\" text-anchor=\"middle\" font-size=\"11\">−2</text><text x=\"162\" y=\"175\" text-anchor=\"middle\" font-size=\"11\">2</text><text x=\"129\" y=\"250\" text-anchor=\"end\" font-size=\"11\">−6</text><text x=\"129\" y=\"222\" text-anchor=\"end\" font-size=\"11\">−4</text><text x=\"129\" y=\"194\" text-anchor=\"end\" font-size=\"11\">−2</text><text x=\"129\" y=\"138\" text-anchor=\"end\" font-size=\"11\">2</text><text x=\"129\" y=\"110\" text-anchor=\"end\" font-size=\"11\">4</text><text x=\"129\" y=\"82\" text-anchor=\"end\" font-size=\"11\">6</text><text x=\"129\" y=\"54\" text-anchor=\"end\" font-size=\"11\">8</text><text x=\"129\" y=\"26\" text-anchor=\"end\" font-size=\"11\">10</text><text x=\"129\" y=\"175\" text-anchor=\"end\" font-size=\"11\">0</text><polyline points=\"39.9,23.7 41.2,33.3 42.5,42.7 43.8,51.8 45.1,60.7 46.4,69.3 47.7,77.6 49,85.8 50.3,93.7 51.6,101.3 52.9,108.7 54.2,115.9 55.5,122.8 56.8,129.5 58.1,135.9 59.4,142.1 60.7,148.1 62,153.8 63.3,159.2 64.6,164.5 65.9,169.4 67.2,174.2 68.5,178.7 69.8,182.9 71.1,186.9 72.4,190.7 73.7,194.2 75.1,197.5 76.4,200.5 77.7,203.3 79,205.9 80.3,208.2 81.6,210.2 82.9,212.1 84.2,213.6 85.5,215 86.8,216.1 88.1,216.9 89.4,217.5 90.7,217.9 92,218 93.3,217.9 94.6,217.5 95.9,216.9 97.2,216.1 98.5,215 99.8,213.6 101.1,212.1 102.4,210.2 103.7,208.2 105,205.9 106.3,203.3 107.6,200.5 108.9,197.5 110.3,194.2 111.6,190.7 112.9,186.9 114.2,182.9 115.5,178.7 116.8,174.2 118.1,169.4 119.4,164.5 120.7,159.2 122,153.8 123.3,148.1 124.6,142.1 125.9,135.9 127.2,129.5 128.5,122.8 129.8,115.9 131.1,108.7 132.4,101.3 133.7,93.7 135,85.8 136.3,77.6 137.6,69.3 138.9,60.7 140.2,51.8 141.5,42.7 142.8,33.3 144.2,23.7\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg><text x=\"14\" y=\"19\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">A.</text><svg x=\"198\" y=\"4\" width=\"184\" height=\"268\" viewBox=\"0 0 184 268\" font-size=\"11\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"22\" y1=\"246\" x2=\"22\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"36\" y1=\"246\" x2=\"36\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"246\" x2=\"50\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"64\" y1=\"246\" x2=\"64\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"78\" y1=\"246\" x2=\"78\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"92\" y1=\"246\" x2=\"92\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"106\" y1=\"246\" x2=\"106\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"246\" x2=\"120\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"134\" y1=\"246\" x2=\"134\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"148\" y1=\"246\" x2=\"148\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"162\" y1=\"246\" x2=\"162\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"246\" x2=\"162\" y2=\"246\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"232\" x2=\"162\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"218\" x2=\"162\" y2=\"218\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"204\" x2=\"162\" y2=\"204\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"190\" x2=\"162\" y2=\"190\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"176\" x2=\"162\" y2=\"176\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"162\" x2=\"162\" y2=\"162\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"148\" x2=\"162\" y2=\"148\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"134\" x2=\"162\" y2=\"134\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"120\" x2=\"162\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"106\" x2=\"162\" y2=\"106\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"92\" x2=\"162\" y2=\"92\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"78\" x2=\"162\" y2=\"78\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"64\" x2=\"162\" y2=\"64\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"50\" x2=\"162\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"36\" x2=\"162\" y2=\"36\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"22\" x2=\"162\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"16\" y1=\"134\" x2=\"172\" y2=\"134\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"106\" y1=\"252\" x2=\"106\" y2=\"12\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"174\" y=\"150\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\">x</text><text x=\"118\" y=\"18\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\">y</text><text x=\"22\" y=\"147\" text-anchor=\"middle\" font-size=\"11\">−6</text><text x=\"50\" y=\"147\" text-anchor=\"middle\" font-size=\"11\">−4</text><text x=\"78\" y=\"147\" text-anchor=\"middle\" font-size=\"11\">−2</text><text x=\"134\" y=\"147\" text-anchor=\"middle\" font-size=\"11\">2</text><text x=\"162\" y=\"147\" text-anchor=\"middle\" font-size=\"11\">4</text><text x=\"101\" y=\"250\" text-anchor=\"end\" font-size=\"11\">−8</text><text x=\"111\" y=\"222\" text-anchor=\"start\" font-size=\"11\">−6</text><text x=\"101\" y=\"194\" text-anchor=\"end\" font-size=\"11\">−4</text><text x=\"101\" y=\"166\" text-anchor=\"end\" font-size=\"11\">−2</text><text x=\"101\" y=\"110\" text-anchor=\"end\" font-size=\"11\">2</text><text x=\"101\" y=\"82\" text-anchor=\"end\" font-size=\"11\">4</text><text x=\"101\" y=\"54\" text-anchor=\"end\" font-size=\"11\">6</text><text x=\"101\" y=\"26\" text-anchor=\"end\" font-size=\"11\">8</text><text x=\"101\" y=\"147\" text-anchor=\"end\" font-size=\"11\">0</text><polyline points=\"39.9,23.7 41.2,33.3 42.5,42.7 43.8,51.8 45.1,60.7 46.4,69.3 47.7,77.6 49,85.8 50.3,93.7 51.6,101.3 52.9,108.7 54.2,115.9 55.5,122.8 56.8,129.5 58.1,135.9 59.4,142.1 60.7,148.1 62,153.8 63.3,159.2 64.6,164.5 65.9,169.4 67.2,174.2 68.5,178.7 69.8,182.9 71.1,186.9 72.4,190.7 73.7,194.2 75.1,197.5 76.4,200.5 77.7,203.3 79,205.9 80.3,208.2 81.6,210.2 82.9,212.1 84.2,213.6 85.5,215 86.8,216.1 88.1,216.9 89.4,217.5 90.7,217.9 92,218 93.3,217.9 94.6,217.5 95.9,216.9 97.2,216.1 98.5,215 99.8,213.6 101.1,212.1 102.4,210.2 103.7,208.2 105,205.9 106.3,203.3 107.6,200.5 108.9,197.5 110.3,194.2 111.6,190.7 112.9,186.9 114.2,182.9 115.5,178.7 116.8,174.2 118.1,169.4 119.4,164.5 120.7,159.2 122,153.8 123.3,148.1 124.6,142.1 125.9,135.9 127.2,129.5 128.5,122.8 129.8,115.9 131.1,108.7 132.4,101.3 133.7,93.7 135,85.8 136.3,77.6 137.6,69.3 138.9,60.7 140.2,51.8 141.5,42.7 142.8,33.3 144.2,23.7\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg><text x=\"206\" y=\"19\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">B.</text><svg x=\"6\" y=\"280\" width=\"184\" height=\"268\" viewBox=\"0 0 184 268\" font-size=\"11\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"22\" y1=\"246\" x2=\"22\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"36\" y1=\"246\" x2=\"36\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"246\" x2=\"50\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"64\" y1=\"246\" x2=\"64\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"78\" y1=\"246\" x2=\"78\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"92\" y1=\"246\" x2=\"92\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"106\" y1=\"246\" x2=\"106\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"246\" x2=\"120\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"134\" y1=\"246\" x2=\"134\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"148\" y1=\"246\" x2=\"148\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"162\" y1=\"246\" x2=\"162\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"246\" x2=\"162\" y2=\"246\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"232\" x2=\"162\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"218\" x2=\"162\" y2=\"218\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"204\" x2=\"162\" y2=\"204\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"190\" x2=\"162\" y2=\"190\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"176\" x2=\"162\" y2=\"176\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"162\" x2=\"162\" y2=\"162\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"148\" x2=\"162\" y2=\"148\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"134\" x2=\"162\" y2=\"134\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"120\" x2=\"162\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"106\" x2=\"162\" y2=\"106\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"92\" x2=\"162\" y2=\"92\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"78\" x2=\"162\" y2=\"78\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"64\" x2=\"162\" y2=\"64\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"50\" x2=\"162\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"36\" x2=\"162\" y2=\"36\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"22\" x2=\"162\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"16\" y1=\"162\" x2=\"172\" y2=\"162\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"78\" y1=\"252\" x2=\"78\" y2=\"12\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"174\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\">x</text><text x=\"90\" y=\"18\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\">y</text><text x=\"22\" y=\"175\" text-anchor=\"middle\" font-size=\"11\">−4</text><text x=\"50\" y=\"175\" text-anchor=\"middle\" font-size=\"11\">−2</text><text x=\"106\" y=\"175\" text-anchor=\"middle\" font-size=\"11\">2</text><text x=\"134\" y=\"175\" text-anchor=\"middle\" font-size=\"11\">4</text><text x=\"162\" y=\"175\" text-anchor=\"middle\" font-size=\"11\">6</text><text x=\"73\" y=\"250\" text-anchor=\"end\" font-size=\"11\">−6</text><text x=\"73\" y=\"222\" text-anchor=\"end\" font-size=\"11\">−4</text><text x=\"83\" y=\"194\" text-anchor=\"start\" font-size=\"11\">−2</text><text x=\"73\" y=\"138\" text-anchor=\"end\" font-size=\"11\">2</text><text x=\"73\" y=\"110\" text-anchor=\"end\" font-size=\"11\">4</text><text x=\"73\" y=\"82\" text-anchor=\"end\" font-size=\"11\">6</text><text x=\"73\" y=\"54\" text-anchor=\"end\" font-size=\"11\">8</text><text x=\"73\" y=\"26\" text-anchor=\"end\" font-size=\"11\">10</text><text x=\"83\" y=\"175\" text-anchor=\"start\" font-size=\"11\">0</text><polyline points=\"39.8,23.7 41.2,33.3 42.5,42.7 43.8,51.8 45.1,60.7 46.4,69.3 47.7,77.6 49,85.8 50.3,93.7 51.6,101.3 52.9,108.7 54.2,115.9 55.5,122.8 56.8,129.5 58.1,135.9 59.4,142.1 60.7,148.1 62,153.8 63.3,159.2 64.6,164.5 65.9,169.4 67.2,174.2 68.5,178.7 69.8,182.9 71.1,186.9 72.4,190.7 73.7,194.2 75.1,197.5 76.4,200.5 77.7,203.3 79,205.9 80.3,208.2 81.6,210.2 82.9,212.1 84.2,213.6 85.5,215 86.8,216.1 88.1,216.9 89.4,217.5 90.7,217.9 92,218 93.3,217.9 94.6,217.5 95.9,216.9 97.2,216.1 98.5,215 99.8,213.6 101.1,212.1 102.4,210.2 103.7,208.2 105,205.9 106.3,203.3 107.6,200.5 108.9,197.5 110.3,194.2 111.6,190.7 112.9,186.9 114.2,182.9 115.5,178.7 116.8,174.2 118.1,169.4 119.4,164.5 120.7,159.2 122,153.8 123.3,148.1 124.6,142.1 125.9,135.9 127.2,129.5 128.5,122.8 129.8,115.9 131.1,108.7 132.4,101.3 133.7,93.7 135,85.8 136.3,77.6 137.6,69.3 138.9,60.7 140.2,51.8 141.5,42.7 142.8,33.3 144.1,23.7\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg><text x=\"14\" y=\"295\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">C.</text><svg x=\"198\" y=\"280\" width=\"184\" height=\"268\" viewBox=\"0 0 184 268\" font-size=\"11\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"22\" y1=\"246\" x2=\"22\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"36\" y1=\"246\" x2=\"36\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"246\" x2=\"50\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"64\" y1=\"246\" x2=\"64\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"78\" y1=\"246\" x2=\"78\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"92\" y1=\"246\" x2=\"92\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"106\" y1=\"246\" x2=\"106\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"246\" x2=\"120\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"134\" y1=\"246\" x2=\"134\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"148\" y1=\"246\" x2=\"148\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"162\" y1=\"246\" x2=\"162\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"246\" x2=\"162\" y2=\"246\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"232\" x2=\"162\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"218\" x2=\"162\" y2=\"218\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"204\" x2=\"162\" y2=\"204\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"190\" x2=\"162\" y2=\"190\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"176\" x2=\"162\" y2=\"176\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"162\" x2=\"162\" y2=\"162\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"148\" x2=\"162\" y2=\"148\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"134\" x2=\"162\" y2=\"134\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"120\" x2=\"162\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"106\" x2=\"162\" y2=\"106\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"92\" x2=\"162\" y2=\"92\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"78\" x2=\"162\" y2=\"78\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"64\" x2=\"162\" y2=\"64\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"50\" x2=\"162\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"36\" x2=\"162\" y2=\"36\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"22\" x2=\"162\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"16\" y1=\"106\" x2=\"172\" y2=\"106\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"106\" y1=\"252\" x2=\"106\" y2=\"12\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"174\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\">x</text><text x=\"118\" y=\"18\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\">y</text><text x=\"22\" y=\"119\" text-anchor=\"middle\" font-size=\"11\">−6</text><text x=\"50\" y=\"119\" text-anchor=\"middle\" font-size=\"11\">−4</text><text x=\"78\" y=\"119\" text-anchor=\"middle\" font-size=\"11\">−2</text><text x=\"134\" y=\"119\" text-anchor=\"middle\" font-size=\"11\">2</text><text x=\"162\" y=\"119\" text-anchor=\"middle\" font-size=\"11\">4</text><text x=\"101\" y=\"250\" text-anchor=\"end\" font-size=\"11\">−10</text><text x=\"101\" y=\"222\" text-anchor=\"end\" font-size=\"11\">−8</text><text x=\"101\" y=\"194\" text-anchor=\"end\" font-size=\"11\">−6</text><text x=\"101\" y=\"166\" text-anchor=\"end\" font-size=\"11\">−4</text><text x=\"101\" y=\"138\" text-anchor=\"end\" font-size=\"11\">−2</text><text x=\"101\" y=\"82\" text-anchor=\"end\" font-size=\"11\">2</text><text x=\"111\" y=\"54\" text-anchor=\"start\" font-size=\"11\">4</text><text x=\"101\" y=\"26\" text-anchor=\"end\" font-size=\"11\">6</text><text x=\"101\" y=\"119\" text-anchor=\"end\" font-size=\"11\">0</text><polyline points=\"39.9,244.3 41.2,234.7 42.5,225.3 43.8,216.2 45.1,207.3 46.4,198.7 47.7,190.4 49,182.2 50.3,174.3 51.6,166.7 52.9,159.3 54.2,152.1 55.5,145.2 56.8,138.5 58.1,132.1 59.4,125.9 60.7,119.9 62,114.2 63.3,108.8 64.6,103.5 65.9,98.6 67.2,93.8 68.5,89.3 69.8,85.1 71.1,81.1 72.4,77.3 73.7,73.8 75.1,70.5 76.4,67.5 77.7,64.7 79,62.1 80.3,59.8 81.6,57.8 82.9,55.9 84.2,54.4 85.5,53 86.8,51.9 88.1,51.1 89.4,50.5 90.7,50.1 92,50 93.3,50.1 94.6,50.5 95.9,51.1 97.2,51.9 98.5,53 99.8,54.4 101.1,55.9 102.4,57.8 103.7,59.8 105,62.1 106.3,64.7 107.6,67.5 108.9,70.5 110.3,73.8 111.6,77.3 112.9,81.1 114.2,85.1 115.5,89.3 116.8,93.8 118.1,98.6 119.4,103.5 120.7,108.8 122,114.2 123.3,119.9 124.6,125.9 125.9,132.1 127.2,138.5 128.5,145.2 129.8,152.1 131.1,159.3 132.4,166.7 133.7,174.3 135,182.2 136.3,190.4 137.6,198.7 138.9,207.3 140.2,216.2 141.5,225.3 142.8,234.7 144.2,244.3\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg><text x=\"206\" y=\"295\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">D.</text><svg x=\"6\" y=\"556\" width=\"184\" height=\"268\" viewBox=\"0 0 184 268\" font-size=\"11\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"22\" y1=\"246\" x2=\"22\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"36\" y1=\"246\" x2=\"36\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"246\" x2=\"50\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"64\" y1=\"246\" x2=\"64\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"78\" y1=\"246\" x2=\"78\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"92\" y1=\"246\" x2=\"92\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"106\" y1=\"246\" x2=\"106\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"246\" x2=\"120\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"134\" y1=\"246\" x2=\"134\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"148\" y1=\"246\" x2=\"148\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"162\" y1=\"246\" x2=\"162\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"246\" x2=\"162\" y2=\"246\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"232\" x2=\"162\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"218\" x2=\"162\" y2=\"218\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"204\" x2=\"162\" y2=\"204\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"190\" x2=\"162\" y2=\"190\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"176\" x2=\"162\" y2=\"176\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"162\" x2=\"162\" y2=\"162\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"148\" x2=\"162\" y2=\"148\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"134\" x2=\"162\" y2=\"134\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"120\" x2=\"162\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"106\" x2=\"162\" y2=\"106\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"92\" x2=\"162\" y2=\"92\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"78\" x2=\"162\" y2=\"78\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"64\" x2=\"162\" y2=\"64\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"50\" x2=\"162\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"36\" x2=\"162\" y2=\"36\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"22\" x2=\"162\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"16\" y1=\"162\" x2=\"172\" y2=\"162\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"106\" y1=\"252\" x2=\"106\" y2=\"12\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"174\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\">x</text><text x=\"118\" y=\"18\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\">y</text><text x=\"22\" y=\"175\" text-anchor=\"middle\" font-size=\"11\">−6</text><text x=\"50\" y=\"175\" text-anchor=\"middle\" font-size=\"11\">−4</text><text x=\"78\" y=\"157\" text-anchor=\"middle\" font-size=\"11\">−2</text><text x=\"134\" y=\"175\" text-anchor=\"middle\" font-size=\"11\">2</text><text x=\"162\" y=\"175\" text-anchor=\"middle\" font-size=\"11\">4</text><text x=\"101\" y=\"250\" text-anchor=\"end\" font-size=\"11\">−6</text><text x=\"101\" y=\"222\" text-anchor=\"end\" font-size=\"11\">−4</text><text x=\"111\" y=\"194\" text-anchor=\"start\" font-size=\"11\">−2</text><text x=\"101\" y=\"138\" text-anchor=\"end\" font-size=\"11\">2</text><text x=\"101\" y=\"110\" text-anchor=\"end\" font-size=\"11\">4</text><text x=\"101\" y=\"82\" text-anchor=\"end\" font-size=\"11\">6</text><text x=\"101\" y=\"54\" text-anchor=\"end\" font-size=\"11\">8</text><text x=\"101\" y=\"26\" text-anchor=\"end\" font-size=\"11\">10</text><text x=\"101\" y=\"175\" text-anchor=\"end\" font-size=\"11\">0</text><polyline points=\"43.7,23.4 44.9,31.6 46.1,39.6 47.3,47.4 48.5,55 49.7,62.4 50.9,69.6 52.2,76.6 53.4,83.4 54.6,89.9 55.8,96.3 57,102.4 58.2,108.3 59.4,114.1 60.6,119.6 61.8,124.9 63,130 64.2,134.9 65.4,139.6 66.6,144.1 67.8,148.3 69.1,152.4 70.3,156.3 71.5,159.9 72.7,163.3 73.9,166.6 75.1,169.6 76.3,172.4 77.5,175 78.7,177.4 79.9,179.6 81.1,181.6 82.3,183.3 83.5,184.9 84.8,186.3 86,187.4 87.2,188.3 88.4,189.1 89.6,189.6 90.8,189.9 92,190 93.2,189.9 94.4,189.6 95.6,189.1 96.8,188.3 98,187.4 99.2,186.3 100.5,184.9 101.7,183.3 102.9,181.6 104.1,179.6 105.3,177.4 106.5,175 107.7,172.4 108.9,169.6 110.1,166.6 111.3,163.3 112.5,159.9 113.7,156.3 114.9,152.4 116.1,148.3 117.4,144.1 118.6,139.6 119.8,134.9 121,130 122.2,124.9 123.4,119.6 124.6,114.1 125.8,108.3 127,102.4 128.2,96.3 129.4,89.9 130.6,83.4 131.8,76.6 133.1,69.6 134.3,62.4 135.5,55 136.7,47.4 137.9,39.6 139.1,31.6 140.3,23.4\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg><text x=\"14\" y=\"571\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">E.</text><svg x=\"198\" y=\"556\" width=\"184\" height=\"268\" viewBox=\"0 0 184 268\" font-size=\"11\"><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"22\" y1=\"246\" x2=\"22\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"36\" y1=\"246\" x2=\"36\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"246\" x2=\"50\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"64\" y1=\"246\" x2=\"64\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"78\" y1=\"246\" x2=\"78\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"92\" y1=\"246\" x2=\"92\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"106\" y1=\"246\" x2=\"106\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"246\" x2=\"120\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"134\" y1=\"246\" x2=\"134\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"148\" y1=\"246\" x2=\"148\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"162\" y1=\"246\" x2=\"162\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"246\" x2=\"162\" y2=\"246\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"232\" x2=\"162\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"218\" x2=\"162\" y2=\"218\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"204\" x2=\"162\" y2=\"204\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"190\" x2=\"162\" y2=\"190\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"176\" x2=\"162\" y2=\"176\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"162\" x2=\"162\" y2=\"162\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"148\" x2=\"162\" y2=\"148\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"134\" x2=\"162\" y2=\"134\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"120\" x2=\"162\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"106\" x2=\"162\" y2=\"106\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"92\" x2=\"162\" y2=\"92\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"78\" x2=\"162\" y2=\"78\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"64\" x2=\"162\" y2=\"64\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"50\" x2=\"162\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"36\" x2=\"162\" y2=\"36\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"22\" y1=\"22\" x2=\"162\" y2=\"22\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"16\" y1=\"106\" x2=\"172\" y2=\"106\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"78\" y1=\"252\" x2=\"78\" y2=\"12\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"174\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\">x</text><text x=\"90\" y=\"18\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\">y</text><text x=\"22\" y=\"119\" text-anchor=\"middle\" font-size=\"11\">−4</text><text x=\"50\" y=\"119\" text-anchor=\"middle\" font-size=\"11\">−2</text><text x=\"106\" y=\"119\" text-anchor=\"middle\" font-size=\"11\">2</text><text x=\"134\" y=\"119\" text-anchor=\"middle\" font-size=\"11\">4</text><text x=\"162\" y=\"119\" text-anchor=\"middle\" font-size=\"11\">6</text><text x=\"73\" y=\"250\" text-anchor=\"end\" font-size=\"11\">−10</text><text x=\"73\" y=\"222\" text-anchor=\"end\" font-size=\"11\">−8</text><text x=\"73\" y=\"194\" text-anchor=\"end\" font-size=\"11\">−6</text><text x=\"73\" y=\"166\" text-anchor=\"end\" font-size=\"11\">−4</text><text x=\"73\" y=\"138\" text-anchor=\"end\" font-size=\"11\">−2</text><text x=\"83\" y=\"82\" text-anchor=\"start\" font-size=\"11\">2</text><text x=\"73\" y=\"54\" text-anchor=\"end\" font-size=\"11\">4</text><text x=\"73\" y=\"26\" text-anchor=\"end\" font-size=\"11\">6</text><text x=\"73\" y=\"119\" text-anchor=\"end\" font-size=\"11\">0</text><polyline points=\"39.8,244.3 41.2,234.7 42.5,225.3 43.8,216.2 45.1,207.3 46.4,198.7 47.7,190.4 49,182.2 50.3,174.3 51.6,166.7 52.9,159.3 54.2,152.1 55.5,145.2 56.8,138.5 58.1,132.1 59.4,125.9 60.7,119.9 62,114.2 63.3,108.8 64.6,103.5 65.9,98.6 67.2,93.8 68.5,89.3 69.8,85.1 71.1,81.1 72.4,77.3 73.7,73.8 75.1,70.5 76.4,67.5 77.7,64.7 79,62.1 80.3,59.8 81.6,57.8 82.9,55.9 84.2,54.4 85.5,53 86.8,51.9 88.1,51.1 89.4,50.5 90.7,50.1 92,50 93.3,50.1 94.6,50.5 95.9,51.1 97.2,51.9 98.5,53 99.8,54.4 101.1,55.9 102.4,57.8 103.7,59.8 105,62.1 106.3,64.7 107.6,67.5 108.9,70.5 110.3,73.8 111.6,77.3 112.9,81.1 114.2,85.1 115.5,89.3 116.8,93.8 118.1,98.6 119.4,103.5 120.7,108.8 122,114.2 123.3,119.9 124.6,125.9 125.9,132.1 127.2,138.5 128.5,145.2 129.8,152.1 131.1,159.3 132.4,166.7 133.7,174.3 135,182.2 136.3,190.4 137.6,198.7 138.9,207.3 140.2,216.2 141.5,225.3 142.8,234.7 144.1,244.3\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg><text x=\"206\" y=\"571\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">F.</text></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Dwie poprawne odpowiedzi."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jedna poprawna odpowiedź."
+    }
+   ],
+   "luki": [
+    {
+     "etykieta": "Fragment wykresu funkcji $y=g(x)$ przedstawiono na rysunku",
+     "odpowiedz": "C",
+     "akceptowane": [
+      "C",
+      "c"
+     ]
+    },
+    {
+     "etykieta": "Fragment wykresu funkcji $y=h(x)$ przedstawiono na rysunku",
+     "odpowiedz": "E",
+     "akceptowane": [
+      "E",
+      "e"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "A": "Wykres $y=f(x-2)$ powstaje przez przesunięcie o $2$ jednostki w prawo, a nie w lewo.",
+     "B": "To przesunięcie w dół, czyli $f(x)-2$; odjęcie $2$ od argumentu przesuwa wykres w prawo.",
+     "E": "To wykres funkcji $h$, czyli przesunięcie w górę."
+    },
+    "2": {
+     "B": "To przesunięcie o $2$ jednostki w dół; dodanie $2$ do wartości przesuwa wykres w górę.",
+     "C": "To wykres funkcji $g$, czyli przesunięcie w prawo."
+    }
+   },
+   "hint": [
+    "Śledź wierzchołek: dla $g(x)=f(x-2)$ wykres przesuwa się o $2$ jednostki w prawo.",
+    "Dla $h(x)=f(x)+2$ każda wartość rośnie o $2$, więc wierzchołek $(-1,-4)$ przechodzi na $(-1,-2)$."
+   ],
+   "rozwiazanie": "$g(x)=f(x-2)$: przesunięcie o $2$ w prawo, wierzchołek $(1,-4)$ – rysunek C. $h(x)=f(x)+2$: przesunięcie o $2$ w górę, wierzchołek $(-1,-2)$ – rysunek E.",
+   "opowiesc": "Mamy dopasować wykresy do funkcji $g(x)=f(x-2)$ i $h(x)=f(x)+2$. W obu przypadkach parabola tylko się przesuwa, więc wystarczy śledzić jej wierzchołek $(-1,-4)$.\n\n---\n\nWe wzorze funkcji $g$ liczbę $2$ odejmujemy od argumentu. Wykres przesuwa się wtedy o $2$ jednostki w prawo. Kierunek łatwo ustalić: funkcja $g$ przyjmuje wartość najmniejszą, gdy $x-2=-1$, czyli dla $x=1$. Wierzchołek znajduje się w punkcie $(1,-4)$, tak jak na rysunku C.\n\n---\n\nWe wzorze funkcji $h$ liczbę $2$ dodajemy do wartości funkcji. Każdy punkt wykresu przesuwa się o $2$ jednostki w górę, a wierzchołek trafia do punktu $(-1,-2)$. Taką parabolę widać na rysunku E.\n\n---\n\nWykres funkcji $g$ przedstawiono na rysunku C, a wykres funkcji $h$ na rysunku E. Zmiana wewnątrz nawiasu przesuwa wykres w poziomie, a zmiana na zewnątrz w pionie."
+  },
+  {
+   "id": "PP-2024-05-15-B",
+   "blizniak_od": "PP-2024-05-15",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 15 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "15",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Oceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "wstep": "Ciąg $(a_n)$ jest określony wzorem $a_n=(-1)^n\\cdot(6-n)$ dla każdej liczby naturalnej $n\\ge1$.",
+   "stwierdzenia": [
+    "Drugi wyraz ciągu $(a_n)$ jest dwa razy mniejszy od czwartego wyrazu tego ciągu.",
+    "Dokładnie jeden wyraz ciągu $(a_n)$ jest równy $0$."
+   ],
+   "poprawna": "FP",
+   "bledy_pf": {
+    "1": "$a_2=4$, $a_4=2$, więc drugi wyraz jest dwa razy większy od czwartego.",
+    "2": "$(-1)^n$ nigdy nie jest zerem, a $6-n=0$ tylko dla $n=6$."
+   },
+   "hint": [
+    "Oblicz $a_2$ i $a_4$.",
+    "Iloczyn jest równy zero, gdy jeden z czynników jest zerem. Kiedy $6-n=0$?"
+   ],
+   "rozwiazanie": "$a_2=1\\cdot4=4$, $a_4=1\\cdot2=2$, więc $a_2=2a_4$ (F). $a_n=0$ tylko wtedy, gdy $6-n=0$, czyli dla $n=6$ (P).",
+   "opowiesc": "Mamy ocenić dwa stwierdzenia o ciągu $a_n=(-1)^n\\cdot(6-n)$. W pierwszym obliczymy dwa wyrazy, w drugim sprawdzimy, kiedy iloczyn jest równy zero.\n\n---\n\nDla parzystych $n$ potęga $(-1)^n$ jest równa $1$, więc\n$$\\begin{aligned}a_2&=1\\cdot(6-2)=4,\\\\a_4&=1\\cdot(6-4)=2.\\end{aligned}$$\nDrugi wyraz jest dwa razy większy od czwartego, a stwierdzenie mówi, że jest dwa razy mniejszy. Pierwsze stwierdzenie jest fałszywe.\n\n---\n\nPotęga $(-1)^n$ jest zawsze równa $1$ albo $-1$, nigdy zero. Wyraz ciągu zeruje się więc tylko wtedy, gdy\n$$6-n=0,\\quad\\text{czyli}\\quad n=6.$$\nJest dokładnie jeden taki wyraz, a drugie stwierdzenie jest prawdziwe.\n\nPoprawna odpowiedź to FP. W pierwszym stwierdzeniu liczby były dobre, a pomylono tylko kolejność porównania, dlatego takie zdania warto czytać powoli."
+  },
+  {
+   "id": "PP-2024-05-16-B",
+   "blizniak_od": "PP-2024-05-16",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 16 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.7",
+    "VI.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "16",
+   "typ": "krotka",
+   "pkt": 1,
+   "tresc": "Trzywyrazowy ciąg $(4,\\ 12,\\ 2m+4)$ jest geometryczny.\n\n**Dokończ zdanie. Wybierz odpowiedź A albo B oraz odpowiedź 1., 2. albo 3.**\n\nTen ciąg jest\n\n**A.** rosnący, **B.** malejący\n\noraz\n\n**1.** $m=16$\n\n**2.** $m=8$\n\n**3.** $m=18$",
+   "luki": [
+    {
+     "etykieta": "Litera (A albo B):",
+     "odpowiedz": "A",
+     "akceptowane": [
+      "A",
+      "a"
+     ]
+    },
+    {
+     "etykieta": "Numer (1, 2 albo 3):",
+     "odpowiedz": "1",
+     "akceptowane": [
+      "1",
+      "1."
+     ]
+    }
+   ],
+   "schemat": [
+    {
+     "pkt": 1,
+     "kryterium": "Obie części odpowiedzi poprawne: A1."
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "B": "Drugi wyraz ($12$) jest większy od pierwszego ($4$), więc ciąg rośnie."
+    },
+    "2": {
+     "2": "Dla $m=8$ trzeci wyraz jest równy $20$, a wtedy ciąg jest arytmetyczny.",
+     "3": "Dla $m=18$ trzeci wyraz jest równy $40$, a powinien być równy $36$."
+    }
+   },
+   "hint": [
+    "Iloraz ciągu to $\\tfrac{12}4=3$.",
+    "Trzeci wyraz jest równy $12\\cdot3=36$, więc $2m+4=36$."
+   ],
+   "rozwiazanie": "$q=\\tfrac{12}4=3$, więc trzeci wyraz to $36$: $2m+4=36$, $m=16$. Ciąg $4,12,36$ jest rosnący – odpowiedź A1.",
+   "opowiesc": "Mamy ustalić, czy ciąg geometryczny $(4,12,2m+4)$ jest rosnący, czy malejący, oraz obliczyć $m$. Dwa pierwsze wyrazy pozwolą wyznaczyć iloraz, a iloraz da trzeci wyraz.\n\n---\n\nObliczamy iloraz:\n$$q=\\frac{12}4=3.$$\nPierwszy wyraz jest dodatni, a każdy następny trzy razy większy od poprzedniego. Ciąg jest więc rosnący.\n\n---\n\nTrzeci wyraz jest równy $12\\cdot3=36$, zatem\n$$\\begin{aligned}2m+4&=36\\\\2m&=32\\\\m&=16.\\end{aligned}$$\n\nCiąg jest rosnący i $m=16$, czyli poprawna odpowiedź to A1. Dla $m=8$ trzecim wyrazem byłaby liczba $20$, a ciąg $4,12,20$ jest arytmetyczny. Tę odpowiedź wybierze ten, kto pomyli rodzaje ciągów."
+  },
+  {
+   "id": "PP-2024-05-17-B",
+   "blizniak_od": "PP-2024-05-17",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 17 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VI.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "17",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Piąty wyraz tego ciągu jest równy $3$, a suma siedemnastu początkowych kolejnych wyrazów tego ciągu jest równa $(-51)$.\n\n**Oblicz różnicę tego ciągu. Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $r=-\\tfrac32$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Układ równań pozwalający obliczyć $r$, np. $a_1+4r=3$ oraz $\\tfrac{2a_1+16r}{2}\\cdot17=-51$, albo $a_9=-3$ z własności ciągu."
+    }
+   ],
+   "uwagi": [
+    "Pomylenie ciągu arytmetycznego z geometrycznym daje $0$ pkt."
+   ],
+   "hint": [
+    "Zapisz oba warunki za pomocą $a_1$ i $r$: $a_5=a_1+4r$, $S_{17}=\\tfrac{2a_1+16r}{2}\\cdot17$.",
+    "Z drugiego warunku $a_1+8r=-3$; odejmij od niego $a_1+4r=3$."
+   ],
+   "rozwiazanie": "$a_1+4r=3$ oraz $\\dfrac{2a_1+16r}{2}\\cdot17=-51$, czyli $a_1+8r=-3$. Odejmując równania stronami, otrzymujemy $4r=-6$, więc $r=-\\tfrac32$.",
+   "opowiesc": "Mamy obliczyć różnicę $r$ ciągu arytmetycznego, w którym $a_5=3$ i $S_{17}=-51$. Oba warunki zapiszemy za pomocą $a_1$ i $r$, a z otrzymanego układu równań wyznaczymy $r$.\n\n---\n\nPiąty wyraz otrzymujemy z pierwszego po dodaniu czterech różnic:\n$$a_1+4r=3.$$\nSuma siedemnastu wyrazów spełnia równanie\n$$\\frac{2a_1+16r}2\\cdot17=-51.$$\n\n---\n\nDzielimy drugie równanie przez $17$ i upraszczamy ułamek:\n$$a_1+8r=-3.$$\nJest to dziewiąty, czyli środkowy wyraz spośród siedemnastu. W ciągu arytmetycznym jest on równy średniej wszystkich tych wyrazów.\n\n---\n\nOdejmujemy stronami pierwsze równanie od ostatniego:\n$$\\begin{aligned}4r&=-6\\\\r&=-\\tfrac32.\\end{aligned}$$\n\nRóżnica ciągu jest równa $-\\frac32$. Sprawdzenie: $a_1=3+6=9$, $a_{17}=9-24=-15$, a suma to $\\frac{9-15}2\\cdot17=-51$."
+  },
+  {
+   "id": "PP-2024-05-18-B",
+   "blizniak_od": "PP-2024-05-18",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 18 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "VII.1",
+    "VII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "18",
+   "typ": "uzupelnij",
+   "pkt": 2,
+   "tresc": "W kartezjańskim układzie współrzędnych $(x,y)$ zaznaczono kąt o mierze $\\alpha$ taki, że $\\operatorname{tg}\\alpha=-\\frac12$ oraz $90^\\circ<\\alpha<180^\\circ$ (zobacz rysunek).\n\n**Uzupełnij zdanie. Wybierz dwie właściwe odpowiedzi spośród oznaczonych literami A–F.**\n\nPrawdziwe są zależności: … oraz … .\n\n| | |\n|---|---|\n| A. $\\sin\\alpha>0$ | B. $\\cos\\alpha>0$ |\n| C. $\\sin\\alpha\\cdot\\cos\\alpha>0$ | D. $\\sin\\alpha=-2\\cos\\alpha$ |\n| E. $\\cos\\alpha=-2\\sin\\alpha$ | F. $\\sin\\alpha=\\tfrac12\\cos\\alpha$ |",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 272 176\" width=\"272\" height=\"176\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"152\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"56\" y1=\"152\" x2=\"56\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"88\" y1=\"152\" x2=\"88\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"152\" x2=\"120\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"152\" y1=\"152\" x2=\"152\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"184\" y1=\"152\" x2=\"184\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"216\" y1=\"152\" x2=\"216\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"248\" y1=\"152\" x2=\"248\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"152\" x2=\"248\" y2=\"152\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"120\" x2=\"248\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"88\" x2=\"248\" y2=\"88\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"56\" x2=\"248\" y2=\"56\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"248\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"120\" x2=\"258\" y2=\"120\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"152\" y1=\"158\" x2=\"152\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"260\" y=\"136\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"164\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><text x=\"24\" y=\"135\" text-anchor=\"middle\" font-size=\"13\">−4</text><text x=\"56\" y=\"135\" text-anchor=\"middle\" font-size=\"13\">−3</text><text x=\"88\" y=\"135\" text-anchor=\"middle\" font-size=\"13\">−2</text><text x=\"120\" y=\"135\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"184\" y=\"135\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"216\" y=\"135\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"248\" y=\"135\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"146\" y=\"156\" text-anchor=\"end\" font-size=\"13\">−1</text><text x=\"146\" y=\"92\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"146\" y=\"60\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"146\" y=\"28\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"146\" y=\"135\" text-anchor=\"end\" font-size=\"13\">0</text><path d=\"M152 120 L132.3 110.2 A22 22 0 0 1 174 120 Z\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"155\" y=\"112.3\" text-anchor=\"middle\" font-size=\"12\">α</text><line x1=\"152\" y1=\"120\" x2=\"24\" y2=\"56\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"152\" y1=\"120\" x2=\"248\" y2=\"120\" stroke=\"#222\" stroke-width=\"2\"/></svg>",
+   "luki": [
+    {
+     "etykieta": "Pierwsza litera:",
+     "odpowiedz": "A",
+     "akceptowane": [
+      "A",
+      "a",
+      "E",
+      "e"
+     ]
+    },
+    {
+     "etykieta": "Druga litera:",
+     "odpowiedz": "E",
+     "akceptowane": [
+      "E",
+      "e",
+      "A",
+      "a"
+     ]
+    }
+   ],
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Dwie odpowiedzi, obie poprawne: A i E."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jedna poprawna odpowiedź."
+    }
+   ],
+   "uwagi": [
+    "Kolejność liter nie ma znaczenia; wpisz dwie różne litery."
+   ],
+   "bledy_luk": {
+    "1": {
+     "B": "Dla kąta rozwartego cosinus jest ujemny.",
+     "C": "Sinus jest dodatni, a cosinus ujemny, więc ich iloczyn jest ujemny.",
+     "D": "Wtedy tangens byłby równy $-2$, a jest równy $-\\tfrac12$.",
+     "F": "Zgubiony minus: $\\sin\\alpha=-\\tfrac12\\cos\\alpha$."
+    },
+    "2": {
+     "B": "Dla kąta rozwartego cosinus jest ujemny.",
+     "C": "Sinus jest dodatni, a cosinus ujemny, więc ich iloczyn jest ujemny.",
+     "D": "Wtedy tangens byłby równy $-2$, a jest równy $-\\tfrac12$.",
+     "F": "Zgubiony minus: $\\sin\\alpha=-\\tfrac12\\cos\\alpha$."
+    }
+   },
+   "hint": [
+    "Jakie znaki mają sinus i cosinus kąta rozwartego?",
+    "$\\dfrac{\\sin\\alpha}{\\cos\\alpha}=-\\dfrac12$; pomnóż „na krzyż”."
+   ],
+   "rozwiazanie": "Dla $90^\\circ<\\alpha<180^\\circ$ mamy $\\sin\\alpha>0$ (A). Z $\\dfrac{\\sin\\alpha}{\\cos\\alpha}=-\\dfrac12$ wynika $\\cos\\alpha=-2\\sin\\alpha$ (E).",
+   "opowiesc": "Mamy wybrać dwie prawdziwe zależności dla kąta rozwartego $\\alpha$, którego tangens jest równy $-\\frac12$. Zaczniemy od znaków sinusa i cosinusa, a potem skorzystamy ze wzoru na tangens.\n\n---\n\nRamię końcowe kąta $\\alpha$ leży w drugiej ćwiartce, więc\n$$\\sin\\alpha>0\\quad\\text{i}\\quad\\cos\\alpha<0.$$\nZależność A jest prawdziwa, a B fałszywa. Iloczyn sinusa i cosinusa jest ujemny, więc zależność C też jest fałszywa.\n\n---\n\nZapisujemy wzór na tangens:\n$$\\frac{\\sin\\alpha}{\\cos\\alpha}=-\\frac12.$$\nMnożymy obie strony przez $-2\\cos\\alpha$:\n$$-2\\sin\\alpha=\\cos\\alpha.$$\nTo zależność E. W zależności D liczby zamieniły się miejscami i tangens byłby równy $-2$. W zależności F brakuje minusa.\n\nPrawdziwe są zależności A oraz E. Potwierdza to rysunek: ramię kąta przechodzi przez punkt $(-2,1)$, którego pierwsza współrzędna jest równa drugiej pomnożonej przez $-2$."
+  },
+  {
+   "id": "PP-2024-05-19-B",
+   "blizniak_od": "PP-2024-05-19",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 19 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "19",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\cos^340^\\circ+\\sin^240^\\circ\\cdot\\cos40^\\circ$ jest równa",
+   "opcje": {
+    "A": "$\\sin40^\\circ$",
+    "B": "$\\sin40^\\circ\\cdot\\cos40^\\circ$",
+    "C": "$\\cos40^\\circ$",
+    "D": "$1$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Wspólnym czynnikiem jest $\\cos40^\\circ$.",
+    "B": "Po wyłączeniu $\\cos40^\\circ$ w nawiasie zostaje jedynka.",
+    "D": "Jedynce jest równa suma w nawiasie; przed nawiasem stoi jeszcze $\\cos40^\\circ$."
+   },
+   "hint": [
+    "Wyłącz wspólny czynnik $\\cos40^\\circ$ przed nawias.",
+    "W nawiasie: $\\cos^240^\\circ+\\sin^240^\\circ=1$."
+   ],
+   "rozwiazanie": "$\\cos40^\\circ\\left(\\cos^240^\\circ+\\sin^240^\\circ\\right)=\\cos40^\\circ\\cdot1=\\cos40^\\circ$.",
+   "opowiesc": "Mamy uprościć liczbę $\\cos^340^\\circ+\\sin^240^\\circ\\cdot\\cos40^\\circ$. Wyłączymy wspólny czynnik i skorzystamy z jedynki trygonometrycznej.\n\n---\n\nPonieważ $\\cos^340^\\circ=\\cos^240^\\circ\\cdot\\cos40^\\circ$, oba składniki zawierają czynnik $\\cos40^\\circ$:\n$$\\cos40^\\circ\\left(\\cos^240^\\circ+\\sin^240^\\circ\\right).$$\n\n---\n\nW nawiasie stoi suma kwadratów sinusa i cosinusa tego samego kąta, czyli $1$. Zatem\n$$\\cos40^\\circ\\cdot1=\\cos40^\\circ.$$\n\nPoprawna jest odpowiedź C. Odpowiedź D wybierze ten, kto po użyciu jedynki trygonometrycznej zapomni o czynniku przed nawiasem."
+  },
+  {
+   "id": "PP-2024-05-21-B",
+   "blizniak_od": "PP-2024-05-21",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 21 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "VIII.12"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "21",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dany jest równoległobok o bokach długości $5$ i $6$ oraz o kącie między nimi o mierze $135^\\circ$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPole tego równoległoboku jest równe",
+   "opcje": {
+    "A": "$15$",
+    "B": "$15\\sqrt2$",
+    "C": "$15\\sqrt3$",
+    "D": "$30$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Użyty $\\sin30^\\circ=\\tfrac12$ zamiast $\\sin135^\\circ=\\tfrac{\\sqrt2}2$.",
+    "C": "$\\tfrac{\\sqrt3}2$ to sinus $120^\\circ$; $\\sin135^\\circ=\\sin45^\\circ=\\tfrac{\\sqrt2}2$.",
+    "D": "To pole prostokąta o bokach $5$ i $6$; tu trzeba pomnożyć przez $\\sin135^\\circ$."
+   },
+   "hint": [
+    "Pole równoległoboku: $P=a\\cdot b\\cdot\\sin\\alpha$.",
+    "$\\sin135^\\circ=\\sin45^\\circ=\\tfrac{\\sqrt2}2$."
+   ],
+   "rozwiazanie": "$P=5\\cdot6\\cdot\\sin135^\\circ=30\\cdot\\dfrac{\\sqrt2}2=15\\sqrt2$.",
+   "opowiesc": "Mamy obliczyć pole równoległoboku o bokach $5$ i $6$ oraz kącie $135^\\circ$ między nimi. Wystarczy wzór na pole z sinusem kąta między sąsiednimi bokami.\n\n---\n\nSinus kąta rozwartego jest równy sinusowi kąta, który dopełnia go do $180^\\circ$:\n$$\\sin135^\\circ=\\sin45^\\circ=\\frac{\\sqrt2}2.$$\n\n---\n\nPodstawiamy dane do wzoru $P=a\\cdot b\\cdot\\sin\\alpha$:\n$$P=5\\cdot6\\cdot\\frac{\\sqrt2}2=15\\sqrt2.$$\n\nPoprawna jest odpowiedź B. Sąsiedni kąt równoległoboku ma miarę $45^\\circ$. Gdybyśmy użyli jego sinusa, pole wyszłoby takie samo, więc nie ma znaczenia, który z dwóch kątów znamy."
+  },
+  {
+   "id": "PP-2024-05-22-B",
+   "blizniak_od": "PP-2024-05-22",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 22 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "22",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "W trójkącie $ABC$, wpisanym w okrąg o środku w punkcie $S$, kąt $ACB$ ma miarę $35^\\circ$ (zobacz rysunek).\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nMiara kąta ostrego $BAS$ jest równa",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 260\" width=\"280\" height=\"260\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><circle cx=\"130\" cy=\"130\" r=\"100\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><path d=\"M72.6 211.9 L99 174.2 A46 46 0 0 1 118.6 211.9 Z\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.9\"/><path d=\"M47.1 74.1 L88.5 114.7 A58 58 0 0 1 57.7 131.1 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"67.3\" y=\"117\" text-anchor=\"middle\" font-size=\"13\">35°</text><polygon points=\"72.6,211.9 187.4,211.9 47.1,74.1\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"72.6\" y1=\"211.9\" x2=\"204.6\" y2=\"23.5\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"130\" cy=\"130\" r=\"2.4\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"59.6\" y=\"217.9\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"191.4\" y=\"229.9\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"37.1\" y=\"68.1\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"128\" y=\"120\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">S</text></svg>",
+   "opcje": {
+    "A": "$35^\\circ$",
+    "B": "$55^\\circ$",
+    "C": "$70^\\circ$",
+    "D": "$72{,}5^\\circ$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Kąt $BAS$ nie jest oparty na tym samym łuku co $ACB$; jest kątem przy podstawie trójkąta $ABS$.",
+    "C": "To miara kąta środkowego $ASB$.",
+    "D": "Kąt środkowy jest dwa razy większy od wpisanego, więc $|\\sphericalangle ASB|=70^\\circ$."
+   },
+   "hint": [
+    "Kąt środkowy $ASB$ jest dwa razy większy od kąta wpisanego $ACB$.",
+    "Trójkąt $ABS$ jest równoramienny, bo $|SA|=|SB|$."
+   ],
+   "rozwiazanie": "$|\\sphericalangle ASB|=2\\cdot35^\\circ=70^\\circ$. Trójkąt $ABS$ jest równoramienny ($|SA|=|SB|$), więc $|\\sphericalangle BAS|=\\dfrac{180^\\circ-70^\\circ}2=55^\\circ$.",
+   "opowiesc": "Mamy obliczyć miarę kąta $BAS$, gdzie $S$ jest środkiem okręgu opisanego na trójkącie $ABC$. Kąt $ACB$ da nam kąt środkowy $ASB$, a ten pozwoli obliczyć kąty trójkąta $ABS$.\n\n---\n\nKąty $ACB$ i $ASB$ są oparte na tym samym łuku $AB$. Kąt środkowy jest dwa razy większy od wpisanego:\n$$|\\sphericalangle ASB|=2\\cdot35^\\circ=70^\\circ.$$\n\n---\n\nOdcinki $SA$ i $SB$ są promieniami okręgu, więc trójkąt $ABS$ jest równoramienny. Jego kąty przy podstawie $AB$ mają równe miary:\n$$|\\sphericalangle BAS|=\\frac{180^\\circ-70^\\circ}2=55^\\circ.$$\n\nPoprawna jest odpowiedź B. Na rysunku pomocne jest dorysowanie odcinka $SB$, bo dopiero wtedy widać trójkąt równoramienny."
+  },
+  {
+   "id": "PP-2024-05-23-B",
+   "blizniak_od": "PP-2024-05-23",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 23 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "23",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "W kartezjańskim układzie współrzędnych $(x,y)$ proste $k$ oraz $l$ są określone równaniami\n$$\\begin{aligned}k:&\\ y=(2m-1)x+3\\\\ l:&\\ y=-\\tfrac13x-5\\end{aligned}$$\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nProste $k$ oraz $l$ są prostopadłe, gdy liczba $m$ jest równa",
+   "opcje": {
+    "A": "$(-1)$",
+    "B": "$\\tfrac13$",
+    "C": "$2$",
+    "D": "$3$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Pominięta zmiana znaku: $2m-1$ ma być równe $3$, a nie $-3$.",
+    "B": "To warunek równoległości: $2m-1=-\\tfrac13$.",
+    "D": "To współczynnik kierunkowy prostej $k$, czyli $2m-1$, a nie $m$."
+   },
+   "hint": [
+    "Proste są prostopadłe, gdy iloczyn współczynników kierunkowych jest równy $-1$.",
+    "$(2m-1)\\cdot\\left(-\\tfrac13\\right)=-1$, więc $2m-1=3$."
+   ],
+   "rozwiazanie": "$(2m-1)\\cdot\\left(-\\tfrac13\\right)=-1\\Rightarrow2m-1=3\\Rightarrow m=2$.",
+   "opowiesc": "Mamy znaleźć liczbę $m$, dla której proste $y=(2m-1)x+3$ i $y=-\\frac13x-5$ są prostopadłe. Proste o takich równaniach są prostopadłe, gdy iloczyn ich współczynników kierunkowych jest równy $-1$.\n\n---\n\nWspółczynniki kierunkowe to $2m-1$ oraz $-\\frac13$. Zapisujemy warunek prostopadłości:\n$$(2m-1)\\cdot\\left(-\\tfrac13\\right)=-1.$$\n\n---\n\nMnożymy obie strony przez $-3$ i wyznaczamy $m$:\n$$\\begin{aligned}2m-1&=3\\\\2m&=4\\\\m&=2.\\end{aligned}$$\n\nPoprawna jest odpowiedź C. Liczba $3$ to współczynnik kierunkowy prostej $k$, a pytanie dotyczyło liczby $m$. Wyrazy wolne $3$ i $-5$ nie mają wpływu na prostopadłość."
+  },
+  {
+   "id": "PP-2024-05-24-B",
+   "blizniak_od": "PP-2024-05-24",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 24 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "IX.3",
+    "SP-X.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "24",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "W kartezjańskim układzie współrzędnych $(x,y)$ dany jest równoległobok $ABCD$, w którym $A=(-4,1)$ oraz $B=(4,-3)$. Przekątne $AC$ oraz $BD$ tego równoległoboku przecinają się w punkcie $P=(3,2)$.\n\n**Oblicz długość boku $BC$ tego równoległoboku. Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $|BC|=\\sqrt{72}=6\\sqrt2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Współrzędne punktu $C=(10,3)$ albo $D=(2,7)$, albo środka boku $AB$: $(0,-1)$ wraz z zależnością $|BC|=2|PS|$."
+    }
+   ],
+   "hint": [
+    "Przekątne równoległoboku dzielą się na połowy, więc $P$ jest środkiem odcinka $AC$.",
+    "Oblicz współrzędne punktu $C$, a potem odległość $|BC|$."
+   ],
+   "rozwiazanie": "$P$ jest środkiem przekątnej $AC$: $\\dfrac{-4+x_C}2=3$, $\\dfrac{1+y_C}2=2$, więc $C=(10,3)$. $|BC|=\\sqrt{(10-4)^2+(3+3)^2}=\\sqrt{36+36}=\\sqrt{72}=6\\sqrt2$.",
+   "opowiesc": "Mamy obliczyć długość boku $BC$ równoległoboku, w którym znamy wierzchołki $A=(-4,1)$ i $B=(4,-3)$ oraz punkt przecięcia przekątnych $P=(3,2)$. Najpierw wyznaczymy wierzchołek $C$, a potem odległość punktów $B$ i $C$.\n\n---\n\nPrzekątne równoległoboku dzielą się na połowy, więc $P$ jest środkiem odcinka $AC$:\n$$\\begin{aligned}\\frac{-4+x_C}2&=3,\\\\\\frac{1+y_C}2&=2.\\end{aligned}$$\nStąd $x_C=10$ i $y_C=3$, czyli $C=(10,3)$.\n\n---\n\nObliczamy odległość punktów $B=(4,-3)$ i $C=(10,3)$. Przy odejmowaniu liczby ujemnej pilnujemy znaku:\n$$\\begin{aligned}|BC|&=\\sqrt{(10-4)^2+\\left(3-(-3)\\right)^2}\\\\&=\\sqrt{36+36}\\\\&=\\sqrt{72}=6\\sqrt2.\\end{aligned}$$\n\nBok $BC$ ma długość $6\\sqrt2$. Na kratkach wygląda to tak: z $B$ do $C$ idziemy o $6$ w prawo i o $6$ w górę, więc $BC$ jest przekątną kwadratu o boku $6$."
+  },
+  {
+   "id": "PP-2024-05-25.1-B",
+   "blizniak_od": "PP-2024-05-25.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 25.1 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "X.5",
+    "VIII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "25.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPole jednej ściany bocznej tego graniastosłupa jest równe",
+   "wstep": "Wysokość graniastosłupa prawidłowego sześciokątnego jest równa $4$ (zobacz rysunek). Pole podstawy tego graniastosłupa jest równe $9\\sqrt3$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 215\" width=\"200\" height=\"215\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"56.9\" y1=\"78.4\" x2=\"122\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"56.9\" y1=\"200.2\" x2=\"122\" y2=\"200.2\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"56.9\" y1=\"200.2\" x2=\"56.9\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"78.4\" x2=\"176.6\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"200.2\" x2=\"176.6\" y2=\"164.6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"200.2\" x2=\"122\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"176.6\" y1=\"42.8\" x2=\"137.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"176.6\" y1=\"164.6\" x2=\"137.7\" y2=\"127.8\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"176.6\" y1=\"164.6\" x2=\"176.6\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"137.7\" y1=\"6\" x2=\"73.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"137.7\" y1=\"127.8\" x2=\"73.7\" y2=\"127.8\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"137.7\" y1=\"127.8\" x2=\"137.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"73.7\" y1=\"6\" x2=\"18\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"73.7\" y1=\"127.8\" x2=\"18\" y2=\"164.6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"73.7\" y1=\"127.8\" x2=\"73.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"18\" y1=\"42.8\" x2=\"56.9\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"18\" y1=\"164.6\" x2=\"56.9\" y2=\"200.2\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"18\" y1=\"164.6\" x2=\"18\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><text x=\"189.6\" y=\"108.7\" text-anchor=\"middle\" font-size=\"14\">4</text></svg>",
+   "opcje": {
+    "A": "$24$",
+    "B": "$4\\sqrt6$",
+    "C": "$24\\sqrt6$",
+    "D": "$144$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Pomnożono $a^2=6$ przez wysokość; bok podstawy to $a=\\sqrt6$.",
+    "C": "To pole powierzchni bocznej, czyli sześciu ścian; pytamy o jedną.",
+    "D": "Pomnożono $a^2=6$ zamiast $a=\\sqrt6$ i policzono sześć ścian."
+   },
+   "hint": [
+    "Podstawa składa się z sześciu trójkątów równobocznych: $6\\cdot\\tfrac{a^2\\sqrt3}4=9\\sqrt3$.",
+    "$a^2=6$, a ściana boczna jest prostokątem o bokach $a$ i $4$."
+   ],
+   "rozwiazanie": "$6\\cdot\\dfrac{a^2\\sqrt3}4=9\\sqrt3\\Rightarrow a^2=6\\Rightarrow a=\\sqrt6$. Pole ściany bocznej: $4\\cdot\\sqrt6=4\\sqrt6$.",
+   "opowiesc": "Mamy obliczyć pole jednej ściany bocznej graniastosłupa prawidłowego sześciokątnego o wysokości $4$. Ściana jest prostokątem o bokach $a$ i $4$, gdzie $a$ to krawędź podstawy. Znajdziemy ją z pola podstawy.\n\n---\n\nSześciokąt foremny składa się z sześciu trójkątów równobocznych o boku $a$, więc\n$$6\\cdot\\frac{a^2\\sqrt3}4=9\\sqrt3.$$\n\n---\n\nDzielimy obie strony przez $\\sqrt3$ i wyznaczamy $a$:\n$$\\begin{aligned}\\tfrac64a^2&=9\\\\a^2&=6\\\\a&=\\sqrt6.\\end{aligned}$$\n\n---\n\nPole ściany bocznej jest równe\n$$4\\cdot a=4\\sqrt6.$$\n\nPoprawna jest odpowiedź B. Z równania otrzymaliśmy najpierw $a^2=6$, więc przed ostatnim krokiem trzeba jeszcze obliczyć pierwiastek. Kto o tym zapomni, dostanie $24$, czyli odpowiedź A."
+  },
+  {
+   "id": "PP-2024-05-25.2-B",
+   "blizniak_od": "PP-2024-05-25.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 25.2 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "X.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "25.2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nKąt nachylenia krótszej przekątnej graniastosłupa prawidłowego sześciokątnego (przekątnej, która nie leży w ścianie bocznej ani w podstawie) do płaszczyzny podstawy jest zaznaczony na rysunku",
+   "wstep": "Wysokość graniastosłupa prawidłowego sześciokątnego jest równa $4$ (zobacz rysunek). Pole podstawy tego graniastosłupa jest równe $9\\sqrt3$.",
+   "opcje": {
+    "A": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 215\" width=\"200\" height=\"215\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><path d=\"M56.9 200.2 L67.6 174.4 A28 28 0 0 1 77.7 181.6 Z\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.9\"/><line x1=\"56.9\" y1=\"78.4\" x2=\"122\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"56.9\" y1=\"200.2\" x2=\"122\" y2=\"200.2\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"56.9\" y1=\"200.2\" x2=\"56.9\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"78.4\" x2=\"176.6\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"200.2\" x2=\"176.6\" y2=\"164.6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"200.2\" x2=\"122\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"176.6\" y1=\"42.8\" x2=\"137.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"176.6\" y1=\"164.6\" x2=\"137.7\" y2=\"127.8\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"176.6\" y1=\"164.6\" x2=\"176.6\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"137.7\" y1=\"6\" x2=\"73.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"137.7\" y1=\"127.8\" x2=\"73.7\" y2=\"127.8\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"137.7\" y1=\"127.8\" x2=\"137.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"73.7\" y1=\"6\" x2=\"18\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"73.7\" y1=\"127.8\" x2=\"18\" y2=\"164.6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"73.7\" y1=\"127.8\" x2=\"73.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"18\" y1=\"42.8\" x2=\"56.9\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"18\" y1=\"164.6\" x2=\"56.9\" y2=\"200.2\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"18\" y1=\"164.6\" x2=\"18\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"56.9\" y1=\"200.2\" x2=\"137.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"2.2\"/><line x1=\"56.9\" y1=\"200.2\" x2=\"137.7\" y2=\"127.8\" stroke=\"#222\" stroke-width=\"2.2\"/></svg>",
+    "B": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 215\" width=\"200\" height=\"215\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><path d=\"M122 200.2 L106.4 177 A28 28 0 0 1 124.2 172.3 Z\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.9\"/><line x1=\"56.9\" y1=\"78.4\" x2=\"122\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"56.9\" y1=\"200.2\" x2=\"122\" y2=\"200.2\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"56.9\" y1=\"200.2\" x2=\"56.9\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"78.4\" x2=\"176.6\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"200.2\" x2=\"176.6\" y2=\"164.6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"200.2\" x2=\"122\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"176.6\" y1=\"42.8\" x2=\"137.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"176.6\" y1=\"164.6\" x2=\"137.7\" y2=\"127.8\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"176.6\" y1=\"164.6\" x2=\"176.6\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"137.7\" y1=\"6\" x2=\"73.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"137.7\" y1=\"127.8\" x2=\"73.7\" y2=\"127.8\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"137.7\" y1=\"127.8\" x2=\"137.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"73.7\" y1=\"6\" x2=\"18\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"73.7\" y1=\"127.8\" x2=\"18\" y2=\"164.6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"73.7\" y1=\"127.8\" x2=\"73.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"18\" y1=\"42.8\" x2=\"56.9\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"18\" y1=\"164.6\" x2=\"56.9\" y2=\"200.2\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"18\" y1=\"164.6\" x2=\"18\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"200.2\" x2=\"137.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"2.2\"/><line x1=\"122\" y1=\"200.2\" x2=\"73.7\" y2=\"127.8\" stroke=\"#222\" stroke-width=\"2.2\"/></svg>",
+    "C": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 215\" width=\"200\" height=\"215\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><path d=\"M56.9 200.2 L73.8 178 A28 28 0 0 1 83.7 192.2 Z\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.9\"/><line x1=\"56.9\" y1=\"78.4\" x2=\"122\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"56.9\" y1=\"200.2\" x2=\"122\" y2=\"200.2\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"56.9\" y1=\"200.2\" x2=\"56.9\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"78.4\" x2=\"176.6\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"200.2\" x2=\"176.6\" y2=\"164.6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"200.2\" x2=\"122\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"176.6\" y1=\"42.8\" x2=\"137.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"176.6\" y1=\"164.6\" x2=\"137.7\" y2=\"127.8\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"176.6\" y1=\"164.6\" x2=\"176.6\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"137.7\" y1=\"6\" x2=\"73.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"137.7\" y1=\"127.8\" x2=\"73.7\" y2=\"127.8\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"137.7\" y1=\"127.8\" x2=\"137.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"73.7\" y1=\"6\" x2=\"18\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"73.7\" y1=\"127.8\" x2=\"18\" y2=\"164.6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"73.7\" y1=\"127.8\" x2=\"73.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"18\" y1=\"42.8\" x2=\"56.9\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"18\" y1=\"164.6\" x2=\"56.9\" y2=\"200.2\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"18\" y1=\"164.6\" x2=\"18\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"56.9\" y1=\"200.2\" x2=\"176.6\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"2.2\"/><line x1=\"56.9\" y1=\"200.2\" x2=\"176.6\" y2=\"164.6\" stroke=\"#222\" stroke-width=\"2.2\"/></svg>",
+    "D": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 215\" width=\"200\" height=\"215\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><path d=\"M122 200.2 L124.2 172.3 A28 28 0 0 1 145.4 184.9 Z\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.9\"/><line x1=\"56.9\" y1=\"78.4\" x2=\"122\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"56.9\" y1=\"200.2\" x2=\"122\" y2=\"200.2\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"56.9\" y1=\"200.2\" x2=\"56.9\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"78.4\" x2=\"176.6\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"200.2\" x2=\"176.6\" y2=\"164.6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"200.2\" x2=\"122\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"176.6\" y1=\"42.8\" x2=\"137.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"176.6\" y1=\"164.6\" x2=\"137.7\" y2=\"127.8\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"176.6\" y1=\"164.6\" x2=\"176.6\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"137.7\" y1=\"6\" x2=\"73.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"137.7\" y1=\"127.8\" x2=\"73.7\" y2=\"127.8\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"137.7\" y1=\"127.8\" x2=\"137.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"73.7\" y1=\"6\" x2=\"18\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"73.7\" y1=\"127.8\" x2=\"18\" y2=\"164.6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"73.7\" y1=\"127.8\" x2=\"73.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"18\" y1=\"42.8\" x2=\"56.9\" y2=\"78.4\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"18\" y1=\"164.6\" x2=\"56.9\" y2=\"200.2\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"18\" y1=\"164.6\" x2=\"18\" y2=\"42.8\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"122\" y1=\"200.2\" x2=\"137.7\" y2=\"6\" stroke=\"#222\" stroke-width=\"2.2\"/><line x1=\"122\" y1=\"200.2\" x2=\"176.6\" y2=\"164.6\" stroke=\"#222\" stroke-width=\"2.2\"/></svg>"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Kąt między odcinkiem i jego rzutem jest zaznaczony dobrze, ale to najdłuższa przekątna graniastosłupa.",
+    "B": "To krótsza przekątna, ale drugie ramię kąta nie jest jej rzutem na podstawę: prowadzi do innego wierzchołka.",
+    "D": "Drugie ramię kąta to krawędź podstawy, a nie rzut przekątnej na podstawę."
+   },
+   "hint": [
+    "Kąt między odcinkiem a płaszczyzną to kąt między odcinkiem i jego rzutem prostokątnym na tę płaszczyznę.",
+    "Rzutem krótszej przekątnej graniastosłupa jest krótsza przekątna podstawy."
+   ],
+   "rozwiazanie": "Krótsza przekątna graniastosłupa łączy wierzchołki leżące nad końcami krótszej przekątnej podstawy. Jej rzutem na podstawę jest ta właśnie przekątna, więc szukany kąt zaznaczono na rysunku C.",
+   "opowiesc": "Mamy wskazać rysunek, na którym zaznaczono kąt nachylenia krótszej przekątnej graniastosłupa do płaszczyzny podstawy. Sprawdzimy, czy zaznaczono właściwą przekątną i czy drugie ramię kąta jest jej rzutem prostokątnym na podstawę.\n\n---\n\nKrótsza przekątna sześciokąta foremnego łączy wierzchołki, między którymi leży dokładnie jeden inny wierzchołek. Krótsza przekątna graniastosłupa prowadzi z końca takiej przekątnej dolnej podstawy do punktu leżącego nad jej drugim końcem. Tak jest na rysunkach B, C i D. Na rysunku A zaznaczono najdłuższą przekątną.\n\n---\n\nKąt nachylenia do płaszczyzny to kąt między odcinkiem i jego rzutem prostokątnym. Z górnego końca przekątnej schodzimy pionowo, wzdłuż krawędzi bocznej, na dolną podstawę. Rzutem jest więc krótsza przekątna podstawy, a drugie ramię kąta musi się kończyć dokładnie pod górnym końcem przekątnej.\n\nTen warunek spełnia tylko rysunek C. Na rysunku B drugie ramię prowadzi do innego wierzchołka, a na rysunku D jest nim krawędź podstawy. Poprawna jest odpowiedź C."
+  },
+  {
+   "id": "PP-2024-05-26-B",
+   "blizniak_od": "PP-2024-05-26",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 26 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.6",
+    "VIII.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "26",
+   "typ": "krotka",
+   "pkt": 1,
+   "tresc": "Ostrosłup $F_1$ jest podobny do ostrosłupa $F_2$. Objętość ostrosłupa $F_1$ jest równa $16$. Objętość ostrosłupa $F_2$ jest równa $54$.\n\n**Uzupełnij zdanie.** Wpisz odpowiednią liczbę w wykropkowanym miejscu tak, aby zdanie było prawdziwe.",
+   "schemat": [
+    {
+     "pkt": 1,
+     "kryterium": "Poprawne uzupełnienie zdania."
+    }
+   ],
+   "luki": [
+    {
+     "etykieta": "Stosunek pola powierzchni całkowitej ostrosłupa $F_2$ do pola powierzchni całkowitej ostrosłupa $F_1$ jest równy",
+     "odpowiedz": "9/4",
+     "akceptowane": [
+      "9/4",
+      "9:4",
+      "2,25",
+      "2 1/4"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "27/8": "To stosunek objętości, czyli $k^3$. Stosunek pól to $k^2$.",
+     "3/2": "To skala podobieństwa $k$. Stosunek pól to $k^2$.",
+     "1,5": "To skala podobieństwa $k$. Stosunek pól to $k^2$.",
+     "4/9": "To stosunek odwrotny: pole $F_1$ do pola $F_2$."
+    }
+   },
+   "hint": [
+    "Stosunek objętości brył podobnych to sześcian skali podobieństwa.",
+    "$k^3=\\tfrac{54}{16}=\\tfrac{27}8$; stosunek pól jest równy $k^2$."
+   ],
+   "rozwiazanie": "$k^3=\\dfrac{54}{16}=\\dfrac{27}8\\Rightarrow k=\\dfrac32$. Stosunek pól powierzchni: $k^2=\\dfrac94$.",
+   "opowiesc": "Mamy obliczyć stosunek pól powierzchni dwóch ostrosłupów podobnych o objętościach $16$ i $54$. Wyznaczymy najpierw skalę podobieństwa $k$, bo stosunek pól jest równy $k^2$, a stosunek objętości $k^3$.\n\n---\n\nPytanie dotyczy stosunku pola ostrosłupa $F_2$ do pola ostrosłupa $F_1$, więc w tej samej kolejności dzielimy objętości:\n$$k^3=\\frac{54}{16}=\\frac{27}8.$$\nPonieważ $27=3^3$ i $8=2^3$, skala jest równa $k=\\frac32$.\n\n---\n\nStosunek pól jest kwadratem skali:\n$$k^2=\\left(\\frac32\\right)^2=\\frac94.$$\n\nSzukany stosunek jest równy $\\frac94$. Ułamek $\\frac{54}{16}$ trzeba było najpierw skrócić, bo dopiero wtedy w liczniku i mianowniku widać sześciany liczb całkowitych."
+  },
+  {
+   "id": "PP-2024-05-27-B",
+   "blizniak_od": "PP-2024-05-27",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 27 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "27",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Rozważamy wszystkie kody pięciocyfrowe utworzone tylko z cyfr $2$, $4$, $5$, $7$, $9$, przy czym w każdym kodzie każda z tych cyfr występuje dokładnie jeden raz.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba wszystkich takich kodów jest równa",
+   "opcje": {
+    "A": "$5$",
+    "B": "$15$",
+    "C": "$25$",
+    "D": "$120$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "To liczba wyborów samej pierwszej cyfry.",
+    "B": "Dodano $5+4+3+2+1$; w regule mnożenia liczby wyborów się mnoży.",
+    "C": "To $5\\cdot5$; liczba możliwych cyfr maleje na kolejnych miejscach, a miejsc jest pięć."
+   },
+   "hint": [
+    "Na ile sposobów można wybrać pierwszą cyfrę, a na ile każdą następną?",
+    "Reguła mnożenia: $5\\cdot4\\cdot3\\cdot2\\cdot1$."
+   ],
+   "rozwiazanie": "Z reguły mnożenia: $5\\cdot4\\cdot3\\cdot2\\cdot1=120$.",
+   "opowiesc": "Mamy policzyć pięciocyfrowe kody, w których każda z cyfr $2$, $4$, $5$, $7$, $9$ występuje dokładnie raz. Każdy kod to inne ustawienie tych samych pięciu cyfr. Policzymy możliwości na kolejnych miejscach i skorzystamy z reguły mnożenia.\n\n---\n\nPierwszą cyfrę można wybrać na $5$ sposobów. Cyfry się nie powtarzają, więc na każdym następnym miejscu jest o jedną możliwość mniej: $4$, $3$, $2$ i na końcu $1$.\n\n---\n\nMnożymy liczby możliwości:\n$$5\\cdot4\\cdot3\\cdot2\\cdot1=120.$$\n\nPoprawna jest odpowiedź D. Ten iloczyn zapisuje się krótko jako $5!$ i nazywa liczbą permutacji zbioru pięcioelementowego."
+  },
+  {
+   "id": "PP-2024-05-28-B",
+   "blizniak_od": "PP-2024-05-28",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 28 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "28",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Średnia arytmetyczna czterech liczb: $a$, $b$, $c$, $d$, jest równa $8$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nŚrednia arytmetyczna pięciu liczb: $a$, $b$, $c$, $d$, $8$, jest równa",
+   "opcje": {
+    "A": "$6{,}4$",
+    "B": "$8$",
+    "C": "$10$",
+    "D": "$16$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "To $\\tfrac{32}5$: w sumie pominięto dopisaną liczbę $8$.",
+    "C": "To $\\tfrac{40}4$: liczb jest teraz pięć.",
+    "D": "Średnia pięciu liczb nie powstaje przez dodanie nowej liczby do poprzedniej średniej."
+   },
+   "hint": [
+    "Oblicz sumę $a+b+c+d$.",
+    "Suma czterech liczb to $32$, a po dopisaniu ósemki $40$."
+   ],
+   "rozwiazanie": "$a+b+c+d=4\\cdot8=32$, więc $\\dfrac{32+8}5=\\dfrac{40}5=8$.",
+   "opowiesc": "Mamy obliczyć średnią liczb $a,b,c,d,8$, wiedząc, że średnia liczb $a,b,c,d$ jest równa $8$. Podobnie jak w wielu zadaniach o średniej, przejdziemy przez sumę liczb.\n\n---\n\nŚrednia czterech liczb jest równa $8$, więc ich suma to\n$$a+b+c+d=4\\cdot8=32.$$\n\n---\n\nDopisujemy piątą liczbę, równą $8$. Suma rośnie do $40$, a liczb jest teraz pięć:\n$$\\frac{32+8}5=\\frac{40}5=8.$$\n\nPoprawna jest odpowiedź B. Dopisanie liczby równej średniej nigdy nie zmienia średniej. Liczba większa od średniej by ją podniosła, a mniejsza obniżyła."
+  },
+  {
+   "id": "PP-2024-05-29-B",
+   "blizniak_od": "PP-2024-05-29",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 29 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "XII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "29",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Na diagramie przedstawiono wyniki sprawdzianu z matematyki w pewnej klasie maturalnej. Na osi poziomej podano oceny, które uzyskali uczniowie tej klasy, a na osi pionowej podano liczbę uczniów, którzy otrzymali daną ocenę.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nMediana ocen uzyskanych z tego sprawdzianu przez uczniów tej klasy jest równa",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 230\" width=\"330\" height=\"230\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"70\" y1=\"184\" x2=\"318\" y2=\"184\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"188\" text-anchor=\"end\" font-size=\"13\">0</text><line x1=\"70\" y1=\"162.8\" x2=\"318\" y2=\"162.8\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"166.8\" text-anchor=\"end\" font-size=\"13\">1</text><line x1=\"70\" y1=\"141.5\" x2=\"318\" y2=\"141.5\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"145.5\" text-anchor=\"end\" font-size=\"13\">2</text><line x1=\"70\" y1=\"120.2\" x2=\"318\" y2=\"120.2\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"124.2\" text-anchor=\"end\" font-size=\"13\">3</text><line x1=\"70\" y1=\"99\" x2=\"318\" y2=\"99\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"103\" text-anchor=\"end\" font-size=\"13\">4</text><line x1=\"70\" y1=\"77.8\" x2=\"318\" y2=\"77.8\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"81.8\" text-anchor=\"end\" font-size=\"13\">5</text><line x1=\"70\" y1=\"56.5\" x2=\"318\" y2=\"56.5\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"60.5\" text-anchor=\"end\" font-size=\"13\">6</text><line x1=\"70\" y1=\"35.2\" x2=\"318\" y2=\"35.2\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"39.2\" text-anchor=\"end\" font-size=\"13\">7</text><line x1=\"70\" y1=\"14\" x2=\"318\" y2=\"14\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"18\" text-anchor=\"end\" font-size=\"13\">8</text><rect x=\"79.1\" y=\"141.5\" width=\"23.1\" height=\"42.5\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"90.7\" y=\"201\" text-anchor=\"middle\" font-size=\"13\">1</text><rect x=\"120.4\" y=\"120.2\" width=\"23.1\" height=\"63.8\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"132\" y=\"201\" text-anchor=\"middle\" font-size=\"13\">2</text><rect x=\"161.8\" y=\"99\" width=\"23.1\" height=\"85\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"173.3\" y=\"201\" text-anchor=\"middle\" font-size=\"13\">3</text><rect x=\"203.1\" y=\"120.2\" width=\"23.1\" height=\"63.8\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"214.7\" y=\"201\" text-anchor=\"middle\" font-size=\"13\">4</text><rect x=\"244.4\" y=\"14\" width=\"23.1\" height=\"170\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"256\" y=\"201\" text-anchor=\"middle\" font-size=\"13\">5</text><rect x=\"285.8\" y=\"99\" width=\"23.1\" height=\"85\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"297.3\" y=\"201\" text-anchor=\"middle\" font-size=\"13\">6</text><line x1=\"70\" y1=\"14\" x2=\"70\" y2=\"184\" stroke=\"#222\" stroke-width=\"1.2\"/><line x1=\"70\" y1=\"184\" x2=\"318\" y2=\"184\" stroke=\"#222\" stroke-width=\"1.2\"/><text x=\"194\" y=\"224\" text-anchor=\"middle\" font-size=\"13\">ocena</text><text x=\"26\" y=\"91\" text-anchor=\"middle\" font-size=\"13\">liczba</text><text x=\"26\" y=\"107\" text-anchor=\"middle\" font-size=\"13\">uczniów</text></svg>",
+   "opcje": {
+    "A": "$3{,}5$",
+    "B": "$4$",
+    "C": "$4{,}5$",
+    "D": "$5$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "To średnia liczb od $1$ do $6$ z osi poziomej; trzeba uwzględnić, ilu uczniów otrzymało każdą ocenę.",
+    "B": "To tylko $12$. ocena; przy parzystej liczbie danych bierzemy średnią dwóch środkowych.",
+    "D": "To tylko $13$. ocena, a zarazem ocena najczęstsza; przy parzystej liczbie danych bierzemy średnią dwóch środkowych."
+   },
+   "hint": [
+    "Policz wszystkich uczniów. Które miejsca są środkowe?",
+    "Uczniów jest $24$, więc potrzebne są $12$. i $13$. ocena w uporządkowanym szeregu."
+   ],
+   "rozwiazanie": "Uczniów jest $24$. Narastająco: $2$, $5$, $9$, $12$, $20$, $24$, więc $12$. ocena to $4$, a $13$. to $5$. Mediana: $\\dfrac{4+5}2=4{,}5$.",
+   "opowiesc": "Mamy odczytać z diagramu medianę ocen. Najpierw policzymy uczniów i ustalimy, które oceny w uporządkowanym szeregu są środkowe, a potem odnajdziemy je na diagramie.\n\n---\n\nDodajemy wysokości słupków:\n$$2+3+4+3+8+4=24.$$\nLiczba ocen jest parzysta, więc środkowe są dwie: dwunasta i trzynasta.\n\n---\n\nLiczymy narastająco, od najniższej oceny. Oceny od $1$ do $3$ otrzymało $2+3+4=9$ uczniów, a oceny od $1$ do $4$ otrzymało $12$ uczniów. Dwunasta ocena jest więc równa $4$, a trzynasta to już pierwsza z piątek.\n\n---\n\nMediana jest średnią dwóch środkowych ocen:\n$$\\frac{4+5}2=4{,}5.$$\n\nPoprawna jest odpowiedź C. Najwyższy słupek wskazuje dominantę, czyli ocenę $5$. Mediana to inna wielkość i trzeba ją znaleźć, licząc uczniów."
+  },
+  {
+   "id": "PP-2024-05-30-B",
+   "blizniak_od": "PP-2024-05-30",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 30 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "30",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Dany jest pięcioelementowy zbiór $K=\\{2,3,4,5,6\\}$. Wylosowanie każdej liczby z tego zbioru jest jednakowo prawdopodobne. Ze zbioru $K$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie i zapisujemy je w kolejności losowania.\n\n**Oblicz prawdopodobieństwo zdarzenia $A$ polegającego na tym, że suma wylosowanych liczb jest liczbą nieparzystą. Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $P(A)=\\tfrac{12}{25}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Liczba wszystkich zdarzeń elementarnych $|\\Omega|=5\\cdot5=25$ (albo ich wypisanie, tabela, pełne drzewo) albo liczba zdarzeń sprzyjających $|A|=12$."
+    }
+   ],
+   "uwagi": [
+    "Rozważanie losowania bez zwracania daje $0$ pkt."
+   ],
+   "hint": [
+    "Kiedy suma dwóch liczb jest nieparzysta?",
+    "Jedna liczba musi być parzysta, a druga nieparzysta. Uwzględnij obie kolejności."
+   ],
+   "rozwiazanie": "$|\\Omega|=5\\cdot5=25$. Suma jest nieparzysta, gdy jedna liczba jest parzysta ($2,4,6$), a druga nieparzysta ($3,5$). Takich par jest $3\\cdot2+2\\cdot3=12$, więc $P(A)=\\dfrac{12}{25}$.",
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że suma dwóch liczb wylosowanych ze zbioru $\\{2,3,4,5,6\\}$ jest nieparzysta. Losujemy ze zwracaniem, a kolejność ma znaczenie, więc wynikami są uporządkowane pary liczb.\n\n---\n\nKażdą z dwóch liczb losujemy spośród $5$, zatem\n$$|\\Omega|=5\\cdot5=25.$$\nWszystkie wyniki są jednakowo prawdopodobne.\n\n---\n\nSuma dwóch liczb jest nieparzysta, gdy jedna z nich jest parzysta, a druga nieparzysta. W zbiorze są trzy liczby parzyste: $2$, $4$, $6$, i dwie nieparzyste: $3$, $5$. Możliwe są dwie kolejności: najpierw parzysta, potem nieparzysta, albo odwrotnie. Stąd\n$$|A|=3\\cdot2+2\\cdot3=12.$$\n\n---\n\nPrawdopodobieństwo jest równe\n$$P(A)=\\frac{|A|}{|\\Omega|}=\\frac{12}{25}.$$\n\nNajczęstszą pomyłką jest policzenie tylko jednej kolejności, a pary $(2,3)$ i $(3,2)$ to dwa różne wyniki. Prawdopodobieństwo, że suma jest parzysta, wynosi $1-\\frac{12}{25}=\\frac{13}{25}$."
+  },
+  {
+   "id": "PP-2024-05-31-B",
+   "blizniak_od": "PP-2024-05-31",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 31 (matura PP, maj 2024)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2024-05",
+   "nr": "31",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "W stadninie koni, na płaskiej łące, należy ogrodzić taśmą dwa identyczne padoki o wspólnym boku. Każdy z padoków ma kształt prostokąta (jak pokazano na rysunku – widok z góry, linią przerywaną zaznaczono taśmę). Do wykonania tego ogrodzenia należy zużyć $240$ metrów taśmy, rozpiętej w jednym rzędzie.\n\n**Oblicz wymiary $x$ oraz $y$ jednego padoku, przy których suma pól obu padoków będzie największa. W obliczeniach pomiń szerokość wejścia na każdy z padoków. Zapisz obliczenia.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 150\" width=\"300\" height=\"150\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"40,34 260,34 260,124 40,124\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"150\" y1=\"34\" x2=\"150\" y2=\"124\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><text x=\"95\" y=\"25\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y</text><text x=\"95\" y=\"84\" text-anchor=\"middle\" font-size=\"13\">padok 1.</text><text x=\"205\" y=\"25\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y</text><text x=\"205\" y=\"84\" text-anchor=\"middle\" font-size=\"13\">padok 2.</text><text x=\"26\" y=\"84\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text></svg>",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna metoda i wyniki: $x=40$ m oraz $y=30$ m."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wzór funkcji pola jednej zmiennej i obliczenie argumentu, dla którego pole jest największe."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wzór funkcji pola jednej zmiennej, np. $P(y)=2y\\left(80-\\tfrac43y\\right)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zależność między wymiarami: $3x+4y=240$."
+    }
+   ],
+   "hint": [
+    "Policz na rysunku, ile jest odcinków długości $x$, a ile długości $y$.",
+    "$3x+4y=240$, więc $y=60-\\tfrac34x$, a suma pól to $P(x)=2x\\left(60-\\tfrac34x\\right)$."
+   ],
+   "rozwiazanie": "$3x+4y=240\\Rightarrow y=60-\\tfrac34x$, gdzie $x\\in(0,80)$. Suma pól: $P(x)=2xy=2x\\left(60-\\tfrac34x\\right)=-\\tfrac32x^2+120x$. Parabola ma ramiona w dół, a jej wierzchołek leży w $x=\\dfrac{-120}{2\\cdot\\left(-\\frac32\\right)}=40\\in(0,80)$. Wtedy $y=60-30=30$. Wymiary: $x=40$ m, $y=30$ m.",
+   "opowiesc": "Mamy dobrać wymiary $x$ i $y$ padoku tak, aby dwa jednakowe padoki ze wspólnym bokiem miały razem jak największe pole przy zużyciu $240$ metrów taśmy. Z długości taśmy wyrazimy $y$ przez $x$, zapiszemy pole jako funkcję kwadratową i znajdziemy wierzchołek paraboli.\n\n---\n\nLiczymy odcinki taśmy na rysunku. Odcinki długości $x$ są trzy: dwa skrajne i jeden wspólny. Odcinków długości $y$ jest cztery: dwa u góry i dwa na dole. Zatem\n$$3x+4y=240,$$\na stąd\n$$y=60-\\tfrac34x.$$\n\n---\n\nSuma pól obu padoków jest równa $2xy$. Podstawiamy wyrażenie na $y$:\n$$\\begin{aligned}P(x)&=2x\\left(60-\\tfrac34x\\right)\\\\&=-\\tfrac32x^2+120x.\\end{aligned}$$\nWymiary są dodatnie. Z warunku $60-\\frac34x>0$ otrzymujemy $x<80$, więc $x\\in(0,80)$. Gdy $x$ zbliża się do $0$ albo do $80$, padoki stają się bardzo wąskie i pole maleje do zera. Największego pola szukamy więc wewnątrz przedziału.\n\n---\n\nWspółczynnik przy $x^2$ jest ujemny, więc parabola ma ramiona skierowane w dół, a funkcja przyjmuje największą wartość w wierzchołku:\n$$x=\\frac{-120}{2\\cdot\\left(-\\frac32\\right)}=40.$$\nLiczba $40$ należy do przedziału $(0,80)$. Obliczamy drugi wymiar:\n$$y=60-\\tfrac34\\cdot40=30.$$\n\n---\n\nSuma pól jest największa, gdy $x=40$ m oraz $y=30$ m. Wynosi wtedy $2\\cdot40\\cdot30=2400$ m$^2$.\n\nTaśmy wystarcza dokładnie: $3\\cdot40+4\\cdot30=120+120=240$. Na odcinki pionowe i poziome przypada po tyle samo taśmy."
   }
  ]
 }
