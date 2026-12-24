@@ -358,6 +358,30 @@
     inp.addEventListener('input', draw); draw();
   };
 
+  // PP-2023-08-33: zysk Z(x) = 196x − (4x² + 4x + 240) jako różnica dwóch pasków
+  F['zysk-krzesla'] = el => {
+    const X0 = 14, S = 272 / 6000;
+    const G = slady({ x0: 0, x1: 30, y0: -500, y1: 2300, xt: [0, 5, 10, 15, 20, 25, 30], yt: [0, 1000, 2000], xl: 'x', yl: 'Z' });
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 116" role="img" aria-label="Dwa paski: przychód ze sprzedaży krzeseł i koszt ich produkcji">
+      <g class="r-lb"><text x="${X0}" y="18">przychód</text><text x="${X0}" y="74">koszt</text></g>
+      <rect class="r-t r-p" x="${X0}" y="26" height="24"/><rect class="r-t r-k" x="${X0}" y="82" height="24"/>
+      <path class="r-axs r-m" fill="none" stroke-dasharray="4 4"/></svg>
+      <label class="rsl"><span>Przesuń suwak: <i>x</i> = <b class="r-xv"></b></span>
+      <input type="range" min="0" max="30" step="1" value="4" aria-label="liczba krzeseł"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input'), zn = v => String(v).replace('-', '−');
+    const draw = () => {
+      const x = +inp.value, p = 196 * x, k = 4 * x * x + 4 * x + 240, m = X0 + Math.min(p, k) * S;
+      q('.r-p').setAttribute('width', p * S); q('.r-k').setAttribute('width', k * S);
+      q('.r-m').setAttribute('d', `M${m} 22V110`);
+      q('.r-xv').textContent = x;
+      q('.rout').innerHTML = `Przychód ${p} zł, koszt ${k} zł.<br>Zysk: <b>${zn(p - k)}</b> zł`;
+      G.add(x, p - k);
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   // PP-2024-06-32: przychód (70 − x)(20 + x) jako pole prostokąta o stałej sumie boków
   F['przychod-70'] = el => {
     const S = 1.9, X0 = 74, Y0 = 176;
