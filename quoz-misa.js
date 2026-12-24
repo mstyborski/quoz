@@ -85,10 +85,14 @@
     '.qm-br .bx{background:#fffbf4;color:#2f2a26;border-radius:22px;max-width:400px;width:100%;padding:20px 18px 16px;text-align:center;box-shadow:0 12px 40px rgba(60,40,20,.3)}',
     '.qm-br h2{margin:0 0 6px;font-size:1.25em}.qm-br p{margin:6px 0;color:#6e645b;font-size:.95em;line-height:1.45}',
     '.qm-br .st{position:relative;width:220px;height:220px;margin:10px auto 6px}',
-    '.qm-br .ci{position:absolute;inset:0;border-radius:50%;background:var(--qc);transform:scale(.55);box-shadow:0 0 0 10px var(--qh),0 0 0 22px var(--qh2)}',
+    '.qm-br .ci{position:absolute;inset:0;border-radius:50%;background:var(--qc);transform:scale(.55);will-change:transform;box-shadow:0 0 0 10px var(--qh),0 0 0 22px var(--qh2)}',
+    // cała minuta to jedna animacja samego przekształcenia: prowadzi ją układ graficzny, więc praca strony jej nie zatrzymuje
+    '.qm-br.ru .ci{animation:qmodd 10s 6}.qm-br.ru .pg i{animation:qmpg 60s linear forwards}',
+    '@keyframes qmodd{0%{transform:scale(.55);animation-timing-function:ease-in-out}40%{transform:scale(1);animation-timing-function:ease-in-out}100%{transform:scale(.55)}}',
+    '@keyframes qmpg{from{transform:scaleX(0)}to{transform:scaleX(1)}}',
     '.qm-br .lb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:1.3em;color:var(--qt)}',
     '.qm-br .lb small{font-weight:400;font-size:.62em;margin-top:2px}',
-    '.qm-br .pg{height:6px;border-radius:3px;background:#efe5d6;overflow:hidden;margin:8px 0 2px}.qm-br .pg i{display:block;height:100%;width:0;background:var(--qa)}',
+    '.qm-br .pg{height:6px;border-radius:3px;background:#efe5d6;overflow:hidden;margin:8px 0 2px}.qm-br .pg i{display:block;height:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform;background:var(--qa)}',
     '.qm-br .rw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}',
     '.qm-br button{font:inherit;min-height:44px;border-radius:999px;padding:10px 18px;cursor:pointer;border:1.5px solid var(--qa);background:#fff;color:var(--qa)}',
     '.qm-br button.pr{background:var(--qa);color:#fff}',
@@ -181,11 +185,21 @@
   function soundOn() { try { return localStorage.getItem(SKEY) !== '0'; } catch (e) { return true; } }
 
   var brEl = null, brT = 0;
-  function closeBr() { clearTimeout(brT); if (brEl) { brEl.remove(); brEl = null; } document.removeEventListener('keydown', esc); }
+  // w czasie oddechu ozdoby w tle (płatki, śnieg, chorągiewki) stoją; osobny arkusz stylu, bo zmiana klasy strony
+  // uruchamia obserwatory skórek, a te zamykają okno
+  function tlo(stop) {
+    var st = document.getElementById('qm-stop');
+    if (!stop) { if (st) st.remove(); return; }
+    if (st) return;
+    st = document.createElement('style'); st.id = 'qm-stop';
+    st.textContent = 'body>:not(.qm-br),body>:not(.qm-br) *{animation-play-state:paused!important}';
+    document.head.appendChild(st);
+  }
+  function closeBr() { clearTimeout(brT); if (brEl) { brEl.remove(); brEl = null; } tlo(false); document.removeEventListener('keydown', esc); }
   function esc(e) { if (e.key === 'Escape') closeBr(); }
   function breathe() {
     closeBr(); style();
-    var IN = 4000, OUT = 6000, N = 6, still = calm(), P = prof();
+    var IN = 4000, ALL = 10000, N = 6, still = calm(), P = prof();
     SKEY = P.k;
     var snd = function (when, gest) { if (cb.checked && P.at[when]) ring(P.at[when], gest, P.snd); };
     brEl = document.createElement('div'); brEl.className = 'qm-br'; brEl.style.cssText = P.css;
@@ -201,27 +215,39 @@
     brEl.onclick = function (e) { if (e.target === brEl) closeBr(); };
     document.addEventListener('keydown', esc);
     go.focus();
-    function phase(i, inhale) {
+    // napisy i dźwięk idą za zegarem animacji, więc nie rozchodzą się z kołem; tekst zmieniamy w istniejącym węźle,
+    // żeby nie budzić obserwatorów strony (napisy japońskie, logo)
+    var an = null, t0 = 0, last = -1;
+    function txt(el, v) { if (el.firstChild) el.firstChild.data = v; else el.textContent = v; }
+    function tick() {
       if (!brEl) return;
-      if (i >= N) {
+      var t = an && an.currentTime != null ? +an.currentTime : performance.now() - t0;
+      if (t >= N * ALL - 5) {
         snd('end');
-        ci.style.transition = 'transform 1.5s ease'; ci.style.transform = 'scale(.55)';
-        lb.textContent = 'Gotowe'; sm.textContent = 'Możesz zacząć od jednego zadania.';
+        brEl.classList.remove('ru'); pg.style.transform = 'scaleX(1)'; ci.style.opacity = '';
+        tlo(false);
+        txt(lb, 'Gotowe'); txt(sm, 'Możesz zacząć od jednego zadania.');
         go.textContent = 'Jeszcze raz'; go.hidden = false; return;
       }
-      var d = inhale ? IN : OUT;
-      if (inhale) snd('inhale');
-      lb.textContent = inhale ? 'Wdech' : 'Wydech'; sm.textContent = 'oddech ' + (i + 1) + ' z ' + N;
-      if (!still) { ci.style.transition = 'transform ' + d + 'ms ease-in-out'; ci.style.transform = inhale ? 'scale(1)' : 'scale(.55)'; }
-      else ci.style.opacity = inhale ? '1' : '.7';
-      pg.style.transition = 'width ' + d + 'ms linear'; pg.style.width = (((i * 2 + (inhale ? 1 : 2)) / (N * 2)) * 100).toFixed(1) + '%';
-      brT = setTimeout(function () { phase(inhale ? i : i + 1, !inhale); }, d);
+      var i = Math.floor(t / ALL), u = t - i * ALL, inhale = u < IN, k = i * 2 + (inhale ? 0 : 1);
+      if (k !== last) {
+        last = k;
+        if (inhale && u < 600) snd('inhale');   // po powrocie z innej aplikacji w środku wdechu bez spóźnionego dźwięku
+        txt(lb, inhale ? 'Wdech' : 'Wydech'); txt(sm, 'oddech ' + (i + 1) + ' z ' + N);
+        if (still) { ci.style.opacity = inhale ? '1' : '.7'; pg.style.transform = 'scaleX(' + ((k + 1) / (N * 2)).toFixed(3) + ')'; }
+      }
+      brT = setTimeout(tick, Math.max(16, (inhale ? IN : ALL) - u + 4));
     }
     go.onclick = function () {
-      go.hidden = true; pg.style.transition = 'none'; pg.style.width = '0';
+      go.hidden = true; pg.style.transform = '';
+      tlo(true);
       snd('start', true);
-      if (P.at.inhale && cb.checked) ctx(true);
-      brT = setTimeout(function () { phase(0, true); }, 600);
+      // pogłos kropli liczymy tutaj, przed pierwszym wdechem
+      if (P.at.inhale && cb.checked && ctx(true)) try { bus(); } catch (e) {}
+      brT = setTimeout(function () {
+        if (!still) { brEl.classList.add('ru'); an = ci.getAnimations ? ci.getAnimations()[0] || null : null; }
+        t0 = performance.now(); last = -1; tick();
+      }, 600);
     };
   }
 
