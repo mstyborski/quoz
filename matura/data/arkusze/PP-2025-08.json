@@ -1357,6 +1357,1405 @@
    "rozwiazanie": "$x=28$, cena $120+5\\cdot28=260$ zł.",
    "latwosc_est": 0.48,
    "opowiesc": "Mamy ustalić cenę pokoju, przy której dobowy przychód jest największy. Funkcja $P(x)=(80-x)(120+5x)$ jest kwadratowa i zapisana w postaci iloczynowej. Współczynnik przy $x^2$ jest równy $-5$, więc parabola ma ramiona skierowane w dół, a największa wartość leży w wierzchołku. Odcięta wierzchołka to średnia arytmetyczna miejsc zerowych.\n\n---\n\nPierwszy czynnik jest zerem dla $x=80$, a drugi dla $x=-24$. Odcięta wierzchołka jest równa\n$$x_w=\\frac{80+(-24)}{2}=28.$$\nLiczba $28$ jest całkowita i należy do przedziału $[0,80]$.\n\n---\n\nPrzychód jest największy przy $28$ podwyżkach o $5$ zł, czyli przy cenie $120+5\\cdot28=260$ zł za dobę. Wynajętych będzie wtedy $52$ pokoje, a przychód wyniesie $52\\cdot260=13\\,520$ zł."
+  },
+  {
+   "id": "PP-2025-08-1-B",
+   "blizniak_od": "PP-2025-08-1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 1 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $|\\sqrt{10}-5|+|\\sqrt{10}-2|$ jest równa",
+   "opcje": {
+    "A": "$2\\sqrt{10}-7$",
+    "B": "$3$",
+    "C": "$7$",
+    "D": "$2\\sqrt{10}+7$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Liczba $\\sqrt{10}-5$ jest ujemna, więc przy opuszczaniu wartości bezwzględnej zmienia znak.",
+    "C": "W drugim składniku jest $-2$: $5-\\sqrt{10}+\\sqrt{10}-2=3$.",
+    "D": "Wartość bezwzględna różnicy to odległość dwóch liczb; minusów w środku nie zamieniamy na plusy."
+   },
+   "hint": [
+    "Liczba $\\sqrt{10}$ leży między $3$ a $4$. Jaki znak ma każda z różnic?",
+    "$|\\sqrt{10}-5|=5-\\sqrt{10}$."
+   ],
+   "rozwiazanie": "$5-\\sqrt{10}+\\sqrt{10}-2=3$.",
+   "opowiesc": "Mamy obliczyć sumę dwóch wartości bezwzględnych. Najpierw ustalimy znaki wyrażeń w środku, bo od nich zależy, jak opuścić kreski.\n\n---\n\nPonieważ $9<10<16$, liczba $\\sqrt{10}$ leży między $3$ a $4$. Różnica $\\sqrt{10}-5$ jest więc ujemna, a różnica $\\sqrt{10}-2$ dodatnia. Stąd\n$$|\\sqrt{10}-5|=5-\\sqrt{10}$$\noraz $|\\sqrt{10}-2|=\\sqrt{10}-2$.\n\n---\n\nDodajemy:\n$$5-\\sqrt{10}+\\sqrt{10}-2=3.$$\nPoprawna jest odpowiedź B. Można to zobaczyć na osi liczbowej. Liczba $\\sqrt{10}$ leży między $2$ a $5$, więc suma jej odległości od tych dwóch liczb jest równa odległości między nimi, czyli $3$."
+  },
+  {
+   "id": "PP-2025-08-2-B",
+   "blizniak_od": "PP-2025-08-2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 2 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\dfrac{9^{-3}}{27^{-4}}$ jest równa",
+   "opcje": {
+    "A": "$3^{-18}$",
+    "B": "$3^{-6}$",
+    "C": "$3$",
+    "D": "$3^6$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Przy dzieleniu wykładniki odejmujemy: $-6-(-12)=6$.",
+    "B": "Odjęto wykładniki w złej kolejności: od wykładnika licznika odejmujemy wykładnik mianownika i jest to $-6-(-12)$.",
+    "C": "Odjęto $-3-(-4)$ bez zamiany $9$ i $27$ na potęgi trójki."
+   },
+   "hint": [
+    "Zapisz $9$ i $27$ jako potęgi trójki.",
+    "$\\frac{3^{-6}}{3^{-12}}$."
+   ],
+   "rozwiazanie": "$\\frac{3^{-6}}{3^{-12}}=3^{-6-(-12)}=3^6$.",
+   "opowiesc": "Mamy uprościć iloraz potęg o różnych podstawach. Zapiszemy obie jako potęgi trójki.\n\n---\n\nPonieważ $9=3^2$ i $27=3^3$, mamy\n$$9^{-3}=3^{-6},\\qquad27^{-4}=3^{-12}.$$\n\n---\n\nPrzy dzieleniu potęg o tej samej podstawie odejmujemy wykładniki:\n$$\\frac{3^{-6}}{3^{-12}}=3^{-6-(-12)}=3^6.$$\nPoprawna jest odpowiedź D. Wynik można sprawdzić inaczej: ujemne wykładniki pozwalają zamienić licznik z mianownikiem, więc iloraz jest równy $\\frac{27^4}{9^3}=\\frac{3^{12}}{3^6}=3^6$."
+  },
+  {
+   "id": "PP-2025-08-3-B",
+   "blizniak_od": "PP-2025-08-3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 3 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\sqrt[3]{54}+\\sqrt[3]{250}$ jest równa",
+   "opcje": {
+    "A": "$\\sqrt[3]{304}$",
+    "B": "$8\\sqrt[3]2$",
+    "C": "$8\\sqrt[3]4$",
+    "D": "$15\\sqrt[3]2$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Sumy pierwiastków nie można zapisać jako pierwiastka z sumy.",
+    "C": "Dodajemy tylko liczby przed pierwiastkiem; pod pierwiastkiem zostaje $2$.",
+    "D": "Liczby $3$ i $5$ dodajemy: $3\\sqrt[3]2+5\\sqrt[3]2=8\\sqrt[3]2$."
+   },
+   "hint": [
+    "Pod każdym pierwiastkiem znajdź czynnik, który jest sześcianem liczby naturalnej.",
+    "$54=27\\cdot2$, $250=125\\cdot2$."
+   ],
+   "rozwiazanie": "$3\\sqrt[3]2+5\\sqrt[3]2=8\\sqrt[3]2$.",
+   "opowiesc": "Mamy dodać dwa pierwiastki sześcienne. Można to zrobić, gdy pod pierwiastkami stoi ta sama liczba, więc najpierw wyłączymy czynniki przed pierwiastek.\n\n---\n\nSzukamy dzielników, które są sześcianami: $54=27\\cdot2$ oraz $250=125\\cdot2$. Zatem\n$$\\sqrt[3]{54}=3\\sqrt[3]2,\\qquad\\sqrt[3]{250}=5\\sqrt[3]2.$$\n\n---\n\nDodajemy tak, jak dodaje się wyrazy podobne:\n$$3\\sqrt[3]2+5\\sqrt[3]2=8\\sqrt[3]2.$$\nPoprawna jest odpowiedź B."
+  },
+  {
+   "id": "PP-2025-08-4-B",
+   "blizniak_od": "PP-2025-08-4",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 4 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "4",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\log_23-\\log_224$ jest równa",
+   "opcje": {
+    "A": "$(-3)$",
+    "B": "$\\left(-\\frac13\\right)$",
+    "C": "$\\frac13$",
+    "D": "$3$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Pod logarytmem jest $\\tfrac18=2^{-3}$, więc wykładnik to $-3$.",
+    "C": "Pod logarytmem jest $\\tfrac18=2^{-3}$, więc wykładnik to $-3$.",
+    "D": "Odwrócono iloraz: to wartość $\\log_2\\tfrac{24}3$."
+   },
+   "hint": [
+    "Różnica logarytmów o tej samej podstawie to logarytm ilorazu.",
+    "$\\log_2\\frac3{24}=\\log_2\\frac18$."
+   ],
+   "rozwiazanie": "$\\log_2\\frac18=\\log_22^{-3}=-3$.",
+   "opowiesc": "Mamy obliczyć różnicę logarytmów. Każdy z osobna jest liczbą niewymierną, ale razem dają liczbę całkowitą.\n\n---\n\nRóżnica logarytmów o tej samej podstawie to logarytm ilorazu:\n$$\\log_23-\\log_224=\\log_2\\frac3{24}=\\log_2\\frac18.$$\n\n---\n\nPytamy teraz, do jakiej potęgi trzeba podnieść $2$, aby otrzymać $\\frac18$. Ponieważ $2^{-3}=\\frac18$, wynik jest równy $-3$. Poprawna jest odpowiedź A. Ujemny znak nie dziwi, bo odejmujemy większy logarytm od mniejszego."
+  },
+  {
+   "id": "PP-2025-08-5-B",
+   "blizniak_od": "PP-2025-08-5",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 5 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.2",
+    "I.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wykaż, że liczba $27^{40}-3^{116}$ jest podzielna przez $80$.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne przekształcenia i pełne rozumowanie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Przekształcenie do postaci $3^{120}-3^{116}$."
+    }
+   ],
+   "hint": [
+    "Zapisz $27$ jako potęgę trójki.",
+    "Wyłącz $3^{116}$ przed nawias."
+   ],
+   "rozwiazanie": "$3^{120}-3^{116}=3^{116}(3^4-1)=80\\cdot3^{116}$.",
+   "opowiesc": "Mamy wykazać, że liczba $27^{40}-3^{116}$ dzieli się przez $80$. Zapiszemy ją za pomocą potęg jednej liczby i wyłączymy wspólny czynnik.\n\n---\n\nPonieważ $27=3^3$, mamy $27^{40}=3^{120}$. Badana liczba jest równa\n$$3^{120}-3^{116}.$$\n\n---\n\nWyłączamy mniejszą z potęg przed nawias:\n$$\\begin{aligned}3^{116}\\left(3^4-1\\right)&=3^{116}\\cdot(81-1)\\\\&=80\\cdot3^{116}.\\end{aligned}$$\n\nOtrzymaliśmy iloczyn liczby $80$ i liczby naturalnej $3^{116}$, a taka liczba dzieli się przez $80$. To należało wykazać."
+  },
+  {
+   "id": "PP-2025-08-6-B",
+   "blizniak_od": "PP-2025-08-6",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 6 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "II.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "6",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDla każdej liczby rzeczywistej $x$ i każdej liczby rzeczywistej $y$ wartość wyrażenia $(2x+5y)^2-(2x-5y)^2$ jest równa wartości wyrażenia",
+   "opcje": {
+    "A": "$(-40xy)$",
+    "B": "$20xy$",
+    "C": "$40xy$",
+    "D": "$50y^2$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Odejmujemy $-20xy$, więc wyraz ten zmienia znak na plus.",
+    "B": "Iloczyn $20xy$ pojawia się w obu kwadratach, więc po odjęciu nawiasu mamy $20xy+20xy$.",
+    "D": "Wyrazy $25y^2$ się redukują, a zostają podwojone iloczyny."
+   },
+   "hint": [
+    "Rozwiń oba kwadraty albo użyj wzoru $a^2-b^2=(a-b)(a+b)$.",
+    "Różnica nawiasów to $10y$, a suma to $4x$."
+   ],
+   "rozwiazanie": "$10y\\cdot4x=40xy$.",
+   "opowiesc": "Mamy uprościć różnicę dwóch kwadratów. Użyjemy wzoru $a^2-b^2=(a-b)(a+b)$, w którym $a=2x+5y$ i $b=2x-5y$.\n\n---\n\nObliczamy różnicę i sumę nawiasów:\n$$\\begin{aligned}a-b&=2x+5y-2x+5y=10y,\\\\a+b&=2x+5y+2x-5y=4x.\\end{aligned}$$\n\n---\n\nIloczyn jest równy $10y\\cdot4x=40xy$, więc poprawna jest odpowiedź C.\n\nTen sam wynik daje rozwinięcie obu kwadratów. W pierwszym pojawia się wyraz $20xy$, w drugim $-20xy$, a pozostałe wyrazy się redukują."
+  },
+  {
+   "id": "PP-2025-08-7-B",
+   "blizniak_od": "PP-2025-08-7",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 7 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "7",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nZbiorem wszystkich rozwiązań nierówności $4-x\\le\\dfrac{3x-2}2$ jest przedział",
+   "opcje": {
+    "A": "$(-\\infty,2]$",
+    "B": "$\\left(-\\infty,\\frac52\\right]$",
+    "C": "$[2,+\\infty)$",
+    "D": "$\\left[\\frac52,+\\infty\\right)$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Przy dzieleniu przez liczbę ujemną znak nierówności się odwraca.",
+    "B": "Przez $2$ trzeba pomnożyć całą lewą stronę, także $-x$; zwrot nierówności też jest odwrócony.",
+    "D": "Przez $2$ trzeba pomnożyć całą lewą stronę, także $-x$."
+   },
+   "hint": [
+    "Pomnóż obie strony przez $2$. Lewą stronę weź w nawias.",
+    "$8-2x\\le3x-2$."
+   ],
+   "rozwiazanie": "$8-2x\\le3x-2\\Rightarrow10\\le5x\\Rightarrow x\\ge2$.",
+   "opowiesc": "Mamy rozwiązać nierówność liniową z ułamkiem. Najpierw pozbędziemy się mianownika.\n\n---\n\nMnożymy obie strony przez $2$. Liczba $2$ jest dodatnia, więc zwrot nierówności się nie zmienia:\n$$2(4-x)\\le3x-2,$$\nczyli $8-2x\\le3x-2$.\n\n---\n\nPrzenosimy wyrazy z niewiadomą na prawo, a liczby na lewo. Dzięki temu współczynnik przy $x$ jest dodatni:\n$$10\\le5x,$$\nwięc $x\\ge2$. Rozwiązaniem jest przedział $[2,+\\infty)$, czyli odpowiedź C. Dla $x=2$ obie strony są równe $2$, a dla $x=4$ mamy $0\\le5$."
+  },
+  {
+   "id": "PP-2025-08-8-B",
+   "blizniak_od": "PP-2025-08-8",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 8 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.1",
+    "III.4",
+    "I.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Dane jest równanie $$\\frac2{2x-5}=\\frac{3x}{x-5},\\quad x\\ne\\tfrac52,\\ x\\ne5.$$ **Wyznacz wszystkie rozwiązania tego równania należące do przedziału $(-\\infty,1)$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawne rozwiązanie i wskazanie $x=\\frac56$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Rozwiązanie równania: $x=\\frac56$ oraz $x=2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Przekształcenie do równania kwadratowego, np. $2(x-5)=3x(2x-5)$."
+    }
+   ],
+   "odpowiedz": "$x=\\frac56$",
+   "hint": [
+    "Pomnóż obie strony przez iloczyn mianowników.",
+    "$6x^2-17x+10=0$."
+   ],
+   "rozwiazanie": "$\\Delta=289-240=49$, $x=\\frac{17\\pm7}{12}$: $2$ albo $\\frac56$; do przedziału należy tylko $\\frac56$.",
+   "opowiesc": "Mamy rozwiązać równanie wymierne i wybrać te rozwiązania, które należą do przedziału $(-\\infty,1)$. Założenia są podane w treści, więc od razu pozbędziemy się mianowników.\n\n---\n\nMnożymy obie strony przez $(2x-5)(x-5)$:\n$$2(x-5)=3x(2x-5).$$\nPo wymnożeniu mamy $2x-10=6x^2-15x$, czyli\n$$6x^2-17x+10=0.$$\n\n---\n\nObliczamy wyróżnik: $\\Delta=17^2-4\\cdot6\\cdot10=289-240=49$. Pierwiastkami są\n$$x_1=\\frac{17-7}{12}=\\frac56,$$\n$$x_2=\\frac{17+7}{12}=2.$$\nObie liczby są różne od $\\frac52$ i od $5$, więc spełniają założenia.\n\n---\n\nDo przedziału $(-\\infty,1)$ należy tylko $\\frac56$, bo $\\frac56<1<2$. Odpowiedź: $x=\\frac56$."
+  },
+  {
+   "id": "PP-2025-08-9-B",
+   "blizniak_od": "PP-2025-08-9",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 9 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Rozwiąż nierówność** $$-2x^2\\gt4x-16.$$ Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik $x\\in(-4,2)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pierwiastki trójmianu: $-4$ i $2$."
+    }
+   ],
+   "odpowiedz": "$x\\in(-4,2)$",
+   "hint": [
+    "Przenieś wszystko na jedną stronę.",
+    "$-2x^2-4x+16\\gt 0$, czyli $x^2+2x-8\\lt 0$."
+   ],
+   "rozwiazanie": "$(x+4)(x-2)\\lt 0\\Rightarrow x\\in(-4,2)$.",
+   "opowiesc": "Mamy rozwiązać nierówność kwadratową. Zbierzemy wszystkie wyrazy po jednej stronie, znajdziemy pierwiastki i naszkicujemy parabolę.\n\n---\n\nPrzenosimy wyrazy na lewą stronę:\n$$-2x^2-4x+16>0.$$\nDzielimy obie strony przez $-2$. Dzielimy przez liczbę ujemną, więc zwrot nierówności się odwraca:\n$$x^2+2x-8<0.$$\n\n---\n\nSzukamy dwóch liczb o iloczynie $-8$ i sumie $-2$. Są to $-4$ i $2$, więc\n$$(x+4)(x-2)<0.$$\n\n---\n\nParabola $y=(x+4)(x-2)$ ma ramiona skierowane w górę, więc leży pod osią $Ox$ między pierwiastkami. Nierówność jest ostra, dlatego same pierwiastki do rozwiązania nie należą. Rozwiązaniem jest przedział $(-4,2)$."
+  },
+  {
+   "id": "PP-2025-08-10-B",
+   "blizniak_od": "PP-2025-08-10",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "10",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nSuma wszystkich rozwiązań równania $(2x-10)(6+3x)(x-4)=0$ jest równa",
+   "opcje": {
+    "A": "$(-7)$",
+    "B": "$3$",
+    "C": "$7$",
+    "D": "$11$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Wszystkie trzy rozwiązania mają zły znak; np. $2x-10=0$ dla $x=5$.",
+    "B": "Pominięto rozwiązanie $x=4$.",
+    "D": "Równanie $6+3x=0$ ma rozwiązanie $x=-2$."
+   },
+   "hint": [
+    "Iloczyn jest równy zeru, gdy którykolwiek czynnik jest równy zeru.",
+    "$x=5$, $x=-2$, $x=4$."
+   ],
+   "rozwiazanie": "$5+(-2)+4=7$.",
+   "opowiesc": "Lewa strona równania jest iloczynem trzech czynników. Iloczyn jest równy zeru wtedy, gdy zerem jest co najmniej jeden z nich.\n\n---\n\nPrzyrównujemy do zera każdy czynnik:\n$$\\begin{aligned}2x-10&=0,&x&=5,\\\\6+3x&=0,&x&=-2,\\\\x-4&=0,&x&=4.\\end{aligned}$$\n\n---\n\nSuma rozwiązań jest równa $5+(-2)+4=7$. Poprawna jest odpowiedź C. Najłatwiej pomylić się w drugim czynniku, w którym niewiadoma stoi na drugim miejscu."
+  },
+  {
+   "id": "PP-2025-08-11-B",
+   "blizniak_od": "PP-2025-08-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IV.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Właścicielka cukierni kupiła $60$ kg owoców: $x$ kg truskawek po $12$ zł za kilogram oraz $y$ kg borówek po $21{,}50$ zł za kilogram. Za owoce zapłaciła łącznie $929$ zł.\n\n**Oblicz, ile kilogramów truskawek kupiła właścicielka cukierni.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $38$ kg."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Układ $x+y=60$, $12x+21{,}5y=929$ albo równanie z jedną niewiadomą."
+    }
+   ],
+   "odpowiedz": "$38$ kg",
+   "hint": [
+    "Zapisz masę borówek za pomocą $x$.",
+    "$12x+21{,}5(60-x)=929$."
+   ],
+   "rozwiazanie": "$1290-9{,}5x=929\\Rightarrow9{,}5x=361\\Rightarrow x=38$.",
+   "opowiesc": "Znamy łączną masę owoców i łączną cenę, a szukamy masy truskawek. Wyrazimy masę borówek przez masę truskawek i ułożymy jedno równanie.\n\n---\n\nRazem kupiono $60$ kg, więc borówek było $60-x$ kg. Koszt truskawek to $12x$ zł, a koszt borówek $21{,}5(60-x)$ zł. Zatem\n$$12x+21{,}5(60-x)=929.$$\n\n---\n\nPo wymnożeniu mamy $12x+1290-21{,}5x=929$, czyli\n$$9{,}5x=361.$$\nStąd $x=38$.\n\n---\n\nWłaścicielka cukierni kupiła $38$ kg truskawek. Sprawdzenie: borówek było $22$ kg, a koszt wyniósł $12\\cdot38+21{,}5\\cdot22=456+473=929$ zł."
+  },
+  {
+   "id": "PP-2025-08-12.1-B",
+   "blizniak_od": "PP-2025-08-12.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12.1 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.3",
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "12.1",
+   "typ": "uzupelnij",
+   "pkt": 2,
+   "tresc": "Uzupełnij zdania. Wpisz odpowiednie liczby w wykropkowanych miejscach, aby zdania były prawdziwe.",
+   "wstep": "Funkcja $f$ jest określona następująco:\n$$f(x)=\\begin{cases} 2x+6 & \\text{dla } x\\in(-3,-1]\\\\ -x+3 & \\text{dla } x\\in(-1,5]\\end{cases}$$\nWykres funkcji $y=f(x)$ przedstawiono na rysunku.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 308 256\" width=\"308\" height=\"256\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"232\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"232\" x2=\"50\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"76\" y1=\"232\" x2=\"76\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"102\" y1=\"232\" x2=\"102\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"128\" y1=\"232\" x2=\"128\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"154\" y1=\"232\" x2=\"154\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"180\" y1=\"232\" x2=\"180\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"206\" y1=\"232\" x2=\"206\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"232\" y1=\"232\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"258\" y1=\"232\" x2=\"258\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"284\" y1=\"232\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"232\" x2=\"284\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"206\" x2=\"284\" y2=\"206\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"180\" x2=\"284\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"154\" x2=\"284\" y2=\"154\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"128\" x2=\"284\" y2=\"128\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"102\" x2=\"284\" y2=\"102\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"76\" x2=\"284\" y2=\"76\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"50\" x2=\"284\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"154\" x2=\"294\" y2=\"154\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"128\" y1=\"238\" x2=\"128\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"296\" y=\"170\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"140\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><text x=\"24\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">−4</text><text x=\"50\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">−3</text><text x=\"76\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">−2</text><text x=\"102\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"154\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"180\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"206\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"232\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">4</text><text x=\"258\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">5</text><text x=\"284\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">6</text><text x=\"122\" y=\"236\" text-anchor=\"end\" font-size=\"13\">−3</text><text x=\"122\" y=\"210\" text-anchor=\"end\" font-size=\"13\">−2</text><text x=\"122\" y=\"184\" text-anchor=\"end\" font-size=\"13\">−1</text><text x=\"122\" y=\"132\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"122\" y=\"106\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"122\" y=\"80\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"122\" y=\"54\" text-anchor=\"end\" font-size=\"13\">4</text><text x=\"122\" y=\"28\" text-anchor=\"end\" font-size=\"13\">5</text><text x=\"122\" y=\"169\" text-anchor=\"end\" font-size=\"13\">0</text><line x1=\"50\" y1=\"154\" x2=\"102\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"102\" y1=\"50\" x2=\"258\" y2=\"206\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"154\" r=\"3.2\" fill=\"white\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"258\" cy=\"206\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"195.6\" y=\"91.6\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y = f(x)</text></svg>",
+   "luki": [
+    {
+     "etykieta": "1. Miejscem zerowym funkcji $f$ jest liczba",
+     "odpowiedz": "3",
+     "akceptowane": [
+      "3"
+     ]
+    },
+    {
+     "etykieta": "2. Wartość wyrażenia $f(-2)-3\\cdot f(4)$ jest równa",
+     "odpowiedz": "5",
+     "akceptowane": [
+      "5"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "-3": "Przy $x=-3$ jest puste kółko, więc ta liczba nie należy do dziedziny."
+    },
+    "2": {
+     "-1": "Wartość $f(4)=-1$ jest ujemna, więc odejmujemy $-3$, czyli dodajemy $3$.",
+     "8": "Liczba $-2$ należy do przedziału $(-3,-1]$, więc $f(-2)$ liczymy z pierwszego wzoru."
+    }
+   },
+   "hint": [
+    "Sprawdź, do którego przedziału należy każdy argument.",
+    "$f(-2)=2$, $f(4)=-1$."
+   ],
+   "rozwiazanie": "Miejsce zerowe $3$; $2-3\\cdot(-1)=5$.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne uzupełnienie dwóch zdań."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Poprawne uzupełnienie jednego zdania."
+    }
+   ],
+   "opowiesc": "Funkcja jest określona dwoma wzorami. Przed każdym podstawieniem sprawdzimy, do którego przedziału należy argument.\n\n---\n\nSzukamy miejsca zerowego. Pierwszy wzór daje $2x+6=0$ dla $x=-3$, ale ta liczba nie należy do przedziału $(-3,-1]$. Na wykresie odpowiada jej puste kółko. Drugi wzór daje $-x+3=0$ dla $x=3$ i ta liczba należy do przedziału $(-1,5]$. Miejscem zerowym jest $3$.\n\n---\n\nLiczba $-2$ należy do pierwszego przedziału, więc $f(-2)=2\\cdot(-2)+6=2$. Liczba $4$ należy do drugiego, więc $f(4)=-4+3=-1$. Zatem\n$$f(-2)-3\\cdot f(4)=2-3\\cdot(-1)=5.$$"
+  },
+  {
+   "id": "PP-2025-08-12.2-B",
+   "blizniak_od": "PP-2025-08-12.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12.2 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "12.2",
+   "typ": "uzupelnij",
+   "pkt": 2,
+   "tresc": "Uzupełnij zdania. Wpisz odpowiednie przedziały w wykropkowanych miejscach, aby zdania były prawdziwe.",
+   "wstep": "Funkcja $f$ jest określona następująco:\n$$f(x)=\\begin{cases} 2x+6 & \\text{dla } x\\in(-3,-1]\\\\ -x+3 & \\text{dla } x\\in(-1,5]\\end{cases}$$\nWykres funkcji $y=f(x)$ przedstawiono na rysunku.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 308 256\" width=\"308\" height=\"256\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"232\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"232\" x2=\"50\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"76\" y1=\"232\" x2=\"76\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"102\" y1=\"232\" x2=\"102\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"128\" y1=\"232\" x2=\"128\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"154\" y1=\"232\" x2=\"154\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"180\" y1=\"232\" x2=\"180\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"206\" y1=\"232\" x2=\"206\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"232\" y1=\"232\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"258\" y1=\"232\" x2=\"258\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"284\" y1=\"232\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"232\" x2=\"284\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"206\" x2=\"284\" y2=\"206\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"180\" x2=\"284\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"154\" x2=\"284\" y2=\"154\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"128\" x2=\"284\" y2=\"128\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"102\" x2=\"284\" y2=\"102\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"76\" x2=\"284\" y2=\"76\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"50\" x2=\"284\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"154\" x2=\"294\" y2=\"154\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"128\" y1=\"238\" x2=\"128\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"296\" y=\"170\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"140\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><text x=\"24\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">−4</text><text x=\"50\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">−3</text><text x=\"76\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">−2</text><text x=\"102\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"154\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"180\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"206\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"232\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">4</text><text x=\"258\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">5</text><text x=\"284\" y=\"169\" text-anchor=\"middle\" font-size=\"13\">6</text><text x=\"122\" y=\"236\" text-anchor=\"end\" font-size=\"13\">−3</text><text x=\"122\" y=\"210\" text-anchor=\"end\" font-size=\"13\">−2</text><text x=\"122\" y=\"184\" text-anchor=\"end\" font-size=\"13\">−1</text><text x=\"122\" y=\"132\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"122\" y=\"106\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"122\" y=\"80\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"122\" y=\"54\" text-anchor=\"end\" font-size=\"13\">4</text><text x=\"122\" y=\"28\" text-anchor=\"end\" font-size=\"13\">5</text><text x=\"122\" y=\"169\" text-anchor=\"end\" font-size=\"13\">0</text><line x1=\"50\" y1=\"154\" x2=\"102\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"102\" y1=\"50\" x2=\"258\" y2=\"206\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"154\" r=\"3.2\" fill=\"white\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"258\" cy=\"206\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"195.6\" y=\"91.6\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y = f(x)</text></svg>",
+   "luki": [
+    {
+     "etykieta": "1. Zbiorem wartości funkcji $f$ jest przedział",
+     "odpowiedz": "[-2,4]",
+     "akceptowane": [
+      "[-2,4]"
+     ]
+    },
+    {
+     "etykieta": "2. Zbiorem wszystkich rozwiązań nierówności $f(x)\\gt 2$ jest przedział",
+     "odpowiedz": "(-2,1)",
+     "akceptowane": [
+      "(-2,1)"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "(-2,4]": "Punkt $(5,-2)$ jest zamalowany, więc wartość $-2$ jest przyjmowana.",
+     "[-2,4)": "Punkt $(-1,4)$ należy do wykresu, więc wartość $4$ jest przyjmowana."
+    },
+    "2": {
+     "[-2,1]": "Dla $x=-2$ i $x=1$ wartość jest równa $2$, a nierówność jest ostra.",
+     "(-2,-1]": "Uwzględnij też drugi wzór: $-x+3\\gt 2$ dla $x\\lt 1$."
+    }
+   },
+   "hint": [
+    "Najwyższy punkt wykresu to $(-1,4)$, a najniższy $(5,-2)$.",
+    "Narysuj w myślach poziomą prostą $y=2$ i odczytaj, gdzie wykres leży nad nią."
+   ],
+   "rozwiazanie": "Wartości $[-2,4]$; $2x+6\\gt 2\\Rightarrow x\\gt -2$ oraz $-x+3\\gt 2\\Rightarrow x\\lt 1$: $(-2,1)$.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne uzupełnienie dwóch zdań."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Poprawne uzupełnienie jednego zdania."
+    }
+   ],
+   "opowiesc": "Odczytamy z wykresu zbiór wartości, a potem rozwiązanie nierówności. W obu przypadkach pomaga poziome spojrzenie na wykres.\n\n---\n\nNajwyższym punktem wykresu jest $(-1,4)$, a najniższym $(5,-2)$. Oba należą do wykresu, a wykres nie ma przerw. Zbiorem wartości jest przedział $[-2,4]$.\n\n---\n\nNierówność $f(x)>2$ spełniają te argumenty, dla których wykres leży nad prostą $y=2$. Prosta ta przecina wykres w dwóch punktach. Znajdziemy je z obu wzorów: $2x+6=2$ dla $x=-2$ oraz $-x+3=2$ dla $x=1$.\n\n---\n\nMiędzy tymi argumentami wykres leży nad prostą. Dla $x=-2$ i $x=1$ wartość jest równa dokładnie $2$, a nierówność jest ostra, więc rozwiązaniem jest przedział $(-2,1)$."
+  },
+  {
+   "id": "PP-2025-08-13-B",
+   "blizniak_od": "PP-2025-08-13",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "13",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Miejscem zerowym funkcji liniowej $g$ jest liczba $(-6)$. Dla argumentu $0$ funkcja $g$ przyjmuje wartość $4$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nFunkcja $g$ jest określona wzorem",
+   "opcje": {
+    "A": "$g(x)=-\\frac23x-4$",
+    "B": "$g(x)=-\\frac23x+4$",
+    "C": "$g(x)=\\frac23x-4$",
+    "D": "$g(x)=\\frac23x+4$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Miejsce zerowe się zgadza, ale $g(0)=-4$.",
+    "B": "Ta funkcja ma miejsce zerowe $6$; sprawdź znak współczynnika kierunkowego.",
+    "C": "Dla argumentu $0$ ta funkcja przyjmuje wartość $-4$."
+   },
+   "hint": [
+    "Wyraz wolny to wartość funkcji dla argumentu $0$.",
+    "$g(-6)=0$, czyli $-6a+4=0$."
+   ],
+   "rozwiazanie": "$b=4$, $a=\\frac23$.",
+   "opowiesc": "Szukamy wzoru funkcji liniowej $g(x)=ax+b$. Znamy jej wartość dla argumentu $0$ i miejsce zerowe, a to wystarczy, by obliczyć oba współczynniki.\n\n---\n\nDla $x=0$ mamy $g(0)=b$, więc $b=4$.\n\n---\n\nLiczba $-6$ jest miejscem zerowym, zatem\n$$-6a+4=0.$$\nStąd $a=\\frac46=\\frac23$ i $g(x)=\\frac23x+4$. Poprawna jest odpowiedź D. Dodatni współczynnik zgadza się z danymi: od $x=-6$ do $x=0$ wartość rośnie od $0$ do $4$."
+  },
+  {
+   "id": "PP-2025-08-14.1-B",
+   "blizniak_od": "PP-2025-08-14.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14.1 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "14.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nFunkcja $f$ jest określona wzorem",
+   "wstep": "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=\\frac14x^2+bx+c$, gdzie $b$ oraz $c$ są liczbami rzeczywistymi. Jednym z miejsc zerowych funkcji $f$ jest liczba $(-8)$. Prosta o równaniu $x=-2$ jest osią symetrii wykresu funkcji $f$.",
+   "opcje": {
+    "A": "$f(x)=\\frac14(x+8)(x+4)$",
+    "B": "$f(x)=\\frac14(x+8)(x-4)$",
+    "C": "$f(x)=\\frac14(x-8)(x+4)$",
+    "D": "$f(x)=\\frac14(x-8)(x-4)$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Drugie miejsce zerowe leży po drugiej stronie osi symetrii: $-2+6=4$.",
+    "C": "Miejsca zerowe tej funkcji to $8$ i $-4$; w postaci iloczynowej odejmujemy miejsce zerowe.",
+    "D": "Dla miejsca zerowego $-8$ czynnik ma postać $x-(-8)=x+8$."
+   },
+   "hint": [
+    "Miejsca zerowe leżą symetrycznie względem prostej $x=-2$.",
+    "Liczba $-8$ jest odległa od $-2$ o $6$, więc drugie miejsce zerowe to $4$."
+   ],
+   "rozwiazanie": "Miejsca zerowe $-8$ i $4$: $f(x)=\\frac14(x+8)(x-4)$.",
+   "opowiesc": "Znamy współczynnik $\\frac14$, jedno miejsce zerowe i oś symetrii paraboli. Drugie miejsce zerowe znajdziemy z symetrii, a potem zapiszemy wzór w postaci iloczynowej.\n\n---\n\nMiejsca zerowe leżą w równych odległościach od osi symetrii. Liczba $-8$ jest odległa od $-2$ o $6$, więc drugie miejsce zerowe to\n$$-2+6=4.$$\n\n---\n\nW postaci iloczynowej od $x$ odejmujemy miejsca zerowe:\n$$f(x)=\\frac14(x-(-8))(x-4),$$\nczyli $f(x)=\\frac14(x+8)(x-4)$. Poprawna jest odpowiedź B."
+  },
+  {
+   "id": "PP-2025-08-14.2-B",
+   "blizniak_od": "PP-2025-08-14.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14.2 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.8"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "14.2",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Oceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "wstep": "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=\\frac14x^2+bx+c$, gdzie $b$ oraz $c$ są liczbami rzeczywistymi. Jednym z miejsc zerowych funkcji $f$ jest liczba $(-8)$. Prosta o równaniu $x=-2$ jest osią symetrii wykresu funkcji $f$.",
+   "stwierdzenia": [
+    "Współczynnik $b$ we wzorze funkcji $f$ jest liczbą dodatnią.",
+    "Współczynnik $c$ we wzorze funkcji $f$ jest liczbą dodatnią."
+   ],
+   "poprawna": "PF",
+   "bledy_pf": {
+    "1": "Po wymnożeniu $b=1$. Ogólnie: przy $a\\gt 0$ i osi symetrii $x=-2$ współczynnik $b$ jest dodatni.",
+    "2": "Liczba $0$ leży między miejscami zerowymi, a ramiona są skierowane w górę, więc $c=f(0)\\lt 0$."
+   },
+   "hint": [
+    "Wymnóż $\\frac14(x+8)(x-4)$.",
+    "$\\frac14(x^2+4x-32)$."
+   ],
+   "rozwiazanie": "$f(x)=\\frac14x^2+x-8$: $b=1$, $c=-8$.",
+   "opowiesc": "Mamy ustalić znaki współczynników $b$ i $c$. Przejdziemy od postaci iloczynowej do ogólnej.\n\n---\n\nWymnażamy nawiasy:\n$$\\frac14(x+8)(x-4)=\\frac14(x^2+4x-32),$$\nczyli $f(x)=\\frac14x^2+x-8$. Zatem $b=1$ i $c=-8$. Pierwsze stwierdzenie jest prawdziwe, a drugie fałszywe.\n\n---\n\nZnak liczby $c$ można odczytać bez rachunków, bo $c=f(0)$. Argument $0$ leży między miejscami zerowymi $-8$ i $4$, a parabola o ramionach skierowanych w górę biegnie tam pod osią $Ox$. Dlatego $c$ jest liczbą ujemną."
+  },
+  {
+   "id": "PP-2025-08-14.3-B",
+   "blizniak_od": "PP-2025-08-14.3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14.3 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.12"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "14.3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Funkcja $g$ jest określona wzorem $g(x)=f(x+5)$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nOsią symetrii wykresu funkcji $g$ jest prosta o równaniu",
+   "wstep": "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=\\frac14x^2+bx+c$, gdzie $b$ oraz $c$ są liczbami rzeczywistymi. Jednym z miejsc zerowych funkcji $f$ jest liczba $(-8)$. Prosta o równaniu $x=-2$ jest osią symetrii wykresu funkcji $f$.",
+   "opcje": {
+    "A": "$x=-7$",
+    "B": "$x=-5$",
+    "C": "$x=-2$",
+    "D": "$x=3$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Od $-2$ przesuwamy się o $5$ w lewo: $-2-5=-7$.",
+    "C": "To oś symetrii wykresu funkcji $f$; przesunięcie w poziomie przesuwa też oś.",
+    "D": "Wykres $f(x+5)$ powstaje przez przesunięcie w lewo."
+   },
+   "hint": [
+    "Wykres funkcji $f(x+5)$ to wykres $f$ przesunięty o $5$ jednostek w lewo.",
+    "Oś symetrii przesuwa się razem z wykresem."
+   ],
+   "rozwiazanie": "$x=-2-5=-7$.",
+   "opowiesc": "Mamy znaleźć oś symetrii wykresu funkcji $g(x)=f(x+5)$. Wykres ten powstaje przez przesunięcie wykresu $f$ w poziomie, trzeba tylko ustalić kierunek.\n\n---\n\nFunkcja $g$ przyjmuje tę samą wartość co $f$ dla argumentu o $5$ mniejszego. Na przykład $g(-7)=f(-2)$. Wykres przesuwa się więc o $5$ jednostek w lewo.\n\n---\n\nOś symetrii przesuwa się razem z wykresem, z prostej $x=-2$ na prostą\n$$x=-2-5=-7.$$\nPoprawna jest odpowiedź A."
+  },
+  {
+   "id": "PP-2025-08-15-B",
+   "blizniak_od": "PP-2025-08-15",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 15 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "15",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Ciąg $(a_n)$ jest określony wzorem $a_n=\\dfrac{81\\cdot(-1)^n}{3^{n-1}}$ dla każdej liczby naturalnej $n\\ge1$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPiąty wyraz ciągu $(a_n)$ jest równy",
+   "opcje": {
+    "A": "$(-3)$",
+    "B": "$(-1)$",
+    "C": "$1$",
+    "D": "$3$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "W mianowniku jest $3^{5-1}=3^4=81$.",
+    "C": "Wykładnik $5$ jest nieparzysty, więc $(-1)^5=-1$.",
+    "D": "W mianowniku jest $3^4=81$, a $(-1)^5=-1$."
+   },
+   "hint": [
+    "Podstaw $n=5$ w liczniku i w mianowniku.",
+    "$\\frac{81\\cdot(-1)}{3^4}$."
+   ],
+   "rozwiazanie": "$\\frac{-81}{81}=-1$.",
+   "opowiesc": "Ciąg jest dany wzorem ogólnym, więc piąty wyraz obliczymy, podstawiając $n=5$. Osobno zajmiemy się licznikiem i mianownikiem.\n\n---\n\nWykładnik $5$ jest nieparzysty, dlatego $(-1)^5=-1$ i licznik jest równy $-81$. W mianowniku wykładnik jest o $1$ mniejszy od $n$, więc mamy $3^{5-1}=3^4=81$.\n\n---\n\nZatem\n$$a_5=\\frac{-81}{81}=-1$$\ni poprawna jest odpowiedź B."
+  },
+  {
+   "id": "PP-2025-08-16-B",
+   "blizniak_od": "PP-2025-08-16",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 16 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "16",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Ciąg arytmetyczny $(a_n)$ ma różnicę $(-3)$ oraz $a_{12}=-20$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nSiódmy wyraz ciągu $(a_n)$ jest równy",
+   "opcje": {
+    "A": "$(-35)$",
+    "B": "$(-8)$",
+    "C": "$(-5)$",
+    "D": "$(-2)$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Cofając się w ciągu, różnicę odejmujemy: $-20-5\\cdot(-3)$.",
+    "B": "Od wyrazu dwunastego do siódmego jest $5$ kroków; policzono $4$.",
+    "D": "Od wyrazu dwunastego do siódmego jest $5$ kroków; policzono $6$."
+   },
+   "hint": [
+    "Ile kroków dzieli wyraz siódmy od dwunastego?",
+    "$a_{12}=a_7+5r$."
+   ],
+   "rozwiazanie": "$a_7=-20-5\\cdot(-3)=-5$.",
+   "opowiesc": "Znamy dwunasty wyraz ciągu arytmetycznego i jego różnicę. Szukamy wyrazu siódmego, więc cofniemy się o pięć miejsc.\n\n---\n\nOd wyrazu siódmego do dwunastego pięć razy dodajemy różnicę:\n$$a_{12}=a_7+5r.$$\n\n---\n\nPodstawiamy dane: $-20=a_7+5\\cdot(-3)$. Stąd $a_7=-20+15=-5$ i poprawna jest odpowiedź C. Ciąg maleje, więc wcześniejszy wyraz powinien być większy od późniejszego. Tak jest, bo $-5>-20$."
+  },
+  {
+   "id": "PP-2025-08-17-B",
+   "blizniak_od": "PP-2025-08-17",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 17 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "17",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Ciąg geometryczny $(a_n)$ o wyrazach różnych od $0$ spełnia warunek $a_5=-27\\cdot a_2$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nIloraz ciągu $(a_n)$ jest równy",
+   "opcje": {
+    "A": "$(-3)$",
+    "B": "$\\left(-\\frac13\\right)$",
+    "C": "$\\frac13$",
+    "D": "$3$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Odwrócono zależność; tak byłoby dla $a_2=-27a_5$.",
+    "C": "Sześcian ilorazu jest równy $-27$, więc iloraz jest ujemny.",
+    "D": "Sześcian ilorazu jest równy $-27$, więc iloraz jest ujemny."
+   },
+   "hint": [
+    "Od drugiego wyrazu do piątego są trzy kroki: $a_5=a_2q^3$.",
+    "$q^3=-27$."
+   ],
+   "rozwiazanie": "$a_2q^3=-27a_2\\Rightarrow q^3=-27\\Rightarrow q=-3$.",
+   "opowiesc": "Mamy wyznaczyć iloraz ciągu geometrycznego z zależności między dwoma wyrazami. Wyrazimy $a_5$ przez $a_2$.\n\n---\n\nOd wyrazu drugiego do piątego mnożymy przez iloraz trzy razy, więc\n$$a_5=a_2\\cdot q^3.$$\n\n---\n\nZ warunku zadania $a_2\\cdot q^3=-27\\cdot a_2$. Wyraz $a_2$ jest różny od zera, dlatego możemy przez niego podzielić:\n$$q^3=-27.$$\nStąd $q=-3$, bo $(-3)^3=-27$. Poprawna jest odpowiedź A."
+  },
+  {
+   "id": "PP-2025-08-18-B",
+   "blizniak_od": "PP-2025-08-18",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 18 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "18",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Trzywyrazowy ciąg $(\\sqrt7,\\ 2,\\ x)$ jest arytmetyczny. Trzywyrazowy ciąg $(\\sqrt7,\\ 2,\\ y)$ jest geometryczny.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczby $x$ oraz $y$ spełniają warunki",
+   "opcje": {
+    "A": "$x\\lt 0$ i $y\\lt 0$",
+    "B": "$x\\lt 0$ i $y\\gt 0$",
+    "C": "$x\\gt 0$ i $y\\lt 0$",
+    "D": "$x\\gt 0$ i $y\\gt 0$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Obie liczby są dodatnie: $x=4-\\sqrt7$, a $\\sqrt7\\lt 3$, oraz $y=\\tfrac4{\\sqrt7}$.",
+    "B": "Porównaj: $\\sqrt7\\lt \\sqrt9=3$, więc $4-\\sqrt7\\gt 0$.",
+    "C": "Iloraz $\\tfrac2{\\sqrt7}$ jest dodatni, więc wszystkie wyrazy ciągu geometrycznego są dodatnie."
+   },
+   "hint": [
+    "W ciągu arytmetycznym $x=2\\cdot2-\\sqrt7$.",
+    "W ciągu geometrycznym $y=\\frac{2^2}{\\sqrt7}$."
+   ],
+   "rozwiazanie": "$x=4-\\sqrt7\\gt 0$, $y=\\frac4{\\sqrt7}\\gt 0$.",
+   "opowiesc": "Mamy ustalić znaki liczb $x$ i $y$. Obliczymy trzeci wyraz każdego z ciągów i porównamy go z zerem.\n\n---\n\nW ciągu arytmetycznym suma wyrazów skrajnych jest równa podwojonemu wyrazowi środkowemu: $\\sqrt7+x=4$. Stąd $x=4-\\sqrt7$. Ponieważ $7<9$, mamy $\\sqrt7<3$, więc $x$ jest liczbą dodatnią.\n\n---\n\nW ciągu geometrycznym iloczyn wyrazów skrajnych jest równy kwadratowi wyrazu środkowego: $\\sqrt7\\cdot y=4$. Stąd $y=\\frac4{\\sqrt7}$ i jest to również liczba dodatnia. Poprawna jest odpowiedź D."
+  },
+  {
+   "id": "PP-2025-08-19-B",
+   "blizniak_od": "PP-2025-08-19",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 19 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "19",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Kąt $\\alpha$ jest ostry oraz $\\cos\\alpha=\\frac8{17}$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nTangens kąta $\\alpha$ jest równy",
+   "opcje": {
+    "A": "$\\frac8{15}$",
+    "B": "$\\frac{15}{17}$",
+    "C": "$\\frac{17}{15}$",
+    "D": "$\\frac{15}8$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Odwrócono iloraz; tangens to sinus podzielony przez cosinus.",
+    "B": "To sinus kąta $\\alpha$.",
+    "C": "To odwrotność sinusa."
+   },
+   "hint": [
+    "Oblicz sinus z jedynki trygonometrycznej albo narysuj trójkąt o przyprostokątnej $8$ i przeciwprostokątnej $17$.",
+    "$\\sqrt{17^2-8^2}=15$."
+   ],
+   "rozwiazanie": "$\\sin\\alpha=\\frac{15}{17}$, $\\operatorname{tg}\\alpha=\\frac{15}8$.",
+   "opowiesc": "Znamy cosinus kąta ostrego i szukamy tangensa. Najprościej narysować trójkąt prostokątny, w którym ten cosinus od razu widać.\n\n---\n\nNiech przyprostokątna leżąca przy kącie $\\alpha$ ma długość $8$, a przeciwprostokątna $17$. Wtedy $\\cos\\alpha=\\frac8{17}$. Druga przyprostokątna ma długość\n$$\\sqrt{17^2-8^2}=\\sqrt{225}=15.$$\n\n---\n\nTangens to stosunek przyprostokątnej leżącej naprzeciw kąta do przyprostokątnej leżącej przy nim:\n$$\\operatorname{tg}\\alpha=\\frac{15}8.$$\nPoprawna jest odpowiedź D."
+  },
+  {
+   "id": "PP-2025-08-20-B",
+   "blizniak_od": "PP-2025-08-20",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 20 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "20",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\sin60^\\circ\\cdot\\cos30^\\circ-\\sin30^\\circ\\cdot\\cos60^\\circ$ jest równa",
+   "opcje": {
+    "A": "$0$",
+    "B": "$\\frac12$",
+    "C": "$\\frac{\\sqrt3}2$",
+    "D": "$1$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Iloczyny są różne: pierwszy to $\\tfrac34$, a drugi $\\tfrac14$.",
+    "C": "Iloczyn $\\tfrac{\\sqrt3}2\\cdot\\tfrac{\\sqrt3}2$ jest równy $\\tfrac34$.",
+    "D": "Iloczyny dodano; w wyrażeniu jest odejmowanie."
+   },
+   "hint": [
+    "Odczytaj cztery wartości z tablic i podstaw.",
+    "$\\frac{\\sqrt3}2\\cdot\\frac{\\sqrt3}2-\\frac12\\cdot\\frac12$."
+   ],
+   "rozwiazanie": "$\\frac34-\\frac14=\\frac12$.",
+   "opowiesc": "Mamy obliczyć wartość wyrażenia z funkcjami trygonometrycznymi znanych kątów. Odczytamy je z tablic i podstawimy.\n\n---\n\nZ tablic: $\\sin60^\\circ=\\cos30^\\circ=\\frac{\\sqrt3}2$ oraz $\\sin30^\\circ=\\cos60^\\circ=\\frac12$. Zatem\n$$\\begin{aligned}&\\frac{\\sqrt3}2\\cdot\\frac{\\sqrt3}2-\\frac12\\cdot\\frac12\\\\&=\\frac34-\\frac14=\\frac12.\\end{aligned}$$\n\n---\n\nPoprawna jest odpowiedź B. W każdym iloczynie oba czynniki są równe, bo sinus kąta ostrego jest równy cosinusowi kąta, który dopełnia go do $90^\\circ$."
+  },
+  {
+   "id": "PP-2025-08-21.1-B",
+   "blizniak_od": "PP-2025-08-21.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 21.1 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "21.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nMiara kąta ostrego $BSA$ jest równa",
+   "wstep": "Punkty $A$, $B$, $C$ oraz $D$ leżą na okręgu o środku w punkcie $S$ i o promieniu $18$. Punkt $S$ leży na odcinku $BD$. Kąt $BDA$ ma miarę $35^\\circ$, a kąt $DBC$ ma miarę $70^\\circ$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 276\" width=\"270\" height=\"276\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><circle cx=\"135\" cy=\"138\" r=\"112\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><path d=\"M135 26 L135 56 A30 30 0 0 1 117.8 50.6 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"121.2\" y=\"74.9\" text-anchor=\"middle\" font-size=\"14\">35°</text><path d=\"M135 250 L135 226 A24 24 0 0 1 157.6 241.8 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"156.8\" y=\"223.9\" text-anchor=\"middle\" font-size=\"14\">70°</text><path d=\"M135 138 L135 158 A20 20 0 0 1 116.2 144.8 Z\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.9\"/><polygon points=\"29.8,176.3 135,250 207,223.8 135,26\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"135\" y1=\"250\" x2=\"135\" y2=\"26\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"135\" y1=\"138\" x2=\"29.8\" y2=\"176.3\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"135\" cy=\"138\" r=\"2.6\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"147\" y=\"134\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">S</text><text x=\"18.8\" y=\"182.3\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"135\" y=\"268\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"218\" y=\"233.8\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"135\" y=\"18\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"78.4\" y=\"149.2\" text-anchor=\"middle\" font-size=\"13\">18</text></svg>",
+   "opcje": {
+    "A": "$17{,}5^\\circ$",
+    "B": "$35^\\circ$",
+    "C": "$55^\\circ$",
+    "D": "$70^\\circ$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Kąt środkowy jest dwa razy większy od wpisanego; tu podzielono przez $2$.",
+    "B": "To miara kąta wpisanego; kąt środkowy jest dwa razy większy.",
+    "C": "To miara kąta $DBA$ w trójkącie prostokątnym $ABD$."
+   },
+   "hint": [
+    "Kąt $BSA$ jest środkowy. Znajdź kąt wpisany oparty na tym samym łuku.",
+    "$|\\angle BSA|=2\\cdot|\\angle BDA|$."
+   ],
+   "rozwiazanie": "$2\\cdot35^\\circ=70^\\circ$.",
+   "opowiesc": "Szukamy miary kąta środkowego $BSA$. Znajdziemy kąt wpisany oparty na tym samym łuku.\n\n---\n\nRamiona kąta $BSA$ przechodzą przez punkty $A$ i $B$. Przez te same punkty przechodzą ramiona kąta wpisanego $BDA$. Oba kąty są więc oparte na łuku $AB$, na którym nie leży punkt $D$.\n\n---\n\nKąt środkowy jest dwa razy większy od kąta wpisanego opartego na tym samym łuku:\n$$|\\angle BSA|=2\\cdot35^\\circ=70^\\circ.$$\nPoprawna jest odpowiedź D."
+  },
+  {
+   "id": "PP-2025-08-21.2-B",
+   "blizniak_od": "PP-2025-08-21.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 21.2 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "21.2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDługość łuku $BC$, na którym jest oparty kąt wpisany $CDB$, jest równa",
+   "wstep": "Punkty $A$, $B$, $C$ oraz $D$ leżą na okręgu o środku w punkcie $S$ i o promieniu $18$. Punkt $S$ leży na odcinku $BD$. Kąt $BDA$ ma miarę $35^\\circ$, a kąt $DBC$ ma miarę $70^\\circ$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 276\" width=\"270\" height=\"276\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><circle cx=\"135\" cy=\"138\" r=\"112\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><path d=\"M135 26 L135 56 A30 30 0 0 1 117.8 50.6 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"121.2\" y=\"74.9\" text-anchor=\"middle\" font-size=\"14\">35°</text><path d=\"M135 250 L135 226 A24 24 0 0 1 157.6 241.8 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"156.8\" y=\"223.9\" text-anchor=\"middle\" font-size=\"14\">70°</text><path d=\"M135 138 L135 158 A20 20 0 0 1 116.2 144.8 Z\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.9\"/><polygon points=\"29.8,176.3 135,250 207,223.8 135,26\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"135\" y1=\"250\" x2=\"135\" y2=\"26\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"135\" y1=\"138\" x2=\"29.8\" y2=\"176.3\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"135\" cy=\"138\" r=\"2.6\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"147\" y=\"134\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">S</text><text x=\"18.8\" y=\"182.3\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"135\" y=\"268\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"218\" y=\"233.8\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"135\" y=\"18\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"78.4\" y=\"149.2\" text-anchor=\"middle\" font-size=\"13\">18</text></svg>",
+   "opcje": {
+    "A": "$2\\pi$",
+    "B": "$4\\pi$",
+    "C": "$7\\pi$",
+    "D": "$14\\pi$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Kąt wpisany $CDB$ ma $20^\\circ$, a długość łuku wyznacza kąt środkowy, czyli $40^\\circ$.",
+    "C": "To długość łuku $AB$.",
+    "D": "To długość łuku $CD$."
+   },
+   "hint": [
+    "Kąt $BCD$ jest oparty na średnicy, więc jest prosty. Oblicz kąt $CDB$.",
+    "Łukowi $BC$ odpowiada kąt środkowy $40^\\circ$."
+   ],
+   "rozwiazanie": "$|\\angle CDB|=20^\\circ$; $\\frac{40}{360}\\cdot2\\pi\\cdot18=4\\pi$.",
+   "opowiesc": "Szukamy długości łuku $BC$. Potrzebny jest do tego kąt środkowy, a znajdziemy go, obliczając najpierw kąt wpisany $CDB$.\n\n---\n\nPunkt $S$ leży na odcinku $BD$, więc $BD$ jest średnicą. Kąt $BCD$ jest oparty na średnicy, czyli jest prosty. W trójkącie $BCD$\n$$|\\angle CDB|=180^\\circ-90^\\circ-70^\\circ=20^\\circ.$$\n\n---\n\nKąt środkowy oparty na łuku $BC$ ma miarę $2\\cdot20^\\circ=40^\\circ$, więc łuk stanowi $\\frac{40}{360}=\\frac19$ okręgu. Cały okrąg ma długość $2\\pi\\cdot18=36\\pi$, a łuk $BC$\n$$\\frac19\\cdot36\\pi=4\\pi.$$\nPoprawna jest odpowiedź B."
+  },
+  {
+   "id": "PP-2025-08-22.1-B",
+   "blizniak_od": "PP-2025-08-22.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 22.1 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "22.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPole trójkąta $ABC$ jest równe",
+   "wstep": "Dany jest trójkąt $ABC$, w którym $|AB|=8$, $|AC|=5$ oraz $|\\angle CAB|=60^\\circ$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 190\" width=\"310\" height=\"190\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><path d=\"M24 164 L37 141.5 A26 26 0 0 1 50 164 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"60.4\" y=\"148\" text-anchor=\"middle\" font-size=\"14\">60°</text><polygon points=\"24,164 288,164 106.5,21.1\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><text x=\"18\" y=\"182\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"293\" y=\"182\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"106.5\" y=\"13.1\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"156\" y=\"182\" text-anchor=\"middle\" font-size=\"15\">8</text><text x=\"54.2\" y=\"92.6\" text-anchor=\"middle\" font-size=\"15\">5</text></svg>",
+   "opcje": {
+    "A": "$10$",
+    "B": "$10\\sqrt3$",
+    "C": "$20$",
+    "D": "$20\\sqrt3$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Pomnożono przez $\\tfrac12$, czyli przez cosinus kąta $60^\\circ$; we wzorze na pole występuje sinus.",
+    "C": "Pominięto sinus kąta.",
+    "D": "Pominięto czynnik $\\tfrac12$ we wzorze na pole."
+   },
+   "hint": [
+    "Pole trójkąta to połowa iloczynu dwóch boków i sinusa kąta między nimi.",
+    "$\\sin60^\\circ=\\frac{\\sqrt3}2$."
+   ],
+   "rozwiazanie": "$\\frac12\\cdot8\\cdot5\\cdot\\frac{\\sqrt3}2=10\\sqrt3$.",
+   "opowiesc": "Znamy dwa boki trójkąta i kąt między nimi. W takiej sytuacji pole oblicza się bezpośrednio ze wzoru z sinusem.\n\n---\n\nPodstawiamy dane:\n$$\\begin{aligned}P&=\\frac12\\cdot8\\cdot5\\cdot\\sin60^\\circ\\\\&=20\\cdot\\frac{\\sqrt3}2=10\\sqrt3.\\end{aligned}$$\n\n---\n\nPoprawna jest odpowiedź B. Skąd bierze się sinus? Wysokość poprowadzona z wierzchołka $C$ ma długość $5\\sin60^\\circ$, a wzór $\\frac12\\cdot8\\cdot5\\sin60^\\circ$ to zwykłe „połowa podstawy razy wysokość”."
+  },
+  {
+   "id": "PP-2025-08-22.2-B",
+   "blizniak_od": "PP-2025-08-22.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 22.2 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "22.2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDługość boku $BC$ trójkąta $ABC$ jest równa",
+   "wstep": "Dany jest trójkąt $ABC$, w którym $|AB|=8$, $|AC|=5$ oraz $|\\angle CAB|=60^\\circ$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 190\" width=\"310\" height=\"190\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><path d=\"M24 164 L37 141.5 A26 26 0 0 1 50 164 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"60.4\" y=\"148\" text-anchor=\"middle\" font-size=\"14\">60°</text><polygon points=\"24,164 288,164 106.5,21.1\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><text x=\"18\" y=\"182\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"293\" y=\"182\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"106.5\" y=\"13.1\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"156\" y=\"182\" text-anchor=\"middle\" font-size=\"15\">8</text><text x=\"54.2\" y=\"92.6\" text-anchor=\"middle\" font-size=\"15\">5</text></svg>",
+   "opcje": {
+    "A": "$3$",
+    "B": "$7$",
+    "C": "$\\sqrt{89}$",
+    "D": "$\\sqrt{129}$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "To różnica długości dwóch danych boków; trzeci bok trójkąta musi być od niej dłuższy.",
+    "C": "Twierdzenie Pitagorasa działa tylko dla kąta prostego; tu kąt ma $60^\\circ$.",
+    "D": "W twierdzeniu cosinusów wyraz z cosinusem odejmujemy."
+   },
+   "hint": [
+    "Znasz dwa boki i kąt między nimi, więc skorzystaj z twierdzenia cosinusów.",
+    "$|BC|^2=64+25-2\\cdot8\\cdot5\\cdot\\frac12$."
+   ],
+   "rozwiazanie": "$|BC|^2=49$, $|BC|=7$.",
+   "opowiesc": "Szukamy trzeciego boku trójkąta, znając dwa boki i kąt między nimi. Skorzystamy z twierdzenia cosinusów.\n\n---\n\nDla boku $BC$ leżącego naprzeciw kąta $60^\\circ$ mamy\n$$\\begin{aligned}|BC|^2&=8^2+5^2-2\\cdot8\\cdot5\\cdot\\cos60^\\circ\\\\&=64+25-40=49.\\end{aligned}$$\n\n---\n\nStąd $|BC|=7$ i poprawna jest odpowiedź B. Gdyby kąt był prosty, bok miałby długość $\\sqrt{89}$, czyli ponad $9$. Kąt $60^\\circ$ jest mniejszy, więc bok jest krótszy."
+  },
+  {
+   "id": "PP-2025-08-23-B",
+   "blizniak_od": "PP-2025-08-23",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 23 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.4",
+    "VIII.8",
+    "VIII.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "23",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Dany jest trapez $ABCD$ o podstawach $AB$ i $CD$, przy czym $|AB|=3\\cdot|CD|$. Przekątne $AC$ i $BD$ przecinają się w punkcie $E$ (zobacz rysunek).\n\nOceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 176\" width=\"320\" height=\"176\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"20,152 302,152 186,28 92,28\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"20\" y1=\"152\" x2=\"186\" y2=\"28\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"302\" y1=\"152\" x2=\"92\" y2=\"28\" stroke=\"#222\" stroke-width=\"1.4\"/><text x=\"14\" y=\"170\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"308\" y=\"170\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"192\" y=\"21\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"86\" y=\"21\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"144.5\" y=\"49\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">E</text></svg>",
+   "stwierdzenia": [
+    "Pole trójkąta $ABE$ jest trzy razy większe od pola trójkąta $CDE$.",
+    "Pola trójkątów $ABD$ oraz $ABC$ są równe."
+   ],
+   "poprawna": "FP",
+   "bledy_pf": {
+    "1": "Trójkąty $ABE$ i $CDE$ są podobne w skali $3$, więc ich pola pozostają w stosunku $3^2=9$.",
+    "2": "Oba trójkąty mają podstawę $AB$, a ich wysokości są równe wysokości trapezu."
+   },
+   "hint": [
+    "Trójkąty $ABE$ i $CDE$ są podobne. W jakiej skali?",
+    "Porównaj podstawy i wysokości trójkątów $ABD$ i $ABC$."
+   ],
+   "rozwiazanie": "$\\frac{P_{ABE}}{P_{CDE}}=3^2=9$; $P_{ABD}=P_{ABC}$, bo podstawa i wysokość są wspólne.",
+   "opowiesc": "Mamy ocenić dwa zdania o polach trójkątów w trapezie. W pierwszym pomoże podobieństwo, a w drugim wzór na pole trójkąta.\n\n---\n\nPodstawy trapezu są równoległe, więc trójkąty $ABE$ i $CDE$ mają równe kąty i są podobne. Skala podobieństwa to $\\frac{|AB|}{|CD|}=3$. Stosunek pól figur podobnych jest równy kwadratowi skali, czyli $3^2=9$. Pole trójkąta $ABE$ jest dziewięć razy większe od pola $CDE$, więc pierwsze stwierdzenie jest fałszywe.\n\n---\n\nTrójkąty $ABD$ i $ABC$ mają wspólną podstawę $AB$. Wierzchołki $C$ i $D$ leżą na prostej równoległej do $AB$, więc wysokości obu trójkątów są równe wysokości trapezu. Pola są zatem równe i drugie stwierdzenie jest prawdziwe."
+  },
+  {
+   "id": "PP-2025-08-24-B",
+   "blizniak_od": "PP-2025-08-24",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 24 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "24",
+   "typ": "krotka",
+   "pkt": 1,
+   "tresc": "Proste $k:\\ y=(2m-1)x+3$ oraz $l:\\ y=(5-m)x-2$.\n\nUzupełnij zdanie. Wpisz odpowiednią liczbę w wykropkowanym miejscu, aby zdanie było prawdziwe.",
+   "luki": [
+    {
+     "etykieta": "Proste $k$ oraz $l$ są równoległe, gdy liczba $m$ jest równa",
+     "odpowiedz": "2",
+     "akceptowane": [
+      "2"
+     ]
+    }
+   ],
+   "hint": [
+    "Proste równoległe mają równe współczynniki kierunkowe.",
+    "$2m-1=5-m$."
+   ],
+   "rozwiazanie": "$3m=6$, $m=2$.",
+   "opowiesc": "Dwie proste zapisane w postaci kierunkowej są równoległe, gdy mają równe współczynniki kierunkowe. Zapiszemy ten warunek i obliczymy $m$.\n\n---\n\nWspółczynnik prostej $k$ to $2m-1$, a prostej $l$ to $5-m$. Zatem\n$$2m-1=5-m,$$\nczyli $3m=6$ i $m=2$.\n\n---\n\nDla $m=2$ proste mają równania $y=3x+3$ i $y=3x-2$. Są równoległe i różne. W wykropkowane miejsce wpisujemy $2$."
+  },
+  {
+   "id": "PP-2025-08-25-B",
+   "blizniak_od": "PP-2025-08-25",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 25 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "25",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Dany jest okrąg $\\mathcal O:\\ (x+2)^2+(y-4)^2=9$.\n\nOceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "stwierdzenia": [
+    "Okrąg $\\mathcal O$ ma z osią $Ox$ dokładnie jeden punkt wspólny.",
+    "Okrąg $\\mathcal O$ ma z osią $Oy$ dokładnie dwa punkty wspólne."
+   ],
+   "poprawna": "FP",
+   "bledy_pf": {
+    "1": "Środek leży w odległości $4$ od osi $Ox$, a promień jest równy $3$, więc punktów wspólnych nie ma.",
+    "2": "Środek leży w odległości $2$ od osi $Oy$, a to mniej niż promień $3$."
+   },
+   "hint": [
+    "Środkiem okręgu jest punkt $(-2,4)$, a promień jest równy $3$.",
+    "Porównaj odległość środka od każdej osi z promieniem."
+   ],
+   "rozwiazanie": "Odległość od $Ox$: $4\\gt 3$, brak punktów wspólnych; od $Oy$: $2\\lt 3$, dwa punkty wspólne.",
+   "opowiesc": "Mamy ustalić, ile punktów wspólnych ma okrąg z każdą osią. Zdecyduje o tym porównanie odległości środka od osi z promieniem.\n\n---\n\nZ równania $(x+2)^2+(y-4)^2=9$ odczytujemy środek $(-2,4)$ i promień $3$.\n\n---\n\nOdległość środka od osi $Ox$ jest równa $4$, czyli więcej niż promień. Okrąg nie dosięga tej osi i nie ma z nią punktów wspólnych. Pierwsze stwierdzenie jest fałszywe.\n\nOdległość środka od osi $Oy$ jest równa $2$, czyli mniej niż promień. Okrąg przecina tę oś w dwóch punktach, więc drugie stwierdzenie jest prawdziwe."
+  },
+  {
+   "id": "PP-2025-08-26-B",
+   "blizniak_od": "PP-2025-08-26",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 26 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "26",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dany jest graniastosłup prawidłowy trójkątny $ABCDEF$. Wysokość podstawy $ABC$ jest równa $3\\sqrt3$. Przekątna $AE$ ściany bocznej $ABED$ tworzy z krawędzią $AB$ kąt o mierze $30^\\circ$ (zobacz rysunek).\n\n**Oblicz objętość i pole powierzchni całkowitej tego graniastosłupa.** Zapisz obliczenia.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 214\" width=\"270\" height=\"214\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"15\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><path d=\"M30 184 L58.1 168.6 A32 32 0 0 1 62 184 Z\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"99.8\" y=\"171.2\" text-anchor=\"middle\" font-size=\"14\">30°</text><line x1=\"30\" y1=\"184\" x2=\"148\" y2=\"140\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"220\" y1=\"184\" x2=\"148\" y2=\"140\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"148\" y1=\"140\" x2=\"148\" y2=\"36\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"125\" y1=\"184\" x2=\"148\" y2=\"140\" stroke=\"#222\" stroke-width=\"1\"/><polyline points=\"134,184 138,178 129,178\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\" stroke-linejoin=\"round\"/><polygon points=\"30,184 220,184 220,80 30,80\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"30\" y1=\"80\" x2=\"148\" y2=\"36\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"220\" y1=\"80\" x2=\"148\" y2=\"36\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"184\" x2=\"220\" y2=\"80\" stroke=\"#222\" stroke-width=\"1.4\"/><text x=\"159\" y=\"168\" text-anchor=\"middle\" font-size=\"13\">3√3</text><text x=\"24\" y=\"202\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"226\" y=\"202\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"159\" y=\"140\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"19\" y=\"82\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"231\" y=\"84\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">E</text><text x=\"148\" y=\"28\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">F</text></svg>",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "$V=54$ i $P_c=54\\sqrt3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$V=54$ albo $P_c=54\\sqrt3$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$a=6$ oraz $H=2\\sqrt3$ albo wzory na $V$ i $P_c$ w zależności od jednej zmiennej."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$a=6$ albo zależność $H=\\frac{a\\sqrt3}3$."
+    }
+   ],
+   "odpowiedz": "$V=54$, $P_c=54\\sqrt3$",
+   "hint": [
+    "Wysokość trójkąta równobocznego o boku $a$ to $\\frac{a\\sqrt3}2$. Oblicz $a$.",
+    "W trójkącie prostokątnym $ABE$: $H=a\\operatorname{tg}30^\\circ$."
+   ],
+   "rozwiazanie": "$a=6$, $H=2\\sqrt3$; $P_p=9\\sqrt3$, $V=54$; $P_c=2\\cdot9\\sqrt3+3\\cdot6\\cdot2\\sqrt3=54\\sqrt3$.",
+   "opowiesc": "Mamy obliczyć objętość i pole powierzchni graniastosłupa, którego podstawą jest trójkąt równoboczny. Potrzebne są dwie długości: krawędź podstawy $a$ i wysokość graniastosłupa $H$.\n\n---\n\nWysokość trójkąta równobocznego o boku $a$ to $\\frac{a\\sqrt3}2$. Z warunku\n$$\\frac{a\\sqrt3}2=3\\sqrt3$$\notrzymujemy $a=6$.\n\n---\n\nKrawędź boczna $BE$ jest prostopadła do $AB$, więc trójkąt $ABE$ jest prostokątny. Zatem\n$$H=a\\cdot\\operatorname{tg}30^\\circ=6\\cdot\\frac{\\sqrt3}3=2\\sqrt3.$$\n\n---\n\nPole podstawy jest równe $\\frac{6^2\\sqrt3}4=9\\sqrt3$. Objętość to\n$$V=9\\sqrt3\\cdot2\\sqrt3=54.$$\n\n---\n\nPowierzchnia całkowita składa się z dwóch podstaw i trzech prostokątów o bokach $6$ i $2\\sqrt3$:\n$$\\begin{aligned}P_c&=2\\cdot9\\sqrt3+3\\cdot6\\cdot2\\sqrt3\\\\&=18\\sqrt3+36\\sqrt3=54\\sqrt3.\\end{aligned}$$\nOdpowiedź: $V=54$, $P_c=54\\sqrt3$."
+  },
+  {
+   "id": "PP-2025-08-27-B",
+   "blizniak_od": "PP-2025-08-27",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 27 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "27",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Objętość walca o promieniu podstawy $3$ jest równa $18\\pi^2$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWysokość tego walca jest równa",
+   "opcje": {
+    "A": "$2$",
+    "B": "$6$",
+    "C": "$2\\pi$",
+    "D": "$6\\pi$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Po podzieleniu $18\\pi^2$ przez $9\\pi$ zostaje jeszcze jeden czynnik $\\pi$.",
+    "B": "Promień we wzorze jest w kwadracie, a po dzieleniu zostaje czynnik $\\pi$.",
+    "D": "Promień we wzorze jest w kwadracie: pole podstawy to $9\\pi$."
+   },
+   "hint": [
+    "Objętość walca to pole podstawy razy wysokość.",
+    "$9\\pi\\cdot H=18\\pi^2$."
+   ],
+   "rozwiazanie": "$H=\\frac{18\\pi^2}{9\\pi}=2\\pi$.",
+   "opowiesc": "Znamy objętość i promień walca, szukamy wysokości. Zaczniemy od pola podstawy.\n\n---\n\nPodstawą jest koło o promieniu $3$, więc jej pole to $\\pi\\cdot3^2=9\\pi$. Objętość walca jest iloczynem pola podstawy i wysokości:\n$$9\\pi\\cdot H=18\\pi^2.$$\n\n---\n\nDzielimy obie strony przez $9\\pi$. W liczniku $\\pi$ występuje w kwadracie, więc jeden czynnik zostaje:\n$$H=\\frac{18\\pi^2}{9\\pi}=2\\pi.$$\nPoprawna jest odpowiedź C."
+  },
+  {
+   "id": "PP-2025-08-28-B",
+   "blizniak_od": "PP-2025-08-28",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 28 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "28",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWszystkich trzycyfrowych liczb naturalnych mniejszych od $600$, w których zapisie dziesiętnym występują tylko cyfry parzyste, jest",
+   "opcje": {
+    "A": "$32$",
+    "B": "$50$",
+    "C": "$75$",
+    "D": "$100$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Pominięto zero; na miejscu dziesiątek i jedności może ono stać.",
+    "C": "Dopuszczono zero na miejscu setek.",
+    "D": "Policzono też liczby zaczynające się od $6$ i $8$."
+   },
+   "hint": [
+    "Jakie cyfry mogą stać na miejscu setek?",
+    "Cyfra setek to $2$ albo $4$, a pozostałe cyfry: $0,2,4,6,8$."
+   ],
+   "rozwiazanie": "$2\\cdot5\\cdot5=50$.",
+   "opowiesc": "Liczymy liczby trzycyfrowe mniejsze od $600$, zapisane samymi cyframi parzystymi. Zaczniemy od cyfry setek, bo jej dotyczą ograniczenia.\n\n---\n\nCyfry parzyste to $0,2,4,6,8$. Na miejscu setek nie może stać $0$, a liczba ma być mniejsza od $600$, więc zostają $2$ i $4$. To $2$ możliwości.\n\n---\n\nCyfra dziesiątek i cyfra jedności mogą być dowolnymi z pięciu cyfr parzystych. Z reguły mnożenia otrzymujemy\n$$2\\cdot5\\cdot5=50.$$\nPoprawna jest odpowiedź B."
+  },
+  {
+   "id": "PP-2025-08-29-B",
+   "blizniak_od": "PP-2025-08-29",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 29 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "29",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Doświadczenie losowe polega na dwukrotnym rzucie symetryczną sześcienną kostką do gry. Pierwsza wyrzucona liczba oczek jest cyfrą dziesiątek, a druga – cyfrą jedności liczby dwucyfrowej.\n\n**Oblicz prawdopodobieństwo zdarzenia $A$ polegającego na tym, że otrzymana liczba będzie podzielna przez $4$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik $P(A)=\\frac9{36}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$|\\Omega|=36$ albo poprawne wypisanie zdarzeń sprzyjających, albo $|A|=9$."
+    }
+   ],
+   "odpowiedz": "$\\frac9{36}=\\frac14$",
+   "hint": [
+    "Wszystkich wyników jest $36$. Wypisz te, które dają liczbę podzielną przez $4$.",
+    "Sprawdzaj kolejno cyfrę dziesiątek $1,2,\\dots,6$. Cyfry są nie większe niż $6$."
+   ],
+   "rozwiazanie": "$12,16,24,32,36,44,52,56,64$: $|A|=9$, $P(A)=\\frac9{36}=\\frac14$.",
+   "opowiesc": "Rzucamy dwa razy kostką i układamy z wyników liczbę dwucyfrową. Szukamy prawdopodobieństwa, że dzieli się ona przez $4$.\n\n---\n\nW każdym rzucie jest $6$ możliwych wyników, więc wszystkich par jest $6\\cdot6=36$. Kostka jest symetryczna, zatem wszystkie są jednakowo prawdopodobne.\n\n---\n\nWypisujemy liczby podzielne przez $4$, których obie cyfry należą do zbioru $\\{1,2,3,4,5,6\\}$:\n$$12,\\ 16,\\ 24,\\ 32,\\ 36,\\ 44,\\ 52,\\ 56,\\ 64.$$\nLiczby takie jak $20$, $28$ czy $48$ odpadają, bo na kostce nie ma $0$ ani $8$. Zdarzeniu $A$ sprzyja $9$ wyników.\n\n---\n\nPrawdopodobieństwo jest równe\n$$P(A)=\\frac9{36}=\\frac14.$$"
+  },
+  {
+   "id": "PP-2025-08-30-B",
+   "blizniak_od": "PP-2025-08-30",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 30 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XII.2",
+    "SP-V.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "30",
+   "typ": "uzupelnij",
+   "pkt": 3,
+   "tresc": "W szkolnej bibliotece zapisano, ile książek wypożyczyli uczniowie w pierwszym tygodniu września 2026 roku. Wyniki przedstawiono na diagramie (na osi poziomej – liczba wypożyczonych książek, na pionowej – liczba uczniów).\n\nUzupełnij zdania. Wpisz odpowiednie liczby w wykropkowanych miejscach, aby zdania były prawdziwe.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 262\" width=\"330\" height=\"262\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><text x=\"8\" y=\"16\" text-anchor=\"start\" font-size=\"13\">liczba uczniów</text><line x1=\"34\" y1=\"204\" x2=\"322\" y2=\"204\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"208\" text-anchor=\"end\" font-size=\"13\">0</text><line x1=\"34\" y1=\"187\" x2=\"322\" y2=\"187\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"191\" text-anchor=\"end\" font-size=\"13\">2</text><line x1=\"34\" y1=\"170\" x2=\"322\" y2=\"170\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"174\" text-anchor=\"end\" font-size=\"13\">4</text><line x1=\"34\" y1=\"153\" x2=\"322\" y2=\"153\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"157\" text-anchor=\"end\" font-size=\"13\">6</text><line x1=\"34\" y1=\"136\" x2=\"322\" y2=\"136\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"140\" text-anchor=\"end\" font-size=\"13\">8</text><line x1=\"34\" y1=\"119\" x2=\"322\" y2=\"119\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"123\" text-anchor=\"end\" font-size=\"13\">10</text><line x1=\"34\" y1=\"102\" x2=\"322\" y2=\"102\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"106\" text-anchor=\"end\" font-size=\"13\">12</text><line x1=\"34\" y1=\"85\" x2=\"322\" y2=\"85\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"89\" text-anchor=\"end\" font-size=\"13\">14</text><line x1=\"34\" y1=\"68\" x2=\"322\" y2=\"68\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"72\" text-anchor=\"end\" font-size=\"13\">16</text><line x1=\"34\" y1=\"51\" x2=\"322\" y2=\"51\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"55\" text-anchor=\"end\" font-size=\"13\">18</text><line x1=\"34\" y1=\"34\" x2=\"322\" y2=\"34\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"38\" text-anchor=\"end\" font-size=\"13\">20</text><rect x=\"48.4\" y=\"136.0\" width=\"28.8\" height=\"68.0\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"62.8\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">1</text><rect x=\"106.0\" y=\"34.0\" width=\"28.8\" height=\"170.0\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"120.4\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">2</text><rect x=\"163.6\" y=\"153.0\" width=\"28.8\" height=\"51.0\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"178\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">3</text><rect x=\"221.2\" y=\"170.0\" width=\"28.8\" height=\"34.0\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"235.6\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">4</text><rect x=\"278.8\" y=\"187.0\" width=\"28.8\" height=\"17.0\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"293.2\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">5</text><line x1=\"34\" y1=\"28\" x2=\"34\" y2=\"204\" stroke=\"#222\" stroke-width=\"1.2\"/><line x1=\"34\" y1=\"204\" x2=\"322\" y2=\"204\" stroke=\"#222\" stroke-width=\"1.2\"/><text x=\"178\" y=\"246\" text-anchor=\"middle\" font-size=\"13\">liczba wypożyczonych książek</text></svg>",
+   "luki": [
+    {
+     "etykieta": "1. Dominanta liczby wypożyczonych książek jest równa",
+     "odpowiedz": "2",
+     "akceptowane": [
+      "2"
+     ]
+    },
+    {
+     "etykieta": "2. Średnia arytmetyczna liczby wypożyczonych książek jest równa",
+     "odpowiedz": "2,3",
+     "akceptowane": [
+      "2,3"
+     ]
+    },
+    {
+     "etykieta": "3. Liczba uczniów, którzy wypożyczyli co najmniej trzy książki, stanowi … procent liczby uczniów, którzy wypożyczyli dokładnie dwie książki:",
+     "odpowiedz": "60",
+     "akceptowane": [
+      "60",
+      "60%"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "20": "To liczba uczniów; dominantą jest najczęstsza liczba książek."
+    },
+    "2": {
+     "3": "To średnia liczb od $1$ do $5$ bez uwzględnienia, ilu uczniów odpowiada każdej z nich.",
+     "8": "To średnia wysokość słupka, czyli średnia liczba uczniów."
+    },
+    "3": {
+     "30": "Porównujemy z liczbą uczniów, którzy wypożyczyli dwie książki, czyli z $20$.",
+     "40": "„Co najmniej trzy” oznacza trzy, cztery lub pięć: $6+4+2=12$ uczniów."
+    }
+   },
+   "hint": [
+    "Odczytaj wysokości słupków: $8,20,6,4,2$.",
+    "Średnia: $\\frac{1\\cdot8+2\\cdot20+3\\cdot6+4\\cdot4+5\\cdot2}{40}$."
+   ],
+   "rozwiazanie": "Dominanta $2$; średnia $\\frac{92}{40}=2{,}3$; $\\frac{12}{20}=60\\%$.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawne uzupełnienie trzech zdań."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne uzupełnienie dwóch zdań."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Poprawne uzupełnienie jednego zdania."
+    }
+   ],
+   "opowiesc": "Z diagramu odczytujemy, że jedną książkę wypożyczyło $8$ uczniów, dwie $20$, trzy $6$, cztery $4$, a pięć $2$. Razem to $40$ uczniów. Na tej podstawie uzupełnimy trzy zdania.\n\n---\n\nDominanta to wynik, który pojawia się najczęściej. Najwyższy słupek stoi nad liczbą $2$, więc dominantą jest $2$.\n\n---\n\nŚrednia to liczba wszystkich wypożyczonych książek podzielona przez liczbę uczniów:\n$$\\begin{aligned}&\\frac{1\\cdot8+2\\cdot20+3\\cdot6+4\\cdot4+5\\cdot2}{40}\\\\&=\\frac{92}{40}=2{,}3.\\end{aligned}$$\n\n---\n\nCo najmniej trzy książki wypożyczyło $6+4+2=12$ uczniów, a dokładnie dwie $20$ uczniów. Pytanie dotyczy porównania z tą drugą liczbą, więc to przez nią dzielimy:\n$$\\frac{12}{20}\\cdot100\\%=60\\%.$$"
+  },
+  {
+   "id": "PP-2025-08-31-B",
+   "blizniak_od": "PP-2025-08-31",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 31 (matura PP, sierpień 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XIII"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "31",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Kemping ma $90$ miejsc na namioty. Przy cenie $60$ zł za dobę wszystkie są zajęte, a każdy wzrost ceny o $2$ zł zmniejsza liczbę zajętych miejsc o $1$. Dobowy przychód przy podwyżce o $2x$ złotych opisuje funkcja $$P(x)=(90-x)(60+2x),$$ gdzie $x$ jest liczbą całkowitą, $0\\le x\\le90$.\n\n**Oblicz, jaka powinna być cena miejsca za dobę, aby dobowy przychód kempingu był największy.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $120$ zł."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $x=30$."
+    }
+   ],
+   "odpowiedz": "$120$ zł",
+   "hint": [
+    "Odczytaj miejsca zerowe funkcji $P$ z postaci iloczynowej: $90$ i $-30$.",
+    "Wierzchołek leży w połowie między nimi. Pamiętaj, że pytanie dotyczy ceny."
+   ],
+   "rozwiazanie": "$x=\\frac{90-30}2=30$, cena $60+2\\cdot30=120$ zł.",
+   "opowiesc": "Mamy znaleźć cenę, przy której przychód kempingu jest największy. Funkcja $P$ jest kwadratowa i zapisana w postaci iloczynowej, więc łatwo znajdziemy wierzchołek jej wykresu.\n\n---\n\nMiejsca zerowe odczytujemy z nawiasów: $90-x=0$ dla $x=90$ oraz $60+2x=0$ dla $x=-30$. Po wymnożeniu współczynnik przy $x^2$ jest równy $-2$, więc ramiona paraboli są skierowane w dół i w wierzchołku funkcja przyjmuje największą wartość.\n\n---\n\nWierzchołek leży w połowie między miejscami zerowymi:\n$$x=\\frac{90+(-30)}2=30.$$\nTa liczba jest całkowita i należy do dziedziny.\n\n---\n\nLiczba $x$ mówi, ile razy podniesiono cenę o $2$ zł. Cena za dobę powinna więc wynosić\n$$60+2\\cdot30=120\\text{ zł}.$$\nZajętych jest wtedy $60$ miejsc, a przychód to $7200$ zł."
   }
  ]
 }
