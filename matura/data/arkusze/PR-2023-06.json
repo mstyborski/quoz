@@ -594,6 +594,594 @@
    "rozwiazanie": "a) $|OD|^2=d^2-h^2$, przekątna podstawy to $2|OD|$, więc pole podstawy: $\\frac12\\cdot4(d^2-h^2)=2(d^2-h^2)$. $V(h)=2(d^2-h^2)h$, $h\\in(0,d)$. b) $V'(h)=2(d^2-3h^2)=0$ dla $h=\\frac{\\sqrt3}3d\\in(0,d)$. $V'\\gt0$ w $\\left(0,\\frac{\\sqrt3}3d\\right)$ i $V'\\lt0$ w $\\left(\\frac{\\sqrt3}3d,d\\right)$, więc dla $h=\\frac{\\sqrt3}3d$ objętość jest największa.",
    "latwosc_est": 0.31,
    "opowiesc": "Rozważamy graniastosłupy o podstawie kwadratowej, w których odcinek łączący środek dolnej podstawy z wierzchołkiem górnej ma stałą długość $d$. Wyższy graniastosłup musi mieć mniejszą podstawę, a niższy może mieć większą. Szukamy wysokości, przy której objętość jest największa.\n\n@ruch graniastoslup-d\n\nPrzesuń suwak od jednego końca do drugiego. Gdy $h$ zbliża się do zera, graniastosłup staje się płaski i jego objętość dąży do zera. Gdy $h$ zbliża się do $d$, podstawa kurczy się do punktu i objętość też dąży do zera. Największa wartość jest gdzieś pomiędzy.\n\n---\n\nZaczynamy od części a). Trójkąt $ODH$ jest prostokątny, a jego przyprostokątne to $OD$ i krawędź boczna $DH$ o długości $h$. Zatem\n$$|OD|^2=d^2-h^2.$$\n\n---\n\nOdcinek $OD$ jest połową przekątnej podstawy, więc cała przekątna ma długość $2|OD|$. Pole kwadratu to połowa kwadratu jego przekątnej:\n$$P_p=\\frac12\\cdot\\left(2|OD|\\right)^2=2\\left(d^2-h^2\\right).$$\nObjętość jest iloczynem pola podstawy i wysokości:\n$$V(h)=2\\left(d^2-h^2\\right)h.$$\n\n---\n\nWysokość jest dodatnia, a pole podstawy także musi być dodatnie, więc $h<d$. Dziedziną funkcji $V$ jest przedział $(0,d)$. Końce do niej nie należą, bo dla $h=0$ i dla $h=d$ nie ma graniastosłupa.\n\n---\n\nW części b) obliczamy pochodną funkcji $V(h)=2d^2h-2h^3$. Liczba $d$ jest stała:\n$$V'(h)=2d^2-6h^2=2\\left(d^2-3h^2\\right).$$\nPochodna jest równa zeru, gdy $h^2=\\frac{d^2}3$. W dziedzinie leży jedno takie $h$:\n$$h=\\frac d{\\sqrt3}=\\frac{\\sqrt3}3d.$$\n\n---\n\nSprawdzamy znak pochodnej. Dla $h\\in\\left(0,\\frac{\\sqrt3}3d\\right)$ jest dodatnia, więc objętość rośnie. Dla $h\\in\\left(\\frac{\\sqrt3}3d,d\\right)$ jest ujemna, więc objętość maleje. W punkcie $h=\\frac{\\sqrt3}3d$ funkcja $V$ przyjmuje zatem wartość największą w całej dziedzinie.\n\nObjętość wyraża się wzorem $V(h)=2(d^2-h^2)h$ dla $h\\in(0,d)$ i jest największa, gdy $h=\\frac{\\sqrt3}3d$, czyli gdy wysokość to około $0{,}58d$. Krawędź podstawy jest wtedy równa $\\frac{2\\sqrt3}3d$, czyli dwa razy więcej niż wysokość. Najbardziej pojemny graniastosłup jest więc połową sześcianu."
+  },
+  {
+   "id": "PR-2023-06-1-B",
+   "blizniak_od": "PR-2023-06-1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 1 (matura PR, czerwiec 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.R",
+    "I.9",
+    "I.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-06",
+   "nr": "1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Dane są liczby\n$$a=27^{\\log_312}\\quad\\text{oraz}\\quad b=\\frac{\\log_22027}{\\log_{16}2027}.$$\n**Oblicz $a-b$.** **Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne obliczenie: $a-b=1724$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $a=12^3$ albo $b=4$."
+    }
+   ],
+   "odpowiedz": "$a-b=1724$",
+   "hint": [
+    "Zapisz $27$ jako potęgę trójki i skorzystaj z definicji logarytmu.",
+    "Zamień logarytm o podstawie $16$ na logarytmy o podstawie $2$. Co się skróci?"
+   ],
+   "rozwiazanie": "$a=\\left(3^3\\right)^{\\log_312}=\\left(3^{\\log_312}\\right)^3=12^3=1728$. $\\log_{16}2027=\\frac{\\log_22027}{\\log_216}$, więc $b=\\log_216=4$. $a-b=1724$.",
+   "opowiesc": "Liczby $a$ i $b$ zapisano za pomocą logarytmów, ale obie okażą się liczbami naturalnymi. W pierwszej wykorzystamy to, że $27$ jest potęgą trójki, a w drugiej wzór na zamianę podstawy logarytmu.\n\n---\n\nPonieważ $27=3^3$, zmieniamy kolejność potęgowania:\n$$\\begin{aligned}a&=\\left(3^3\\right)^{\\log_312}\\\\&=\\left(3^{\\log_312}\\right)^3=12^3=1728.\\end{aligned}$$\nLiczba $\\log_312$ jest z definicji wykładnikiem, do którego trzeba podnieść $3$, aby otrzymać $12$.\n\n---\n\nW mianowniku liczby $b$ przechodzimy do podstawy $2$:\n$$\\log_{16}2027=\\frac{\\log_22027}{\\log_216}=\\frac{\\log_22027}4.$$\nZatem\n$$b=\\log_22027\\cdot\\frac4{\\log_22027}=4.$$\n\n---\n\nRóżnica jest równa $a-b=1728-4=1724$.\n\nLiczba $2027$ nie wpłynęła na wynik. Iloraz logarytmów tej samej liczby zależy tylko od podstaw, więc w jej miejscu mogłaby stać dowolna liczba dodatnia różna od $1$."
+  },
+  {
+   "id": "PR-2023-06-2-B",
+   "blizniak_od": "PR-2023-06-2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 2 (matura PR, czerwiec 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XI.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-06",
+   "nr": "2",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Wśród $n$ różnych książek są trzy tomy pewnej powieści. Wszystkie te $n$ książek ustawiamy na półce jedna obok drugiej. Liczba wszystkich takich ustawień jest $22$ razy większa od liczby wszystkich takich ustawień tych $n$ książek, w których trzy tomy powieści zajmują trzy kolejne miejsca (w dowolnej kolejności).\n\n**Oblicz $n$.** **Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wynik: $n=12$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie z niewiadomą $n$, np. $n!=22\\cdot(n-2)!\\cdot3!$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Liczba wszystkich ustawień $n!$ albo liczba $n-2$ sposobów wyboru trzech kolejnych miejsc, albo potraktowanie trzech tomów jak jednej książki i liczba ustawień $(n-2)!$."
+    }
+   ],
+   "odpowiedz": "$n=12$",
+   "hint": [
+    "Wyobraź sobie, że trzy tomy powieści są sklejone w jeden blok. Ile przedmiotów stoi wtedy na półce?",
+    "Wewnątrz bloku tomy mogą stać w różnej kolejności. Ułóż równanie, a potem podziel obie strony przez $(n-2)!$."
+   ],
+   "rozwiazanie": "$n!=22\\cdot(n-2)!\\cdot3!$. Po podzieleniu przez $(n-2)!$: $n(n-1)=132$, $n^2-n-132=0$, $(n-12)(n+11)=0$. Ponieważ $n\\ge3$, mamy $n=12$.",
+   "opowiesc": "Porównujemy dwie liczby ustawień książek na półce: wszystkich oraz tych, w których trzy tomy powieści stoją obok siebie. Zapiszemy obie za pomocą $n$ i ułożymy równanie.\n\n---\n\nWszystkich ustawień $n$ różnych książek jest $n!$.\n\n---\n\nTeraz policzymy ustawienia, w których tomy powieści sąsiadują ze sobą. Traktujemy je jak jeden blok. Na półce mamy wtedy $n-3$ pozostałych książek i blok, razem $n-2$ przedmioty. Można je ustawić na $(n-2)!$ sposobów. Same tomy w bloku można ustawić na $3!=6$ sposobów. Takich ustawień jest więc\n$$6\\cdot(n-2)!.$$\n\n---\n\nZ treści zadania\n$$n!=22\\cdot6\\cdot(n-2)!.$$\nDzielimy obie strony przez $(n-2)!$. Ponieważ $n!=(n-2)!\\cdot(n-1)\\cdot n$, zostaje\n$$n(n-1)=132.$$\n\n---\n\nOtrzymujemy równanie $n^2-n-132=0$. Jego wyróżnik to $1+528=529=23^2$, więc\n$$\\begin{aligned}n&=\\frac{1+23}2=12\\quad\\text{lub}\\\\n&=\\frac{1-23}2=-11.\\end{aligned}$$\nLiczba książek jest naturalna, zatem $n=12$.\n\nNa półce stoi $12$ książek.\n\nRównanie $n(n-1)=132$ można rozwiązać także bez wyróżnika. Szukamy dwóch kolejnych liczb naturalnych o iloczynie $132$ i znajdujemy $11\\cdot12$."
+  },
+  {
+   "id": "PR-2023-06-3-B",
+   "blizniak_od": "PR-2023-06-3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 3 (matura PR, czerwiec 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XII.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-06",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Prawdopodobieństwo, że pewien autobus odjedzie z przystanku z opóźnieniem pojedynczego dnia, jest równe $0{,}2$. Opóźnienia w różnych dniach są od siebie niezależne.\n\n**Oblicz prawdopodobieństwo zdarzenia $A$ polegającego na tym, że w okresie sześciu dni wystąpią co najwyżej dwa takie dni, w których autobus odjedzie z opóźnieniem. Wynik podaj w ułamku dziesiętnym w zaokrągleniu do części setnych.** **Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wynik: $0{,}90$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapisanie prawdopodobieństwa jako sumy trzech składników ze wzoru Bernoullego dla $k=0$, $k=1$, $k=2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Ustalenie danych schematu Bernoullego: $n=6$, $k\\le2$, $p=\\frac15$, $q=\\frac45$."
+    }
+   ],
+   "uwagi": [
+    "Trzy poprawne prawdopodobieństwa, z których nie wynika, że trzeba je dodać: co najwyżej $1$ pkt."
+   ],
+   "odpowiedz": "$P(A)\\approx0{,}90$",
+   "hint": [
+    "Każdego dnia są dwie możliwości: opóźnienie albo jego brak. Jaki schemat opisuje powtarzanie takiej próby?",
+    "Które liczby dni z opóźnieniem mieszczą się w zwrocie „co najwyżej dwa”? Dla każdej oblicz prawdopodobieństwo osobno."
+   ],
+   "rozwiazanie": "$n=6$, $p=0{,}2$, $q=0{,}8$. $P(A)=0{,}8^6+6\\cdot0{,}2\\cdot0{,}8^5+15\\cdot0{,}2^2\\cdot0{,}8^4=0{,}8^4(0{,}64+0{,}96+0{,}6)=2{,}2\\cdot0{,}4096\\approx0{,}90$.",
+   "opowiesc": "Przez sześć dni obserwujemy, czy autobus odjeżdża z opóźnieniem. Każdego dnia prawdopodobieństwo opóźnienia jest takie samo, a dni są od siebie niezależne. Możemy więc zastosować schemat Bernoullego.\n\n---\n\nSukcesem nazwiemy opóźnienie. Mamy $n=6$ prób, prawdopodobieństwo sukcesu $p=0{,}2$ i porażki $q=0{,}8$. Prawdopodobieństwo dokładnie $k$ opóźnień wynosi\n$$\\binom6k\\cdot0{,}2^k\\cdot0{,}8^{6-k}.$$\n\n---\n\nZwrot „co najwyżej dwa” obejmuje trzy wykluczające się przypadki: brak opóźnień, jedno opóźnienie i dwa opóźnienia. Ich prawdopodobieństwa dodajemy:\n$$\\begin{aligned}P(A)&=0{,}8^6+6\\cdot0{,}2\\cdot0{,}8^5\\\\&\\quad+15\\cdot0{,}2^2\\cdot0{,}8^4.\\end{aligned}$$\n\n---\n\nWyłączamy wspólny czynnik $0{,}8^4=0{,}4096$:\n$$\\begin{aligned}P(A)&=0{,}4096\\cdot(0{,}64+0{,}96+0{,}6)\\\\&=0{,}4096\\cdot2{,}2=0{,}90112.\\end{aligned}$$\n\n---\n\nPo zaokrągleniu do części setnych $P(A)\\approx0{,}90$.\n\nZdarzenie przeciwne to trzy opóźnienia lub więcej. Składa się ono z czterech przypadków, dlatego tutaj krócej było liczyć wprost. Przed rachunkiem warto porównać obie drogi i wybrać tę, która ma mniej składników."
+  },
+  {
+   "id": "PR-2023-06-4-B",
+   "blizniak_od": "PR-2023-06-4",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 4 (matura PR, czerwiec 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R3",
+    "XIII.R4",
+    "III.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-06",
+   "nr": "4",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Funkcja $f$ jest określona wzorem $f(x)=x^3-3x^2+4x$ dla każdego $x\\in\\mathbb R$. Punkt $P=(x_0,12)$ należy do wykresu funkcji $f$.\n\n**Oblicz $x_0$ oraz wyznacz równanie stycznej do wykresu funkcji $f$ w punkcie $P$.** **Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wynik: $x_0=3$ oraz $y=13x-27$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $x_0=3$ i wyznaczenie pochodnej $f'(x)=3x^2-6x+4$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $x_0=3$ albo wyznaczenie pochodnej."
+    }
+   ],
+   "odpowiedz": "$x_0=3$, $y=13x-27$",
+   "hint": [
+    "Ułóż równanie, z którego obliczysz $x_0$. Cztery wyrazy po jednej stronie można pogrupować w pary.",
+    "Oblicz pochodną i jej wartość w punkcie $x_0$. Wyraz wolny stycznej wyznaczysz z tego, że przechodzi ona przez $P$."
+   ],
+   "rozwiazanie": "$x_0^3-3x_0^2+4x_0-12=0$, $(x_0-3)(x_0^2+4)=0$, a $x_0^2+4\\gt0$, więc $x_0=3$. $f'(x)=3x^2-6x+4$, $f'(3)=13$. $12=13\\cdot3+b$, $b=-27$. Styczna: $y=13x-27$.",
+   "opowiesc": "Punkt $P$ leży na wykresie funkcji i ma drugą współrzędną $12$. Najpierw obliczymy pierwszą współrzędną. Potem wyznaczymy styczną, korzystając z pochodnej.\n\n---\n\nWarunek $f(x_0)=12$ daje równanie\n$$x_0^3-3x_0^2+4x_0-12=0.$$\nGrupujemy wyrazy parami:\n$$\\begin{aligned}x_0^2(x_0-3)+4(x_0-3)&=0,\\\\(x_0-3)\\left(x_0^2+4\\right)&=0.\\end{aligned}$$\nCzynnik $x_0^2+4$ jest zawsze dodatni, więc jedynym rozwiązaniem jest $x_0=3$.\n\n---\n\nObliczamy pochodną:\n$$f'(x)=3x^2-6x+4.$$\nWspółczynnik kierunkowy stycznej w punkcie $P$ to\n$$f'(3)=27-18+4=13.$$\n\n---\n\nStyczna ma równanie $y=13x+b$ i przechodzi przez punkt $(3,12)$:\n$$12=39+b,\\qquad b=-27.$$\n\nOdpowiedź: $x_0=3$, a styczna ma równanie $y=13x-27$.\n\nPochodna tej funkcji ma ujemny wyróżnik: $36-48=-12$. Jest więc wszędzie dodatnia, a funkcja $f$ rośnie w całym zbiorze liczb rzeczywistych. To drugi sposób na uzasadnienie, że wartość $12$ przyjmuje tylko raz."
+  },
+  {
+   "id": "PR-2023-06-5-B",
+   "blizniak_od": "PR-2023-06-5",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 5 (matura PR, czerwiec 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "III.R6",
+    "III.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-06",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że dla każdej liczby rzeczywistej dodatniej $a$ prawdziwa jest nierówność**\n$$a^2+\\frac{54}a\\ge27.$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełny dowód: postać $(a-3)^2(a+6)\\ge0$ (albo równoważna) i uzasadnienie jej prawdziwości z powołaniem się na założenie $a\\gt0$; albo zastosowanie nierówności między średnimi doprowadzone do tezy; albo wykazanie, że $f(a)=a^2+\\frac{54}a$ ma dla $a=3$ wartość najmniejszą równą $27$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $(a-3)^2(a+6)\\ge0$ albo $\\frac{(a-3)^2(a+6)}a\\ge0$; albo nierówność między średnimi dla dodatnich liczb $a^2$, $\\frac{27}a$, $\\frac{27}a$; albo uzasadnienie, że funkcja $f$ osiąga wartość najmniejszą dla $a=3$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Istotny postęp, np. nierówność równoważna $a^3-27a+54\\ge0$ (z powołaniem się na $a\\gt0$) albo pochodna $f'(a)=2a-\\frac{54}{a^2}$ i jej miejsce zerowe."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Usuń ułamek, mnożąc nierówność przez $a$. Zapisz, dlaczego wolno to zrobić bez zmiany zwrotu.",
+    "Poszukaj pierwiastka wielomianu $a^3-27a+54$ wśród dzielników liczby $54$ i rozłóż wielomian na czynniki."
+   ],
+   "rozwiazanie": "$a\\gt0$, więc nierówność jest równoważna nierówności $a^3-27a+54\\ge0$. Ponieważ $a^3-27a+54=(a-3)(a^2+3a-18)=(a-3)^2(a+6)$, a dla $a\\gt0$ mamy $(a-3)^2\\ge0$ i $a+6\\gt0$, iloczyn jest nieujemny. Nierówność jest prawdziwa.",
+   "opowiesc": "Mamy udowodnić nierówność dla dodatnich $a$. Usuniemy ułamek i przeniesiemy wszystko na jedną stronę. Wielomian, który powstanie, postaramy się zapisać jako iloczyn czynników o znanym znaku.\n\n---\n\nLiczba $a$ jest dodatnia, więc po pomnożeniu nierówności przez $a$ jej zwrot się nie zmienia. Otrzymujemy nierówność równoważną:\n$$a^3-27a+54\\ge0.$$\n\n---\n\nSzukamy pierwiastka wielomianu wśród dzielników liczby $54$. Dla $a=3$ mamy $27-81+54=0$. Dzielimy więc przez $a-3$:\n$$\\begin{aligned}&a^3-27a+54\\\\&=(a-3)\\left(a^2+3a-18\\right).\\end{aligned}$$\n\n---\n\nTrójmian w nawiasie ma pierwiastki $3$ i $-6$, zatem\n$$a^3-27a+54=(a-3)^2(a+6).$$\n\n---\n\nKwadrat $(a-3)^2$ jest nieujemny. Czynnik $a+6$ jest dodatni, bo $a>0$. Iloczyn jest więc nieujemny, a nierówność z tezy prawdziwa dla każdej dodatniej liczby $a$, co należało wykazać.\n\nZałożenie $a>0$ wykorzystaliśmy dwa razy: przy mnożeniu nierówności i przy ocenie znaku $a+6$. Równość zachodzi tylko dla $a=3$. To samo daje nierówność między średnią arytmetyczną i geometryczną dla liczb $a^2$, $\\frac{27}a$ i $\\frac{27}a$, których iloczyn jest stały i równy $729$."
+  },
+  {
+   "id": "PR-2023-06-6-B",
+   "blizniak_od": "PR-2023-06-6",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 6 (matura PR, czerwiec 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.11",
+    "VIII.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-06",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Dany jest okrąg $\\mathcal{O}$. Przez punkt $A$ poprowadzono dwie proste, które są styczne do tego okręgu w punktach – odpowiednio – $P$ oraz $Q$. Przez punkt $B$ leżący na odcinku $AP$ poprowadzono styczną do tego okręgu w punkcie $D$, która przecięła odcinek $AQ$ w punkcie $C$ (zobacz rysunek).\n\n**Wykaż, że jeżeli $|AP|=5\\cdot|BP|$ oraz $|CD|=3\\cdot|BD|$, to $|AB|=|BC|$ i odcinek $AC$ jest dwa razy krótszy od odcinka $AB$.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 238\" width=\"290\" height=\"238\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><circle cx=\"153\" cy=\"115.2\" r=\"96.8\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"13\" y1=\"212\" x2=\"218\" y2=\"212\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"24.9\" y1=\"224.1\" x2=\"71.8\" y2=\"42.6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"147.7\" y1=\"222.9\" x2=\"20.8\" y2=\"152.7\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"28\" y1=\"212\" x2=\"106.1\" y2=\"199.9\" stroke=\"#222\" stroke-width=\"1\"/><circle cx=\"28\" cy=\"212\" r=\"2.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"39\" y=\"229\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><circle cx=\"128\" cy=\"212\" r=\"2.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"123\" y=\"229\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><circle cx=\"153\" cy=\"212\" r=\"2.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"155\" y=\"229\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">P</text><circle cx=\"40.5\" cy=\"163.6\" r=\"2.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"54.5\" y=\"160.6\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><circle cx=\"106.1\" cy=\"199.9\" r=\"2.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"117.1\" y=\"194.9\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><circle cx=\"59.2\" cy=\"91\" r=\"2.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"47.2\" y=\"89\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">Q</text><text x=\"153\" y=\"120.2\" text-anchor=\"middle\" font-size=\"14\">okrąg O</text></svg>",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełny dowód: uzasadnienie, że $|AB|=|BC|$ oraz $|AB|=2\\cdot|AC|$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wyrażenie długości odcinków $AP$, $AQ$, $BD$, $CD$, $CQ$ za pomocą tej samej zmiennej, np. $5x$, $5x$, $x$, $3x$, $3x$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równość wynikająca z twierdzenia o odcinkach stycznych: $|BD|=|BP|$ albo $|AP|=|AQ|$, albo $|CQ|=|CD|$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Z każdego z punktów $A$, $B$, $C$ wychodzą dwa odcinki styczne do okręgu. Które odcinki mają równe długości?",
+    "Przyjmij $|BP|=x$ i zapisz za pomocą $x$ wszystkie odcinki na rysunku. Na końcu oblicz boki trójkąta $ABC$."
+   ],
+   "rozwiazanie": "Niech $|BP|=x$. Z twierdzenia o odcinkach stycznych $|BD|=|BP|=x$, a z założenia $|CD|=3x$, więc $|CQ|=|CD|=3x$. $|AQ|=|AP|=5x$. Zatem $|AB|=5x-x=4x$, $|BC|=x+3x=4x$ i $|AC|=5x-3x=2x$. Stąd $|AB|=|BC|$ oraz $|AB|=2\\cdot|AC|$.",
+   "opowiesc": "Trzy proste na rysunku są styczne do tego samego okręgu. Mamy porównać długości boków trójkąta $ABC$. Wykorzystamy twierdzenie o odcinkach stycznych: dwa odcinki poprowadzone z jednego punktu do punktów styczności są równe.\n\n---\n\nStosujemy to twierdzenie do punktów $A$, $B$ i $C$:\n$$\\begin{aligned}|AP|&=|AQ|,\\\\|BP|&=|BD|,\\\\|CD|&=|CQ|.\\end{aligned}$$\n\n---\n\nOznaczmy $|BP|=x$. Wtedy $|BD|=x$, a z założenia $|CD|=3x$, więc także $|CQ|=3x$. Drugie założenie daje $|AP|=5x$, zatem $|AQ|=5x$.\n\n---\n\nPunkt $B$ leży na odcinku $AP$, a punkt $C$ na odcinku $AQ$, więc\n$$\\begin{aligned}|AB|&=|AP|-|BP|\\\\&=5x-x=4x,\\\\|AC|&=|AQ|-|CQ|\\\\&=5x-3x=2x.\\end{aligned}$$\nPunkt styczności $D$ leży na odcinku $BC$, zatem\n$$|BC|=|BD|+|CD|=x+3x=4x.$$\n\n---\n\nOtrzymaliśmy $|AB|=4x=|BC|$ oraz $|AC|=2x=\\frac12|AB|$, co należało wykazać.\n\nObwód trójkąta $ABC$ jest równy $10x$, czyli $|AP|+|AQ|$. Tak jest zawsze, niezależnie od położenia punktu $B$, bo odcinki $BD$ i $DC$ mają te same długości co $BP$ i $CQ$."
+  },
+  {
+   "id": "PR-2023-06-7-B",
+   "blizniak_od": "PR-2023-06-7",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 7 (matura PR, czerwiec 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.R2",
+    "III.R4",
+    "III.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-06",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dany jest nieskończony szereg geometryczny\n$$\\begin{aligned}3x&-\\frac{6x}{x+1}+\\frac{12x}{(x+1)^2}\\\\&-\\frac{24x}{(x+1)^3}+\\ldots\\end{aligned}$$\n**Wyznacz wszystkie wartości zmiennej $x$ (różnej od $0$ i od $-1$), dla których suma tego szeregu istnieje i jest równa $6$.** **Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Zbiór wartości $x$, dla których suma istnieje: $(-\\infty,-3)\\cup(1,+\\infty)$, oraz wynik $x=3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wyznaczenie zbioru $(-\\infty,-3)\\cup(1,+\\infty)$ i zapisanie równania na sumę; albo zapisanie warunku $|q|\\lt1$ i rozwiązanie równania: $x=-2$, $x=3$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wyznaczenie zbioru $(-\\infty,-3)\\cup(1,+\\infty)$ albo zapisanie warunku $|q|\\lt1$ i równania $\\frac{3x}{1+\\frac2{x+1}}=6$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapisanie ilorazu $q=-\\frac2{x+1}$."
+    }
+   ],
+   "uwagi": [
+    "Rozwiązanie równania i sprawdzenie ilorazu dla każdej z otrzymanych liczb: $4$ pkt.",
+    "Rozwiązanie bez rozważenia warunku $|q|\\lt1$: co najwyżej $2$ pkt."
+   ],
+   "odpowiedz": "$x=3$",
+   "hint": [
+    "Podziel drugi składnik przez pierwszy. Jaki warunek musi spełniać otrzymany iloraz?",
+    "Warunek na iloraz oznacza, że $|x+1|\\gt2$. Dopiero potem zapisz wzór na sumę i rozwiąż równanie."
+   ],
+   "rozwiazanie": "$q=-\\frac2{x+1}$. Suma istnieje, gdy $|x+1|\\gt2$, czyli $x\\in(-\\infty,-3)\\cup(1,+\\infty)$. $S=\\frac{3x}{1+\\frac2{x+1}}=\\frac{3x(x+1)}{x+3}=6$, stąd $x^2-x-6=0$, $x=-2$ lub $x=3$. Warunek spełnia tylko $x=3$.",
+   "opowiesc": "Mamy szereg geometryczny, którego wyrazy zależą od $x$. Zanim zapiszemy jego sumę, musimy ustalić, dla jakich $x$ suma w ogóle istnieje. Zaczniemy więc od ilorazu.\n\n---\n\nDrugi składnik dzielimy przez pierwszy:\n$$q=-\\frac{6x}{x+1}:3x=-\\frac2{x+1}.$$\n\n---\n\nSuma nieskończonego szeregu geometrycznego o pierwszym wyrazie różnym od zera istnieje tylko dla $|q|<1$. Warunek\n$$\\frac2{|x+1|}<1$$\noznacza, że $|x+1|>2$. Zatem\n$$x\\in(-\\infty,-3)\\cup(1,+\\infty).$$\n\n---\n\nDla takich $x$ suma jest równa\n$$S=\\frac{3x}{1+\\frac2{x+1}}=\\frac{3x(x+1)}{x+3}.$$\nPrzyrównujemy ją do $6$ i mnożymy przez $x+3\\ne0$:\n$$\\begin{aligned}3x(x+1)&=6(x+3),\\\\3x^2-3x-18&=0,\\\\x^2-x-6&=0.\\end{aligned}$$\n\n---\n\nRozwiązaniami równania kwadratowego są $x=3$ oraz $x=-2$. Liczba $3$ należy do wyznaczonego zbioru. Liczba $-2$ do niego nie należy, więc ją odrzucamy.\n\nSzukaną wartością jest $x=3$.\n\nDla $x=3$ szereg ma postać $9-\\frac92+\\frac94-\\ldots$, a jego suma to $\\frac9{1+\\frac12}=6$. Dla $x=-2$ iloraz byłby równy $2$. Składniki rosłyby wtedy co do wartości bezwzględnej bez ograniczenia i suma by nie istniała, mimo że wzór daje liczbę $6$."
+  },
+  {
+   "id": "PR-2023-06-8-B",
+   "blizniak_od": "PR-2023-06-8",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 8 (matura PR, czerwiec 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6",
+    "VII.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-06",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie**\n$$\\sin(4x)-\\cos x=0$$\n**w zbiorze $[0,\\pi]$.** **Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna metoda i wynik: $\\frac\\pi{10}$, $\\frac\\pi6$, $\\frac\\pi2$, $\\frac{5\\pi}6$, $\\frac{9\\pi}{10}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie w zbiorze liczb rzeczywistych: $x=\\frac\\pi{10}+\\frac{2k\\pi}5$ lub $x=\\frac\\pi6+\\frac{2k\\pi}3$, albo rozwiązanie jednego z równań alternatywy w podanym przedziale."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równość sinusów albo cosinusów, np. $\\sin(4x)=\\sin\\left(\\frac\\pi2-x\\right)$, albo iloczyn równy zeru, np. otrzymany ze wzoru na różnicę sinusów."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Przekształcenie do równania z jedną funkcją trygonometryczną, np. $\\sin(4x)-\\sin\\left(\\frac\\pi2-x\\right)=0$."
+    }
+   ],
+   "odpowiedz": "$\\frac\\pi{10}$, $\\frac\\pi6$, $\\frac\\pi2$, $\\frac{5\\pi}6$, $\\frac{9\\pi}{10}$",
+   "hint": [
+    "Zapisz $\\cos x$ jako sinus innego kąta.",
+    "Równość dwóch sinusów daje dwie serie rozwiązań. Zapisz obie, a potem podstawiaj kolejne liczby całkowite $k$ i wybierz rozwiązania z przedziału $[0,\\pi]$."
+   ],
+   "rozwiazanie": "$\\sin4x=\\cos x=\\sin\\left(\\frac\\pi2-x\\right)$. Zatem $4x=\\frac\\pi2-x+2k\\pi$, czyli $x=\\frac\\pi{10}+\\frac{2k\\pi}5$, lub $4x=\\pi-\\left(\\frac\\pi2-x\\right)+2k\\pi$, czyli $x=\\frac\\pi6+\\frac{2k\\pi}3$. W przedziale leżą: $\\frac\\pi{10}$, $\\frac\\pi2$, $\\frac{9\\pi}{10}$ oraz $\\frac\\pi6$, $\\frac{5\\pi}6$.",
+   "opowiesc": "W równaniu występują sinus kąta $4x$ i cosinus kąta $x$. Zapiszemy obie strony za pomocą sinusa, a potem porównamy kąty. Na końcu wybierzemy rozwiązania z przedziału $[0,\\pi]$.\n\n---\n\nZe wzoru redukcyjnego $\\cos x=\\sin\\left(\\frac\\pi2-x\\right)$. Równanie przyjmuje postać\n$$\\sin4x=\\sin\\left(\\frac\\pi2-x\\right).$$\n\n---\n\nDwa sinusy są równe, gdy kąty różnią się o wielokrotność $2\\pi$ albo gdy ich suma różni się od $\\pi$ o wielokrotność $2\\pi$. W pierwszym przypadku\n$$\\begin{aligned}4x&=\\frac\\pi2-x+2k\\pi,\\\\x&=\\frac\\pi{10}+\\frac{2k\\pi}5.\\end{aligned}$$\nW drugim przypadku\n$$\\begin{aligned}4x&=\\pi-\\left(\\frac\\pi2-x\\right)+2k\\pi,\\\\x&=\\frac\\pi6+\\frac{2k\\pi}3,\\end{aligned}$$\ngdzie $k\\in\\mathbb{Z}$.\n\n---\n\nWybieramy rozwiązania z przedziału $[0,\\pi]$. Z pierwszej serii dla $k=0,1,2$ otrzymujemy\n$$\\frac\\pi{10},\\quad\\frac{5\\pi}{10}=\\frac\\pi2,\\quad\\frac{9\\pi}{10}.$$\nZ drugiej serii dla $k=0,1$ mamy\n$$\\frac\\pi6,\\quad\\frac\\pi6+\\frac{4\\pi}6=\\frac{5\\pi}6.$$\nDla pozostałych $k$ rozwiązania leżą poza przedziałem.\n\n---\n\nRównanie ma w podanym zbiorze pięć rozwiązań: $\\frac\\pi{10}$, $\\frac\\pi6$, $\\frac\\pi2$, $\\frac{5\\pi}6$ oraz $\\frac{9\\pi}{10}$.\n\nRozwiązania leżą symetrycznie względem $\\frac\\pi2$. Wynika to stąd, że po zamianie $x$ na $\\pi-x$ obie funkcje, $\\sin4x$ i $\\cos x$, zmieniają tylko znak. Symetria pozwala szybko sprawdzić, czy niczego nie pominięto."
+  },
+  {
+   "id": "PR-2023-06-9-B",
+   "blizniak_od": "PR-2023-06-9",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 9 (matura PR, czerwiec 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.4",
+    "VIII.5",
+    "VIII.8"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-06",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "W okrąg o równaniu $(x-2)^2+(y+1)^2=25$ wpisano trójkąt $ABC$. Bok $AB$ tego trójkąta jest zawarty w prostej o równaniu $3x+4y-2=0$. Wysokość $CD$ tego trójkąta dzieli bok $AB$ tak, że $|AD|=9\\cdot|DB|$.\n\n**Oblicz pole trójkąta $ABC$.** **Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna metoda i wynik: $P=15$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wysokość $|CD|=3$ albo współrzędne wierzchołka $C$, np. $(7,-1)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Długości $|AD|=9$ i $|DB|=1$ albo współrzędne punktu $D$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapisanie, że $AB$ jest średnicą okręgu (albo że środek $(2,-1)$ leży na prostej $AB$), albo współrzędne punktów $A$ i $B$."
+    }
+   ],
+   "uwagi": [
+    "Błąd merytoryczny albo błędnie odgadnięte długości odcinków $AD$ i $DB$: co najwyżej $2$ pkt."
+   ],
+   "odpowiedz": "$P=15$",
+   "hint": [
+    "Odczytaj środek okręgu i sprawdź jego położenie względem prostej $AB$. Ile wynosi wtedy $|AB|$?",
+    "Jaki jest kąt $ACB$? Wysokość poprowadzona z wierzchołka takiego kąta dzieli trójkąt na dwa trójkąty podobne."
+   ],
+   "rozwiazanie": "Środek $(2,-1)$ spełnia równanie prostej: $6-4-2=0$, więc $AB$ jest średnicą i $|AB|=10$. Stąd $|AD|=9$, $|DB|=1$. Kąt $ACB$ jest prosty, więc $|CD|^2=9\\cdot1=9$, $|CD|=3$. $P=\\frac12\\cdot10\\cdot3=15$.",
+   "opowiesc": "Trójkąt $ABC$ jest wpisany w okrąg, a jego bok $AB$ leży na podanej prostej. Do pola potrzebujemy długości $|AB|$ i wysokości $|CD|$. Zaczniemy od położenia środka okręgu względem prostej.\n\n---\n\nZ równania okręgu odczytujemy środek $S=(2,-1)$ i promień $5$. Podstawiamy współrzędne środka do równania prostej:\n$$3\\cdot2+4\\cdot(-1)-2=0.$$\nŚrodek leży na prostej $AB$, więc bok $AB$ jest średnicą i $|AB|=10$.\n\n---\n\nPunkt $D$ dzieli $AB$ tak, że $|AD|=9|DB|$. Razem mamy dziesięć równych części po $1$, zatem\n$$|AD|=9,\\qquad|DB|=1.$$\n\n---\n\nKąt $ACB$ jest oparty na średnicy, więc jest prosty. Wysokość $CD$ dzieli trójkąt na dwa trójkąty podobne, $ADC$ i $CDB$. Stąd\n$$\\frac{|AD|}{|CD|}=\\frac{|CD|}{|DB|},$$\nczyli\n$$|CD|^2=|AD|\\cdot|DB|=9$$\ni $|CD|=3$.\n\n---\n\nPole trójkąta jest równe\n$$P=\\frac12\\cdot10\\cdot3=15.$$\n\nPole trójkąta $ABC$ wynosi $15$.\n\nWspółrzędne wierzchołków nie były potrzebne. Wysokość można też obliczyć inaczej: $|SD|=5-1=4$ oraz $|SC|=5$, więc z twierdzenia Pitagorasa w trójkącie $SDC$ mamy $|CD|=\\sqrt{25-16}=3$."
+  },
+  {
+   "id": "PR-2023-06-10-B",
+   "blizniak_od": "PR-2023-06-10",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10 (matura PR, czerwiec 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R5",
+    "III.R3",
+    "III.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-06",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Wyznacz wszystkie wartości parametru $m$, dla których równanie**\n$$mx^2-(m-1)x-m-2=0$$\n**ma dokładnie dwa różne rozwiązania rzeczywiste $x_1$ oraz $x_2$, spełniające warunki:**\n$$x_1\\ne0,\\;\\;x_2\\ne0\\;\\text{ oraz }\\;\\frac1{x_1^2}+\\frac1{x_2^2}\\lt1.$$\n**Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Pełne rozwiązanie: $m\\in\\left(-\\frac15,0\\right)\\cup\\left(0,\\frac{1+\\sqrt7}2\\right)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Etap I i pełny etap II bez poprawnej części wspólnej."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Suma punktów za etapy równa $3$, np. rozwiązanie nierówności z etapu II: $m\\in\\left(\\frac{1-\\sqrt7}2,0\\right)\\cup\\left(0,\\frac{1+\\sqrt7}2\\right)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Suma punktów za etapy równa $2$, np. nierówność z jedną niewiadomą $m$ z etapu II."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Etap I: $\\Delta\\gt0$ dla $m\\in(-\\infty,-1)\\cup\\left(-\\frac15,+\\infty\\right)$ ($1$ pkt); albo początek etapu II: zapis $\\frac{(x_1+x_2)^2-2x_1x_2}{(x_1x_2)^2}\\lt1$ ($1$ pkt)."
+    }
+   ],
+   "uwagi": [
+    "Etap I (warunek $\\Delta\\gt0$): $1$ pkt. Etap II (nierówność z odwrotnościami): $3$ pkt. Etap III (część wspólna): $1$ pkt.",
+    "Warunek $\\Delta\\ge0$ zamiast $\\Delta\\gt0$: $0$ pkt za etap I.",
+    "Brak warunku $m\\ne0$ albo $m\\ne-2$: co najwyżej $4$ pkt."
+   ],
+   "odpowiedz": "$m\\in\\left(-\\frac15,0\\right)\\cup\\left(0,\\frac{1+\\sqrt7}2\\right)$",
+   "hint": [
+    "Wypisz warunki, które wynikają z treści: równanie kwadratowe, dwa różne rozwiązania, żadne nie jest zerem.",
+    "Sprowadź sumę odwrotności kwadratów do wspólnego mianownika. W liczniku pojawi się suma kwadratów, którą wyrazisz ze wzorów Viète’a."
+   ],
+   "rozwiazanie": "$m\\ne0$, $\\Delta=(m-1)^2+4m(m+2)=5m^2+6m+1\\gt0$, więc $m\\in(-\\infty,-1)\\cup\\left(-\\frac15,+\\infty\\right)$. $x_1x_2=-\\frac{m+2}m\\ne0$, więc $m\\ne-2$. Warunek: $\\frac{3m^2+2m+1}{(m+2)^2}\\lt1$, czyli $2m^2-2m-3\\lt0$, $m\\in\\left(\\frac{1-\\sqrt7}2,\\frac{1+\\sqrt7}2\\right)$. Ponieważ $-1\\lt\\frac{1-\\sqrt7}2\\lt-\\frac15$, część wspólna to $\\left(-\\frac15,0\\right)\\cup\\left(0,\\frac{1+\\sqrt7}2\\right)$.",
+   "opowiesc": "Szukamy wartości parametru $m$, dla których równanie ma dwa różne, niezerowe rozwiązania, a suma odwrotności ich kwadratów jest mniejsza od $1$. Zbadamy kolejno istnienie rozwiązań, warunek z odwrotnościami i część wspólną.\n\n---\n\nRównanie musi być kwadratowe, więc $m\\ne0$. Obliczamy wyróżnik:\n$$\\begin{aligned}\\Delta&=(m-1)^2+4m(m+2)\\\\&=5m^2+6m+1\\\\&=(5m+1)(m+1).\\end{aligned}$$\nJest on dodatni dla\n$$m\\in(-\\infty,-1)\\cup\\left(-\\frac15,+\\infty\\right).$$\n\n---\n\nZe wzorów Viète’a [czyt. wieta]\n$$\\begin{aligned}x_1+x_2&=\\frac{m-1}m,\\\\x_1x_2&=-\\frac{m+2}m.\\end{aligned}$$\nOba rozwiązania są różne od zera, gdy ich iloczyn jest różny od zera, czyli dla $m\\ne-2$.\n\n---\n\nSumę odwrotności kwadratów sprowadzamy do wspólnego mianownika:\n$$\\begin{aligned}\\frac1{x_1^2}+\\frac1{x_2^2}&=\\frac{x_1^2+x_2^2}{(x_1x_2)^2}\\\\&=\\frac{(x_1+x_2)^2-2x_1x_2}{(x_1x_2)^2}.\\end{aligned}$$\nPodstawiamy wzory Viète’a i mnożymy licznik oraz mianownik przez $m^2$:\n$$\\begin{aligned}&\\frac{(m-1)^2+2m(m+2)}{(m+2)^2}\\\\&=\\frac{3m^2+2m+1}{(m+2)^2}.\\end{aligned}$$\n\n---\n\nMianownik $(m+2)^2$ jest dodatni, więc nierówność możemy przez niego pomnożyć:\n$$\\begin{aligned}3m^2+2m+1&<m^2+4m+4,\\\\2m^2-2m-3&<0.\\end{aligned}$$\nWyróżnik tego trójmianu to $4+24=28$, a $\\sqrt{28}=2\\sqrt7$. Zatem\n$$m\\in\\left(\\frac{1-\\sqrt7}2,\\ \\frac{1+\\sqrt7}2\\right).$$\n\n---\n\nWyznaczamy część wspólną. W przybliżeniu ostatni przedział to $(-0{,}82;\\ 1{,}82)$. Z warunku na wyróżnik zostaje jego część na prawo od $-\\frac15$. Liczbę $0$ trzeba usunąć, a liczba $-2$ i tak leży poza przedziałem.\n\nWarunki zadania spełniają $m\\in\\left(-\\frac15,0\\right)\\cup\\left(0,\\frac{1+\\sqrt7}2\\right)$.\n\nZauważmy, że $\\frac{1-\\sqrt7}2$ leży między $-1$ a $-\\frac15$, czyli tam, gdzie równanie nie ma rozwiązań rzeczywistych. Dlatego lewym końcem odpowiedzi jest $-\\frac15$."
+  },
+  {
+   "id": "PR-2023-06-11-B",
+   "blizniak_od": "PR-2023-06-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (matura PR, czerwiec 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.7",
+    "III.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-06",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Ciąg $(a,b,c)$ jest trzywyrazowym ciągiem geometrycznym o wyrazach dodatnich. Ciąg $(2a,2b,c-2)$ jest trzywyrazowym ciągiem arytmetycznym. Ponadto spełniony jest warunek $c-b=12$.\n\n**Oblicz $a$, $b$ oraz $c$.** **Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $a=1$, $b=4$, $c=16$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Rozwiązanie równania z jedną niewiadomą, np. $a=1$ oraz $a=-50$ albo $q=4$ oraz $q=\\frac35$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie z jedną niewiadomą, np. $\\left(\\frac23a+\\frac{10}3\\right)^2=a\\left(\\frac23a+\\frac{46}3\\right)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Układ warunków prowadzący do rozwiązania, np. $b^2=ac$, $2b=\\frac{2a+c-2}2$, $c-b=12$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapisanie równania z własności jednego z ciągów: $2b=\\frac{2a+c-2}2$ albo $b^2=ac$."
+    }
+   ],
+   "odpowiedz": "$a=1$, $b=4$, $c=16$",
+   "hint": [
+    "Jaki związek łączy środkowy wyraz ze skrajnymi w ciągu geometrycznym, a jaki w arytmetycznym?",
+    "Z warunku $c-b=12$ wyznacz $c$. Potem wyraź $b$ i $c$ za pomocą $a$ i wstaw do równania z ciągu geometrycznego."
+   ],
+   "rozwiazanie": "$c=b+12$, $4b=2a+b+10$, więc $b=\\frac{2a+10}3$, $c=\\frac{2a+46}3$. Z $b^2=ac$: $(2a+10)^2=3a(2a+46)$, $a^2+49a-50=0$, $a=1$ lub $a=-50$. Wyrazy są dodatnie, więc $a=1$, $b=4$, $c=16$.",
+   "opowiesc": "Szukamy trzech liczb dodatnich, które spełniają trzy warunki. Dwa pochodzą z własności ciągów, a trzeci podano wprost. Wyrazimy $b$ i $c$ za pomocą $a$ i otrzymamy równanie z jedną niewiadomą.\n\n---\n\nZapisujemy warunki. W ciągu geometrycznym kwadrat środkowego wyrazu jest równy iloczynowi skrajnych, a w arytmetycznym podwojony środkowy wyraz jest równy ich sumie:\n$$\\begin{aligned}b^2&=ac,\\\\4b&=2a+(c-2),\\\\c&=b+12.\\end{aligned}$$\n\n---\n\nDo drugiego równania podstawiamy $c=b+12$:\n$$\\begin{aligned}4b&=2a+b+10,\\\\b&=\\frac{2a+10}3.\\end{aligned}$$\nWtedy $c=\\frac{2a+10}3+12=\\frac{2a+46}3$.\n\n---\n\nWstawiamy oba wyrażenia do warunku $b^2=ac$ i mnożymy przez $9$:\n$$\\begin{aligned}(2a+10)^2&=3a(2a+46),\\\\4a^2+40a+100&=6a^2+138a,\\\\2a^2+98a-100&=0,\\\\a^2+49a-50&=0.\\end{aligned}$$\n\n---\n\nRównanie to można zapisać jako $(a-1)(a+50)=0$, więc $a=1$ lub $a=-50$. Wyrazy ciągu są dodatnie, zatem $a=1$. Stąd\n$$b=\\frac{12}3=4,\\qquad c=4+12=16.$$\n\n---\n\nSzukane liczby to $a=1$, $b=4$, $c=16$.\n\nSprawdzenie: ciąg $(1,4,16)$ jest geometryczny o ilorazie $4$. Ciąg $(2,8,14)$ jest arytmetyczny o różnicy $6$. Trzeci warunek też jest spełniony, bo $16-4=12$."
+  },
+  {
+   "id": "PR-2023-06-12-B",
+   "blizniak_od": "PR-2023-06-12",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12 (matura PR, czerwiec 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1",
+    "VIII.8",
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-06",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Czworokąt wypukły $ABCD$ jest wpisany w okrąg o promieniu $6$. Kąty $BAD$ i $BCD$ są proste (zobacz rysunek). Przekątne $AC$ i $BD$ tego czworokąta przecinają się w punkcie $E$ tak, że $|BE|=5\\cdot|DE|$ oraz $|BD|=2\\cdot|AE|$.\n\n**Oblicz długości boków czworokąta $ABCD$.** **Zapisz obliczenia.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 216\" width=\"230\" height=\"216\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><circle cx=\"115\" cy=\"106\" r=\"88\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><polygon points=\"85.7,189 203,106 40,59.9 27,106\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"85.7\" y1=\"189\" x2=\"40\" y2=\"59.9\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"203\" y1=\"106\" x2=\"27\" y2=\"106\" stroke=\"#222\" stroke-width=\"1.4\"/><polyline points=\"93,183.8 87.8,176.4 80.5,181.6\" fill=\"none\" stroke=\"#222\" stroke-width=\"1\" stroke-linejoin=\"round\"/><polyline points=\"37.6,68.6 46.2,71 48.7,62.4\" fill=\"none\" stroke=\"#222\" stroke-width=\"1\" stroke-linejoin=\"round\"/><text x=\"83.7\" y=\"206\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"214\" y=\"111\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"31\" y=\"55.9\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"16\" y=\"111\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"67.3\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">E</text></svg>",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $|AB|=4\\sqrt6$, $|BC|=\\frac{20\\sqrt3}3$, $|CD|=\\frac{4\\sqrt6}3$, $|AD|=4\\sqrt3$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Obliczenie $|AB|=4\\sqrt6$ i $|AD|=4\\sqrt3$ oraz długości $|CE|=\\frac{10}3$ albo skali podobieństwa $\\frac13$ trójkątów $DEC$ i $AEB$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie $|AB|=4\\sqrt6$ i $|AD|=4\\sqrt3$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie wysokości $4\\sqrt2$ trójkąta $ASE$ ($S$ – środek okręgu) albo $|CE|=\\frac{10}3$, albo skali podobieństwa $\\frac13$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $|DE|=2$, $|BE|=10$, $|AE|=6$ albo zapisanie podobieństwa trójkątów $DEC$ i $AEB$, albo równości $|AE|\\cdot|CE|=|BE|\\cdot|DE|$."
+    }
+   ],
+   "odpowiedz": "$|AB|=4\\sqrt6$, $|BC|=\\frac{20\\sqrt3}3$, $|CD|=\\frac{4\\sqrt6}3$, $|AD|=4\\sqrt3$",
+   "hint": [
+    "Kąt prosty wpisany w okrąg opiera się na średnicy. Oblicz $|BD|$, a potem $|DE|$, $|BE|$ i $|AE|$.",
+    "Połącz punkt $A$ ze środkiem $S$ okręgu. Trójkąt $ASE$ jest równoramienny, więc łatwo obliczysz jego wysokość. Dla boków $BC$ i $CD$ poszukaj trójkątów podobnych."
+   ],
+   "rozwiazanie": "$BD$ jest średnicą, $|BD|=12$, więc $|DE|=2$, $|BE|=10$, $|AE|=6$. Niech $S$ – środek okręgu: $|SE|=4$, $|SA|=|AE|=6$. Wysokość $AP$ trójkąta $ASE$: $\\sqrt{36-4}=4\\sqrt2$, a $|DP|=4$, $|PB|=8$. $|AD|=\\sqrt{16+32}=4\\sqrt3$, $|AB|=\\sqrt{64+32}=4\\sqrt6$. $\\triangle DEC\\sim\\triangle AEB$ w skali $\\frac26=\\frac13$: $|CD|=\\frac{4\\sqrt6}3$. $|BC|=\\sqrt{144-\\frac{32}3}=\\sqrt{\\frac{400}3}=\\frac{20\\sqrt3}3$.",
+   "opowiesc": "Mamy obliczyć boki czworokąta wpisanego w okrąg. Dwa jego kąty są proste, a o przekątnych wiemy, w jakim stosunku dzieli je punkt $E$. Najpierw znajdziemy odcinki przekątnych, potem boki wychodzące z wierzchołka $A$, a na końcu boki wychodzące z $C$.\n\n---\n\nKąt $BAD$ jest prosty i wpisany w okrąg, więc opiera się na średnicy. Zatem $|BD|=12$. Z warunku $|BE|=5|DE|$ wynika, że średnica składa się z sześciu równych części:\n$$|DE|=2,\\qquad|BE|=10.$$\nPonadto $|AE|=\\frac12|BD|=6$.\n\n---\n\nNiech $S$ będzie środkiem okręgu. Wtedy $|DS|=6$, więc $|ES|=4$. Trójkąt $ASE$ ma boki $|AS|=6$, $|AE|=6$ i $|ES|=4$. Jest równoramienny, więc jego wysokość $AP$ dzieli podstawę $ES$ na połowy:\n$$\\begin{aligned}|EP|&=2,\\\\|AP|&=\\sqrt{6^2-2^2}=\\sqrt{32}.\\end{aligned}$$\n\n---\n\nPunkt $P$ leży na średnicy, przy czym $|DP|=2+2=4$ oraz $|PB|=12-4=8$. Z twierdzenia Pitagorasa w trójkątach $APD$ i $APB$ mamy\n$$\\begin{aligned}|AD|&=\\sqrt{16+32}=\\sqrt{48}=4\\sqrt3,\\\\|AB|&=\\sqrt{64+32}=\\sqrt{96}=4\\sqrt6.\\end{aligned}$$\n\n---\n\nTrójkąty $DEC$ i $AEB$ są podobne. Kąty przy wierzchołku $E$ są wierzchołkowe, a kąty $DCA$ i $DBA$ są wpisane i oparte na tym samym łuku $AD$. Skala podobieństwa to\n$$\\frac{|DE|}{|AE|}=\\frac26=\\frac13,$$\nwięc $|CD|=\\frac13|AB|=\\frac{4\\sqrt6}3$.\n\n---\n\nTrójkąt $BCD$ jest prostokątny, a jego przeciwprostokątną jest średnica:\n$$\\begin{aligned}|BC|&=\\sqrt{12^2-\\left(\\frac{4\\sqrt6}3\\right)^2}\\\\&=\\sqrt{144-\\frac{32}3}=\\sqrt{\\frac{400}3}\\\\&=\\frac{20\\sqrt3}3.\\end{aligned}$$\n\nBoki czworokąta mają długości $|AB|=4\\sqrt6$, $|BC|=\\frac{20\\sqrt3}3$, $|CD|=\\frac{4\\sqrt6}3$ oraz $|AD|=4\\sqrt3$.\n\nWynik sprawdzimy drugą parą trójkątów podobnych. Trójkąty $BEC$ i $AED$ są podobne w skali $\\frac{|BE|}{|AE|}=\\frac{10}6=\\frac53$, a $\\frac53\\cdot4\\sqrt3=\\frac{20\\sqrt3}3$."
+  },
+  {
+   "id": "PR-2023-06-13-B",
+   "blizniak_od": "PR-2023-06-13",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13 (matura PR, czerwiec 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R6",
+    "XIII.R5",
+    "XIII.R4",
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-06",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Rozważamy wszystkie graniastosłupy prawidłowe trójkątne $ABCDEF$, w których przekątna ściany bocznej ma długość $d$ (zobacz rysunek).\n\n**a) Wyznacz zależność objętości $V$ graniastosłupa od jego wysokości $h$ i podaj dziedzinę funkcji $V(h)$.**\n\n**b) Wyznacz wysokość tego z rozważanych graniastosłupów, którego objętość jest największa.**\n\n**Zapisz obliczenia.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 250\" width=\"210\" height=\"250\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"30,222 150,222 150,54 30,54\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"30\" y1=\"54\" x2=\"112\" y2=\"18\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"150\" y1=\"54\" x2=\"112\" y2=\"18\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"222\" x2=\"112\" y2=\"186\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"150\" y1=\"222\" x2=\"112\" y2=\"186\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"112\" y1=\"186\" x2=\"112\" y2=\"18\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"30\" y1=\"222\" x2=\"150\" y2=\"54\" stroke=\"#222\" stroke-width=\"1.4\"/><text x=\"21\" y=\"234\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"159\" y=\"234\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"123\" y=\"183\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"20\" y=\"57\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"161\" y=\"59\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">E</text><text x=\"115\" y=\"12\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">F</text><text x=\"81\" y=\"135\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">d</text><text x=\"159\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">h</text></svg>",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Wzór $V(h)=\\frac{\\sqrt3}4(d^2-h^2)h$, dziedzina $(0,d)$ i wysokość $h=\\frac{\\sqrt3}3d$ wraz z uzasadnieniem, że objętość jest wtedy największa."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Obliczenie miejsca zerowego pochodnej: $h=\\frac{\\sqrt3}3d$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Wyznaczenie pochodnej, np. $V'(h)=\\frac{\\sqrt3}4(d^2-3h^2)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Podanie dziedziny $(0,d)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wzór $V(h)=\\frac{\\sqrt3}4(d^2-h^2)\\cdot h$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Długość krawędzi podstawy: $a=\\sqrt{d^2-h^2}$."
+    }
+   ],
+   "odpowiedz": "a) $V(h)=\\frac{\\sqrt3}4(d^2-h^2)h$ dla $h\\in(0,d)$; b) $h=\\frac{\\sqrt3}3d$",
+   "hint": [
+    "Ściana boczna jest prostokątem. Wyraź kwadrat krawędzi podstawy przez $d$ i $h$.",
+    "Zapisz pole trójkąta równobocznego i objętość. Przy liczeniu pochodnej pamiętaj, że zmienną jest $h$, a $d$ jest stałą."
+   ],
+   "rozwiazanie": "a) $a^2=d^2-h^2$, pole podstawy: $\\frac{a^2\\sqrt3}4=\\frac{\\sqrt3}4(d^2-h^2)$. $V(h)=\\frac{\\sqrt3}4(d^2-h^2)h$, $h\\in(0,d)$. b) $V'(h)=\\frac{\\sqrt3}4(d^2-3h^2)=0$ dla $h=\\frac{\\sqrt3}3d\\in(0,d)$. $V'\\gt0$ w $\\left(0,\\frac{\\sqrt3}3d\\right)$ i $V'\\lt0$ w $\\left(\\frac{\\sqrt3}3d,d\\right)$, więc dla $h=\\frac{\\sqrt3}3d$ objętość jest największa.",
+   "opowiesc": "Wszystkie rozważane graniastosłupy mają tę samą długość $d$ przekątnej ściany bocznej, a różnią się wysokością $h$. Gdy $h$ zbliża się do zera, graniastosłup staje się płaski i jego objętość zbliża się do zera. Gdy $h$ zbliża się do $d$, krawędź podstawy prawie znika i objętość także zbliża się do zera. Największej objętości szukamy więc między tymi skrajnościami.\n\n---\n\nŚciana boczna jest prostokątem o bokach $a$ i $h$, gdzie $a$ to krawędź podstawy. Z twierdzenia Pitagorasa\n$$a^2+h^2=d^2,\\qquad a^2=d^2-h^2.$$\n\n---\n\nPodstawa jest trójkątem równobocznym o polu $\\frac{a^2\\sqrt3}4$. Objętość jest równa\n$$V(h)=\\frac{\\sqrt3}4\\left(d^2-h^2\\right)h.$$\nWysokość jest dodatnia. Kwadrat krawędzi podstawy także, więc $h<d$. Dziedziną funkcji jest przedział $(0,d)$.\n\n---\n\nZapisujemy wzór w postaci $V(h)=\\frac{\\sqrt3}4\\left(d^2h-h^3\\right)$ i obliczamy pochodną. Liczba $d$ jest stałą:\n$$V'(h)=\\frac{\\sqrt3}4\\left(d^2-3h^2\\right).$$\nPochodna jest równa zeru, gdy $h^2=\\frac{d^2}3$. W przedziale $(0,d)$ leży jedno takie $h$:\n$$h=\\frac d{\\sqrt3}=\\frac{\\sqrt3}3d.$$\n\n---\n\nDla $h$ mniejszych od $\\frac{\\sqrt3}3d$ różnica $d^2-3h^2$ jest dodatnia, więc funkcja $V$ rośnie. Dla $h$ większych jest ujemna, więc funkcja $V$ maleje. Zatem dla $h=\\frac{\\sqrt3}3d$ objętość jest największa.\n\n---\n\nOdpowiedź: a) $V(h)=\\frac{\\sqrt3}4\\left(d^2-h^2\\right)h$ dla $h\\in(0,d)$; b) objętość jest największa, gdy $h=\\frac{\\sqrt3}3d$.\n\nKwadrat krawędzi podstawy jest wtedy równy $d^2-\\frac13d^2=\\frac23d^2$, czyli dwa razy większy od kwadratu wysokości. Mamy więc $a=h\\sqrt2$. Ta zależność między krawędzią a wysokością nie zależy od $d$."
   }
  ]
 }
