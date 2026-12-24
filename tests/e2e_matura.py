@@ -658,7 +658,9 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1500); pg.evaluate('flush()'); pg.wait_for_timeout(800)
     ok(not any('quiz' in x or '"attempt"' in x for x in sent) and (len(sheet('Próby')), len(sheet('Zgłoszenia')), len(sheet('Zdarzenia'))) == (nP, nF, nE), 'quiz: nic nie trafia na serwer (brak prób, zgłoszeń i zdarzeń)')
     due = pg.evaluate('''()=>{const q=JSON.parse(localStorage.getItem('qm_quiz_ABC234'));const t=Date.now()-3*864e5;Object.keys(q.err).forEach(k=>q.err[k]=t);localStorage.setItem('qm_quiz_ABC234',JSON.stringify(q));
-      const fresh=reviews().filter(x=>x.quiz).map(x=>x.t.id);const exp=Object.keys(q.err).filter(k=>!(S.attempts[k]||[]).some(a=>a.ts>t));return [fresh.length,exp.length]}''')
+      // powtórka dotyczy rodziny zadania (oryginał z bliźniakami), więc dwa błędy w jednej rodzinie dają jedną
+      const R=reviews(),fresh=R.filter(x=>x.quiz),inne=new Set(R.filter(x=>!x.quiz).map(x=>x.F)),L=famLog();
+      const exp=new Set(Object.keys(q.err).map(k=>FAM(byId[k])).filter(F=>!inne.has(F)&&!(L[F]||[]).some(x=>(x.a.ts||0)>t)));return [fresh.length,exp.size]}''')
     ok(due[0] == due[1] >= 1, 'quiz: błędy z quizu wracają po dwóch dniach w powtórkach (%d)' % due[0])
     # --- Rozpoznaj metodę: seria dziesięciu wyborów pierwszego kroku, zapis w dzienniku zdarzeń ---
     pg.evaluate("go('cwicz')"); pg.wait_for_selector('#rmgo'); pg.click('#rmgo'); pg.wait_for_selector('#rmok')
