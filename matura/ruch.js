@@ -333,6 +333,31 @@
     inp.addEventListener('input', draw); draw();
   };
 
+  // PP-2024-08-30: x + y = 12; pole 2x² + y² jako suma pól dwóch kwadratów o boku x i jednego o boku y
+  F['suma-kwadratow'] = el => {
+    const f = x => 2 * x * x + (12 - x) * (12 - x), p0 = v => pl(v, 2).replace(/,00$|0$/, ''), S = 11, X0 = 84;
+    const G = slady({ x0: 0, x1: 12, y0: 60, y1: 300, xt: [0, 2, 4, 6, 8, 10, 12], yt: [100, 200, 300], xl: 'x', yl: 'f' });
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 296" role="img" aria-label="Odcinek długości 12 podzielony na części x i y, na nich dwa kwadraty o boku x i jeden o boku y">
+      <g style="stroke:var(--card,#fff);stroke-width:2"><rect class="r-t r-a" style="stroke:inherit"/><rect class="r-t r-b" style="stroke:inherit"/><rect class="r-t r-c" style="stroke:inherit"/></g><path d="M${X0} 148h${12 * S}" class="r-axs" fill="none"/>
+      <g class="r-lb"><text class="r-la" text-anchor="middle">x²</text><text class="r-lbb" text-anchor="middle">x²</text><text class="r-lc" text-anchor="middle">y²</text></g></svg>
+      <label class="rsl"><span>Przesuń suwak: <i>x</i> = <b class="r-xv"></b>, <i>y</i> = <b class="r-yv"></b></span>
+      <input type="range" min="0" max="12" step="0.25" value="9" aria-label="liczba x"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const box = (c, x, y, a) => { const e = q(c); e.setAttribute('x', x); e.setAttribute('y', y); e.setAttribute('width', a); e.setAttribute('height', a) };
+    const at = (c, u, v, a) => { const e = q(c); e.setAttribute('x', u); e.setAttribute('y', v); e.style.display = a < 1.8 ? 'none' : '' };
+    const draw = () => {
+      const x = +inp.value, y = 12 - x, a = x * S, b = y * S;
+      box('.r-a', X0, 148 - a, a); box('.r-b', X0, 148, a); box('.r-c', X0 + a, 148 - b, b);
+      at('.r-la', X0 + a / 2, 148 - a / 2 + 5, x); at('.r-lbb', X0 + a / 2, 148 + a / 2 + 5, x); at('.r-lc', X0 + a + b / 2, 148 - b / 2 + 5, y);
+      q('.r-xv').textContent = p0(x); q('.r-yv').textContent = p0(y);
+      q('.rout').innerHTML = `2<i>x</i>² + <i>y</i>² = <b>${p0(f(x))}</b>`;
+      G.add(x, f(x));
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   // PR-2026-05-12.2: kwietnik – trójkąt równoramienny opisany na kole o promieniu 2; podstawa x, pole P(x) = 2x³/(x² − 16)
   F['kwietnik'] = el => {
     const h = x => 4 * x * x / (x * x - 16), P = x => 2 * x * x * x / (x * x - 16);
