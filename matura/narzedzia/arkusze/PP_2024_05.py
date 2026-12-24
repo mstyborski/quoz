@@ -131,7 +131,7 @@ def fig31():
 
 # ---------- zadania ----------
 t('1', 'wybor', 1, 'II', 'I.7', 'Dana jest nierówność $$|x-1|\\ge3$$ Na którym rysunku poprawnie zaznaczono na osi liczbowej zbiór wszystkich liczb rzeczywistych spełniających powyższą nierówność? Wybierz właściwą odpowiedź spośród podanych.',
-  opcje={'A': os_liczb(False, True), 'B': os_liczb(True, True), 'C': os_liczb(False, False), 'D': os_liczb(True, False)}, poprawna='B',
+  szerokie=1, opcje={'A': os_liczb(False, True), 'B': os_liczb(True, True), 'C': os_liczb(False, False), 'D': os_liczb(True, False)}, poprawna='B',
   bledy={'A': 'To rozwiązanie nierówności $|x-1|\\le3$: liczby odległe od $1$ najwyżej o $3$.', 'C': 'To rozwiązanie nierówności $|x-1|<3$.', 'D': 'Nierówność jest nieostra, więc liczby $-2$ i $4$ też ją spełniają.'},
   hint=['$|x-1|$ to odległość liczby $x$ od liczby $1$ na osi.', 'Szukamy liczb odległych od $1$ co najmniej o $3$: $x\\le1-3$ lub $x\\ge1+3$.'],
   rozwiazanie='$|x-1|\\ge3$, gdy $x-1\\le-3$ lub $x-1\\ge3$, czyli $x\\in(-\\infty,-2]\\cup[4,+\\infty)$. Końce należą do zbioru, bo nierówność jest nieostra.')
@@ -189,7 +189,7 @@ t('9', 'otwarte', 3, 'IV', 'III.5', '**Rozwiąż równanie** $$x^3-2x^2-3x+6=0$$
 
 SAD = lambda r2: '$\\begin{cases}x+y=1960\\\\' + r2 + '\\end{cases}$'
 t('10', 'wybor', 1, 'III', 'IV.2', 'W październiku 2022 roku założono dwa sady, w których posadzono łącznie $1960$ drzew. Po roku stwierdzono, że uschło $5\\%$ drzew w pierwszym sadzie i $10\\%$ drzew w drugim sadzie. Uschnięte drzewa usunięto, a nowych nie dosadzano. Liczba drzew, które pozostały w drugim sadzie, stanowiła $60\\%$ liczby drzew, które pozostały w pierwszym sadzie.\n\nNiech $x$ oraz $y$ oznaczają liczby drzew posadzonych – odpowiednio – w pierwszym i drugim sadzie.\n\n' + WYB + '\n\nUkładem równań, którego poprawne rozwiązanie prowadzi do obliczenia liczby $x$ drzew posadzonych w pierwszym sadzie oraz liczby $y$ drzew posadzonych w drugim sadzie, jest',
-  opcje={'A': SAD('0{,}6\\cdot0{,}95x=0{,}9y'), 'B': SAD('0{,}95x=0{,}6\\cdot0{,}9y'), 'C': SAD('0{,}05x=0{,}6\\cdot0{,}1y'), 'D': SAD('0{,}4\\cdot0{,}95x=0{,}9y')}, poprawna='A',
+  szerokie=1, opcje={'A': SAD('0{,}6\\cdot0{,}95x=0{,}9y'), 'B': SAD('0{,}95x=0{,}6\\cdot0{,}9y'), 'C': SAD('0{,}05x=0{,}6\\cdot0{,}1y'), 'D': SAD('0{,}4\\cdot0{,}95x=0{,}9y')}, poprawna='A',
   bledy={'B': 'Odwrócona zależność: to drugi sad ma $60\\%$ liczby drzew pierwszego.', 'C': 'Zapisane drzewa uschnięte ($5\\%$ i $10\\%$), a warunek dotyczy tych, które pozostały.', 'D': 'Drugi sad stanowi $60\\%$ pierwszego, a nie jest o $60\\%$ mniejszy.'},
   hint=['Po roku w pierwszym sadzie zostało $0{,}95x$ drzew, a w drugim $0{,}9y$.', 'Liczba drzew w drugim sadzie to $60\\%$ liczby drzew w pierwszym.'],
   rozwiazanie='Pozostało $0{,}95x$ drzew w pierwszym i $0{,}9y$ w drugim sadzie. Warunek: $0{,}9y=0{,}6\\cdot0{,}95x$; razem posadzono $x+y=1960$.')
