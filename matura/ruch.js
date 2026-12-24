@@ -358,6 +358,48 @@
     inp.addEventListener('input', draw); draw();
   };
 
+  // PR-2023-06-10: y = mx² − (m + 1)x − 2m + 3; warunek 1/x₁² + 1/x₂² < 1
+  F['odwrotnosci-m'] = el => {
+    const U = uklad(el, { x0: -7, x1: 7, y0: -20, y1: 20, k: 1, kx: 2, gy: 5, ky: 5, H: 300, m0: -10, m1: 2, st: 0.05, mv: -3, aria: 'Parabola y = mx² − (m + 1)x − 2m + 3 zależna od m' });
+    const draw = () => {
+      const m = Math.round(+U.inp.value * 20) / 20, D = (9 * m - 1) * (m - 1), li = Math.abs(m) < 1e-9;
+      const r = li ? [3] : D < -1e-9 ? [] : D < 1e-9 ? [(m + 1) / (2 * m)] : [(m + 1 - Math.sqrt(D)) / (2 * m), (m + 1 + Math.sqrt(D)) / (2 * m)].sort((u, v) => u - v);
+      U.pl.innerHTML = `<path d="${U.path(x => m * x * x - (m + 1) * x - 2 * m + 3)}" class="r-cv"/>` + r.map(x => x >= -7 && x <= 7 ? `<circle cx="${U.X(x)}" cy="${U.Y(0)}" r="5" class="r-pt"/>` : '').join('');
+      U.mv.textContent = pl(m, 2).replace(/,00$|0$/, '').replace('-', '−');
+      const s = r.length === 2 && r.every(x => Math.abs(x) > 1e-9) ? r.reduce((a, x) => a + 1 / (x * x), 0) : NaN;
+      U.out.innerHTML = li ? 'Równanie jest liniowe i ma jedno rozwiązanie.' : r.length < 2 ? (r.length ? 'Jedno rozwiązanie.' : 'Brak rozwiązań rzeczywistych.')
+        : `Rozwiązania: <b>${mm(r[0])}</b> i <b>${mm(r[1])}</b>.<br>` + (isNaN(s) ? 'Jedno z rozwiązań jest równe zeru.' : `Suma odwrotności kwadratów: <b>${pl(s, 3)}</b>`);
+    };
+    U.inp.addEventListener('input', draw); draw();
+  };
+
+  // PR-2023-06-13: graniastosłup prawidłowy czworokątny, odcinek od środka podstawy do górnego wierzchołka ma długość d; V(h) = 2(d² − h²)h
+  F['graniastoslup-d'] = el => {
+    const V = h => 2 * (1 - h * h) * h, S = 118;
+    const G = slady({ x0: 0, x1: 1, y0: 0, y1: 0.85, xt: [0, 0.2, 0.4, 0.6, 0.8, 1], yt: [0.2, 0.4, 0.6, 0.8], xl: 'h/d', yl: 'V/d³', fmt: v => mm(v) });
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 210" role="img" aria-label="Graniastosłup prawidłowy czworokątny, w którym odcinek od środka podstawy do wierzchołka górnej podstawy ma stałą długość d">
+      <polygon class="r-t"/><g class="r-e"></g><g class="r-lb"><text class="r-lh">h</text><text class="r-ld">d</text></g></svg>
+      <label class="rsl"><span>Przesuń suwak: wysokość <i>h</i> = <b class="r-xv"></b> <i>d</i></span>
+      <input type="range" min="0.02" max="0.98" step="0.02" value="0.9" aria-label="wysokość graniastosłupa jako część długości d"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const h = +inp.value, a = Math.sqrt(2 * (1 - h * h)), w = a / 2;
+      const P = (x, y, z) => [150 + S * (x + 0.32 * y), 166 - S * (z + 0.3 * y)];
+      const A = P(-w, -w, 0), B = P(w, -w, 0), C = P(w, w, 0), D = P(-w, w, 0), E = P(-w, -w, h), F1 = P(w, -w, h), G1 = P(w, w, h), H = P(-w, w, h), O = P(0, 0, 0);
+      const L = (u, v, c) => `<line x1="${u[0]}" y1="${u[1]}" x2="${v[0]}" y2="${v[1]}" class="${c || 'r-axs'}"/>`;
+      q('.r-t').setAttribute('points', [A, B, C, G1, H, E].map(p => p.join(',')).join(' '));
+      q('.r-e').innerHTML = L(A, B) + L(B, C) + L(A, E) + L(B, F1) + L(C, G1) + L(E, F1) + L(F1, G1) + L(G1, H) + L(H, E) + L(A, D, 'r-h') + L(D, C, 'r-h') + L(D, H, 'r-h') + L(O, G1);
+      const at = (c, x, y) => { const e = q(c); e.setAttribute('x', x); e.setAttribute('y', y) };
+      at('.r-lh', C[0] + 8, (C[1] + G1[1]) / 2 + 5); at('.r-ld', (O[0] + G1[0]) / 2 - 14, (O[1] + G1[1]) / 2);
+      q('.r-xv').textContent = pl(h, 2);
+      q('.rout').innerHTML = `Krawędź podstawy ≈ <b>${pl(a, 2)}</b> <i>d</i><br>Objętość ≈ <b>${pl(V(h), 3)}</b> <i>d</i>³`;
+      G.add(h, V(h));
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   // PP-2023-08-33: zysk Z(x) = 196x − (4x² + 4x + 240) jako różnica dwóch pasków
   F['zysk-krzesla'] = el => {
     const X0 = 14, S = 272 / 6000;

@@ -10,7 +10,7 @@ Uczeń loguje się kodem `XXX-XXX` od prowadzącego (link `matura/?k=KOD` wpisuj
 
 ## Zadania
 
-Baza obejmuje 37 arkuszy CKE z różnych sesji i lat oraz zadania bliźniacze (znak ◇): ten sam typ, punktacja i wymagania, inne dane. Typy: zamknięte, prawda/fałsz, krótka odpowiedź, do uzupełnienia i otwarte (rozwiązanie na kartce, samoocena według schematu punktowania CKE). Zadanie ma kody wymagań podstawy programowej z 2024 r., dwie podpowiedzi (kierunek, pierwszy krok), diagnozę każdej błędnej odpowiedzi w zadaniu zamkniętym, zapis skrócony rozwiązania i **opowieść**, czyli pełne rozwiązanie opowiedziane zdaniami, czasem z ruchomym rysunkiem. W opowieściach działa zakreślacz (zapis tylko w telefonie ucznia).
+Baza obejmuje 38 arkuszy CKE z różnych sesji i lat oraz zadania bliźniacze (znak ◇): ten sam typ, punktacja i wymagania, inne dane. Typy: zamknięte, prawda/fałsz, krótka odpowiedź, do uzupełnienia i otwarte (rozwiązanie na kartce, samoocena według schematu punktowania CKE). Zadanie ma kody wymagań podstawy programowej z 2024 r., dwie podpowiedzi (kierunek, pierwszy krok), diagnozę każdej błędnej odpowiedzi w zadaniu zamkniętym, zapis skrócony rozwiązania i **opowieść**, czyli pełne rozwiązanie opowiedziane zdaniami, czasem z ruchomym rysunkiem. W opowieściach działa zakreślacz (zapis tylko w telefonie ucznia).
 
 **Pomoce przy zadaniu.** Uczeń ma trzy zakładki: „Wskazówki” (dobra rada i podpowiedzi), „Animacja” i „Wzory”. Na komputerze i tablecie w poziomie są w kolumnie obok zadania, na telefonie wysuwają się od dołu, a treść zadania zostaje nad nimi. Zakładka „Animacja” pojawia się tylko wtedy, gdy do zadania pasuje animacja.
 

@@ -227,7 +227,7 @@ t('24', 'otwarte', 2, 'III', 'VII.4 VIII.12 VIII.4', 'Dany jest trapez równoram
   hint=['Poprowadź wysokość z wierzchołka $D$. Powstanie trójkąt o kątach $30^\\circ$, $60^\\circ$, $90^\\circ$.', 'Przyprostokątne tego trójkąta to $2$ i $2\\sqrt3$, więc dłuższa podstawa ma długość $2+6+2$.'],
   rozwiazanie='Wysokość: $4\\sin60^\\circ=2\\sqrt3$. Rzut ramienia na podstawę: $4\\cos60^\\circ=2$, więc $|AB|=6+2\\cdot2=10$. Pole: $\\frac{10+6}2\\cdot2\\sqrt3=16\\sqrt3$.')
 
-t('25', 'wybor', 1, 'III', 'IX.1', 'W kartezjańskim układzie współrzędnych $(x,y)$ dane są prosta $k$ o równaniu $y=\\dfrac34x-\\dfrac74$ oraz punkt $P=(12,-1)$.\n\n' + WYB + '\n\nProsta przechodząca przez punkt $P$ i równoległa do prostej $k$ ma równanie',
+t('25', 'wybor', 1, 'III', 'IX.2', 'W kartezjańskim układzie współrzędnych $(x,y)$ dane są prosta $k$ o równaniu $y=\\dfrac34x-\\dfrac74$ oraz punkt $P=(12,-1)$.\n\n' + WYB + '\n\nProsta przechodząca przez punkt $P$ i równoległa do prostej $k$ ma równanie',
   opcje={'A': '$y=-\\dfrac34x+8$', 'B': '$y=\\dfrac34x-10$', 'C': '$y=\\dfrac43x-17$', 'D': '$y=-\\dfrac43x+15$'}, poprawna='B',
   bledy={'A': 'Proste równoległe mają ten sam współczynnik kierunkowy: $\\frac34$, a nie $-\\frac34$.', 'C': 'Współczynnik kierunkowy prostej równoległej się nie zmienia. Pozostaje $\\frac34$.', 'D': 'To równanie prostej prostopadłej do $k$, przechodzącej przez punkt $P$.'},
   hint=['Jaki współczynnik kierunkowy mają proste równoległe?', 'Zapisz $y=\\frac34x+b$ i podstaw współrzędne punktu $P$.'],
@@ -247,7 +247,7 @@ t('27', 'krotka', 1, 'IV', 'IX.1', 'W kartezjańskim układzie współrzędnych 
   hint=['Porównaj współczynniki kierunkowe prostych parami.', 'Proste są prostopadłe, gdy iloczyn ich współczynników kierunkowych jest równy $-1$.'],
   rozwiazanie='$\\sqrt3\\cdot\\left(-\\frac1{\\sqrt3}\\right)=-1$, więc pierwsza i trzecia prosta są prostopadłe. Trójkąt jest prostokątny. Odpowiedź B2.')
 
-t('28', 'wybor', 1, 'III', 'IX.2 VIII.4', 'W kartezjańskim układzie współrzędnych $(x,y)$ punkt $A=(-1,-4)$ jest wierzchołkiem równoległoboku $ABCD$. Punkt $S=(2,2)$ jest środkiem symetrii tego równoległoboku.\n\n' + WYB + '\n\nDługość przekątnej $AC$ równoległoboku $ABCD$ jest równa',
+t('28', 'wybor', 1, 'III', 'IX.3 VIII.4', 'W kartezjańskim układzie współrzędnych $(x,y)$ punkt $A=(-1,-4)$ jest wierzchołkiem równoległoboku $ABCD$. Punkt $S=(2,2)$ jest środkiem symetrii tego równoległoboku.\n\n' + WYB + '\n\nDługość przekątnej $AC$ równoległoboku $ABCD$ jest równa',
   opcje={'A': '$\\sqrt5$', 'B': '$2\\sqrt5$', 'C': '$3\\sqrt5$', 'D': '$6\\sqrt5$'}, poprawna='D',
   bledy={'A': '$\\sqrt{1^2+(-2)^2}$ wychodzi po dodaniu współrzędnych zamiast odjęcia. Różnice to $2-(-1)=3$ oraz $2-(-4)=6$.', 'B': 'Sprawdź różnice współrzędnych: $2-(-1)=3$ oraz $2-(-4)=6$.', 'C': 'To długość odcinka $AS$, czyli połowa przekątnej.'},
   hint=['Środkiem symetrii równoległoboku jest punkt przecięcia przekątnych, który dzieli je na połowy.', 'Oblicz $|AS|$ i podwój wynik.'],
