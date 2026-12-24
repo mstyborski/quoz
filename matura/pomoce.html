@@ -145,6 +145,16 @@ body.kol header{display:none}   /* emb=2: w kolumnie pomocy przy zadaniu animacj
 .kkg .nw{animation:kkfade .45s ease-out backwards;animation-delay:var(--d)} @keyframes kkfade{from{opacity:0;transform:translateX(-8px)}}
 .kkc.lit{animation:kklit .45s ease-out backwards;animation-delay:var(--d)} @keyframes kklit{from{background:var(--card);color:var(--ink);transform:scale(.75)}}
 .kkl{overflow-x:auto} .kk .kbt .btn:disabled{opacity:.4}
+/* schematy kombinatoryczne: skąd wzór */
+.kmb .chip.on{color:var(--card)} .kmb [hidden]{display:none!important} #skad{scroll-margin-top:96px} body.kol #skad{scroll-margin-top:8px}
+.kmr{display:grid;grid-template-columns:3.4em minmax(0,1fr) 5.2em;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line)} .kmr>:first-child,.kmr>:last-child{text-align:center} .kmh{border-top:0;color:var(--mut);font-size:.78em;line-height:1.2}
+.kml{display:flex;gap:3px} .kml i,.kmu span{font-style:normal;font-variant-numeric:tabular-nums}
+.kml i{flex:0 1 26px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:7px;border:1.5px solid var(--line);font-size:.9em} .kml .on{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700} .kml .off{color:var(--mut);opacity:.55;text-decoration:line-through;border-style:dashed}
+.kmw{margin:8px 0 0} .kmz{text-align:center} .kms{font-size:1.4em;font-weight:700;color:var(--acc)} .kmu{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:8px} .kmu span{background:var(--acc2);border-radius:7px;padding:3px 8px;letter-spacing:.06em}
+.kmg{display:flex;justify-content:center;padding:4px 0} .kmc{flex:0 1 40px;min-width:0;display:grid;grid-template-rows:1.3em 34px 1.4em;justify-items:center;align-items:center} .kmc b{grid-row:1;font-size:.85em;color:var(--lv4)} .kmc i{grid-row:2;font-style:normal} .kmc small{grid-row:3;color:var(--mut);font-size:.72em}
+.kmc.g i{color:var(--lv3);font-size:24px;line-height:1} .kmc.p i{width:5px;height:34px;border-radius:3px;background:var(--acc)}
+.kmo{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px} .kmo span{border:1.5px solid var(--line);border-radius:8px;padding:2px 9px;color:var(--mut);font-size:.9em} .kmo .on{border-color:var(--acc);color:var(--ink)}
+#why p{margin:10px 0 0} .kmn{white-space:nowrap} .kme{margin:8px 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
 /* podobieństwo: pola i objętości */
 .pd .pdt,.pd .pdr,.pd .pdl,.pd .pdf{stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
 .pd .pdt{fill:color-mix(in srgb,var(--acc) 12%,var(--card))} .pd .pdl{fill:color-mix(in srgb,var(--acc) 26%,var(--card))} .pd .pdr{fill:color-mix(in srgb,var(--acc) 40%,var(--card))}
@@ -732,24 +742,65 @@ function tTryg(){const S={al:30};
  bindCtl(M,S,draw);document.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{setCtl('al',+x.dataset.a,S);draw()});draw()}
 
 // =================== SCHEMATY KOMBINATORYCZNE ===================
-function tKombi(){const S={n:4,k:2,ord:true,rep:false};const L='ABCDEFGH';
+// Przy każdym schemacie wyjaśnienie, skąd bierze się wzór (tekst #why), i rysunek jednej wybranej możliwości (#fig):
+// ciągi – wybór na kolejnych miejscach, kombinacje – wszystkie ustawienia zbioru, z powtórzeniami – gwiazdki i przegródki.
+const odm=(n,a,b,c)=>n===1?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c; // 1 pączek, 2 pączki, 5 pączków
+function tKombi(){const S={n:4,k:2,ord:true,rep:false,i:0};const L='ABCDEFGH';let list=[];
  M.innerHTML=`<div class="card"><h1>Schematy kombinatoryczne</h1><div class="mut">Wybieramy k elementów ze zbioru n-elementowego. O wzorze decydują dwa pytania: czy liczy się kolejność i czy elementy mogą się powtarzać.</div></div>
- <div class="lay"><div class="card">${ctl('n','n',1,8,1,S.n,'ca')}${ctl('k','k',0,8,1,S.k,'cp')}
+ <div class="lay kmb"><div class="card">${ctl('n','n',1,8,1,S.n,'ca')}${ctl('k','k',0,8,1,S.k,'cp')}
   <div class="note" style="margin-top:6px"><b>1. Czy kolejność ma znaczenie?</b><div class="chips"><button class="chip" data-o="1">tak (ciąg, ustawienie, kod)</button><button class="chip" data-o="0">nie (zbiór, grupa, wybór)</button></div>
   <b>2. Czy elementy mogą się powtarzać?</b><div class="chips"><button class="chip" data-r="1">tak (losowanie ze zwracaniem)</button><button class="chip" data-r="0">nie (bez zwracania)</button></div></div><div id="info"></div></div>
- <div class="card"><h2>Wszystkie możliwości</h2><div id="lst"></div></div></div>`;
- function gen(){const{n,k,ord,rep}=S,out=[],cur=[];const go=start=>{if(cur.length===k){out.push(cur.join(''));return}if(out.length>300)return;for(let i=ord?0:start;i<n;i++){if(!rep&&cur.includes(L[i]))continue;cur.push(L[i]);go(rep?i:i+1);cur.pop()}};go(0);return out}
- function draw(){const{n,k,ord,rep}=S;const kr=document.getElementById('k');kr.max=rep?8:n;if(!rep&&S.k>n){S.k=n;setCtl('k',n,S)}const K=S.k;
+ <div><div class="card" id="skad"><h2>Skąd ten wzór?</h2><div id="fig"></div><div class="kbt" id="kmn" role="group" aria-label="Przykłady"><button class="btn sec" data-s="-1">← Poprzedni</button><button class="btn sec" data-s="1">Następny →</button></div><div id="why"></div></div>
+ <div class="card"><h2>Wszystkie możliwości</h2><div id="lst"></div></div></div></div>`;
+ const $=id=>document.getElementById(id);
+ function gen(){const{n,k,ord,rep}=S,out=[],cur=[];const go=start=>{if(out.length>300)return;if(cur.length===k){out.push(cur.join(''));return}for(let i=ord?0:start;i<n;i++){if(!rep&&cur.includes(L[i]))continue;cur.push(L[i]);go(rep?i:i+1);cur.pop()}};go(0);return out.slice(0,300)}
+ // czynniki n · (n − 1) · …, najwyżej k
+ const down=(n,k)=>Array.from({length:k},(_,i)=>n-i).join('\\cdot ')||'1';
+ function ustaw(w){const out=[],go=(p,r)=>{if(out.length>=24)return;if(!r){out.push(p);return}[...r].forEach((c,i)=>go(p+c,r.slice(0,i)+r.slice(i+1)))};go('',w);return out}
+ function fig(){const{n,k,ord,rep}=S,w=list[S.i]||'';let h='';
+  if(!k)h='';
+  else if(ord){h=`<div class="kmr kmh"><span>miejsce</span><span>co może na nim stanąć</span><span>ile możliwości</span></div>`+[...w].map((c,i)=>`<div class="kmr"><b>${i+1}.</b><span class="kml">${[...L.slice(0,n)].map(x=>`<i class="${x===c?'on':!rep&&w.slice(0,i).includes(x)?'off':''}">${x}</i>`).join('')}</span><b class="ca">${rep?n:n-i}</b></div>`).join('')+`<p class="kmw">Powstaje ciąg <b>${w}</b>.</p>`}
+  else if(!rep){const u=ustaw(w),f=fact(k);h=`<div class="kmz"><div class="kms">{${[...w].join(', ')}}</div><div class="mut">${k===1?'jeden zbiór, jedno ustawienie':`jeden zbiór, liczba jego ustawień: ${f}`}</div><div class="kmu">${u.map(x=>`<span>${x}</span>`).join('')}${f>24?'<span>…</span>':''}</div></div>`}
+  else{let g='',nr=0;for(let j=0;j<n;j++){if(j)g+=`<span class="kmc p"><i></i><small>${++nr}</small></span>`;for(const c of w)if(c===L[j])g+=`<span class="kmc g"><b>${c}</b><i>★</i><small>${++nr}</small></span>`}
+   h=`<div class="kmg" role="img" aria-label="Gwiazdki i przegródki dla wyboru ${w}">${g}</div><div class="kmo">${[...L.slice(0,n)].map(x=>{const m=[...w].filter(c=>c===x).length;return `<span class="${m?'on':''}">${x}: <b>${m}</b></span>`}).join('')}</div>`}
+  $('fig').innerHTML=h;$('kmn').hidden=list.length<2||!k;
+  document.querySelectorAll('#lst .chip').forEach((b,i)=>{b.classList.toggle('on',i===S.i);b.setAttribute('aria-pressed',i===S.i)})}
+ function why(val){const{n,k,ord,rep}=S,m=t=>`\\(${t}\\)`,p=t=>`<p>${t.replace(/\\\(.*?\\\)[.,:]?/g,'<span class="kmn">$&</span>')}</p>`,eq=t=>`<div class="kme">\\(\\displaystyle ${t}\\)</div>`;
+  if(!k)return p('Dla k = 0 niczego nie wybieramy. Można to zrobić na jeden sposób, dlatego wynik jest równy 1.');
+  const el=`${n} ${odm(n,'elementu','elementów','elementów')}`;
+  if(ord&&rep)return p(`Ciąg układamy miejsce po miejscu. Elementy mogą się powtarzać, więc na każdym miejscu wybieramy spośród tych samych ${el}.`)
+   +(k>1?p(`Każdy wybór na pierwszym miejscu można połączyć z każdym wyborem na następnych. Dlatego liczby możliwości mnożymy (reguła mnożenia):`):'')
+   +eq(k>1?`${Array(k).fill(n).join('\\cdot ')}=${n}^{${k}}=${val}`:`${n}^1=${n}`)+(k>1?p(`Czynników ${m('n')} jest tyle, ile miejsc w ciągu, czyli ${m('k')}. Stąd wzór ${m('n^k')}.`):'');
+  if(ord){let h=p(`Na pierwszym miejscu może stanąć każdy z ${el}. Element, który już stoi w ciągu, nie może pojawić się ponownie, więc na każdym kolejnym miejscu mamy o jedną możliwość mniej.`)+p('Z reguły mnożenia otrzymujemy:')+eq(`${down(n,k)}${k>1?'='+val:''}`);
+   if(k===n)return h+p(`Ustawiamy wszystkie elementy, dlatego mnożymy kolejne liczby od ${m('n')} aż do 1. Taki iloczyn oznaczamy ${m('n!')}.`);
+   return h+p(`We wzorze są silnie, bo pozwalają krótko zapisać ten iloczyn. W ${m('n!')} mnożymy wszystkie liczby od ${m('n')} do 1, a potrzebujemy tylko ${k===1?'pierwszego czynnika':`${k} pierwszych czynników`}. Pozostałe tworzą ${m('(n-k)!')} i skracają się po podzieleniu:`)+eq(`\\frac{${n}!}{${n-k}!}=\\frac{${down(n,k)}\\cdot \\cancel{${down(n-k,n-k)}}}{\\cancel{${down(n-k,n-k)}}}=${val}`)}
+  if(!rep)return p(`Najpierw policzmy ciągi, czyli wariacje bez powtórzeń. Jest ich ${m(k>1?`${down(n,k)}=${fact(n)/fact(n-k)}`:n)}.`)
+   +p(k===1?'Ciąg jednoelementowy ma tylko jedno ustawienie, więc zbiorów jest tyle samo co ciągów.':`W zbiorze kolejność się nie liczy. Każdy zbiór ${k}-elementowy pojawił się wśród ciągów tyle razy, na ile sposobów można ustawić jego elementy, czyli ${m(`k!=${k}!=${fact(k)}`)} ${odm(fact(k),'raz','razy','razy')}. Liczbę ciągów trzeba więc podzielić przez ${m('k!')}:`)
+   +eq(`\\binom{${n}}{${k}}=\\frac{${down(n,k)}}{${k}!}=\\frac{${fact(n)/fact(n-k)}}{${fact(k)}}=${val}`)+p(`Liczba ciągów to ${m('\\frac{n!}{(n-k)!}')}, a po podzieleniu przez ${m('k!')} powstaje wzór ${m('\\binom{n}{k}=\\frac{n!}{k!\\,(n-k)!}')}.`);
+  const gw=`${k} ${odm(k,'gwiazdkę','gwiazdki','gwiazdek')}`;
+  return p(`To metoda gwiazdek i przegródek. Pączki układamy w rzędzie według rodzajów: najpierw A, potem B i tak dalej. Każdy pączek to gwiazdka, a między sąsiednimi rodzajami stoi przegródka.${n>1?` Przegródek potrzeba o jedną mniej niż rodzajów: ${m(`n-1=${n-1}`)}.`:' Przy jednym rodzaju przegródki nie są potrzebne.'}`)
+   +p('Gdy jakiegoś rodzaju nie kupujemy, w jego części nie ma żadnej gwiazdki. Każdy zakup daje dokładnie jeden taki rysunek, a z rysunku można odczytać zakup. Wystarczy zatem policzyć rysunki.')
+   +p(`Rysunek ma ${m(`n-1+k=${n-1+k}`)} ${odm(n-1+k,'pole','pola','pól')}. Wybieramy ${k===1?'pole':'pola'} na ${gw}${n===1?'':n===2?', a w pozostałym stanie przegródka':', a w pozostałych staną przegródki'}:`)
+   +eq(`\\binom{n+k-1}{k}=\\binom{${n+k-1}}{${k}}=${val}`)
+   +(k>1&&n>1?`<div class="note"><b>Dlaczego nie wystarczy podzielić ${m('n^k')} przez ${m('k!')}?</b> Zakupy nie mają jednakowej liczby ustawień. Przy dwóch pączkach zakup AB można zapisać na dwa sposoby (AB i BA), a zakup AA tylko na jeden.</div>`:'')}
+ function draw(){const{n,ord,rep}=S;const kr=$('k');kr.max=rep?8:n;if(!rep&&S.k>n){S.k=n;setCtl('k',n,S)}const K=S.k;
   document.querySelectorAll('[data-o]').forEach(b=>b.classList.toggle('on',+b.dataset.o===+ord));document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===+rep));
   let name,form,val,ex;
-  if(ord&&rep){name='Wariacje z powtórzeniami';form=`n<sup>k</sup> = ${n}${sup(K)}`;val=n**K;ex=`Ile jest ${K}-znakowych kodów z ${n} cyfr (cyfry mogą się powtarzać)?`}
-  else if(ord&&!rep){if(K===n){name='Permutacje';form=`n! = ${n}!`;val=fact(n);ex=`Na ile sposobów można ustawić ${n} osób w kolejce?`}else{name='Wariacje bez powtórzeń';val=fact(n)/fact(n-K);ex=`Na ile sposobów można przyznać złoto, srebro i brąz wśród ${n} zawodników? (tu k = ${K})`;form=`${frH('n!','(n − k)!')} = ${[...Array(K)].map((_,i)=>n-i).join(' · ')||'1'}`}}
-  else if(!ord&&!rep){name='Kombinacje';form=`${bnH('n','k')} = ${bnH(n,K)} = ${frH(n+'!',K+'! · '+(n-K)+'!')}`;val=C(n,K);ex=`Na ile sposobów można wybrać ${K}-osobową delegację z ${n} osób?`}
-  else{name='Kombinacje z powtórzeniami';form=`${bnH('n + k − 1','k')} = ${bnH(n+K-1,K)}`;val=C(n+K-1,K);ex=`Na ile sposobów można kupić ${K} pączków, mając do wyboru ${n} rodzajów?`}
-  const L_=gen();document.getElementById('info').innerHTML=`<div class="okm" style="font-size:1.1em"><b>${name}</b></div><div class="fx">${form} = <b class="ca">${val}</b></div><p class="mut" style="margin:0">Przykład: ${ex}</p>
-   ${!ord&&!rep?`<div class="note">Kombinacji jest k! = ${fact(K)} razy mniej niż wariacji bez powtórzeń, bo każdy zbiór ${K} elementów można ustawić na ${fact(K)} sposobów.</div>`:''}${!ord&&rep?'<div class="note warn">Kombinacje z powtórzeniami wykraczają poza podstawę programową – na maturze takie zadania rozwiązuje się zwykle wypisując przypadki.</div>':''}`;
-  document.getElementById('lst').innerHTML=`<div class="mut" style="margin-bottom:6px">Zbiór: {${L.slice(0,n).split('').join(', ')}}, k = ${K}${val>300?' – pokazuję pierwsze 300':''}</div><div class="chips">${L_.slice(0,300).map(x=>`<span class="chip" style="font-family:monospace;cursor:default">${x||'∅'}</span>`).join('')}</div>`}
- bindCtl(M,S,draw);document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{S.ord=b.dataset.o==='1';draw()});document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.rep=b.dataset.r==='1';draw()});draw()}
+  if(ord&&rep){name='Wariacje z powtórzeniami';form=`n<sup>k</sup> = ${n}${sup(K)}`;val=n**K;ex=`Ile kodów ${K}-cyfrowych można ułożyć, mając do dyspozycji ${n} ${odm(n,'cyfrę','cyfry','cyfr')}, jeśli cyfry mogą się powtarzać?`}
+  else if(ord&&!rep){if(K===n){name='Permutacje';form=`n! = ${n}!`;val=fact(n);ex=`Na ile sposobów można ustawić w kolejce ${n} ${odm(n,'osobę','osoby','osób')}?`}
+   else{name='Wariacje bez powtórzeń';val=fact(n)/fact(n-K);form=`${frH('n!','(n − k)!')} = ${frH(n+'!',(n-K)+'!')}`;
+    ex=K===1?`Na ile sposobów można wybrać zwycięzcę spośród ${n} zawodników?`:K<4?`Na ile sposobów można rozdzielić ${K===2?'złoty i srebrny medal':'złoty, srebrny i brązowy medal'} wśród ${n} zawodników?`:`Na ile sposobów można obsadzić ${K} ${odm(K,'','pierwsze miejsca','pierwszych miejsc')} w wyścigu ${n} zawodników?`}}
+  else if(!ord&&!rep){name='Kombinacje';form=`${bnH('n','k')} = ${bnH(n,K)} = ${frH(n+'!',K+'! · '+(n-K)+'!')}`;val=C(n,K);ex=`Na ile sposobów można wybrać ${K}-osobową delegację z ${n} ${n===1?'osoby':'osób'}?`}
+  else{name='Kombinacje z powtórzeniami';form=`${bnH('n + k − 1','k')} = ${bnH(n+K-1,K)}`;val=C(n+K-1,K);ex=`Na ile sposobów można kupić ${K} ${odm(K,'pączek','pączki','pączków')}, mając do wyboru ${n} ${odm(n,'rodzaj','rodzaje','rodzajów')}?`}
+  list=gen();S.i=Math.min(ord&&rep?0:!ord&&rep?2:1,list.length-1);
+  $('info').innerHTML=`<div class="okm" style="font-size:1.1em"><b>${name}</b></div><div class="fx">${form} = <b class="ca">${val}</b></div>${K?`<p class="mut" style="margin:0">Przykład: ${ex}</p>`:''}
+   ${!ord&&rep?'<div class="note warn">Kombinacje z powtórzeniami wykraczają poza podstawę programową. Na maturze w takich zadaniach zwykle wystarcza wypisanie przypadków.</div>':''}`;
+  $('why').innerHTML=why(val);
+  $('lst').innerHTML=`<div class="mut" style="margin-bottom:6px">Zbiór: \\(\\{${L.slice(0,n).split('').join(',\\ ')}\\}\\), \\(k=${K}\\)${val>300?' – pokazuję pierwsze 300':''}${list.length>1?'. Dotknij możliwości, aby zobaczyć ją na rysunku.':''}</div><div class="chips">${list.map((x,i)=>`<button class="chip" data-i="${i}" style="font-family:monospace">${x||'∅'}</button>`).join('')}</div>`;fig()}
+ bindCtl(M,S,draw);document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{S.ord=b.dataset.o==='1';draw()});document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.rep=b.dataset.r==='1';draw()});
+ document.querySelectorAll('#kmn [data-s]').forEach(b=>b.onclick=()=>{S.i=(S.i+ +b.dataset.s+list.length)%list.length;fig()});
+ $('lst').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||!S.k)return;S.i=+b.dataset.i;fig();const r=$('skad').getBoundingClientRect();if(r.top<0||$('fig').getBoundingClientRect().bottom>innerHeight)$('skad').scrollIntoView({block:'start',behavior:document.body.classList.contains('calm')?'auto':'smooth'})};
+ draw()}
 
 // =================== SCHEMAT BERNOULLIEGO ===================
 function tBernoulli(){const S={n:10,p:0.5,k:3,mode:'eq'};
