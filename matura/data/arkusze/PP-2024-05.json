@@ -17,7 +17,7 @@
    "wym_szczegolowe": [
     "I.7"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.83,
    "arkusz": "PP-2024-05",
    "nr": "1",
    "typ": "wybor",
@@ -41,7 +41,6 @@
     "Szukamy liczb odległych od $1$ co najmniej o $3$: $x\\le1-3$ lub $x\\ge1+3$."
    ],
    "rozwiazanie": "$|x-1|\\ge3$, gdy $x-1\\le-3$ lub $x-1\\ge3$, czyli $x\\in(-\\infty,-2]\\cup[4,+\\infty)$. Końce należą do zbioru, bo nierówność jest nieostra.",
-   "latwosc_est": 0.72,
    "opowiesc": "Mamy wskazać rysunek, na którym zaznaczono zbiór rozwiązań nierówności $|x-1|\\ge3$. Skorzystamy z tego, że $|x-1|$ to odległość liczby $x$ od liczby $1$ na osi liczbowej. Znajdziemy najpierw liczby odległe od $1$ dokładnie o $3$, a potem zdecydujemy, które części osi wybrać.\n\n---\n\nOd liczby $1$ odmierzamy $3$ jednostki w lewo i $3$ w prawo. Dochodzimy do liczb\n$$1-3=-2\\quad\\text{oraz}\\quad1+3=4.$$\n\n---\n\nNierówność mówi, że odległość ma być równa co najmniej $3$. Spełniają ją więc liczby leżące dalej od $1$ niż $-2$ i $4$, czyli na lewo od $-2$ i na prawo od $4$. Same liczby $-2$ i $4$ też należą do zbioru, bo ich odległość od $1$ jest równa dokładnie $3$. Zbiorem rozwiązań jest\n$$(-\\infty,-2]\\cup[4,+\\infty).$$\n\nPoprawna jest odpowiedź B. Dla pewności można sprawdzić jedną liczbę: dla $x=1$ odległość jest równa $0$, więc środek osi nie może być zaznaczony. To od razu wyklucza rysunki A i C."
   },
   {
@@ -54,7 +53,7 @@
    "wym_szczegolowe": [
     "I.4"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.76,
    "arkusz": "PP-2024-05",
    "nr": "2",
    "typ": "wybor",
@@ -77,7 +76,6 @@
     "$2^{-4\\cdot8}\\cdot2^{3\\cdot16}$."
    ],
    "rozwiazanie": "$\\left(2^{-4}\\right)^8\\cdot\\left(2^3\\right)^{16}=2^{-32}\\cdot2^{48}=2^{16}$.",
-   "latwosc_est": 0.65,
    "opowiesc": "Mamy zapisać liczbę $\\left(\\frac1{16}\\right)^8\\cdot8^{16}$ jako potęgę dwójki. Zamienimy oba czynniki na potęgi o podstawie $2$, a potem połączymy je w jedną potęgę.\n\n---\n\nPonieważ $16=2^4$, mamy $\\frac1{16}=2^{-4}$. Ponadto $8=2^3$. Podnosząc potęgę do potęgi, mnożymy wykładniki:\n$$\\begin{aligned}\\left(2^{-4}\\right)^8&=2^{-32},\\\\\\left(2^3\\right)^{16}&=2^{48}.\\end{aligned}$$\n\n---\n\nPrzy mnożeniu potęg o tej samej podstawie wykładniki dodajemy:\n$$2^{-32}\\cdot2^{48}=2^{-32+48}=2^{16}.$$\n\nPoprawna jest odpowiedź B. Wspólna podstawa pozwoliła zamienić rachunek na olbrzymich liczbach w proste działanie na wykładnikach."
   },
   {
@@ -90,7 +88,7 @@
    "wym_szczegolowe": [
     "I.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.56,
    "arkusz": "PP-2024-05",
    "nr": "3",
    "typ": "otwarte",
@@ -114,7 +112,6 @@
     "Otrzymasz $3n^2+6n+5$; zapisz $5=3+2$ i wyłącz $3$ przed nawias."
    ],
    "rozwiazanie": "$n^2+(n+1)^2+(n+2)^2=n^2+n^2+2n+1+n^2+4n+4=3n^2+6n+5=3(n^2+2n+1)+2$. Liczba $n^2+2n+1$ jest naturalna, więc $3(n^2+2n+1)$ dzieli się przez $3$, a cała suma daje przy dzieleniu przez $3$ resztę $2$.",
-   "latwosc_est": 0.41,
    "opowiesc": "Mamy wykazać, że suma kwadratów trzech kolejnych liczb naturalnych daje przy dzieleniu przez $3$ resztę $2$. Liczba daje resztę $2$, gdy można ją zapisać w postaci $3k+2$, gdzie $k$ jest liczbą całkowitą. Do takiej postaci doprowadzimy podane wyrażenie.\n\n---\n\nRozwijamy kwadraty i dodajemy wyrazy podobne:\n$$\\begin{aligned}&n^2+(n+1)^2+(n+2)^2\\\\&=n^2+n^2+2n+1\\\\&\\quad+n^2+4n+4\\\\&=3n^2+6n+5.\\end{aligned}$$\n\n---\n\nSkładniki $3n^2$ i $6n$ dzielą się przez $3$. Liczbę $5$ zapisujemy jako $3+2$, aby oddzielić resztę:\n$$\\begin{aligned}3n^2+6n+5&=3n^2+6n+3+2\\\\&=3\\left(n^2+2n+1\\right)+2.\\end{aligned}$$\n\nLiczba $n^2+2n+1$ jest naturalna, bo $n$ jest liczbą naturalną. Zatem $3(n^2+2n+1)$ jest wielokrotnością liczby $3$, a cała suma daje przy dzieleniu przez $3$ resztę $2$, co należało wykazać.\n\nTo samo można zobaczyć bez rachunków. Wśród trzech kolejnych liczb dokładnie jedna dzieli się przez $3$ i jej kwadrat daje resztę $0$. Kwadraty dwóch pozostałych dają resztę $1$, a $0+1+1=2$."
   },
   {
@@ -127,7 +124,7 @@
    "wym_szczegolowe": [
     "I.9"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.74,
    "arkusz": "PP-2024-05",
    "nr": "4",
    "typ": "wybor",
@@ -150,7 +147,6 @@
     "$(\\sqrt3)^2=3$, a $3^2=9$."
    ],
    "rozwiazanie": "$(\\sqrt3)^4=\\left((\\sqrt3)^2\\right)^2=3^2=9$, więc $\\log_{\\sqrt3}9=4$.",
-   "latwosc_est": 0.78,
    "opowiesc": "Mamy obliczyć $\\log_{\\sqrt3}9$. Logarytm jest wykładnikiem, więc pytamy, do jakiej potęgi trzeba podnieść $\\sqrt3$, aby otrzymać $9$.\n\n---\n\nPodnosimy $\\sqrt3$ do kolejnych potęg. Najwygodniej zacząć od kwadratu, bo wtedy znika pierwiastek:\n$$\\left(\\sqrt3\\right)^2=3.$$\nLiczba $9$ to z kolei $3^2$, zatem\n$$\\left(\\sqrt3\\right)^4=\\left(\\left(\\sqrt3\\right)^2\\right)^2=3^2=9.$$\n\n---\n\nSzukanym wykładnikiem jest $4$, więc $\\log_{\\sqrt3}9=4$. Poprawna jest odpowiedź C. Dla porównania $\\log_39=2$. Podstawa $\\sqrt3$ to trójka z wykładnikiem $\\frac12$, dlatego potrzebny wykładnik jest dwa razy większy."
   },
   {
@@ -163,7 +159,7 @@
    "wym_szczegolowe": [
     "II.1"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.79,
    "arkusz": "PP-2024-05",
    "nr": "5",
    "typ": "wybor",
@@ -186,7 +182,6 @@
     "$(2a+b-2a+b)(2a+b+2a-b)$."
    ],
    "rozwiazanie": "$(2a+b)^2-(2a-b)^2=(4a^2+4ab+b^2)-(4a^2-4ab+b^2)=8ab$.",
-   "latwosc_est": 0.75,
    "opowiesc": "Mamy uprościć wyrażenie $(2a+b)^2-(2a-b)^2$. Rozwiniemy oba kwadraty ze wzorów skróconego mnożenia i zobaczymy, które wyrazy się zredukują.\n\n---\n\nKwadrat sumy i kwadrat różnicy to\n$$\\begin{aligned}(2a+b)^2&=4a^2+4ab+b^2,\\\\(2a-b)^2&=4a^2-4ab+b^2.\\end{aligned}$$\n\n---\n\nOdejmujemy drugi wynik od pierwszego. Minus przed nawiasem zmienia znak każdego wyrazu:\n$$\\begin{aligned}&4a^2+4ab+b^2\\\\&-4a^2+4ab-b^2=8ab.\\end{aligned}$$\n\nPoprawna jest odpowiedź B. Kwadraty $4a^2$ i $b^2$ znikają, a podwojone iloczyny się dodają. Tak samo jest zawsze: $(x+y)^2-(x-y)^2=4xy$."
   },
   {
@@ -199,7 +194,7 @@
    "wym_szczegolowe": [
     "III.3"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.63,
    "arkusz": "PP-2024-05",
    "nr": "6",
    "typ": "wybor",
@@ -222,7 +217,6 @@
     "$6-9x<4-6x$, czyli $-3x<-2$."
    ],
    "rozwiazanie": "$6-9x<4-6x$, $-3x<-2$, $x>\\tfrac23$. Zbiór rozwiązań: $\\left(\\tfrac23,+\\infty\\right)$.",
-   "latwosc_est": 0.74,
    "opowiesc": "Mamy rozwiązać nierówność liniową $1-\\frac32x<\\frac23-x$. Pozbędziemy się ułamków, przeniesiemy niewiadome na jedną stronę, a na końcu podzielimy przez współczynnik przy $x$, pilnując zwrotu nierówności.\n\n---\n\nWspólnym mianownikiem ułamków jest $6$. Mnożymy obie strony przez $6$; to liczba dodatnia, więc zwrot się nie zmienia:\n$$6-9x<4-6x.$$\n\n---\n\nPrzenosimy wyrazy z $x$ na lewą stronę, a liczby na prawą:\n$$\\begin{aligned}-9x+6x&<4-6\\\\-3x&<-2.\\end{aligned}$$\nTeraz dzielimy przez $-3$. To liczba ujemna, dlatego zwrot nierówności zmienia się na przeciwny:\n$$x>\\tfrac23.$$\n\n---\n\nZbiorem rozwiązań jest przedział $\\left(\\frac23,+\\infty\\right)$, czyli poprawna jest odpowiedź D. Szybkie sprawdzenie dla $x=2$: po lewej stronie mamy $1-3=-2$, po prawej $\\frac23-2=-\\frac43$, i rzeczywiście $-2<-\\frac43$."
   },
   {
@@ -235,7 +229,7 @@
    "wym_szczegolowe": [
     "III.1"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.82,
    "arkusz": "PP-2024-05",
    "nr": "7",
    "typ": "wybor",
@@ -258,7 +252,6 @@
     "$x+1=0$ daje $x=-1$; sprawdź mianownik dla tej liczby."
    ],
    "rozwiazanie": "Dziedzina: $x\\ne-2$ i $x\\ne3$. Licznik: $x+1=0$, więc $x=-1$. Mianownik dla $x=-1$ jest równy $1\\cdot(-4)=-4\\ne0$, więc $-1$ jest jedynym rozwiązaniem.",
-   "latwosc_est": 0.8,
    "opowiesc": "Mamy ustalić, ile rozwiązań ma równanie $\\frac{x+1}{(x+2)(x-3)}=0$. Ułamek jest równy zero wtedy, gdy jego licznik jest zerem, a mianownik nie. Sprawdzimy oba te warunki.\n\n---\n\nZaczynamy od dziedziny. Mianownik nie może być zerem, więc $x\\ne-2$ i $x\\ne3$.\n\nLicznik zeruje się, gdy\n$$x+1=0,\\quad\\text{czyli}\\quad x=-1.$$\n\n---\n\nLiczba $-1$ należy do dziedziny: mianownik jest dla niej równy $(-1+2)(-1-3)=-4$. Równanie ma więc dokładnie jedno rozwiązanie, liczbę $-1$, i poprawna jest odpowiedź B.\n\nLiczby $-2$ i $3$ kuszą, bo widać je we wzorze. Dla nich jednak wyrażenie po lewej stronie nie ma sensu, dlatego nie mogą być rozwiązaniami."
   },
   {
@@ -272,7 +265,7 @@
     "II.2",
     "III.5"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.84,
    "arkusz": "PP-2024-05",
    "nr": "8",
    "typ": "pf",
@@ -293,7 +286,6 @@
     "Oblicz $W(-1)=3\\cdot(-1)+6\\cdot1+9\\cdot(-1)$."
    ],
    "rozwiazanie": "$3x\\cdot(x^2+2x+3)=3x^3+6x^2+9x=W(x)$ (P). $W(-1)=-3+6-9=-6\\ne0$ (F).",
-   "latwosc_est": 0.7,
    "opowiesc": "Mamy ocenić dwa stwierdzenia o wielomianie $W(x)=3x^3+6x^2+9x$. W pierwszym pomnożymy podane wielomiany i porównamy wynik z $W$, w drugim obliczymy wartość $W(-1)$.\n\n---\n\nMnożymy $3x$ przez każdy składnik wielomianu $G(x)=x^2+2x+3$:\n$$3x\\left(x^2+2x+3\\right)=3x^3+6x^2+9x.$$\nOtrzymaliśmy dokładnie $W(x)$, więc pierwsze stwierdzenie jest prawdziwe.\n\n---\n\nLiczba $-1$ jest rozwiązaniem równania $W(x)=0$, gdy $W(-1)=0$. Podstawiamy, pamiętając, że $(-1)^3=-1$, a $(-1)^2=1$:\n$$W(-1)=-3+6-9=-6.$$\nWynik jest różny od zera, więc drugie stwierdzenie jest fałszywe.\n\nPoprawna odpowiedź to PF. Z pierwszej części wynika, że jedynym rozwiązaniem równania $W(x)=0$ jest $0$, bo trójmian $x^2+2x+3$ ma ujemny wyróżnik i nigdy nie jest zerem."
   },
   {
@@ -306,7 +298,7 @@
    "wym_szczegolowe": [
     "III.5"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.79,
    "arkusz": "PP-2024-05",
    "nr": "9",
    "typ": "otwarte",
@@ -334,7 +326,6 @@
     "$x^2(x-2)-3(x-2)=(x-2)(x^2-3)$."
    ],
    "rozwiazanie": "$x^2(x-2)-3(x-2)=0$, $(x-2)(x^2-3)=0$. Stąd $x-2=0$ lub $x^2=3$, czyli $x=2$, $x=\\sqrt3$ lub $x=-\\sqrt3$.",
-   "latwosc_est": 0.51,
    "opowiesc": "Mamy rozwiązać równanie trzeciego stopnia $x^3-2x^2-3x+6=0$. Zapiszemy lewą stronę jako iloczyn, bo iloczyn jest zerem tylko wtedy, gdy zerem jest któryś z czynników. Cztery wyrazy pogrupujemy parami.\n\n---\n\nZ dwóch pierwszych wyrazów wyłączamy $x^2$, a z dwóch ostatnich $-3$:\n$$x^2(x-2)-3(x-2)=0.$$\nW obu składnikach pojawił się ten sam nawias $x-2$. Wyłączamy go przed całość:\n$$(x-2)\\left(x^2-3\\right)=0.$$\n\n---\n\nIloczyn jest równy zero, gdy\n$$x-2=0\\quad\\text{lub}\\quad x^2-3=0.$$\nPierwsze równanie daje $x=2$. Drugie oznacza, że $x^2=3$, a taki kwadrat mają dwie liczby: $x=\\sqrt3$ i $x=-\\sqrt3$.\n\n---\n\nRównanie ma trzy rozwiązania: $-\\sqrt3$, $\\sqrt3$ oraz $2$.\n\nWarto uważać na jedną pokusę. Z postaci $x^2(x-2)=3(x-2)$ łatwo „skrócić” nawias $x-2$, ale dzielić wolno tylko przez liczbę różną od zera. Kto dzieli bez zastanowienia, gubi rozwiązanie $x=2$."
   },
   {
@@ -347,7 +338,7 @@
    "wym_szczegolowe": [
     "IV.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.57,
    "arkusz": "PP-2024-05",
    "nr": "10",
    "typ": "wybor",
@@ -371,7 +362,6 @@
     "Liczba drzew w drugim sadzie to $60\\%$ liczby drzew w pierwszym."
    ],
    "rozwiazanie": "Pozostało $0{,}95x$ drzew w pierwszym i $0{,}9y$ w drugim sadzie. Warunek: $0{,}9y=0{,}6\\cdot0{,}95x$; razem posadzono $x+y=1960$.",
-   "latwosc_est": 0.58,
    "opowiesc": "Mamy wybrać układ równań, który opisuje liczbę drzew w dwóch sadach. Zadanie zawiera dwie informacje i każda da jedno równanie. Pierwsza dotyczy drzew posadzonych, druga tych, które pozostały po roku.\n\n---\n\nPosadzono łącznie $1960$ drzew, więc\n$$x+y=1960.$$\n\n---\n\nW pierwszym sadzie uschło $5\\%$ drzew, pozostało więc $95\\%$, czyli $0{,}95x$. W drugim uschło $10\\%$, pozostało $0{,}9y$. Liczba drzew, które zostały w drugim sadzie, stanowi $60\\%$ liczby drzew, które zostały w pierwszym. Przez $0{,}6$ mnożymy zatem liczbę drzew z pierwszego sadu:\n$$0{,}6\\cdot0{,}95x=0{,}9y.$$\n\nPoprawna jest odpowiedź A. O kolejność łatwo się potknąć, dlatego dobrze zapytać: gdzie drzew jest mniej? W drugim sadzie. Dopiero większa liczba pomnożona przez $0{,}6$ daje mniejszą. Rozwiązanie układu to $x=1200$ i $y=760$: pozostało $1140$ i $684$ drzew, a $684$ to rzeczywiście $60\\%$ liczby $1140$."
   },
   {
@@ -385,7 +375,7 @@
     "IV.1",
     "IX.1"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.71,
    "arkusz": "PP-2024-05",
    "nr": "11",
    "typ": "wybor",
@@ -409,7 +399,6 @@
     "Obie proste na rysunku opadają, gdy idziemy w prawo, więc współczynnik kierunkowy jest ujemny."
    ],
    "rozwiazanie": "Proste są równoległe, więc mają równe współczynniki kierunkowe: zostają układy A i C. Obie proste są wykresami funkcji malejących, więc współczynnik jest ujemny – układ A. Wyrazy wolne $3$ i $-1$ zgadzają się z punktami przecięcia z osią $Oy$: $(0,3)$ i $(0,-1)$.",
-   "latwosc_est": 0.64,
    "opowiesc": "Mamy dopasować układ równań do rysunku z dwiema prostymi równoległymi. W równaniu $y=ax+b$ współczynnik $a$ decyduje o nachyleniu prostej, a wyraz wolny $b$ o punkcie przecięcia z osią $Oy$. Te dwie informacje odczytamy po kolei.\n\n---\n\nProste równoległe mają równe współczynniki kierunkowe. Ten warunek spełniają tylko układy A (oba współczynniki równe $-\\frac32$) i C (oba równe $\\frac32$).\n\n---\n\nNa rysunku obie proste opadają, gdy przesuwamy się w prawo. Są to więc wykresy funkcji malejących, a współczynnik kierunkowy jest ujemny. Zostaje układ A.\n\nZgadzają się także wyrazy wolne: jedna prosta przecina oś $Oy$ w punkcie $(0,3)$, a druga w punkcie $(0,-1)$. Poprawna jest odpowiedź A. Proste nie mają punktów wspólnych, więc układ, który opisują, jest sprzeczny."
   },
   {
@@ -422,7 +411,7 @@
    "wym_szczegolowe": [
     "V.5"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.57,
    "arkusz": "PP-2024-05",
    "nr": "12",
    "typ": "wybor",
@@ -445,7 +434,6 @@
     "$-2k+3<0$; pamiętaj o zmianie zwrotu przy dzieleniu przez $-2$."
    ],
    "rozwiazanie": "$-2k+3<0\\Rightarrow-2k<-3\\Rightarrow k>\\tfrac32$, czyli $k\\in\\left(\\tfrac32,+\\infty\\right)$.",
-   "latwosc_est": 0.73,
    "opowiesc": "Mamy znaleźć wszystkie liczby $k$, dla których funkcja $f(x)=(-2k+3)x+k-1$ jest malejąca. O tym, czy funkcja liniowa rośnie, czy maleje, decyduje tylko współczynnik przy $x$. Wyraz wolny $k-1$ przesuwa wykres w górę lub w dół i nie ma tu znaczenia.\n\n---\n\nFunkcja liniowa jest malejąca, gdy jej współczynnik kierunkowy jest ujemny:\n$$-2k+3<0.$$\n\n---\n\nOdejmujemy $3$, a potem dzielimy przez $-2$. Dzielenie przez liczbę ujemną zmienia zwrot nierówności:\n$$\\begin{aligned}-2k&<-3\\\\k&>\\tfrac32.\\end{aligned}$$\n\nFunkcja $f$ jest malejąca dla $k\\in\\left(\\frac32,+\\infty\\right)$, więc poprawna jest odpowiedź D. Dla sprawdzenia: przy $k=2$ współczynnik jest równy $-4+3=-1$, czyli ujemny."
   },
   {
@@ -458,7 +446,7 @@
    "wym_szczegolowe": [
     "V.6"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.65,
    "arkusz": "PP-2024-05",
    "nr": "13",
    "typ": "wybor",
@@ -481,7 +469,6 @@
     "$f(-2)=0$, więc także $g(-2)=-2a+7=0$."
    ],
    "rozwiazanie": "$3x+6=0\\Rightarrow x=-2$. $g(-2)=-2a+7=0\\Rightarrow a=\\tfrac72$.",
-   "latwosc_est": 0.74,
    "opowiesc": "Mamy obliczyć współczynnik $a$ funkcji $g(x)=ax+7$, wiedząc, że ma ona to samo miejsce zerowe co funkcja $f(x)=3x+6$. Funkcję $f$ znamy w całości, więc zaczniemy od jej miejsca zerowego.\n\n---\n\nRozwiązujemy równanie $f(x)=0$:\n$$3x+6=0,\\quad\\text{czyli}\\quad x=-2.$$\n\n---\n\nLiczba $-2$ jest też miejscem zerowym funkcji $g$, więc $g(-2)=0$. Podstawiamy i wyznaczamy $a$:\n$$\\begin{aligned}-2a+7&=0\\\\2a&=7\\\\a&=\\tfrac72.\\end{aligned}$$\n\nPoprawna jest odpowiedź D. Oba wykresy przechodzą przez ten sam punkt $(-2,0)$ osi $Ox$, choć oś $Oy$ przecinają na różnych wysokościach: $6$ i $7$."
   },
   {
@@ -494,7 +481,7 @@
    "wym_szczegolowe": [
     "V.4"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.53,
    "arkusz": "PP-2024-05",
    "nr": "14.1",
    "typ": "krotka",
@@ -523,7 +510,6 @@
     "Miejsca zerowe to $-2$ i $4$."
    ],
    "rozwiazanie": "Miejsca zerowe funkcji $f$ to $-2$ i $4$, a między nimi wykres leży nad osią $Ox$. Nierówność jest nieostra, więc $f(x)\\ge0$ dla $x\\in[-2,4]$.",
-   "latwosc_est": 0.73,
    "opowiesc": "Mamy odczytać z wykresu zbiór rozwiązań nierówności $f(x)\\ge0$. Szukamy więc tych argumentów $x$, dla których wykres leży nad osią $Ox$ lub ma z nią punkt wspólny.\n\n---\n\nParabola przecina oś $Ox$ w punktach $(-2,0)$ i $(4,0)$. Między nimi wznosi się nad osią, a na zewnątrz schodzi poniżej niej.\n\n---\n\nNierówność jest nieostra, więc argumenty $-2$ i $4$, dla których wartość jest równa zero, też ją spełniają. Dlatego przedział jest domknięty z obu stron: zbiorem rozwiązań jest $[-2,4]$.\n\nOdpowiedź odczytujemy z osi $Ox$, bo pytanie dotyczy argumentów. Na osi $Oy$ zobaczylibyśmy wartości funkcji."
   },
   {
@@ -536,7 +522,7 @@
    "wym_szczegolowe": [
     "V.9"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.79,
    "arkusz": "PP-2024-05",
    "nr": "14.2",
    "typ": "wybor",
@@ -561,7 +547,6 @@
     "Wierzchołek to $(1,9)$, a ramiona są skierowane w dół."
    ],
    "rozwiazanie": "Wierzchołek $(1,9)$, więc $f(x)=a(x-1)^2+9$. Z $f(4)=0$ mamy $9a+9=0$, $a=-1$, zatem $f(x)=-(x-1)^2+9$.",
-   "latwosc_est": 0.7,
    "opowiesc": "Mamy rozpoznać wzór funkcji kwadratowej na podstawie jej wykresu. Wszystkie odpowiedzi są zapisane w postaci kanonicznej $f(x)=a(x-p)^2+q$, z której od razu widać wierzchołek $(p,q)$. Odczytamy go z rysunku.\n\n---\n\nWierzchołkiem paraboli jest punkt $(1,9)$, więc $p=1$ i $q=9$. Wzór ma postać\n$$f(x)=a(x-1)^2+9.$$\n\n---\n\nWspółczynnik $a$ wyznaczymy z dowolnego innego punktu, na przykład $(4,0)$:\n$$\\begin{aligned}a\\cdot(4-1)^2+9&=0\\\\9a&=-9\\\\a&=-1.\\end{aligned}$$\n\nZatem $f(x)=-(x-1)^2+9$ i poprawna jest odpowiedź B. Znak w nawiasie bywa mylący: dla wierzchołka o pierwszej współrzędnej $1$ w nawiasie stoi $x-1$, bo to wyrażenie zeruje się właśnie dla $x=1$."
   },
   {
@@ -575,7 +560,7 @@
     "V.3",
     "V.11"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.62,
    "arkusz": "PP-2024-05",
    "nr": "14.3",
    "typ": "wybor",
@@ -600,7 +585,6 @@
     "Liczba $-4$ jest odległa od $1$ o $5$. Która liczba po drugiej stronie też?"
    ],
    "rozwiazanie": "Osią symetrii paraboli jest prosta $x=1$. Liczby $-4$ i $6$ są od $1$ równo odległe (o $5$), więc $f(-4)=f(6)$. Obie wartości są równe $-16$.",
-   "latwosc_est": 0.73,
    "opowiesc": "Mamy wskazać argument, dla którego funkcja $f$ przyjmuje tę samą wartość co dla $-4$. Nie musimy obliczać wartości. Wystarczy symetria paraboli.\n\n---\n\nOsią symetrii paraboli jest prosta pionowa przechodząca przez wierzchołek $(1,9)$, czyli prosta $x=1$. Funkcja przyjmuje równe wartości dla argumentów, które leżą po dwóch stronach tej prostej w tej samej odległości.\n\n---\n\nLiczba $-4$ jest odległa od $1$ o $5$. Po drugiej stronie w tej samej odległości leży liczba\n$$1+5=6.$$\n\nZatem $f(-4)=f(6)$ i poprawna jest odpowiedź A. Rachunek to potwierdza: $-(-4-1)^2+9=-16$ oraz $-(6-1)^2+9=-16$."
   },
   {
@@ -613,7 +597,7 @@
    "wym_szczegolowe": [
     "V.12"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.55,
    "arkusz": "PP-2024-05",
    "nr": "14.4",
    "typ": "uzupelnij",
@@ -667,7 +651,6 @@
     "Dla $h(x)=f(-x)$ wykres odbija się względem osi $Oy$, więc wierzchołek $(1,9)$ przechodzi na $(-1,9)$."
    ],
    "rozwiazanie": "$g(x)=f(x+3)$: przesunięcie o $3$ w lewo, wierzchołek $(-2,9)$ – rysunek A. $h(x)=f(-x)$: odbicie względem osi $Oy$, wierzchołek $(-1,9)$ – rysunek E.",
-   "latwosc_est": 0.64,
    "opowiesc": "Mamy dopasować wykresy do funkcji $g(x)=f(x+3)$ i $h(x)=f(-x)$. Zamiast śledzić całą parabolę, będziemy patrzeć na jej wierzchołek $(1,9)$. Oba przekształcenia zachowują kształt paraboli, więc położenie wierzchołka wystarczy, żeby rozpoznać rysunek.\n\n---\n\nWykres funkcji $y=f(x+3)$ powstaje z wykresu funkcji $f$ przez przesunięcie o $3$ jednostki w lewo. Kierunek może dziwić, bo do argumentu dodajemy $3$. Wyjaśnia to pytanie, dla jakiego $x$ funkcja $g$ osiąga wartość największą: musi być $x+3=1$, czyli $x=-2$. Wierzchołek znajduje się więc w punkcie $(-2,9)$, tak jak na rysunku A.\n\n---\n\nWykres funkcji $y=f(-x)$ jest odbiciem wykresu $f$ względem osi $Oy$. Pierwsza współrzędna wierzchołka zmienia znak, a druga pozostaje bez zmian: otrzymujemy punkt $(-1,9)$. Taki wierzchołek ma parabola na rysunku E.\n\n---\n\nWykres funkcji $g$ przedstawiono na rysunku A, a wykres funkcji $h$ na rysunku E. Na rysunkach D i F parabola ma ramiona skierowane w górę. Tak byłoby, gdyby minus stał przed całą funkcją, jak we wzorze $-f(x)$."
   },
   {
@@ -680,7 +663,7 @@
    "wym_szczegolowe": [
     "VI.1"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.77,
    "arkusz": "PP-2024-05",
    "nr": "15",
    "typ": "pf",
@@ -701,7 +684,6 @@
     "$(-1)^n$ jest równe $-1$ dla $n$ nieparzystych i $1$ dla parzystych."
    ],
    "rozwiazanie": "$a_1=(-1)(1-5)=4$, $a_3=(-1)(3-5)=2$, więc $a_1=2a_3$ (P). $a_2=1\\cdot(2-5)=-3<0$ (F).",
-   "latwosc_est": 0.72,
    "opowiesc": "Mamy ocenić dwa stwierdzenia o ciągu $a_n=(-1)^n\\cdot(n-5)$. Obliczymy kilka początkowych wyrazów. Pomoże nam obserwacja, że $(-1)^n$ jest równe $-1$ dla nieparzystych $n$ i $1$ dla parzystych.\n\n---\n\nPierwszy i trzeci wyraz mają numery nieparzyste:\n$$\\begin{aligned}a_1&=-1\\cdot(1-5)=4,\\\\a_3&=-1\\cdot(3-5)=2.\\end{aligned}$$\nPonieważ $4=2\\cdot2$, pierwszy wyraz jest dwa razy większy od trzeciego i pierwsze stwierdzenie jest prawdziwe.\n\n---\n\nAby obalić drugie stwierdzenie, wystarczy jeden wyraz, który nie jest dodatni. Sprawdzamy drugi:\n$$a_2=1\\cdot(2-5)=-3.$$\nTo liczba ujemna, więc drugie stwierdzenie jest fałszywe.\n\nPoprawna odpowiedź to PF. Pierwszy i trzeci wyraz są dodatnie, dlatego warto było sprawdzić także wyraz o numerze parzystym."
   },
   {
@@ -715,7 +697,7 @@
     "VI.7",
     "VI.3"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.78,
    "arkusz": "PP-2024-05",
    "nr": "16",
    "typ": "krotka",
@@ -759,7 +741,6 @@
     "Trzeci wyraz jest równy $6\\cdot\\tfrac12=3$, więc $2m-1=3$."
    ],
    "rozwiazanie": "$q=\\tfrac{6}{12}=\\tfrac12$, więc trzeci wyraz to $3$: $2m-1=3$, $m=2$. Ciąg $12,6,3$ jest malejący – odpowiedź B2.",
-   "latwosc_est": 0.74,
    "opowiesc": "Mamy ustalić, czy ciąg geometryczny $(12,6,2m-1)$ jest rosnący, czy malejący, oraz obliczyć $m$. Znamy dwa pierwsze wyrazy, więc możemy wyznaczyć iloraz, a z niego trzeci wyraz.\n\n---\n\nIloraz ciągu geometrycznego otrzymujemy, dzieląc wyraz przez poprzedni:\n$$q=\\frac6{12}=\\frac12.$$\nKażdy kolejny wyraz jest dwa razy mniejszy od poprzedniego, a wyrazy są dodatnie, więc ciąg jest malejący.\n\n---\n\nTrzeci wyraz jest równy $6\\cdot\\frac12=3$. Zatem\n$$\\begin{aligned}2m-1&=3\\\\2m&=4\\\\m&=2.\\end{aligned}$$\n\nCiąg jest malejący i $m=2$, czyli poprawna odpowiedź to B2. Na wartości $m=3$ łatwo się pomylić, bo trójką jest trzeci wyraz ciągu, a nie liczba $m$."
   },
   {
@@ -772,7 +753,7 @@
    "wym_szczegolowe": [
     "VI.5"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.4,
    "arkusz": "PP-2024-05",
    "nr": "17",
    "typ": "otwarte",
@@ -796,7 +777,6 @@
     "Z drugiego warunku $a_1+7r=-11$; odejmij od niego $a_1+2r=-1$."
    ],
    "rozwiazanie": "$a_1+2r=-1$ oraz $\\dfrac{2a_1+14r}{2}\\cdot15=-165$, czyli $a_1+7r=-11$. Odejmując równania stronami, otrzymujemy $5r=-10$, więc $r=-2$.",
-   "latwosc_est": 0.68,
    "opowiesc": "Mamy obliczyć różnicę $r$ ciągu arytmetycznego, w którym $a_3=-1$ i $S_{15}=-165$. Oba warunki zapiszemy za pomocą pierwszego wyrazu $a_1$ i różnicy $r$. Powstanie układ dwóch równań, z którego wyznaczymy $r$.\n\n---\n\nDo trzeciego wyrazu dochodzimy od pierwszego po dodaniu dwóch różnic:\n$$a_1+2r=-1.$$\nSumę piętnastu wyrazów opisuje wzór\n$$\\frac{2a_1+14r}2\\cdot15=-165.$$\n\n---\n\nDzielimy drugie równanie przez $15$ i upraszczamy ułamek:\n$$a_1+7r=-11.$$\nPo lewej stronie stoi teraz ósmy wyraz ciągu. To nie przypadek: wśród piętnastu wyrazów ósmy jest środkowy, a w ciągu arytmetycznym środkowy wyraz jest średnią wszystkich.\n\n---\n\nOd równania $a_1+7r=-11$ odejmujemy stronami równanie $a_1+2r=-1$. Niewiadoma $a_1$ znika:\n$$\\begin{aligned}5r&=-10\\\\r&=-2.\\end{aligned}$$\n\nRóżnica ciągu jest równa $-2$. Możemy to sprawdzić: $a_1=3$, a $a_{15}=3-28=-25$, więc suma jest równa $\\frac{3-25}2\\cdot15=-165$."
   },
   {
@@ -810,7 +790,7 @@
     "VII.1",
     "VII.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.61,
    "arkusz": "PP-2024-05",
    "nr": "18",
    "typ": "uzupelnij",
@@ -871,7 +851,6 @@
     "$\\operatorname{tg}\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}=-3$; pomnóż obie strony przez $\\cos\\alpha$."
    ],
    "rozwiazanie": "Dla $90^\\circ<\\alpha<180^\\circ$ mamy $\\sin\\alpha>0$ i $\\cos\\alpha<0$, więc $\\sin\\alpha\\cdot\\cos\\alpha<0$ (B). Z $\\dfrac{\\sin\\alpha}{\\cos\\alpha}=-3$ wynika $\\sin\\alpha=-3\\cos\\alpha$ (F).",
-   "latwosc_est": 0.67,
    "opowiesc": "Mamy wybrać dwie prawdziwe zależności dla kąta rozwartego $\\alpha$, którego tangens jest równy $-3$. Najpierw ustalimy znaki sinusa i cosinusa, a potem skorzystamy ze wzoru, który łączy je z tangensem.\n\n---\n\nRamię końcowe kąta $\\alpha$ leży w drugiej ćwiartce, gdzie pierwsza współrzędna jest ujemna, a druga dodatnia. Dla kąta rozwartego mamy więc\n$$\\sin\\alpha>0\\quad\\text{i}\\quad\\cos\\alpha<0.$$\nOdpowiedzi A i D są zatem fałszywe. Iloczyn liczby dodatniej i ujemnej jest ujemny, dlatego prawdziwa jest zależność B: $\\sin\\alpha\\cdot\\cos\\alpha<0$, a zależność C jest fałszywa.\n\n---\n\nKorzystamy ze wzoru na tangens:\n$$\\frac{\\sin\\alpha}{\\cos\\alpha}=-3.$$\nMnożymy obie strony przez $\\cos\\alpha$ i otrzymujemy\n$$\\sin\\alpha=-3\\cos\\alpha.$$\nTo zależność F. W zależności E liczba $3$ trafiła do mianownika, więc odpowiadałaby ona tangensowi równemu $-\\frac13$.\n\nPrawdziwe są zależności B oraz F."
   },
   {
@@ -884,7 +863,7 @@
    "wym_szczegolowe": [
     "VII.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.6,
    "arkusz": "PP-2024-05",
    "nr": "19",
    "typ": "wybor",
@@ -907,7 +886,6 @@
     "W nawiasie: $\\sin^220^\\circ+\\cos^220^\\circ=1$."
    ],
    "rozwiazanie": "$\\sin20^\\circ\\left(\\sin^220^\\circ+\\cos^220^\\circ\\right)=\\sin20^\\circ\\cdot1=\\sin20^\\circ$.",
-   "latwosc_est": 0.63,
    "opowiesc": "Mamy uprościć liczbę $\\sin^320^\\circ+\\cos^220^\\circ\\cdot\\sin20^\\circ$. Nie potrzebujemy przybliżonych wartości sinusa i cosinusa. Poszukamy wspólnego czynnika i skorzystamy z jedynki trygonometrycznej.\n\n---\n\nOba składniki zawierają czynnik $\\sin20^\\circ$, bo $\\sin^320^\\circ=\\sin^220^\\circ\\cdot\\sin20^\\circ$. Wyłączamy go przed nawias:\n$$\\sin20^\\circ\\left(\\sin^220^\\circ+\\cos^220^\\circ\\right).$$\n\n---\n\nSuma kwadratów sinusa i cosinusa tego samego kąta jest zawsze równa $1$, zatem\n$$\\sin20^\\circ\\cdot1=\\sin20^\\circ.$$\n\nPoprawna jest odpowiedź B. Miara $20^\\circ$ nie odegrała tu żadnej roli: dla każdego innego kąta wynikiem byłby po prostu jego sinus."
   },
   {
@@ -920,7 +898,7 @@
    "wym_szczegolowe": [
     "VIII.7"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.7,
    "arkusz": "PP-2024-05",
    "nr": "20",
    "typ": "wybor",
@@ -947,7 +925,6 @@
     "$\\dfrac ac=\\dfrac bd$."
    ],
    "rozwiazanie": "Z twierdzenia o dwusiecznej kąta: $\\dfrac{|KM|}{|KN|}=\\dfrac{|LM|}{|NL|}$, czyli $\\dfrac ac=\\dfrac bd$, a stąd $a\\cdot d=b\\cdot c$.",
-   "latwosc_est": 0.62,
    "opowiesc": "Mamy wskazać równość, którą spełniają odcinki w trójkącie z dwusieczną. Skorzystamy z twierdzenia o dwusiecznej kąta: dwusieczna dzieli przeciwległy bok na odcinki proporcjonalne do boków, które do nich przylegają.\n\n---\n\nDwusieczna kąta $KML$ dzieli bok $KL$ na odcinki $KN$ i $NL$. Do odcinka $KN$ o długości $c$ przylega bok $KM$ o długości $a$, a do odcinka $NL$ o długości $d$ przylega bok $LM$ o długości $b$. Zatem\n$$\\frac ac=\\frac bd.$$\n\n---\n\nMnożymy obie strony przez $c\\cdot d$:\n$$a\\cdot d=b\\cdot c.$$\n\nPoprawna jest odpowiedź B. Równość można też sprawdzić na obrazku: gdy bok $a$ jest krótszy od $b$, odcinek $c$ jest krótszy od $d$.\n\nTwierdzenia o dwusiecznej kąta nie ma w podstawie programowej z 2024 roku. Zadanie pokazujemy, bo pochodzi z prawdziwego arkusza, a samo twierdzenie jest ładne i proste."
   },
   {
@@ -960,7 +937,7 @@
    "wym_szczegolowe": [
     "VIII.12"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.77,
    "arkusz": "PP-2024-05",
    "nr": "21",
    "typ": "wybor",
@@ -983,7 +960,6 @@
     "$\\sin120^\\circ=\\sin60^\\circ=\\tfrac{\\sqrt3}{2}$."
    ],
    "rozwiazanie": "$P=3\\cdot4\\cdot\\sin120^\\circ=12\\cdot\\dfrac{\\sqrt3}{2}=6\\sqrt3$.",
-   "latwosc_est": 0.62,
    "opowiesc": "Mamy obliczyć pole równoległoboku o bokach $3$ i $4$ oraz kącie $120^\\circ$ między nimi. Użyjemy wzoru, w którym występują dwa sąsiednie boki i sinus kąta między nimi.\n\n---\n\nPole równoległoboku o bokach $a$, $b$ i kącie $\\alpha$ między nimi jest równe\n$$P=a\\cdot b\\cdot\\sin\\alpha.$$\nKąt $120^\\circ$ jest rozwarty. Jego sinus jest taki sam jak sinus kąta, który dopełnia go do $180^\\circ$:\n$$\\sin120^\\circ=\\sin60^\\circ=\\frac{\\sqrt3}2.$$\n\n---\n\nPodstawiamy dane:\n$$P=3\\cdot4\\cdot\\frac{\\sqrt3}2=6\\sqrt3.$$\n\nPoprawna jest odpowiedź D. Prostokąt o tych samych bokach miałby pole $12$. Po pochyleniu pole maleje, a $6\\sqrt3$ to około $10{,}4$, więc wynik jest rozsądny."
   },
   {
@@ -996,7 +972,7 @@
    "wym_szczegolowe": [
     "VIII.5"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.64,
    "arkusz": "PP-2024-05",
    "nr": "22",
    "typ": "wybor",
@@ -1020,7 +996,6 @@
     "Trójkąt $ABS$ jest równoramienny, a jego kąt przy $S$ ma $84^\\circ$."
    ],
    "rozwiazanie": "$|\\sphericalangle ASB|=2\\cdot42^\\circ=84^\\circ$. Trójkąt $ABS$ jest równoramienny ($|SA|=|SB|$), więc $|\\sphericalangle BAS|=\\dfrac{180^\\circ-84^\\circ}{2}=48^\\circ$.",
-   "latwosc_est": 0.77,
    "opowiesc": "Mamy obliczyć miarę kąta $BAS$, gdzie $S$ jest środkiem okręgu opisanego na trójkącie $ABC$. Znamy kąt wpisany $ACB$. Przejdziemy od niego do kąta środkowego $ASB$, a potem skorzystamy z trójkąta $ABS$.\n\n---\n\nKąt wpisany $ACB$ i kąt środkowy $ASB$ są oparte na tym samym łuku $AB$. Kąt środkowy jest dwa razy większy od wpisanego:\n$$|\\sphericalangle ASB|=2\\cdot42^\\circ=84^\\circ.$$\n\n---\n\nOdcinki $SA$ i $SB$ są promieniami, więc trójkąt $ABS$ jest równoramienny i jego kąty przy podstawie $AB$ są równe. Na oba przypada razem $180^\\circ-84^\\circ$, zatem\n$$|\\sphericalangle BAS|=\\frac{180^\\circ-84^\\circ}2=48^\\circ.$$\n\nPoprawna jest odpowiedź C. Zauważmy, że $48^\\circ+42^\\circ=90^\\circ$. Tak jest dla każdego ostrego kąta $ACB$, co pozwala szybko sprawdzić wynik."
   },
   {
@@ -1033,7 +1008,7 @@
    "wym_szczegolowe": [
     "IX.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.66,
    "arkusz": "PP-2024-05",
    "nr": "23",
    "typ": "wybor",
@@ -1056,7 +1031,6 @@
     "$(m+1)\\cdot(-2)=-1$."
    ],
    "rozwiazanie": "$(m+1)\\cdot(-2)=-1\\Rightarrow m+1=\\tfrac12\\Rightarrow m=-\\tfrac12$.",
-   "latwosc_est": 0.73,
    "opowiesc": "Mamy znaleźć $m$, dla którego proste $y=(m+1)x+7$ i $y=-2x+7$ są prostopadłe. Skorzystamy z warunku prostopadłości: iloczyn współczynników kierunkowych takich prostych jest równy $-1$.\n\n---\n\nWspółczynnik kierunkowy prostej $k$ to całe wyrażenie $m+1$, a prostej $l$ liczba $-2$. Zapisujemy warunek:\n$$(m+1)\\cdot(-2)=-1.$$\n\n---\n\nDzielimy obie strony przez $-2$, a potem odejmujemy $1$:\n$$\\begin{aligned}m+1&=\\tfrac12\\\\m&=-\\tfrac12.\\end{aligned}$$\n\nPoprawna jest odpowiedź A. W odpowiedzi B czeka liczba $\\frac12$, czyli współczynnik kierunkowy prostej $k$. Pytanie dotyczy jednak liczby $m$, więc trzeba wykonać jeszcze jeden krok."
   },
   {
@@ -1070,7 +1044,7 @@
     "IX.3",
     "SP-X.4"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.41,
    "arkusz": "PP-2024-05",
    "nr": "24",
    "typ": "otwarte",
@@ -1091,7 +1065,6 @@
     "$\\dfrac{-2+x_C}{2}=6$ i $\\dfrac{6+y_C}{2}=7$."
    ],
    "rozwiazanie": "$P$ jest środkiem przekątnej $AC$: $\\dfrac{-2+x_C}{2}=6$, $\\dfrac{6+y_C}{2}=7$, więc $C=(14,8)$. $|BC|=\\sqrt{(14-10)^2+(8-2)^2}=\\sqrt{16+36}=\\sqrt{52}=2\\sqrt{13}$.",
-   "latwosc_est": 0.53,
    "opowiesc": "Mamy obliczyć długość boku $BC$ równoległoboku, znając wierzchołki $A$ i $B$ oraz punkt $P$ przecięcia przekątnych. Brakuje nam wierzchołka $C$. Znajdziemy go dzięki temu, że przekątne równoległoboku dzielą się na połowy, a potem obliczymy odległość punktów $B$ i $C$.\n\n---\n\nPunkt $P=(6,7)$ jest środkiem przekątnej $AC$. Współrzędne środka odcinka to średnie współrzędnych jego końców:\n$$\\begin{aligned}\\frac{-2+x_C}2&=6,\\\\\\frac{6+y_C}2&=7.\\end{aligned}$$\nZ pierwszego równania $x_C=14$, z drugiego $y_C=8$. Zatem $C=(14,8)$.\n\n---\n\nObliczamy odległość punktów $B=(10,2)$ i $C=(14,8)$:\n$$\\begin{aligned}|BC|&=\\sqrt{(14-10)^2+(8-2)^2}\\\\&=\\sqrt{16+36}\\\\&=\\sqrt{52}=2\\sqrt{13}.\\end{aligned}$$\n\nBok $BC$ ma długość $2\\sqrt{13}$. Punkt $C$ można też znaleźć na kratkach: z $A$ do $P$ idziemy o $8$ w prawo i o $1$ w górę, a drugi taki sam krok prowadzi do $C$. Rysunek w układzie współrzędnych od razu pokaże, czy wynik jest sensowny."
   },
   {
@@ -1105,7 +1078,7 @@
     "X.5",
     "VIII.3"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.7,
    "arkusz": "PP-2024-05",
    "nr": "25.1",
    "typ": "wybor",
@@ -1130,7 +1103,6 @@
     "Stąd $a^2=10$; ściana boczna jest prostokątem o bokach $a$ i $6$."
    ],
    "rozwiazanie": "$6\\cdot\\dfrac{a^2\\sqrt3}{4}=15\\sqrt3\\Rightarrow a^2=10\\Rightarrow a=\\sqrt{10}$. Pole ściany bocznej: $6\\cdot\\sqrt{10}=6\\sqrt{10}$.",
-   "latwosc_est": 0.54,
    "opowiesc": "Mamy obliczyć pole jednej ściany bocznej graniastosłupa prawidłowego sześciokątnego. Ściana jest prostokątem, którego jeden bok to wysokość $6$, a drugi to krawędź podstawy $a$. Krawędź wyznaczymy z pola podstawy.\n\n---\n\nPodstawą jest sześciokąt foremny. Składa się on z sześciu trójkątów równobocznych o boku $a$, więc\n$$6\\cdot\\frac{a^2\\sqrt3}4=15\\sqrt3.$$\n\n---\n\nDzielimy obie strony przez $\\sqrt3$ i porządkujemy:\n$$\\begin{aligned}\\tfrac64a^2&=15\\\\a^2&=10\\\\a&=\\sqrt{10}.\\end{aligned}$$\n\n---\n\nPole ściany bocznej jest równe\n$$6\\cdot a=6\\sqrt{10}.$$\n\nPoprawna jest odpowiedź C. Liczba $36\\sqrt{10}$ z odpowiedzi A to pole wszystkich sześciu ścian bocznych, a pytanie dotyczyło jednej."
   },
   {
@@ -1143,7 +1115,7 @@
    "wym_szczegolowe": [
     "X.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.8,
    "arkusz": "PP-2024-05",
    "nr": "25.2",
    "typ": "wybor",
@@ -1167,7 +1139,6 @@
     "Najdłuższa przekątna graniastosłupa leży nad najdłuższą przekątną sześciokąta, która przechodzi przez jego środek."
    ],
    "rozwiazanie": "Najdłuższa przekątna graniastosłupa łączy wierzchołki leżące nad końcami dłuższej przekątnej podstawy. Jej rzutem na podstawę jest ta właśnie przekątna, więc szukany kąt zaznaczono na rysunku D.",
-   "latwosc_est": 0.63,
    "opowiesc": "Mamy wskazać rysunek, na którym zaznaczono kąt nachylenia najdłuższej przekątnej graniastosłupa do płaszczyzny podstawy. Sprawdzimy dwie rzeczy: czy zaznaczono najdłuższą przekątną i czy drugie ramię kąta jest jej rzutem prostokątnym na podstawę.\n\n---\n\nSześciokąt foremny ma przekątne dwóch długości. Dłuższe przechodzą przez jego środek i łączą przeciwległe wierzchołki. Najdłuższa przekątna graniastosłupa łączy więc wierzchołek dolnej podstawy z wierzchołkiem górnej podstawy, który leży nad wierzchołkiem przeciwległym. Tak jest na rysunkach A, C i D. Na rysunku B zaznaczono krótszą przekątną.\n\n---\n\nKąt nachylenia odcinka do płaszczyzny to kąt między odcinkiem i jego rzutem prostokątnym na tę płaszczyznę. Rzut otrzymujemy, prowadząc z górnego końca przekątnej odcinek pionowo w dół, tutaj wzdłuż krawędzi bocznej. Rzutem najdłuższej przekątnej graniastosłupa jest więc dłuższa przekątna podstawy.\n\nDłuższą przekątną podstawy wybrano jako drugie ramię tylko na rysunku D. Na rysunku A jest nim krótsza przekątna podstawy, a na rysunku C krawędź podstawy. Poprawna jest odpowiedź D."
   },
   {
@@ -1181,7 +1152,7 @@
     "X.6",
     "VIII.9"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.23,
    "arkusz": "PP-2024-05",
    "nr": "26",
    "typ": "krotka",
@@ -1210,7 +1181,6 @@
     "$k=2$, a stosunek pól jest równy $k^2$."
    ],
    "rozwiazanie": "$k^3=\\dfrac{512}{64}=8\\Rightarrow k=2$. Stosunek pól powierzchni: $k^2=4$.",
-   "latwosc_est": 0.62,
    "opowiesc": "Mamy obliczyć stosunek pól powierzchni całkowitych dwóch ostrosłupów podobnych, znając ich objętości. Połączy je skala podobieństwa $k$: stosunek pól jest równy $k^2$, a stosunek objętości $k^3$.\n\n---\n\nZaczynamy od objętości, bo je znamy. Pytanie dotyczy stosunku pola ostrosłupa $F_2$ do pola ostrosłupa $F_1$, więc w tej samej kolejności zapisujemy objętości:\n$$k^3=\\frac{512}{64}=8.$$\nStąd $k=2$: krawędzie ostrosłupa $F_2$ są dwa razy dłuższe.\n\n---\n\nStosunek pól jest kwadratem skali:\n$$k^2=2^2=4.$$\n\nSzukany stosunek jest równy $4$. Wykładnik zgadza się z wymiarem: długości rosną $k$ razy, pola $k^2$ razy, a objętości $k^3$ razy."
   },
   {
@@ -1223,7 +1193,7 @@
    "wym_szczegolowe": [
     "XI.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.85,
    "arkusz": "PP-2024-05",
    "nr": "27",
    "typ": "wybor",
@@ -1246,7 +1216,6 @@
     "$4\\cdot3\\cdot2\\cdot1$."
    ],
    "rozwiazanie": "Z reguły mnożenia: $4\\cdot3\\cdot2\\cdot1=24$.",
-   "latwosc_est": 0.75,
    "opowiesc": "Mamy policzyć czterocyfrowe kody, w których każda z cyfr $1$, $3$, $6$, $8$ występuje dokładnie raz. Będziemy ustawiać cyfry po kolei i liczyć możliwości na każdym miejscu, a na końcu zastosujemy regułę mnożenia.\n\n---\n\nNa pierwszym miejscu może stać dowolna z $4$ cyfr. Cyfry się nie powtarzają, więc na drugie miejsce zostają $3$ możliwości, na trzecie $2$, a na czwarte tylko $1$.\n\n---\n\nLiczby możliwości mnożymy:\n$$4\\cdot3\\cdot2\\cdot1=24.$$\n\nPoprawna jest odpowiedź C. Kto ustawia taki kod w walizce i zapomni kolejności cyfr, będzie musiał sprawdzić najwyżej $24$ układy, co na szczęście da się zrobić przed odjazdem pociągu."
   },
   {
@@ -1259,7 +1228,7 @@
    "wym_szczegolowe": [
     "XII.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.74,
    "arkusz": "PP-2024-05",
    "nr": "28",
    "typ": "wybor",
@@ -1282,7 +1251,6 @@
     "Suma sześciu liczb to $2(a+b+c)=54$."
    ],
    "rozwiazanie": "$a+b+c=27$, więc $\\dfrac{2a+2b+2c}{6}=\\dfrac{54}{6}=9$.",
-   "latwosc_est": 0.79,
    "opowiesc": "Mamy obliczyć średnią sześciu liczb $a,a,b,b,c,c$, wiedząc, że średnia liczb $a,b,c$ jest równa $9$. Samych liczb nie znamy i nie są nam potrzebne. Wystarczy ich suma.\n\n---\n\nŚrednia trzech liczb to ich suma podzielona przez $3$, więc\n$$a+b+c=3\\cdot9=27.$$\n\n---\n\nW nowym zestawie każda liczba występuje dwa razy. Suma jest więc dwa razy większa, a liczb jest sześć:\n$$\\frac{2(a+b+c)}6=\\frac{54}6=9.$$\n\nPoprawna jest odpowiedź A. Średnia się nie zmieniła, bo podwoiły się zarówno suma, jak i liczba składników."
   },
   {
@@ -1295,7 +1263,7 @@
    "wym_szczegolowe": [
     "XII.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.78,
    "arkusz": "PP-2024-05",
    "nr": "29",
    "typ": "wybor",
@@ -1319,7 +1287,6 @@
     "Przy $26$ ocenach mediana to średnia $13$. i $14$. oceny; licz narastająco: $2,9,13,16,\\dots$"
    ],
    "rozwiazanie": "Uczniów jest $26$. Narastająco: $2$, $9$, $13$, $16$, $22$, $26$, więc $13$. ocena to $3$, a $14$. to $4$. Mediana: $\\dfrac{3+4}{2}=3{,}5$.",
-   "latwosc_est": 0.79,
    "opowiesc": "Mamy odczytać z diagramu medianę ocen. Mediana to środkowa liczba w uporządkowanym zestawie, a gdy danych jest parzyście wiele, średnia dwóch środkowych. Najpierw policzymy uczniów, a potem znajdziemy środek.\n\n---\n\nDodajemy wysokości wszystkich słupków:\n$$2+7+4+3+6+4=26.$$\nOcen jest $26$, więc środkowe są trzynasta i czternasta.\n\n---\n\nLiczymy uczniów narastająco, od najniższej oceny. Ocenę $1$ ma $2$ uczniów, oceny $1$ i $2$ razem $9$ uczniów, a oceny od $1$ do $3$ razem $13$ uczniów. Trzynasta ocena jest więc równa $3$. Czternasta to już pierwsza z czwórek.\n\n---\n\nMediana jest średnią tych dwóch ocen:\n$$\\frac{3+4}2=3{,}5.$$\n\nPoprawna jest odpowiedź C. Takiej oceny nikt nie dostał i nic w tym złego: mediana parzystej liczby danych może leżeć między nimi."
   },
   {
@@ -1332,7 +1299,7 @@
    "wym_szczegolowe": [
     "XII.1"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.64,
    "arkusz": "PP-2024-05",
    "nr": "30",
    "typ": "otwarte",
@@ -1356,7 +1323,6 @@
     "Suma jest parzysta, gdy obie liczby są parzyste ($2\\cdot2$ par) albo obie nieparzyste ($3\\cdot3$ par)."
    ],
    "rozwiazanie": "$|\\Omega|=5\\cdot5=25$. Suma jest parzysta, gdy obie liczby są nieparzyste ($5,7,9$: $3\\cdot3=9$ par) albo obie parzyste ($6,8$: $2\\cdot2=4$ pary), więc $|A|=13$ i $P(A)=\\dfrac{13}{25}$.",
-   "latwosc_est": 0.62,
    "opowiesc": "Mamy obliczyć prawdopodobieństwo, że suma dwóch liczb wylosowanych ze zbioru $\\{5,6,7,8,9\\}$ jest parzysta. Losujemy ze zwracaniem i zapisujemy liczby w kolejności, więc wynikiem jest uporządkowana para. Policzymy wszystkie pary, potem te sprzyjające, a na końcu podzielimy.\n\n---\n\nPo pierwszym losowaniu liczba wraca do zbioru, dlatego za każdym razem mamy $5$ możliwości:\n$$|\\Omega|=5\\cdot5=25.$$\nWszystkie pary są jednakowo prawdopodobne.\n\n---\n\nSuma dwóch liczb jest parzysta, gdy obie są parzyste albo obie nieparzyste. W zbiorze są trzy liczby nieparzyste: $5$, $7$, $9$, i dwie parzyste: $6$, $8$. Par złożonych z liczb nieparzystych jest $3\\cdot3=9$, a z parzystych $2\\cdot2=4$. Zatem\n$$|A|=9+4=13.$$\n\n---\n\nPrawdopodobieństwo jest równe\n$$P(A)=\\frac{|A|}{|\\Omega|}=\\frac{13}{25}.$$\n\nDo par sprzyjających należą też takie jak $(5,5)$ czy $(8,8)$, bo losujemy ze zwracaniem. Przy losowaniu bez zwracania zadanie miałoby inną odpowiedź."
   },
   {
@@ -1369,7 +1335,7 @@
    "wym_szczegolowe": [
     "XIII"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.35,
    "arkusz": "PP-2024-05",
    "nr": "31",
    "typ": "otwarte",
@@ -1399,7 +1365,6 @@
     "$4x+6y=36$, więc $x=9-1{,}5y$, a suma pól to $3xy$."
    ],
    "rozwiazanie": "$4x+6y=36\\Rightarrow x=9-\\tfrac32y$, gdzie $y\\in(0,6)$. Suma pól: $P(y)=3xy=3y\\left(9-\\tfrac32y\\right)=-\\tfrac92y^2+27y$. Parabola ma ramiona w dół, a jej wierzchołek leży w $y=\\dfrac{-27}{2\\cdot\\left(-\\frac92\\right)}=3\\in(0,6)$. Wtedy $x=9-4{,}5=4{,}5$. Wymiary: $x=4{,}5$ m, $y=3$ m.",
-   "latwosc_est": 0.49,
    "opowiesc": "Mamy tak dobrać wymiary $x$ i $y$ wybiegu, aby trzy jednakowe wybiegi miały razem jak największe pole przy zużyciu $36$ metrów siatki. Długość siatki pozwoli nam wyrazić $x$ przez $y$. Pole stanie się wtedy funkcją kwadratową jednej zmiennej, a jej największą wartość znajdziemy w wierzchołku paraboli.\n\n---\n\nLiczymy odcinki siatki na rysunku. Pionowych, o długości $x$, jest cztery: dwa na brzegach i dwa między wybiegami. Poziomych, o długości $y$, jest sześć: trzy u góry i trzy na dole. Razem\n$$4x+6y=36.$$\nWyznaczamy stąd $x$:\n$$x=9-\\tfrac32y.$$\n\n---\n\nSuma pól trzech wybiegów jest równa $3xy$. Podstawiamy wyrażenie na $x$:\n$$\\begin{aligned}P(y)&=3y\\left(9-\\tfrac32y\\right)\\\\&=-\\tfrac92y^2+27y.\\end{aligned}$$\nOba wymiary muszą być dodatnie. Z warunku $9-\\frac32y>0$ otrzymujemy $y<6$, więc $y\\in(0,6)$.\n\n---\n\nWspółczynnik przy $y^2$ jest ujemny, dlatego parabola ma ramiona skierowane w dół i największą wartość w wierzchołku. Jego pierwsza współrzędna to\n$$y=\\frac{-27}{2\\cdot\\left(-\\frac92\\right)}=3.$$\nLiczba $3$ należy do przedziału $(0,6)$, więc pole jest wtedy rzeczywiście największe. Obliczamy drugi wymiar:\n$$x=9-\\tfrac32\\cdot3=4{,}5.$$\n\n---\n\nSuma pól jest największa, gdy $x=4{,}5$ m oraz $y=3$ m.\n\nSprawdźmy zużycie siatki: $4\\cdot4{,}5+6\\cdot3=18+18=36$. Na odcinki pionowe i poziome poszło po tyle samo siatki. To częsty znak rozpoznawczy najlepszego rozwiązania w zadaniach o ogrodzeniach."
   },
   {

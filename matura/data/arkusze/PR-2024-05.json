@@ -1,0 +1,616 @@
+{
+ "arkusz": {
+  "id": "PR-2024-05",
+  "nazwa": "Matura PR, maj 2024",
+  "poziom": "PR",
+  "pkt": 50,
+  "kolejnosc": 8
+ },
+ "tasks": [
+  {
+   "id": "PR-2024-05-1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, maj 2024 (termin główny), zad. 1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.14"
+   ],
+   "latwosc_cke": 0.48,
+   "arkusz": "PR-2024-05",
+   "nr": "1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "W chwili początkowej ($t=0$) filiżanka z gorącą kawą znajduje się w pokoju, a temperatura tej kawy jest równa $80^\\circ\\text{C}$. Temperatura w pokoju (temperatura otoczenia) jest stała i równa $20^\\circ\\text{C}$. Temperatura $T$ tej kawy zmienia się w czasie zgodnie z zależnością\n$$T(t)=(T_p-T_z)\\cdot k^{-t}+T_z\\quad\\text{dla }t\\ge0,$$\ngdzie:\n\n$T$ – temperatura kawy wyrażona w stopniach Celsjusza,\n\n$t$ – czas wyrażony w minutach, liczony od chwili początkowej,\n\n$T_p$ – temperatura początkowa kawy wyrażona w stopniach Celsjusza,\n\n$T_z$ – temperatura otoczenia wyrażona w stopniach Celsjusza,\n\n$k$ – stała charakterystyczna dla danej cieczy.\n\nPo $10$ minutach, licząc od chwili początkowej, kawa ostygła do temperatury $65^\\circ\\text{C}$.\n\n**Oblicz temperaturę tej kawy po następnych pięciu minutach. Wynik podaj w stopniach Celsjusza, w zaokrągleniu do jedności.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $59^\\circ\\text{C}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $k^{-10}=\\frac{45}{60}$."
+    }
+   ],
+   "odpowiedz": "$59^\\circ\\text{C}$",
+   "hint": [
+    "Podstaw $T_p=80$, $T_z=20$ i $T(10)=65$; oblicz $k^{-10}$.",
+    "Liczby $k$ nie trzeba wyznaczać: $k^{-15}=\\left(k^{-10}\\right)^{1{,}5}$."
+   ],
+   "rozwiazanie": "$65=60k^{-10}+20$, więc $k^{-10}=\\frac34$. $T(15)=60\\cdot\\left(\\frac34\\right)^{1{,}5}+20=60\\cdot\\frac{3\\sqrt3}{8}+20=\\frac{45\\sqrt3}{2}+20\\approx59$.",
+   "opowiesc": "Szukamy temperatury kawy po $15$ minutach, bo „następne pięć minut” liczymy od dziesiątej minuty. Wzór zawiera nieznaną stałą $k$, a jeden pomiar pozwala ją uchwycić. Zobaczymy przy tym, że samej liczby $k$ nie trzeba wyznaczać. Wystarczy znać jej potęgę $k^{-10}$.\n\n---\n\nPodstawiamy $T_p=80$ i $T_z=20$. Różnica temperatur na początku wynosi $60$ stopni, więc\n$$T(t)=60\\cdot k^{-t}+20.$$\nPo $10$ minutach kawa ma $65$ stopni, zatem $65=60\\cdot k^{-10}+20$, skąd\n$$k^{-10}=\\frac{45}{60}=\\frac34.$$\n\n---\n\nPiętnaście minut to półtora raza po dziesięć minut, dlatego $k^{-15}=\\left(k^{-10}\\right)^{1{,}5}$. Potęgę o wykładniku $1{,}5$ zapisujemy jako iloczyn liczby i jej pierwiastka:\n$$\\left(\\tfrac34\\right)^{1{,}5}=\\frac34\\cdot\\frac{\\sqrt3}{2}=\\frac{3\\sqrt3}{8}.$$\nOtrzymujemy\n$$\\begin{aligned}T(15)&=60\\cdot\\frac{3\\sqrt3}{8}+20\\\\&=\\frac{45\\sqrt3}{2}+20\\approx58{,}97.\\end{aligned}$$\n\n---\n\nPo następnych pięciu minutach kawa miała temperaturę około $59^\\circ\\text{C}$.\n\nWynik jest zgodny z doświadczeniem. W ciągu pierwszych dziesięciu minut kawa straciła $15$ stopni, a w ciągu kolejnych pięciu tylko $6$. Im bliżej temperatury pokoju, tym wolniej stygnie."
+  },
+  {
+   "id": "PR-2024-05-2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, maj 2024 (termin główny), zad. 2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R1"
+   ],
+   "latwosc_cke": 0.31,
+   "arkusz": "PR-2024-05",
+   "nr": "2",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Oblicz granicę**\n$$\\lim_{x\\to2^-}\\frac{x^3-8}{(x-2)^2}.$$\nZapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $-\\infty$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać $\\frac{x^2+2x+4}{x-2}$ albo równość granic $\\lim\\limits_{x\\to2^-}\\frac{x^3-8}{(x-2)^2}=\\lim\\limits_{x\\to2^-}\\frac{3x^2}{2x-4}$ (reguła de l’Hospitala)."
+    }
+   ],
+   "odpowiedz": "$-\\infty$",
+   "hint": [
+    "Rozłóż licznik ze wzoru na różnicę sześcianów i skróć czynnik $x-2$.",
+    "Po skróceniu licznik dąży do $12$. Ustal, jaki znak ma mianownik $x-2$, gdy $x$ jest nieco mniejsze od $2$."
+   ],
+   "rozwiazanie": "$\\frac{x^3-8}{(x-2)^2}=\\frac{(x-2)(x^2+2x+4)}{(x-2)^2}=\\frac{x^2+2x+4}{x-2}$ dla $x\\ne2$. Gdy $x\\to2^-$, licznik dąży do $12$, a mianownik do $0$ przez wartości ujemne, więc granica jest równa $-\\infty$.",
+   "opowiesc": "Mamy obliczyć granicę lewostronną ilorazu w punkcie $2$. Gdy podstawimy $x=2$, licznik i mianownik są równe zeru, więc z samego podstawienia nic nie wynika. Rozłożymy licznik na czynniki, skrócimy wspólny czynnik i dopiero wtedy sprawdzimy, jak zachowuje się iloraz.\n\n---\n\nLicznik jest różnicą sześcianów, bo $8=2^3$:\n$$x^3-8=(x-2)\\left(x^2+2x+4\\right).$$\nDla $x\\ne2$ skracamy jeden czynnik $x-2$ i otrzymujemy\n$$\\frac{x^3-8}{(x-2)^2}=\\frac{x^2+2x+4}{x-2}.$$\n\n---\n\nGdy $x$ dąży do $2$, nowy licznik dąży do $4+4+4=12$, czyli do liczby dodatniej. Mianownik dąży do zera, a jego znak zależy od strony, z której się zbliżamy. Przy granicy lewostronnej $x\\lt2$, więc $x-2$ jest ujemne. Liczba bliska $12$ dzielona przez ujemną liczbę bliską zeru daje liczbę ujemną o bardzo dużej wartości bezwzględnej. Na przykład dla $x=1{,}99$ iloraz jest w przybliżeniu równy $-1194$.\n\n---\n\nZatem\n$$\\lim_{x\\to2^-}\\frac{x^3-8}{(x-2)^2}=-\\infty.$$\nZ prawej strony mianownik jest dodatni i granica byłaby równa $+\\infty$. Mały minus przy dwójce decyduje więc o wyniku."
+  },
+  {
+   "id": "PR-2024-05-3",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, maj 2024 (termin główny), zad. 3",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.R2"
+   ],
+   "latwosc_cke": 0.47,
+   "arkusz": "PR-2024-05",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "W pewnym zakładzie mleczarskim śmietana produkowana jest w $200$-gramowych opakowaniach. Prawdopodobieństwo zdarzenia, że w losowo wybranym opakowaniu śmietana zawiera mniej niż $36\\%$ tłuszczu, jest równe $0{,}01$. Kontroli poddajemy $10$ losowo wybranych opakowań ze śmietaną.\n\n**Oblicz prawdopodobieństwo zdarzenia polegającego na tym, że wśród opakowań poddanych tej kontroli będzie co najwyżej jedno opakowanie ze śmietaną, która zawiera mniej niż $36\\%$ tłuszczu. Wynik zapisz w postaci ułamka dziesiętnego w zaokrągleniu do części tysięcznych.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wynik: $0{,}996$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Prawdopodobieństwo zapisane jako suma $(0{,}99)^{10}+10\\cdot0{,}01\\cdot(0{,}99)^9$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Rozpoznanie schematu Bernoullego: $p=0{,}01$ i $q=0{,}99$, albo prawdopodobieństwo jednego ze składników."
+    }
+   ],
+   "uwagi": [
+    "Przyjęcie $p=0{,}1$ i $q=0{,}9$ i konsekwentne rozwiązanie do końca: 2 pkt."
+   ],
+   "odpowiedz": "$0{,}996$",
+   "hint": [
+    "Badanie jednego opakowania to próba o dwóch wynikach. Mamy $10$ niezależnych prób, w każdej $p=0{,}01$.",
+    "„Co najwyżej jedno” to zero albo jedno. Dodaj oba prawdopodobieństwa."
+   ],
+   "rozwiazanie": "$P=\\binom{10}{0}(0{,}99)^{10}+\\binom{10}{1}\\cdot0{,}01\\cdot(0{,}99)^9=(0{,}99)^9\\cdot(0{,}99+0{,}1)=1{,}09\\cdot(0{,}99)^9\\approx0{,}996$.",
+   "opowiesc": "Pytamy o prawdopodobieństwo, że wśród dziesięciu opakowań najwyżej jedno zawiera śmietanę o zbyt małej ilości tłuszczu. Kontrola każdego opakowania to osobna próba o dwóch możliwych wynikach, a prawdopodobieństwo jest w każdej próbie takie samo. To schemat Bernoullego [czyt. bernulego].\n\n---\n\nNazwijmy sukcesem zdarzenie, że opakowanie zawiera mniej niż $36\\%$ tłuszczu. Słowo „sukces” oznacza tu tylko wynik, który liczymy. Mamy $n=10$ prób, $p=0{,}01$ i $q=0{,}99$. Prawdopodobieństwo dokładnie $k$ sukcesów jest równe\n$$P_{10}(k)=\\binom{10}{k}\\cdot p^k\\cdot q^{10-k}.$$\n\n---\n\n„Co najwyżej jedno” oznacza zero albo jedno. Te dwa zdarzenia wykluczają się, więc ich prawdopodobieństwa dodajemy. Dla zera sukcesów mamy $(0{,}99)^{10}$, a dla jednego\n$$\\binom{10}{1}\\cdot0{,}01\\cdot(0{,}99)^9=0{,}1\\cdot(0{,}99)^9.$$\n\n---\n\nWyłączamy wspólny czynnik $(0{,}99)^9$ przed nawias:\n$$(0{,}99+0{,}1)\\cdot(0{,}99)^9=1{,}09\\cdot(0{,}99)^9.$$\nKalkulator podaje w przybliżeniu $0{,}99573$. Szukane prawdopodobieństwo po zaokrągleniu do części tysięcznych wynosi $0{,}996$.\n\nZaokrąglamy dopiero na końcu. Wcześniejsze zaokrąglenie potęgi mogłoby zmienić trzecią cyfrę po przecinku."
+  },
+  {
+   "id": "PR-2024-05-4",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, maj 2024 (termin główny), zad. 4",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R3",
+    "XIII.R4"
+   ],
+   "latwosc_cke": 0.5,
+   "arkusz": "PR-2024-05",
+   "nr": "4",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Funkcja $f$ jest określona wzorem\n$$f(x)=\\frac{x^3-3x+2}{x}$$\ndla każdej liczby rzeczywistej $x$ różnej od zera. W kartezjańskim układzie współrzędnych $(x,y)$ punkt $P$, o pierwszej współrzędnej równej $2$, należy do wykresu funkcji $f$. Prosta o równaniu $y=ax+b$ jest styczna do wykresu funkcji $f$ w punkcie $P$.\n\n**Oblicz współczynniki $a$ oraz $b$ w równaniu tej stycznej.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wyniki: $a=\\frac72$ oraz $b=-5$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie współczynnika kierunkowego stycznej: $a=f'(2)=\\frac72$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wyznaczenie pochodnej funkcji $f$, np. $f'(x)=\\frac{(3x^2-3)x-(x^3-3x+2)}{x^2}$ albo $f'(x)=2x-\\frac{2}{x^2}$."
+    }
+   ],
+   "uwagi": [
+    "Zastosowanie błędnego wzoru na pochodną ilorazu i konsekwentne rozwiązanie do końca: co najwyżej 1 pkt."
+   ],
+   "odpowiedz": "$a=\\frac72$, $b=-5$",
+   "hint": [
+    "Podziel licznik przez $x$: $f(x)=x^2-3+\\frac2x$. Taką postać łatwiej zróżniczkować.",
+    "Współczynnik kierunkowy to $a=f'(2)$, a styczna przechodzi przez punkt $P=(2,f(2))$."
+   ],
+   "rozwiazanie": "$f(x)=x^2-3+\\frac2x$, $f'(x)=2x-\\frac2{x^2}$, więc $a=f'(2)=4-\\frac12=\\frac72$. $f(2)=2$, zatem $2=\\frac72\\cdot2+b$ i $b=-5$.",
+   "opowiesc": "Szukamy równania stycznej do wykresu w punkcie o pierwszej współrzędnej $2$. Współczynnik kierunkowy stycznej jest równy wartości pochodnej w tym punkcie, a drugi współczynnik obliczymy z warunku, że styczna przechodzi przez $P$.\n\n---\n\nZanim zaczniemy różniczkować, uprośćmy wzór. Dzielimy każdy składnik licznika przez $x$:\n$$f(x)=x^2-3+\\frac2x.$$\nW tej postaci nie potrzebujemy wzoru na pochodną ilorazu, więc maleje ryzyko pomyłki.\n\n---\n\nPochodna jest równa\n$$f'(x)=2x-\\frac{2}{x^2},$$\ndlatego\n$$a=f'(2)=4-\\frac24=\\frac72.$$\n\n---\n\nDruga współrzędna punktu $P$ to $f(2)=4-3+1=2$. Punkt $P=(2,2)$ leży na prostej $y=\\frac72x+b$, więc $2=7+b$ i $b=-5$.\n\nSzukane współczynniki to $a=\\frac72$ i $b=-5$, a styczna ma równanie $y=\\frac72x-5$. Na koniec sprawdźmy: dla $x=2$ prosta przyjmuje wartość $7-5=2$, taką samą jak funkcja."
+  },
+  {
+   "id": "PR-2024-05-5",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, maj 2024 (termin główny), zad. 5",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.9",
+    "I.R"
+   ],
+   "latwosc_cke": 0.62,
+   "arkusz": "PR-2024-05",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że** jeżeli $\\log_54=a$ oraz $\\log_43=b$, to\n$$\\log_{12}80=\\frac{2a+1}{a\\cdot(1+b)}.$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Przekształcenie wyrażenia $\\frac{2\\log_54+1}{\\log_54\\cdot(1+\\log_43)}$ lub $\\log_{12}80$ do postaci, z której tezę daje jedno zastosowanie wzoru na logarytm iloczynu, logarytm potęgi albo zamianę podstawy."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zastosowanie wzoru na zamianę podstawy lub na logarytm iloczynu, np. $\\log_{12}80=\\frac{\\log_480}{\\log_412}$ albo $1+\\log_43=\\log_4(4\\cdot3)$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Zamień podstawę na $4$: $\\log_{12}80=\\frac{\\log_480}{\\log_412}$.",
+    "Rozłóż $80=4^2\\cdot5$ i $12=4\\cdot3$ oraz zauważ, że $\\log_45=\\frac{1}{\\log_54}=\\frac1a$."
+   ],
+   "rozwiazanie": "$\\log_{12}80=\\frac{\\log_4(4^2\\cdot5)}{\\log_4(4\\cdot3)}=\\frac{2+\\log_45}{1+\\log_43}=\\frac{2+\\frac1a}{1+b}=\\frac{2a+1}{a(1+b)}$.",
+   "opowiesc": "Mamy wyrazić $\\log_{12}80$ przez dwa dane logarytmy: $a=\\log_54$ oraz $b=\\log_43$. Liczba $4$ występuje w obu, raz jako liczba logarytmowana, raz jako podstawa. Dlatego wygodnie będzie zapisać wszystko za pomocą logarytmów o podstawie $4$.\n\n---\n\nWszystkie liczby, z którymi pracujemy, są dodatnie, a podstawy różnią się od $1$, więc możemy zamienić podstawę:\n$$\\log_{12}80=\\frac{\\log_480}{\\log_412}.$$\n\n---\n\nRozkładamy obie liczby na czynniki zbudowane z $3$, $4$ i $5$. Mamy $80=4^2\\cdot5$ oraz $12=4\\cdot3$, zatem\n$$\\begin{aligned}\\log_480&=2+\\log_45,\\\\\\log_412&=1+\\log_43=1+b.\\end{aligned}$$\nLogarytm $\\log_45$ jest odwrotnością logarytmu $\\log_54$, więc $\\log_45=\\frac1a$. Liczba $a$ jest różna od zera, bo $4\\ne1$.\n\n---\n\nWstawiamy otrzymane wyrażenia, a potem mnożymy licznik i mianownik przez $a$:\n$$\\log_{12}80=\\frac{2+\\frac1a}{1+b}=\\frac{2a+1}{a(1+b)}.$$\nTo jest równość, którą należało wykazać.\n\nO wyborze podstawy zdecydowało pytanie, która liczba łączy dane. Warto je sobie zadać w każdym zadaniu z kilkoma podstawami logarytmu."
+  },
+  {
+   "id": "PR-2024-05-6",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, maj 2024 (termin główny), zad. 6",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XI.R1"
+   ],
+   "latwosc_cke": 0.18,
+   "arkusz": "PR-2024-05",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Rozważamy wszystkie liczby naturalne, w których zapisie dziesiętnym nie powtarza się jakakolwiek cyfra oraz dokładnie trzy cyfry są nieparzyste i dokładnie dwie cyfry są parzyste.\n\n**Oblicz, ile jest wszystkich takich liczb.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wynik: $11\\,040$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie wszystkich ciągów pięciu cyfr spełniających warunki zadania (także zaczynających się od zera) oraz zapisanie, ile z nich zaczyna się od zera, albo inny pełny podział na przypadki."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Liczba ciągów wraz z tymi, które zaczynają się od zera: $\\binom53\\cdot\\binom52\\cdot5!$, albo liczba ciągów zaczynających się od zera: $\\binom53\\cdot\\binom41\\cdot4!$."
+    }
+   ],
+   "uwagi": [
+    "Rozpatrywanie liczb innych niż pięciocyfrowe: 0 pkt."
+   ],
+   "odpowiedz": "$11\\,040$",
+   "hint": [
+    "Liczba ma pięć cyfr. Najpierw wybierz trzy cyfry nieparzyste i dwie parzyste, potem ustaw je w kolejności.",
+    "Wśród ustawień są takie, które zaczynają się od zera. Policz je osobno i odejmij."
+   ],
+   "rozwiazanie": "Wszystkich ustawień: $\\binom53\\cdot\\binom52\\cdot5!=10\\cdot10\\cdot120=12\\,000$. Z zerem na początku: $\\binom53\\cdot\\binom41\\cdot4!=10\\cdot4\\cdot24=960$. Liczb jest $12\\,000-960=11\\,040$.",
+   "opowiesc": "Mamy policzyć liczby pięciocyfrowe o różnych cyfrach, wśród których są trzy nieparzyste i dwie parzyste. Zadanie nie mówi wprost, że cyfr jest pięć, ale wynika to z warunku: trzy i dwie dają razem pięć. Najpierw policzymy wszystkie ustawienia cyfr, a potem odejmiemy te, które zaczynają się od zera i dlatego nie są zapisem liczby pięciocyfrowej.\n\n---\n\nCyfr nieparzystych jest pięć: $1,3,5,7,9$. Trzy z nich wybieramy na $\\binom53=10$ sposobów. Cyfr parzystych także jest pięć: $0,2,4,6,8$. Dwie wybieramy na $\\binom52=10$ sposobów. Wybrane pięć różnych cyfr ustawiamy w ciąg na $5!=120$ sposobów. Wszystkich ustawień jest więc\n$$10\\cdot10\\cdot120=12\\,000.$$\n\n---\n\nTeraz liczymy ustawienia z zerem na początku. Zero jest już jedną z dwóch cyfr parzystych, więc drugą wybieramy spośród czterech pozostałych na $\\binom41=4$ sposoby. Trzy cyfry nieparzyste wybieramy jak poprzednio na $10$ sposobów. Na czterech wolnych miejscach ustawiamy cztery cyfry na $4!=24$ sposoby. Razem\n$$10\\cdot4\\cdot24=960.$$\n\n---\n\nSzukanych liczb jest\n$$12\\,000-960=11\\,040.$$\n\nWynik można sprawdzić inną drogą. Liczb bez zera jest $\\binom53\\cdot\\binom42\\cdot5!=7200$. Liczb z zerem jest $\\binom53\\cdot\\binom41\\cdot4\\cdot4!=3840$, bo zero może stać na jednym z czterech ostatnich miejsc. Suma $7200+3840$ także jest równa $11\\,040$."
+  },
+  {
+   "id": "PR-2024-05-7",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, maj 2024 (termin główny), zad. 7",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.7"
+   ],
+   "latwosc_cke": 0.42,
+   "arkusz": "PR-2024-05",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Trzywyrazowy ciąg $(x,y,z)$ jest geometryczny i rosnący. Suma wyrazów tego ciągu jest równa $105$. Liczby $x$, $y$ oraz $z$ są – odpowiednio – pierwszym, drugim oraz szóstym wyrazem ciągu arytmetycznego $(a_n)$, określonego dla każdej liczby naturalnej $n\\ge1$.\n\n**Oblicz $x$, $y$ oraz $z$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna metoda i wynik: $x=5$, $y=20$, $z=80$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie z jedną niewiadomą, np. $(35-r)^2=(35-2r)(35+3r)$, albo związek $r=3x$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapisanie trzech wyrazów za pomocą jednej zmiennej, np. $x=35-2r$, $y=35-r$, $z=35+3r$, albo pełny układ równań."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jedno równanie wynikające z własności ciągu arytmetycznego lub geometrycznego, np. $x+(x+r)+(x+5r)=105$ albo $y^2=xz$."
+    }
+   ],
+   "uwagi": [
+    "Podzielenie równania przez wyrażenie z niewiadomą bez zapisu, że jest ono różne od zera: co najwyżej 3 pkt."
+   ],
+   "odpowiedz": "$x=5$, $y=20$, $z=80$",
+   "hint": [
+    "Oznacz różnicę ciągu arytmetycznego przez $r$. Wtedy $y=x+r$ i $z=x+5r$.",
+    "Z sumy otrzymasz $x=35-2r$. Drugi warunek to $y^2=xz$."
+   ],
+   "rozwiazanie": "$3x+6r=105$, więc $x=35-2r$, $y=35-r$, $z=35+3r$. Z $y^2=xz$: $(35-r)^2=(35-2r)(35+3r)$, czyli $7r^2-105r=0$, $r=0$ lub $r=15$. Ciąg jest rosnący, więc $r=15$ i $(x,y,z)=(5,20,80)$.",
+   "opowiesc": "Trzy szukane liczby należą jednocześnie do dwóch ciągów. Tworzą rosnący ciąg geometryczny, a w pewnym ciągu arytmetycznym zajmują miejsca pierwsze, drugie i szóste. Znamy też ich sumę. Wyrazimy wszystkie trzy liczby za pomocą różnicy ciągu arytmetycznego i skorzystamy z własności ciągu geometrycznego.\n\n---\n\nNiech $r$ oznacza różnicę ciągu arytmetycznego. Od pierwszego wyrazu do drugiego jest jeden krok, a do szóstego pięć kroków, więc $y=x+r$ oraz $z=x+5r$. Suma jest równa $105$:\n$$x+(x+r)+(x+5r)=105.$$\nStąd $3x+6r=105$, czyli $x=35-2r$. Pozostałe liczby to\n$$y=35-r,\\qquad z=35+3r.$$\n\n---\n\nW ciągu geometrycznym kwadrat środkowego wyrazu jest równy iloczynowi sąsiednich, więc $y^2=xz$:\n$$(35-r)^2=(35-2r)(35+3r).$$\nPo wykonaniu mnożenia po lewej stronie mamy $1225-70r+r^2$, a po prawej $1225+35r-6r^2$. Zatem\n$$7r^2-105r=0,\\qquad 7r(r-15)=0.$$\n\n---\n\nOtrzymujemy $r=0$ lub $r=15$. Dla $r=0$ wszystkie trzy liczby byłyby równe $35$, a ciąg ma być rosnący, więc ten przypadek odrzucamy. Dla $r=15$ mamy $x=5$, $y=20$, $z=80$.\n\nSprawdzamy wszystkie warunki. Suma $5+20+80$ jest równa $105$, każda kolejna liczba jest cztery razy większa od poprzedniej, a w ciągu arytmetycznym $5,20,35,50,65,80$ szóstym wyrazem jest $80$. Szukane liczby to $x=5$, $y=20$ i $z=80$."
+  },
+  {
+   "id": "PR-2024-05-8",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, maj 2024 (termin główny), zad. 8",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.11",
+    "VIII.8"
+   ],
+   "latwosc_cke": 0.15,
+   "arkusz": "PR-2024-05",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dany jest trójkąt $ABC$, który nie jest równoramienny. W tym trójkącie miara kąta $ABC$ jest dwa razy większa od miary kąta $BAC$.\n\n**Wykaż, że** długości boków tego trójkąta spełniają warunek\n$$|AC|^2=|BC|^2+|AB|\\cdot|BC|.$$",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "W sposobie z dwusieczną $BD$: oba związki $\\frac{|AD|}{|CD|}=\\frac{|AB|}{|BC|}$ i $\\frac{|CD|}{|BC|}=\\frac{|BC|}{|AC|}$. W sposobie z punktem $E$: $\\frac{|AC|}{|BC|}=\\frac{|EC|}{|AC|}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Jeden z tych związków (sposób z dwusieczną) albo podobieństwo trójkątów $EAC$ i $ABC$ (sposób z punktem $E$)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Podobieństwo trójkątów $CAB$ i $CBD$, gdzie $BD$ jest dwusieczną, albo wyznaczenie na prostej $CB$ punktu $E$, dla którego $B$ leży między $C$ i $E$ oraz $|BE|=|AB|$."
+    }
+   ],
+   "uwagi": [
+    "CKE uznaje także rozumowania z twierdzeniem sinusów, twierdzeniem Pitagorasa, twierdzeniem Ptolemeusza lub własnościami stycznej do okręgu."
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Przedłuż bok $CB$ poza punkt $B$ i odłóż na nim odcinek $BE$ równy $AB$. Jakie kąty ma trójkąt $ABE$?",
+    "Trójkąty $ABC$ i $EAC$ mają wspólny kąt przy $C$ i równe kąty $BAC$ oraz $AEC$."
+   ],
+   "rozwiazanie": "Niech $E$ leży na przedłużeniu $CB$ poza $B$, $|BE|=|AB|$, i niech $|\\sphericalangle BAC|=\\alpha$. Kąt zewnętrzny $ABC$ trójkąta równoramiennego $ABE$ ma miarę $2\\alpha$, więc $|\\sphericalangle AEB|=\\alpha$. Trójkąty $ABC$ i $EAC$ są podobne (wspólny kąt przy $C$, kąty $\\alpha$), stąd $\\frac{|AC|}{|BC|}=\\frac{|EC|}{|AC|}$. Ponieważ $|EC|=|BC|+|AB|$, mamy $|AC|^2=|BC|^2+|AB|\\cdot|BC|$.",
+   "opowiesc": "Mamy wykazać równość, w której po prawej stronie stoi $|BC|^2+|AB|\\cdot|BC|$. Zapiszmy ją jako iloczyn:\n$$|BC|\\cdot\\left(|BC|+|AB|\\right).$$\nTa postać podpowiada konstrukcję. Potrzebujemy odcinka o długości $|BC|+|AB|$, a powstanie on, gdy bok $CB$ przedłużymy o odcinek równy $AB$. Potem wystarczy znaleźć dwa trójkąty podobne. Warto narysować tę sytuację.\n\n---\n\nNa przedłużeniu boku $CB$ poza punkt $B$ zaznaczamy punkt $E$ tak, aby $|BE|=|AB|$. Wtedy\n$$|EC|=|BC|+|AB|.$$\nOznaczmy miarę kąta $BAC$ przez $\\alpha$. Z treści zadania kąt $ABC$ ma miarę $2\\alpha$.\n\n---\n\nTrójkąt $ABE$ jest równoramienny, więc jego kąty przy wierzchołkach $A$ i $E$ są równe. Kąt $ABC$ jest kątem zewnętrznym tego trójkąta, zatem jego miara $2\\alpha$ jest sumą miar tych dwóch kątów. Każdy z nich ma więc miarę $\\alpha$. W szczególności kąt $AEC$ ma miarę $\\alpha$, taką samą jak kąt $BAC$.\n\n---\n\nPorównajmy trójkąty $ABC$ i $EAC$. Mają wspólny kąt przy wierzchołku $C$, a kąty $BAC$ i $AEC$ są równe. Na mocy cechy kąt-kąt są podobne. Bokowi $AC$ pierwszego trójkąta odpowiada bok $EC$ drugiego, a bokowi $BC$ odpowiada bok $AC$, więc\n$$\\frac{|AC|}{|BC|}=\\frac{|EC|}{|AC|}.$$\n\n---\n\nStąd $|AC|^2=|BC|\\cdot|EC|$. Podstawiamy długość odcinka $EC$:\n$$\\begin{aligned}|AC|^2&=|BC|\\cdot\\left(|BC|+|AB|\\right)\\\\&=|BC|^2+|AB|\\cdot|BC|.\\end{aligned}$$\nTo kończy dowód.\n\nDo tego samego wyniku prowadzi dwusieczna kąta $ABC$. Dzieli ona kąt $2\\alpha$ na dwie równe części i również tworzy trójkąty podobne. Gdy jeden kąt jest dwa razy większy od drugiego, warto próbować obu konstrukcji."
+  },
+  {
+   "id": "PR-2024-05-9",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, maj 2024 (termin główny), zad. 9",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.8",
+    "VIII.9"
+   ],
+   "latwosc_cke": 0.18,
+   "arkusz": "PR-2024-05",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dany jest kwadrat $ABCD$ o boku długości $a$. Punkt $E$ jest środkiem boku $CD$. Przekątna $BD$ dzieli trójkąt $ACE$ na dwie figury: $AGF$ oraz $CEFG$ (zobacz rysunek).\n\n**Oblicz pola figur $AGF$ oraz $CEFG$.** Zapisz obliczenia.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 250\" width=\"250\" height=\"250\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"25,225 225,225 225,25 25,25\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"225\" y1=\"225\" x2=\"25\" y2=\"25\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"25\" y1=\"225\" x2=\"225\" y2=\"25\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"25\" y1=\"225\" x2=\"125\" y2=\"25\" stroke=\"#222\" stroke-width=\"1.4\"/><text x=\"15\" y=\"239\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"235\" y=\"239\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"235\" y=\"19\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"15\" y=\"19\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"125\" y=\"16\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">E</text><text x=\"78.7\" y=\"97.7\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">F</text><text x=\"125\" y=\"146\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">G</text><text x=\"125\" y=\"241\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">a</text></svg>",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna metoda i wyniki: $P_{AGF}=\\frac{1}{12}a^2$ oraz $P_{CEFG}=\\frac16a^2$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie jednego z tych pól."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Długość jednego z odcinków $FG$, $DF$, $AF$, $FE$, $BF$, np. $|FG|=\\frac{a\\sqrt2}{6}$, albo współrzędne punktów $E$ i $F$, albo układ równań pozwalający obliczyć pole trójkąta $AGF$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Podobieństwo trójkątów $ABF$ i $EDF$ w skali $2:1$ albo uzasadniony stosunek, np. $|BF|:|FD|=2:1$."
+    }
+   ],
+   "odpowiedz": "$P_{AGF}=\\frac{1}{12}a^2$, $P_{CEFG}=\\frac16a^2$",
+   "hint": [
+    "Trójkąty $ABF$ i $EDF$ są podobne. Jaka jest skala, skoro $|AB|=a$ i $|DE|=\\frac a2$?",
+    "Odcinek $AG$ jest prostopadły do $BD$, więc jest wysokością trójkąta $AGF$. Pole czworokąta obliczysz przez odejmowanie."
+   ],
+   "rozwiazanie": "$\\triangle ABF\\sim\\triangle EDF$ w skali $2:1$, więc $|DF|=\\frac13|BD|=\\frac{a\\sqrt2}{3}$ i $|FG|=\\frac{a\\sqrt2}2-\\frac{a\\sqrt2}3=\\frac{a\\sqrt2}{6}$. $P_{AGF}=\\frac12\\cdot\\frac{a\\sqrt2}{2}\\cdot\\frac{a\\sqrt2}{6}=\\frac{a^2}{12}$. $P_{ACE}=\\frac12\\cdot\\frac a2\\cdot a=\\frac{a^2}4$, więc $P_{CEFG}=\\frac{a^2}4-\\frac{a^2}{12}=\\frac{a^2}6$.",
+   "opowiesc": "Mamy obliczyć pola trójkąta $AGF$ i czworokąta $CEFG$, na które przekątna $BD$ dzieli trójkąt $ACE$. Pole całego trójkąta $ACE$ jest łatwe do obliczenia. Wystarczy więc wyznaczyć pole trójkąta $AGF$ i odjąć. Potrzebne jest do tego położenie punktu $F$ na przekątnej.\n\n---\n\nTrójkąty $ABF$ i $EDF$ są podobne, bo proste $AB$ i $CD$ są równoległe: kąty przy wierzchołku $F$ są wierzchołkowe, a kąty przy $B$ i $D$ naprzemianległe. Ponieważ $|AB|=a$, a $|DE|=\\frac a2$, skala podobieństwa wynosi $2:1$. Dlatego odcinek $BF$ jest dwa razy dłuższy od odcinka $DF$, czyli\n$$|DF|=\\frac13|BD|=\\frac{a\\sqrt2}{3}.$$\n\n---\n\nPunkt $G$ jest środkiem kwadratu, więc $|DG|=\\frac{a\\sqrt2}{2}$. Odcinek $FG$ jest różnicą:\n$$|FG|=\\frac{a\\sqrt2}{2}-\\frac{a\\sqrt2}{3}=\\frac{a\\sqrt2}{6}.$$\n\n---\n\nPrzekątne kwadratu są prostopadłe, zatem trójkąt $AGF$ ma kąt prosty przy wierzchołku $G$. Jego przyprostokątne to $|AG|=\\frac{a\\sqrt2}{2}$ i $|FG|$, więc\n$$P_{AGF}=\\frac12\\cdot\\frac{a\\sqrt2}{2}\\cdot\\frac{a\\sqrt2}{6}=\\frac{a^2}{12}.$$\n\n---\n\nW trójkącie $ACE$ podstawa $CE$ ma długość $\\frac a2$, a wysokość opuszczona z punktu $A$ na prostą $CD$ jest równa $a$. Jego pole to $\\frac{a^2}{4}$. Odejmujemy:\n$$P_{CEFG}=\\frac{a^2}{4}-\\frac{a^2}{12}=\\frac{a^2}{6}.$$\n\nTrójkąt $AGF$ ma pole $\\frac{1}{12}a^2$, a czworokąt $CEFG$ pole $\\frac16a^2$, czyli dwa razy większe. Punkt $F$ jest zarazem środkiem ciężkości trójkąta $ACD$, bo przecinają się w nim dwie środkowe tego trójkąta: $AE$ i $DG$. To drugie wyjaśnienie, skąd bierze się stosunek $2:1$."
+  },
+  {
+   "id": "PR-2024-05-10",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, maj 2024 (termin główny), zad. 10",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6",
+    "VII.R5"
+   ],
+   "latwosc_cke": 0.29,
+   "arkusz": "PR-2024-05",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Rozwiąż równanie**\n$$\\sin(4x)-\\sin(2x)=4\\cos^2x-3$$\n**w zbiorze $[0,2\\pi]$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawna metoda i wynik: $\\frac\\pi6,\\ \\frac\\pi4,\\ \\frac{5\\pi}6,\\ \\frac{7\\pi}6,\\ \\frac{5\\pi}4,\\ \\frac{11\\pi}6$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Alternatywa $\\sin(2x)-1=0$ lub $2\\cos(2x)-1=0$ i rozwiązanie jednego z równań w zbiorze $[0,2\\pi]$ (albo obu w zbiorze liczb rzeczywistych)."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Postać iloczynowa, np. $[\\sin(2x)-1]\\cdot[2\\cos(2x)-1]=0$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $\\sin(2x)\\cdot(2\\cos(2x)-1)=2\\cos(2x)-1$ lub równoważna."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zastosowanie wzoru na sinus lub cosinus podwojonego kąta albo na różnicę sinusów."
+    }
+   ],
+   "uwagi": [
+    "Podzielenie równania przez wyrażenie z niewiadomą bez rozważenia, kiedy jest ono równe zeru: co najwyżej 3 pkt."
+   ],
+   "odpowiedz": "$x\\in\\left\\{\\frac\\pi6,\\frac\\pi4,\\frac{5\\pi}6,\\frac{7\\pi}6,\\frac{5\\pi}4,\\frac{11\\pi}6\\right\\}$",
+   "hint": [
+    "Zapisz obie strony za pomocą kąta $2x$: $\\sin(4x)=2\\sin(2x)\\cos(2x)$ oraz $2\\cos^2x=1+\\cos(2x)$.",
+    "Po obu stronach pojawi się czynnik $2\\cos(2x)-1$. Przenieś wszystko na jedną stronę i wyłącz go przed nawias."
+   ],
+   "rozwiazanie": "$2\\sin(2x)\\cos(2x)-\\sin(2x)=2\\cos(2x)-1$, czyli $(\\sin(2x)-1)(2\\cos(2x)-1)=0$. Z $\\sin(2x)=1$: $x=\\frac\\pi4,\\frac{5\\pi}4$. Z $\\cos(2x)=\\frac12$: $x=\\frac\\pi6,\\frac{5\\pi}6,\\frac{7\\pi}6,\\frac{11\\pi}6$.",
+   "opowiesc": "Mamy znaleźć wszystkie rozwiązania równania w przedziale $[0,2\\pi]$. Występują w nim trzy różne kąty: $4x$, $2x$ i $x$. Zapiszemy wszystko za pomocą kąta $2x$, a potem doprowadzimy równanie do postaci iloczynu równego zeru.\n\n---\n\nZe wzoru na sinus podwojonego kąta $\\sin(4x)=2\\sin(2x)\\cos(2x)$. Ze wzoru na cosinus podwojonego kąta $2\\cos^2x=1+\\cos(2x)$, więc prawa strona jest równa\n$$4\\cos^2x-3=2\\cos(2x)-1.$$\nRównanie przyjmuje postać\n$$\\begin{aligned}&2\\sin(2x)\\cos(2x)-\\sin(2x)\\\\&\\quad=2\\cos(2x)-1.\\end{aligned}$$\n\n---\n\nPo lewej stronie wyłączamy $\\sin(2x)$ przed nawias i zauważamy, że w nawiasie zostaje dokładnie prawa strona:\n$$\\begin{aligned}&\\sin(2x)\\cdot\\left(2\\cos(2x)-1\\right)\\\\&\\quad=2\\cos(2x)-1.\\end{aligned}$$\nNie dzielimy przez $2\\cos(2x)-1$, bo to wyrażenie może być równe zeru i stracilibyśmy rozwiązania. Przenosimy je na lewą stronę:\n$$\\left(\\sin(2x)-1\\right)\\left(2\\cos(2x)-1\\right)=0.$$\nIloczyn jest równy zeru, gdy $\\sin(2x)=1$ lub $\\cos(2x)=\\frac12$.\n\n---\n\nGdy $x$ przebiega przedział $[0,2\\pi]$, kąt $2x$ przebiega $[0,4\\pi]$, czyli dwa pełne okresy. Z równania $\\sin(2x)=1$ mamy $2x=\\frac\\pi2$ lub $2x=\\frac{5\\pi}2$, więc\n$$x=\\frac\\pi4\\quad\\text{lub}\\quad x=\\frac{5\\pi}4.$$\nRównanie $\\cos(2x)=\\frac12$ spełniają kąty $2x$ równe $\\frac\\pi3$, $\\frac{5\\pi}3$, $\\frac{7\\pi}3$ i $\\frac{11\\pi}3$. Stąd\n$$x\\in\\left\\{\\frac\\pi6,\\frac{5\\pi}6,\\frac{7\\pi}6,\\frac{11\\pi}6\\right\\}.$$\n\n---\n\nRównanie ma w podanym zbiorze sześć rozwiązań: $\\frac\\pi6$, $\\frac\\pi4$, $\\frac{5\\pi}6$, $\\frac{7\\pi}6$, $\\frac{5\\pi}4$ i $\\frac{11\\pi}6$.\n\nPodwojenie kąta podwaja też liczbę okresów, które trzeba przejrzeć. Gdybyśmy szukali $2x$ tylko w przedziale $[0,2\\pi]$, znaleźlibyśmy połowę rozwiązań."
+  },
+  {
+   "id": "PR-2024-05-11",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, maj 2024 (termin główny), zad. 11",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "IX.3",
+    "IX.R4"
+   ],
+   "latwosc_cke": 0.18,
+   "arkusz": "PR-2024-05",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "W kartezjańskim układzie współrzędnych $(x,y)$ środek $S$ okręgu o promieniu $\\sqrt5$ leży na prostej o równaniu $y=x+1$. Przez punkt $A=(1,2)$, którego odległość od punktu $S$ jest większa od $\\sqrt5$, poprowadzono dwie proste styczne do tego okręgu w punktach – odpowiednio – $B$ i $C$. Pole czworokąta $ABSC$ jest równe $15$.\n\n**Oblicz współrzędne punktu $S$. Rozważ wszystkie przypadki.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawna metoda i wynik: $S=(6,7)$ oraz $S=(-4,-3)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Obie pierwsze współrzędne: $6$ i $-4$, albo obie współrzędne punktu $S$ tylko w jednym przypadku."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie z jedną niewiadomą, np. $(x_S-1)^2+(x_S+1-2)^2=50$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Długość odcinka stycznej $|AB|=3\\sqrt5$ albo odległość $|AS|=5\\sqrt2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis $S=(x,x+1)$ albo równanie $15=2\\cdot\\frac12\\cdot|AB|\\cdot\\sqrt5$."
+    }
+   ],
+   "uwagi": [
+    "Pominięcie współczynnika $\\frac12$ we wzorze na pole trójkąta lub deltoidu traktuje się jako błąd rachunkowy.",
+    "Rozwiązanie doprowadzone do końca z więcej niż dwoma punktami $S$: co najwyżej 4 pkt."
+   ],
+   "odpowiedz": "$S=(6,7)$ lub $S=(-4,-3)$",
+   "hint": [
+    "Promień poprowadzony do punktu styczności jest prostopadły do stycznej. Czworokąt $ABSC$ składa się z dwóch przystających trójkątów prostokątnych.",
+    "Z pola oblicz $|AB|$, potem $|AS|$ z twierdzenia Pitagorasa. Na koniec podstaw $S=(x,x+1)$."
+   ],
+   "rozwiazanie": "$15=2\\cdot\\frac12\\cdot|AB|\\cdot\\sqrt5$, więc $|AB|=3\\sqrt5$ i $|AS|^2=45+5=50$. Dla $S=(x,x+1)$: $(x-1)^2+(x-1)^2=50$, czyli $(x-1)^2=25$, $x=6$ lub $x=-4$. Stąd $S=(6,7)$ lub $S=(-4,-3)$.",
+   "opowiesc": "Szukamy środka $S$ okręgu. Wiemy, że leży na prostej $y=x+1$, więc brakuje nam jednej informacji: odległości $S$ od punktu $A$. Wydobędziemy ją z pola czworokąta $ABSC$. Warto narysować okrąg, dwie styczne i odcinek $AS$.\n\n---\n\nPromień poprowadzony do punktu styczności jest prostopadły do stycznej, zatem trójkąty $ABS$ i $ACS$ są prostokątne. Mają wspólną przeciwprostokątną $AS$ i równe przyprostokątne $BS$ i $CS$, więc są przystające. Pole czworokąta jest sumą ich pól:\n$$15=2\\cdot\\frac12\\cdot|AB|\\cdot\\sqrt5.$$\nStąd\n$$|AB|=\\frac{15}{\\sqrt5}=3\\sqrt5.$$\n\n---\n\nZ twierdzenia Pitagorasa w trójkącie $ABS$\n$$|AS|^2=\\left(3\\sqrt5\\right)^2+\\left(\\sqrt5\\right)^2=50.$$\nOdległość $|AS|=5\\sqrt2$ jest większa od promienia $\\sqrt5$, tak jak wymaga treść zadania.\n\n---\n\nPunkt $S$ leży na prostej $y=x+1$, więc ma współrzędne $(x,x+1)$. Kwadrat jego odległości od $A=(1,2)$ jest równy\n$$(x-1)^2+(x+1-2)^2=2(x-1)^2.$$\nRozwiązujemy równanie $2(x-1)^2=50$. Otrzymujemy $(x-1)^2=25$, czyli $x-1=5$ lub $x-1=-5$. Zatem $x=6$ lub $x=-4$.\n\n---\n\nWarunki zadania spełniają dwa punkty: $S=(6,7)$ oraz $S=(-4,-3)$.\n\nDwa rozwiązania mają proste wyjaśnienie. Punkt $A=(1,2)$ także leży na prostej $y=x+1$, więc w odległości $5\\sqrt2$ od niego są na tej prostej dwa punkty, po jednym z każdej strony. Punkt $A$ jest środkiem łączącego je odcinka."
+  },
+  {
+   "id": "PR-2024-05-12",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, maj 2024 (termin główny), zad. 12",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R5",
+    "III.R3"
+   ],
+   "latwosc_cke": 0.41,
+   "arkusz": "PR-2024-05",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "**Wyznacz wszystkie wartości parametru $m$, dla których równanie**\n$$x^2-(3m+1)\\cdot x+2m^2+m+1=0$$\n**ma dwa różne rozwiązania rzeczywiste $x_1$, $x_2$ spełniające warunek**\n$$\\begin{aligned}&x_1^3+x_2^3+3\\cdot x_1\\cdot x_2\\cdot(x_1+x_2-3)\\\\&\\quad\\le3m-7 .\\end{aligned}$$\nZapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Poprawna metoda i wynik: $m\\in(-\\infty,-3)$. Punkty przyznaje się za trzy etapy, opisane w uwagach."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Rozwiązanie obu warunków: $m\\in(-\\infty,-3)\\cup(1,+\\infty)$ oraz $m\\le\\frac13$, bez poprawnej części wspólnej."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Warunek $\\Delta\\gt0$ rozwiązany, a drugi warunek w postaci iloczynowej, np. $(3m-1)(3m+1)^2\\le0$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Warunek $\\Delta\\gt0$ rozwiązany, a drugi zapisany jako nierówność z jedną niewiadomą: $(3m+1)^3-9(2m^2+m+1)\\le3m-7$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Warunek $\\Delta\\gt0$ rozwiązany, a drugi przekształcony do postaci $(x_1+x_2)^3-9x_1x_2\\le3m-7$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Rozwiązanie nierówności $\\Delta\\gt0$ albo przekształcenie drugiego warunku do postaci $(x_1+x_2)^3-9x_1x_2\\le3m-7$."
+    }
+   ],
+   "uwagi": [
+    "Etap I, warunek $\\Delta\\gt0$: 1 pkt. Etap II, drugi warunek: do 4 pkt. Etap III, część wspólna: 1 pkt.",
+    "Rozwiązywanie warunku $\\Delta\\ge0$ zamiast $\\Delta\\gt0$: 0 pkt za etap I."
+   ],
+   "odpowiedz": "$m\\in(-\\infty,-3)$",
+   "hint": [
+    "Są dwa warunki: $\\Delta\\gt0$ oraz podana nierówność. Zapisz $x_1^3+x_2^3+3x_1x_2(x_1+x_2)$ jako jedną potęgę.",
+    "Lewa strona to $(x_1+x_2)^3-9x_1x_2$. Po użyciu wzorów Viète’a pogrupuj wyrazy: $27m^3+9m^2-3m-1=9m^2(3m+1)-(3m+1)$."
+   ],
+   "rozwiazanie": "$\\Delta=(3m+1)^2-4(2m^2+m+1)=m^2+2m-3\\gt0$ dla $m\\in(-\\infty,-3)\\cup(1,+\\infty)$. Drugi warunek: $(x_1+x_2)^3-9x_1x_2\\le3m-7$, czyli $(3m+1)^3-9(2m^2+m+1)\\le3m-7$, $27m^3+9m^2-3m-1\\le0$, $(3m-1)(3m+1)^2\\le0$, więc $m\\le\\frac13$. Część wspólna: $m\\in(-\\infty,-3)$.",
+   "opowiesc": "Parametr $m$ ma spełniać dwa warunki jednocześnie. Równanie musi mieć dwa różne rozwiązania, czyli jego wyróżnik ma być dodatni. Rozwiązania mają ponadto spełniać podaną nierówność. Nie będziemy ich obliczać. Wystarczą suma i iloczyn, które znamy ze wzorów Viète’a [czyt. wieta]. Na koniec weźmiemy część wspólną.\n\n---\n\nZaczynamy od wyróżnika:\n$$\\begin{aligned}\\Delta&=(3m+1)^2-4\\left(2m^2+m+1\\right)\\\\&=m^2+2m-3\\\\&=(m+3)(m-1).\\end{aligned}$$\nJest on dodatni dla $m\\in(-\\infty,-3)\\cup(1,+\\infty)$.\n\n---\n\nPrzyjrzyjmy się lewej stronie nierówności. Po otwarciu nawiasu pojawia się w niej\n$$x_1^3+x_2^3+3x_1x_2(x_1+x_2),$$\na to jest rozwinięcie sześcianu sumy $(x_1+x_2)^3$. Zostaje jeszcze składnik $-9x_1x_2$. Warunek ma więc postać\n$$(x_1+x_2)^3-9x_1x_2\\le3m-7.$$\n\n---\n\nZe wzorów Viète’a $x_1+x_2=3m+1$ oraz $x_1x_2=2m^2+m+1$. Podstawiamy:\n$$(3m+1)^3-9\\left(2m^2+m+1\\right)\\le3m-7.$$\nSześcian jest równy $27m^3+27m^2+9m+1$. Po przeniesieniu wszystkiego na lewą stronę i redukcji otrzymujemy\n$$27m^3+9m^2-3m-1\\le0.$$\nGrupujemy wyrazy i wyłączamy wspólny czynnik:\n$$\\begin{aligned}&9m^2(3m+1)-(3m+1)\\\\&\\quad=(3m+1)\\left(9m^2-1\\right)\\\\&\\quad=(3m+1)^2(3m-1).\\end{aligned}$$\n\n---\n\nCzynnik $(3m+1)^2$ nigdy nie jest ujemny, więc nierówność $(3m+1)^2(3m-1)\\le0$ zachodzi dokładnie dla $m\\le\\frac13$. Pierwszy warunek dopuszcza liczby mniejsze od $-3$ oraz większe od $1$. Tylko te pierwsze są nie większe od $\\frac13$.\n\nOba warunki spełniają zatem wszystkie $m\\in(-\\infty,-3)$."
+  },
+  {
+   "id": "PR-2024-05-13.1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, maj 2024 (termin główny), zad. 13.1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.5"
+   ],
+   "latwosc_cke": 0.47,
+   "arkusz": "PR-2024-05",
+   "nr": "13.1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wykaż, że** pole $P$ powierzchni całkowitej graniastosłupa w zależności od długości $a$ krawędzi podstawy graniastosłupa jest określone wzorem\n$$P(a)=\\frac{a^2\\cdot\\sqrt3}{2}+\\frac{13824\\sqrt3}{a}.$$",
+   "wstep": "Rozważamy wszystkie graniastosłupy prawidłowe trójkątne o objętości $3456$, których krawędź podstawy ma długość nie większą niż $8\\sqrt3$.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wyznaczenie wysokości graniastosłupa w zależności od $a$, np. $H=\\frac{13824}{a^2\\sqrt3}$."
+    }
+   ],
+   "uwagi": [
+    "Rozważanie innej bryły albo rozumowanie tylko dla $a=8\\sqrt3$: 0 pkt."
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Podstawą jest trójkąt równoboczny o polu $\\frac{a^2\\sqrt3}{4}$. Z objętości wyznacz wysokość $H$.",
+    "Pole powierzchni całkowitej to dwie podstawy i trzy prostokąty $a\\times H$."
+   ],
+   "rozwiazanie": "$\\frac{a^2\\sqrt3}{4}\\cdot H=3456$, więc $H=\\frac{13824}{a^2\\sqrt3}$. $P=2\\cdot\\frac{a^2\\sqrt3}4+3aH=\\frac{a^2\\sqrt3}2+\\frac{3\\cdot13824}{a\\sqrt3}=\\frac{a^2\\sqrt3}2+\\frac{13824\\sqrt3}{a}$.",
+   "opowiesc": "Mamy wykazać, że pole powierzchni całkowitej graniastosłupa da się zapisać za pomocą jednej zmiennej $a$. Pole zależy od krawędzi podstawy i od wysokości. Objętość jest ustalona, więc pozwoli wyrazić wysokość przez $a$.\n\n---\n\nPodstawą jest trójkąt równoboczny o boku $a$ i polu $\\frac{a^2\\sqrt3}{4}$. Oznaczmy wysokość graniastosłupa przez $H$. Objętość jest równa $3456$:\n$$\\frac{a^2\\sqrt3}{4}\\cdot H=3456.$$\nStąd\n$$H=\\frac{4\\cdot3456}{a^2\\sqrt3}=\\frac{13824}{a^2\\sqrt3}.$$\n\n---\n\nPowierzchnia całkowita składa się z dwóch podstaw i trzech przystających prostokątów o bokach $a$ i $H$:\n$$P=2\\cdot\\frac{a^2\\sqrt3}{4}+3aH.$$\nPodstawiamy wyznaczoną wysokość do drugiego składnika:\n$$3aH=\\frac{3a\\cdot13824}{a^2\\sqrt3}=\\frac{3\\cdot13824}{a\\sqrt3}.$$\nPonieważ $\\frac{3}{\\sqrt3}=\\sqrt3$, otrzymujemy $3aH=\\frac{13824\\sqrt3}{a}$.\n\n---\n\nZatem\n$$P(a)=\\frac{a^2\\sqrt3}{2}+\\frac{13824\\sqrt3}{a},$$\nco należało wykazać. Pierwszy składnik to pole obu podstaw, a drugi to pole powierzchni bocznej."
+  },
+  {
+   "id": "PR-2024-05-13.2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, maj 2024 (termin główny), zad. 13.2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R6",
+    "XIII.R5",
+    "XIII.R4"
+   ],
+   "latwosc_cke": 0.24,
+   "arkusz": "PR-2024-05",
+   "nr": "13.2",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Pole $P$ powierzchni całkowitej graniastosłupa w zależności od długości $a$ krawędzi podstawy graniastosłupa jest określone wzorem\n$$P(a)=\\frac{a^2\\cdot\\sqrt3}{2}+\\frac{13824\\sqrt3}{a}$$\ndla $a\\in\\left(0,8\\sqrt3\\right]$.\n\n**Wyznacz długość krawędzi podstawy tego z rozważanych graniastosłupów, którego pole powierzchni całkowitej jest najmniejsze. Oblicz to najmniejsze pole.** Zapisz obliczenia.",
+   "wstep": "Rozważamy wszystkie graniastosłupy prawidłowe trójkątne o objętości $3456$, których krawędź podstawy ma długość nie większą niż $8\\sqrt3$.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Uzasadnienie, że $P$ przyjmuje wartość najmniejszą dla $a=8\\sqrt3$, i obliczenie tej wartości: $96\\sqrt3+1728$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Uzasadnienie (np. monotoniczność), że wartość najmniejsza jest dla $a=8\\sqrt3$, albo zapisanie bez uzasadnienia, że jest ona dla $a=8\\sqrt3$, i obliczenie $P(8\\sqrt3)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Rozwiązanie równania $P'(a)=0$: $a=24$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pochodna: $P'(a)=a\\sqrt3-\\frac{13824\\sqrt3}{a^2}$."
+    }
+   ],
+   "odpowiedz": "$a=8\\sqrt3$, $P=96\\sqrt3+1728$",
+   "hint": [
+    "Oblicz pochodną i jej miejsce zerowe. Sprawdź, czy leży ono w przedziale $\\left(0,8\\sqrt3\\right]$.",
+    "W całym przedziale pochodna ma jeden znak. Co to mówi o wartości funkcji na prawym końcu przedziału?"
+   ],
+   "rozwiazanie": "$P'(a)=a\\sqrt3-\\frac{13824\\sqrt3}{a^2}=\\frac{\\sqrt3(a^3-13824)}{a^2}$. $P'(a)=0$ dla $a=24\\gt8\\sqrt3$, więc $P'(a)\\lt0$ w całym przedziale $\\left(0,8\\sqrt3\\right]$ i $P$ jest w nim malejąca. Najmniejsza wartość: $P(8\\sqrt3)=\\frac{192\\sqrt3}{2}+\\frac{13824}{8}=96\\sqrt3+1728$.",
+   "opowiesc": "Wszystkie rozważane graniastosłupy mają tę samą objętość $3456$, ale różne kształty. Szukamy tego, który ma najmniejsze pole powierzchni całkowitej. Krawędź podstawy może mieć długość najwyżej $8\\sqrt3$ i to ograniczenie okaże się bardzo ważne. Zanim zaczniemy liczyć, obejrzyjmy tę rodzinę.\n\n@ruch graniastoslup-3456\n\nPo lewej stronie widzimy graniastosłup, a po prawej wykres jego pola. Linia ciągła odpowiada dozwolonym długościom krawędzi, a kreskowana pokazuje, jak wykres biegłby dalej, gdyby nie było ograniczenia. Przesuńmy suwak do obu końców. Czy pole gdzieś na linii ciągłej zaczyna rosnąć?\n\nNa lewym krańcu graniastosłup jest wąski i bardzo wysoki. Gdy $a$ zbliża się do zera, podstawy prawie znikają, lecz wysokość rośnie tak szybko, że pole ścian bocznych zwiększa się bez ograniczeń. Tam wartości najmniejszej nie znajdziemy. Prawy koniec $a=8\\sqrt3$ należy do dziedziny, więc może być miejscem, w którym pole jest najmniejsze.\n\n---\n\nSprawdzimy to za pomocą pochodnej funkcji\n$$P(a)=\\frac{a^2\\sqrt3}{2}+\\frac{13824\\sqrt3}{a}.$$\nPochodną drugiego składnika obliczamy, pamiętając, że pochodną funkcji $\\frac1a$ jest $-\\frac1{a^2}$:\n$$P'(a)=a\\sqrt3-\\frac{13824\\sqrt3}{a^2}.$$\nSprowadzamy do wspólnego mianownika:\n$$P'(a)=\\frac{\\sqrt3\\left(a^3-13824\\right)}{a^2}.$$\n\n---\n\nPochodna jest równa zeru, gdy $a^3=13824$, czyli dla $a=24$. Tymczasem $8\\sqrt3\\approx13{,}86$, więc liczba $24$ leży poza dziedziną. W całym przedziale $\\left(0,8\\sqrt3\\right]$ mamy $a\\lt24$, a zatem $a^3\\lt13824$ i pochodna jest ujemna. Funkcja $P$ maleje w całej swojej dziedzinie, dlatego najmniejszą wartość przyjmuje na jej prawym końcu, dla $a=8\\sqrt3$.\n\n---\n\nObliczmy tę wartość. Mamy $\\left(8\\sqrt3\\right)^2=192$, więc\n$$\\begin{aligned}P\\left(8\\sqrt3\\right)&=\\frac{192\\sqrt3}{2}+\\frac{13824\\sqrt3}{8\\sqrt3}\\\\&=96\\sqrt3+1728\\approx1894{,}3.\\end{aligned}$$\n\n---\n\nNajmniejsze pole powierzchni całkowitej ma graniastosłup o krawędzi podstawy $8\\sqrt3$, a pole to jest równe $96\\sqrt3+1728$.\n\nMiejsce zerowe pochodnej jest tylko kandydatem na ekstremum i musi należeć do dziedziny. W tym zadaniu do niej nie należy, więc o odpowiedzi decyduje monotoniczność funkcji i koniec przedziału."
+  }
+ ]
+}

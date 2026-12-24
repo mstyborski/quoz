@@ -34,6 +34,11 @@ class Arkusz:
             for t in self.T:
                 if t.get('latwosc_cke') is None and L.get(t['id']) is not None: t['latwosc_cke'] = L[t['id']]
         except (OSError, KeyError, ValueError): pass
+        # arkusz spoza indeksu bazy: łatwości z tabeli w latwosci_cke.py
+        from latwosci_cke import CKE
+        for t in self.T:
+            w = CKE.get(self.meta['id'], {}).get(t['nr'])
+            if t.get('latwosc_cke') is None and w is not None: t['latwosc_cke'] = w / 100
         out = os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'arkusze', self.meta['id'] + '.json')
         json.dump({'arkusz': self.meta, 'tasks': self.T}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print(self.meta['id'], len(self.T), 'pozycji,', sum(t['pkt'] for t in self.T if not t.get('blizniak_od')), 'pkt')

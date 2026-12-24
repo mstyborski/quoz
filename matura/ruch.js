@@ -277,6 +277,37 @@
   };
 
 
+  // PR-2024-05-13.2: graniastosłup prawidłowy trójkątny o objętości 3456; pole P(a), a ∈ (0, 8√3], dalszy ciąg wykresu kreskowany (minimum dla a = 24 poza przedziałem)
+  F['graniastoslup-3456'] = el => {
+    const R = 8 * Math.sqrt(3), P = a => a * a * Math.sqrt(3) / 2 + 13824 * Math.sqrt(3) / a, Hf = a => 13824 / (a * a * Math.sqrt(3));
+    const X = a => 112 + a * 5.4, Y = p => 178 - (p - 1000) / 3000 * 158, S = 1.25;
+    const krzywa = (a, b) => { let d = ''; for (let i = 0; i <= 60; i++) { const x = a + (b - a) * i / 60; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(P(x)).toFixed(1) } return d };
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 206" role="img" aria-label="Graniastosłup o objętości 3456 i wykres jego pola powierzchni całkowitej">
+      <polygon class="r-t"/><g class="r-e"></g>
+      <path d="M${X(0)} 178H292M${X(0)} 178V12" class="r-ax"/>
+      ${[8, 16, 24, 32].map(v => `<path d="M${X(v)} 178v4" class="r-ax"/><text x="${X(v)}" y="195" text-anchor="middle">${v}</text>`).join('')}
+      ${[1000, 2000, 3000, 4000].map(v => `<path d="M${X(0) - 4} ${Y(v)}h4" class="r-ax"/><text x="${X(0) - 7}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
+      <text x="292" y="172" text-anchor="end" class="i">a</text><text x="${X(0) + 7}" y="18" class="i">P</text>
+      <path d="${krzywa(6.1, R)}" class="r-axs" fill="none"/><path d="${krzywa(R, 33)}" class="r-h" fill="none"/>
+      <circle r="5" class="r-now"/></svg>
+      <label class="rsl"><span>Przesuń suwak: krawędź podstawy <i>a</i> = <b class="r-av"></b></span>
+      <input type="range" min="80" max="139" step="1" value="90" aria-label="krawędź podstawy a"></label>
+      <div class="rout"></div>`;
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const k = +inp.value, a = k === 139 ? R : k / 10, H = Hf(a), z = a * Math.sqrt(3) / 2;
+      const pt = (x, w, y) => [22 + S * (x + 0.42 * w), 178 - S * (y + 0.3 * w)];
+      const B = [pt(0, 0, 0), pt(a, 0, 0), pt(a / 2, z, 0)], T = [pt(0, 0, H), pt(a, 0, H), pt(a / 2, z, H)];
+      const L = (u, v, d) => `<line x1="${u[0]}" y1="${u[1]}" x2="${v[0]}" y2="${v[1]}" class="${d ? 'r-h' : 'r-axs'}"/>`;
+      q('.r-t').setAttribute('points', [B[0], B[1], T[1], T[0]].map(p => p.join(',')).join(' '));
+      q('.r-e').innerHTML = L(B[0], B[1]) + L(B[0], B[2], 1) + L(B[1], B[2], 1) + L(B[2], T[2], 1) + L(B[0], T[0]) + L(B[1], T[1]) + L(T[0], T[1]) + L(T[1], T[2]) + L(T[2], T[0]);
+      const c = q('.r-now'); c.setAttribute('cx', X(a)); c.setAttribute('cy', Y(P(a)));
+      q('.r-av').textContent = k === 139 ? '8√3' : pl(a, 1);
+      q('.rout').innerHTML = `Wysokość <i>H</i> ≈ <b>${pl(H, 1)}</b>, pole <i>P</i> ≈ <b>${pl(P(a), 0)}</b>`;
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   // PR-2026-05-12.2: kwietnik – trójkąt równoramienny opisany na kole o promieniu 2; podstawa x, pole P(x) = 2x³/(x² − 16)
   F['kwietnik'] = el => {
     const h = x => 4 * x * x / (x * x - 16), P = x => 2 * x * x * x / (x * x - 16);

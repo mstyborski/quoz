@@ -41,7 +41,7 @@
     "Porównaj $10\\,000\\cdot1{,}06^2$ z $10\\,000\\cdot1{,}05\\cdot1{,}07$."
    ],
    "rozwiazanie": "A: $10\\,000\\cdot1{,}06^2=11\\,236$ zł. B: $10\\,000\\cdot1{,}05\\cdot1{,}07=11\\,235$ zł. Oferta A daje o $1$ zł więcej.",
-   "latwosc_est": 0.63,
+   "latwosc_est": 0.65,
    "opowiesc": "Mamy porównać dwie lokaty i powiedzieć, która po dwóch latach da więcej. Na pierwszy rzut oka oferty są równie dobre, bo $6+6=5+7$. Procenty z kolejnych lat się jednak nie dodają: w drugim roku odsetki nalicza się także od odsetek z pierwszego roku. Obliczymy więc obie kwoty końcowe i je porównamy.\n\n---\n\nWzrost o $6\\%$ to mnożenie przez $1{,}06$. W ofercie A mnożymy tak dwa razy:\n$$10\\,000\\cdot1{,}06^2=11\\,236.$$\nW ofercie B najpierw mnożymy przez $1{,}05$, a potem przez $1{,}07$:\n$$10\\,000\\cdot1{,}05\\cdot1{,}07=11\\,235.$$\n\n---\n\nOferta A da po dwóch latach $11\\,236$ zł, a oferta B $11\\,235$ zł, więc korzystniejsza jest oferta A, dokładnie o $1$ zł.\n\nTa złotówka nie wzięła się z przypadku. Zauważmy, że $1{,}05=1{,}06-0{,}01$ i $1{,}07=1{,}06+0{,}01$, więc ze wzoru na różnicę kwadratów\n$$1{,}05\\cdot1{,}07=1{,}06^2-0{,}01^2.$$\nIloczyn dwóch liczb o ustalonej sumie jest największy wtedy, gdy liczby są równe. Dlatego dwa równe oprocentowania zawsze wygrywają z dwoma różnymi o tej samej sumie."
   },
   {
@@ -77,7 +77,7 @@
     "Każdy z trzech składników dzielisz przez $4ab$, także ostatni."
    ],
    "rozwiazanie": "$12a^2b+8ab^2+4ab=4ab(3a+2b+1)$, więc drugi bok ma długość $3a+2b+1$.",
-   "latwosc_est": 0.72,
+   "latwosc_est": 0.73,
    "opowiesc": "Znamy pole prostokąta i długość jednego boku, a szukamy drugiego boku. Pole jest iloczynem boków, więc drugi bok otrzymamy, dzieląc pole przez $4ab$. Najwygodniej zrobić to przez wyłączenie $4ab$ przed nawias.\n\n---\n\nDzielimy przez $4ab$ każdy z trzech składników. Mamy $12a^2b:4ab=3a$ oraz $8ab^2:4ab=2b$, a ostatni składnik podzielony przez samego siebie daje $1$. Stąd\n$$\\begin{aligned}&12a^2b+8ab^2+4ab\\\\&=4ab(3a+2b+1).\\end{aligned}$$\n\n---\n\nDrugi bok ma długość $3a+2b+1$, czyli poprawna jest odpowiedź B. Najłatwiej zgubić tu jedynkę. Aby się upewnić, że wszystko jest na miejscu, mnożymy nawias z powrotem: $4ab\\cdot1$ przywraca trzeci składnik pola."
   },
   {
@@ -197,7 +197,7 @@
     "Wierzchołek ma pierwszą współrzędną $3$, więc w przedziale $[0,2]$ funkcja rośnie."
    ],
    "rozwiazanie": "$p=3\\notin[0,2]$, ramiona w dół, więc $f$ rośnie w $[0,2]$. $f(2)=8+c=5$, $c=-3$. Najmniejsza wartość: $f(0)=-3$.",
-   "latwosc_est": 0.58,
+   "latwosc_est": 0.52,
    "opowiesc": "Mamy wyznaczyć współczynnik $c$, gdy znamy największą wartość funkcji w przedziale $[0,2]$, a potem znaleźć wartość najmniejszą. Najważniejsze pytanie brzmi: dla jakiego argumentu z tego przedziału funkcja przyjmuje wartość największą? Odpowie na nie położenie wierzchołka paraboli.\n\n---\n\nWspółczynnik przy $x^2$ jest ujemny, więc ramiona paraboli są skierowane w dół. Pierwsza współrzędna wierzchołka to\n$$p=\\frac{-6}{2\\cdot(-1)}=3.$$\nLiczba $3$ leży poza przedziałem $[0,2]$, na prawo od niego. Na lewo od wierzchołka funkcja rośnie, więc rośnie w całym przedziale $[0,2]$. Wartość największą przyjmuje zatem na jego prawym końcu, a najmniejszą na lewym.\n\n---\n\nNajwiększa wartość to\n$$f(2)=-4+12+c=8+c.$$\nZ warunku zadania $8+c=5$, więc $c=-3$.\n\n---\n\nNajmniejsza wartość to $f(0)=c=-3$.\n\nSzukany współczynnik to $c=-3$, a najmniejsza wartość funkcji w przedziale $[0,2]$ jest równa $-3$. Gdybyśmy bez sprawdzenia przyjęli, że największa wartość jest w wierzchołku, otrzymalibyśmy $9+c=5$, czyli błędny wynik $c=-4$. Dlatego pracę z przedziałem zaczynamy od pytania, po której jego stronie leży wierzchołek."
   },
   {
@@ -253,7 +253,7 @@
     "$a_{n+1}-a_n=2n-8$. Dla jakich $n$ ta różnica jest ujemna, a dla jakich równa zeru?"
    ],
    "rozwiazanie": "$a_{n+1}-a_n=2n-8<0$ dla $n\\in\\{1,2,3\\}$, a dla $n=4$ różnica jest równa $0$. Najmniejsze wyrazy: $a_4=a_5=-20$.",
-   "latwosc_est": 0.72,
+   "latwosc_est": 0.73,
    "opowiesc": "Mamy znaleźć najmniejszy wyraz ciągu i policzyć, ile razy następny wyraz jest mniejszy od poprzedniego. Oba pytania dotyczą tego, kiedy ciąg maleje, a kiedy rośnie. Zbadamy więc różnicę sąsiednich wyrazów.\n\n---\n\nObliczamy\n$$\\begin{aligned}a_{n+1}&=(n+1)^2-9(n+1)\\\\&=n^2-7n-8.\\end{aligned}$$\nStąd\n$$a_{n+1}-a_n=2n-8.$$\n\n---\n\nRóżnica $2n-8$ jest ujemna dla $n<4$, czyli dla $n=1$, $n=2$ i $n=3$. Są to trzy liczby i one odpowiadają na drugie pytanie. Dla $n=4$ różnica jest równa zeru, więc $a_5=a_4$. Dla $n>4$ różnica jest dodatnia i wyrazy rosną.\n\n---\n\nCiąg maleje do czwartego wyrazu, piąty jest taki sam, a dalej wyrazy są coraz większe. Najmniejsza wartość to\n$$a_4=16-36=-20.$$\n\nW pierwszą lukę wpisujemy $-20$, a w drugą $3$. Wykres funkcji $y=x^2-9x$ ma wierzchołek dla $x=4{,}5$, dokładnie w połowie drogi między $4$ a $5$. To dlatego wyrazy o tych numerach są równe."
   },
   {
@@ -296,7 +296,7 @@
     "Ten sam sinus mają kąt ostry i kąt rozwarty: $60^\\circ$ i $120^\\circ$. W każdym przypadku użyj twierdzenia cosinusów."
    ],
    "rozwiazanie": "$\\frac12\\cdot5\\cdot8\\sin\\gamma=10\\sqrt3$, $\\sin\\gamma=\\frac{\\sqrt3}2$, $\\gamma=60^\\circ$ albo $\\gamma=120^\\circ$. $|AB|^2=89-80\\cos\\gamma$, czyli $49$ albo $129$. Stąd $|AB|=7$ albo $|AB|=\\sqrt{129}$.",
-   "latwosc_est": 0.42,
+   "latwosc_est": 0.4,
    "opowiesc": "Znamy dwa boki trójkąta i jego pole, a szukamy trzeciego boku. Gdybyśmy znali kąt między danymi bokami, wystarczyłoby twierdzenie cosinusów. Ten kąt wyznaczymy z pola. Okaże się, że pasują dwa kąty, więc odpowiedzi też będą dwie.\n\n---\n\nOznaczmy $\\gamma=|\\sphericalangle ACB|$. Jest to kąt między bokami o długościach $5$ i $8$, więc\n$$\\frac12\\cdot5\\cdot8\\cdot\\sin\\gamma=10\\sqrt3.$$\nStąd $20\\sin\\gamma=10\\sqrt3$, czyli $\\sin\\gamma=\\frac{\\sqrt3}2$.\n\n---\n\nKąt trójkąta ma miarę od $0^\\circ$ do $180^\\circ$. W tym zakresie sinus równy $\\frac{\\sqrt3}2$ mają dwa kąty: $60^\\circ$ oraz $180^\\circ-60^\\circ=120^\\circ$. Treść zadania nie wyklucza żadnego z nich.\n\n---\n\nZapisujemy twierdzenie cosinusów:\n$$\\begin{aligned}|AB|^2&=5^2+8^2-2\\cdot5\\cdot8\\cos\\gamma\\\\&=89-80\\cos\\gamma.\\end{aligned}$$\nDla $\\gamma=60^\\circ$ mamy $\\cos\\gamma=\\frac12$, więc $|AB|^2=89-40=49$ i $|AB|=7$.\n\nDla $\\gamma=120^\\circ$ mamy $\\cos\\gamma=-\\frac12$, więc $|AB|^2=89+40=129$ i $|AB|=\\sqrt{129}$.\n\n---\n\nBok $AB$ ma długość $7$ albo $\\sqrt{129}$. Pole i dwa boki nie wyznaczają trójkąta jednoznacznie: przy tej samej podstawie i tej samej wysokości trójkąt może się pochylić do środka albo na zewnątrz."
   },
   {
@@ -369,7 +369,7 @@
     "Symetria względem osi $Oy$ zmienia znak pierwszej współrzędnej: $(3,-2)\\to(-3,-2)$."
    ],
    "rozwiazanie": "Środek $(3,-2)$ przechodzi na $(-3,-2)$, a promień się nie zmienia, więc obraz ma równanie $(x+3)^2+(y+2)^2=5$.",
-   "latwosc_est": 0.66,
+   "latwosc_est": 0.65,
    "opowiesc": "Mamy znaleźć równanie obrazu okręgu w symetrii względem osi $Oy$. Okrąg jest wyznaczony przez środek i promień. Symetria zachowuje odległości, więc promień się nie zmieni. Wystarczy znaleźć obraz środka.\n\n---\n\nZ równania $(x-3)^2+(y+2)^2=5$ odczytujemy środek $(3,-2)$ i promień $\\sqrt5$. Symetria względem osi $Oy$ przenosi punkt na drugą stronę tej osi, na tę samą wysokość. Zmienia się więc znak pierwszej współrzędnej, a druga zostaje: środkiem obrazu jest punkt $(-3,-2)$.\n\n---\n\nOkrąg o środku $(-3,-2)$ i promieniu $\\sqrt5$ ma równanie\n$$(x+3)^2+(y+2)^2=5,$$\nwięc poprawna jest odpowiedź C."
   },
   {
@@ -406,7 +406,7 @@
     "Skala jest równa $2$, więc objętość naczynia jest $2^3=8$ razy większa od objętości wody."
    ],
    "rozwiazanie": "Skala podobieństwa naczynia do stożka wody jest równa $2$, więc naczynie mieści $2^3\\cdot3=24$ szklanki. Trzeba dolać $24-3=21$ szklanek.",
-   "latwosc_est": 0.63,
+   "latwosc_est": 0.49,
    "opowiesc": "Mamy ustalić, ile wody trzeba dolać do stożkowego naczynia, w którym woda sięga połowy wysokości. Naczynie rozszerza się ku górze, więc górna połowa mieści znacznie więcej niż dolna. Porównamy objętości dwóch stożków podobnych: tego, który tworzy woda, i całego naczynia.\n\n---\n\nOba stożki mają wspólny wierzchołek i tę samą oś, a powierzchnia wody jest równoległa do brzegu naczynia. Są to więc bryły podobne. Naczynie jest dwa razy wyższe od stożka wody, zatem skala podobieństwa jest równa $2$.\n\n---\n\nObjętości brył podobnych mają się do siebie jak sześcian skali, więc naczynie mieści $2^3=8$ razy więcej wody, niż już wlano. To $8\\cdot3=24$ szklanki.\n\n---\n\nTrzy szklanki są już w naczyniu, więc trzeba dolać $24-3=21$ szklanek. Poprawna jest odpowiedź C. Warto to zapamiętać przy deserze: pucharek w kształcie stożka napełniony do połowy wysokości zawiera zaledwie jedną ósmą całej porcji."
   },
   {
@@ -441,7 +441,7 @@
     "Przy ustalonej liczbie pięciozłotówek wystarczy wybrać liczbę dwuzłotówek, bo resztę dopełnią monety jednozłotowe."
    ],
    "rozwiazanie": "Bez pięciozłotówek: od $0$ do $5$ dwuzłotówek, $6$ sposobów. Jedna pięciozłotówka: zostaje $5$ zł, od $0$ do $2$ dwuzłotówek, $3$ sposoby. Dwie pięciozłotówki: $1$ sposób. Razem $6+3+1=10$.",
-   "latwosc_est": 0.56,
+   "latwosc_est": 0.52,
    "opowiesc": "Mamy policzyć, na ile sposobów można złożyć $10$ zł z monet jednozłotowych, dwuzłotowych i pięciozłotowych. Sposobów jest niewiele, więc wystarczy je wypisać, ale w ustalonym porządku. Dzięki niemu żadnego nie pominiemy i żadnego nie policzymy dwa razy.\n\n---\n\nPorządkujemy sposoby według liczby pięciozłotówek, bo największy nominał daje najmniej możliwości. Może ich być $0$, $1$ albo $2$. W każdym z tych przypadków wybieramy liczbę dwuzłotówek, a brakującą kwotę dopełniają monety jednozłotowe, i to zawsze na jeden sposób.\n\n---\n\nGdy nie używamy pięciozłotówek, liczba dwuzłotówek może być równa $0$, $1$, $2$, $3$, $4$ albo $5$. To $6$ sposobów.\n\nGdy używamy jednej pięciozłotówki, do zapłacenia zostaje $5$ zł. Dwuzłotówek może być $0$, $1$ albo $2$, czyli mamy $3$ sposoby.\n\nGdy używamy dwóch pięciozłotówek, kwota jest już zapłacona. To $1$ sposób.\n\n---\n\nŁącznie mamy $6+3+1=10$ sposobów zapłacenia $10$ zł."
   },
   {
@@ -477,7 +477,7 @@
     "Par z większą drugą liczbą jest tyle samo co par z większą pierwszą."
    ],
    "rozwiazanie": "$|\\Omega|=64$. Remisów jest $8$, a pozostałe $56$ par dzieli się po równo: $|A|=28$. $P(A)=\\frac{28}{64}=\\frac7{16}$.",
-   "latwosc_est": 0.61,
+   "latwosc_est": 0.63,
    "opowiesc": "Mamy obliczyć prawdopodobieństwo tego, że drugi wynik będzie większy od pierwszego. Kostka jest symetryczna, więc wszystkie pary wyników są jednakowo prawdopodobne i możemy skorzystać z klasycznej definicji prawdopodobieństwa. Zdarzeń sprzyjających nie będziemy wypisywać. Policzymy je dzięki symetrii.\n\n---\n\nW każdym rzucie może wypaść jedna z ośmiu liczb, więc wszystkich par wyników jest $8\\cdot8=64$.\n\n---\n\nPary dzielą się na trzy rodzaje: w drugim rzucie wypada więcej, w drugim rzucie wypada mniej albo wyniki są równe. Równych wyników jest $8$, od $(1,1)$ do $(8,8)$. Zostają $64-8=56$ par. Jeśli w parze $(a,b)$ druga liczba jest większa, to w parze $(b,a)$ jest mniejsza, więc oba pozostałe rodzaje są równie liczne. Par z większą drugą liczbą jest zatem $56:2=28$.\n\n---\n\nSzukane prawdopodobieństwo jest równe\n$$\\frac{28}{64}=\\frac7{16}.$$\nWynik jest nieco mniejszy od $\\frac12$ i tak być powinno, bo część szans zabierają remisy."
   },
   {
@@ -521,7 +521,7 @@
     "Wierzchołek paraboli wypada dla $x=5$, ale $x$ musi być liczbą parzystą. Skorzystaj z symetrii paraboli."
    ],
    "rozwiazanie": "$P(x)=(30-x)(120+6x)=6(30-x)(20+x)$, $p=\\frac{30-20}2=5$. Obniżka jest parzysta, a najbliżej $5$ leżą $4$ i $6$, tak samo odległe od osi symetrii: $P(4)=26\\cdot144=3744$, $P(6)=24\\cdot156=3744$. Ceny: $26$ zł i $24$ zł.",
-   "latwosc_est": 0.52,
+   "latwosc_est": 0.47,
    "opowiesc": "Mamy znaleźć ceny biletu, przy których kino zarobi na seansie najwięcej. Niższa cena przyciąga widzów, ale każdy z nich płaci mniej. Zapiszemy przychód jako funkcję obniżki, znajdziemy wierzchołek paraboli, a potem uwzględnimy to, że cenę zmienia się tylko o wielokrotność $2$ zł.\n\n---\n\nOznaczmy obniżkę w złotych przez $x$. Bilet kosztuje wtedy $30-x$ złotych, a na seans przychodzi $120+6x$ widzów. Przychód to iloczyn ceny i liczby widzów:\n$$P(x)=(30-x)(120+6x).$$\nObniżka jest liczbą parzystą. Nie może być ujemna ani większa od $30$, a warunek $120+6x\\le300$, wynikający z liczby miejsc, także daje $x\\le30$.\n\n---\n\nWyłączamy szóstkę z drugiego nawiasu: $P(x)=6(30-x)(20+x)$. Miejscami zerowymi funkcji kwadratowej o tym wzorze są $30$ i $-20$, a wierzchołek leży w połowie drogi między nimi:\n$$p=\\frac{30+(-20)}2=5.$$\nRamiona paraboli są skierowane w dół, więc im bliżej liczby $5$ leży argument, tym większa jest wartość.\n\n---\n\nObniżki o $5$ zł automat nie przyjmie. Najbliższe liczby parzyste to $4$ i $6$. Obie są odległe od osi symetrii o $1$, więc dają ten sam przychód:\n$$\\begin{aligned}P(4)&=26\\cdot144=3744,\\\\P(6)&=24\\cdot156=3744.\\end{aligned}$$\nPozostałe parzyste obniżki leżą dalej od $5$, więc dają mniejszy przychód.\n\n---\n\nNajwiększy przychód, równy $3744$ zł, kino osiąga przy cenie $26$ zł oraz przy cenie $24$ zł. Gdyby cenę wolno było ustalić dowolnie, najlepsza byłaby cena $25$ zł z przychodem $3750$ zł. Automat biletowy kosztuje więc właściciela $6$ zł na każdym seansie."
   }
  ]

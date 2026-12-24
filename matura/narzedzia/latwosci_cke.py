@@ -3,6 +3,9 @@
 i kolumna latwosc w indeksie bazy CKE (content.json).
 
 Źródła (dane ogólnopolskie, tabela „Poziom wykonania zadań”):
+  2024: CKE, Sprawozdanie za rok 2024. Egzamin maturalny (formuła 2023). Matematyka, PP – tabela 5, PR – tabela 10;
+        https://www.oke.poznan.pl/files/cms/836/em2023_matematyka_raport_kraj_2024.pdf
+        (kontrola: średnie ważone punktami 63,0% i 33,2% zgadzają się ze średnimi wynikami 63% i 33%)
   2025: CKE, Sprawozdanie za rok 2025. Egzamin maturalny. Matematyka (publikacja 19 września 2025 r.),
         PP – tabela 5, PR – tabela 10; https://www.oke.waw.pl/wp-content/uploads/2025/09/sprawozdanie_matura2025_matematyka.pdf
   2026: wartości wpisane wcześniej do PP-2026-05 i PR-2026-05 (sprawozdanie CKE 2026) – skrypt ich nie zmienia.
@@ -14,6 +17,12 @@ import json, os
 
 DATA = os.path.join(os.path.dirname(__file__), '..', 'data')
 CKE = {
+    'PP-2024-05': {'1': 83, '2': 76, '3': 56, '4': 74, '5': 79, '6': 63, '7': 82, '8': 84, '9': 79, '10': 57, '11': 71, '12': 57,
+                   '13': 65, '14.1': 53, '14.2': 79, '14.3': 62, '14.4': 55, '15': 77, '16': 78, '17': 40, '18': 61, '19': 60, '20': 70,
+                   '21': 77, '22': 64, '23': 66, '24': 41, '25.1': 70, '25.2': 80, '26': 23, '27': 85, '28': 74, '29': 78, '30': 64,
+                   '31': 35},
+    'PR-2024-05': {'1': 48, '2': 31, '3': 47, '4': 50, '5': 62, '6': 18, '7': 42, '8': 15, '9': 18, '10': 29, '11': 18, '12': 41,
+                   '13.1': 47, '13.2': 24},
     'PP-2025-05': {'1': 71, '2': 67, '3': 80, '4': 75, '5': 37, '6': 76, '7': 65, '8': 65, '9': 37, '10': 68, '11': 69, '12.1': 65,
                    '12.2': 85, '12.3': 51, '13': 75, '14.1': 77, '14.2': 51, '15': 52, '16': 79, '17': 73, '18.1': 81, '18.2': 63,
                    '19': 82, '20': 57, '21': 56, '22': 72, '23': 81, '24': 63, '25': 51, '26': 66, '27': 73, '28': 84, '29': 91,

@@ -40,7 +40,7 @@
     "$3^{-2{,}4+0{,}4}=3^{-2}$; pozostaje potęga o wykładniku $\\tfrac12$."
    ],
    "rozwiazanie": "$\\left(3^{-2{,}4}\\cdot3^{0{,}4}\\right)^{\\frac12}=\\left(3^{-2}\\right)^{\\frac12}=3^{-1}=\\dfrac13$.",
-   "latwosc_est": 0.71,
+   "latwosc_est": 0.73,
    "opowiesc": "Mamy obliczyć liczbę $\\left(3^{-2{,}4}\\cdot3^{\\frac25}\\right)^{\\frac12}$. Wszystkie potęgi mają tę samą podstawę $3$, więc cała praca sprowadza się do działań na wykładnikach.\n\n---\n\nPrzy mnożeniu potęg o tej samej podstawie wykładniki dodajemy. Jeden z nich zapisano ułamkiem zwykłym, a drugi dziesiętnym, więc ujednolicamy zapis: $\\frac25=0{,}4$. Zatem\n$$3^{-2{,}4}\\cdot3^{0{,}4}=3^{-2{,}4+0{,}4}=3^{-2}.$$\n\n---\n\nPrzy potęgowaniu potęgi wykładniki mnożymy:\n$$\\left(3^{-2}\\right)^{\\frac12}=3^{-2\\cdot\\frac12}=3^{-1}=\\frac13.$$\n\nPoprawna jest odpowiedź C. Liczba $0{,}3$ z odpowiedzi D jest bliska $\\frac13$, ale nie jest jej równa, bo $\\frac13=0{,}333\\ldots$"
   },
   {
@@ -76,7 +76,7 @@
     "$\\log_2\\tfrac{96}3=\\log_232$."
    ],
    "rozwiazanie": "$\\log_296-\\log_23=\\log_2\\dfrac{96}{3}=\\log_232=5$, bo $2^5=32$.",
-   "latwosc_est": 0.77,
+   "latwosc_est": 0.78,
    "opowiesc": "Mamy obliczyć różnicę $\\log_296-\\log_23$. Żaden z tych logarytmów osobno nie jest liczbą całkowitą, ale różnicę logarytmów o tej samej podstawie można zapisać jako jeden logarytm.\n\n---\n\nRóżnica logarytmów jest logarytmem ilorazu:\n$$\\log_296-\\log_23=\\log_2\\frac{96}3=\\log_232.$$\n\n---\n\nPytamy, do jakiej potęgi trzeba podnieść $2$, aby otrzymać $32$. Ponieważ $2^5=32$, wynikiem jest $5$.\n\nPoprawna jest odpowiedź D. W odpowiedzi A zamiast ilorazu pojawiła się różnica liczb, $96-3=93$. Wzoru na logarytm różnicy nie ma, więc warto pamiętać, że odejmowaniu logarytmów odpowiada dzielenie liczb."
   },
   {
@@ -112,7 +112,7 @@
     "$K\\cdot1{,}05^2=4851$, gdzie $1{,}05^2=1{,}1025$."
    ],
    "rozwiazanie": "$K\\cdot1{,}05^2=4851$, $1{,}1025K=4851$, $K=4400$. Sprawdzenie: $4400\\to4620\\to4851$.",
-   "latwosc_est": 0.78,
+   "latwosc_est": 0.79,
    "opowiesc": "Mamy obliczyć, ile pieniędzy wpłacono na dwuletnią lokatę, jeśli na koniec było na niej $4851$ zł. Oznaczymy wpłaconą kwotę przez $K$ i prześledzimy, jak rosła.\n\n---\n\nPowiększenie kwoty o $5\\%$ oznacza pomnożenie jej przez $1{,}05$. Po pierwszym roku na lokacie było $1{,}05K$. Odsetki za drugi rok bank liczył już od tej większej kwoty, więc po dwóch latach było\n$$1{,}05\\cdot1{,}05K=1{,}1025K.$$\n\n---\n\nZapisujemy równanie i dzielimy obie strony przez $1{,}1025$:\n$$\\begin{aligned}1{,}1025K&=4851\\\\K&=4400.\\end{aligned}$$\n\nWpłacono $4400$ zł, czyli poprawna jest odpowiedź B. Sprawdźmy: po pierwszym roku kwota wzrosła o $220$ zł, do $4620$ zł, a po drugim o $231$ zł, do $4851$ zł. Drugie odsetki są większe od pierwszych i na tym polega procent składany."
   },
   {
@@ -149,7 +149,7 @@
     "Środek to $\\tfrac{-3+7}2=2$, a odległość od niego do końców wynosi $5$."
    ],
    "rozwiazanie": "Środek przedziału $(-3,7)$ to $\\tfrac{-3+7}2=2$, a odległość do każdego z końców jest równa $5$. Zaznaczono liczby odległe od $2$ o mniej niż $5$: $|x-2|<5$.",
-   "latwosc_est": 0.72,
+   "latwosc_est": 0.79,
    "opowiesc": "Mamy zapisać zaznaczony na osi przedział $(-3,7)$ za pomocą nierówności z wartością bezwzględną. Przypomnijmy, że $|x-a|$ to odległość liczby $x$ od liczby $a$.\n\n---\n\nSzukamy środka przedziału, czyli liczby równo odległej od obu końców:\n$$\\frac{-3+7}2=2.$$\nOd $2$ do $7$ jest $5$ jednostek i tyle samo od $2$ do $-3$.\n\n---\n\nZaznaczone liczby leżą między końcami, więc ich odległość od $2$ jest mniejsza od $5$. Kropki na końcach są puste, dlatego nierówność jest ostra:\n$$|x-2|<5.$$\n\nPoprawna jest odpowiedź A. W odpowiedziach C i D liczby $2$ i $5$ zamieniono miejscami. Pierwsza z nich ma być środkiem przedziału, a druga połową jego długości."
   },
   {
@@ -186,7 +186,7 @@
     "Możesz też rozłożyć wyrażenie na czynniki: $(3n+1)(n+1)$. Jakie są te czynniki, gdy $n$ jest nieparzyste?"
    ],
    "rozwiazanie": "Niech $n=2k+1$, gdzie $k$ jest liczbą całkowitą. Wtedy $3n^2+4n+1=3(4k^2+4k+1)+4(2k+1)+1=12k^2+20k+8=4(3k^2+5k+2)$. Liczba $3k^2+5k+2$ jest całkowita, więc $3n^2+4n+1$ jest podzielne przez $4$.",
-   "latwosc_est": 0.41,
+   "latwosc_est": 0.45,
    "opowiesc": "Mamy wykazać, że dla każdej liczby całkowitej nieparzystej $n$ liczba $3n^2+4n+1$ dzieli się przez $4$. Zaczniemy od zapisania, co to znaczy, że liczba jest nieparzysta, i podstawimy ten zapis do wyrażenia.\n\n---\n\nLiczbę nieparzystą zapisujemy jako $n=2k+1$, gdzie $k$ jest liczbą całkowitą. Podstawiamy:\n$$3(2k+1)^2+4(2k+1)+1.$$\nRozwijamy kwadrat i nawiasy:\n$$\\begin{aligned}&3\\left(4k^2+4k+1\\right)+8k+4+1\\\\&=12k^2+12k+3+8k+5\\\\&=12k^2+20k+8.\\end{aligned}$$\n\n---\n\nKażdy ze składników dzieli się przez $4$, więc wyłączamy ten czynnik przed nawias:\n$$12k^2+20k+8=4\\left(3k^2+5k+2\\right).$$\nLiczba $k$ jest całkowita, więc $3k^2+5k+2$ też jest całkowite.\n\n---\n\nZapisaliśmy $3n^2+4n+1$ jako iloczyn liczby $4$ i liczby całkowitej. Jest to zatem liczba podzielna przez $4$, co należało wykazać.\n\nJest też krótsza droga: $3n^2+4n+1=(3n+1)(n+1)$. Gdy $n$ jest nieparzyste, oba czynniki są parzyste, a iloczyn dwóch liczb parzystych dzieli się przez $4$."
   },
   {
@@ -223,7 +223,7 @@
     "$y=-2x-3$, więc $x-3(-2x-3)+5=0$."
    ],
    "rozwiazanie": "$y=-2x-3$. Po podstawieniu: $x+6x+9+5=0$, $7x=-14$, $x=-2$. Wtedy $y=4-3=1$.",
-   "latwosc_est": 0.64,
+   "latwosc_est": 0.67,
    "opowiesc": "Mamy rozwiązać układ równań\n$$\\begin{cases}x-3y+5=0\\\\2x+y+3=0.\\end{cases}$$\nUżyjemy metody podstawiania. W drugim równaniu przed $y$ nie ma żadnej liczby, więc wygodnie jest wyznaczyć właśnie $y$.\n\n---\n\nZ drugiego równania\n$$y=-2x-3.$$\nPodstawiamy to do pierwszego równania:\n$$\\begin{aligned}x-3(-2x-3)+5&=0\\\\x+6x+9+5&=0\\\\7x&=-14\\\\x&=-2.\\end{aligned}$$\n\n---\n\nObliczamy $y$:\n$$y=-2\\cdot(-2)-3=4-3=1.$$\n\nRozwiązaniem jest para $x=-2$ i $y=1$, czyli poprawna jest odpowiedź C. Pozostałe pary spełniają tylko jedno z równań, dlatego przy sprawdzaniu zawsze podstawiamy liczby do obu."
   },
   {
@@ -260,7 +260,7 @@
     "$\\dfrac{x+3}{(x+2)^2}\\cdot\\dfrac{x(x+2)}{2(x+3)}$ – skróć $x+3$ oraz $x+2$."
    ],
    "rozwiazanie": "$\\dfrac{x+3}{(x+2)^2}\\cdot\\dfrac{x(x+2)}{2(x+3)}=\\dfrac{x}{2(x+2)}=\\dfrac x{2x+4}$.",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.75,
    "opowiesc": "Mamy uprościć iloczyn dwóch wyrażeń wymiernych. Skracać wolno tylko czynniki, więc najpierw rozłożymy liczniki i mianowniki na czynniki.\n\n---\n\nW pierwszym mianowniku rozpoznajemy kwadrat sumy, a w dwóch miejscach wyłączamy wspólny czynnik:\n$$\\begin{aligned}x^2+4x+4&=(x+2)^2,\\\\x^2+2x&=x(x+2),\\\\2x+6&=2(x+3).\\end{aligned}$$\n\n---\n\nZapisujemy iloczyn i skracamy $x+3$ oraz jeden czynnik $x+2$:\n$$\\frac{x+3}{(x+2)^2}\\cdot\\frac{x(x+2)}{2(x+3)}=\\frac x{2(x+2)}.$$\nSkracanie jest dozwolone, bo z założenia $x\\ne-3$ i $x\\ne-2$.\n\n---\n\nPo wymnożeniu mianownika otrzymujemy $\\frac x{2x+4}$, czyli poprawna jest odpowiedź C.\n\nW wyniku nie można już skrócić $x$ z licznika z $2x$ w mianowniku, bo $2x$ jest tam składnikiem sumy, a nie czynnikiem. Dla sprawdzenia wystarczy podstawić $x=1$: pierwotne wyrażenie jest równe $\\frac49\\cdot\\frac38=\\frac16$ i tyle samo daje $\\frac1{2+4}$."
   },
   {
@@ -297,7 +297,7 @@
     "$W(-1)=0$, a $W(-1)=3-1-k+1$."
    ],
    "rozwiazanie": "Dla $x=-1$ czynnik $x+1$ jest równy $0$, więc $W(-1)=0$. $W(-1)=-3\\cdot(-1)-1-k+1=3-k$, zatem $k=3$.",
-   "latwosc_est": 0.71,
+   "latwosc_est": 0.73,
    "opowiesc": "Mamy znaleźć liczbę $k$, dla której wielomian $W(x)=-3x^3-x^2+kx+1$ można zapisać jako $(x+1)\\cdot Q(x)$. Wielomianu $Q$ nie znamy. Możemy jednak podstawić taką liczbę, dla której przestaje on mieć znaczenie.\n\n---\n\nDla $x=-1$ czynnik $x+1$ jest równy zero, więc cały iloczyn też:\n$$W(-1)=0\\cdot Q(-1)=0.$$\n\n---\n\nObliczamy $W(-1)$ ze wzoru. Pamiętamy, że $(-1)^3=-1$ i $(-1)^2=1$:\n$$\\begin{aligned}W(-1)&=-3\\cdot(-1)-1+k\\cdot(-1)+1\\\\&=3-1-k+1\\\\&=3-k.\\end{aligned}$$\nZ warunku $3-k=0$ otrzymujemy $k=3$.\n\nPoprawna jest odpowiedź D. Podstawienie liczby, która zeruje znany czynnik, pozwala ominąć dzielenie wielomianów."
   },
   {
@@ -338,7 +338,7 @@
     "$x^2(2x+3)-5(2x+3)=(2x+3)(x^2-5)$."
    ],
    "rozwiazanie": "$2x^3+3x^2-10x-15=0$, $x^2(2x+3)-5(2x+3)=0$, $(2x+3)(x^2-5)=0$. Stąd $x=-\\tfrac32$ lub $x^2=5$, czyli $x=\\sqrt5$ lub $x=-\\sqrt5$.",
-   "latwosc_est": 0.59,
+   "latwosc_est": 0.64,
    "opowiesc": "Mamy rozwiązać równanie $2x^3+3x^2=10x+15$. Przeniesiemy wszystko na jedną stronę, zapiszemy wielomian jako iloczyn i skorzystamy z tego, że iloczyn jest zerem tylko wtedy, gdy zerem jest któryś z czynników.\n\n---\n\nPrzenosimy wyrazy na lewą stronę i grupujemy je parami:\n$$\\begin{aligned}2x^3+3x^2-10x-15&=0\\\\x^2(2x+3)-5(2x+3)&=0\\\\(2x+3)\\left(x^2-5\\right)&=0.\\end{aligned}$$\n\n---\n\nRozpatrujemy oba czynniki:\n$$2x+3=0\\quad\\text{lub}\\quad x^2-5=0.$$\nPierwsze równanie daje $x=-\\frac32$. Drugie oznacza, że $x^2=5$, więc $x=\\sqrt5$ lub $x=-\\sqrt5$.\n\n---\n\nRównanie ma trzy rozwiązania: $-\\sqrt5$, $-\\frac32$ oraz $\\sqrt5$.\n\nW pierwotnym równaniu widać, że $2x^3+3x^2=x^2(2x+3)$, a $10x+15=5(2x+3)$. Kusi, żeby podzielić obie strony przez $2x+3$. Takie dzielenie wymaga założenia $2x+3\\ne0$ i gubi rozwiązanie $-\\frac32$, jeśli nie rozpatrzymy tego przypadku osobno."
   },
   {
@@ -373,7 +373,7 @@
     "Punkt na osi $Oy$ ma pierwszą współrzędną $0$: oblicz $f(0)$."
    ],
    "rozwiazanie": "$f(4)=-\\tfrac46+\\tfrac23=0$ (P). $f(0)=\\tfrac23$, więc wykres przecina oś $Oy$ w punkcie $\\left(0,\\tfrac23\\right)$ (F).",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.68,
    "opowiesc": "Mamy ocenić dwa stwierdzenia o funkcji liniowej $f(x)=-\\frac16x+\\frac23$. Pierwsze dotyczy miejsca zerowego, a drugie punktu na osi $Oy$. W obu przypadkach wystarczy obliczyć jedną wartość funkcji.\n\n---\n\nLiczba $4$ jest miejscem zerowym, gdy $f(4)=0$. Obliczamy:\n$$f(4)=-\\frac46+\\frac23=-\\frac23+\\frac23=0.$$\nPierwsze stwierdzenie jest prawdziwe.\n\n---\n\nPunkty osi $Oy$ mają pierwszą współrzędną równą $0$. Obliczamy więc $f(0)=\\frac23$. Wykres przecina oś $Oy$ w punkcie $\\left(0,\\frac23\\right)$, a nie w punkcie z drugiej części zadania. Drugie stwierdzenie jest fałszywe.\n\nPoprawna odpowiedź to PF. Liczba $-\\frac16$ stoi we wzorze przy $x$ i mówi o nachyleniu prostej. Punkt przecięcia z osią $Oy$ wskazuje wyraz wolny."
   },
   {
@@ -411,7 +411,7 @@
     "Wierzchołek paraboli to $(4,-2)$, a ramiona są skierowane w górę."
    ],
    "rozwiazanie": "Wierzchołek paraboli to punkt $(4,-2)$, a ramiona są skierowane w górę. Najmniejszą wartością jest $-2$, więc zbiorem wartości jest $[-2,+\\infty)$.",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.66,
    "opowiesc": "Mamy odczytać z wykresu zbiór wartości funkcji $f$, czyli wszystkie liczby, które funkcja przyjmuje. Wartości odczytujemy z osi $Oy$.\n\n---\n\nWierzchołkiem paraboli jest punkt $(4,-2)$. Ramiona są skierowane w górę, więc wierzchołek leży najniżej i $-2$ jest najmniejszą wartością funkcji.\n\n---\n\nRamiona wznoszą się bez ograniczeń, dlatego funkcja przyjmuje każdą wartość większą od $-2$. Zbiorem wartości jest przedział\n$$[-2,+\\infty).$$\n\nPoprawna jest odpowiedź C. Liczba $4$, która pojawia się w dwóch innych odpowiedziach, jest argumentem: mówi, gdzie funkcja przyjmuje najmniejszą wartość, a nie ile ona wynosi."
   },
   {
@@ -454,7 +454,7 @@
     "Miejsca zerowe to $2$ i $6$. Czy te liczby należą do szukanego zbioru?"
    ],
    "rozwiazanie": "Miejsca zerowe funkcji to $2$ i $6$. Między nimi wykres leży pod osią $Ox$, więc $f(x)<0$ dla $x\\in(2,6)$. Końce nie należą do zbioru, bo $f(2)=f(6)=0$.",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.66,
    "opowiesc": "Mamy znaleźć wszystkie argumenty, dla których funkcja $f$ przyjmuje wartości ujemne. Szukamy więc tej części osi $Ox$, nad którą wykresu nie ma, bo leży on niżej, pod osią.\n\n---\n\nParabola przecina oś $Ox$ w punktach $(2,0)$ i $(6,0)$. Między nimi schodzi pod oś, a na zewnątrz wznosi się nad nią.\n\n---\n\nDla argumentów $2$ i $6$ wartość jest równa $0$, a zero nie jest liczbą ujemną. Końce przedziału trzeba więc wyłączyć. Funkcja przyjmuje wartości ujemne dla\n$$x\\in(2,6).$$\n\nPytanie dotyczyło argumentów, dlatego odpowiedź odczytaliśmy z osi $Ox$. Same ujemne wartości, od $-2$ do $0$, widać na osi $Oy$."
   },
   {
@@ -529,7 +529,7 @@
     "Współczynnik $a$ znajdziesz z punktu $(0,6)$: $a\\cdot(0-2)(0-6)=6$."
    ],
    "rozwiazanie": "Miejsca zerowe $2$ i $6$: $f(x)=a(x-2)(x-6)$. Z $f(0)=6$ mamy $12a=6$, $a=\\tfrac12$ – wzór A. Wierzchołek $(4,-2)$: $f(x)=\\tfrac12(x-4)^2-2$ – wzór B.",
-   "latwosc_est": 0.69,
+   "latwosc_est": 0.7,
    "opowiesc": "Mamy znaleźć dwa wzory opisujące tę samą funkcję kwadratową. Pierwszy znajdziemy z miejsc zerowych, w postaci iloczynowej, a drugi z wierzchołka, w postaci kanonicznej.\n\n---\n\nMiejscami zerowymi są $2$ i $6$, więc\n$$f(x)=a(x-2)(x-6).$$\nWspółczynnik $a$ wyznaczymy z punktu $(0,6)$, w którym wykres przecina oś $Oy$:\n$$\\begin{aligned}a\\cdot(-2)\\cdot(-6)&=6\\\\12a&=6\\\\a&=\\tfrac12.\\end{aligned}$$\nOtrzymaliśmy wzór $f(x)=\\frac12(x-2)(x-6)$, czyli A.\n\n---\n\nWierzchołkiem paraboli jest punkt $(4,-2)$, a współczynnik $a$ już znamy:\n$$f(x)=\\tfrac12(x-4)^2-2.$$\nTo wzór B.\n\n---\n\nWzór funkcji można przedstawić w postaciach A oraz B. Po wymnożeniu nawiasów z obu otrzymamy to samo: $\\frac12x^2-4x+6$.\n\nWzór C ma właściwe miejsca zerowe, ale dla $x=0$ daje $24$ zamiast $6$. Same miejsca zerowe nie wystarczą, żeby rozpoznać funkcję kwadratową."
   },
   {
@@ -567,7 +567,7 @@
     "Wykres $y=f(x+1)$ powstaje przez przesunięcie wykresu $f$ o $1$ jednostkę w lewo."
    ],
    "rozwiazanie": "Wykres $y=f(x+1)$ to wykres funkcji $f$ przesunięty o $1$ w lewo. Wierzchołek $(4,-2)$ przechodzi na $(3,-2)$, a miejsca zerowe $2$ i $6$ na $1$ i $5$ – rysunek B.",
-   "latwosc_est": 0.65,
+   "latwosc_est": 0.61,
    "opowiesc": "Mamy rozpoznać wykres funkcji $g(x)=f(x+1)$. Powstaje on z wykresu funkcji $f$ przez przesunięcie. Ustalimy jego kierunek, śledząc wierzchołek paraboli.\n\n---\n\nFunkcja $f$ przyjmuje najmniejszą wartość, $-2$, dla argumentu $4$. Funkcja $g$ przyjmie ją wtedy, gdy\n$$x+1=4,\\quad\\text{czyli}\\quad x=3.$$\nWierzchołek wykresu funkcji $g$ leży w punkcie $(3,-2)$, o jedną jednostkę w lewo od poprzedniego.\n\n---\n\nTak samo przesuwają się miejsca zerowe: zamiast $2$ i $6$ mamy $1$ i $5$. Taką parabolę widać na rysunku B.\n\nPoprawna jest odpowiedź B. Dodanie liczby wewnątrz nawiasu, do argumentu, przesuwa wykres w poziomie. Rysunki C i D pokazują przesunięcia w pionie, czyli wykresy $f(x)-1$ i $f(x)+1$."
   },
   {
@@ -604,7 +604,7 @@
     "$-0{,}05\\cdot20=-1$, a $2^{-1}=\\tfrac12$."
    ],
    "rozwiazanie": "$T(20)=78\\cdot2^{-0{,}05\\cdot20}+22=78\\cdot2^{-1}+22=39+22=61$ ($^\\circ\\mathrm C$).",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.7,
    "opowiesc": "Mamy obliczyć temperaturę naparu po $20$ minutach stygnięcia. Wzór jest gotowy, więc podstawiamy $x=20$ i liczymy, zaczynając od wykładnika.\n\n---\n\nWykładnik jest równy\n$$-0{,}05\\cdot20=-1.$$\nZatem $2^{-1}=\\frac12$.\n\n---\n\nPodstawiamy to do wzoru:\n$$T(20)=78\\cdot\\tfrac12+22=39+22=61.$$\n\nPo $20$ minutach napar ma temperaturę $61\\ ^\\circ\\mathrm C$ i poprawna jest odpowiedź D.\n\nNa początku napar miał $78+22=100$ stopni, czyli o $78$ więcej niż otoczenie. Co $20$ minut ta różnica maleje o połowę: do $39$, potem do $19{,}5$ stopnia. Napar coraz wolniej zbliża się do temperatury pokoju i dlatego do opisu stygnięcia dobrze nadaje się funkcja wykładnicza."
   },
   {
@@ -674,7 +674,7 @@
     "$S_2=a_1+a_2$, więc $a_2=S_2-S_1$."
    ],
    "rozwiazanie": "$a_1=S_1=4\\cdot(2^1-1)=4$ (P). $S_2=4\\cdot(2^2-1)=12$, więc $a_2=S_2-S_1=8$ (F).",
-   "latwosc_est": 0.77,
+   "latwosc_est": 0.74,
    "opowiesc": "Mamy ocenić dwa stwierdzenia o wyrazach ciągu, dla którego znamy tylko wzór na sumę $n$ początkowych wyrazów: $S_n=4\\cdot(2^n-1)$. Ustalimy, jak z sum odczytać pojedyncze wyrazy.\n\n---\n\nSuma złożona z jednego wyrazu jest po prostu pierwszym wyrazem:\n$$a_1=S_1=4\\cdot(2-1)=4.$$\nPierwsze stwierdzenie jest prawdziwe.\n\n---\n\nSuma dwóch wyrazów jest równa\n$$S_2=4\\cdot(4-1)=12.$$\nJest to $a_1+a_2$, więc drugi wyraz otrzymamy, odejmując pierwszy:\n$$a_2=S_2-S_1=12-4=8.$$\nDrugie stwierdzenie jest fałszywe.\n\nPoprawna odpowiedź to PF. Liczba $12$ pojawia się w rachunkach, ale jest sumą dwóch wyrazów. Warto zawsze zauważyć, czy wzór opisuje $a_n$, czy $S_n$."
   },
   {
@@ -774,7 +774,7 @@
     "Tangens ujemny oznacza kąt rozwarty, a dodatni cosinus kąt ostry."
    ],
    "rozwiazanie": "$\\operatorname{tg}\\alpha=\\tfrac yx=-\\tfrac23=\\tfrac2{-3}$: punkt $B=(-3,2)$. $\\cos\\beta=\\tfrac xr=\\tfrac1{\\sqrt{10}}$: $x=1$, $r=\\sqrt{10}$, więc $y=3$ i punkt $D=(1,3)$.",
-   "latwosc_est": 0.7,
+   "latwosc_est": 0.69,
    "opowiesc": "Mamy dopasować rysunki do dwóch kątów: $\\alpha$, dla którego $\\operatorname{tg}\\alpha=-\\frac23$, oraz $\\beta$, dla którego $\\cos\\beta=\\frac1{\\sqrt{10}}$. Na każdym rysunku ramię kąta przechodzi przez punkt o całkowitych współrzędnych $(x,y)$, leżący w odległości $r=\\sqrt{x^2+y^2}$ od początku układu. Skorzystamy z definicji\n$$\\operatorname{tg}\\alpha=\\frac yx,\\qquad\\cos\\beta=\\frac xr.$$\n\n---\n\nTangens kąta $\\alpha$ jest ujemny, więc kąt jest rozwarty. Zostają rysunki A, B i E. Szukamy punktu, dla którego $\\frac yx=-\\frac23$. Jest nim $B=(-3,2)$. Dla punktu $A=(-2,3)$ iloraz jest odwrócony i wynosi $-\\frac32$.\n\n---\n\nCosinus kąta $\\beta$ jest dodatni, więc kąt jest ostry. Zostają rysunki C, D i F. Jeśli $\\frac xr=\\frac1{\\sqrt{10}}$, to pasuje punkt o pierwszej współrzędnej $1$, odległy od początku układu o $\\sqrt{10}$. Dla $D=(1,3)$ mamy\n$$r=\\sqrt{1^2+3^2}=\\sqrt{10}.$$\n\n---\n\nKąt $\\alpha$ zaznaczono na rysunku B, a kąt $\\beta$ na rysunku D.\n\nPunkt $F=(3,1)$ leży w tej samej odległości od początku układu co $D$, ale cosinus jego kąta to $\\frac3{\\sqrt{10}}$. Sam znak funkcji trygonometrycznej wykluczył od razu połowę rysunków."
   },
   {
@@ -810,7 +810,7 @@
     "$\\cos^2\\alpha=1-\\tfrac59=\\tfrac49$, a kąt jest ostry."
    ],
    "rozwiazanie": "$\\cos^2\\alpha=1-\\tfrac59=\\tfrac49$, a kąt jest ostry, więc $\\cos\\alpha=\\tfrac23$. $\\operatorname{tg}\\alpha=\\dfrac{\\sqrt5}3:\\dfrac23=\\dfrac{\\sqrt5}2$.",
-   "latwosc_est": 0.67,
+   "latwosc_est": 0.66,
    "opowiesc": "Mamy obliczyć tangens kąta ostrego, którego sinus jest równy $\\frac{\\sqrt5}3$. Znajdziemy najpierw cosinus z jedynki trygonometrycznej, a potem podzielimy sinus przez cosinus.\n\n---\n\nZ równości $\\sin^2\\alpha+\\cos^2\\alpha=1$ otrzymujemy\n$$\\cos^2\\alpha=1-\\left(\\frac{\\sqrt5}3\\right)^2=1-\\frac59=\\frac49.$$\nKąt $\\alpha$ jest ostry, więc jego cosinus jest dodatni: $\\cos\\alpha=\\frac23$.\n\n---\n\nDzielimy sinus przez cosinus:\n$$\\operatorname{tg}\\alpha=\\frac{\\sqrt5}3:\\frac23=\\frac{\\sqrt5}3\\cdot\\frac32=\\frac{\\sqrt5}2.$$\n\nPoprawna jest odpowiedź A. Można też narysować trójkąt prostokątny o przeciwprostokątnej $3$ i przyprostokątnej $\\sqrt5$ leżącej naprzeciw kąta $\\alpha$. Druga przyprostokątna ma wtedy długość $\\sqrt{9-5}=2$ i tangens widać od razu."
   },
   {
@@ -847,7 +847,7 @@
     "$a=-\\tfrac23$; podstaw punkt $P$: $0=-\\tfrac23\\cdot6+b$."
    ],
    "rozwiazanie": "$a\\cdot\\tfrac32=-1$, więc $a=-\\tfrac23$. Z punktu $P$: $0=-\\tfrac23\\cdot6+b=-4+b$, $b=4$. Równanie: $y=-\\tfrac23x+4$.",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.71,
    "opowiesc": "Mamy znaleźć równanie prostej $k$, która jest prostopadła do prostej $y=\\frac32x-\\frac{15}2$ i przechodzi przez punkt $P=(6,0)$. Prostopadłość wyznaczy współczynnik kierunkowy, a punkt $P$ wyraz wolny.\n\n---\n\nIloczyn współczynników kierunkowych prostych prostopadłych jest równy $-1$. Szukamy więc liczby $a$, dla której $\\frac32a=-1$. Jest to\n$$a=-\\frac23.$$\n\n---\n\nProsta $y=-\\frac23x+b$ przechodzi przez punkt $(6,0)$:\n$$\\begin{aligned}0&=-\\tfrac23\\cdot6+b\\\\0&=-4+b\\\\b&=4.\\end{aligned}$$\n\nProsta $k$ ma równanie $y=-\\frac23x+4$, czyli poprawna jest odpowiedź D. W odpowiedzi B wyraz wolny jest równy $6$, tyle co pierwsza współrzędna punktu $P$. Taka prosta przecina jednak oś $Ox$ w punkcie $(9,0)$, a nie w $P$."
   },
   {
@@ -883,7 +883,7 @@
     "$2m-1=-\\tfrac12$."
    ],
    "rozwiazanie": "$2m-1=-\\tfrac12$, $2m=\\tfrac12$, $m=\\tfrac14$.",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.71,
    "opowiesc": "Mamy znaleźć liczbę $m$, dla której proste $k$ i $l$ są równoległe. Porównamy ich współczynniki kierunkowe.\n\n---\n\nWspółczynnik kierunkowy prostej $k$ to $-\\frac12$, a prostej $l$ całe wyrażenie $2m-1$ stojące przy $x$. Proste są równoległe, gdy współczynniki są równe:\n$$2m-1=-\\frac12.$$\n\n---\n\nRozwiązujemy równanie:\n$$\\begin{aligned}2m&=\\tfrac12\\\\m&=\\tfrac14.\\end{aligned}$$\n\nPoprawna jest odpowiedź B. Wyrazy wolne $-7$ i $13$ są różne, więc te proste nie mają punktów wspólnych. Odpowiedź C pasuje do prostych prostopadłych, dlatego przed rozpoczęciem rachunków warto jeszcze raz przeczytać, o co pyta zadanie."
   },
   {
@@ -920,7 +920,7 @@
     "$r=2$; równanie okręgu to $(x-a)^2+(y-b)^2=r^2$."
    ],
    "rozwiazanie": "Okrąg jest styczny do osi $Ox$, więc jego promień to odległość punktu $S$ od tej osi: $r=|-2|=2$. Równanie: $(x-4)^2+(y+2)^2=4$.",
-   "latwosc_est": 0.65,
+   "latwosc_est": 0.64,
    "opowiesc": "Mamy wskazać równanie okręgu o środku $S=(4,-2)$, stycznego do osi $Ox$. Do zapisania równania brakuje nam promienia. Odczytamy go z warunku styczności.\n\n---\n\nOkrąg styczny do osi $Ox$ dotyka jej w jednym punkcie, a promień poprowadzony do tego punktu jest prostopadły do osi. Długość promienia jest więc odległością środka od osi $Ox$. Punkt $(4,-2)$ leży $2$ jednostki pod osią, zatem\n$$r=2.$$\n\n---\n\nRównanie okręgu o środku $(a,b)$ i promieniu $r$ to $(x-a)^2+(y-b)^2=r^2$. Podstawiamy $a=4$, $b=-2$ i $r=2$:\n$$(x-4)^2+(y+2)^2=4.$$\n\nPoprawna jest odpowiedź A. Znak plus w drugim nawiasie bierze się z odejmowania liczby ujemnej: $y-(-2)=y+2$. Po prawej stronie stoi kwadrat promienia i dlatego jest tam $4$."
   },
   {
@@ -956,7 +956,7 @@
     "$|KL|^2=(-1+7)^2+(4+2)^2$."
    ],
    "rozwiazanie": "$|KL|^2=6^2+6^2=72$. Pole: $\\dfrac{72\\sqrt3}4=18\\sqrt3$.",
-   "latwosc_est": 0.68,
+   "latwosc_est": 0.64,
    "opowiesc": "Mamy obliczyć pole trójkąta równobocznego, znając współrzędne dwóch wierzchołków. Odcinek $KL$ jest bokiem trójkąta, a pole trójkąta równobocznego o boku $a$ jest równe $\\frac{a^2\\sqrt3}4$. Potrzebujemy więc tylko kwadratu długości boku.\n\n---\n\nDla punktów $K=(-7,-2)$ i $L=(-1,4)$ mamy\n$$\\begin{aligned}|KL|^2&=(-1+7)^2+(4+2)^2\\\\&=36+36=72.\\end{aligned}$$\n\n---\n\nPodstawiamy do wzoru na pole:\n$$P=\\frac{72\\sqrt3}4=18\\sqrt3.$$\n\nPoprawna jest odpowiedź D. We wzorze występuje $a^2$, więc nie musieliśmy wyciągać pierwiastka i zapisywać, że bok ma długość $6\\sqrt2$. Współrzędnych punktu $M$ też nie szukaliśmy."
   },
   {
@@ -1031,7 +1031,7 @@
     "Połowa krótszej przekątnej: $6\\cdot\\operatorname{tg}30^\\circ=2\\sqrt3$."
    ],
    "rozwiazanie": "Połowa krótszej przekątnej: $6\\operatorname{tg}30^\\circ=2\\sqrt3$, więc $|BD|=4\\sqrt3$. Pole: $\\tfrac12\\cdot12\\cdot4\\sqrt3=24\\sqrt3$.",
-   "latwosc_est": 0.59,
+   "latwosc_est": 0.58,
    "opowiesc": "Mamy obliczyć pole rombu, którego dłuższa przekątna ma długość $12$ i tworzy z bokiem kąt $30^\\circ$. Pole rombu to połowa iloczynu przekątnych, więc trzeba znaleźć drugą przekątną.\n\n---\n\nPrzekątne rombu są prostopadłe i dzielą się na połowy. Tworzą z bokami cztery jednakowe trójkąty prostokątne. W każdym z nich przyprostokątna leżąca przy kącie $30^\\circ$ ma długość $6$. Druga, czyli połowa krótszej przekątnej, jest równa\n$$6\\cdot\\operatorname{tg}30^\\circ=6\\cdot\\frac{\\sqrt3}3=2\\sqrt3.$$\n\n---\n\nKrótsza przekątna ma więc długość $4\\sqrt3$, a pole rombu to\n$$P=\\frac12\\cdot12\\cdot4\\sqrt3=24\\sqrt3.$$\n\nPoprawna jest odpowiedź C. Przekątna $AC$ dzieli kąt rombu na połowy, dlatego cały kąt przy wierzchołku $A$ ma $60^\\circ$. Ten romb składa się z dwóch trójkątów równobocznych."
   },
   {
@@ -1067,7 +1067,7 @@
     "Z podobieństwa: $\\dfrac{|PA|}{|PD|}=\\dfrac{|PC|}{|PB|}$."
    ],
    "rozwiazanie": "Kąty $CAB$ i $CDB$ są wpisane i oparte na tym samym łuku $BC$, a kąty $APC$ i $DPB$ są wierzchołkowe, więc trójkąty $APC$ i $DPB$ są podobne. Stąd $\\dfrac{|PA|}{|PD|}=\\dfrac{|PC|}{|PB|}$, czyli $|PA|=\\dfrac{5\\cdot8}4=10$. Średnica: $|AB|=10+4=14$, więc $r=7$.",
-   "latwosc_est": 0.4,
+   "latwosc_est": 0.39,
    "opowiesc": "Mamy obliczyć promień okręgu, w którym średnica $AB$ przecina cięciwę $CD$ w punkcie $P$. Znamy odcinki $|PB|=4$, $|PC|=8$ i $|PD|=5$. Brakuje odcinka $PA$. Gdy go znajdziemy, poznamy całą średnicę. Pomogą nam dwa trójkąty podobne.\n\n---\n\nRysujemy cięciwy $AC$ i $BD$ i przyglądamy się trójkątom $APC$ oraz $DPB$. Kąty przy wierzchołku $P$ są równe, bo są wierzchołkowe. Kąty $CAB$ i $CDB$ też są równe, bo to kąty wpisane oparte na tym samym łuku $BC$. Trójkąty mają zatem dwie pary równych kątów, więc są podobne.\n\n---\n\nOdpowiadają sobie boki leżące naprzeciw równych kątów, stąd\n$$\\frac{|PA|}{|PD|}=\\frac{|PC|}{|PB|}.$$\nPodstawiamy dane:\n$$\\frac{|PA|}5=\\frac84=2,$$\nczyli $|PA|=10$.\n\n---\n\nŚrednica ma długość $|AB|=10+4=14$, więc promień okręgu jest równy $7$.\n\nZ proporcji wynika równość $|PA|\\cdot|PB|=|PC|\\cdot|PD|$, tutaj $10\\cdot4=8\\cdot5$. Zachodzi ona dla każdych dwóch cięciw, które się przecinają."
   },
   {
@@ -1104,7 +1104,7 @@
     "Suma odległości punktu $P$ od dwóch równoległych ścian jest równa krawędzi sześcianu."
    ],
    "rozwiazanie": "Suma odległości punktu $P$ od dwóch równoległych ścian jest równa odległości między nimi, czyli $5$. Par równoległych ścian jest trzy, więc szukana suma to $3\\cdot5=15$.",
-   "latwosc_est": 0.64,
+   "latwosc_est": 0.66,
    "opowiesc": "Mamy obliczyć sumę odległości punktu $P$ od wszystkich ścian sześcianu o krawędzi $5$. Położenia punktu nie znamy. Wiemy tylko, że leży wewnątrz. Zobaczymy, że to wystarczy.\n\n---\n\nWeźmy dolną i górną ścianę. Są równoległe, a odległość między nimi jest równa krawędzi, czyli $5$. Odległość punktu $P$ od dolnej ściany i odległość od górnej ściany leżą na jednym odcinku prostopadłym do obu ścian. Razem dają więc\n$$5.$$\nGdy punkt przesuwa się w górę, jedna odległość rośnie, a druga maleje o tyle samo.\n\n---\n\nTo samo dotyczy ściany lewej i prawej oraz przedniej i tylnej. Sześcian ma trzy pary równoległych ścian, zatem suma wszystkich odległości jest równa\n$$3\\cdot5=15.$$\n\nPoprawna jest odpowiedź A. Wynik można sprawdzić dla środka sześcianu: od każdej z sześciu ścian jest on odległy o $2{,}5$, a $6\\cdot2{,}5=15$."
   },
   {
@@ -1144,7 +1144,7 @@
     "$\\tfrac13\\cdot(6x)^2\\cdot4x=384$, czyli $48x^3=384$."
    ],
    "rozwiazanie": "Oznaczmy $H=4x$, $\\tfrac a2=3x$ ($x>0$), bo $\\operatorname{tg}\\alpha=\\tfrac{H}{a/2}=\\tfrac43$. Wtedy $a=6x$ i $\\tfrac13(6x)^2\\cdot4x=384$, $48x^3=384$, $x^3=8$, $x=2$. Zatem $H=8$, $\\tfrac a2=6$ i $h_b=\\sqrt{8^2+6^2}=10$.",
-   "latwosc_est": 0.45,
+   "latwosc_est": 0.47,
    "opowiesc": "Mamy obliczyć wysokość ściany bocznej ostrosłupa prawidłowego czworokątnego. Znamy jego objętość, $384$, oraz tangens kąta nachylenia wysokości ściany bocznej do podstawy, $\\frac43$. Tangens opisze kształt ostrosłupa, a objętość jego wielkość.\n\n---\n\nWysokość ostrosłupa $H$, wysokość ściany bocznej $h_b$ i odcinek łączący środek podstawy ze środkiem jej krawędzi tworzą trójkąt prostokątny. Ten ostatni odcinek ma długość $\\frac a2$, gdzie $a$ jest krawędzią podstawy. Zatem\n$$\\operatorname{tg}\\alpha=\\frac{H}{\\frac a2}=\\frac43.$$\nWysokość i połowa krawędzi mają się do siebie jak $4$ do $3$. Zapisujemy $H=4x$ oraz $\\frac a2=3x$, gdzie $x>0$. Wtedy $a=6x$.\n\n---\n\nKorzystamy ze wzoru na objętość:\n$$\\begin{aligned}\\tfrac13\\cdot(6x)^2\\cdot4x&=384\\\\\\tfrac13\\cdot36x^2\\cdot4x&=384\\\\48x^3&=384\\\\x^3&=8\\\\x&=2.\\end{aligned}$$\nStąd $H=8$ i $\\frac a2=6$.\n\n---\n\nWysokość ściany bocznej jest przeciwprostokątną, więc z twierdzenia Pitagorasa\n$$h_b=\\sqrt{8^2+6^2}=\\sqrt{100}=10.$$\n\nWysokość ściany bocznej jest równa $10$. Boki trójkąta mają się do siebie jak $3:4:5$, więc od razu można było zapisać $h_b=5x$."
   },
   {
@@ -1219,7 +1219,7 @@
     "W obu rzutach musi wypaść $1$, $3$ albo $5$: $3\\cdot3$ par."
    ],
    "rozwiazanie": "$|\\Omega|=36$. Iloczyn jest nieparzysty, gdy obie liczby są nieparzyste: $3\\cdot3=9$ par. $P=\\tfrac9{36}=\\tfrac14$.",
-   "latwosc_est": 0.76,
+   "latwosc_est": 0.77,
    "opowiesc": "Mamy obliczyć prawdopodobieństwo, że w dwóch rzutach kostką iloczyn wyrzuconych liczb jest nieparzysty. Policzymy wszystkie wyniki, potem te sprzyjające.\n\n---\n\nW każdym rzucie może wypaść jedna z $6$ liczb, więc wszystkich wyników jest\n$$|\\Omega|=6\\cdot6=36.$$\n\n---\n\nJeden parzysty czynnik wystarcza, żeby iloczyn był parzysty. Iloczyn jest więc nieparzysty tylko wtedy, gdy obie liczby są nieparzyste. W każdym rzucie sprzyjają nam trzy wyniki: $1$, $3$ i $5$. Razem jest $3\\cdot3=9$ par, zatem\n$$P(A)=\\frac9{36}=\\frac14.$$\n\nPoprawna jest odpowiedź C. Intuicja często podpowiada $\\frac12$, skoro połowa liczb na kostce jest nieparzysta. Warunek musi jednak zostać spełniony w obu rzutach naraz."
   },
   {
@@ -1257,7 +1257,7 @@
     "$8+17+11=36$ jabłek z $50$."
    ],
    "rozwiazanie": "Normę spełnia $8+17+11=36$ jabłek z $50$, więc $P=\\tfrac{36}{50}=\\tfrac{18}{25}$.",
-   "latwosc_est": 0.76,
+   "latwosc_est": 0.77,
    "opowiesc": "Mamy obliczyć prawdopodobieństwo, że losowo wybrane jabłko spełnia normę, czyli ma masę od $19$ do $21$ dag. Losujemy jedno z $50$ jabłek i każde może zostać wybrane z jednakową szansą. Wystarczy więc policzyć jabłka, które spełniają normę.\n\n---\n\nZ wykresu odczytujemy: $8$ jabłek ma masę $19$ dag, $17$ jabłek ma $20$ dag, a $11$ jabłek ma $21$ dag. Końce przedziału należą do normy, bo nawiasy są kwadratowe. Razem jest\n$$8+17+11=36$$\njabłek.\n\n---\n\nPrawdopodobieństwo jest równe\n$$\\frac{36}{50}=\\frac{18}{25}.$$\n\nPoprawna jest odpowiedź C. Kto policzył słupki zamiast jabłek, otrzymał $\\frac37$. Każdy słupek opisuje jednak inną liczbę jabłek i dlatego trzeba odczytać wysokości."
   },
   {
@@ -1316,7 +1316,7 @@
     "Który słupek jest najwyższy?"
    ],
    "rozwiazanie": "Najwyższy słupek odpowiada masie $20$ dag ($17$ jabłek), więc dominanta jest równa $20$ dag – ta masa występuje najliczniej. Odpowiedź A3.",
-   "latwosc_est": 0.79,
+   "latwosc_est": 0.78,
    "opowiesc": "Mamy podać dominantę masy jabłek i wskazać właściwe uzasadnienie. Dominanta to wartość, która występuje w danych najczęściej.\n\n---\n\nNajwyższy słupek na wykresie stoi nad masą $20$ dag. Taką masę ma $17$ jabłek, więcej niż jakąkolwiek inną. Dominanta jest zatem równa $20$ dag.\n\n---\n\nUzasadnienie musi odwoływać się do częstości: ta masa występuje w próbie najliczniej. Mówi o tym odpowiedź 3.\n\nPoprawna odpowiedź to A3. Masa $23$ dag jest największa w próbie, ale mają ją tylko $3$ jabłka. Druga część uzasadnienia, z iloczynem masy i liczby jabłek, prowadzi tu przypadkiem do tej samej masy, lecz nie jest definicją dominanty."
   },
   {
@@ -1361,7 +1361,7 @@
     "$P(b)=\\tfrac12(12+b)(18-b)$ dla $b\\in(0,12)$. Miejsca zerowe tego wzoru to $-12$ i $18$."
    ],
    "rozwiazanie": "$h=18-b$, $b\\in(0,12)$. $P(b)=\\tfrac12(12+b)(18-b)$. Parabola ma ramiona skierowane w dół, a jej wierzchołek leży w $p=\\tfrac{-12+18}2=3\\in(0,12)$. $P(3)=\\tfrac12\\cdot15\\cdot15=112{,}5$. Krótsza podstawa powinna mieć $3$ dm, a pole okna będzie wtedy równe $112{,}5$ dm².",
-   "latwosc_est": 0.49,
+   "latwosc_est": 0.44,
    "opowiesc": "Mamy tak dobrać krótszą podstawę okna w kształcie trapezu, aby jego pole było największe. Dłuższa podstawa ma $12$ dm, a krótsza razem z wysokością $18$ dm. Oznaczymy krótszą podstawę przez $b$, zapiszemy pole jako funkcję jednej zmiennej i znajdziemy jej największą wartość.\n\n---\n\nSkoro $b+h=18$, to wysokość jest równa $h=18-b$. Podstawa $b$ jest dodatnia i krótsza od $12$, więc $b\\in(0,12)$. Pole trapezu to\n$$\\begin{aligned}P(b)&=\\tfrac12(12+b)\\cdot h\\\\&=\\tfrac12(12+b)(18-b).\\end{aligned}$$\n\n---\n\nPo wymnożeniu współczynnik przy $b^2$ jest równy $-\\frac12$, więc wykresem jest fragment paraboli o ramionach skierowanych w dół. Funkcja jest zapisana w postaci iloczynowej. Wyrażenie zeruje się dla $-12$ i $18$, a wierzchołek leży dokładnie w połowie między tymi liczbami:\n$$p=\\frac{-12+18}2=3.$$\nLiczba $3$ należy do przedziału $(0,12)$, więc właśnie dla $b=3$ pole jest największe.\n\n---\n\nWysokość jest wtedy równa $18-3=15$, a pole\n$$P(3)=\\tfrac12\\cdot15\\cdot15=112{,}5.$$\n\nKrótsza podstawa powinna mieć długość $3$ dm, a pole okna będzie wtedy równe $112{,}5$ dm².\n\nZobaczmy jeszcze, co się dzieje przy krańcach. Gdy $b$ zbliża się do $0$, trapez upodabnia się do trójkąta o wysokości $18$ dm, a jego pole zbliża się do $108$ dm². Gdy $b$ zbliża się do $12$, okno staje się niemal prostokątem o wysokości $6$ dm i polu bliskim $72$ dm². Największe pole wypada pomiędzy tymi skrajnymi kształtami."
   }
  ]

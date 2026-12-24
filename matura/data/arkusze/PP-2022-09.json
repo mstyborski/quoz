@@ -41,7 +41,7 @@
     "Nawias jest równy $\\tfrac52$, a $\\left(\\tfrac52\\right)^{-2}=\\left(\\tfrac25\\right)^2$."
    ],
    "rozwiazanie": "$\\left(1+3\\cdot\\tfrac12\\right)^{-2}=\\left(\\tfrac52\\right)^{-2}=\\left(\\tfrac25\\right)^2=\\tfrac4{25}$.",
-   "latwosc_est": 0.76,
+   "latwosc_est": 0.78,
    "opowiesc": "Mamy obliczyć wartość wyrażenia $\\left(1+3\\cdot2^{-1}\\right)^{-2}$. Zaczniemy od wnętrza nawiasu, a potęgę o wykładniku $-2$ zostawimy na koniec.\n\n---\n\nWykładnik $-1$ oznacza odwrotność, więc $2^{-1}=\\frac12$. Najpierw mnożymy, potem dodajemy:\n$$1+3\\cdot\\frac12=1+\\frac32=\\frac52.$$\n\n---\n\nUjemny wykładnik zamienia ułamek na jego odwrotność:\n$$\\left(\\frac52\\right)^{-2}=\\left(\\frac25\\right)^2=\\frac4{25}.$$\n\nPoprawna jest odpowiedź B. Liczba $\\frac{25}4$ z odpowiedzi A to kwadrat nawiasu, w którym zapomniano o znaku wykładnika."
   },
   {
@@ -113,7 +113,7 @@
     "Nieparzyste końcówki to $25$ i $75$. Ile jest możliwości dla cyfry tysięcy, a ile dla cyfry setek?"
    ],
    "rozwiazanie": "Końcówka to $25$ lub $75$ ($2$ możliwości), cyfra setek: $10$ możliwości, cyfra tysięcy: $9$. Razem $9\\cdot10\\cdot2=180$.",
-   "latwosc_est": 0.75,
+   "latwosc_est": 0.77,
    "opowiesc": "Mamy policzyć liczby czterocyfrowe, które są nieparzyste i podzielne przez $25$. O podzielności przez $25$ decydują dwie ostatnie cyfry, więc od nich zaczniemy.\n\n---\n\nLiczba jest podzielna przez $25$, gdy kończy się na $00$, $25$, $50$ lub $75$. Końcówki $00$ i $50$ dają liczby parzyste. Zostają dwie możliwości: $25$ i $75$.\n\n---\n\nCyfrę tysięcy wybieramy na $9$ sposobów, bo nie może nią być $0$. Cyfrą setek może być dowolna z dziesięciu cyfr. Nie ma warunku, aby cyfry były różne.\n\n---\n\nZ reguły mnożenia otrzymujemy\n$$9\\cdot10\\cdot2=180.$$\n\nPoprawna jest odpowiedź B. Najmniejszą z tych liczb jest $1025$, a największą $9975$."
   },
   {
@@ -149,7 +149,7 @@
     "$\\dfrac{2-5(x-1)}{x-1}$; uważaj na znaki przy opuszczaniu nawiasu."
    ],
    "rozwiazanie": "$\\dfrac2{x-1}-\\dfrac{5(x-1)}{x-1}=\\dfrac{2-5x+5}{x-1}=\\dfrac{-5x+7}{x-1}$.",
-   "latwosc_est": 0.72,
+   "latwosc_est": 0.73,
    "opowiesc": "Mamy zapisać różnicę $\\dfrac2{x-1}-5$ w postaci jednego ułamka. Potrzebujemy wspólnego mianownika, a jest nim $x-1$.\n\n---\n\nLiczbę $5$ zapisujemy jako ułamek o tym mianowniku:\n$$5=\\frac{5(x-1)}{x-1}.$$\n\n---\n\nOdejmujemy liczniki. Minus stojący przed nawiasem zmienia znaki obu składników:\n$$\\begin{aligned}\\frac{2-5(x-1)}{x-1}&=\\frac{2-5x+5}{x-1}\\\\&=\\frac{-5x+7}{x-1}.\\end{aligned}$$\n\nPoprawna jest odpowiedź B. Sprawdzimy ją dla $x=2$: dane wyrażenie jest równe $2-5=-3$, a wynik $\\frac{-10+7}1=-3$. Wartości się zgadzają."
   },
   {
@@ -223,7 +223,7 @@
     "$9-(x-y)^2$ to różnica kwadratów liczb $3$ i $x-y$."
    ],
    "rozwiazanie": "$9-(x^2-2xy+y^2)=3^2-(x-y)^2=[3-(x-y)]\\cdot[3+(x-y)]$ (D). Ponieważ $3-(x-y)=-[(x-y)-3]$, jest to także $-[(x-y)-3]\\cdot[(x-y)+3]$ (F).",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.75,
    "opowiesc": "Mamy znaleźć dwa zapisy wyrażenia $9-\\left(x^2-2xy+y^2\\right)$ w postaci iloczynu. W nawiasie rozpoznajemy znany wzór, więc od niego zaczniemy.\n\n---\n\nWzór na kwadrat różnicy daje $x^2-2xy+y^2=(x-y)^2$. Liczba $9$ też jest kwadratem, zatem\n$$9-(x-y)^2=3^2-(x-y)^2.$$\n\n---\n\nJest to różnica kwadratów, a tę rozkładamy ze wzoru $a^2-b^2=(a-b)(a+b)$, gdzie $a=3$ i $b=x-y$:\n$$[3-(x-y)]\\cdot[3+(x-y)].$$\nTo odpowiedź D.\n\n---\n\nDrugi zapis otrzymamy, wyłączając minus z pierwszego czynnika:\n$$3-(x-y)=-[(x-y)-3].$$\nIloczyn przyjmuje wtedy postać\n$$-[(x-y)-3]\\cdot[(x-y)+3],$$\nczyli odpowiedź F.\n\nPoprawne są odpowiedzi D i F. Zapisy A, B i C to kwadraty, które nigdy nie są ujemne. Dane wyrażenie bywa ujemne, na przykład dla $x=4$ i $y=0$ jest równe $-7$."
   },
   {
@@ -262,7 +262,7 @@
     "$x^2(x-2)-9(x-2)=0$."
    ],
    "rozwiazanie": "$x^3-2x^2-9x+18=0$, $x^2(x-2)-9(x-2)=0$, $(x-2)(x^2-9)=0$, $(x-2)(x-3)(x+3)=0$. Rozwiązania: $x=-3$, $x=2$, $x=3$.",
-   "latwosc_est": 0.51,
+   "latwosc_est": 0.6,
    "opowiesc": "Mamy rozwiązać równanie trzeciego stopnia\n$$3x^3-6x^2-27x+54=0.$$\nZapiszemy lewą stronę jako iloczyn. Wtedy wystarczy sprawdzić, kiedy każdy z czynników jest równy zero.\n\n---\n\nWszystkie współczynniki dzielą się przez $3$, więc dzielimy obie strony przez tę liczbę:\n$$x^3-2x^2-9x+18=0.$$\n\n---\n\nGrupujemy wyrazy po dwa. Z pierwszej pary wyłączamy $x^2$, a z drugiej $-9$:\n$$\\begin{aligned}x^2(x-2)-9(x-2)&=0\\\\(x-2)\\left(x^2-9\\right)&=0.\\end{aligned}$$\n\n---\n\nDrugi czynnik to różnica kwadratów, więc rozkładamy go dalej:\n$$(x-2)(x-3)(x+3)=0.$$\n\n---\n\nIloczyn jest równy zero, gdy co najmniej jeden z czynników jest równy zero. Stąd $x=2$ lub $x=3$, lub $x=-3$.\n\nRównanie ma trzy rozwiązania: $-3$, $2$ i $3$. Sprawdźmy jedno z nich: dla $x=2$ lewa strona to $24-24-54+54=0$."
   },
   {
@@ -299,7 +299,7 @@
     "Licznik zeruje się dla $-3$, $-1$, $0$ i $1$. Które z tych liczb należą do dziedziny?"
    ],
    "rozwiazanie": "Dziedzina: $x\\ne-1$ i $x\\ne1$. Licznik $x(x+1)(x+3)(x-1)$ zeruje się dla $x\\in\\{-3,-1,0,1\\}$. Do dziedziny należą $-3$ i $0$.",
-   "latwosc_est": 0.74,
+   "latwosc_est": 0.76,
    "opowiesc": "Mamy rozwiązać równanie\n$$\\frac{\\left(x^2+x\\right)(x+3)(x-1)}{x^2-1}=0.$$\nUłamek jest równy zero, gdy licznik jest równy zero, a mianownik nie. Zaczniemy od dziedziny.\n\n---\n\nMianownik $x^2-1=(x-1)(x+1)$ jest równy zero dla $x=1$ i $x=-1$. Te dwie liczby wykluczamy.\n\n---\n\nW liczniku rozkładamy pierwszy czynnik: $x^2+x=x(x+1)$. Licznik jest więc równy zero, gdy\n$$x=0,\\ x=-1,\\ x=-3\\ \\text{lub}\\ x=1.$$\n\n---\n\nZ czterech liczb usuwamy te, które nie należą do dziedziny, czyli $-1$ i $1$. Zostają $-3$ i $0$.\n\nRównanie ma dokładnie dwa rozwiązania, więc poprawna jest odpowiedź B. Gdybyśmy pominęli dziedzinę, otrzymalibyśmy cztery liczby z odpowiedzi D."
   },
   {
@@ -337,7 +337,7 @@
     "$|x+2|$ to odległość liczby $x$ od $-2$. Zaznaczono liczby odległe od $-2$ co najmniej o $2$."
    ],
    "rozwiazanie": "Końce przedziałów, $-4$ i $0$, leżą w odległości $2$ od liczby $-2$. Zaznaczono liczby odległe od $-2$ o co najmniej $2$, czyli $|x-(-2)|\\ge2$, a więc $|x+2|\\ge2$.",
-   "latwosc_est": 0.75,
+   "latwosc_est": 0.8,
    "opowiesc": "Mamy dopasować nierówność z wartością bezwzględną do zbioru zaznaczonego na osi. Są to dwa przedziały: liczby nie większe od $-4$ oraz liczby nie mniejsze od $0$. Wykorzystamy to, że $|x-a|$ jest odległością liczby $x$ od liczby $a$.\n\n---\n\nSzukamy liczby leżącej w połowie drogi między końcami $-4$ i $0$:\n$$\\frac{-4+0}2=-2.$$\nOd $-2$ do każdego z końców są $2$ jednostki.\n\n---\n\nZaznaczone liczby leżą na zewnątrz, więc ich odległość od $-2$ jest równa co najmniej $2$. Kropki są pełne, dlatego nierówność jest nieostra:\n$$|x-(-2)|\\ge2,\\quad\\text{czyli}\\quad|x+2|\\ge2.$$\n\nPoprawna jest odpowiedź C. Odpowiedź A opisuje liczby leżące między $-4$ a $0$, a więc tę część osi, której nie zaznaczono."
   },
   {
@@ -417,7 +417,7 @@
     "Znajdź najniższy i najwyższy punkt wykresu."
    ],
    "rozwiazanie": "Najniższy punkt wykresu to $(1,-4)$, a najwyższy $(-1,4)$. Funkcja przyjmuje wszystkie wartości pomiędzy, więc zbiorem wartości jest $[-4,4]$.",
-   "latwosc_est": 0.59,
+   "latwosc_est": 0.52,
    "opowiesc": "Mamy odczytać z wykresu zbiór wartości funkcji $f$. Tworzą go drugie współrzędne wszystkich punktów wykresu, więc interesuje nas, jak nisko i jak wysoko wykres sięga.\n\n---\n\nNajniższym punktem jest $(1,-4)$, a najwyższym $(-1,4)$. Oba są zaznaczone pełnymi kropkami, więc wartości $-4$ i $4$ są przyjmowane.\n\n---\n\nMiędzy tymi punktami wykres biegnie bez przerw, dlatego funkcja przyjmuje też każdą wartość pośrednią. Zbiorem wartości jest przedział\n$$[-4,4].$$\n\nPusta kropka w punkcie $(4,0)$ niczego tu nie zmienia, bo wartość $0$ funkcja przyjmuje także dla innych argumentów."
   },
   {
@@ -452,7 +452,7 @@
     "Pusta kropka oznacza punkt, który nie należy do wykresu."
    ],
    "rozwiazanie": "$f(-3)=-2$, $f(-2)=1$, więc jeszcze przed argumentem $-2$ funkcja przyjmuje wartości dodatnie (F). Miejsca zerowe: $-4$, jedno między $-3$ a $-2$ oraz $0$; liczba $4$ nie należy do dziedziny, więc są trzy (P).",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.66,
    "opowiesc": "Mamy ocenić dwa zdania o funkcji przedstawionej na wykresie. W obu ważne są miejsca, w których wykres przecina oś $Ox$.\n\n---\n\nSprawdzamy przedział $(-4,-2)$. Tuż za argumentem $-4$ wykres schodzi pod oś, a w punkcie $(-3,-2)$ zaczyna się wznosić. Dla $x=-2$ jest już na wysokości $1$, a więc nad osią. Musiał ją przeciąć wcześniej, między $-3$ a $-2$.\n\n---\n\nW przedziale $(-4,-2)$ są zatem argumenty, dla których wartości funkcji są dodatnie. Pierwsze zdanie jest fałszywe.\n\n---\n\nLiczymy miejsca zerowe. Pierwszym jest $-4$, drugie leży między $-3$ a $-2$, a trzecim jest $0$. Punkt $(4,0)$ zaznaczono pustą kropką, bo liczba $4$ nie należy do dziedziny $[-5,4)$. Miejsca zerowe są więc trzy i drugie zdanie jest prawdziwe.\n\nOdpowiedź: F, P."
   },
   {
@@ -490,7 +490,7 @@
     "Najniższy punkt tej części wykresu to $(-3,-2)$."
    ],
    "rozwiazanie": "W przedziale $[-4,0]$ najniższym punktem wykresu jest $(-3,-2)$, więc najmniejszą wartością jest $-2$.",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.66,
    "opowiesc": "Mamy odczytać najmniejszą wartość funkcji $f$, ale tylko dla argumentów z przedziału $[-4,0]$. Pozostałą część wykresu odkładamy na bok.\n\n---\n\nDla argumentów od $-4$ do $0$ wykres zaczyna się w punkcie $(-4,0)$, opada do $(-3,-2)$, wznosi się do $(-1,4)$ i opada do $(0,0)$. Najniższym punktem tej części jest $(-3,-2)$.\n\n---\n\nNajmniejsza wartość to druga współrzędna tego punktu, czyli $-2$.\n\nPoprawna jest odpowiedź C. Wartość $-4$ funkcja przyjmuje dla $x=1$, a ta liczba leży poza podanym przedziałem. Liczba $-3$ jest argumentem, dla którego funkcja osiąga tu najmniejszą wartość."
   },
   {
@@ -527,7 +527,7 @@
     "Środkiem jest $S=(3,-1)$. Zastosuj wzór na odległość punktów."
    ],
    "rozwiazanie": "$S=(3,-1)$. $|AS|=\\sqrt{(8-3)^2+(11+1)^2}=\\sqrt{25+144}=\\sqrt{169}=13$.",
-   "latwosc_est": 0.65,
+   "latwosc_est": 0.64,
    "opowiesc": "Mamy obliczyć odległość punktu $A=(8,11)$ od środka okręgu $(x-3)^2+(y+1)^2=25$. Najpierw odczytamy środek z równania, a potem użyjemy wzoru na odległość dwóch punktów.\n\n---\n\nRównanie okręgu o środku $(a,b)$ ma postać $(x-a)^2+(y-b)^2=r^2$. W pierwszym nawiasie jest $x-3$, więc $a=3$. W drugim mamy $y+1=y-(-1)$, więc $b=-1$. Środkiem jest $S=(3,-1)$.\n\n---\n\nObliczamy odległość:\n$$\\begin{aligned}|AS|&=\\sqrt{(8-3)^2+(11+1)^2}\\\\&=\\sqrt{5^2+12^2}\\\\&=\\sqrt{169}=13.\\end{aligned}$$\n\nPoprawna jest odpowiedź B. Liczby $5$, $12$, $13$ to długości boków trójkąta prostokątnego, dlatego pierwiastek jest liczbą całkowitą."
   },
   {
@@ -565,7 +565,7 @@
     "Podstaw $x=25$ do wzoru $y=0{,}18x-0{,}9$."
    ],
    "rozwiazanie": "Basen jest najgłębszy przy drugim brzegu, dla $x=25$: $y=0{,}18\\cdot25-0{,}9=4{,}5-0{,}9=3{,}6$ (m).",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.7,
    "opowiesc": "Mamy obliczyć największą głębokość basenu. Z rysunku widać, że dno stale opada, więc basen jest najgłębszy przy drugim brzegu, w odległości $25$ m od płytszego.\n\n---\n\nLiczba $25$ należy do przedziału od $15$ do $25$, zatem korzystamy z drugiego wzoru:\n$$\\begin{aligned}y&=0{,}18\\cdot25-0{,}9\\\\&=4{,}5-0{,}9=3{,}6.\\end{aligned}$$\n\nNajwiększa głębokość to $3{,}6$ m, czyli poprawna jest odpowiedź B. Głębokość $1{,}8$ m z odpowiedzi D występuje w odległości $15$ m od brzegu, tam gdzie dno zaczyna opadać bardziej stromo."
   },
   {
@@ -602,7 +602,7 @@
     "W odległości $15$ m oba wzory dają tę samą głębokość. Oblicz ją z drugiego wzoru."
    ],
    "rozwiazanie": "Dla $x=0$ głębokość jest równa $1{,}2$, więc $b=1{,}2$. Dla $x=15$: $y=0{,}18\\cdot15-0{,}9=1{,}8$. Zatem $15a+1{,}2=1{,}8$, $15a=0{,}6$, $a=0{,}04$.",
-   "latwosc_est": 0.59,
+   "latwosc_est": 0.53,
    "opowiesc": "Mamy wyznaczyć współczynniki we wzorze $y=ax+b$, który opisuje głębokość na pierwszych $15$ metrach. Potrzebujemy głębokości w dwóch miejscach: przy płytszym brzegu i tam, gdzie łączą się obie części dna.\n\n---\n\nPrzy płytszym brzegu $x=0$, a głębokość jest równa $1{,}2$ m. Podstawiamy:\n$$a\\cdot0+b=1{,}2,\\quad\\text{więc}\\quad b=1{,}2.$$\n\n---\n\nW odległości $15$ m obowiązują oba wzory, więc muszą dawać tę samą głębokość. Obliczamy ją z drugiego:\n$$0{,}18\\cdot15-0{,}9=2{,}7-0{,}9=1{,}8.$$\n\n---\n\nPodstawiamy $x=15$ i $y=1{,}8$ do pierwszego wzoru:\n$$\\begin{aligned}15a+1{,}2&=1{,}8\\\\15a&=0{,}6\\\\a&=0{,}04.\\end{aligned}$$\n\nWspółczynniki są równe $a=0{,}04$ i $b=1{,}2$. Liczba $b$ to głębokość przy brzegu, a liczba $a$ mówi, że na każdym metrze basen staje się głębszy o $4$ cm. W drugiej części jest to już $18$ cm na każdy metr."
   },
   {
@@ -639,7 +639,7 @@
     "Wierzchołkiem jest punkt $(p,q)$."
    ],
    "rozwiazanie": "W postaci kanonicznej $f(x)=a(x-p)^2+q$ wierzchołkiem jest $(p,q)$. Tutaj $p=1$ i $q=2$, więc wierzchołek to $(1,2)$.",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.7,
    "opowiesc": "Mamy podać wierzchołek paraboli o równaniu $y=-(x-1)^2+2$. Wzór zapisano w postaci kanonicznej, więc wystarczy umiejętnie go odczytać.\n\n---\n\nW postaci kanonicznej $f(x)=a(x-p)^2+q$ wierzchołkiem jest punkt $(p,q)$. Porównujemy: $x-1$ odpowiada $x-p$, więc $p=1$. Składnik $+2$ odpowiada $+q$, więc $q=2$.\n\n---\n\nWierzchołek ma współrzędne $(1,2)$.\n\nPoprawna jest odpowiedź A. Możemy to też uzasadnić bez wzoru: wyrażenie $-(x-1)^2$ nigdy nie jest dodatnie, a równe zero jest tylko dla $x=1$. Wtedy funkcja ma największą wartość, czyli $2$."
   },
   {
@@ -677,7 +677,7 @@
     "Wierzchołek $(1,2)$ jest najwyższym punktem wykresu."
    ],
    "rozwiazanie": "$a=-1<0$, więc ramiona są skierowane w dół, a wierzchołek $(1,2)$ jest najwyższym punktem. Zbiorem wartości jest $(-\\infty,2]$.",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.66,
    "opowiesc": "Mamy wyznaczyć zbiór wartości funkcji $f(x)=-(x-1)^2+2$. Rozstrzygną o nim dwie informacje: położenie wierzchołka i kierunek ramion paraboli.\n\n---\n\nWierzchołkiem jest punkt $(1,2)$. Współczynnik przed kwadratem jest równy $-1$, więc ramiona są skierowane w dół, a wierzchołek jest najwyższym punktem wykresu.\n\n---\n\nNajwiększą wartością funkcji jest zatem $2$, przyjmowana dla $x=1$. Ramiona opadają bez ograniczeń, więc funkcja przyjmuje także wszystkie wartości mniejsze od $2$:\n$$(-\\infty,2].$$\n\nPoprawna jest odpowiedź A. Nawias przy liczbie $2$ jest kwadratowy, ponieważ $f(1)=2$."
   },
   {
@@ -715,7 +715,7 @@
     "$\\dfrac{7^{50}}{3\\cdot7}$; skróć ułamek przez $7$."
    ],
    "rozwiazanie": "$a_{50}=\\dfrac{7^{50}}{21}=\\dfrac{7^{50}}{3\\cdot7}=\\dfrac{7^{49}}3$.",
-   "latwosc_est": 0.72,
+   "latwosc_est": 0.75,
    "opowiesc": "Mamy zapisać pięćdziesiąty wyraz ciągu $a_n=\\dfrac{7^n}{21}$. W odpowiedziach mianownikiem jest $3$, więc po podstawieniu skrócimy ułamek.\n\n---\n\nPodstawiamy $n=50$ i rozkładamy mianownik na czynniki:\n$$a_{50}=\\frac{7^{50}}{21}=\\frac{7^{50}}{3\\cdot7}.$$\n\n---\n\nSkracamy ułamek przez $7$. W liczniku dzielenie przez $7$ zmniejsza wykładnik o $1$:\n$$a_{50}=\\frac{7^{49}}3.$$\n\nPoprawna jest odpowiedź A. W odpowiedzi B podzielono przez $7$ tylko mianownik, a przy skracaniu dzielimy przez tę samą liczbę także licznik."
   },
   {
@@ -750,7 +750,7 @@
     "Trzy pierwsze wyrazy to $\\tfrac13$, $\\tfrac73$ i $\\tfrac{49}3$."
    ],
    "rozwiazanie": "$\\dfrac{a_{n+1}}{a_n}=\\dfrac{7^{n+1}}{7^n}=7$, iloraz jest stały (P). $a_1+a_2+a_3=\\tfrac13+\\tfrac73+\\tfrac{49}3=\\tfrac{57}3=19$ (F).",
-   "latwosc_est": 0.77,
+   "latwosc_est": 0.74,
    "opowiesc": "Mamy ocenić dwa zdania o ciągu $a_n=\\dfrac{7^n}{21}$. Przy pierwszym zbadamy iloraz sąsiednich wyrazów, a przy drugim obliczymy trzy wyrazy i dodamy je.\n\n---\n\nCiąg jest geometryczny, gdy iloraz $\\dfrac{a_{n+1}}{a_n}$ jest stały. Mianowniki $21$ się skracają:\n$$\\frac{a_{n+1}}{a_n}=\\frac{7^{n+1}}{7^n}=7.$$\nWynik nie zależy od $n$, więc pierwsze zdanie jest prawdziwe.\n\n---\n\nObliczamy trzy początkowe wyrazy. Pierwszy to $\\frac7{21}=\\frac13$, a każdy następny jest $7$ razy większy:\n$$\\frac13+\\frac73+\\frac{49}3=\\frac{57}3=19.$$\nSuma jest równa $19$, więc drugie zdanie jest fałszywe.\n\nOdpowiedź: P, F."
   },
   {
@@ -787,7 +787,7 @@
     "$3=3\\cdot(-1)+b$."
    ],
    "rozwiazanie": "$3=3\\cdot(-1)+b$, więc $b=3+3=6$.",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.71,
    "opowiesc": "Mamy znaleźć współczynnik $b$ w równaniu prostej $y=3x+b$, która przechodzi przez punkt $A=(-1,3)$. Punkt leży na prostej wtedy, gdy jego współrzędne spełniają jej równanie.\n\n---\n\nPodstawiamy $x=-1$ i $y=3$:\n$$\\begin{aligned}3&=3\\cdot(-1)+b\\\\3&=-3+b\\\\b&=6.\\end{aligned}$$\n\nPoprawna jest odpowiedź B. Prosta ma równanie $y=3x+6$ i przecina oś $Oy$ w punkcie $(0,6)$. Możemy to sprawdzić na współczynniku kierunkowym: z punktu $(-1,3)$ przesuwamy się o $1$ w prawo i o $3$ w górę."
   },
   {
@@ -884,7 +884,7 @@
     "$n>\\tfrac{26}3$, a $n$ jest liczbą naturalną."
    ],
    "rozwiazanie": "$3n-1>25$, $n>\\tfrac{26}3=8\\tfrac23$. Najmniejsza liczba naturalna to $9$; $a_9=26$.",
-   "latwosc_est": 0.74,
+   "latwosc_est": 0.7,
    "opowiesc": "Mamy znaleźć najmniejszy numer $n$, dla którego wyraz ciągu $a_n=3n-1$ jest większy od $25$. Zapiszemy ten warunek jako nierówność.\n\n---\n\nRozwiązujemy nierówność:\n$$\\begin{aligned}3n-1&>25\\\\3n&>26\\\\n&>8\\tfrac23.\\end{aligned}$$\n\n---\n\nNumer wyrazu jest liczbą naturalną. Najmniejszą liczbą naturalną większą od $8\\frac23$ jest $9$.\n\nPoprawna jest odpowiedź B. Sprawdzamy sąsiednie wyrazy: $a_8=23$, a to za mało, natomiast $a_9=26$ jest już większe od $25$."
   },
   {
@@ -921,7 +921,7 @@
     "Możesz też użyć wzoru $S_n=\\dfrac{2+(3n-1)}2\\cdot n$."
    ],
    "rozwiazanie": "$2+5+8+11+14+17=57$, czyli $n=6$. Ze wzoru: $S_6=\\tfrac{2+17}2\\cdot6=57$.",
-   "latwosc_est": 0.69,
+   "latwosc_est": 0.7,
    "opowiesc": "Mamy ustalić, ile początkowych wyrazów ciągu $a_n=3n-1$ trzeba dodać, aby otrzymać $57$. Suma jest niewielka, więc możemy po prostu dodawać kolejne wyrazy.\n\n---\n\nWyrazami ciągu są liczby $2$, $5$, $8$, $11$, $14$, $17$ i dalsze. Zapisujemy kolejne sumy:\n$$\\begin{aligned}2+5&=7\\\\7+8&=15\\\\15+11&=26\\\\26+14&=40\\\\40+17&=57.\\end{aligned}$$\n\n---\n\nLiczbę $57$ otrzymaliśmy po dodaniu szóstego wyrazu, więc $n=6$.\n\nPoprawna jest odpowiedź A. Ten sam wynik daje wzór na sumę ciągu arytmetycznego: $\\frac{2+17}2\\cdot6=57$. Przy większych liczbach wzór byłby wygodniejszy od wypisywania."
   },
   {
@@ -996,7 +996,7 @@
     "$1-\\cos^220^\\circ=\\sin^220^\\circ$."
    ],
    "rozwiazanie": "$(1-\\cos^220^\\circ)-\\sin^220^\\circ=\\sin^220^\\circ-\\sin^220^\\circ=0$.",
-   "latwosc_est": 0.63,
+   "latwosc_est": 0.62,
    "opowiesc": "Mamy obliczyć wartość wyrażenia\n$$(1-\\cos20^\\circ)(1+\\cos20^\\circ)-\\sin^220^\\circ.$$\nNie potrzebujemy tablic ani kalkulatora, bo wystarczą dwa znane wzory.\n\n---\n\nIloczyn nawiasów to wzór na różnicę kwadratów:\n$$\\begin{aligned}&(1-\\cos20^\\circ)(1+\\cos20^\\circ)\\\\&=1-\\cos^220^\\circ.\\end{aligned}$$\n\n---\n\nZ jedynki trygonometrycznej $\\sin^220^\\circ+\\cos^220^\\circ=1$ wynika, że $1-\\cos^220^\\circ=\\sin^220^\\circ$. Całe wyrażenie jest więc równe\n$$\\sin^220^\\circ-\\sin^220^\\circ=0.$$\n\nPoprawna jest odpowiedź B. Rachunek nie zależał od miary kąta: dla każdego innego kąta wynik też byłby równy $0$."
   },
   {
@@ -1032,7 +1032,7 @@
     "Białe to $4$ części z $4+5=9$."
    ],
    "rozwiazanie": "Białych jest $4n$, czerwonych $5n$, wszystkich $9n$. $P=\\tfrac{4n}{9n}=\\tfrac49$.",
-   "latwosc_est": 0.76,
+   "latwosc_est": 0.77,
    "opowiesc": "Mamy obliczyć prawdopodobieństwo wylosowania kuli białej. Znamy tylko stosunek liczby kul białych do czerwonych, równy $4:5$, ale to wystarczy.\n\n---\n\nNa każde $4$ kule białe przypada $5$ czerwonych. Oznaczmy liczbę białych przez $4n$, a czerwonych przez $5n$. Wszystkich kul jest wtedy\n$$4n+5n=9n.$$\n\n---\n\nWylosowanie każdej kuli jest jednakowo prawdopodobne, więc\n$$P=\\frac{4n}{9n}=\\frac49.$$\n\nPoprawna jest odpowiedź A. Liczba $n$ się skróciła, dlatego nie musimy wiedzieć, ile kul jest w pojemniku. Ułamek $\\frac45$ z odpowiedzi B porównuje kule białe z czerwonymi, a nie ze wszystkimi."
   },
   {
@@ -1069,7 +1069,7 @@
     "Trójkąt $AOC$ jest równoramienny, bo $|OA|=|OC|$."
    ],
    "rozwiazanie": "Kąt wpisany $ABC$ ma $50^\\circ$, więc kąt środkowy $AOC$ oparty na tym samym łuku ma $100^\\circ$. Trójkąt $AOC$ jest równoramienny ($|OA|=|OC|$), zatem $|\\sphericalangle ACO|=\\tfrac{180^\\circ-100^\\circ}2=40^\\circ$.",
-   "latwosc_est": 0.77,
+   "latwosc_est": 0.74,
    "opowiesc": "Mamy obliczyć miarę kąta $ACO$. Leży on w trójkącie $AOC$, którego dwa boki są promieniami okręgu, więc trójkąt ten jest równoramienny. Wystarczy poznać kąt przy wierzchołku $O$.\n\n---\n\nOdcinek $BO$ leży wewnątrz kąta $ABC$, zatem\n$$|\\sphericalangle ABC|=40^\\circ+10^\\circ=50^\\circ.$$\nJest to kąt wpisany oparty na łuku $AC$.\n\n---\n\nKąt środkowy $AOC$ jest oparty na tym samym łuku, więc jest dwa razy większy:\n$$|\\sphericalangle AOC|=2\\cdot50^\\circ=100^\\circ.$$\n\n---\n\nW trójkącie $AOC$ mamy $|OA|=|OC|$, więc kąty przy podstawie $AC$ są równe:\n$$|\\sphericalangle ACO|=\\frac{180^\\circ-100^\\circ}2=40^\\circ.$$\n\nPoprawna jest odpowiedź B."
   },
   {
@@ -1104,7 +1104,7 @@
     "Zastosuj twierdzenie cosinusów dla boku długości $8$."
    ],
    "rozwiazanie": "Największy kąt $\\alpha$ leży naprzeciw boku $8$. $8^2=6^2+7^2-2\\cdot6\\cdot7\\cos\\alpha$, $64=85-84\\cos\\alpha$, $\\cos\\alpha=\\tfrac{21}{84}=\\tfrac14$.",
-   "latwosc_est": 0.47,
+   "latwosc_est": 0.46,
    "opowiesc": "Mamy obliczyć cosinus największego kąta trójkąta o bokach $6$, $7$ i $8$. W trójkącie największy kąt leży naprzeciw najdłuższego boku, czyli tutaj naprzeciw boku długości $8$.\n\n---\n\nOznaczmy ten kąt przez $\\alpha$. Tworzą go boki $6$ i $7$, więc z twierdzenia cosinusów otrzymujemy\n$$8^2=6^2+7^2-2\\cdot6\\cdot7\\cdot\\cos\\alpha.$$\n\n---\n\nWykonujemy działania i wyznaczamy cosinus:\n$$\\begin{aligned}64&=36+49-84\\cos\\alpha\\\\84\\cos\\alpha&=85-64\\\\\\cos\\alpha&=\\frac{21}{84}=\\frac14.\\end{aligned}$$\n\nCosinus największego kąta jest równy $\\frac14$. Jest dodatni, więc kąt $\\alpha$ jest ostry. Skoro największy kąt jest ostry, to cały trójkąt jest ostrokątny."
   },
   {
@@ -1144,7 +1144,7 @@
     "$\\dfrac{|CD|}{|AD|}=\\dfrac{|BC|}{|AB|}$."
    ],
    "rozwiazanie": "Z twierdzenia o dwusiecznej kąta $\\dfrac{|CD|}{|AD|}=\\dfrac{|BC|}{|AB|}$, więc $|CD|=3{,}2\\cdot\\tfrac{4{,}6}4=3{,}68=\\tfrac{92}{25}$.",
-   "latwosc_est": 0.62,
+   "latwosc_est": 0.65,
    "opowiesc": "Mamy obliczyć długość odcinka $CD$, wiedząc, że $BD$ jest dwusieczną kąta $ABC$. Skorzystamy z twierdzenia o dwusiecznej kąta. Mówi ono, że dwusieczna dzieli przeciwległy bok na odcinki proporcjonalne do pozostałych boków trójkąta.\n\n---\n\nOdcinek $AD$ przylega do boku $AB$, a odcinek $CD$ do boku $BC$. Zatem\n$$\\frac{|CD|}{|AD|}=\\frac{|BC|}{|AB|}.$$\n\n---\n\nPodstawiamy znane długości i obliczamy:\n$$\\begin{aligned}\\frac{|CD|}{3{,}2}&=\\frac{4{,}6}4\\\\|CD|&=\\frac{3{,}2\\cdot4{,}6}4\\\\&=3{,}68.\\end{aligned}$$\nZamieniamy wynik na ułamek zwykły: $3{,}68=\\frac{368}{100}=\\frac{92}{25}$.\n\nPoprawna jest odpowiedź D. Bok $BC$ jest nieco dłuższy od $AB$, więc odcinek $CD$ powinien być nieco dłuższy od $AD$. Tak jest: $3{,}68>3{,}2$.\n\nTwierdzenia o dwusiecznej kąta nie ma w podstawie programowej z 2024 roku."
   },
   {
@@ -1187,7 +1187,7 @@
     "$Z(x)=-x^2+230x-170$. Gdzie leży wierzchołek paraboli?"
    ],
    "rozwiazanie": "$Z(x)=251x-(x^2+21x+170)=-x^2+230x-170$, gdzie $x$ jest liczbą całkowitą od $0$ do $150$. Wierzchołek: $x=\\tfrac{-230}{-2}=115$, należy do dziedziny. $Z(115)=-13\\,225+26\\,450-170=13\\,055$. Należy sprzedać $115$ wiatraków, zysk to $13\\,055$ zł.",
-   "latwosc_est": 0.52,
+   "latwosc_est": 0.49,
    "opowiesc": "Mamy ustalić, przy jakiej tygodniowej sprzedaży wiatraków zysk zakładu jest największy, i obliczyć ten zysk. Zapiszemy zysk jako funkcję liczby wiatraków $x$ i zbadamy tę funkcję.\n\n---\n\nZysk to różnica przychodu i kosztów. Koszt jest sumą trzech składników, więc odejmujemy go w nawiasie:\n$$\\begin{aligned}Z(x)&=251x-\\left(x^2+21x+170\\right)\\\\&=251x-x^2-21x-170\\\\&=-x^2+230x-170.\\end{aligned}$$\n\n---\n\nUstalamy dziedzinę. Liczba wiatraków jest całkowita, nie może być ujemna i nie przekracza $150$, bo tyle najwyżej zakład może wyprodukować w ciągu tygodnia.\n\n---\n\nZobaczmy, co dzieje się na krańcach. Gdy zakład nie sprzeda ani jednego wiatraka, ponosi stratę: $Z(0)=-170$. Przy największej możliwej produkcji zysk jest równy $Z(150)=11\\,830$ zł. Koszty rosną coraz szybciej, więc największa produkcja nie musi oznaczać największego zysku.\n\n---\n\nFunkcja $Z$ jest kwadratowa, a współczynnik przy $x^2$ jest ujemny. Największą wartość przyjmuje więc w wierzchołku paraboli:\n$$x=\\frac{-230}{2\\cdot(-1)}=115.$$\nJest to liczba całkowita z przedziału od $0$ do $150$, zatem należy do dziedziny.\n\n---\n\nObliczamy zysk:\n$$\\begin{aligned}Z(115)&=-115^2+230\\cdot115-170\\\\&=-13\\,225+26\\,450-170\\\\&=13\\,055.\\end{aligned}$$\n\nZysk jest największy przy sprzedaży $115$ wiatraków tygodniowo i wynosi wtedy $13\\,055$ zł. To o $1225$ zł więcej niż przy sprzedaży $150$ sztuk."
   },
   {
@@ -1225,7 +1225,7 @@
     "Suma wszystkich płac to $735\\,000$ zł; podziel ją przez liczbę pracowników."
    ],
    "rozwiazanie": "Suma płac: $75\\cdot4000+50\\cdot4800+20\\cdot5000+10\\cdot6000+5\\cdot7000=735\\,000$. Średnia: $735\\,000:160=4593{,}75$ (zł).",
-   "latwosc_est": 0.79,
+   "latwosc_est": 0.78,
    "opowiesc": "Mamy obliczyć średnią płacę w firmie zatrudniającej $160$ osób. Z diagramu odczytujemy, ile osób otrzymuje każdą z pięciu kwot. Średnia to suma wszystkich płac podzielona przez liczbę pracowników.\n\n---\n\nKażdą płacę mnożymy przez liczbę osób, które ją otrzymują:\n$$\\begin{aligned}75\\cdot4000&=300\\,000\\\\50\\cdot4800&=240\\,000\\\\20\\cdot5000&=100\\,000\\\\10\\cdot6000&=60\\,000\\\\5\\cdot7000&=35\\,000.\\end{aligned}$$\nRazem jest to $735\\,000$ zł.\n\n---\n\nDzielimy sumę przez liczbę pracowników:\n$$\\frac{735\\,000}{160}=4593{,}75.$$\n\nŚrednia płaca to $4593{,}75$ zł, czyli poprawna jest odpowiedź A. Odpowiedź C to średnia samych pięciu kwot. Nie uwzględnia ona, że najniższą płacę otrzymuje aż $75$ osób, a najwyższą tylko $5$."
   },
   {
@@ -1263,7 +1263,7 @@
     "Pierwsze $75$ osób otrzymuje $4000$ zł, a następne $50$ osób $4800$ zł."
    ],
    "rozwiazanie": "Po uporządkowaniu płac miejsca od $76$. do $125$. zajmują osoby z płacą $4800$ zł. Są wśród nich miejsca $80$. i $81$., więc mediana jest równa $4800$ zł.",
-   "latwosc_est": 0.79,
+   "latwosc_est": 0.78,
    "opowiesc": "Mamy znaleźć medianę płac $160$ pracowników. Mediana to wartość środkowa po uporządkowaniu danych. Przy parzystej liczbie danych jest nią średnia dwóch środkowych wartości.\n\n---\n\nPołowa ze $160$ to $80$, więc środkowe miejsca mają numery $80$ i $81$.\n\n---\n\nUstawiamy płace od najniższej. Pierwszych $75$ miejsc zajmują osoby z płacą $4000$ zł. Kolejnych $50$ osób, na miejscach od $76$. do $125$., otrzymuje $4800$ zł. Miejsca $80$. i $81$. należą do tej grupy, więc obie środkowe płace są równe $4800$ zł.\n\nMediana jest równa $4800$ zł, czyli poprawna jest odpowiedź B. Jest wyższa od średniej, która wynosi $4593{,}75$ zł, bo blisko połowa pracowników otrzymuje płacę najniższą."
   },
   {
@@ -1302,7 +1302,7 @@
     "$75+50+20=145$ osób ze $160$."
    ],
    "rozwiazanie": "$75+50+20=145$, $\\tfrac{145}{160}\\cdot100\\%=90{,}625\\%\\approx91\\%$.",
-   "latwosc_est": 0.76,
+   "latwosc_est": 0.78,
    "opowiesc": "Mamy obliczyć, jaki procent pracowników otrzymuje płacę, która nie przewyższa $5000$ zł. Określenie „nie przewyższa” oznacza „jest mniejsza lub równa”, więc liczymy także osoby z płacą równą $5000$ zł.\n\n---\n\nOdczytujemy z diagramu liczby osób z płacą $4000$, $4800$ i $5000$ zł:\n$$75+50+20=145.$$\n\n---\n\nObliczamy, jaką częścią wszystkich pracowników jest ta grupa:\n$$\\frac{145}{160}\\cdot100\\%=90{,}625\\%\\approx91\\%.$$\n\nPoprawna jest odpowiedź A. Gdybyśmy pominęli osoby z płacą równą $5000$ zł, otrzymalibyśmy $78\\%$ z odpowiedzi B."
   },
   {
@@ -1341,7 +1341,7 @@
     "W trójkącie równobocznym o boku $a$ promień tego okręgu to $\\tfrac{a\\sqrt3}3$. Zastosuj twierdzenie Pitagorasa."
    ],
    "rozwiazanie": "Krawędzie boczne są równe, więc spodek wysokości jest środkiem okręgu opisanego na podstawie: $R=\\tfrac{10\\sqrt3\\cdot\\sqrt3}3=10$. Z twierdzenia Pitagorasa $10^2+H^2=15^2$, $H^2=125$, $H=5\\sqrt5$.",
-   "latwosc_est": 0.46,
+   "latwosc_est": 0.44,
    "opowiesc": "Mamy obliczyć wysokość ostrosłupa, którego podstawa jest trójkątem równobocznym o boku $10\\sqrt3$, a wszystkie krawędzie boczne mają długość $15$. Znajdziemy trójkąt prostokątny, w którym jedną z przyprostokątnych jest wysokość.\n\n---\n\nOznaczmy wierzchołek ostrosłupa przez $S$, wierzchołki podstawy przez $A$, $B$, $C$, a spodek wysokości przez $O$. Trójkąty $AOS$, $BOS$ i $COS$ są prostokątne, mają wspólną przyprostokątną $OS$ i równe przeciwprostokątne. Są więc przystające, a punkt $O$ leży w równej odległości od wierzchołków podstawy. Jest zatem środkiem okręgu opisanego na trójkącie $ABC$.\n\n---\n\nPromień okręgu opisanego na trójkącie równobocznym o boku $a$ jest równy $\\frac{a\\sqrt3}3$:\n$$R=\\frac{10\\sqrt3\\cdot\\sqrt3}3=\\frac{30}3=10.$$\n\n---\n\nW trójkącie prostokątnym $AOS$ przyprostokątnymi są $R=10$ i wysokość $H$, a przeciwprostokątną krawędź boczna długości $15$:\n$$\\begin{aligned}10^2+H^2&=15^2\\\\H^2&=225-100=125\\\\H&=\\sqrt{25\\cdot5}=5\\sqrt5.\\end{aligned}$$\n\nWysokość ostrosłupa jest równa $5\\sqrt5$, czyli około $11{,}2$. Jest krótsza od krawędzi bocznej, tak jak przyprostokątna jest krótsza od przeciwprostokątnej."
   },
   {
@@ -1378,7 +1378,7 @@
     "Zapisz $8$ jako $5+3$."
    ],
    "rozwiazanie": "$10n^2+30n+8=10n^2+30n+5+3=5(2n^2+6n+1)+3$. Liczba $2n^2+6n+1$ jest całkowita, więc $5(2n^2+6n+1)$ dzieli się przez $5$, a reszta z dzielenia całej liczby jest równa $3$.",
-   "latwosc_est": 0.41,
+   "latwosc_est": 0.45,
    "opowiesc": "Mamy wykazać, że liczba $10n^2+30n+8$ przy dzieleniu przez $5$ daje resztę $3$ dla każdej liczby naturalnej $n$. Oznacza to, że można ją zapisać jako $5k+3$, gdzie $k$ jest liczbą całkowitą. Takiego zapisu poszukamy.\n\n---\n\nWspółczynniki $10$ i $30$ dzielą się przez $5$. Liczba $8$ nie dzieli się przez $5$, ale $8=5+3$. Zapisujemy więc\n$$\\begin{aligned}&10n^2+30n+8\\\\&=10n^2+30n+5+3.\\end{aligned}$$\n\n---\n\nZ trzech pierwszych składników wyłączamy $5$ przed nawias:\n$$5\\left(2n^2+6n+1\\right)+3.$$\n\n---\n\nLiczba $n$ jest naturalna, więc $2n^2+6n+1$ jest liczbą całkowitą. Oznaczmy ją przez $k$. Dana liczba jest równa $5k+3$, a $3$ jest mniejsze od $5$, więc jest to reszta z dzielenia przez $5$. To należało wykazać.\n\nMożemy sprawdzić przykład: dla $n=1$ otrzymujemy $10+30+8=48$, a $48=5\\cdot9+3$."
   }
  ]

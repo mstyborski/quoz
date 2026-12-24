@@ -41,7 +41,7 @@
     "Środek to $\\tfrac{-2+5}2=1{,}5$, a odległość od niego do obu końców wynosi $3{,}5$."
    ],
    "rozwiazanie": "Liczby $-2$ i $5$ są równo odległe od $\\tfrac{-2+5}{2}=1{,}5$; odległość wynosi $3{,}5$. Zaznaczono liczby odległe od $1{,}5$ co najmniej o $3{,}5$, czyli rozwiązania nierówności $|x-1{,}5|\\ge3{,}5$.",
-   "latwosc_est": 0.72,
+   "latwosc_est": 0.79,
    "opowiesc": "Na osi zaznaczono liczby nie większe od $-2$ oraz nie mniejsze od $5$. Mamy znaleźć nierówność z wartością bezwzględną, która opisuje ten zbiór. Skorzystamy z tego, że $|x-a|$ to odległość liczby $x$ od liczby $a$.\n\n---\n\nSzukamy liczby $a$, od której $-2$ i $5$ są równo odległe. Leży ona w połowie drogi między nimi:\n$$a=\\frac{-2+5}2=1{,}5.$$\nOdległość od $1{,}5$ do każdego z końców jest równa $5-1{,}5=3{,}5$.\n\n---\n\nZaznaczone liczby leżą na zewnątrz, czyli są odległe od $1{,}5$ o co najmniej $3{,}5$. Zapisujemy to nierównością\n$$|x-1{,}5|\\ge3{,}5.$$\n\nPoprawna jest odpowiedź B. Nierówność D, ze znakiem $\\le$, opisuje liczby leżące między $-2$ a $5$, czyli odcinek, który na rysunku pozostał pusty."
   },
   {
@@ -77,7 +77,7 @@
     "$-\\tfrac{27}{16}\\cdot2=-\\tfrac{27}8$."
    ],
    "rozwiazanie": "$\\sqrt[3]{-\\dfrac{27}{16}}\\cdot\\sqrt[3]2=\\sqrt[3]{-\\dfrac{27}{16}\\cdot2}=\\sqrt[3]{-\\dfrac{27}{8}}=-\\dfrac32$, bo $\\left(-\\tfrac32\\right)^3=-\\tfrac{27}8$.",
-   "latwosc_est": 0.65,
+   "latwosc_est": 0.68,
    "opowiesc": "Mamy obliczyć iloczyn dwóch pierwiastków trzeciego stopnia. Żadnego z nich osobno nie da się ładnie obliczyć, dlatego zapiszemy je pod wspólnym pierwiastkiem.\n\n---\n\nPierwiastki tego samego stopnia mnożymy, mnożąc liczby pod nimi:\n$$\\begin{aligned}\\sqrt[3]{-\\frac{27}{16}}\\cdot\\sqrt[3]2&=\\sqrt[3]{-\\frac{27}{16}\\cdot2}\\\\&=\\sqrt[3]{-\\frac{27}8}.\\end{aligned}$$\n\n---\n\nSzukamy liczby, której sześcian jest równy $-\\frac{27}8$. Ponieważ $3^3=27$ i $2^3=8$, jest nią $-\\frac32$. Sześcian liczby ujemnej jest ujemny, więc znak się zgadza.\n\nPoprawna jest odpowiedź A. Pierwiastek trzeciego stopnia z liczby ujemnej istnieje i jest ujemny. Z pierwiastkiem kwadratowym jest inaczej, bo kwadrat liczby rzeczywistej nigdy nie jest ujemny."
   },
   {
@@ -114,7 +114,7 @@
     "Otrzymasz $4n(n+1)$. Co wiadomo o iloczynie dwóch kolejnych liczb naturalnych?"
    ],
    "rozwiazanie": "$(2n+1)^2-1=4n^2+4n+1-1=4n(n+1)$. Jedna z dwóch kolejnych liczb naturalnych $n$, $n+1$ jest parzysta, więc $n(n+1)=2k$ dla pewnej liczby naturalnej $k$. Zatem $(2n+1)^2-1=4\\cdot2k=8k$, czyli liczba ta jest podzielna przez $8$.",
-   "latwosc_est": 0.41,
+   "latwosc_est": 0.45,
    "opowiesc": "Mamy wykazać, że liczba $(2n+1)^2-1$ dzieli się przez $8$ dla każdej liczby naturalnej $n\\ge1$. Zapiszemy ją w postaci iloczynu, z którego podzielność będzie widoczna.\n\n---\n\nRozwijamy kwadrat i wyłączamy wspólny czynnik:\n$$\\begin{aligned}(2n+1)^2-1&=4n^2+4n+1-1\\\\&=4n^2+4n\\\\&=4n(n+1).\\end{aligned}$$\nCzynnik $4$ już mamy. Potrzebujemy jeszcze jednej dwójki.\n\n---\n\nLiczby $n$ i $n+1$ to dwie kolejne liczby naturalne, więc jedna z nich jest parzysta. Ich iloczyn jest zatem parzysty i można go zapisać jako $n(n+1)=2k$, gdzie $k$ jest liczbą naturalną. Wtedy\n$$4n(n+1)=4\\cdot2k=8k.$$\n\nLiczba $8k$ jest wielokrotnością liczby $8$, więc $(2n+1)^2-1$ dzieli się przez $8$, co należało wykazać.\n\nWykazaliśmy przy okazji ładny fakt: kwadrat każdej liczby nieparzystej większej od $1$ daje przy dzieleniu przez $8$ resztę $1$. Można to sprawdzić dla kwadratów $9$, $25$, $49$ i $81$."
   },
   {
@@ -150,7 +150,7 @@
     "$\\log_9(27\\cdot3)=\\log_981$."
    ],
    "rozwiazanie": "$\\log_927+\\log_93=\\log_9(27\\cdot3)=\\log_981=2$, bo $9^2=81$.",
-   "latwosc_est": 0.76,
+   "latwosc_est": 0.78,
    "opowiesc": "Mamy obliczyć sumę $\\log_927+\\log_93$. Oba logarytmy mają tę samą podstawę, więc możemy skorzystać ze wzoru na sumę logarytmów.\n\n---\n\nSuma logarytmów o tej samej podstawie jest logarytmem iloczynu:\n$$\\begin{aligned}\\log_927+\\log_93&=\\log_9(27\\cdot3)\\\\&=\\log_981.\\end{aligned}$$\n\n---\n\nTeraz pytamy, do jakiej potęgi trzeba podnieść $9$, aby otrzymać $81$. Ponieważ $9^2=81$, szukana liczba jest równa $2$.\n\nPoprawna jest odpowiedź D. Ten sam wynik otrzymamy, obliczając składniki osobno: $\\log_927=\\frac32$, $\\log_93=\\frac12$, a ich suma to $2$."
   },
   {
@@ -186,7 +186,7 @@
     "$(4a^2-12a+9)-(4a^2+12a+9)$; pamiętaj o zmianie znaków w drugim nawiasie."
    ],
    "rozwiazanie": "$(2a-3)^2-(2a+3)^2=(4a^2-12a+9)-(4a^2+12a+9)=-24a$.",
-   "latwosc_est": 0.75,
+   "latwosc_est": 0.77,
    "opowiesc": "Mamy uprościć wyrażenie $(2a-3)^2-(2a+3)^2$. Rozwiniemy oba kwadraty ze wzorów skróconego mnożenia i zredukujemy wyrazy podobne.\n\n---\n\nKwadrat różnicy i kwadrat sumy to\n$$\\begin{aligned}(2a-3)^2&=4a^2-12a+9,\\\\(2a+3)^2&=4a^2+12a+9.\\end{aligned}$$\n\n---\n\nOdejmujemy drugie wyrażenie od pierwszego. Minus zmienia znaki wszystkich jego wyrazów:\n$$\\begin{aligned}&4a^2-12a+9\\\\&-4a^2-12a-9=-24a.\\end{aligned}$$\n\nPoprawna jest odpowiedź A. Wynik można sprawdzić dla jednej liczby, na przykład $a=1$: $(-1)^2-5^2=1-25=-24$."
   },
   {
@@ -222,7 +222,7 @@
     "$-6x-18\\le2-x$, czyli $-5x\\le20$."
    ],
    "rozwiazanie": "$-6(x+3)\\le2-x$, $-6x-18\\le2-x$, $-5x\\le20$, $x\\ge-4$. Zbiór rozwiązań: $[-4,\\infty)$.",
-   "latwosc_est": 0.74,
+   "latwosc_est": 0.7,
    "opowiesc": "Mamy rozwiązać nierówność $-2(x+3)\\le\\frac{2-x}3$. Pozbędziemy się ułamka, przeniesiemy niewiadome na jedną stronę i podzielimy przez współczynnik przy $x$.\n\n---\n\nMnożymy obie strony przez $3$. To liczba dodatnia, więc zwrot nierówności się nie zmienia:\n$$\\begin{aligned}-6(x+3)&\\le2-x\\\\-6x-18&\\le2-x.\\end{aligned}$$\n\n---\n\nPorządkujemy wyrazy:\n$$-5x\\le20.$$\nDzielimy przez $-5$. To liczba ujemna, więc zwrot nierówności zmienia się na przeciwny:\n$$x\\ge-4.$$\n\n---\n\nZbiorem rozwiązań jest przedział $[-4,\\infty)$, czyli poprawna jest odpowiedź C. Sprawdźmy jedną liczbę z tego przedziału: dla $x=2$ po lewej stronie mamy $-10$, po prawej $0$, i rzeczywiście $-10\\le0$."
   },
   {
@@ -258,7 +258,7 @@
     "$x^2-2=0$ lub $x+3=0$."
    ],
    "rozwiazanie": "$\\sqrt3\\ne0$, więc $x^2-2=0$ lub $x+3=0$. Rozwiązania: $\\sqrt2$, $-\\sqrt2$, $-3$. Spośród podanych liczb jest to $\\sqrt2$.",
-   "latwosc_est": 0.68,
+   "latwosc_est": 0.76,
    "opowiesc": "Mamy wskazać liczbę, która jest jednym z rozwiązań równania $\\sqrt3\\left(x^2-2\\right)(x+3)=0$. Po lewej stronie stoi iloczyn, więc sprawdzimy, kiedy zerują się jego czynniki.\n\n---\n\nLiczba $\\sqrt3$ jest różna od zera, więc na rozwiązania nie wpływa. Pozostają dwie możliwości:\n$$x^2-2=0\\quad\\text{lub}\\quad x+3=0.$$\n\n---\n\nPierwsze równanie daje $x^2=2$, czyli $x=\\sqrt2$ lub $x=-\\sqrt2$. Drugie daje $x=-3$. Spośród tych trzech rozwiązań w odpowiedziach znajduje się $\\sqrt2$.\n\nPoprawna jest odpowiedź D. Równania podanego w postaci iloczynu nie warto wymnażać, bo w tej postaci rozwiązania są najlepiej widoczne."
   },
   {
@@ -294,7 +294,7 @@
     "Dziedzina to $x\\ne1$ i $x\\ne-1$. Dla jakich $x$ zeruje się licznik?"
    ],
    "rozwiazanie": "Dziedzina: $x\\ne1$ i $x\\ne-1$. Licznik zeruje się tylko dla $x=-1$ i $x=1$, a żadna z tych liczb nie należy do dziedziny. Równanie nie ma rozwiązania.",
-   "latwosc_est": 0.74,
+   "latwosc_est": 0.76,
    "opowiesc": "Mamy ustalić, ile rozwiązań ma równanie\n$$\\frac{(x+1)(x-1)^2}{(x-1)(x+1)^2}=0.$$\nZaczniemy od dziedziny, a dopiero potem poszukamy miejsc zerowych licznika.\n\n---\n\nMianownik nie może być zerem. Z warunków $x-1\\ne0$ i $x+1\\ne0$ otrzymujemy\n$$x\\ne1\\quad\\text{i}\\quad x\\ne-1.$$\n\n---\n\nLicznik $(x+1)(x-1)^2$ zeruje się tylko dla $x=-1$ i $x=1$. Obie te liczby wykluczyliśmy z dziedziny, więc żadna nie jest rozwiązaniem.\n\nRównanie nie ma rozwiązania i poprawna jest odpowiedź A.\n\nPo skróceniu lewa strona przyjmuje postać $\\frac{x-1}{x+1}$ i wtedy łatwo podać rozwiązanie $x=1$. Skracanie nie zmienia jednak dziedziny pierwotnego równania. Dlatego warunki dla mianownika zapisujemy na samym początku."
   },
   {
@@ -335,7 +335,7 @@
     "$x^2(3x-2)-4(3x-2)=(3x-2)(x^2-4)$."
    ],
    "rozwiazanie": "$x^2(3x-2)-4(3x-2)=0$, $(3x-2)(x^2-4)=0$. Stąd $3x-2=0$ lub $x^2=4$, czyli $x=\\tfrac23$, $x=2$ lub $x=-2$.",
-   "latwosc_est": 0.51,
+   "latwosc_est": 0.6,
    "opowiesc": "Mamy rozwiązać równanie $3x^3-2x^2-12x+8=0$. Zapiszemy lewą stronę jako iloczyn, grupując wyrazy parami.\n\n---\n\nZ dwóch pierwszych wyrazów wyłączamy $x^2$, a z dwóch ostatnich $-4$:\n$$x^2(3x-2)-4(3x-2)=0.$$\nW obu składnikach jest ten sam nawias, więc wyłączamy go przed całość:\n$$(3x-2)\\left(x^2-4\\right)=0.$$\n\n---\n\nIloczyn jest równy zero, gdy zerem jest któryś z czynników:\n$$3x-2=0\\quad\\text{lub}\\quad x^2-4=0.$$\nZ pierwszego równania otrzymujemy $x=\\frac23$. Drugie oznacza, że $x^2=4$, czyli $x=2$ lub $x=-2$.\n\n---\n\nRównanie ma trzy rozwiązania: $-2$, $\\frac23$ oraz $2$.\n\nPrzy wyłączaniu $-4$ dobrze jest zatrzymać się na chwilę i sprawdzić znaki: $-4\\cdot3x=-12x$ oraz $-4\\cdot(-2)=8$. Błąd w tym miejscu sprawia, że nawiasy przestają być jednakowe."
   },
   {
@@ -373,7 +373,7 @@
     "Prosta opadająca przechodzi przez $(0,2)$, a wznosząca się przez $(0,-1)$."
    ],
    "rozwiazanie": "Prosta opadająca przechodzi przez $(0,2)$ i $(2,0)$: $y=-x+2$. Prosta wznosząca się przechodzi przez $(0,-1)$ i $(1,1)$: $y=2x-1$. To układ D, a jego rozwiązaniem jest $x=1$, $y=1$.",
-   "latwosc_est": 0.64,
+   "latwosc_est": 0.67,
    "opowiesc": "Mamy dopasować układ równań do rysunku, na którym widać dwie przecinające się proste. Dla każdej z nich odczytamy punkt przecięcia z osią $Oy$ i współczynnik kierunkowy.\n\n---\n\nProsta, która opada, przecina oś $Oy$ w punkcie $(0,2)$ i przechodzi przez punkt $(2,0)$. Gdy $x$ rośnie o $1$, $y$ maleje o $1$. Jej równanie to\n$$y=-x+2.$$\n\n---\n\nProsta, która się wznosi, przecina oś $Oy$ w punkcie $(0,-1)$ i przechodzi przez punkt $(1,1)$. Gdy $x$ rośnie o $1$, $y$ rośnie o $2$. Jej równanie to\n$$y=2x-1.$$\n\nOba równania tworzą układ D. Na rysunku widać też jego rozwiązanie: proste przecinają się w punkcie $(1,1)$, więc $x=1$ i $y=1$."
   },
   {
@@ -446,7 +446,7 @@
     "Obwód: $2a+2b=30$. Dłuższy jest bok $a$, więc $b=a-5$, czyli $a-b=5$."
    ],
    "rozwiazanie": "Obwód: $2a+2b=30$, czyli $2(a+b)=30$. Krótszy bok $b$ jest o $5$ krótszy od $a$: $b=a-5$, czyli $a-b=5$. Oba warunki zapisano w układach C oraz E.",
-   "latwosc_est": 0.57,
+   "latwosc_est": 0.56,
    "opowiesc": "Mamy znaleźć dwa układy równań opisujące ten sam prostokąt. Zapiszemy oba warunki z treści, a potem sprawdzimy, w których układach występują, być może w innej postaci.\n\n---\n\nObwód prostokąta to suma długości czterech boków, więc\n$$2a+2b=30.$$\nPo wyłączeniu dwójki ten sam warunek ma postać $2(a+b)=30$.\n\n---\n\nJeden z boków jest o $5$ krótszy od drugiego. Wiemy, że $a>b$, więc krótszy jest bok $b$:\n$$b=a-5.$$\nTo samo mówi równość $a-b=5$.\n\n---\n\nOba warunki są zapisane w układzie C, z równaniami $2(a+b)=30$ i $b=a-5$, oraz w układzie E, z równaniami $2a+2b=30$ i $a-b=5$. Poprawne odpowiedzi to C i E.\n\nW układzie F drugie równanie jest dobre, ale suma $a+b$ to połowa obwodu, czyli $15$. Rozwiązaniem obu poprawnych układów jest $a=10$ i $b=5$."
   },
   {
@@ -484,7 +484,7 @@
     "Sprawdź argumenty $-3$ i $1$: czy w każdym z nich jest jakaś zamalowana kropka?"
    ],
    "rozwiazanie": "Wykres zaczyna się w $x=-6$ i kończy w $x=5$ (obie kropki zamalowane). W punktach $x=-3$ i $x=1$ funkcja też jest określona: $f(-3)=-3$, $f(1)=1$. Dziedziną jest $[-6,5]$.",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.66,
    "opowiesc": "Mamy odczytać z wykresu dziedzinę funkcji $f$, czyli zbiór wszystkich argumentów, dla których funkcja jest określona. Argumenty odczytujemy z osi $Ox$. Zwrócimy uwagę na kropki: zamalowana należy do wykresu, pusta nie.\n\n---\n\nWykres zaczyna się zamalowaną kropką nad liczbą $-6$, a kończy zamalowaną kropką nad liczbą $5$. Oba końce należą więc do dziedziny.\n\n---\n\nPozostaje sprawdzić miejsca, w których wykres jest przerwany. Dla $x=-3$ kropka $(-3,2)$ jest pusta, ale kropka $(-3,-3)$ jest zamalowana, więc $f(-3)=-3$. Dla $x=1$ kropka $(1,5)$ jest pusta, ale $(1,1)$ zamalowana, więc $f(1)=1$. Funkcja jest określona także w tych punktach.\n\nDziedziną jest cały przedział $[-6,5]$ i poprawna jest odpowiedź A."
   },
   {
@@ -522,7 +522,7 @@
     "Dla $x\\in[-4,-3)$ wartość jest równa $2$, a dla $x\\in[-3,1]$ wartości rosną od $-3$ do $1$."
    ],
    "rozwiazanie": "Dla $x\\in[-4,-3)$ mamy $f(x)=2$, a dla $x\\in[-3,1]$ wartości funkcji rosną od $-3$ do $1$. Największą wartością w przedziale $[-4,1]$ jest $2$.",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.66,
    "opowiesc": "Mamy znaleźć największą wartość funkcji $f$ w przedziale $[-4,1]$. Obejrzymy tylko tę część wykresu, która leży nad argumentami od $-4$ do $1$, a wartości odczytamy z osi $Oy$.\n\n---\n\nDla argumentów od $-4$ do $-3$, bez samej liczby $-3$, wykres jest poziomy i wszystkie wartości są równe $2$. Dla argumentów od $-3$ do $1$ wykres wznosi się od wartości $-3$ do wartości $1$.\n\n---\n\nNajwiększą z tych wartości jest $2$, na przykład $f(-4)=2$. Poprawna jest odpowiedź C.\n\nNa wartość $5$ można dać się nabrać, bo nad liczbą $1$ widać kropkę na wysokości $5$. Jest ona jednak pusta, więc $f(1)=1$, a wartość $5$ funkcja przyjmuje dopiero dla argumentów większych od $1$."
   },
   {
@@ -560,7 +560,7 @@
     "Tylko jeden z czterech fragmentów wykresu opada."
    ],
    "rozwiazanie": "Wykres opada tylko nad przedziałem $[2,5]$: od punktu $(2,5)$ do punktu $(5,3)$.",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.66,
    "opowiesc": "Mamy wskazać zbiór, w którym funkcja $f$ jest malejąca. Funkcja maleje tam, gdzie wykres opada, gdy przesuwamy się w prawo. Sprawdzimy po kolei cztery fragmenty wykresu.\n\n---\n\nW przedziale $[-6,-3)$ wykres jest poziomy, więc funkcja jest stała. W przedziale $[-3,1]$ wykres się wznosi i funkcja jest rosnąca. W przedziale $(1,2]$ znowu jest poziomy.\n\n---\n\nW przedziale $[2,5]$ wykres opada od punktu $(2,5)$ do punktu $(5,3)$. Większym argumentom odpowiadają mniejsze wartości, więc funkcja jest tam malejąca.\n\nPoprawna jest odpowiedź D. Zbiór, w którym funkcja maleje, podajemy za pomocą argumentów z osi $Ox$: od $2$ do $5$."
   },
   {
@@ -597,7 +597,7 @@
     "$b=f(0)$ to druga współrzędna punktu przecięcia prostej z osią $Oy$."
    ],
    "rozwiazanie": "Prosta opada, więc funkcja jest malejąca i $a<0$. Punkt przecięcia z osią $Oy$, czyli $(0,b)$, leży powyżej osi $Ox$, więc $b>0$.",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.68,
    "opowiesc": "Mamy ustalić znaki liczb $a$ i $b$ we wzorze $f(x)=ax+b$ na podstawie rysunku. Współczynnik $a$ odpowiada za nachylenie prostej, a liczba $b$ za punkt jej przecięcia z osią $Oy$.\n\n---\n\nGdy przesuwamy się w prawo, prosta opada. Funkcja jest malejąca, więc\n$$a<0.$$\n\n---\n\nDla $x=0$ mamy $f(0)=b$, więc prosta przecina oś $Oy$ w punkcie $(0,b)$. Na rysunku ten punkt leży powyżej osi $Ox$, zatem\n$$b>0.$$\n\nPoprawna jest odpowiedź C. Dokładnych wartości $a$ i $b$ nie znamy i do odpowiedzi nie są potrzebne."
   },
   {
@@ -634,7 +634,7 @@
     "Liczba $-5$ jest odległa od $3$ o $8$."
    ],
    "rozwiazanie": "Osią symetrii paraboli jest prosta $x=3$. Liczba $-5$ jest odległa od $3$ o $8$, więc drugie miejsce zerowe to $3+8=11$. Sprawdzenie: $\\tfrac{-5+11}2=3$.",
-   "latwosc_est": 0.71,
+   "latwosc_est": 0.69,
    "opowiesc": "Mamy znaleźć drugie miejsce zerowe funkcji kwadratowej. Znamy jedno miejsce zerowe, $-5$, oraz pierwszą współrzędną wierzchołka paraboli, $3$. Wykorzystamy symetrię.\n\n---\n\nOsią symetrii paraboli jest prosta $x=3$. Miejsca zerowe leżą po obu stronach tej prostej w tej samej odległości. Liczba $-5$ jest odległa od $3$ o\n$$3-(-5)=8.$$\n\n---\n\nDrugie miejsce zerowe leży o $8$ na prawo od $3$:\n$$3+8=11.$$\n\nPoprawna jest odpowiedź A. Dla sprawdzenia: średnia miejsc zerowych $\\frac{-5+11}2$ jest równa $3$, czyli pierwszej współrzędnej wierzchołka. Wzór funkcji nie był do niczego potrzebny."
   },
   {
@@ -670,7 +670,7 @@
     "$2^4\\cdot(4+1)$."
    ],
    "rozwiazanie": "$a_4=2^4\\cdot(4+1)=16\\cdot5=80$.",
-   "latwosc_est": 0.72,
+   "latwosc_est": 0.75,
    "opowiesc": "Mamy obliczyć czwarty wyraz ciągu $a_n=2^n\\cdot(n+1)$. Liczba $n$ jest numerem wyrazu, więc podstawiamy $n=4$ w obu miejscach wzoru.\n\n---\n\nOtrzymujemy\n$$a_4=2^4\\cdot(4+1).$$\nNajpierw obliczamy potęgę i nawias: $2^4=16$, a $4+1=5$. Zatem\n$$a_4=16\\cdot5=80.$$\n\nPoprawna jest odpowiedź D. Potęgę $2^4$ łatwo w pośpiechu pomylić z iloczynem $2\\cdot4$. Wtedy wyszłoby $40$ i taka odpowiedź też czeka na liście."
   },
   {
@@ -820,7 +820,7 @@
     "W nawiasie: $\\sin^2\\alpha+\\cos^2\\alpha=1$."
    ],
    "rozwiazanie": "$\\sin^4\\alpha+\\sin^2\\alpha\\cos^2\\alpha=\\sin^2\\alpha\\left(\\sin^2\\alpha+\\cos^2\\alpha\\right)=\\sin^2\\alpha$.",
-   "latwosc_est": 0.63,
+   "latwosc_est": 0.62,
    "opowiesc": "Mamy uprościć wyrażenie $\\sin^4\\alpha+\\sin^2\\alpha\\cdot\\cos^2\\alpha$. Poszukamy wspólnego czynnika, a potem skorzystamy z jedynki trygonometrycznej.\n\n---\n\nOba składniki zawierają $\\sin^2\\alpha$, bo $\\sin^4\\alpha=\\sin^2\\alpha\\cdot\\sin^2\\alpha$. Wyłączamy ten czynnik przed nawias:\n$$\\sin^2\\alpha\\left(\\sin^2\\alpha+\\cos^2\\alpha\\right).$$\n\n---\n\nSuma w nawiasie jest równa $1$ dla każdego kąta $\\alpha$. Pozostaje więc\n$$\\sin^2\\alpha\\cdot1=\\sin^2\\alpha.$$\n\nPoprawna jest odpowiedź A. Gdy w wyrażeniu występują kwadraty sinusa i cosinusa, warto szukać takiego przekształcenia, po którym staną obok siebie jako suma."
   },
   {
@@ -857,7 +857,7 @@
     "$P=(6\\sqrt2)^2\\cdot\\sin150^\\circ=72\\cdot\\tfrac12$."
    ],
    "rozwiazanie": "$P=(6\\sqrt2)^2\\cdot\\sin150^\\circ=72\\cdot\\tfrac12=36$. Z drugiej strony $P=\\tfrac12d_1d_2$, więc $d_1d_2=2\\cdot36=72$.",
-   "latwosc_est": 0.62,
+   "latwosc_est": 0.61,
    "opowiesc": "Mamy obliczyć iloczyn długości przekątnych rombu. Nie musimy znać każdej przekątnej osobno. Pole rombu można obliczyć na dwa sposoby i to porównanie da nam iloczyn od razu.\n\n---\n\nRomb ma bok $6\\sqrt2$ i kąt $150^\\circ$. Pole jest równe kwadratowi boku pomnożonemu przez sinus kąta:\n$$\\begin{aligned}P&=\\left(6\\sqrt2\\right)^2\\cdot\\sin150^\\circ\\\\&=72\\cdot\\tfrac12=36.\\end{aligned}$$\n\n---\n\nTo samo pole jest połową iloczynu przekątnych:\n$$\\tfrac12\\cdot d_1\\cdot d_2=36,$$\nwięc $d_1\\cdot d_2=72$.\n\nPoprawna jest odpowiedź B. Z odpowiedzią C można się pospieszyć, bo $36$ to pole rombu, a pytanie dotyczy iloczynu przekątnych. Kąt ostry tego rombu ma $30^\\circ$ i jego sinus też jest równy $\\frac12$, więc nie ma znaczenia, który kąt wybierzemy."
   },
   {
@@ -894,7 +894,7 @@
     "$|\\sphericalangle AOC|=180^\\circ-2\\cdot70^\\circ$; kąt $ABC$ jest wpisany i oparty na tym samym łuku."
    ],
    "rozwiazanie": "$|OA|=|OC|$, więc $|\\sphericalangle OAC|=70^\\circ$ i $|\\sphericalangle AOC|=180^\\circ-140^\\circ=40^\\circ$. Kąt wpisany $ABC$ oparty na tym samym łuku ma miarę $\\tfrac{40^\\circ}2=20^\\circ$.",
-   "latwosc_est": 0.77,
+   "latwosc_est": 0.74,
    "opowiesc": "Mamy obliczyć miarę kąta wpisanego $ABC$, wiedząc, że kąt $ACO$ ma miarę $70^\\circ$. Znajdziemy najpierw kąt środkowy $AOC$, który jest oparty na tym samym łuku $AC$.\n\n---\n\nOdcinki $OA$ i $OC$ są promieniami okręgu, więc trójkąt $AOC$ jest równoramienny. Kąty przy jego podstawie $AC$ są równe i mają po $70^\\circ$. Zatem\n$$|\\sphericalangle AOC|=180^\\circ-2\\cdot70^\\circ=40^\\circ.$$\n\n---\n\nKąt wpisany jest połową kąta środkowego opartego na tym samym łuku:\n$$|\\sphericalangle ABC|=\\frac{40^\\circ}2=20^\\circ.$$\n\nPoprawna jest odpowiedź B. Gdy w zadaniu występuje środek okręgu, dobrze jest od razu zaznaczyć równe promienie. Często tworzą trójkąt równoramienny, tak jak tutaj."
   },
   {
@@ -929,7 +929,7 @@
     "Przeciwprostokątne mają długości $13$ i $26$, więc skala podobieństwa jest równa $2$."
    ],
    "rozwiazanie": "Przeciwprostokątna $T_1$: $\\sqrt{5^2+12^2}=13$. Skala podobieństwa: $k=\\tfrac{26}{13}=2$. Przyprostokątne $T_2$: $10$ i $24$, więc $P_2=\\tfrac12\\cdot10\\cdot24=120$.",
-   "latwosc_est": 0.35,
+   "latwosc_est": 0.34,
    "opowiesc": "Mamy obliczyć pole trójkąta prostokątnego $T_2$, podobnego do trójkąta $T_1$ o przyprostokątnych $5$ i $12$. O trójkącie $T_2$ wiemy tylko, że jego przeciwprostokątna ma długość $26$. Obliczymy więc przeciwprostokątną trójkąta $T_1$, a z porównania obu odcinków otrzymamy skalę podobieństwa.\n\n---\n\nZ twierdzenia Pitagorasa przeciwprostokątna trójkąta $T_1$ ma długość\n$$\\sqrt{5^2+12^2}=\\sqrt{169}=13.$$\n\n---\n\nPrzeciwprostokątne odpowiadają sobie w podobieństwie, zatem skala jest równa\n$$k=\\frac{26}{13}=2.$$\nBoki trójkąta $T_2$ są dwa razy dłuższe od boków $T_1$, więc jego przyprostokątne mają długości $10$ i $24$.\n\n---\n\nPole trójkąta prostokątnego to połowa iloczynu przyprostokątnych:\n$$P_2=\\frac12\\cdot10\\cdot24=120.$$\n\nPole trójkąta $T_2$ jest równe $120$. Można je też otrzymać z pola trójkąta $T_1$, równego $30$. Przy skali $2$ pole rośnie $2^2=4$ razy, a $4\\cdot30=120$."
   },
   {
@@ -986,7 +986,7 @@
     "Punkt przecięcia spełnia oba równania: $\\tfrac23x=-\\tfrac32x+13$. Pomnóż je przez $6$."
    ],
    "rozwiazanie": "$\\tfrac23\\cdot\\left(-\\tfrac32\\right)=-1$, więc proste są prostopadłe. $\\tfrac23x=-\\tfrac32x+13\\Rightarrow4x=-9x+78\\Rightarrow x=6$, $y=4$. Odpowiedź A2.",
-   "latwosc_est": 0.64,
+   "latwosc_est": 0.65,
    "opowiesc": "Mamy ustalić, czy proste $y=\\frac23x$ i $y=-\\frac32x+13$ są prostopadłe, oraz znaleźć ich punkt wspólny. Sprawdzimy iloczyn współczynników kierunkowych, a potem rozwiążemy równanie.\n\n---\n\nProste są prostopadłe, gdy iloczyn ich współczynników kierunkowych jest równy $-1$. Tutaj\n$$\\frac23\\cdot\\left(-\\frac32\\right)=-1,$$\nwięc wybieramy odpowiedź A.\n\n---\n\nW punkcie przecięcia oba wzory dają tę samą wartość $y$:\n$$\\frac23x=-\\frac32x+13.$$\nMnożymy obie strony przez $6$:\n$$\\begin{aligned}4x&=-9x+78\\\\13x&=78\\\\x&=6.\\end{aligned}$$\nStąd $y=\\frac23\\cdot6=4$. Punktem przecięcia jest $(6,4)$.\n\nPoprawna odpowiedź to A2. Punkt przecięcia można też znaleźć, sprawdzając podane współrzędne: tylko $(6,4)$ spełnia oba równania."
   },
   {
@@ -1024,7 +1024,7 @@
     "Podstaw współrzędne punktu $P$: $5=-\\tfrac13\\cdot3+b$."
    ],
    "rozwiazanie": "Prosta równoległa do $k$ ma współczynnik $a=-\\tfrac13$. Punkt $P=(3,5)$ leży na niej, więc $5=-1+b$ i $b=6$.",
-   "latwosc_est": 0.73,
+   "latwosc_est": 0.71,
    "opowiesc": "Mamy znaleźć współczynniki $a$ i $b$ prostej, która jest równoległa do prostej $y=-\\frac13x+2$ i przechodzi przez punkt $P=(3,5)$. Równoległość da nam $a$, a punkt $P$ pozwoli obliczyć $b$.\n\n---\n\nProste równoległe mają równe współczynniki kierunkowe, więc\n$$a=-\\frac13.$$\nSzukana prosta ma równanie $y=-\\frac13x+b$.\n\n---\n\nPunkt $P=(3,5)$ leży na tej prostej, więc jego współrzędne spełniają równanie:\n$$\\begin{aligned}5&=-\\tfrac13\\cdot3+b\\\\5&=-1+b\\\\b&=6.\\end{aligned}$$\n\nPoprawna jest odpowiedź D. Obie proste mają to samo nachylenie, a przecinają oś $Oy$ na różnych wysokościach: $2$ i $6$."
   },
   {
@@ -1061,7 +1061,7 @@
     "$\\cos\\alpha=\\tfrac{15\\sqrt2}{d}=\\tfrac{\\sqrt2}3$."
    ],
    "rozwiazanie": "Podstawą jest kwadrat o boku $15$, więc jego przekątna ma długość $15\\sqrt2$. W trójkącie prostokątnym $\\cos\\alpha=\\dfrac{15\\sqrt2}{d}=\\dfrac{\\sqrt2}{3}$, zatem $d=45$.",
-   "latwosc_est": 0.62,
+   "latwosc_est": 0.65,
    "opowiesc": "Mamy obliczyć długość przekątnej graniastosłupa prawidłowego czworokątnego. Znamy krawędź podstawy i cosinus kąta nachylenia przekątnej do podstawy. Połączymy te dane w trójkącie prostokątnym.\n\n---\n\nBokami tego trójkąta są: przekątna graniastosłupa $d$, przekątna podstawy i krawędź boczna. Kąt prosty leży między przekątną podstawy a krawędzią boczną, a kąt $\\alpha$ między przekątną graniastosłupa a przekątną podstawy.\n\nPodstawą jest kwadrat o boku $15$, więc jego przekątna ma długość $15\\sqrt2$.\n\n---\n\nCosinus kąta $\\alpha$ to stosunek przyprostokątnej leżącej przy tym kącie do przeciwprostokątnej:\n$$\\frac{15\\sqrt2}d=\\frac{\\sqrt2}3.$$\nDzielimy obie strony przez $\\sqrt2$ i otrzymujemy $\\frac{15}d=\\frac13$, czyli $d=45$.\n\nPoprawna jest odpowiedź B. Przekątna graniastosłupa musi być dłuższa od przekątnej podstawy, która ma około $21$. Ten warunek spełnia tylko liczba $45$."
   },
   {
@@ -1108,7 +1108,7 @@
     "$H=6\\sin30^\\circ=3$, $\\tfrac a2=6\\cos30^\\circ=3\\sqrt3$."
    ],
    "rozwiazanie": "$H=6\\sin30^\\circ=3$, $\\tfrac a2=6\\cos30^\\circ=3\\sqrt3$, więc $a=6\\sqrt3$. $P_p=a^2=108$. $V=\\tfrac13\\cdot108\\cdot3=108$. $P_b=4\\cdot\\tfrac12\\cdot6\\sqrt3\\cdot6=72\\sqrt3$. $P_c=108+72\\sqrt3$.",
-   "latwosc_est": 0.48,
+   "latwosc_est": 0.45,
    "opowiesc": "Mamy obliczyć objętość i pole powierzchni całkowitej ostrosłupa prawidłowego czworokątnego. Znamy wysokość ściany bocznej, równą $6$, i jej kąt nachylenia do podstawy, równy $30^\\circ$. Brakuje nam krawędzi podstawy i wysokości ostrosłupa, więc zaczniemy od trójkąta prostokątnego, w którym obie występują.\n\n---\n\nTrójkąt ten tworzą: wysokość ostrosłupa $H$, wysokość ściany bocznej i odcinek łączący środek podstawy ze środkiem jej krawędzi. Podstawa jest kwadratem, więc ostatni odcinek ma długość $\\frac a2$. Przeciwprostokątną jest wysokość ściany bocznej, zatem\n$$\\begin{aligned}H&=6\\cdot\\sin30^\\circ=3,\\\\\\tfrac a2&=6\\cdot\\cos30^\\circ=3\\sqrt3.\\end{aligned}$$\nKrawędź podstawy ma długość $a=6\\sqrt3$.\n\n---\n\nPole podstawy to pole kwadratu:\n$$P_p=\\left(6\\sqrt3\\right)^2=36\\cdot3=108.$$\nObjętość ostrosłupa jest równa\n$$V=\\tfrac13\\cdot P_p\\cdot H=\\tfrac13\\cdot108\\cdot3=108.$$\n\n---\n\nPowierzchnia boczna składa się z czterech jednakowych trójkątów o podstawie $6\\sqrt3$ i wysokości $6$:\n$$P_b=4\\cdot\\tfrac12\\cdot6\\sqrt3\\cdot6=72\\sqrt3.$$\nPo dodaniu pola podstawy otrzymujemy\n$$P_c=108+72\\sqrt3.$$\n\n---\n\nObjętość ostrosłupa jest równa $108$, a pole powierzchni całkowitej $108+72\\sqrt3$.\n\nW obliczeniach występują dwie różne wysokości i łatwo je zamienić. Do objętości potrzebna jest wysokość ostrosłupa $H=3$, a do pola ściany bocznej wysokość ściany, czyli $6$. Pomaga staranny rysunek z podpisanymi odcinkami."
   },
   {
@@ -1144,7 +1144,7 @@
     "$W=n+1$, $K=2n$."
    ],
    "rozwiazanie": "Dla ostrosłupa o podstawie $n$-kąta $W=n+1$, $K=2n$. $\\dfrac{n+1}{2n}=\\dfrac35\\Rightarrow5n+5=6n\\Rightarrow n=5$. Podstawą jest pięciokąt foremny.",
-   "latwosc_est": 0.72,
+   "latwosc_est": 0.68,
    "opowiesc": "Mamy rozpoznać podstawę ostrosłupa prawidłowego, znając stosunek liczby jego wierzchołków do liczby krawędzi. Oznaczymy liczbę boków podstawy przez $n$ i wyrazimy przez nią obie te liczby.\n\n---\n\nPodstawa ma $n$ wierzchołków, a nad nią jest jeszcze jeden, więc $W=n+1$. Krawędzi podstawy jest $n$ i tyle samo krawędzi bocznych, bo z każdego wierzchołka podstawy wychodzi jedna. Zatem $K=2n$.\n\n---\n\nZapisujemy warunek z zadania i mnożymy „na krzyż”:\n$$\\begin{aligned}\\frac{n+1}{2n}&=\\frac35\\\\5n+5&=6n\\\\n&=5.\\end{aligned}$$\n\nPodstawą jest pięciokąt foremny, czyli poprawna jest odpowiedź B. Taki ostrosłup ma $6$ wierzchołków i $10$ krawędzi, a $\\frac6{10}=\\frac35$."
   },
   {
@@ -1180,7 +1180,7 @@
     "Na pierwszym miejscu $2$ możliwości, na każdym z czterech pozostałych $3$."
    ],
    "rozwiazanie": "Pierwszą cyfrą może być $5$ albo $7$ (2 możliwości), a każdą z czterech pozostałych: $0$, $5$ albo $7$ (3 możliwości). Razem $2\\cdot3^4=162$.",
-   "latwosc_est": 0.72,
+   "latwosc_est": 0.68,
    "opowiesc": "Mamy policzyć liczby pięciocyfrowe zapisane tylko za pomocą cyfr $0$, $5$ i $7$. Będziemy wybierać cyfry od lewej strony, zaczynając od miejsca, które ma dodatkowe ograniczenie.\n\n---\n\nPierwszą cyfrą nie może być $0$, bo wtedy liczba nie byłaby pięciocyfrowa. Zostają $2$ możliwości: $5$ albo $7$.\n\n---\n\nNa każdym z czterech pozostałych miejsc może stać dowolna z trzech cyfr, bo cyfry wolno powtarzać. Z reguły mnożenia otrzymujemy\n$$2\\cdot3\\cdot3\\cdot3\\cdot3=2\\cdot3^4.$$\n\nPoprawna jest odpowiedź C. Takich liczb jest $162$. Wynik $3^5$ z odpowiedzi D obejmowałby także zapisy takie jak $05\\,775$."
   },
   {
@@ -1247,7 +1247,7 @@
     "Średnia ważona: $\\tfrac{2\\cdot5{,}05+4\\cdot5{,}60+2\\cdot5{,}70+5\\cdot6{,}00+3\\cdot6{,}30}{16}$."
    ],
    "rozwiazanie": "Narastająco: $2$, $6$, $8$, $13$, $16$, więc ósma cena to $5{,}70$ zł, a dziewiąta $6{,}00$ zł. Mediana: $\\tfrac{5{,}70+6{,}00}2=5{,}85$ zł (C). Średnia: $\\tfrac{10{,}10+22{,}40+11{,}40+30+18{,}90}{16}=\\tfrac{92{,}80}{16}=5{,}80$ zł (A).",
-   "latwosc_est": 0.78,
+   "latwosc_est": 0.77,
    "opowiesc": "Mamy odczytać z diagramu medianę i średnią ceny pomidorów w szesnastu sklepach. Na osi widać pięć cen, ale każda występuje tyle razy, ile wskazuje wysokość słupka. Musimy to uwzględnić w obu obliczeniach.\n\n---\n\nMedianą szesnastu liczb ustawionych od najmniejszej do największej jest średnia ósmej i dziewiątej. Dodajemy wysokości słupków po kolei: $2$, $6$, $8$, $13$, $16$. Pierwsze osiem cen kończy się na $5{,}70$ zł, a dziewiąta to już $6{,}00$ zł. Zatem mediana jest równa\n$$\\frac{5{,}70+6{,}00}2=5{,}85.$$\nTo odpowiedź C.\n\n---\n\nAby obliczyć średnią, sumujemy ceny ze wszystkich sklepów. Kolejne słupki dają:\n$$\\begin{aligned}2\\cdot5{,}05&=10{,}10\\\\4\\cdot5{,}60&=22{,}40\\\\2\\cdot5{,}70&=11{,}40\\\\5\\cdot6{,}00&=30{,}00\\\\3\\cdot6{,}30&=18{,}90\\end{aligned}$$\nRazem jest to $92{,}80$ zł, a po podzieleniu przez liczbę sklepów\n$$\\frac{92{,}80}{16}=5{,}80.$$\nTo odpowiedź A.\n\n---\n\nMediana ceny jest równa $5{,}85$ zł (C), a średnia $5{,}80$ zł (A).\n\nW odpowiedzi B czeka $5{,}73$ zł, czyli średnia pięciu cen z osi. Pomija ona to, że po $6{,}00$ zł sprzedaje pomidory aż pięć sklepów, a po $5{,}05$ zł tylko dwa."
   },
   {
@@ -1284,7 +1284,7 @@
     "Jedną z liczb musi być $5$, a drugą wielokrotność trójki: $3$, $6$ albo $9$."
    ],
    "rozwiazanie": "$|\\Omega|=8\\cdot8=64$. Iloczyn dzieli się przez $15=3\\cdot5$, gdy jedną z liczb jest $5$, a drugą $3$, $6$ albo $9$: $(3,5),(5,3),(5,6),(6,5),(5,9),(9,5)$. Zatem $|A|=6$ i $P(A)=\\dfrac6{64}=\\dfrac3{32}$.",
-   "latwosc_est": 0.62,
+   "latwosc_est": 0.63,
    "opowiesc": "Mamy obliczyć prawdopodobieństwo, że iloczyn dwóch wylosowanych liczb dzieli się przez $15$. Losujemy ze zwracaniem ze zbioru $\\{2,3,4,5,6,7,8,9\\}$, więc wynikiem jest uporządkowana para. Policzymy wszystkie pary, a potem te sprzyjające.\n\n---\n\nZa każdym razem losujemy jedną z $8$ liczb, zatem\n$$|\\Omega|=8\\cdot8=64.$$\nWszystkie wyniki są jednakowo prawdopodobne.\n\n---\n\nPonieważ $15=3\\cdot5$, iloczyn musi dzielić się przez $3$ i przez $5$. Jedyną wielokrotnością piątki w zbiorze jest $5$, więc jedna z liczb musi być równa $5$. Sama piątka nie dzieli się przez $3$, dlatego druga liczba musi być wielokrotnością trójki: $3$, $6$ albo $9$. Sprzyjają nam pary\n$$\\begin{aligned}&(5,3),\\ (5,6),\\ (5,9),\\\\&(3,5),\\ (6,5),\\ (9,5).\\end{aligned}$$\nJest ich $6$.\n\n---\n\nPrawdopodobieństwo jest równe\n$$P(A)=\\frac6{64}=\\frac3{32}.$$\n\nPary $(5,3)$ i $(3,5)$ liczymy osobno, bo to różne wyniki doświadczenia: w pierwszym piątka wypadła na początku, w drugim na końcu."
   },
   {
@@ -1319,7 +1319,7 @@
     "Oblicz $L(3)=-3^2+22\\cdot3+279$."
    ],
    "rozwiazanie": "$L(30)$ to liczba klientów obsłużonych trzydziestego dnia, a nie łącznie (F). $L(3)=-9+66+279=336$ (P).",
-   "latwosc_est": 0.75,
+   "latwosc_est": 0.71,
    "opowiesc": "Mamy ocenić dwa stwierdzenia o liczbie klientów apteki. Funkcja $L(n)=-n^2+22n+279$ podaje, ilu klientów obsłużono $n$-tego dnia. Od rozumienia tego zdania zależy pierwsza odpowiedź, a druga wymaga krótkiego rachunku.\n\n---\n\nLiczba $L(30)$ mówi, ilu klientów obsłużono trzydziestego dnia. Aby poznać łączną liczbę klientów, trzeba by dodać wartości $L(1)$, $L(2)$ i kolejne, aż do $L(30)$. Pierwsze stwierdzenie jest więc fałszywe.\n\n---\n\nDla trzeciego dnia podstawiamy $n=3$:\n$$\\begin{aligned}L(3)&=-3^2+22\\cdot3+279\\\\&=-9+66+279\\\\&=336.\\end{aligned}$$\nDrugie stwierdzenie jest prawdziwe.\n\nPoprawna odpowiedź to FP. Zapis $-3^2$ oznacza $-9$, bo do kwadratu podnosimy tylko trójkę, a minus stoi przed potęgą."
   },
   {
@@ -1358,7 +1358,7 @@
     "$p=\\dfrac{-22}{2\\cdot(-1)}=11$; sprawdź, czy $11$ należy do dziedziny."
    ],
    "rozwiazanie": "$p=\\dfrac{-22}{2\\cdot(-1)}=11$. Liczba $11$ jest naturalna i leży między $1$ a $30$, a współczynnik przy $n^2$ jest ujemny, więc $L$ ma dla $n=11$ wartość największą: $L(11)=-121+242+279=400$. Najwięcej klientów, $400$, obsłużono jedenastego dnia.",
-   "latwosc_est": 0.51,
+   "latwosc_est": 0.48,
    "opowiesc": "Mamy ustalić, którego dnia apteka obsłużyła najwięcej klientów i ilu ich było. Szukamy największej wartości funkcji $L(n)=-n^2+22n+279$ dla liczb naturalnych $n$ od $1$ do $30$. Skorzystamy z tego, że jest to funkcja kwadratowa.\n\n---\n\nWspółczynnik przy $n^2$ jest ujemny. Punkty wykresu funkcji $L$ leżą więc na paraboli o ramionach skierowanych w dół, a największą wartość znajdziemy w wierzchołku. Jego pierwsza współrzędna to\n$$p=\\frac{-22}{2\\cdot(-1)}=11.$$\nLiczba $11$ jest naturalna i mieści się między $1$ a $30$, więc należy do dziedziny.\n\n---\n\nObliczamy liczbę klientów jedenastego dnia:\n$$\\begin{aligned}L(11)&=-11^2+22\\cdot11+279\\\\&=-121+242+279\\\\&=400.\\end{aligned}$$\n\n---\n\nNajwięcej klientów obsłużono jedenastego dnia i było ich $400$.\n\nSprawdzenie dziedziny ma tu znaczenie. Gdyby wierzchołek wypadł na przykład w punkcie $11{,}3$, trzeba by porównać wartości dla najbliższych liczb naturalnych, bo dzień numer $11{,}3$ nie istnieje."
   }
  ]
