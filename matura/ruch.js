@@ -400,6 +400,29 @@
     inp.addEventListener('input', draw); draw();
   };
 
+  // PP-2023-06-33: prostokąt wpisany w działkę w kształcie trapezu; P(x) = x(400 − 4x)
+  F['parking-trapez'] = el => {
+    const X = u => 14 + u * 0.68, Y = v => 104 - v * 1.15;
+    const G = slady({ x0: 0, x1: 75, y0: 0, y1: 11000, xt: [0, 15, 30, 45, 60, 75], yt: [2500, 5000, 7500, 10000], xl: 'x', yl: 'P [tys. m²]', fmt: v => mm(v > 75 ? v / 1000 : v) });
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 124" role="img" aria-label="Działka w kształcie trapezu i wpisany w nią prostokątny plac">
+      <polygon class="r-axs" fill="none" points="${X(0)},${Y(0)} ${X(400)},${Y(0)} ${X(150)},${Y(75)} ${X(50)},${Y(75)}"/>
+      <rect class="r-t"/><g class="r-lb"><text class="r-ly" text-anchor="middle"></text></g></svg>
+      <label class="rsl"><span>Przesuń suwak: <i>x</i> = <b class="r-xv"></b> m</span>
+      <input type="range" min="1" max="75" step="1" value="20" aria-label="bok prostokąta prostopadły do podstawy działki"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const x = +inp.value, y = 400 - 4 * x, l = 50 * x / 75, r = q('.r-t'), t = q('.r-ly');
+      r.setAttribute('x', X(l)); r.setAttribute('y', Y(x)); r.setAttribute('width', y * 0.68); r.setAttribute('height', x * 1.15);
+      t.setAttribute('x', X(l + y / 2)); t.setAttribute('y', 120); t.textContent = `${y} m`;
+      q('.r-xv').textContent = x;
+      q('.rout').innerHTML = `Drugi bok: <b>${y}</b> m, pole: <b>${String(x * y).replace(/(\d\d)(\d{3})$/, '$1\u00a0$2')}</b> m²`;
+      G.add(x, x * y);
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   // PP-2023-08-33: zysk Z(x) = 196x − (4x² + 4x + 240) jako różnica dwóch pasków
   F['zysk-krzesla'] = el => {
     const X0 = 14, S = 272 / 6000;
