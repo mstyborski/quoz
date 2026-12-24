@@ -790,7 +790,7 @@ with sync_playwright() as p:
     pg.click('#opbk'); pg.wait_for_selector('[data-oa]')
     ok('Po Twojej korekcie: 2 z' in pg.inner_text('#opn') and 'sprawdzone 2/' in pg.inner_text('[data-oa="PP-2026-06"]'), 'korekta opowieści: postęp na kafelku arkusza')
     fnd = lambda q: (pg.fill('#opq', q), pg.evaluate("[...document.querySelectorAll('details.opv')].map(d=>d.dataset.id)"))[1]
-    ok(set(fnd('czerwiec 2026 pp 1')) == {'PP-2026-06-1', 'PP-2026-06-1-B', 'PP-2026-06S-1'}, 'korekta opowieści: szukanie po arkuszu i numerze')
+    ok(set(fnd('czerwiec 2026 pp 1')) == {'PP-2026-06-1', 'PP-2026-06-1-B', 'PP-2026-06S-1', 'PP-2026-06S-1-B'}, 'korekta opowieści: szukanie po arkuszu i numerze')
     fw = fnd('ix.1'); ok(len(fw) > 3 and pg.evaluate("L=>L.every(i=>TASKS.find(t=>t.id===i).wym_szczegolowe.includes('IX.1'))", fw), 'korekta opowieści: szukanie po kodzie wymagania (%d)' % len(fw))
     ok(fnd('xyzxyz') == [] and 'Żadne zadanie nie pasuje' in pg.inner_text('#opw'), 'korekta opowieści: brak wyników')
     fnd(''); pg.select_option('#opd', 'VI'); ok(pg.locator('details.opv').count() > 5, 'korekta opowieści: filtr działu'); pg.click('#opx'); pg.wait_for_selector('[data-oa]')
