@@ -1380,6 +1380,1340 @@
    "rozwiazanie": "$10n^2+30n+8=10n^2+30n+5+3=5(2n^2+6n+1)+3$. Liczba $2n^2+6n+1$ jest całkowita, więc $5(2n^2+6n+1)$ dzieli się przez $5$, a reszta z dzielenia całej liczby jest równa $3$.",
    "latwosc_est": 0.45,
    "opowiesc": "Mamy wykazać, że liczba $10n^2+30n+8$ przy dzieleniu przez $5$ daje resztę $3$ dla każdej liczby naturalnej $n$. Oznacza to, że można ją zapisać jako $5k+3$, gdzie $k$ jest liczbą całkowitą. Takiego zapisu poszukamy.\n\n---\n\nWspółczynniki $10$ i $30$ dzielą się przez $5$. Liczba $8$ nie dzieli się przez $5$, ale $8=5+3$. Zapisujemy więc\n$$\\begin{aligned}&10n^2+30n+8\\\\&=10n^2+30n+5+3.\\end{aligned}$$\n\n---\n\nZ trzech pierwszych składników wyłączamy $5$ przed nawias:\n$$5\\left(2n^2+6n+1\\right)+3.$$\n\n---\n\nLiczba $n$ jest naturalna, więc $2n^2+6n+1$ jest liczbą całkowitą. Oznaczmy ją przez $k$. Dana liczba jest równa $5k+3$, a $3$ jest mniejsze od $5$, więc jest to reszta z dzielenia przez $5$. To należało wykazać.\n\nMożemy sprawdzić przykład: dla $n=1$ otrzymujemy $10+30+8=48$, a $48=5\\cdot9+3$."
+  },
+  {
+   "id": "PP-2022-09-1-B",
+   "blizniak_od": "PP-2022-09-1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 1 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.1",
+    "I.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWartość wyrażenia $\\left(1+2\\cdot3^{-1}\\right)^{-2}$ jest równa",
+   "opcje": {
+    "A": "$\\tfrac9{25}$",
+    "B": "$\\tfrac{25}9$",
+    "C": "$\\tfrac{36}{49}$",
+    "D": "$\\tfrac{13}4$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "To kwadrat liczby $\\tfrac53$; ujemny wykładnik oznacza jeszcze odwrotność.",
+    "C": "To $\\left(\\tfrac76\\right)^{-2}$: potraktowano $2\\cdot3^{-1}$ jak $\\tfrac16$, a jest to $\\tfrac23$.",
+    "D": "To $1+\\left(\\tfrac23\\right)^{-2}$; do potęgi trzeba podnieść cały nawias."
+   },
+   "hint": [
+    "Zacznij od potęgi w nawiasie: $3^{-1}$ to odwrotność trójki.",
+    "W nawiasie jest $\\tfrac53$. Potęga o wykładniku $-2$ to kwadrat odwrotności."
+   ],
+   "rozwiazanie": "$\\left(1+2\\cdot\\tfrac13\\right)^{-2}=\\left(\\tfrac53\\right)^{-2}=\\left(\\tfrac35\\right)^2=\\tfrac9{25}$.",
+   "opowiesc": "W wyrażeniu są dwa ujemne wykładniki. Każdy z nich oznacza odwrotność. Zaczniemy od nawiasu, a potem wykonamy potęgowanie.\n\n---\n\nPonieważ $3^{-1}=\\frac13$, w nawiasie mamy\n$$1+2\\cdot\\frac13=1+\\frac23=\\frac53.$$\n\n---\n\nPotęga o wykładniku $-2$ to kwadrat odwrotności:\n$$\\left(\\frac53\\right)^{-2}=\\left(\\frac35\\right)^2=\\frac9{25}.$$\n\nPoprawna jest odpowiedź A. Wykładnik $-1$ odnosi się tylko do trójki, a nie do iloczynu $2\\cdot3$. Dlatego $2\\cdot3^{-1}$ to $\\frac23$, a nie $\\frac16$."
+  },
+  {
+   "id": "PP-2022-09-2-B",
+   "blizniak_od": "PP-2022-09-2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 2 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWartość wyrażenia $3\\log_22+2-\\frac12\\log_264$ jest równa",
+   "opcje": {
+    "A": "$(-1)$",
+    "B": "$2$",
+    "C": "$5$",
+    "D": "$8$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Pominięty czynnik $\\tfrac12$ przed ostatnim logarytmem.",
+    "C": "Błędna wartość pierwszego logarytmu: $\\log_22=1$, bo $2^1=2$.",
+    "D": "Ostatni składnik odejmujemy: $3+2-3$, a nie dodajemy."
+   },
+   "hint": [
+    "Oblicz osobno każdy z dwóch logarytmów.",
+    "$\\log_22=1$, a $64=2^6$."
+   ],
+   "rozwiazanie": "$3\\cdot1+2-\\tfrac12\\cdot6=3+2-3=2$.",
+   "opowiesc": "W wyrażeniu występują dwa logarytmy przy podstawie $2$. Obliczymy każdy z nich, a potem wykonamy działania.\n\n---\n\nMamy $\\log_22=1$, bo $2^1=2$. Ponieważ $2^6=64$, mamy też $\\log_264=6$.\n\n---\n\nPodstawiamy te wartości:\n$$3\\cdot1+2-\\frac12\\cdot6=3+2-3=2.$$\n\nPoprawna jest odpowiedź B. Logarytm jest wykładnikiem. Pytanie „ile to jest $\\log_264$” oznacza więc: do jakiej potęgi podnieść dwójkę, aby otrzymać $64$."
+  },
+  {
+   "id": "PP-2022-09-3-B",
+   "blizniak_od": "PP-2022-09-3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 3 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWszystkich różnych liczb naturalnych pięciocyfrowych, które są nieparzyste i podzielne przez $25$, jest",
+   "opcje": {
+    "A": "$9\\cdot9\\cdot8\\cdot2$",
+    "B": "$9\\cdot10\\cdot10\\cdot4$",
+    "C": "$9\\cdot10\\cdot10\\cdot2$",
+    "D": "$10\\cdot10\\cdot10\\cdot2$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Cyfry mogą się powtarzać, więc na drugim i trzecim miejscu jest po $10$ możliwości.",
+    "B": "Końcówki $00$ i $50$ dają liczby parzyste; zostają $25$ i $75$.",
+    "D": "Pierwszą cyfrą nie może być $0$, więc jest dla niej $9$ możliwości."
+   },
+   "hint": [
+    "O podzielności przez $25$ decydują dwie ostatnie cyfry. Które końcówki są nieparzyste?",
+    "Dwie ostatnie cyfry tworzą jeden wybór. Zostają trzy pierwsze miejsca."
+   ],
+   "rozwiazanie": "Końcówka to $25$ lub $75$ ($2$ możliwości), pierwsza cyfra: $9$ możliwości, druga i trzecia: po $10$. Razem $9\\cdot10\\cdot10\\cdot2=1800$.",
+   "opowiesc": "Liczymy liczby pięciocyfrowe, które są nieparzyste i dzielą się przez $25$. Zaczniemy od dwóch ostatnich cyfr, bo to od nich zależą oba warunki.\n\n---\n\nLiczba dzieli się przez $25$, gdy jej dwie ostatnie cyfry to $00$, $25$, $50$ albo $75$. Nieparzyste są tylko liczby z końcówką $25$ albo $75$, więc mamy $2$ możliwości.\n\n---\n\nPierwszą cyfrą nie może być zero, zatem jest dla niej $9$ możliwości. Druga i trzecia cyfra mogą być dowolne, po $10$ możliwości. Razem\n$$9\\cdot10\\cdot10\\cdot2.$$\n\nPoprawna jest odpowiedź C, a takich liczb jest $1800$. Można to sprawdzić inaczej. Liczb pięciocyfrowych jest $90\\,000$. Co dwudziesta piąta dzieli się przez $25$, czyli $3600$ liczb, a połowa z nich jest nieparzysta."
+  },
+  {
+   "id": "PP-2022-09-4-B",
+   "blizniak_od": "PP-2022-09-4",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 4 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "II.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "4",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDla każdej liczby rzeczywistej $x\\ne2$ wyrażenie $\\dfrac3{x-2}-4$ jest równe",
+   "opcje": {
+    "A": "$\\dfrac{-4x-5}{x-2}$",
+    "B": "$\\dfrac{-4x+8}{x-2}$",
+    "C": "$\\dfrac{-4x+5}{x-2}$",
+    "D": "$\\dfrac{-4x+11}{x-2}$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Minus przed nawiasem zmienia oba znaki: $-4(x-2)=-4x+8$.",
+    "B": "Pominięta liczba $3$ z licznika pierwszego ułamka.",
+    "C": "Przez $-4$ mnożymy cały nawias, więc wyraz wolny to $3+8=11$."
+   },
+   "hint": [
+    "Sprowadź obie części do mianownika $x-2$.",
+    "W liczniku otrzymasz $3-4(x-2)$. Opuść nawias i zredukuj wyrazy."
+   ],
+   "rozwiazanie": "$\\dfrac3{x-2}-\\dfrac{4(x-2)}{x-2}=\\dfrac{3-4x+8}{x-2}=\\dfrac{-4x+11}{x-2}$.",
+   "opowiesc": "Od ułamka algebraicznego odejmujemy liczbę $4$. Zapiszemy ją jako ułamek o tym samym mianowniku i połączymy liczniki.\n\n---\n\nDla $x\\ne2$ mamy\n$$4=\\frac{4(x-2)}{x-2}.$$\n\n---\n\nOdejmujemy liczniki. Minus przed nawiasem zmienia znaki obu składników:\n$$3-4(x-2)=3-4x+8=-4x+11.$$\nCałe wyrażenie jest więc równe $\\frac{-4x+11}{x-2}$.\n\nPoprawna jest odpowiedź D. Wynik sprawdzamy dla wygodnej liczby, na przykład $x=3$. Wyrażenie z treści daje $3-4=-1$, a otrzymany ułamek $\\frac{-12+11}1=-1$."
+  },
+  {
+   "id": "PP-2022-09-5-B",
+   "blizniak_od": "PP-2022-09-5",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 5 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "II.1",
+    "II.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "5",
+   "typ": "uzupelnij",
+   "pkt": 2,
+   "tresc": "**Dokończ zdanie. Wybierz dwie właściwe odpowiedzi spośród podanych.**\n\nDla każdej liczby rzeczywistej $x$ i dla każdej liczby rzeczywistej $y$ wyrażenie $16-(x^2+2xy+y^2)$ jest równe\n\nA. $[4-(x+2y)]^2$\n\nB. $-[(x+y)-4]\\cdot[(x+y)+4]$\n\nC. $[4+(x+2y)]^2$\n\nD. $[4-(x+2y)]\\cdot[4+(x+2y)]$\n\nE. $[4-(x+y)]\\cdot[4+(x+y)]$\n\nF. $[4-(x-2y)]^2$",
+   "luki": [
+    {
+     "etykieta": "Pierwsza litera:",
+     "odpowiedz": "B",
+     "akceptowane": [
+      "B",
+      "b",
+      "E",
+      "e"
+     ]
+    },
+    {
+     "etykieta": "Druga litera:",
+     "odpowiedz": "E",
+     "akceptowane": [
+      "E",
+      "e",
+      "B",
+      "b"
+     ]
+    }
+   ],
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Dwie odpowiedzi, obie poprawne: B i E."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jedna poprawna odpowiedź."
+    }
+   ],
+   "uwagi": [
+    "Kolejność liter nie ma znaczenia; wpisz dwie różne litery."
+   ],
+   "bledy_luk": {
+    "1": {
+     "A": "To kwadrat, czyli liczba nieujemna, a dane wyrażenie bywa ujemne, na przykład dla $x=5$, $y=0$.",
+     "C": "To kwadrat, czyli liczba nieujemna, a dane wyrażenie bywa ujemne, na przykład dla $x=5$, $y=0$.",
+     "F": "To kwadrat, czyli liczba nieujemna, a dane wyrażenie bywa ujemne, na przykład dla $x=5$, $y=0$.",
+     "D": "Po wymnożeniu otrzymujemy $16-(x+2y)^2$, a nie $16-(x+y)^2$."
+    },
+    "2": {
+     "A": "To kwadrat, czyli liczba nieujemna, a dane wyrażenie bywa ujemne, na przykład dla $x=5$, $y=0$.",
+     "C": "To kwadrat, czyli liczba nieujemna, a dane wyrażenie bywa ujemne, na przykład dla $x=5$, $y=0$.",
+     "F": "To kwadrat, czyli liczba nieujemna, a dane wyrażenie bywa ujemne, na przykład dla $x=5$, $y=0$.",
+     "D": "Po wymnożeniu otrzymujemy $16-(x+2y)^2$, a nie $16-(x+y)^2$."
+    }
+   },
+   "hint": [
+    "Trzy składniki w nawiasie tworzą kwadrat pewnej sumy. Jakiej?",
+    "Masz różnicę kwadratów: $4^2-(x+y)^2$. Drugą postać otrzymasz, zmieniając znak w jednym z czynników."
+   ],
+   "rozwiazanie": "$16-(x^2+2xy+y^2)=4^2-(x+y)^2=[4-(x+y)]\\cdot[4+(x+y)]$ (E). Ponieważ $4-(x+y)=-[(x+y)-4]$, jest to także $-[(x+y)-4]\\cdot[(x+y)+4]$ (B).",
+   "opowiesc": "Mamy wskazać dwa zapisy równe wyrażeniu $16-(x^2+2xy+y^2)$. Rozpoznamy w nim różnicę kwadratów.\n\n---\n\nW nawiasie jest kwadrat sumy: $x^2+2xy+y^2=(x+y)^2$. Ponieważ $16=4^2$, mamy\n$$\\begin{aligned}&4^2-(x+y)^2\\\\&=[4-(x+y)]\\cdot[4+(x+y)].\\end{aligned}$$\nTo postać E.\n\n---\n\nDrugą postać otrzymamy, zmieniając znak pierwszego czynnika:\n$$4-(x+y)=-[(x+y)-4].$$\nZatem wyrażenie jest też równe $-[(x+y)-4]\\cdot[(x+y)+4]$. To postać B.\n\nPoprawne odpowiedzi to B oraz E. Kwadraty z odpowiedzi A, C i F można odrzucić od razu. Są nieujemne, a dane wyrażenie dla $x=5$ i $y=0$ jest równe $16-25=-9$."
+  },
+  {
+   "id": "PP-2022-09-6-B",
+   "blizniak_od": "PP-2022-09-6",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 6 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.5",
+    "II.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Rozwiąż równanie** $$2x^3-10x^2-8x+40=0$$\n\n**Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wszystkie rozwiązania: $-2$, $2$, $5$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać iloczynowa i rozwiązanie jednego z równań: $x^2-4=0$ albo $x-5=0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis lewej strony jako iloczynu wielomianów stopnia co najwyżej drugiego, np. $(x-5)(2x^2-8)$."
+    }
+   ],
+   "hint": [
+    "Wszystkie współczynniki są parzyste, więc zacznij od prostszego równania.",
+    "$x^3-5x^2-4x+20=0$. Z pierwszych dwóch wyrazów wyłącz $x^2$, a z następnych $-4$."
+   ],
+   "rozwiazanie": "$x^3-5x^2-4x+20=0$, $x^2(x-5)-4(x-5)=0$, $(x-5)(x^2-4)=0$, $(x-5)(x-2)(x+2)=0$. Rozwiązania: $x=-2$, $x=2$, $x=5$.",
+   "opowiesc": "Rozwiązujemy równanie trzeciego stopnia. Uprościmy je, a potem przez grupowanie zapiszemy lewą stronę jako iloczyn.\n\n---\n\nDzielimy obie strony przez $2$:\n$$x^3-5x^2-4x+20=0.$$\nGrupujemy wyrazy parami:\n$$\\begin{aligned}x^2(x-5)-4(x-5)&=0,\\\\(x-5)\\left(x^2-4\\right)&=0.\\end{aligned}$$\n\n---\n\nDrugi czynnik jest różnicą kwadratów, więc\n$$(x-5)(x-2)(x+2)=0.$$\nIloczyn jest zerem, gdy zerem jest któryś z czynników.\n\n---\n\nRozwiązaniami równania są liczby $-2$, $2$ i $5$.\n\nObie strony równania wolno podzielić przez liczbę różną od zera, bo nie zmienia to rozwiązań. Inaczej jest z dzieleniem przez wyrażenie z niewiadomą, na przykład $x-5$. Mogłoby ono zgubić jedno z rozwiązań."
+  },
+  {
+   "id": "PP-2022-09-7-B",
+   "blizniak_od": "PP-2022-09-7",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 7 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "7",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nRównanie $$\\frac{(x^2-2x)(x+4)(x+2)}{x^2-4}=0$$ ma w zbiorze liczb rzeczywistych dokładnie",
+   "szerokie": 1,
+   "opcje": {
+    "A": "cztery rozwiązania: $x=-4$, $x=-2$, $x=0$, $x=2$.",
+    "B": "trzy rozwiązania: $x=-4$, $x=0$, $x=2$.",
+    "C": "dwa rozwiązania: $x=-4$, $x=0$.",
+    "D": "jedno rozwiązanie: $x=-4$."
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Liczby $-2$ i $2$ zerują mianownik, więc nie należą do dziedziny.",
+    "B": "Liczba $2$ zeruje mianownik, więc nie należy do dziedziny.",
+    "D": "Pominięte rozwiązanie $x=0$: $x^2-2x=x(x-2)$ zeruje się także dla $0$."
+   },
+   "hint": [
+    "Dla jakich $x$ to wyrażenie nie ma sensu?",
+    "Rozłóż $x^2-2x$ na czynniki i wypisz wszystkie miejsca zerowe licznika. Potem usuń te spoza dziedziny."
+   ],
+   "rozwiazanie": "Dziedzina: $x\\ne-2$ i $x\\ne2$. Licznik $x(x-2)(x+4)(x+2)$ zeruje się dla $x\\in\\{-4,-2,0,2\\}$. Do dziedziny należą $-4$ i $0$.",
+   "opowiesc": "Szukamy liczb, dla których ułamek jest równy zeru. Licznik musi być wtedy zerem, a mianownik różny od zera. Zaczynamy od dziedziny.\n\n---\n\nMianownik $x^2-4$ jest zerem dla $x=2$ oraz $x=-2$. Te liczby wykluczamy.\n\n---\n\nRozkładamy pierwszy czynnik licznika: $x^2-2x=x(x-2)$. Cały licznik to\n$$x(x-2)(x+4)(x+2).$$\nJest on zerem dla $0$, $2$, $-4$ i $-2$. Po usunięciu liczb spoza dziedziny zostają $-4$ i $0$.\n\nPoprawna jest odpowiedź C: równanie ma dwa rozwiązania. Gdyby najpierw skrócić ułamek, zostałoby $x(x+4)=0$ i ten sam wynik. Skracać wolno jednak dopiero wtedy, gdy zapisana jest dziedzina."
+  },
+  {
+   "id": "PP-2022-09-8-B",
+   "blizniak_od": "PP-2022-09-8",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 8 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.7",
+    "I.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "8",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Spośród nierówności A–D wybierz tę, której zbiór wszystkich rozwiązań zaznaczono na osi liczbowej.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 74\" width=\"330\" height=\"74\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><rect x=\"8\" y=\"21\" width=\"97\" height=\"13\" fill=\"#d9d9d9\" stroke=\"none\"/><rect x=\"267\" y=\"21\" width=\"45\" height=\"13\" fill=\"#d9d9d9\" stroke=\"none\"/><line x1=\"8\" y1=\"34\" x2=\"320\" y2=\"34\" stroke=\"#222\" stroke-width=\"1.2\"/><polygon points=\"312,30 320,34 312,38\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1\" stroke-linejoin=\"round\"/><line x1=\"105\" y1=\"34\" x2=\"105\" y2=\"21\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"105\" y1=\"21\" x2=\"8\" y2=\"21\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"105\" cy=\"34\" r=\"3.6\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><line x1=\"267\" y1=\"34\" x2=\"267\" y2=\"21\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"267\" y1=\"21\" x2=\"312\" y2=\"21\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"267\" cy=\"34\" r=\"3.6\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><line x1=\"24\" y1=\"31\" x2=\"24\" y2=\"37\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"24\" y=\"53\" text-anchor=\"middle\" font-size=\"13\">−4</text><line x1=\"51\" y1=\"31\" x2=\"51\" y2=\"37\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"51\" y=\"53\" text-anchor=\"middle\" font-size=\"13\">−3</text><line x1=\"78\" y1=\"31\" x2=\"78\" y2=\"37\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"78\" y=\"53\" text-anchor=\"middle\" font-size=\"13\">−2</text><line x1=\"105\" y1=\"31\" x2=\"105\" y2=\"37\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"105\" y=\"53\" text-anchor=\"middle\" font-size=\"13\">−1</text><line x1=\"132\" y1=\"31\" x2=\"132\" y2=\"37\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"132\" y=\"53\" text-anchor=\"middle\" font-size=\"13\">0</text><line x1=\"159\" y1=\"31\" x2=\"159\" y2=\"37\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"159\" y=\"53\" text-anchor=\"middle\" font-size=\"13\">1</text><line x1=\"186\" y1=\"31\" x2=\"186\" y2=\"37\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"186\" y=\"53\" text-anchor=\"middle\" font-size=\"13\">2</text><line x1=\"213\" y1=\"31\" x2=\"213\" y2=\"37\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"213\" y=\"53\" text-anchor=\"middle\" font-size=\"13\">3</text><line x1=\"240\" y1=\"31\" x2=\"240\" y2=\"37\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"240\" y=\"53\" text-anchor=\"middle\" font-size=\"13\">4</text><line x1=\"267\" y1=\"31\" x2=\"267\" y2=\"37\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"267\" y=\"53\" text-anchor=\"middle\" font-size=\"13\">5</text><line x1=\"294\" y1=\"31\" x2=\"294\" y2=\"37\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"294\" y=\"53\" text-anchor=\"middle\" font-size=\"13\">6</text><text x=\"318\" y=\"53\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text></svg>",
+   "opcje": {
+    "A": "$|x+2|\\ge3$",
+    "B": "$|x-2|\\le3$",
+    "C": "$|x+2|\\le3$",
+    "D": "$|x-2|\\ge3$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Tu środkiem byłaby liczba $-2$, a końcami $-5$ i $1$.",
+    "B": "To przedział $[-1,5]$, czyli część osi, której nie zaznaczono (poza końcami).",
+    "C": "To przedział $[-5,1]$."
+   },
+   "hint": [
+    "Znajdź liczbę równo odległą od $-1$ i $5$.",
+    "Liczba $2$ leży w odległości $3$ od obu końców. Zaznaczono liczby bliższe czy dalsze?"
+   ],
+   "rozwiazanie": "Końce przedziałów, $-1$ i $5$, leżą w odległości $3$ od liczby $2$. Zaznaczono liczby odległe od $2$ o co najmniej $3$, a więc $|x-2|\\ge3$.",
+   "opowiesc": "Na osi zaznaczono dwie półproste: liczby nie większe od $-1$ i liczby nie mniejsze od $5$. Szukamy nierówności z wartością bezwzględną, która je opisuje.\n\n---\n\nW połowie drogi między $-1$ a $5$ leży liczba\n$$\\frac{-1+5}2=2.$$\nOd obu końców dzieli ją odległość $3$.\n\n---\n\nZaznaczono liczby, które są odległe od $2$ o co najmniej $3$. Odległość liczby $x$ od $2$ to $|x-2|$, więc\n$$|x-2|\\ge3.$$\n\nPoprawna jest odpowiedź D. Nierówność ze znakiem $\\le$ opisałaby odcinek między końcami, a ze znakiem $\\ge$ opisuje to, co leży na zewnątrz. Można to sprawdzić dla $x=2$: ta liczba nie jest zaznaczona i nierówności nie spełnia, bo $0\\lt3$."
+  },
+  {
+   "id": "PP-2022-09-9-B",
+   "blizniak_od": "PP-2022-09-9",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 9 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IV.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "9",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Zosia wyjęła ze skarbonki $105$ zł. Były to monety o nominałach $1$ zł, $2$ zł oraz $5$ zł. Monet pięciozłotowych było trzy razy więcej niż dwuzłotowych, a monet jednozłotowych było o $3$ mniej niż dwuzłotowych.\n\nNiech $x$ oznacza liczbę monet dwuzłotowych, a $y$ – liczbę monet jednozłotowych, które wyjęła Zosia.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPoprawny układ równań prowadzący do obliczenia liczb $x$ i $y$ to",
+   "szerokie": 1,
+   "opcje": {
+    "A": "$\\begin{cases}y+2x+2x\\cdot3=105\\\\ y=x-3\\end{cases}$",
+    "B": "$\\begin{cases}y+2x+5\\cdot3x=105\\\\ y=x-3\\end{cases}$",
+    "C": "$\\begin{cases}y+2x+5\\cdot3x=105\\\\ x=y-3\\end{cases}$",
+    "D": "$\\begin{cases}y+2x+2x\\cdot3=105\\\\ x=y-3\\end{cases}$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Monet pięciozłotowych jest $3x$, więc ich wartość to $5\\cdot3x$.",
+    "C": "Monet jednozłotowych jest o $3$ mniej niż dwuzłotowych: $y=x-3$.",
+    "D": "Wartość monet pięciozłotowych to $5\\cdot3x$, a drugie równanie powinno mieć postać $y=x-3$."
+   },
+   "hint": [
+    "Odróżnij liczbę monet od ich wartości. Wartość to liczba monet razy nominał.",
+    "Monet pięciozłotowych jest $3x$. Ile są warte?"
+   ],
+   "rozwiazanie": "Monet pięciozłotowych jest $3x$. Wartość: $y+2x+5\\cdot3x=105$. Liczba monet jednozłotowych: $y=x-3$. To układ B; jego rozwiązanie to $x=6$, $y=3$.",
+   "opowiesc": "Mamy ułożyć układ równań o monetach. Jedno równanie opisze łączną wartość, a drugie związek między liczbami monet.\n\n---\n\nMonet dwuzłotowych jest $x$, a pięciozłotowych trzy razy więcej, czyli $3x$. Wartość monet to iloczyn ich liczby i nominału:\n$$1\\cdot y+2\\cdot x+5\\cdot3x=105.$$\n\n---\n\nMonet jednozłotowych jest o $3$ mniej niż dwuzłotowych, więc\n$$y=x-3.$$\n\nPoprawna jest odpowiedź B. Rozwiązaniem układu jest $x=6$ i $y=3$. Zosia miała zatem $3$ złotówki, $6$ dwuzłotówek i $18$ pięciozłotówek, a to daje $3+12+90=105$ zł."
+  },
+  {
+   "id": "PP-2022-09-10.1-B",
+   "blizniak_od": "PP-2022-09-10.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10.1 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "10.1",
+   "typ": "krotka",
+   "pkt": 1,
+   "tresc": "**Zapisz zbiór wartości funkcji $f$.**",
+   "wstep": "Na rysunku, w kartezjańskim układzie współrzędnych $(x,y)$, przedstawiono wykres funkcji $f$ określonej dla każdego $x\\in(-3,6]$. Na tym wykresie zaznaczono punkty o współrzędnych całkowitych.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 323 323\" width=\"323\" height=\"323\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"12\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"299\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"49\" y1=\"299\" x2=\"49\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"74\" y1=\"299\" x2=\"74\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"99\" y1=\"299\" x2=\"99\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"124\" y1=\"299\" x2=\"124\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"149\" y1=\"299\" x2=\"149\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"174\" y1=\"299\" x2=\"174\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"199\" y1=\"299\" x2=\"199\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"224\" y1=\"299\" x2=\"224\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"249\" y1=\"299\" x2=\"249\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"274\" y1=\"299\" x2=\"274\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"299\" y1=\"299\" x2=\"299\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"299\" x2=\"299\" y2=\"299\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"274\" x2=\"299\" y2=\"274\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"249\" x2=\"299\" y2=\"249\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"224\" x2=\"299\" y2=\"224\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"199\" x2=\"299\" y2=\"199\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"174\" x2=\"299\" y2=\"174\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"149\" x2=\"299\" y2=\"149\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"124\" x2=\"299\" y2=\"124\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"99\" x2=\"299\" y2=\"99\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"74\" x2=\"299\" y2=\"74\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"49\" x2=\"299\" y2=\"49\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"299\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"174\" x2=\"309\" y2=\"174\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"124\" y1=\"305\" x2=\"124\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"311\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">x</text><text x=\"136\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">y</text><line x1=\"49\" y1=\"224\" x2=\"99\" y2=\"124\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"99\" y1=\"124\" x2=\"149\" y2=\"274\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"149\" y1=\"274\" x2=\"224\" y2=\"49\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"224\" y1=\"49\" x2=\"274\" y2=\"149\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"174\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"99\" cy=\"124\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"124\" cy=\"199\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"149\" cy=\"274\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"174\" cy=\"199\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"199\" cy=\"124\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"224\" cy=\"49\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"249\" cy=\"99\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"274\" cy=\"149\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"49\" cy=\"224\" r=\"3.2\" fill=\"white\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"49\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">−3</text><text x=\"81\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"99\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">−1</text><text x=\"149\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"169\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"199\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"224\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"249\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">5</text><text x=\"274\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">6</text><text x=\"119\" y=\"278\" text-anchor=\"end\" font-size=\"12\">−4</text><text x=\"119\" y=\"253\" text-anchor=\"end\" font-size=\"12\">−3</text><text x=\"119\" y=\"228\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"119\" y=\"203\" text-anchor=\"end\" font-size=\"12\">−1</text><text x=\"130\" y=\"153\" text-anchor=\"start\" font-size=\"12\">1</text><text x=\"130\" y=\"128\" text-anchor=\"start\" font-size=\"12\">2</text><text x=\"130\" y=\"103\" text-anchor=\"start\" font-size=\"12\">3</text><text x=\"130\" y=\"78\" text-anchor=\"start\" font-size=\"12\">4</text><text x=\"130\" y=\"53\" text-anchor=\"start\" font-size=\"12\">5</text><text x=\"119\" y=\"189\" text-anchor=\"end\" font-size=\"12\">0</text><text x=\"274\" y=\"81.5\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y = f(x)</text></svg>",
+   "luki": [
+    {
+     "etykieta": "Zbiorem wartości funkcji $f$ jest",
+     "odpowiedz": "[-4,5]",
+     "akceptowane": [
+      "[-4,5]",
+      "<-4,5>"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "(-4,5]": "Wartość $-4$ jest przyjmowana: $f(1)=-4$.",
+     "(-3,6]": "To dziedzina funkcji. Zbiór wartości odczytujemy z osi $Oy$.",
+     "[-4,1]": "Najwyższym punktem wykresu jest $(4,5)$, a nie jego prawy koniec."
+    }
+   },
+   "hint": [
+    "Zobacz, jak nisko i jak wysoko sięga wykres.",
+    "Najniżej leży punkt $(1,-4)$. Który punkt leży najwyżej?"
+   ],
+   "rozwiazanie": "Najniższy punkt wykresu to $(1,-4)$, a najwyższy $(4,5)$. Funkcja przyjmuje wszystkie wartości pomiędzy, więc zbiorem wartości jest $[-4,5]$.",
+   "opowiesc": "Mamy odczytać z wykresu zbiór wartości funkcji. Wartości odczytujemy z osi $Oy$, więc szukamy najniższego i najwyższego punktu wykresu.\n\n---\n\nNajniżej leży punkt $(1,-4)$, a najwyżej $(4,5)$. Oba należą do wykresu, więc $-4$ i $5$ są wartościami funkcji.\n\n---\n\nMiędzy argumentami $1$ i $4$ wykres jest odcinkiem łączącym te dwa punkty. Funkcja przyjmuje więc także wszystkie wartości pośrednie.\n\n---\n\nZbiorem wartości jest przedział $[-4,5]$.\n\nPusta kropka w punkcie $(-3,-2)$ nic tu nie zmienia. Wartości $-2$ funkcja nie przyjmuje dla argumentu $-3$, ale przyjmuje ją gdzie indziej, na przykład między argumentami $0$ i $1$."
+  },
+  {
+   "id": "PP-2022-09-10.2-B",
+   "blizniak_od": "PP-2022-09-10.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10.2 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "10.2",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Oceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "wstep": "Na rysunku, w kartezjańskim układzie współrzędnych $(x,y)$, przedstawiono wykres funkcji $f$ określonej dla każdego $x\\in(-3,6]$. Na tym wykresie zaznaczono punkty o współrzędnych całkowitych.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 323 323\" width=\"323\" height=\"323\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"12\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"299\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"49\" y1=\"299\" x2=\"49\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"74\" y1=\"299\" x2=\"74\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"99\" y1=\"299\" x2=\"99\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"124\" y1=\"299\" x2=\"124\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"149\" y1=\"299\" x2=\"149\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"174\" y1=\"299\" x2=\"174\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"199\" y1=\"299\" x2=\"199\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"224\" y1=\"299\" x2=\"224\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"249\" y1=\"299\" x2=\"249\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"274\" y1=\"299\" x2=\"274\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"299\" y1=\"299\" x2=\"299\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"299\" x2=\"299\" y2=\"299\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"274\" x2=\"299\" y2=\"274\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"249\" x2=\"299\" y2=\"249\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"224\" x2=\"299\" y2=\"224\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"199\" x2=\"299\" y2=\"199\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"174\" x2=\"299\" y2=\"174\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"149\" x2=\"299\" y2=\"149\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"124\" x2=\"299\" y2=\"124\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"99\" x2=\"299\" y2=\"99\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"74\" x2=\"299\" y2=\"74\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"49\" x2=\"299\" y2=\"49\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"299\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"174\" x2=\"309\" y2=\"174\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"124\" y1=\"305\" x2=\"124\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"311\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">x</text><text x=\"136\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">y</text><line x1=\"49\" y1=\"224\" x2=\"99\" y2=\"124\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"99\" y1=\"124\" x2=\"149\" y2=\"274\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"149\" y1=\"274\" x2=\"224\" y2=\"49\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"224\" y1=\"49\" x2=\"274\" y2=\"149\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"174\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"99\" cy=\"124\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"124\" cy=\"199\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"149\" cy=\"274\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"174\" cy=\"199\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"199\" cy=\"124\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"224\" cy=\"49\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"249\" cy=\"99\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"274\" cy=\"149\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"49\" cy=\"224\" r=\"3.2\" fill=\"white\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"49\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">−3</text><text x=\"81\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"99\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">−1</text><text x=\"149\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"169\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"199\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"224\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"249\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">5</text><text x=\"274\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">6</text><text x=\"119\" y=\"278\" text-anchor=\"end\" font-size=\"12\">−4</text><text x=\"119\" y=\"253\" text-anchor=\"end\" font-size=\"12\">−3</text><text x=\"119\" y=\"228\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"119\" y=\"203\" text-anchor=\"end\" font-size=\"12\">−1</text><text x=\"130\" y=\"153\" text-anchor=\"start\" font-size=\"12\">1</text><text x=\"130\" y=\"128\" text-anchor=\"start\" font-size=\"12\">2</text><text x=\"130\" y=\"103\" text-anchor=\"start\" font-size=\"12\">3</text><text x=\"130\" y=\"78\" text-anchor=\"start\" font-size=\"12\">4</text><text x=\"130\" y=\"53\" text-anchor=\"start\" font-size=\"12\">5</text><text x=\"119\" y=\"189\" text-anchor=\"end\" font-size=\"12\">0</text><text x=\"274\" y=\"81.5\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y = f(x)</text></svg>",
+   "stwierdzenia": [
+    "Dla każdego argumentu z przedziału $(0,2)$ funkcja $f$ przyjmuje wartości ujemne.",
+    "Funkcja $f$ ma cztery miejsca zerowe."
+   ],
+   "poprawna": "PF",
+   "bledy_pf": {
+    "1": "Między argumentami $0$ i $2$ wykres leży w całości pod osią $Ox$; na obu końcach wartość jest równa $-1$.",
+    "2": "Wykres ma z osią $Ox$ trzy punkty wspólne: dla $x=-2$, jeden między $-1$ a $0$ i jeden między $2$ a $3$."
+   },
+   "hint": [
+    "Przesuń palcem po osi $Ox$ od $0$ do $2$. Po której stronie osi leży wtedy wykres?",
+    "Miejsca zerowe to punkty wspólne wykresu i osi $Ox$. Policz je od lewej strony."
+   ],
+   "rozwiazanie": "Między argumentami $0$ i $2$ wartości funkcji leżą od $-4$ do $-1$, więc są ujemne (P). Miejsca zerowe: $-2$, jedno między $-1$ a $0$ oraz jedno między $2$ a $3$, razem trzy (F).",
+   "opowiesc": "Oceniamy dwa zdania na podstawie wykresu. Pierwsze dotyczy znaku funkcji w pewnym przedziale, a drugie liczby miejsc zerowych.\n\n---\n\nDla argumentów $0$ i $2$ funkcja ma wartość $-1$. Między nimi wykres schodzi do punktu $(1,-4)$ i wraca, cały czas pod osią $Ox$. Wszystkie wartości są tam ujemne, więc pierwsze zdanie jest prawdziwe.\n\n---\n\nLiczymy punkty wspólne wykresu z osią $Ox$. Pierwszy to $(-2,0)$. Drugi leży między argumentami $-1$ a $0$, bo wartość zmienia się tam z $2$ na $-1$. Trzeci leży między $2$ a $3$, gdzie wartość zmienia się z $-1$ na $2$. Dalej wykres jest już nad osią. Miejsc zerowych jest trzy, więc drugie zdanie jest fałszywe.\n\nPoprawna odpowiedź to PF. Miejsce zerowe nie musi być liczbą całkowitą. Zauważamy je wtedy, gdy wykres przechodzi z jednej strony osi na drugą."
+  },
+  {
+   "id": "PP-2022-09-10.3-B",
+   "blizniak_od": "PP-2022-09-10.3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10.3 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "10.3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nNajwiększa wartość funkcji $f$ w przedziale $[-2,2]$ jest równa",
+   "wstep": "Na rysunku, w kartezjańskim układzie współrzędnych $(x,y)$, przedstawiono wykres funkcji $f$ określonej dla każdego $x\\in(-3,6]$. Na tym wykresie zaznaczono punkty o współrzędnych całkowitych.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 323 323\" width=\"323\" height=\"323\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"12\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"299\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"49\" y1=\"299\" x2=\"49\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"74\" y1=\"299\" x2=\"74\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"99\" y1=\"299\" x2=\"99\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"124\" y1=\"299\" x2=\"124\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"149\" y1=\"299\" x2=\"149\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"174\" y1=\"299\" x2=\"174\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"199\" y1=\"299\" x2=\"199\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"224\" y1=\"299\" x2=\"224\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"249\" y1=\"299\" x2=\"249\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"274\" y1=\"299\" x2=\"274\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"299\" y1=\"299\" x2=\"299\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"299\" x2=\"299\" y2=\"299\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"274\" x2=\"299\" y2=\"274\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"249\" x2=\"299\" y2=\"249\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"224\" x2=\"299\" y2=\"224\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"199\" x2=\"299\" y2=\"199\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"174\" x2=\"299\" y2=\"174\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"149\" x2=\"299\" y2=\"149\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"124\" x2=\"299\" y2=\"124\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"99\" x2=\"299\" y2=\"99\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"74\" x2=\"299\" y2=\"74\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"49\" x2=\"299\" y2=\"49\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"299\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"174\" x2=\"309\" y2=\"174\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"124\" y1=\"305\" x2=\"124\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"311\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">x</text><text x=\"136\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">y</text><line x1=\"49\" y1=\"224\" x2=\"99\" y2=\"124\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"99\" y1=\"124\" x2=\"149\" y2=\"274\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"149\" y1=\"274\" x2=\"224\" y2=\"49\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"224\" y1=\"49\" x2=\"274\" y2=\"149\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"74\" cy=\"174\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"99\" cy=\"124\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"124\" cy=\"199\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"149\" cy=\"274\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"174\" cy=\"199\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"199\" cy=\"124\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"224\" cy=\"49\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"249\" cy=\"99\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"274\" cy=\"149\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"49\" cy=\"224\" r=\"3.2\" fill=\"white\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"49\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">−3</text><text x=\"81\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"99\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">−1</text><text x=\"149\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"169\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"199\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"224\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"249\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">5</text><text x=\"274\" y=\"189\" text-anchor=\"middle\" font-size=\"12\">6</text><text x=\"119\" y=\"278\" text-anchor=\"end\" font-size=\"12\">−4</text><text x=\"119\" y=\"253\" text-anchor=\"end\" font-size=\"12\">−3</text><text x=\"119\" y=\"228\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"119\" y=\"203\" text-anchor=\"end\" font-size=\"12\">−1</text><text x=\"130\" y=\"153\" text-anchor=\"start\" font-size=\"12\">1</text><text x=\"130\" y=\"128\" text-anchor=\"start\" font-size=\"12\">2</text><text x=\"130\" y=\"103\" text-anchor=\"start\" font-size=\"12\">3</text><text x=\"130\" y=\"78\" text-anchor=\"start\" font-size=\"12\">4</text><text x=\"130\" y=\"53\" text-anchor=\"start\" font-size=\"12\">5</text><text x=\"119\" y=\"189\" text-anchor=\"end\" font-size=\"12\">0</text><text x=\"274\" y=\"81.5\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y = f(x)</text></svg>",
+   "opcje": {
+    "A": "$(-4)$",
+    "B": "$(-1)$",
+    "C": "$2$",
+    "D": "$5$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "To najmniejsza wartość funkcji w tym przedziale.",
+    "B": "To argument, dla którego funkcja ma tu wartość największą. Pytanie dotyczy wartości.",
+    "D": "Tę wartość funkcja przyjmuje dla $x=4$, a ta liczba nie należy do $[-2,2]$."
+   },
+   "hint": [
+    "Zakryj część wykresu na lewo od $-2$ i na prawo od $2$.",
+    "W pozostałej części najwyżej leży punkt o pierwszej współrzędnej $-1$. Jaka jest jego druga współrzędna?"
+   ],
+   "rozwiazanie": "W przedziale $[-2,2]$ najwyższym punktem wykresu jest $(-1,2)$, więc największą wartością jest $2$.",
+   "opowiesc": "Szukamy największej wartości funkcji, ale tylko dla argumentów od $-2$ do $2$. Resztę wykresu pomijamy.\n\n---\n\nW tym przedziale wykres zaczyna się w punkcie $(-2,0)$, wznosi się do $(-1,2)$, opada do $(1,-4)$ i wznosi się do $(2,-1)$.\n\n---\n\nNajwyżej leży punkt $(-1,2)$. Największą wartością jest jego druga współrzędna, czyli $2$.\n\nPoprawna jest odpowiedź C. Liczba $-1$ to argument, dla którego funkcja przyjmuje tę wartość. Z kolei $5$ jest największą wartością w całej dziedzinie, ale dla argumentu $4$, który leży poza przedziałem."
+  },
+  {
+   "id": "PP-2022-09-11-B",
+   "blizniak_od": "PP-2022-09-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.4",
+    "IX.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "11",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "W kartezjańskim układzie współrzędnych $(x,y)$ dane są: punkt $A=(6,9)$ oraz okrąg o równaniu $(x+2)^2+(y-3)^2=49$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nOdległość punktu $A$ od środka tego okręgu jest równa",
+   "opcje": {
+    "A": "$49$",
+    "B": "$\\sqrt{52}$",
+    "C": "$10$",
+    "D": "$\\sqrt{208}$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "To kwadrat promienia okręgu.",
+    "B": "Błędna pierwsza współrzędna środka: $x+2=x-(-2)$, więc jest to $-2$. Dla środka $(2,3)$ wyszłoby $\\sqrt{52}$.",
+    "D": "Błędna druga współrzędna środka: z $y-3$ odczytujemy $3$. Dla środka $(-2,-3)$ wyszłoby $\\sqrt{208}$."
+   },
+   "hint": [
+    "Porównaj równanie z postacią $(x-a)^2+(y-b)^2=r^2$. Ile są równe $a$ i $b$?",
+    "Środek to $S=(-2,3)$. Oblicz różnice współrzędnych punktów $A$ i $S$."
+   ],
+   "rozwiazanie": "$S=(-2,3)$. $|AS|=\\sqrt{(6+2)^2+(9-3)^2}=\\sqrt{64+36}=\\sqrt{100}=10$.",
+   "opowiesc": "Mamy obliczyć odległość punktu $A$ od środka okręgu. Środek odczytamy z równania, a potem użyjemy wzoru na odległość dwóch punktów.\n\n---\n\nRównanie okręgu o środku $(a,b)$ ma postać $(x-a)^2+(y-b)^2=r^2$. Ponieważ $x+2=x-(-2)$, środkiem jest punkt $S=(-2,3)$.\n\n---\n\nObliczamy odległość od $A=(6,9)$:\n$$\\begin{aligned}|AS|&=\\sqrt{(6+2)^2+(9-3)^2}\\\\&=\\sqrt{64+36}=10.\\end{aligned}$$\n\nPoprawna jest odpowiedź C. Promień okręgu jest równy $7$, więc punkt $A$ leży na zewnątrz. Do obliczenia odległości od środka promień nie był jednak potrzebny."
+  },
+  {
+   "id": "PP-2022-09-12.1-B",
+   "blizniak_od": "PP-2022-09-12.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12.1 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "12.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nNajwiększa głębokość basenu jest równa",
+   "wstep": "Basen olimpijski ma długość $50$ m. W najpłytszym miejscu jego głębokość jest równa $1{,}4$ m. Przekrój podłużny tego basenu przedstawiono poglądowo na rysunku. Głębokość $y$ basenu zmienia się wraz z odległością $x$ od brzegu w sposób opisany funkcją:\n\n- $y=ax+b$ dla $0\\le x\\le20$ m\n- $y=0{,}06x+0{,}6$ dla $20\\text{ m}\\le x\\le50$ m.\n\nOdległość $x$ jest mierzona od płytszego brzegu w poziomie na powierzchni wody (zobacz rysunek). Wielkości $x$ i $y$ są wyrażone w metrach.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 170\" width=\"320\" height=\"170\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"62,34 302,34 302,120.4 158,77.2 62,67.6\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"53\" y1=\"34\" x2=\"53\" y2=\"67.6\" stroke=\"#222\" stroke-width=\"1\"/><polygon points=\"49.6,41 53,34 56.4,41\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><polygon points=\"49.6,60.6 53,67.6 56.4,60.6\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><text x=\"26\" y=\"55.8\" text-anchor=\"middle\" font-size=\"13\">1,4 m</text><line x1=\"62\" y1=\"24\" x2=\"148.4\" y2=\"24\" stroke=\"#222\" stroke-width=\"1\"/><polygon points=\"69,27.4 62,24 69,20.6\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><polygon points=\"141.4,27.4 148.4,24 141.4,20.6\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><text x=\"105.2\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text><line x1=\"148.4\" y1=\"34\" x2=\"148.4\" y2=\"76.2\" stroke=\"#222\" stroke-width=\"1\"/><polygon points=\"145,41 148.4,34 151.8,41\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><polygon points=\"145,69.2 148.4,76.2 151.8,69.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><text x=\"159.4\" y=\"56\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y</text><line x1=\"62\" y1=\"140.4\" x2=\"302\" y2=\"140.4\" stroke=\"#222\" stroke-width=\"1\"/><polygon points=\"69,143.8 62,140.4 69,137\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><polygon points=\"295,143.8 302,140.4 295,137\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><text x=\"182\" y=\"133.4\" text-anchor=\"middle\" font-size=\"13\">50 m</text><line x1=\"62\" y1=\"67.6\" x2=\"62\" y2=\"146.4\" stroke=\"#222\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/><line x1=\"302\" y1=\"120.4\" x2=\"302\" y2=\"146.4\" stroke=\"#222\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/></svg>",
+   "opcje": {
+    "A": "$1{,}8$ m",
+    "B": "$2{,}4$ m",
+    "C": "$3{,}0$ m",
+    "D": "$3{,}6$ m"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "To głębokość w odległości $20$ m od brzegu, gdzie łączą się dwie części dna.",
+    "B": "Wyraz wolny $0{,}6$ dodajemy: $3{,}0+0{,}6$.",
+    "C": "To sam iloczyn $0{,}06\\cdot50$; trzeba jeszcze dodać $0{,}6$."
+   },
+   "hint": [
+    "Dla jakiego $x$ głębokość jest największa? Który wzór tam obowiązuje?",
+    "Oblicz wartość wyrażenia $0{,}06x+0{,}6$ dla $x=50$."
+   ],
+   "rozwiazanie": "Basen jest najgłębszy przy drugim brzegu, dla $x=50$: $y=0{,}06\\cdot50+0{,}6=3+0{,}6=3{,}6$ (m).",
+   "opowiesc": "Głębokość basenu opisują dwa wzory, każdy dla innej części dna. Mamy znaleźć największą głębokość, więc najpierw ustalimy, gdzie ona jest.\n\n---\n\nZ rysunku widać, że dno opada przez całą długość basenu. Najgłębiej jest przy drugim brzegu, czyli dla $x=50$. Obowiązuje tam drugi wzór: $y=0{,}06x+0{,}6$.\n\n---\n\nPodstawiamy:\n$$y=0{,}06\\cdot50+0{,}6=3+0{,}6=3{,}6.$$\n\nPoprawna jest odpowiedź D: największa głębokość to $3{,}6$ m. Liczba $1{,}8$ też ma tu znaczenie. To głębokość w miejscu, w którym zmienia się nachylenie dna, dla $x=20$."
+  },
+  {
+   "id": "PP-2022-09-12.2-B",
+   "blizniak_od": "PP-2022-09-12.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12.2 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.6",
+    "V.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "12.2",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Oblicz wartość współczynnika $a$ oraz wartość współczynnika $b$. Zapisz obliczenia.**",
+   "wstep": "Basen olimpijski ma długość $50$ m. W najpłytszym miejscu jego głębokość jest równa $1{,}4$ m. Przekrój podłużny tego basenu przedstawiono poglądowo na rysunku. Głębokość $y$ basenu zmienia się wraz z odległością $x$ od brzegu w sposób opisany funkcją:\n\n- $y=ax+b$ dla $0\\le x\\le20$ m\n- $y=0{,}06x+0{,}6$ dla $20\\text{ m}\\le x\\le50$ m.\n\nOdległość $x$ jest mierzona od płytszego brzegu w poziomie na powierzchni wody (zobacz rysunek). Wielkości $x$ i $y$ są wyrażone w metrach.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 170\" width=\"320\" height=\"170\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"62,34 302,34 302,120.4 158,77.2 62,67.6\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"53\" y1=\"34\" x2=\"53\" y2=\"67.6\" stroke=\"#222\" stroke-width=\"1\"/><polygon points=\"49.6,41 53,34 56.4,41\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><polygon points=\"49.6,60.6 53,67.6 56.4,60.6\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><text x=\"26\" y=\"55.8\" text-anchor=\"middle\" font-size=\"13\">1,4 m</text><line x1=\"62\" y1=\"24\" x2=\"148.4\" y2=\"24\" stroke=\"#222\" stroke-width=\"1\"/><polygon points=\"69,27.4 62,24 69,20.6\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><polygon points=\"141.4,27.4 148.4,24 141.4,20.6\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><text x=\"105.2\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text><line x1=\"148.4\" y1=\"34\" x2=\"148.4\" y2=\"76.2\" stroke=\"#222\" stroke-width=\"1\"/><polygon points=\"145,41 148.4,34 151.8,41\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><polygon points=\"145,69.2 148.4,76.2 151.8,69.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><text x=\"159.4\" y=\"56\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y</text><line x1=\"62\" y1=\"140.4\" x2=\"302\" y2=\"140.4\" stroke=\"#222\" stroke-width=\"1\"/><polygon points=\"69,143.8 62,140.4 69,137\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><polygon points=\"295,143.8 302,140.4 295,137\" fill=\"#222\" stroke=\"#222\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><text x=\"182\" y=\"133.4\" text-anchor=\"middle\" font-size=\"13\">50 m</text><line x1=\"62\" y1=\"67.6\" x2=\"62\" y2=\"146.4\" stroke=\"#222\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/><line x1=\"302\" y1=\"120.4\" x2=\"302\" y2=\"146.4\" stroke=\"#222\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Oba współczynniki: $b=1{,}4$ i $a=0{,}02$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $b=1{,}4$."
+    }
+   ],
+   "hint": [
+    "Podstaw $x=0$ do wzoru $y=ax+b$ i porównaj wynik z głębokością przy brzegu.",
+    "Dno nie ma uskoku, więc dla $x=20$ oba wzory dają tę samą liczbę."
+   ],
+   "rozwiazanie": "Dla $x=0$ głębokość jest równa $1{,}4$, więc $b=1{,}4$. Dla $x=20$: $y=0{,}06\\cdot20+0{,}6=1{,}8$. Zatem $20a+1{,}4=1{,}8$, $20a=0{,}4$, $a=0{,}02$.",
+   "opowiesc": "Szukamy współczynników $a$ i $b$ we wzorze opisującym płytszą część basenu. Potrzebujemy dwóch informacji o głębokości w tej części.\n\n---\n\nPrzy brzegu mamy $x=0$ i głębokość $1{,}4$ m. Po podstawieniu do wzoru $y=ax+b$ otrzymujemy $a\\cdot0+b=1{,}4$, więc $b=1{,}4$.\n\n---\n\nW odległości $20$ m od brzegu obowiązują oba wzory. Z drugiego obliczamy głębokość:\n$$0{,}06\\cdot20+0{,}6=1{,}8.$$\n\n---\n\nPierwszy wzór musi dać tę samą liczbę:\n$$\\begin{aligned}20a+1{,}4&=1{,}8,\\\\20a&=0{,}4,\\\\a&=0{,}02.\\end{aligned}$$\n\n---\n\nWspółczynniki są równe $a=0{,}02$ oraz $b=1{,}4$.\n\nWspółczynnik $a$ mówi, że w tej części na każdym metrze długości głębokość rośnie o $2$ cm. W dalszej części przyrost jest trzy razy większy, bo współczynnik jest tam równy $0{,}06$."
+  },
+  {
+   "id": "PP-2022-09-13.1-B",
+   "blizniak_od": "PP-2022-09-13.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13.1 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.8"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "13.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWykresem funkcji $f$ jest parabola, której wierzchołek ma współrzędne",
+   "wstep": "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=2(x+3)^2-5$.",
+   "opcje": {
+    "A": "$(3,-5)$",
+    "B": "$(-3,-5)$",
+    "C": "$(-3,5)$",
+    "D": "$(3,5)$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "We wzorze $a(x-p)^2+q$ przed $p$ stoi minus, więc $x+3$ oznacza $p=-3$.",
+    "C": "Drugą współrzędną odczytujemy bez zmiany znaku: $q=-5$.",
+    "D": "Porównaj wzór z $a(x-p)^2+q$: $p=-3$, $q=-5$."
+   },
+   "hint": [
+    "Dla jakiego $x$ wyrażenie $(x+3)^2$ jest najmniejsze?",
+    "Zapisz $x+3$ jako $x-(-3)$ i porównaj z postacią kanoniczną."
+   ],
+   "rozwiazanie": "W postaci kanonicznej $f(x)=a(x-p)^2+q$ wierzchołkiem jest $(p,q)$. Tutaj $p=-3$ i $q=-5$, więc wierzchołek to $(-3,-5)$.",
+   "opowiesc": "Funkcja jest zapisana w postaci kanonicznej. Współrzędne wierzchołka można z niej odczytać bez rachunków, trzeba tylko uważać na znaki.\n\n---\n\nPostać kanoniczna to $f(x)=a(x-p)^2+q$, a wierzchołkiem paraboli jest punkt $(p,q)$. Zapisujemy nasz wzór w taki sam sposób:\n$$f(x)=2(x-(-3))^2+(-5).$$\n\n---\n\nStąd $p=-3$ oraz $q=-5$, więc wierzchołkiem jest punkt $(-3,-5)$.\n\nPoprawna jest odpowiedź B. Znak pierwszej współrzędnej można sprawdzić tak: nawias $(x+3)^2$ jest najmniejszy, gdy jest zerem, a to zachodzi dla $x=-3$."
+  },
+  {
+   "id": "PP-2022-09-13.2-B",
+   "blizniak_od": "PP-2022-09-13.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13.2 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.8",
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "13.2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nZbiorem wartości funkcji $f$ jest przedział",
+   "wstep": "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=2(x+3)^2-5$.",
+   "opcje": {
+    "A": "$(-\\infty,-5]$",
+    "B": "$(-\\infty,-5)$",
+    "C": "$(-5,+\\infty)$",
+    "D": "$[-5,+\\infty)$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Współczynnik przy kwadracie jest dodatni, więc $-5$ jest wartością najmniejszą.",
+    "B": "Ramiona paraboli są skierowane w górę, więc $-5$ jest wartością najmniejszą.",
+    "C": "Wartość $-5$ jest przyjmowana: $f(-3)=-5$, więc przedział jest domknięty."
+   },
+   "hint": [
+    "Kwadrat liczby jest nieujemny. Jaka jest więc najmniejsza wartość wyrażenia $2(x+3)^2-5$?",
+    "Dla $x=-3$ funkcja ma wartość $-5$, a dla każdego innego argumentu większą."
+   ],
+   "rozwiazanie": "$a=2>0$, więc ramiona są skierowane w górę, a wierzchołek $(-3,-5)$ jest najniższym punktem. Zbiorem wartości jest $[-5,+\\infty)$.",
+   "opowiesc": "Szukamy zbioru wartości funkcji $f(x)=2(x+3)^2-5$. Wystarczy znać wierzchołek paraboli i kierunek jej ramion.\n\n---\n\nWspółczynnik przy kwadracie jest równy $2$, czyli jest dodatni. Ramiona są skierowane w górę, a wierzchołek $(-3,-5)$ jest najniższym punktem wykresu.\n\n---\n\nNajmniejszą wartością jest więc $-5$, a w górę wartości nie mają ograniczenia. Zbiorem wartości jest przedział $[-5,+\\infty)$.\n\nPoprawna jest odpowiedź D. To samo widać ze wzoru: wyrażenie $2(x+3)^2$ jest nieujemne, więc po odjęciu $5$ nie może być mniejsze od $-5$."
+  },
+  {
+   "id": "PP-2022-09-14.1-B",
+   "blizniak_od": "PP-2022-09-14.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14.1 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.1",
+    "I.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "14.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nTrzydziestym wyrazem ciągu $(a_n)$ jest",
+   "wstep": "Dany jest ciąg $(a_n)$ określony wzorem $a_n=\\dfrac{5^n}{20}$ dla każdej liczby naturalnej $n\\ge1$.",
+   "opcje": {
+    "A": "$\\dfrac{5^{28}}4$",
+    "B": "$\\dfrac{5^{29}}4$",
+    "C": "$\\dfrac{5^{30}}4$",
+    "D": "$\\dfrac{5^{31}}4$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "W liczniku jest $5^{30}$, a skrócenie przez $5$ daje $5^{29}$.",
+    "C": "Mianownik $20$ podzielono przez $5$, a licznik nie; po skróceniu wykładnik maleje o $1$.",
+    "D": "Dzielenie przez $5$ zmniejsza wykładnik, a nie zwiększa."
+   },
+   "hint": [
+    "Zapisz trzydziesty wyraz i rozłóż mianownik na czynniki.",
+    "$20=4\\cdot5$, więc ułamek można skrócić przez $5$. Co się dzieje z wykładnikiem?"
+   ],
+   "rozwiazanie": "$a_{30}=\\dfrac{5^{30}}{20}=\\dfrac{5^{30}}{4\\cdot5}=\\dfrac{5^{29}}4$.",
+   "opowiesc": "Mamy zapisać trzydziesty wyraz ciągu w prostszej postaci. Podstawimy $n=30$ i skrócimy ułamek.\n\n---\n\nMianownik rozkładamy na czynniki: $20=4\\cdot5$. Zatem\n$$a_{30}=\\frac{5^{30}}{20}=\\frac{5^{30}}{4\\cdot5}.$$\n\n---\n\nSkracamy przez $5$. W liczniku zostaje o jeden czynnik mniej:\n$$a_{30}=\\frac{5^{29}}4.$$\n\nPoprawna jest odpowiedź B. Potęga $5^{30}$ to iloczyn trzydziestu piątek. Po skróceniu jednej z nich zostaje dwadzieścia dziewięć, czyli $5^{29}$."
+  },
+  {
+   "id": "PP-2022-09-14.2-B",
+   "blizniak_od": "PP-2022-09-14.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14.2 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.4",
+    "VI.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "14.2",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Oceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "wstep": "Dany jest ciąg $(a_n)$ określony wzorem $a_n=\\dfrac{5^n}{20}$ dla każdej liczby naturalnej $n\\ge1$.",
+   "stwierdzenia": [
+    "Ciąg $(a_n)$ jest arytmetyczny.",
+    "Suma trzech początkowych wyrazów ciągu $(a_n)$ jest równa $\\tfrac{31}4$."
+   ],
+   "poprawna": "FP",
+   "bledy_pf": {
+    "1": "$a_2-a_1=1$, a $a_3-a_2=5$, więc różnica nie jest stała. Stały jest iloraz, równy $5$.",
+    "2": "$\\tfrac14+\\tfrac54+\\tfrac{25}4=\\tfrac{31}4$."
+   },
+   "hint": [
+    "Wypisz trzy pierwsze wyrazy i porównaj różnice sąsiednich.",
+    "Po skróceniu $a_1=\\tfrac14$, $a_2=\\tfrac54$. Oblicz $a_3$ i dodaj te liczby."
+   ],
+   "rozwiazanie": "$a_1=\\tfrac14$, $a_2=\\tfrac54$, $a_3=\\tfrac{25}4$. Różnice sąsiednich wyrazów to $1$ i $5$, więc ciąg nie jest arytmetyczny (F). $\\tfrac14+\\tfrac54+\\tfrac{25}4=\\tfrac{31}4$ (P).",
+   "opowiesc": "Oceniamy dwa zdania o ciągu $a_n=\\frac{5^n}{20}$. Zaczniemy od wypisania trzech pierwszych wyrazów, bo przydadzą się w obu.\n\n---\n\nPodstawiamy $n=1,2,3$ i skracamy:\n$$\\begin{aligned}a_1&=\\frac5{20}=\\frac14,\\\\a_2&=\\frac{25}{20}=\\frac54,\\\\a_3&=\\frac{125}{20}=\\frac{25}4.\\end{aligned}$$\n\n---\n\nW ciągu arytmetycznym różnica sąsiednich wyrazów jest stała. Tutaj $a_2-a_1=1$, a $a_3-a_2=5$, więc ciąg nie jest arytmetyczny. Pierwsze zdanie jest fałszywe.\n\n---\n\nSuma trzech początkowych wyrazów to\n$$\\frac14+\\frac54+\\frac{25}4=\\frac{31}4.$$\nDrugie zdanie jest prawdziwe.\n\nPoprawna odpowiedź to FP. Ciąg jest natomiast geometryczny, bo każdy następny wyraz jest $5$ razy większy od poprzedniego."
+  },
+  {
+   "id": "PP-2022-09-15-B",
+   "blizniak_od": "PP-2022-09-15",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 15 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.2",
+    "V.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "15",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Na płaszczyźnie, w kartezjańskim układzie współrzędnych $(x,y)$, dana jest prosta $k$ o równaniu $y=-2x+b$, przechodząca przez punkt $A=(3,-1)$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWspółczynnik $b$ w równaniu tej prostej jest równy",
+   "opcje": {
+    "A": "$5$",
+    "B": "$1$",
+    "C": "$(-5)$",
+    "D": "$(-7)$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Zamienione współrzędne: $x=3$, $y=-1$.",
+    "C": "Błąd znaku: z $-1=-6+b$ wynika $b=5$.",
+    "D": "Po przeniesieniu na drugą stronę $-6$ zmienia znak: $b=-1+6$."
+   },
+   "hint": [
+    "Punkt leży na prostej, więc po podstawieniu jego współrzędnych równanie musi być prawdziwe.",
+    "$-1=-2\\cdot3+b$."
+   ],
+   "rozwiazanie": "$-1=-2\\cdot3+b$, więc $b=-1+6=5$.",
+   "opowiesc": "Znamy współczynnik kierunkowy prostej i jeden jej punkt. Szukamy wyrazu wolnego $b$.\n\n---\n\nPunkt $A=(3,-1)$ leży na prostej, więc jego współrzędne spełniają równanie $y=-2x+b$. Podstawiamy $x=3$ oraz $y=-1$:\n$$\\begin{aligned}-1&=-2\\cdot3+b,\\\\-1&=-6+b,\\\\b&=5.\\end{aligned}$$\n\nPoprawna jest odpowiedź A. Prosta ma równanie $y=-2x+5$. Sprawdzamy je dla punktu $A$: $-2\\cdot3+5=-1$, czyli wszystko się zgadza."
+  },
+  {
+   "id": "PP-2022-09-16.1-B",
+   "blizniak_od": "PP-2022-09-16.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 16.1 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VI.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "16.1",
+   "typ": "krotka",
+   "pkt": 1,
+   "tresc": "**Dokończ zdanie tak, aby było prawdziwe. Wybierz odpowiedź A, B albo C oraz jej uzasadnienie 1., 2. albo 3.**\n\nCiąg $(a_n)$ jest\n\n**A.** rosnący, **B.** malejący, **C.** stały,\n\nponieważ dla każdej liczby naturalnej $n\\ge1$\n\n**1.** $a_{n+1}-a_n=26$\n\n**2.** $a_{n+1}-a_n=-4$\n\n**3.** $a_{n+1}-a_n=0$",
+   "wstep": "Dany jest ciąg $(a_n)$ określony wzorem $a_n=-4n+30$ dla każdej liczby naturalnej $n\\ge1$.",
+   "luki": [
+    {
+     "etykieta": "Litera (A, B albo C):",
+     "odpowiedz": "B",
+     "akceptowane": [
+      "B",
+      "b"
+     ]
+    },
+    {
+     "etykieta": "Numer (1, 2 albo 3):",
+     "odpowiedz": "2",
+     "akceptowane": [
+      "2",
+      "2."
+     ]
+    }
+   ],
+   "schemat": [
+    {
+     "pkt": 1,
+     "kryterium": "Obie części odpowiedzi poprawne: B2."
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "A": "$a_1=26$, $a_2=22$: wyrazy maleją.",
+     "C": "$a_1=26$, $a_2=22$: wyrazy nie są równe."
+    },
+    "2": {
+     "1": "Liczba $26$ to pierwszy wyraz ciągu; różnica kolejnych wyrazów jest równa $-4$.",
+     "3": "Różnica równa $0$ oznaczałaby ciąg stały."
+    }
+   },
+   "hint": [
+    "Wyraz $a_{n+1}$ otrzymasz, wstawiając do wzoru $n+1$ w miejsce $n$.",
+    "Znak różnicy $a_{n+1}-a_n$ rozstrzyga, czy ciąg rośnie, czy maleje."
+   ],
+   "rozwiazanie": "$a_{n+1}-a_n=-4(n+1)+30-(-4n+30)=-4<0$, więc ciąg jest malejący. Odpowiedź B2.",
+   "opowiesc": "Mamy ustalić, czy ciąg rośnie, maleje, czy jest stały, i wskazać uzasadnienie. Zbadamy różnicę dwóch sąsiednich wyrazów.\n\n---\n\nWyraz o numerze $n+1$ otrzymujemy, wstawiając do wzoru $n+1$:\n$$a_{n+1}=-4(n+1)+30=-4n+26.$$\n\n---\n\nOdejmujemy wyraz poprzedni:\n$$\\begin{aligned}a_{n+1}-a_n&=-4n+26-(-4n+30)\\\\&=-4.\\end{aligned}$$\nRóżnica jest ujemna dla każdego $n$, więc każdy wyraz jest mniejszy od poprzedniego.\n\nPoprawna odpowiedź to B2. Różnica jest stała, zatem ciąg jest arytmetyczny. Liczba $-4$ stoi we wzorze przy $n$ i w ciągu arytmetycznym zawsze jest to różnica."
+  },
+  {
+   "id": "PP-2022-09-16.2-B",
+   "blizniak_od": "PP-2022-09-16.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 16.2 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.3",
+    "VI.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "16.2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nNajwiększą wartością $n$, dla której wyraz $a_n$ jest większy od $3$, jest",
+   "wstep": "Dany jest ciąg $(a_n)$ określony wzorem $a_n=-4n+30$ dla każdej liczby naturalnej $n\\ge1$.",
+   "opcje": {
+    "A": "$6$",
+    "B": "$7$",
+    "C": "$5$",
+    "D": "$8$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "$a_7=2$, a to mniej niż $3$.",
+    "C": "$a_5=10$ jest większy od $3$, ale warunek spełnia też następny wyraz: $a_6=6$.",
+    "D": "$a_8=-2$, a to mniej niż $3$."
+   },
+   "hint": [
+    "Zapisz warunek z zadania jako nierówność z niewiadomą $n$.",
+    "$-4n>-27$. Pamiętaj o zmianie zwrotu przy dzieleniu przez liczbę ujemną."
+   ],
+   "rozwiazanie": "$-4n+30>3$, $-4n>-27$, $n<\\tfrac{27}4=6\\tfrac34$. Największa liczba naturalna spełniająca ten warunek to $6$; $a_6=6$.",
+   "opowiesc": "Szukamy największego numeru wyrazu, który jest większy od $3$. Ułożymy nierówność i weźmiemy pod uwagę, że $n$ jest liczbą naturalną.\n\n---\n\nRozwiązujemy nierówność $a_n\\gt3$:\n$$\\begin{aligned}-4n+30&\\gt3,\\\\-4n&\\gt-27,\\\\n&\\lt\\frac{27}4.\\end{aligned}$$\nW ostatnim kroku dzieliliśmy przez liczbę ujemną, więc zwrot się odwrócił.\n\n---\n\nPonieważ $\\frac{27}4=6{,}75$, największą liczbą naturalną spełniającą ten warunek jest $6$.\n\nPoprawna jest odpowiedź A. Sprawdzamy sąsiednie wyrazy: $a_6=6$ jest większe od $3$, a $a_7=2$ już nie. Ciąg maleje, więc dalsze wyrazy są jeszcze mniejsze."
+  },
+  {
+   "id": "PP-2022-09-16.3-B",
+   "blizniak_od": "PP-2022-09-16.3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 16.3 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "16.3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nSuma $n$ początkowych wyrazów ciągu $(a_n)$ jest równa $98$ dla $n$ równego",
+   "wstep": "Dany jest ciąg $(a_n)$ określony wzorem $a_n=-4n+30$ dla każdej liczby naturalnej $n\\ge1$.",
+   "opcje": {
+    "A": "$4$",
+    "B": "$5$",
+    "C": "$7$",
+    "D": "$10$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Suma czterech wyrazów to $26+22+18+14=80$.",
+    "B": "Suma pięciu wyrazów to $26+22+18+14+10=90$.",
+    "D": "Od ósmego wyrazu ciąg jest ujemny i suma maleje; suma dziesięciu wyrazów to $80$."
+   },
+   "hint": [
+    "Zapisz kilka pierwszych wyrazów i dodawaj je po kolei.",
+    "$S_n=\\dfrac{26+(-4n+30)}2\\cdot n$. Sprawdź podane liczby."
+   ],
+   "rozwiazanie": "$26+22+18+14+10+6+2=98$, czyli $n=7$. Ze wzoru: $S_7=\\tfrac{26+2}2\\cdot7=98$.",
+   "opowiesc": "Szukamy liczby wyrazów, których suma jest równa $98$. Ciąg jest arytmetyczny, więc skorzystamy ze wzoru na sumę.\n\n---\n\nPierwszy wyraz to $a_1=26$, a ostatni $a_n=-4n+30$. Zatem\n$$\\begin{aligned}S_n&=\\frac{26+(-4n+30)}2\\cdot n\\\\&=(28-2n)\\cdot n.\\end{aligned}$$\n\n---\n\nWarunek $S_n=98$ prowadzi do równania\n$$\\begin{aligned}28n-2n^2&=98,\\\\n^2-14n+49&=0,\\\\(n-7)^2&=0.\\end{aligned}$$\nJedynym rozwiązaniem jest $n=7$.\n\nPoprawna jest odpowiedź C. Można też dodawać kolejne wyrazy: $26+22+18+14+10+6+2=98$. Następny wyraz jest równy $-2$, więc od tego miejsca suma już maleje. Liczba $98$ to największa suma, jaką można otrzymać."
+  },
+  {
+   "id": "PP-2022-09-17-B",
+   "blizniak_od": "PP-2022-09-17",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 17 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.1",
+    "IX.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "17",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Na płaszczyźnie, w kartezjańskim układzie współrzędnych $(x,y)$, dane są:\n\n- prosta $k$ o równaniu $y=\\frac13x+2$\n- prosta $l$ o równaniu $3y-6=x$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nProste $k$ i $l$",
+   "szerokie": 1,
+   "opcje": {
+    "A": "przecinają się pod kątem $60^\\circ$.",
+    "B": "się pokrywają.",
+    "C": "są prostopadłe.",
+    "D": "nie mają punktów wspólnych."
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Proste mają równe współczynniki kierunkowe, więc nie mogą się przecinać pod kątem $60^\\circ$.",
+    "C": "Iloczyn współczynników kierunkowych prostych prostopadłych jest równy $-1$, a tutaj to $\\tfrac19$.",
+    "D": "Proste są równoległe, ale mają też ten sam wyraz wolny, więc wszystkie ich punkty są wspólne."
+   },
+   "hint": [
+    "Wyznacz $y$ z równania prostej $l$.",
+    "$3y=x+6$. Podziel obie strony przez $3$ i porównaj wynik z równaniem prostej $k$."
+   ],
+   "rozwiazanie": "$l$: $3y=x+6$, czyli $y=\\tfrac13x+2$. To samo równanie opisuje prostą $k$, więc proste się pokrywają.",
+   "opowiesc": "Mamy ustalić wzajemne położenie dwóch prostych. Równanie prostej $l$ nie jest w postaci kierunkowej, więc najpierw je przekształcimy.\n\n---\n\nZ równania $3y-6=x$ wyznaczamy $y$:\n$$\\begin{aligned}3y&=x+6,\\\\y&=\\frac13x+2.\\end{aligned}$$\n\n---\n\nJest to dokładnie równanie prostej $k$. Oba równania opisują więc tę samą prostą.\n\nPoprawna jest odpowiedź B: proste się pokrywają. Równe współczynniki kierunkowe świadczą tylko o równoległości. O tym, że proste się pokrywają, rozstrzyga dopiero równość wyrazów wolnych."
+  },
+  {
+   "id": "PP-2022-09-18-B",
+   "blizniak_od": "PP-2022-09-18",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 18 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.2",
+    "II.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "18",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWartość wyrażenia $(1-\\sin35^\\circ)\\cdot(1+\\sin35^\\circ)+\\sin^235^\\circ$ jest równa",
+   "opcje": {
+    "A": "$0$",
+    "B": "$2$",
+    "C": "$1$",
+    "D": "$35$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Do $1-\\sin^235^\\circ$ dodajemy $\\sin^235^\\circ$; redukują się kwadraty sinusa, a jedynka zostaje.",
+    "B": "Iloczyn nawiasów to $1-\\sin^235^\\circ$, a więc mniej niż $1$.",
+    "D": "Miara kąta nie jest wartością wyrażenia; wykonaj mnożenie nawiasów."
+   },
+   "hint": [
+    "Wymnóż nawiasy. Jaki wzór skróconego mnożenia tu pasuje?",
+    "Po wymnożeniu masz $1-\\sin^235^\\circ+\\sin^235^\\circ$."
+   ],
+   "rozwiazanie": "$(1-\\sin^235^\\circ)+\\sin^235^\\circ=1$. Można też zauważyć, że to $\\cos^235^\\circ+\\sin^235^\\circ$.",
+   "opowiesc": "W wyrażeniu występuje sinus kąta $35^\\circ$, którego dokładnej wartości nie znamy. Nie będzie potrzebna, bo wyrażenie można uprościć.\n\n---\n\nIloczyn nawiasów to różnica kwadratów:\n$$\\begin{aligned}&(1-\\sin35^\\circ)(1+\\sin35^\\circ)\\\\&=1-\\sin^235^\\circ.\\end{aligned}$$\n\n---\n\nDodajemy ostatni składnik:\n$$1-\\sin^235^\\circ+\\sin^235^\\circ=1.$$\n\nPoprawna jest odpowiedź C. Kąt nie ma tu znaczenia i dla każdego innego wynik byłby taki sam. Różnica $1-\\sin^235^\\circ$ to $\\cos^235^\\circ$, więc wyrażenie jest inaczej zapisaną jedynką trygonometryczną."
+  },
+  {
+   "id": "PP-2022-09-19-B",
+   "blizniak_od": "PP-2022-09-19",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 19 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "19",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "W pewnej klasie stosunek liczby dziewcząt do liczby chłopców jest równy $7:4$. Z tej klasy losujemy jedną osobę.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPrawdopodobieństwo wylosowania chłopca jest równe",
+   "opcje": {
+    "A": "$\\tfrac47$",
+    "B": "$\\tfrac7{11}$",
+    "C": "$\\tfrac1{11}$",
+    "D": "$\\tfrac4{11}$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "To stosunek liczby chłopców do liczby dziewcząt; dzielimy przez liczbę wszystkich osób.",
+    "B": "To prawdopodobieństwo wylosowania dziewczyny.",
+    "C": "Na $11$ osób przypada $4$ chłopców, a nie $1$."
+   },
+   "hint": [
+    "Oznacz liczbę dziewcząt przez $7n$. Ilu jest wtedy chłopców, a ile wszystkich osób?",
+    "Chłopców jest $4n$ spośród $11n$ osób."
+   ],
+   "rozwiazanie": "Dziewcząt jest $7n$, chłopców $4n$, wszystkich osób $11n$. $P=\\tfrac{4n}{11n}=\\tfrac4{11}$.",
+   "opowiesc": "Nie wiemy, ile osób liczy klasa, znamy tylko stosunek liczby dziewcząt do liczby chłopców. To wystarczy, aby obliczyć prawdopodobieństwo.\n\n---\n\nOznaczmy liczbę dziewcząt przez $7n$, a liczbę chłopców przez $4n$. Wszystkich osób jest wtedy\n$$7n+4n=11n.$$\n\n---\n\nPrawdopodobieństwo wylosowania chłopca to stosunek liczby chłopców do liczby wszystkich osób:\n$$P(A)=\\frac{4n}{11n}=\\frac4{11}.$$\n\nPoprawna jest odpowiedź D. Liczba $n$ się skróciła, dlatego wielkość klasy nie wpływa na wynik. W treści jako pierwszą podano liczbę dziewcząt, a pytanie dotyczy chłopca, więc trzeba uważać na kolejność."
+  },
+  {
+   "id": "PP-2022-09-20-B",
+   "blizniak_od": "PP-2022-09-20",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 20 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VIII.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "20",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Punkty $A$, $B$ oraz $C$ leżą na okręgu o środku w punkcie $O$. Kąt $ABO$ ma miarę $38^\\circ$, a kąt $OBC$ ma miarę $17^\\circ$ (zobacz rysunek).\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nMiara kąta $ACO$ jest równa",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 250\" width=\"260\" height=\"250\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><circle cx=\"130\" cy=\"126\" r=\"98\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><polygon points=\"50.7,183.6 205.1,189 103,31.8\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"130\" y1=\"126\" x2=\"50.7\" y2=\"183.6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"130\" y1=\"126\" x2=\"205.1\" y2=\"189\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"130\" y1=\"126\" x2=\"103\" y2=\"31.8\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"130\" cy=\"126\" r=\"2.4\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"130\" y=\"144\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">O</text><text x=\"165.1\" y=\"180\" text-anchor=\"middle\" font-size=\"12\">38°</text><line x1=\"179.9\" y1=\"160.5\" x2=\"199.9\" y2=\"134.5\" stroke=\"#222\" stroke-width=\"0.8\"/><text x=\"202.9\" y=\"130.5\" text-anchor=\"middle\" font-size=\"12\">17°</text><text x=\"41.7\" y=\"195.6\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"214.1\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"97\" y=\"25.8\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text></svg>",
+   "opcje": {
+    "A": "$55^\\circ$",
+    "B": "$38^\\circ$",
+    "C": "$21^\\circ$",
+    "D": "$35^\\circ$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "To miara kąta $ABC$. Kąt środkowy $AOC$ ma $110^\\circ$, a w trójkącie $AOC$ zostaje po $35^\\circ$.",
+    "B": "To miara kątów przy podstawie trójkąta $AOB$, a kąt $ACO$ leży w trójkącie $AOC$.",
+    "C": "To różnica $38^\\circ-17^\\circ$; tych kątów nie odejmujemy, tylko dodajemy."
+   },
+   "hint": [
+    "Kąt $ABC$ jest wpisany. Oblicz jego miarę, a potem kąt środkowy oparty na tym samym łuku.",
+    "$|\\sphericalangle AOC|=2\\cdot55^\\circ=110^\\circ$. Ile zostaje na dwa równe kąty trójkąta $AOC$?"
+   ],
+   "rozwiazanie": "Kąt wpisany $ABC$ ma $38^\\circ+17^\\circ=55^\\circ$, więc kąt środkowy $AOC$ oparty na tym samym łuku ma $110^\\circ$. Trójkąt $AOC$ jest równoramienny ($|OA|=|OC|$), zatem $|\\sphericalangle ACO|=\\tfrac{180^\\circ-110^\\circ}2=35^\\circ$.",
+   "opowiesc": "Szukamy kąta $ACO$ w trójkącie, którego dwa boki są promieniami. Najpierw znajdziemy kąt środkowy $AOC$.\n\n---\n\nKąt $ABC$ składa się z dwóch danych kątów:\n$$|\\sphericalangle ABC|=38^\\circ+17^\\circ=55^\\circ.$$\nJest to kąt wpisany. Kąt środkowy $AOC$ jest oparty na tym samym łuku, więc ma miarę $110^\\circ$.\n\n---\n\nW trójkącie $AOC$ boki $OA$ i $OC$ są promieniami, zatem kąty przy boku $AC$ są równe:\n$$|\\sphericalangle ACO|=\\frac{180^\\circ-110^\\circ}2=35^\\circ.$$\n\nPoprawna jest odpowiedź D. Pozostałe trójkąty też są równoramienne: w $AOB$ kąty przy podstawie mają po $38^\\circ$, a w $BOC$ po $17^\\circ$. Kąty środkowe mają więc $104^\\circ$, $146^\\circ$ i $110^\\circ$, razem $360^\\circ$."
+  },
+  {
+   "id": "PP-2022-09-21-B",
+   "blizniak_od": "PP-2022-09-21",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 21 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.4",
+    "VIII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "21",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Dany jest trójkąt $ABC$ o bokach długości $5$, $6$ oraz $7$.\n\n**Oblicz cosinus największego kąta tego trójkąta. Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Zastosowanie twierdzenia cosinusów i wynik: $\\cos\\alpha=\\tfrac15$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis równania $7^2=5^2+6^2-2\\cdot5\\cdot6\\cdot\\cos\\alpha$."
+    }
+   ],
+   "hint": [
+    "Między którymi bokami leży największy kąt trójkąta?",
+    "Bok $7$ leży naprzeciw szukanego kąta, więc to jego kwadrat stoi po lewej stronie wzoru cosinusów."
+   ],
+   "rozwiazanie": "Największy kąt $\\alpha$ leży naprzeciw boku $7$. $7^2=5^2+6^2-2\\cdot5\\cdot6\\cos\\alpha$, $49=61-60\\cos\\alpha$, $\\cos\\alpha=\\tfrac{12}{60}=\\tfrac15$.",
+   "opowiesc": "Znamy wszystkie boki trójkąta, a szukamy cosinusa jego największego kąta. Zastosujemy twierdzenie cosinusów.\n\n---\n\nNajwiększy kąt leży naprzeciw najdłuższego boku, czyli boku o długości $7$. Oznaczmy ten kąt przez $\\alpha$. Leży on między bokami o długościach $5$ i $6$.\n\n---\n\nZ twierdzenia cosinusów\n$$\\begin{aligned}7^2&=5^2+6^2-2\\cdot5\\cdot6\\cdot\\cos\\alpha,\\\\49&=61-60\\cos\\alpha,\\\\60\\cos\\alpha&=12,\\\\\\cos\\alpha&=\\frac15.\\end{aligned}$$\n\n---\n\nCosinus największego kąta tego trójkąta jest równy $\\frac15$.\n\nCosinus jest dodatni, więc nawet największy kąt jest ostry, a cały trójkąt ostrokątny. Znak zależy od porównania $49$ z sumą $25+36$. Gdyby kwadrat najdłuższego boku był większy od tej sumy, kąt byłby rozwarty."
+  },
+  {
+   "id": "PP-2022-09-23-B",
+   "blizniak_od": "PP-2022-09-23",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 23 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII",
+    "V.11"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "23",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Pracownia ceramiczna produkuje ręcznie malowane wazony. Na podstawie analizy rzeczywistych wpływów i wydatków stwierdzono, że:\n\n- przychód $P$ (w złotych) z tygodniowej sprzedaży $x$ wazonów można opisać funkcją $P(x)=184x$\n- koszt $K$ (w złotych) produkcji $x$ wazonów w ciągu jednego tygodnia można określić funkcją $K(x)=x^2+24x+300$.\n\nTygodniowo w pracowni można wyprodukować co najwyżej $120$ wazonów.\n\n**Oblicz, ile tygodniowo wazonów należy sprzedać, aby zysk pracowni w ciągu jednego tygodnia był największy. Oblicz ten największy zysk. Zapisz obliczenia.**\n\nWskazówka: przyjmij, że zysk jest różnicą przychodu i kosztów.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna metoda i oba wyniki: $x=80$ oraz zysk $6100$ zł."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Dziedzina (liczby całkowite od $0$ do $120$), pierwsza współrzędna wierzchołka $80$ i stwierdzenie, że należy ona do dziedziny."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wzór funkcji zysku: $Z(x)=-x^2+160x-300$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis $Z(x)=P(x)-K(x)$."
+    }
+   ],
+   "hint": [
+    "Od przychodu odejmij cały koszt. Uważaj na znaki przy opuszczaniu nawiasu.",
+    "Zysk opisuje funkcja kwadratowa $Z(x)=-x^2+160x-300$. Dla jakiego $x$ ma wartość największą?"
+   ],
+   "rozwiazanie": "$Z(x)=184x-(x^2+24x+300)=-x^2+160x-300$, gdzie $x$ jest liczbą całkowitą od $0$ do $120$. Wierzchołek: $x=\\tfrac{-160}{-2}=80$, należy do dziedziny. $Z(80)=-6400+12\\,800-300=6100$. Należy sprzedać $80$ wazonów, zysk to $6100$ zł.",
+   "opowiesc": "Mamy znaleźć liczbę wazonów, przy której zysk pracowni jest największy. Zapiszemy zysk jako funkcję i znajdziemy jej wartość największą.\n\n---\n\nZysk to różnica przychodu i kosztu:\n$$\\begin{aligned}Z(x)&=184x-\\left(x^2+24x+300\\right)\\\\&=-x^2+160x-300.\\end{aligned}$$\nLiczba wazonów $x$ jest całkowita i należy do przedziału $[0,120]$.\n\n---\n\nFunkcja $Z$ jest kwadratowa, a współczynnik przy $x^2$ jest ujemny. Ramiona paraboli są skierowane w dół, więc największa wartość jest w wierzchołku:\n$$x=\\frac{-160}{2\\cdot(-1)}=80.$$\nLiczba $80$ jest całkowita i mieści się w dozwolonym zakresie.\n\n---\n\nObliczamy zysk:\n$$\\begin{aligned}Z(80)&=-80^2+160\\cdot80-300\\\\&=-6400+12\\,800-300\\\\&=6100.\\end{aligned}$$\n\n---\n\nSpójrzmy jeszcze na końce zakresu. Dla $x=0$ zysk jest równy $-300$, bo pracownia ponosi koszty stałe, a nic nie sprzedaje. Dla $x=120$ zysk to $4500$ zł. Produkcja pełną mocą nie jest więc najkorzystniejsza.\n\n---\n\nNależy sprzedawać $80$ wazonów tygodniowo. Największy zysk jest wtedy równy $6100$ zł.\n\nPrzychód rośnie proporcjonalnie do liczby wazonów, a koszt coraz szybciej, bo występuje w nim $x^2$. Od pewnego miejsca każdy kolejny wazon kosztuje więcej, niż przynosi, dlatego zysk zaczyna maleć."
+  },
+  {
+   "id": "PP-2022-09-24.1-B",
+   "blizniak_od": "PP-2022-09-24.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 24.1 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "24.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nŚrednia miesięczna płaca brutto w firmie $\\mathcal F$ jest równa",
+   "wstep": "Firma $\\mathcal F$ zatrudnia $100$ osób. Rozkład płac brutto pracowników tej firmy przedstawia poniższy diagram. Na osi poziomej podano – wyrażoną w złotych – miesięczną płacę brutto, a na osi pionowej podano liczbę pracowników firmy $\\mathcal F$, którzy otrzymują płacę miesięczną w danej wysokości.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 260\" width=\"330\" height=\"260\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><text x=\"8\" y=\"16\" text-anchor=\"start\" font-size=\"13\">liczba pracowników</text><line x1=\"34\" y1=\"200\" x2=\"322\" y2=\"200\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"204\" text-anchor=\"end\" font-size=\"13\">0</text><line x1=\"34\" y1=\"167.6\" x2=\"322\" y2=\"167.6\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"171.6\" text-anchor=\"end\" font-size=\"13\">10</text><line x1=\"34\" y1=\"135.2\" x2=\"322\" y2=\"135.2\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"139.2\" text-anchor=\"end\" font-size=\"13\">20</text><line x1=\"34\" y1=\"102.8\" x2=\"322\" y2=\"102.8\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"106.8\" text-anchor=\"end\" font-size=\"13\">30</text><line x1=\"34\" y1=\"70.4\" x2=\"322\" y2=\"70.4\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"74.4\" text-anchor=\"end\" font-size=\"13\">40</text><line x1=\"34\" y1=\"38\" x2=\"322\" y2=\"38\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"42\" text-anchor=\"end\" font-size=\"13\">50</text><rect x=\"48.4\" y=\"54.2\" width=\"28.8\" height=\"145.8\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"62.8\" y=\"49.2\" text-anchor=\"middle\" font-size=\"13\">45</text><text x=\"62.8\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">4800</text><rect x=\"106.0\" y=\"119.0\" width=\"28.8\" height=\"81.0\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"120.4\" y=\"114\" text-anchor=\"middle\" font-size=\"13\">25</text><text x=\"120.4\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">5200</text><rect x=\"163.6\" y=\"151.4\" width=\"28.8\" height=\"48.6\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"178\" y=\"146.4\" text-anchor=\"middle\" font-size=\"13\">15</text><text x=\"178\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">5600</text><rect x=\"221.2\" y=\"167.6\" width=\"28.8\" height=\"32.4\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"235.6\" y=\"162.6\" text-anchor=\"middle\" font-size=\"13\">10</text><text x=\"235.6\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">6400</text><rect x=\"278.8\" y=\"183.8\" width=\"28.8\" height=\"16.2\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"293.2\" y=\"178.8\" text-anchor=\"middle\" font-size=\"13\">5</text><text x=\"293.2\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">8000</text><line x1=\"34\" y1=\"38\" x2=\"34\" y2=\"200\" stroke=\"#222\" stroke-width=\"1.2\"/><line x1=\"34\" y1=\"200\" x2=\"322\" y2=\"200\" stroke=\"#222\" stroke-width=\"1.2\"/><text x=\"178\" y=\"242\" text-anchor=\"middle\" font-size=\"13\">płaca miesięczna brutto (w złotych)</text></svg>",
+   "opcje": {
+    "A": "$4\\,560$ zł",
+    "B": "$5\\,200$ zł",
+    "C": "$5\\,340$ zł",
+    "D": "$6\\,000$ zł"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Średnia nie może być mniejsza od najniższej płacy, czyli od $4800$ zł.",
+    "B": "To mediana płac.",
+    "D": "To średnia pięciu różnych kwot; trzeba uwzględnić, ile osób otrzymuje każdą z nich."
+   },
+   "hint": [
+    "Ile złotych firma wypłaca łącznie wszystkim pracownikom?",
+    "Łączna kwota to $45\\cdot4800+25\\cdot5200+15\\cdot5600+10\\cdot6400+5\\cdot8000$."
+   ],
+   "rozwiazanie": "Suma płac: $45\\cdot4800+25\\cdot5200+15\\cdot5600+10\\cdot6400+5\\cdot8000=534\\,000$. Średnia: $534\\,000:100=5340$ (zł).",
+   "opowiesc": "Mamy obliczyć średnią płacę w firmie. Diagram pokazuje, ile osób otrzymuje każdą z pięciu płac, więc najpierw obliczymy sumę wszystkich wypłat.\n\n---\n\nMnożymy każdą płacę przez liczbę osób:\n$$\\begin{aligned}45\\cdot4800&=216\\,000\\\\25\\cdot5200&=130\\,000\\\\15\\cdot5600&=84\\,000\\\\10\\cdot6400&=64\\,000\\\\5\\cdot8000&=40\\,000\\end{aligned}$$\nRazem jest to $534\\,000$ zł.\n\n---\n\nPracowników jest $100$, zatem średnia płaca to\n$$\\frac{534\\,000}{100}=5340.$$\n\nPoprawna jest odpowiedź C: średnia jest równa $5340$ zł. Gdyby dodać pięć różnych kwot i podzielić przez $5$, otrzymalibyśmy $6000$ zł. To za dużo, bo najniższą płacę otrzymuje prawie połowa osób, a najwyższą tylko pięć."
+  },
+  {
+   "id": "PP-2022-09-24.2-B",
+   "blizniak_od": "PP-2022-09-24.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 24.2 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "24.2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nMediana miesięcznej płacy pracowników firmy $\\mathcal F$ jest równa",
+   "wstep": "Firma $\\mathcal F$ zatrudnia $100$ osób. Rozkład płac brutto pracowników tej firmy przedstawia poniższy diagram. Na osi poziomej podano – wyrażoną w złotych – miesięczną płacę brutto, a na osi pionowej podano liczbę pracowników firmy $\\mathcal F$, którzy otrzymują płacę miesięczną w danej wysokości.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 260\" width=\"330\" height=\"260\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><text x=\"8\" y=\"16\" text-anchor=\"start\" font-size=\"13\">liczba pracowników</text><line x1=\"34\" y1=\"200\" x2=\"322\" y2=\"200\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"204\" text-anchor=\"end\" font-size=\"13\">0</text><line x1=\"34\" y1=\"167.6\" x2=\"322\" y2=\"167.6\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"171.6\" text-anchor=\"end\" font-size=\"13\">10</text><line x1=\"34\" y1=\"135.2\" x2=\"322\" y2=\"135.2\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"139.2\" text-anchor=\"end\" font-size=\"13\">20</text><line x1=\"34\" y1=\"102.8\" x2=\"322\" y2=\"102.8\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"106.8\" text-anchor=\"end\" font-size=\"13\">30</text><line x1=\"34\" y1=\"70.4\" x2=\"322\" y2=\"70.4\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"74.4\" text-anchor=\"end\" font-size=\"13\">40</text><line x1=\"34\" y1=\"38\" x2=\"322\" y2=\"38\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"42\" text-anchor=\"end\" font-size=\"13\">50</text><rect x=\"48.4\" y=\"54.2\" width=\"28.8\" height=\"145.8\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"62.8\" y=\"49.2\" text-anchor=\"middle\" font-size=\"13\">45</text><text x=\"62.8\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">4800</text><rect x=\"106.0\" y=\"119.0\" width=\"28.8\" height=\"81.0\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"120.4\" y=\"114\" text-anchor=\"middle\" font-size=\"13\">25</text><text x=\"120.4\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">5200</text><rect x=\"163.6\" y=\"151.4\" width=\"28.8\" height=\"48.6\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"178\" y=\"146.4\" text-anchor=\"middle\" font-size=\"13\">15</text><text x=\"178\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">5600</text><rect x=\"221.2\" y=\"167.6\" width=\"28.8\" height=\"32.4\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"235.6\" y=\"162.6\" text-anchor=\"middle\" font-size=\"13\">10</text><text x=\"235.6\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">6400</text><rect x=\"278.8\" y=\"183.8\" width=\"28.8\" height=\"16.2\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"293.2\" y=\"178.8\" text-anchor=\"middle\" font-size=\"13\">5</text><text x=\"293.2\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">8000</text><line x1=\"34\" y1=\"38\" x2=\"34\" y2=\"200\" stroke=\"#222\" stroke-width=\"1.2\"/><line x1=\"34\" y1=\"200\" x2=\"322\" y2=\"200\" stroke=\"#222\" stroke-width=\"1.2\"/><text x=\"178\" y=\"242\" text-anchor=\"middle\" font-size=\"13\">płaca miesięczna brutto (w złotych)</text></svg>",
+   "opcje": {
+    "A": "$5\\,200$ zł",
+    "B": "$4\\,800$ zł",
+    "C": "$5\\,600$ zł",
+    "D": "$6\\,000$ zł"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "To płaca najczęstsza, czyli dominanta. Otrzymuje ją $45$ osób, a środkowe miejsca to $50$. i $51$.",
+    "C": "To środkowa z pięciu różnych kwot; medianę wyznaczamy dla wszystkich $100$ pracowników.",
+    "D": "To średnia pięciu różnych kwot, a nie wartość środkowa."
+   },
+   "hint": [
+    "Ustaw w myślach płace od najniższej do najwyższej. Które miejsca są w środku?",
+    "Liczą się miejsca $50$. i $51$. Dodawaj wysokości słupków od lewej strony."
+   ],
+   "rozwiazanie": "Po uporządkowaniu płac miejsca od $46$. do $70$. zajmują osoby z płacą $5200$ zł. Są wśród nich miejsca $50$. i $51$., więc mediana jest równa $5200$ zł.",
+   "opowiesc": "Mediana to wartość środkowa po ustawieniu wszystkich płac od najniższej do najwyższej. Pracowników jest $100$, więc w środku są miejsca $50$. i $51$.\n\n---\n\nPierwsze $45$ miejsc zajmują osoby z płacą $4800$ zł. Następnych $25$ osób otrzymuje $5200$ zł, a więc zajmują one miejsca od $46$. do $70$.\n\n---\n\nMiejsca $50$. i $51$. należą do tej drugiej grupy. Obie środkowe płace są równe $5200$ zł, więc ich średnia, czyli mediana, też jest równa $5200$ zł.\n\nPoprawna jest odpowiedź A. Mediana jest tu niższa od średniej, równej $5340$ zł. Kilka wysokich płac podnosi średnią, a na medianę nie wpływa."
+  },
+  {
+   "id": "PP-2022-09-24.3-B",
+   "blizniak_od": "PP-2022-09-24.3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 24.3 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "I.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "24.3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba pracowników firmy $\\mathcal F$, których miesięczna płaca brutto nie przewyższa $5\\,600$ zł, stanowi",
+   "wstep": "Firma $\\mathcal F$ zatrudnia $100$ osób. Rozkład płac brutto pracowników tej firmy przedstawia poniższy diagram. Na osi poziomej podano – wyrażoną w złotych – miesięczną płacę brutto, a na osi pionowej podano liczbę pracowników firmy $\\mathcal F$, którzy otrzymują płacę miesięczną w danej wysokości.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 260\" width=\"330\" height=\"260\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><text x=\"8\" y=\"16\" text-anchor=\"start\" font-size=\"13\">liczba pracowników</text><line x1=\"34\" y1=\"200\" x2=\"322\" y2=\"200\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"204\" text-anchor=\"end\" font-size=\"13\">0</text><line x1=\"34\" y1=\"167.6\" x2=\"322\" y2=\"167.6\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"171.6\" text-anchor=\"end\" font-size=\"13\">10</text><line x1=\"34\" y1=\"135.2\" x2=\"322\" y2=\"135.2\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"139.2\" text-anchor=\"end\" font-size=\"13\">20</text><line x1=\"34\" y1=\"102.8\" x2=\"322\" y2=\"102.8\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"106.8\" text-anchor=\"end\" font-size=\"13\">30</text><line x1=\"34\" y1=\"70.4\" x2=\"322\" y2=\"70.4\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"74.4\" text-anchor=\"end\" font-size=\"13\">40</text><line x1=\"34\" y1=\"38\" x2=\"322\" y2=\"38\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"28\" y=\"42\" text-anchor=\"end\" font-size=\"13\">50</text><rect x=\"48.4\" y=\"54.2\" width=\"28.8\" height=\"145.8\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"62.8\" y=\"49.2\" text-anchor=\"middle\" font-size=\"13\">45</text><text x=\"62.8\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">4800</text><rect x=\"106.0\" y=\"119.0\" width=\"28.8\" height=\"81.0\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"120.4\" y=\"114\" text-anchor=\"middle\" font-size=\"13\">25</text><text x=\"120.4\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">5200</text><rect x=\"163.6\" y=\"151.4\" width=\"28.8\" height=\"48.6\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"178\" y=\"146.4\" text-anchor=\"middle\" font-size=\"13\">15</text><text x=\"178\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">5600</text><rect x=\"221.2\" y=\"167.6\" width=\"28.8\" height=\"32.4\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"235.6\" y=\"162.6\" text-anchor=\"middle\" font-size=\"13\">10</text><text x=\"235.6\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">6400</text><rect x=\"278.8\" y=\"183.8\" width=\"28.8\" height=\"16.2\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"293.2\" y=\"178.8\" text-anchor=\"middle\" font-size=\"13\">5</text><text x=\"293.2\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">8000</text><line x1=\"34\" y1=\"38\" x2=\"34\" y2=\"200\" stroke=\"#222\" stroke-width=\"1.2\"/><line x1=\"34\" y1=\"200\" x2=\"322\" y2=\"200\" stroke=\"#222\" stroke-width=\"1.2\"/><text x=\"178\" y=\"242\" text-anchor=\"middle\" font-size=\"13\">płaca miesięczna brutto (w złotych)</text></svg>",
+   "szerokie": 1,
+   "opcje": {
+    "A": "$15\\%$ liczby wszystkich pracowników tej firmy.",
+    "B": "$30\\%$ liczby wszystkich pracowników tej firmy.",
+    "C": "$70\\%$ liczby wszystkich pracowników tej firmy.",
+    "D": "$85\\%$ liczby wszystkich pracowników tej firmy."
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "To odsetek osób, które zarabiają dokładnie $5600$ zł.",
+    "B": "To odsetek osób, które zarabiają co najmniej $5600$ zł.",
+    "C": "Pominięte osoby z płacą równą $5600$ zł; „nie przewyższa” oznacza „jest mniejsza lub równa”."
+   },
+   "hint": [
+    "Które z pięciu płac są mniejsze od $5600$ zł lub równe $5600$ zł?",
+    "Dodaj liczby osób z trzech pierwszych słupków."
+   ],
+   "rozwiazanie": "$45+25+15=85$, $\\tfrac{85}{100}\\cdot100\\%=85\\%$.",
+   "opowiesc": "Pytamy, jaki procent pracowników zarabia nie więcej niż $5600$ zł. Najpierw ustalimy, które słupki spełniają ten warunek.\n\n---\n\n„Nie przewyższa $5600$ zł” oznacza „jest mniejsza od $5600$ zł lub równa $5600$ zł”. Bierzemy więc trzy pierwsze słupki:\n$$45+25+15=85.$$\n\n---\n\nWszystkich pracowników jest $100$, zatem szukany odsetek to\n$$\\frac{85}{100}=85\\%.$$\n\nPoprawna jest odpowiedź D. Pominięcie osób z płacą równą $5600$ zł dałoby $70\\%$. O wyniku rozstrzyga jedno słowo w treści, więc warto je podkreślić przed rozpoczęciem rachunków."
+  },
+  {
+   "id": "PP-2022-09-25-B",
+   "blizniak_od": "PP-2022-09-25",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 25 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.5",
+    "VIII.10"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "25",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Każda z krawędzi podstawy trójkątnej ostrosłupa ma długość $6\\sqrt3$, a każda jego krawędź boczna ma długość $10$.\n\n**Oblicz wysokość tego ostrosłupa. Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wynik: $H=8$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie promienia i poprawne zastosowanie twierdzenia Pitagorasa: $6^2+H^2=10^2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie promienia okręgu opisanego na podstawie: $R=6$."
+    }
+   ],
+   "hint": [
+    "Wierzchołek ostrosłupa jest równo odległy od wierzchołków podstawy. Gdzie leży spodek wysokości?",
+    "Oblicz promień okręgu opisanego na trójkącie równobocznym o boku $6\\sqrt3$. To jedna z przyprostokątnych potrzebnego trójkąta."
+   ],
+   "rozwiazanie": "Krawędzie boczne są równe, więc spodek wysokości jest środkiem okręgu opisanego na podstawie: $R=\\tfrac{6\\sqrt3\\cdot\\sqrt3}3=6$. Z twierdzenia Pitagorasa $6^2+H^2=10^2$, $H^2=64$, $H=8$.",
+   "opowiesc": "Ostrosłup ma w podstawie trójkąt równoboczny i równe krawędzie boczne. Mamy obliczyć jego wysokość, więc ustalimy, gdzie leży jej spodek.\n\n---\n\nWierzchołek ostrosłupa jest równo odległy od wszystkich wierzchołków podstawy. Spodek wysokości też jest więc od nich równo odległy, czyli jest środkiem okręgu opisanego na podstawie.\n\n---\n\nPromień okręgu opisanego na trójkącie równobocznym o boku $a$ jest równy $\\frac{a\\sqrt3}3$. Dla $a=6\\sqrt3$ mamy\n$$R=\\frac{6\\sqrt3\\cdot\\sqrt3}3=6.$$\n\n---\n\nWysokość $H$, promień $R$ i krawędź boczna tworzą trójkąt prostokątny, w którym krawędź boczna jest przeciwprostokątną. Z twierdzenia Pitagorasa\n$$\\begin{aligned}6^2+H^2&=10^2,\\\\H^2&=64,\\\\H&=8.\\end{aligned}$$\n\n---\n\nWysokość ostrosłupa jest równa $8$.\n\nW trójkącie równobocznym środek okręgu opisanego jest też punktem przecięcia wysokości i środkowych. Promień $R$ to $\\frac23$ wysokości podstawy: wysokość ma długość $9$, a $\\frac23\\cdot9=6$."
+  },
+  {
+   "id": "PP-2022-09-26-B",
+   "blizniak_od": "PP-2022-09-26",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 26 (matura PP, wrzesień 2022)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-09",
+   "nr": "26",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wykaż, że dla każdej liczby naturalnej $n$ liczba $12n^2+18n+11$ przy dzieleniu przez $6$ daje resztę $5$.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Postać $6(2n^2+3n+1)+5$ i stwierdzenie, że $2n^2+3n+1$ jest liczbą całkowitą."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Przekształcenie wyrażenia do postaci $6(2n^2+3n+1)+5$."
+    }
+   ],
+   "uwagi": [
+    "Sprawdzenie tezy tylko dla wybranych $n$ daje $0$ pkt."
+   ],
+   "hint": [
+    "Jak zapisać ogólnie liczbę, która przy dzieleniu przez $6$ daje resztę $5$?",
+    "Rozdziel $11$ na dwa składniki tak, aby jeden dzielił się przez $6$."
+   ],
+   "rozwiazanie": "$12n^2+18n+11=12n^2+18n+6+5=6(2n^2+3n+1)+5$. Liczba $2n^2+3n+1$ jest całkowita, więc $6(2n^2+3n+1)$ dzieli się przez $6$, a reszta z dzielenia całej liczby jest równa $5$.",
+   "opowiesc": "Mamy wykazać, że liczba $12n^2+18n+11$ przy dzieleniu przez $6$ daje resztę $5$. Wystarczy zapisać ją w postaci $6k+5$, gdzie $k$ jest liczbą całkowitą.\n\n---\n\nPierwsze dwa składniki dzielą się przez $6$. Liczba $11$ się nie dzieli, ale możemy zapisać ją jako $6+5$:\n$$\\begin{aligned}&12n^2+18n+11\\\\&=12n^2+18n+6+5\\\\&=6\\left(2n^2+3n+1\\right)+5.\\end{aligned}$$\n\n---\n\nLiczba $n$ jest naturalna, więc $k=2n^2+3n+1$ jest liczbą całkowitą. Zatem $12n^2+18n+11=6k+5$, a reszta $5$ jest mniejsza od dzielnika $6$. To kończy dowód.\n\nZapis $6\\left(2n^2+3n\\right)+11$ też jest prawdziwy, ale nie wskazuje jeszcze reszty. Reszta z dzielenia przez $6$ musi być mniejsza od $6$, dlatego z liczby $11$ wydzielamy jeszcze jedną szóstkę."
   }
  ]
 }
