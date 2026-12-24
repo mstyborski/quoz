@@ -358,6 +358,30 @@
     inp.addEventListener('input', draw); draw();
   };
 
+  // PP-2024-06-32: przychód (70 − x)(20 + x) jako pole prostokąta o stałej sumie boków
+  F['przychod-70'] = el => {
+    const S = 1.9, X0 = 74, Y0 = 176;
+    const G = slady({ x0: 0, x1: 60, y0: 600, y1: 2200, xt: [0, 10, 20, 30, 40, 50, 60], yt: [800, 1400, 2000], xl: 'x', yl: 'P' });
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 206" role="img" aria-label="Prostokąt, którego boki to cena zestawu i liczba klientów, a pole to dzienny przychód">
+      <rect class="r-t"/><g class="r-lb"><text class="r-la" text-anchor="middle"></text><text class="r-lbb" text-anchor="end"></text></g></svg>
+      <label class="rsl"><span>Przesuń suwak: obniżka <i>x</i> = <b class="r-xv"></b> zł</span>
+      <input type="range" min="0" max="60" step="1" value="5" aria-label="obniżka ceny w złotych"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const x = +inp.value, c = 70 - x, n = 20 + x, w = n * S, h = c * S, r = q('.r-t');
+      r.setAttribute('x', X0); r.setAttribute('y', Y0 - h); r.setAttribute('width', w); r.setAttribute('height', h);
+      const a = q('.r-la'), b = q('.r-lbb');
+      a.setAttribute('x', X0 + w / 2); a.setAttribute('y', Y0 + 20); a.textContent = `klienci: ${n}`;
+      b.setAttribute('x', X0 - 8); b.setAttribute('y', Y0 - h / 2 + 5); b.textContent = `${c} zł`;
+      q('.r-xv').textContent = x;
+      q('.rout').innerHTML = `Przychód: ${c} · ${n} = <b>${c * n}</b> zł`;
+      G.add(x, c * n);
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   // PR-2024-06-12: y = (3 − m)x² + (m + 1)x − (m + 1)²; warunek x₁² + x₂² − x₁x₂ = 7
   F['parabola-3m'] = el => {
     const U = uklad(el, { x0: -7, x1: 7, y0: -20, y1: 10, k: 1, kx: 2, gy: 5, ky: 5, H: 300, m0: -7, m1: 3.5, st: 0.1, mv: -3, aria: 'Parabola y = (3 − m)x² + (m + 1)x − (m + 1)² zależna od m' });
