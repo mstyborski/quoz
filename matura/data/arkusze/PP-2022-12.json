@@ -40,8 +40,8 @@
     "$5\\cdot5^{\\frac12}=5^{\\frac32}$, a $\\tfrac32\\cdot\\tfrac13=\\tfrac12$."
    ],
    "rozwiazanie": "$\\left(5\\cdot5^{\\frac12}\\right)^{\\frac13}=\\left(5^{\\frac32}\\right)^{\\frac13}=5^{\\frac12}=\\sqrt5$.",
-   "latwosc_est": 0.71,
-   "opowiesc": "Mamy uprościć liczbę $\\left(5\\cdot5^{\\frac12}\\right)^{\\frac13}$. Wszystkie potęgi mają podstawę $5$, więc wystarczy uporządkować wykładniki, zaczynając od nawiasu.\n\n---\n\nLiczba $5$ to $5^1$. Przy mnożeniu potęg o tej samej podstawie wykładniki dodajemy:\n$$5\\cdot5^{\\frac12}=5^{1+\\frac12}=5^{\\frac32}.$$\n\n---\n\nPrzy potęgowaniu potęgi wykładniki mnożymy:\n$$\\left(5^{\\frac32}\\right)^{\\frac13}=5^{\\frac32\\cdot\\frac13}=5^{\\frac12}=\\sqrt5.$$\n\nPoprawna jest odpowiedź C. Pierwiastek sześcienny z odpowiedzi D powstałby wtedy, gdyby w nawiasie stała sama piątka."
+   "opowiesc": "Mamy uprościć liczbę $\\left(5\\cdot5^{\\frac12}\\right)^{\\frac13}$. Wszystkie potęgi mają podstawę $5$, więc wystarczy uporządkować wykładniki, zaczynając od nawiasu.\n\n---\n\nLiczba $5$ to $5^1$. Przy mnożeniu potęg o tej samej podstawie wykładniki dodajemy:\n$$5\\cdot5^{\\frac12}=5^{1+\\frac12}=5^{\\frac32}.$$\n\n---\n\nPrzy potęgowaniu potęgi wykładniki mnożymy:\n$$\\left(5^{\\frac32}\\right)^{\\frac13}=5^{\\frac32\\cdot\\frac13}=5^{\\frac12}=\\sqrt5.$$\n\nPoprawna jest odpowiedź C. Pierwiastek sześcienny z odpowiedzi D powstałby wtedy, gdyby w nawiasie stała sama piątka.",
+   "latwosc_est": 0.71
   },
   {
    "id": "PP-2022-12-2",
@@ -77,8 +77,8 @@
     "Po roku: $40\\,000\\cdot1{,}07$. Po drugim roku ta nowa kwota znów rośnie o $7\\%$."
    ],
    "rozwiazanie": "Po każdym roku kwota rośnie $1{,}07$ raza, więc po dwóch latach wartość obligacji to $40\\,000\\cdot1{,}07\\cdot1{,}07=40\\,000\\cdot(1{,}07)^2$ zł, czyli $45\\,796$ zł.",
-   "latwosc_est": 0.78,
-   "opowiesc": "Mamy zapisać wartość obligacji po dwóch latach. Kupiono je za $40\\,000$ zł, oprocentowanie wynosi $7\\%$ w skali roku, a odsetki co rok powiększają kwotę. Prześledzimy, co dzieje się z nią rok po roku.\n\n---\n\nWzrost o $7\\%$ oznacza, że do całej kwoty dochodzi $0{,}07$ jej wartości. Kwota zostaje więc pomnożona przez $1+0{,}07=1{,}07$. Po pierwszym roku obligacje są warte\n$$40\\,000\\cdot1{,}07=42\\,800\\ \\text{zł}.$$\n\n---\n\nW drugim roku odsetki liczymy od tej nowej kwoty, więc mnożymy przez $1{,}07$ jeszcze raz:\n$$\\begin{aligned}&40\\,000\\cdot1{,}07\\cdot1{,}07\\\\&=40\\,000\\cdot(1{,}07)^2.\\end{aligned}$$\n\nPoprawna jest odpowiedź A. Po dwóch latach obligacje są warte $45\\,796$ zł. W odpowiedzi C pominięto odsetki od odsetek: $40\\,000\\cdot1{,}14$ to $45\\,600$ zł, czyli o $196$ zł mniej."
+   "opowiesc": "Mamy zapisać wartość obligacji po dwóch latach. Kupiono je za $40\\,000$ zł, oprocentowanie wynosi $7\\%$ w skali roku, a odsetki co rok powiększają kwotę. Prześledzimy, co dzieje się z nią rok po roku.\n\n---\n\nWzrost o $7\\%$ oznacza, że do całej kwoty dochodzi $0{,}07$ jej wartości. Kwota zostaje więc pomnożona przez $1+0{,}07=1{,}07$. Po pierwszym roku obligacje są warte\n$$40\\,000\\cdot1{,}07=42\\,800\\ \\text{zł}.$$\n\n---\n\nW drugim roku odsetki liczymy od tej nowej kwoty, więc mnożymy przez $1{,}07$ jeszcze raz:\n$$\\begin{aligned}&40\\,000\\cdot1{,}07\\cdot1{,}07\\\\&=40\\,000\\cdot(1{,}07)^2.\\end{aligned}$$\n\nPoprawna jest odpowiedź A. Po dwóch latach obligacje są warte $45\\,796$ zł. W odpowiedzi C pominięto odsetki od odsetek: $40\\,000\\cdot1{,}14$ to $45\\,600$ zł, czyli o $196$ zł mniej.",
+   "latwosc_est": 0.78
   },
   {
    "id": "PP-2022-12-3",
@@ -114,8 +114,8 @@
     "Cena powiększona o $50\\%$ to $1{,}5x$, a cena powiększona o $20\\%$ to $1{,}2y$."
    ],
    "rozwiazanie": "Zakupy: $50x+40y=8000$. Ceny detaliczne: $1{,}5x$ i $1{,}2y$; są równe, więc $1{,}5x=1{,}2y$. To układ C, a jego rozwiązanie to $x=80$, $y=100$.",
-   "latwosc_est": 0.58,
-   "opowiesc": "Mamy wybrać układ równań opisujący zakupy w hurtowni. Para spodni kosztuje $x$ zł, a marynarka $y$ zł. W treści są dwie informacje: łączny koszt zakupów i równość cen detalicznych. Każda z nich da jedno równanie.\n\n---\n\nZa $50$ par spodni zapłacono $50x$ zł, a za $40$ marynarek $40y$ zł. Razem było to $8000$ zł:\n$$50x+40y=8000.$$\n\n---\n\nCena detaliczna to cena z hurtowni powiększona o marżę. Dla spodni marża wynosi $50\\%$, więc cena detaliczna to $1{,}5x$. Dla marynarki marża wynosi $20\\%$, więc cena detaliczna to $1{,}2y$. Te ceny są jednakowe:\n$$1{,}5x=1{,}2y.$$\n\nPoprawna jest odpowiedź C. Równanie $0{,}5x=0{,}2y$ oznaczałoby równość samych marż, a o tej treść zadania nie mówi. Rozwiązaniem układu są liczby $x=80$ i $y=100$: spodnie i marynarka kosztują w sklepie po $120$ zł."
+   "opowiesc": "Mamy wybrać układ równań opisujący zakupy w hurtowni. Para spodni kosztuje $x$ zł, a marynarka $y$ zł. W treści są dwie informacje: łączny koszt zakupów i równość cen detalicznych. Każda z nich da jedno równanie.\n\n---\n\nZa $50$ par spodni zapłacono $50x$ zł, a za $40$ marynarek $40y$ zł. Razem było to $8000$ zł:\n$$50x+40y=8000.$$\n\n---\n\nCena detaliczna to cena z hurtowni powiększona o marżę. Dla spodni marża wynosi $50\\%$, więc cena detaliczna to $1{,}5x$. Dla marynarki marża wynosi $20\\%$, więc cena detaliczna to $1{,}2y$. Te ceny są jednakowe:\n$$1{,}5x=1{,}2y.$$\n\nPoprawna jest odpowiedź C. Równanie $0{,}5x=0{,}2y$ oznaczałoby równość samych marż, a o tej treść zadania nie mówi. Rozwiązaniem układu są liczby $x=80$ i $y=100$: spodnie i marynarka kosztują w sklepie po $120$ zł.",
+   "latwosc_est": 0.58
   },
   {
    "id": "PP-2022-12-4",
@@ -150,8 +150,8 @@
     "W liczniku otrzymasz $(x+y)+(x-y)$."
    ],
    "rozwiazanie": "$\\dfrac1{x-y}+\\dfrac1{x+y}=\\dfrac{(x+y)+(x-y)}{(x-y)(x+y)}=\\dfrac{2x}{x^2-y^2}$.",
-   "latwosc_est": 0.73,
-   "opowiesc": "Mamy dodać ułamki $\\dfrac1{x-y}$ i $\\dfrac1{x+y}$. Mianowniki są różne, więc postępujemy tak jak ze zwykłymi ułamkami: szukamy wspólnego mianownika.\n\n---\n\nWspólnym mianownikiem jest iloczyn $(x-y)(x+y)$. Pierwszy ułamek rozszerzamy przez $x+y$, a drugi przez $x-y$:\n$$\\frac{x+y}{(x-y)(x+y)}+\\frac{x-y}{(x-y)(x+y)}.$$\n\n---\n\nDodajemy liczniki. Składniki $y$ i $-y$ się redukują:\n$$(x+y)+(x-y)=2x.$$\nW mianowniku rozpoznajemy różnicę kwadratów, więc cała suma jest równa\n$$\\frac{2x}{x^2-y^2}.$$\n\nPoprawna jest odpowiedź C. Możemy ją sprawdzić na liczbach: dla $x=2$ i $y=1$ mamy $\\frac11+\\frac13=\\frac43$, a wzór daje $\\frac{4}{4-1}=\\frac43$."
+   "opowiesc": "Mamy dodać ułamki $\\dfrac1{x-y}$ i $\\dfrac1{x+y}$. Mianowniki są różne, więc postępujemy tak jak ze zwykłymi ułamkami: szukamy wspólnego mianownika.\n\n---\n\nWspólnym mianownikiem jest iloczyn $(x-y)(x+y)$. Pierwszy ułamek rozszerzamy przez $x+y$, a drugi przez $x-y$:\n$$\\frac{x+y}{(x-y)(x+y)}+\\frac{x-y}{(x-y)(x+y)}.$$\n\n---\n\nDodajemy liczniki. Składniki $y$ i $-y$ się redukują:\n$$(x+y)+(x-y)=2x.$$\nW mianowniku rozpoznajemy różnicę kwadratów, więc cała suma jest równa\n$$\\frac{2x}{x^2-y^2}.$$\n\nPoprawna jest odpowiedź C. Możemy ją sprawdzić na liczbach: dla $x=2$ i $y=1$ mamy $\\frac11+\\frac13=\\frac43$, a wzór daje $\\frac{4}{4-1}=\\frac43$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2022-12-5",
@@ -186,8 +186,8 @@
     "Na drugim miejscu nie może stać cyfra już użyta, ale może stać $0$."
    ],
    "rozwiazanie": "Pierwsza cyfra: $9$ możliwości (bez $0$). Druga: $9$ (z $0$, bez użytej cyfry). Trzecia: $8$. Czwarta: $7$. Razem $9\\cdot9\\cdot8\\cdot7=4536$.",
-   "latwosc_est": 0.72,
-   "opowiesc": "Mamy policzyć, ile jest liczb czterocyfrowych o wszystkich cyfrach różnych. Będziemy wybierać cyfry po kolei, od lewej do prawej, i liczyć możliwości na każdym miejscu.\n\n---\n\nNa pierwszym miejscu nie może stać $0$, bo liczba nie byłaby czterocyfrowa. Zostaje $9$ możliwości: od $1$ do $9$.\n\n---\n\nNa drugim miejscu może stać już $0$, ale nie może powtórzyć się pierwsza cyfra. Z dziesięciu cyfr odpada jedna, więc znów mamy $9$ możliwości. Na trzecim miejscu odpadają dwie użyte cyfry i zostaje $8$ możliwości, a na czwartym odpadają trzy i zostaje $7$.\n\n---\n\nZgodnie z regułą mnożenia takich liczb jest\n$$9\\cdot9\\cdot8\\cdot7=4536.$$\n\nPoprawna jest odpowiedź B. Dwie dziewiątki w tym iloczynie mają różne pochodzenie: pierwsza bierze się z wykluczenia zera, a druga z wykluczenia cyfry już użytej."
+   "opowiesc": "Mamy policzyć, ile jest liczb czterocyfrowych o wszystkich cyfrach różnych. Będziemy wybierać cyfry po kolei, od lewej do prawej, i liczyć możliwości na każdym miejscu.\n\n---\n\nNa pierwszym miejscu nie może stać $0$, bo liczba nie byłaby czterocyfrowa. Zostaje $9$ możliwości: od $1$ do $9$.\n\n---\n\nNa drugim miejscu może stać już $0$, ale nie może powtórzyć się pierwsza cyfra. Z dziesięciu cyfr odpada jedna, więc znów mamy $9$ możliwości. Na trzecim miejscu odpadają dwie użyte cyfry i zostaje $8$ możliwości, a na czwartym odpadają trzy i zostaje $7$.\n\n---\n\nZgodnie z regułą mnożenia takich liczb jest\n$$9\\cdot9\\cdot8\\cdot7=4536.$$\n\nPoprawna jest odpowiedź B. Dwie dziewiątki w tym iloczynie mają różne pochodzenie: pierwsza bierze się z wykluczenia zera, a druga z wykluczenia cyfry już użytej.",
+   "latwosc_est": 0.72
   },
   {
    "id": "PP-2022-12-6",
@@ -223,8 +223,8 @@
     "$\\sqrt{10}=10^{\\frac12}$; pamiętaj o minusie we wzorze funkcji."
    ],
    "rozwiazanie": "$f(\\sqrt{10})=-\\log\\sqrt{10}=-\\log10^{\\frac12}=-\\tfrac12$.",
-   "latwosc_est": 0.73,
-   "opowiesc": "Mamy obliczyć wartość funkcji $f(x)=-\\log x$ dla $x=\\sqrt{10}$. Logarytm zapisany bez podstawy to logarytm dziesiętny, więc warto przedstawić argument jako potęgę liczby $10$.\n\n---\n\nPierwiastek kwadratowy to potęga o wykładniku $\\frac12$, zatem $\\sqrt{10}=10^{\\frac12}$. Logarytm dziesiętny podaje wykładnik potęgi, do której trzeba podnieść $10$, czyli\n$$\\log\\sqrt{10}=\\log10^{\\frac12}=\\frac12.$$\n\n---\n\nWe wzorze funkcji przed logarytmem stoi minus:\n$$f\\left(\\sqrt{10}\\right)=-\\log\\sqrt{10}=-\\frac12.$$\n\nPoprawna jest odpowiedź B. Znak wyniku można było przewidzieć: liczba $\\sqrt{10}$ jest większa od $1$, więc jej logarytm jest dodatni, a wartość funkcji $f$ ujemna."
+   "opowiesc": "Mamy obliczyć wartość funkcji $f(x)=-\\log x$ dla $x=\\sqrt{10}$. Logarytm zapisany bez podstawy to logarytm dziesiętny, więc warto przedstawić argument jako potęgę liczby $10$.\n\n---\n\nPierwiastek kwadratowy to potęga o wykładniku $\\frac12$, zatem $\\sqrt{10}=10^{\\frac12}$. Logarytm dziesiętny podaje wykładnik potęgi, do której trzeba podnieść $10$, czyli\n$$\\log\\sqrt{10}=\\log10^{\\frac12}=\\frac12.$$\n\n---\n\nWe wzorze funkcji przed logarytmem stoi minus:\n$$f\\left(\\sqrt{10}\\right)=-\\log\\sqrt{10}=-\\frac12.$$\n\nPoprawna jest odpowiedź B. Znak wyniku można było przewidzieć: liczba $\\sqrt{10}$ jest większa od $1$, więc jej logarytm jest dodatni, a wartość funkcji $f$ ujemna.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2022-12-7.1",
@@ -272,8 +272,8 @@
     "Najniższym punktem paraboli jest wierzchołek $(5,-3)$."
    ],
    "rozwiazanie": "Wierzchołek $(5,-3)$ jest najniższym punktem paraboli, a ramiona są skierowane w górę. Zbiorem wartości jest $[-3,+\\infty)$.",
-   "latwosc_est": 0.73,
-   "opowiesc": "Mamy zapisać zbiór wartości funkcji kwadratowej, której wykres widzimy na rysunku. Zbiór wartości tworzą wszystkie drugie współrzędne punktów wykresu, dlatego patrzymy na niego w kierunku osi $Oy$.\n\n---\n\nRamiona paraboli są skierowane w górę, więc jej najniższym punktem jest wierzchołek $(5,-3)$. Najmniejszą wartością funkcji jest zatem $-3$, przyjmowana dla $x=5$.\n\n---\n\nRamiona wznoszą się bez ograniczeń, więc funkcja przyjmuje każdą wartość większą od $-3$. Zbiorem wartości jest przedział\n$$[-3,+\\infty).$$\n\nPrzedział jest domknięty przy liczbie $-3$, ponieważ funkcja tę wartość przyjmuje. Przy symbolu $+\\infty$ zawsze stawiamy nawias okrągły."
+   "opowiesc": "Mamy zapisać zbiór wartości funkcji kwadratowej, której wykres widzimy na rysunku. Zbiór wartości tworzą wszystkie drugie współrzędne punktów wykresu, dlatego patrzymy na niego w kierunku osi $Oy$.\n\n---\n\nRamiona paraboli są skierowane w górę, więc jej najniższym punktem jest wierzchołek $(5,-3)$. Najmniejszą wartością funkcji jest zatem $-3$, przyjmowana dla $x=5$.\n\n---\n\nRamiona wznoszą się bez ograniczeń, więc funkcja przyjmuje każdą wartość większą od $-3$. Zbiorem wartości jest przedział\n$$[-3,+\\infty).$$\n\nPrzedział jest domknięty przy liczbie $-3$, ponieważ funkcja tę wartość przyjmuje. Przy symbolu $+\\infty$ zawsze stawiamy nawias okrągły.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2022-12-7.2",
@@ -309,8 +309,8 @@
     "Podstaw punkt $(4,0)$ do wzoru $f(x)=a(x-5)^2-3$."
    ],
    "rozwiazanie": "Wierzchołek $(5,-3)$: $f(x)=a(x-5)^2-3$. Punkt $(4,0)$ należy do wykresu: $a(4-5)^2-3=0$, więc $a=3$. Zatem $f(x)=3(x-5)^2-3$.",
-   "latwosc_est": 0.57,
-   "opowiesc": "Mamy wyznaczyć wzór funkcji w postaci kanonicznej $f(x)=a(x-p)^2+q$, gdzie $(p,q)$ to wierzchołek paraboli. Wierzchołek znamy, więc brakuje tylko współczynnika $a$. Znajdziemy go dzięki drugiemu znanemu punktowi.\n\n---\n\nWierzchołek ma współrzędne $(5,-3)$, stąd $p=5$ i $q=-3$:\n$$f(x)=a(x-5)^2-3.$$\n\n---\n\nPunkt $(4,0)$ należy do wykresu, więc $f(4)=0$. Podstawiamy:\n$$\\begin{aligned}a(4-5)^2-3&=0\\\\a\\cdot1&=3\\\\a&=3.\\end{aligned}$$\n\n---\n\nSzukany wzór to\n$$f(x)=3(x-5)^2-3.$$\n\nSprawdzimy go na drugim miejscu zerowym. Parabola jest symetryczna względem prostej $x=5$, więc przecina oś $Ox$ także w punkcie $(6,0)$. Rzeczywiście, $f(6)=3\\cdot1-3=0$. Dodatni współczynnik $a$ zgadza się z ramionami skierowanymi w górę."
+   "opowiesc": "Mamy wyznaczyć wzór funkcji w postaci kanonicznej $f(x)=a(x-p)^2+q$, gdzie $(p,q)$ to wierzchołek paraboli. Wierzchołek znamy, więc brakuje tylko współczynnika $a$. Znajdziemy go dzięki drugiemu znanemu punktowi.\n\n---\n\nWierzchołek ma współrzędne $(5,-3)$, stąd $p=5$ i $q=-3$:\n$$f(x)=a(x-5)^2-3.$$\n\n---\n\nPunkt $(4,0)$ należy do wykresu, więc $f(4)=0$. Podstawiamy:\n$$\\begin{aligned}a(4-5)^2-3&=0\\\\a\\cdot1&=3\\\\a&=3.\\end{aligned}$$\n\n---\n\nSzukany wzór to\n$$f(x)=3(x-5)^2-3.$$\n\nSprawdzimy go na drugim miejscu zerowym. Parabola jest symetryczna względem prostej $x=5$, więc przecina oś $Ox$ także w punkcie $(6,0)$. Rzeczywiście, $f(6)=3\\cdot1-3=0$. Dodatni współczynnik $a$ zgadza się z ramionami skierowanymi w górę.",
+   "latwosc_est": 0.57
   },
   {
    "id": "PP-2022-12-8",
@@ -345,8 +345,8 @@
     "Czynnik $3x-9$ zeruje się dla $x=3$, więc $x+k$ zeruje się dla $x=-2$."
    ],
    "rozwiazanie": "Miejsca zerowe lewej strony to $3$ (z czynnika $3x-9$) i $-k$. Końcami przedziału są $-2$ i $3$, więc $-k=-2$, czyli $k=2$.",
-   "latwosc_est": 0.77,
-   "opowiesc": "Mamy znaleźć liczbę $k$, dla której rozwiązaniem nierówności $(3x-9)(x+k)<0$ jest przedział $(-2,3)$. Końce tego przedziału są miejscami zerowymi lewej strony, więc porównamy je z miejscami zerowymi czynników.\n\n---\n\nCzynnik $3x-9$ jest równy zero dla $x=3$. To prawy koniec przedziału. Lewy koniec, czyli $-2$, musi więc pochodzić od czynnika $x+k$.\n\n---\n\nPodstawiamy $x=-2$ i żądamy, aby czynnik był równy zero:\n$$-2+k=0,\\quad\\text{czyli}\\quad k=2.$$\n\n---\n\nSprawdzamy: dla $k=2$ mamy nierówność $(3x-9)(x+2)<0$. Lewa strona to funkcja kwadratowa o dodatnim współczynniku przy $x^2$, więc wartości ujemne przyjmuje między miejscami zerowymi, czyli w przedziale $(-2,3)$.\n\nPoprawna jest odpowiedź B. Warto zapamiętać, że czynnik $x+k$ zeruje się dla liczby przeciwnej do $k$. Stąd bierze się zmiana znaku."
+   "opowiesc": "Mamy znaleźć liczbę $k$, dla której rozwiązaniem nierówności $(3x-9)(x+k)<0$ jest przedział $(-2,3)$. Końce tego przedziału są miejscami zerowymi lewej strony, więc porównamy je z miejscami zerowymi czynników.\n\n---\n\nCzynnik $3x-9$ jest równy zero dla $x=3$. To prawy koniec przedziału. Lewy koniec, czyli $-2$, musi więc pochodzić od czynnika $x+k$.\n\n---\n\nPodstawiamy $x=-2$ i żądamy, aby czynnik był równy zero:\n$$-2+k=0,\\quad\\text{czyli}\\quad k=2.$$\n\n---\n\nSprawdzamy: dla $k=2$ mamy nierówność $(3x-9)(x+2)<0$. Lewa strona to funkcja kwadratowa o dodatnim współczynniku przy $x^2$, więc wartości ujemne przyjmuje między miejscami zerowymi, czyli w przedziale $(-2,3)$.\n\nPoprawna jest odpowiedź B. Warto zapamiętać, że czynnik $x+k$ zeruje się dla liczby przeciwnej do $k$. Stąd bierze się zmiana znaku.",
+   "latwosc_est": 0.77
   },
   {
    "id": "PP-2022-12-9",
@@ -402,8 +402,8 @@
     "Brak miejsc zerowych oznacza ujemny wyróżnik. Jak muszą być skierowane ramiona paraboli?"
    ],
    "rozwiazanie": "Punkt $(0,c)$ należy do wykresu i leży pod osią $Ox$, bo $c<0$. Wykres nie przecina osi $Ox$, więc cały leży pod nią. Ramiona są zatem skierowane w dół ($a<0$), a wyróżnik jest ujemny. Odpowiedź B1.",
-   "latwosc_est": 0.73,
-   "opowiesc": "Mamy ustalić, po której stronie osi $Ox$ leży cała parabola, i wskazać uzasadnienie. Wiemy, że $c<0$ i że funkcja nie ma miejsc zerowych.\n\n---\n\nZaczynamy od punktu, który znamy. Dla $x=0$ mamy $f(0)=c$, więc wykres przechodzi przez punkt $(0,c)$. Skoro $c<0$, punkt ten leży pod osią $Ox$.\n\n---\n\nBrak miejsc zerowych oznacza, że parabola nie ma punktów wspólnych z osią $Ox$. Ma pod nią punkt $(0,c)$, a przejście na drugą stronę wymagałoby przecięcia osi. Cały wykres leży zatem pod osią, co odpowiada literze B.\n\n---\n\nPozostaje uzasadnienie. Parabola leżąca w całości pod osią $Ox$ ma ramiona skierowane w dół, więc $a<0$. Brak miejsc zerowych oznacza ujemny wyróżnik, czyli $b^2-4ac<0$. Oba warunki zapisano w punkcie 1.\n\nPoprawna odpowiedź to B1. W punkcie 3 wyróżnik jest równy zero, a wtedy parabola dotykałaby osi w jednym punkcie."
+   "opowiesc": "Mamy ustalić, po której stronie osi $Ox$ leży cała parabola, i wskazać uzasadnienie. Wiemy, że $c<0$ i że funkcja nie ma miejsc zerowych.\n\n---\n\nZaczynamy od punktu, który znamy. Dla $x=0$ mamy $f(0)=c$, więc wykres przechodzi przez punkt $(0,c)$. Skoro $c<0$, punkt ten leży pod osią $Ox$.\n\n---\n\nBrak miejsc zerowych oznacza, że parabola nie ma punktów wspólnych z osią $Ox$. Ma pod nią punkt $(0,c)$, a przejście na drugą stronę wymagałoby przecięcia osi. Cały wykres leży zatem pod osią, co odpowiada literze B.\n\n---\n\nPozostaje uzasadnienie. Parabola leżąca w całości pod osią $Ox$ ma ramiona skierowane w dół, więc $a<0$. Brak miejsc zerowych oznacza ujemny wyróżnik, czyli $b^2-4ac<0$. Oba warunki zapisano w punkcie 1.\n\nPoprawna odpowiedź to B1. W punkcie 3 wyróżnik jest równy zero, a wtedy parabola dotykałaby osi w jednym punkcie.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2022-12-10",
@@ -439,8 +439,8 @@
     "Rozwiąż układ: w jakim punkcie przecinają się proste?"
    ],
    "rozwiazanie": "$x-1=-x+1$ daje $x=1$, $y=0$, więc proste przecinają się w punkcie $(1,0)$. Prosta rosnąca przecina oś $Oy$ w $(0,-1)$, a malejąca w $(0,1)$ – rysunek A.",
-   "latwosc_est": 0.64,
-   "opowiesc": "Mamy dopasować rysunek do układu równań $y=x-1$ i $y=-x+1$. Rozwiązaniem układu jest punkt wspólny dwóch prostych, więc obliczymy go i sprawdzimy, przez jakie punkty osi $Oy$ przechodzą te proste.\n\n---\n\nLewe strony obu równań są równe, więc porównujemy prawe:\n$$\\begin{aligned}x-1&=-x+1\\\\2x&=2\\\\x&=1.\\end{aligned}$$\nWtedy $y=1-1=0$. Proste przecinają się w punkcie $(1,0)$, który leży na osi $Ox$, na prawo od początku układu.\n\n---\n\nProsta $y=x-1$ jest rosnąca i przecina oś $Oy$ w punkcie $(0,-1)$. Prosta $y=-x+1$ jest malejąca i przecina tę oś w punkcie $(0,1)$. Tak jest na rysunku A.\n\nPoprawna jest odpowiedź A. Na rysunku C proste także przecinają się na osi $Ox$, ale w punkcie $(-1,0)$. Na rysunkach B i D punkt wspólny leży na osi $Oy$."
+   "opowiesc": "Mamy dopasować rysunek do układu równań $y=x-1$ i $y=-x+1$. Rozwiązaniem układu jest punkt wspólny dwóch prostych, więc obliczymy go i sprawdzimy, przez jakie punkty osi $Oy$ przechodzą te proste.\n\n---\n\nLewe strony obu równań są równe, więc porównujemy prawe:\n$$\\begin{aligned}x-1&=-x+1\\\\2x&=2\\\\x&=1.\\end{aligned}$$\nWtedy $y=1-1=0$. Proste przecinają się w punkcie $(1,0)$, który leży na osi $Ox$, na prawo od początku układu.\n\n---\n\nProsta $y=x-1$ jest rosnąca i przecina oś $Oy$ w punkcie $(0,-1)$. Prosta $y=-x+1$ jest malejąca i przecina tę oś w punkcie $(0,1)$. Tak jest na rysunku A.\n\nPoprawna jest odpowiedź A. Na rysunku C proste także przecinają się na osi $Ox$, ale w punkcie $(-1,0)$. Na rysunkach B i D punkt wspólny leży na osi $Oy$.",
+   "latwosc_est": 0.64
   },
   {
    "id": "PP-2022-12-11",
@@ -477,8 +477,8 @@
     "$x^2(x-2)-3(x-2)$; pamiętaj o znaku przy wyłączaniu $-3$."
    ],
    "rozwiazanie": "$x^3-2x^2-3x+6=x^2(x-2)-3(x-2)=(x-2)(x^2-3)$.",
-   "latwosc_est": 0.68,
-   "opowiesc": "Mamy rozłożyć na czynniki wielomian $W(x)=x^3-2x^2-3x+6$. Ma on cztery wyrazy, więc spróbujemy je pogrupować po dwa.\n\n---\n\nZ pierwszej pary wyłączamy przed nawias $x^2$, a z drugiej $-3$:\n$$\\begin{aligned}x^3-2x^2&=x^2(x-2),\\\\-3x+6&=-3(x-2).\\end{aligned}$$\nW obu nawiasach zostało to samo wyrażenie $x-2$, więc grupowanie się powiodło.\n\n---\n\nWyłączamy wspólny czynnik $x-2$:\n$$x^2(x-2)-3(x-2)=(x-2)\\left(x^2-3\\right).$$\n\nPoprawna jest odpowiedź B. O znaku w drugim nawiasie rozstrzygnęło wyłączenie liczby ujemnej: $-3\\cdot(-2)=+6$. Szybkim sprawdzeniem jest wyraz wolny: $-2\\cdot(-3)=6$. Taki sam daje odpowiedź C, ale tam po wymnożeniu wyraz z $x^2$ ma znak dodatni."
+   "opowiesc": "Mamy rozłożyć na czynniki wielomian $W(x)=x^3-2x^2-3x+6$. Ma on cztery wyrazy, więc spróbujemy je pogrupować po dwa.\n\n---\n\nZ pierwszej pary wyłączamy przed nawias $x^2$, a z drugiej $-3$:\n$$\\begin{aligned}x^3-2x^2&=x^2(x-2),\\\\-3x+6&=-3(x-2).\\end{aligned}$$\nW obu nawiasach zostało to samo wyrażenie $x-2$, więc grupowanie się powiodło.\n\n---\n\nWyłączamy wspólny czynnik $x-2$:\n$$x^2(x-2)-3(x-2)=(x-2)\\left(x^2-3\\right).$$\n\nPoprawna jest odpowiedź B. O znaku w drugim nawiasie rozstrzygnęło wyłączenie liczby ujemnej: $-3\\cdot(-2)=+6$. Szybkim sprawdzeniem jest wyraz wolny: $-2\\cdot(-3)=6$. Taki sam daje odpowiedź C, ale tam po wymnożeniu wyraz z $x^2$ ma znak dodatni.",
+   "latwosc_est": 0.68
   },
   {
    "id": "PP-2022-12-12",
@@ -513,8 +513,8 @@
     "Licznik zeruje się dla $4$ i $\\tfrac32$. Które z tych liczb należą do dziedziny?"
    ],
    "rozwiazanie": "Dziedzina: $x\\ne\\tfrac53$ i $x\\ne\\tfrac32$. Licznik zeruje się dla $x=4$ i $x=\\tfrac32$, ale $\\tfrac32$ nie należy do dziedziny. Jedynym rozwiązaniem jest $x=4$.",
-   "latwosc_est": 0.74,
-   "opowiesc": "Mamy ustalić, ile rozwiązań ma równanie\n$$\\frac{(4-x)(2x-3)}{(3x-5)(3-2x)}=0.$$\nUłamek jest równy zero wtedy, gdy jego licznik jest równy zero, a mianownik jest od zera różny. Oba warunki muszą być spełnione jednocześnie.\n\n---\n\nZaczynamy od dziedziny. Mianownik nie może być zerem, więc\n$$3x-5\\ne0\\quad\\text{i}\\quad3-2x\\ne0.$$\nStąd $x\\ne\\frac53$ oraz $x\\ne\\frac32$.\n\n---\n\nLicznik jest równy zero, gdy $4-x=0$ lub $2x-3=0$. Otrzymujemy dwie liczby: $x=4$ i $x=\\frac32$. Druga z nich nie należy do dziedziny, więc ją odrzucamy.\n\nRównanie ma dokładnie jedno rozwiązanie, $x=4$, czyli poprawna jest odpowiedź A. Czynniki $2x-3$ i $3-2x$ różnią się tylko znakiem, dlatego zerują się dla tej samej liczby."
+   "opowiesc": "Mamy ustalić, ile rozwiązań ma równanie\n$$\\frac{(4-x)(2x-3)}{(3x-5)(3-2x)}=0.$$\nUłamek jest równy zero wtedy, gdy jego licznik jest równy zero, a mianownik jest od zera różny. Oba warunki muszą być spełnione jednocześnie.\n\n---\n\nZaczynamy od dziedziny. Mianownik nie może być zerem, więc\n$$3x-5\\ne0\\quad\\text{i}\\quad3-2x\\ne0.$$\nStąd $x\\ne\\frac53$ oraz $x\\ne\\frac32$.\n\n---\n\nLicznik jest równy zero, gdy $4-x=0$ lub $2x-3=0$. Otrzymujemy dwie liczby: $x=4$ i $x=\\frac32$. Druga z nich nie należy do dziedziny, więc ją odrzucamy.\n\nRównanie ma dokładnie jedno rozwiązanie, $x=4$, czyli poprawna jest odpowiedź A. Czynniki $2x-3$ i $3-2x$ różnią się tylko znakiem, dlatego zerują się dla tej samej liczby.",
+   "latwosc_est": 0.74
   },
   {
    "id": "PP-2022-12-13",
@@ -549,8 +549,8 @@
     "$12-3x\\ge2x-18$, czyli $-5x\\ge-30$."
    ],
    "rozwiazanie": "$12-3x\\ge2x-18$, $-5x\\ge-30$, $x\\le6$. Największą liczbą całkowitą spełniającą ten warunek jest $6$.",
-   "latwosc_est": 0.74,
-   "opowiesc": "Mamy znaleźć największą liczbę całkowitą spełniającą nierówność\n$$2-\\frac x2\\ge\\frac x3-3.$$\nRozwiążemy nierówność, a potem wybierzemy liczbę ze zbioru rozwiązań.\n\n---\n\nPozbywamy się ułamków. Najmniejszą wspólną wielokrotnością liczb $2$ i $3$ jest $6$, więc mnożymy obie strony przez $6$. Liczba $6$ jest dodatnia, zatem znak nierówności się nie zmienia:\n$$12-3x\\ge2x-18.$$\n\n---\n\nWyrazy z $x$ przenosimy na lewą stronę, a liczby na prawą:\n$$\\begin{aligned}-5x&\\ge-30\\\\x&\\le6.\\end{aligned}$$\nW ostatnim kroku dzieliliśmy przez liczbę ujemną, dlatego znak nierówności się odwrócił.\n\n---\n\nNierówność spełniają wszystkie liczby nie większe od $6$. Największą z nich jest $6$.\n\nPoprawna jest odpowiedź A. Sprawdźmy: dla $x=6$ obie strony są równe $-1$, a nierówność dopuszcza równość."
+   "opowiesc": "Mamy znaleźć największą liczbę całkowitą spełniającą nierówność\n$$2-\\frac x2\\ge\\frac x3-3.$$\nRozwiążemy nierówność, a potem wybierzemy liczbę ze zbioru rozwiązań.\n\n---\n\nPozbywamy się ułamków. Najmniejszą wspólną wielokrotnością liczb $2$ i $3$ jest $6$, więc mnożymy obie strony przez $6$. Liczba $6$ jest dodatnia, zatem znak nierówności się nie zmienia:\n$$12-3x\\ge2x-18.$$\n\n---\n\nWyrazy z $x$ przenosimy na lewą stronę, a liczby na prawą:\n$$\\begin{aligned}-5x&\\ge-30\\\\x&\\le6.\\end{aligned}$$\nW ostatnim kroku dzieliliśmy przez liczbę ujemną, dlatego znak nierówności się odwrócił.\n\n---\n\nNierówność spełniają wszystkie liczby nie większe od $6$. Największą z nich jest $6$.\n\nPoprawna jest odpowiedź A. Sprawdźmy: dla $x=6$ obie strony są równe $-1$, a nierówność dopuszcza równość.",
+   "latwosc_est": 0.74
   },
   {
    "id": "PP-2022-12-14",
@@ -586,8 +586,8 @@
     "$5n(n+3)$: wystarczy uzasadnić, że $n(n+3)$ jest liczbą parzystą. Liczby $n$ i $n+3$ różnią się o $3$."
    ],
    "rozwiazanie": "$5n^2+15n=5n(n+3)$. Liczby $n$ i $n+3$ różnią się o liczbę nieparzystą, więc jedna z nich jest parzysta. Zatem $n(n+3)=2k$ dla pewnej liczby naturalnej $k$ i $5n(n+3)=10k$, czyli liczba $5n^2+15n$ jest podzielna przez $10$.",
-   "latwosc_est": 0.41,
-   "opowiesc": "Mamy wykazać, że dla każdej liczby naturalnej $n$ liczba $5n^2+15n$ dzieli się przez $10$. Ponieważ $10=5\\cdot2$, zapiszemy wyrażenie jako iloczyn piątki i liczby parzystej.\n\n---\n\nWyłączamy wspólny czynnik przed nawias:\n$$5n^2+15n=5n(n+3).$$\nPodzielność przez $5$ już widać. Pozostaje uzasadnić, że iloczyn $n(n+3)$ jest liczbą parzystą.\n\n---\n\nRozważamy dwa przypadki, które obejmują wszystkie liczby naturalne. Jeżeli $n$ jest parzyste, to iloczyn $n(n+3)$ ma parzysty czynnik $n$, więc jest parzysty. Jeżeli $n$ jest nieparzyste, to $n+3$ jest sumą dwóch liczb nieparzystych, czyli liczbą parzystą. Wtedy iloczyn również jest parzysty.\n\n---\n\nW obu przypadkach $n(n+3)=2k$ dla pewnej liczby naturalnej $k$. Zatem\n$$5n(n+3)=5\\cdot2k=10k,$$\na więc liczba $5n^2+15n$ jest podzielna przez $10$. To należało wykazać.\n\nSprawdzenie kilku wartości, na przykład $n=1$, $2$, $3$, pomaga uwierzyć w tezę, ale jej nie dowodzi, bo liczb naturalnych jest nieskończenie wiele."
+   "opowiesc": "Mamy wykazać, że dla każdej liczby naturalnej $n$ liczba $5n^2+15n$ dzieli się przez $10$. Ponieważ $10=5\\cdot2$, zapiszemy wyrażenie jako iloczyn piątki i liczby parzystej.\n\n---\n\nWyłączamy wspólny czynnik przed nawias:\n$$5n^2+15n=5n(n+3).$$\nPodzielność przez $5$ już widać. Pozostaje uzasadnić, że iloczyn $n(n+3)$ jest liczbą parzystą.\n\n---\n\nRozważamy dwa przypadki, które obejmują wszystkie liczby naturalne. Jeżeli $n$ jest parzyste, to iloczyn $n(n+3)$ ma parzysty czynnik $n$, więc jest parzysty. Jeżeli $n$ jest nieparzyste, to $n+3$ jest sumą dwóch liczb nieparzystych, czyli liczbą parzystą. Wtedy iloczyn również jest parzysty.\n\n---\n\nW obu przypadkach $n(n+3)=2k$ dla pewnej liczby naturalnej $k$. Zatem\n$$5n(n+3)=5\\cdot2k=10k,$$\na więc liczba $5n^2+15n$ jest podzielna przez $10$. To należało wykazać.\n\nSprawdzenie kilku wartości, na przykład $n=1$, $2$, $3$, pomaga uwierzyć w tezę, ale jej nie dowodzi, bo liczb naturalnych jest nieskończenie wiele.",
+   "latwosc_est": 0.41
   },
   {
    "id": "PP-2022-12-15",
@@ -621,8 +621,8 @@
     "$a_8=2\\cdot8^2+8$."
    ],
    "rozwiazanie": "$a_1=3<a_2=10$, więc ciąg nie jest malejący (F). $a_8=2\\cdot8^2+8=128+8=136$ (P).",
-   "latwosc_est": 0.74,
-   "opowiesc": "Mamy ocenić dwa zdania o ciągu $a_n=2n^2+n$. Pierwsze dotyczy monotoniczności, a drugie wartości jednego wyrazu, więc wystarczą krótkie rachunki.\n\n---\n\nObliczamy dwa pierwsze wyrazy:\n$$\\begin{aligned}a_1&=2\\cdot1+1=3,\\\\a_2&=2\\cdot4+2=10.\\end{aligned}$$\nDrugi wyraz jest większy od pierwszego, więc ciąg nie jest malejący. Pierwsze zdanie jest fałszywe.\n\n---\n\nObliczamy ósmy wyraz, pamiętając, że najpierw wykonujemy potęgowanie:\n$$a_8=2\\cdot8^2+8=2\\cdot64+8=136.$$\nDrugie zdanie jest prawdziwe.\n\nOdpowiedź: F, P. Do obalenia pierwszego zdania wystarczyła jedna para wyrazów. Gdybyśmy chcieli wykazać, że ciąg jest rosnący, trzeba by zbadać różnicę $a_{n+1}-a_n$ dla każdego $n$."
+   "opowiesc": "Mamy ocenić dwa zdania o ciągu $a_n=2n^2+n$. Pierwsze dotyczy monotoniczności, a drugie wartości jednego wyrazu, więc wystarczą krótkie rachunki.\n\n---\n\nObliczamy dwa pierwsze wyrazy:\n$$\\begin{aligned}a_1&=2\\cdot1+1=3,\\\\a_2&=2\\cdot4+2=10.\\end{aligned}$$\nDrugi wyraz jest większy od pierwszego, więc ciąg nie jest malejący. Pierwsze zdanie jest fałszywe.\n\n---\n\nObliczamy ósmy wyraz, pamiętając, że najpierw wykonujemy potęgowanie:\n$$a_8=2\\cdot8^2+8=2\\cdot64+8=136.$$\nDrugie zdanie jest prawdziwe.\n\nOdpowiedź: F, P. Do obalenia pierwszego zdania wystarczyła jedna para wyrazów. Gdybyśmy chcieli wykazać, że ciąg jest rosnący, trzeba by zbadać różnicę $a_{n+1}-a_n$ dla każdego $n$.",
+   "latwosc_est": 0.74
   },
   {
    "id": "PP-2022-12-16",
@@ -658,8 +658,8 @@
     "$r=\\tfrac12-(-3)=\\tfrac72$."
    ],
    "rozwiazanie": "$r=\\tfrac12-(-3)=\\tfrac72$. $x=\\tfrac12+\\tfrac72=4$, $y=4+\\tfrac72=\\tfrac{15}2$. Sprawdzenie: $\\tfrac{15}2+\\tfrac72=11$.",
-   "latwosc_est": 0.62,
-   "opowiesc": "Mamy uzupełnić ciąg arytmetyczny $\\left(-3,\\ \\frac12,\\ x,\\ y,\\ 11\\right)$. W takim ciągu każdy wyraz powstaje z poprzedniego przez dodanie tej samej liczby, czyli różnicy $r$. Znamy dwa sąsiednie wyrazy, więc $r$ obliczymy od razu.\n\n---\n\nOd drugiego wyrazu odejmujemy pierwszy:\n$$r=\\frac12-(-3)=\\frac12+3=\\frac72.$$\n\n---\n\nDodajemy różnicę do kolejnych wyrazów:\n$$\\begin{aligned}x&=\\frac12+\\frac72=\\frac82=4,\\\\y&=4+\\frac72=\\frac{15}2.\\end{aligned}$$\n\nPoprawna jest odpowiedź A. Ostatni wyraz pozwala sprawdzić rachunki: $\\frac{15}2+\\frac72=\\frac{22}2=11$, zgodnie z treścią zadania."
+   "opowiesc": "Mamy uzupełnić ciąg arytmetyczny $\\left(-3,\\ \\frac12,\\ x,\\ y,\\ 11\\right)$. W takim ciągu każdy wyraz powstaje z poprzedniego przez dodanie tej samej liczby, czyli różnicy $r$. Znamy dwa sąsiednie wyrazy, więc $r$ obliczymy od razu.\n\n---\n\nOd drugiego wyrazu odejmujemy pierwszy:\n$$r=\\frac12-(-3)=\\frac12+3=\\frac72.$$\n\n---\n\nDodajemy różnicę do kolejnych wyrazów:\n$$\\begin{aligned}x&=\\frac12+\\frac72=\\frac82=4,\\\\y&=4+\\frac72=\\frac{15}2.\\end{aligned}$$\n\nPoprawna jest odpowiedź A. Ostatni wyraz pozwala sprawdzić rachunki: $\\frac{15}2+\\frac72=\\frac{22}2=11$, zgodnie z treścią zadania.",
+   "latwosc_est": 0.62
   },
   {
    "id": "PP-2022-12-17",
@@ -731,8 +731,8 @@
     "Każdy wzór możesz sprawdzić, podstawiając $n=1$ i $n=2$."
    ],
    "rozwiazanie": "$q=\\tfrac{15}{-5}=-3$, więc $a_n=-5\\cdot(-3)^{n-1}$ (A). Ponieważ $(-3)^{n-1}=\\dfrac{(-3)^n}{-3}$, mamy też $a_n=-5\\cdot\\dfrac{(-3)^n}{-3}=5\\cdot\\dfrac{(-3)^n}3$ (E).",
-   "latwosc_est": 0.8,
-   "opowiesc": "Mamy wskazać dwa wzory opisujące ten sam ciąg geometryczny o wyrazach $-5$, $15$, $-45$. Najpierw zapiszemy wzór ogólny w znanej postaci, a potem poszukamy drugiego zapisu tej samej zależności.\n\n---\n\nIloraz ciągu to stosunek sąsiednich wyrazów:\n$$q=\\frac{15}{-5}=-3.$$\nZe wzoru $a_n=a_1\\cdot q^{n-1}$ otrzymujemy\n$$a_n=-5\\cdot(-3)^{n-1}.$$\nTo odpowiedź A.\n\n---\n\nW kilku pozostałych wzorach zamiast $(-3)^{n-1}$ występuje $(-3)^n$. Zmniejszenie wykładnika o $1$ to podzielenie przez podstawę, czyli przez $-3$:\n$$\\begin{aligned}a_n&=-5\\cdot\\frac{(-3)^n}{-3}\\\\&=5\\cdot\\frac{(-3)^n}3.\\end{aligned}$$\nDwa minusy się zniosły i otrzymaliśmy odpowiedź E.\n\n---\n\nPozostałe wzory odrzucamy, podstawiając małe $n$. Dla $n=1$ wzór B daje $15$, wzór D daje $5$, a wzór F daje $-45$, podczas gdy $a_1=-5$. Wzór C daje poprawny pierwszy wyraz, ale drugi jest w nim równy $-15$, a powinien być równy $15$.\n\nPoprawne są odpowiedzi A i E."
+   "opowiesc": "Mamy wskazać dwa wzory opisujące ten sam ciąg geometryczny o wyrazach $-5$, $15$, $-45$. Najpierw zapiszemy wzór ogólny w znanej postaci, a potem poszukamy drugiego zapisu tej samej zależności.\n\n---\n\nIloraz ciągu to stosunek sąsiednich wyrazów:\n$$q=\\frac{15}{-5}=-3.$$\nZe wzoru $a_n=a_1\\cdot q^{n-1}$ otrzymujemy\n$$a_n=-5\\cdot(-3)^{n-1}.$$\nTo odpowiedź A.\n\n---\n\nW kilku pozostałych wzorach zamiast $(-3)^{n-1}$ występuje $(-3)^n$. Zmniejszenie wykładnika o $1$ to podzielenie przez podstawę, czyli przez $-3$:\n$$\\begin{aligned}a_n&=-5\\cdot\\frac{(-3)^n}{-3}\\\\&=5\\cdot\\frac{(-3)^n}3.\\end{aligned}$$\nDwa minusy się zniosły i otrzymaliśmy odpowiedź E.\n\n---\n\nPozostałe wzory odrzucamy, podstawiając małe $n$. Dla $n=1$ wzór B daje $15$, wzór D daje $5$, a wzór F daje $-45$, podczas gdy $a_1=-5$. Wzór C daje poprawny pierwszy wyraz, ale drugi jest w nim równy $-15$, a powinien być równy $15$.\n\nPoprawne są odpowiedzi A i E.",
+   "latwosc_est": 0.8
   },
   {
    "id": "PP-2022-12-18",
@@ -767,8 +767,8 @@
     "W liczniku otrzymasz $\\cos^2\\alpha+\\sin^2\\alpha=1$."
    ],
    "rozwiazanie": "$\\dfrac1{\\sin^2\\alpha}+\\dfrac1{\\cos^2\\alpha}=\\dfrac{\\cos^2\\alpha+\\sin^2\\alpha}{\\sin^2\\alpha\\cos^2\\alpha}=\\dfrac1{(\\sin\\alpha\\cos\\alpha)^2}=\\dfrac{64}9$, więc $(\\sin\\alpha\\cos\\alpha)^2=\\tfrac9{64}$. Kąt jest ostry, zatem $\\sin\\alpha\\cos\\alpha=\\tfrac38$.",
-   "latwosc_est": 0.63,
-   "opowiesc": "Mamy obliczyć iloczyn $\\sin\\alpha\\cdot\\cos\\alpha$, wiedząc, że\n$$\\frac1{\\sin^2\\alpha}+\\frac1{\\cos^2\\alpha}=\\frac{64}9.$$\nSamego kąta nie musimy znać. Dodamy ułamki i sprawdzimy, czy w wyniku pojawi się szukany iloczyn.\n\n---\n\nWspólnym mianownikiem jest $\\sin^2\\alpha\\cdot\\cos^2\\alpha$. Po dodaniu ułamków w liczniku otrzymujemy sumę kwadratów sinusa i cosinusa, czyli jedynkę trygonometryczną:\n$$\\frac{\\cos^2\\alpha+\\sin^2\\alpha}{\\sin^2\\alpha\\cdot\\cos^2\\alpha}=\\frac1{(\\sin\\alpha\\cdot\\cos\\alpha)^2}.$$\n\n---\n\nTa liczba jest równa $\\frac{64}9$, więc jej odwrotność to\n$$(\\sin\\alpha\\cdot\\cos\\alpha)^2=\\frac9{64}.$$\n\n---\n\nKąt $\\alpha$ jest ostry, więc sinus i cosinus są dodatnie i ich iloczyn też jest dodatni. Wyciągamy pierwiastek:\n$$\\sin\\alpha\\cdot\\cos\\alpha=\\frac38.$$\n\nPoprawna jest odpowiedź B. Odpowiedź A można odrzucić bez rachunków: sinus i cosinus kąta ostrego są mniejsze od $1$, więc ich iloczyn nie może być równy $\\frac83$."
+   "opowiesc": "Mamy obliczyć iloczyn $\\sin\\alpha\\cdot\\cos\\alpha$, wiedząc, że\n$$\\frac1{\\sin^2\\alpha}+\\frac1{\\cos^2\\alpha}=\\frac{64}9.$$\nSamego kąta nie musimy znać. Dodamy ułamki i sprawdzimy, czy w wyniku pojawi się szukany iloczyn.\n\n---\n\nWspólnym mianownikiem jest $\\sin^2\\alpha\\cdot\\cos^2\\alpha$. Po dodaniu ułamków w liczniku otrzymujemy sumę kwadratów sinusa i cosinusa, czyli jedynkę trygonometryczną:\n$$\\frac{\\cos^2\\alpha+\\sin^2\\alpha}{\\sin^2\\alpha\\cdot\\cos^2\\alpha}=\\frac1{(\\sin\\alpha\\cdot\\cos\\alpha)^2}.$$\n\n---\n\nTa liczba jest równa $\\frac{64}9$, więc jej odwrotność to\n$$(\\sin\\alpha\\cdot\\cos\\alpha)^2=\\frac9{64}.$$\n\n---\n\nKąt $\\alpha$ jest ostry, więc sinus i cosinus są dodatnie i ich iloczyn też jest dodatni. Wyciągamy pierwiastek:\n$$\\sin\\alpha\\cdot\\cos\\alpha=\\frac38.$$\n\nPoprawna jest odpowiedź B. Odpowiedź A można odrzucić bez rachunków: sinus i cosinus kąta ostrego są mniejsze od $1$, więc ich iloczyn nie może być równy $\\frac83$.",
+   "latwosc_est": 0.63
   },
   {
    "id": "PP-2022-12-19",
@@ -804,8 +804,8 @@
     "$|\\sphericalangle BOC|=120^\\circ$, a kąt wpisany $BAC$ jest oparty na tym samym łuku."
    ],
    "rozwiazanie": "$|\\sphericalangle BOC|=360^\\circ-130^\\circ-110^\\circ=120^\\circ$. Kąt wpisany $BAC$ jest oparty na tym samym łuku $BC$, więc ma miarę $\\tfrac{120^\\circ}2=60^\\circ$.",
-   "latwosc_est": 0.77,
-   "opowiesc": "Mamy obliczyć miarę kąta $BAC$ trójkąta wpisanego w okrąg. Jest to kąt wpisany, oparty na łuku $BC$. Znajdziemy więc kąt środkowy oparty na tym samym łuku.\n\n---\n\nKąty $AOC$, $BOA$ i $BOC$ wypełniają cały kąt pełny wokół punktu $O$. Dwa z nich znamy:\n$$\\begin{aligned}|\\sphericalangle BOC|&=360^\\circ-130^\\circ-110^\\circ\\\\&=120^\\circ.\\end{aligned}$$\n\n---\n\nKąt wpisany jest połową kąta środkowego opartego na tym samym łuku:\n$$|\\sphericalangle BAC|=\\frac{120^\\circ}2=60^\\circ.$$\n\nPoprawna jest odpowiedź A. W ten sam sposób obliczymy pozostałe kąty trójkąta: $ABC$ ma $65^\\circ$, a $ACB$ ma $55^\\circ$. Razem $60^\\circ+65^\\circ+55^\\circ=180^\\circ$, więc wszystko się zgadza."
+   "opowiesc": "Mamy obliczyć miarę kąta $BAC$ trójkąta wpisanego w okrąg. Jest to kąt wpisany, oparty na łuku $BC$. Znajdziemy więc kąt środkowy oparty na tym samym łuku.\n\n---\n\nKąty $AOC$, $BOA$ i $BOC$ wypełniają cały kąt pełny wokół punktu $O$. Dwa z nich znamy:\n$$\\begin{aligned}|\\sphericalangle BOC|&=360^\\circ-130^\\circ-110^\\circ\\\\&=120^\\circ.\\end{aligned}$$\n\n---\n\nKąt wpisany jest połową kąta środkowego opartego na tym samym łuku:\n$$|\\sphericalangle BAC|=\\frac{120^\\circ}2=60^\\circ.$$\n\nPoprawna jest odpowiedź A. W ten sam sposób obliczymy pozostałe kąty trójkąta: $ABC$ ma $65^\\circ$, a $ACB$ ma $55^\\circ$. Razem $60^\\circ+65^\\circ+55^\\circ=180^\\circ$, więc wszystko się zgadza.",
+   "latwosc_est": 0.77
   },
   {
    "id": "PP-2022-12-20",
@@ -847,8 +847,8 @@
     "$2a+b=200$, więc $b=200-2a$, a pole to $P(a)=a(200-2a)$ dla $a\\in(0,100)$."
    ],
    "rozwiazanie": "$2a+b=200$, więc $b=200-2a$, gdzie $a\\in(0,100)$. $P(a)=a(200-2a)=-2a^2+200a$. Parabola ma ramiona skierowane w dół, a jej wierzchołek leży w $a=\\dfrac{-200}{2\\cdot(-2)}=50\\in(0,100)$. Wtedy $b=200-100=100$. Wymiary: $a=50$ m, $b=100$ m.",
-   "latwosc_est": 0.52,
-   "opowiesc": "Mamy dobrać wymiary prostokątnego kąpieliska tak, aby jego pole było największe. Lina o długości $200$ m wyznacza tylko trzy boki, bo czwarty pokrywa się z brzegiem plaży. Zapiszemy pole jako funkcję jednej zmiennej i znajdziemy jej największą wartość.\n\n---\n\nLina biegnie wzdłuż dwóch boków długości $a$ i jednego boku długości $b$:\n$$2a+b=200,\\quad\\text{czyli}\\quad b=200-2a.$$\n\n---\n\nOba wymiary muszą być dodatnie. Z warunku $200-2a>0$ wynika $a<100$, więc $a\\in(0,100)$. Pole kąpieliska to\n$$\\begin{aligned}P(a)&=a\\cdot b\\\\&=a(200-2a)\\\\&=-2a^2+200a.\\end{aligned}$$\n\n---\n\nZobaczmy, co dzieje się na krańcach. Gdy $a$ jest bliskie $0$, kąpielisko jest długie, ale bardzo wąskie i jego pole jest bliskie zeru. Gdy $a$ jest bliskie $100$, prawie całą linę zużywają boki prostopadłe do brzegu, a bok $b$ kurczy się do zera. Pole znów jest znikome. Największe pole kryje się więc gdzieś pomiędzy.\n\n---\n\nFunkcja $P$ jest kwadratowa, a współczynnik przy $a^2$ jest ujemny, więc największą wartość przyjmuje w wierzchołku paraboli:\n$$a=\\frac{-200}{2\\cdot(-2)}=50.$$\nLiczba $50$ należy do przedziału $(0,100)$. Drugi wymiar to\n$$b=200-2\\cdot50=100.$$\n\nKąpielisko ma największą powierzchnię, gdy $a=50$ m i $b=100$ m. Jego pole jest wtedy równe $5000\\ \\text{m}^2$. Bok równoległy do brzegu jest dwa razy dłuższy od boku prostopadłego, więc na oba boki $a$ razem przypada tyle samo liny co na bok $b$."
+   "opowiesc": "Mamy dobrać wymiary prostokątnego kąpieliska tak, aby jego pole było największe. Lina o długości $200$ m wyznacza tylko trzy boki, bo czwarty pokrywa się z brzegiem plaży. Zapiszemy pole jako funkcję jednej zmiennej i znajdziemy jej największą wartość.\n\n---\n\nLina biegnie wzdłuż dwóch boków długości $a$ i jednego boku długości $b$:\n$$2a+b=200,\\quad\\text{czyli}\\quad b=200-2a.$$\n\n---\n\nOba wymiary muszą być dodatnie. Z warunku $200-2a>0$ wynika $a<100$, więc $a\\in(0,100)$. Pole kąpieliska to\n$$\\begin{aligned}P(a)&=a\\cdot b\\\\&=a(200-2a)\\\\&=-2a^2+200a.\\end{aligned}$$\n\n---\n\nZobaczmy, co dzieje się na krańcach. Gdy $a$ jest bliskie $0$, kąpielisko jest długie, ale bardzo wąskie i jego pole jest bliskie zeru. Gdy $a$ jest bliskie $100$, prawie całą linę zużywają boki prostopadłe do brzegu, a bok $b$ kurczy się do zera. Pole znów jest znikome. Największe pole kryje się więc gdzieś pomiędzy.\n\n---\n\nFunkcja $P$ jest kwadratowa, a współczynnik przy $a^2$ jest ujemny, więc największą wartość przyjmuje w wierzchołku paraboli:\n$$a=\\frac{-200}{2\\cdot(-2)}=50.$$\nLiczba $50$ należy do przedziału $(0,100)$. Drugi wymiar to\n$$b=200-2\\cdot50=100.$$\n\nKąpielisko ma największą powierzchnię, gdy $a=50$ m i $b=100$ m. Jego pole jest wtedy równe $5000\\ \\text{m}^2$. Bok równoległy do brzegu jest dwa razy dłuższy od boku prostopadłego, więc na oba boki $a$ razem przypada tyle samo liny co na bok $b$.",
+   "latwosc_est": 0.52
   },
   {
    "id": "PP-2022-12-21",
@@ -884,8 +884,8 @@
     "Kąt kwadratu ma $90^\\circ$, więc jest to ćwierć koła o promieniu $8$."
    ],
    "rozwiazanie": "Kąt przy wierzchołku $A$ ma $90^\\circ$, więc część wspólna to ćwierć koła o promieniu $8$: $\\tfrac14\\cdot\\pi\\cdot8^2=16\\pi$.",
-   "latwosc_est": 0.62,
-   "opowiesc": "Mamy obliczyć pole wspólnej części kwadratu i koła, którego środek leży w wierzchołku $A$, a promień jest równy bokowi kwadratu. Ustalimy, jaką częścią koła jest ten obszar.\n\n---\n\nBoki kwadratu wychodzące z wierzchołka $A$ są zarazem promieniami koła. Kąt między nimi jest prosty, a $90^\\circ$ to czwarta część kąta pełnego. Częścią wspólną jest zatem ćwierć koła.\n\n---\n\nPromień jest równy $8$, więc\n$$P=\\frac14\\cdot\\pi\\cdot8^2=\\frac{64\\pi}4=16\\pi.$$\n\nPoprawna jest odpowiedź A. Możemy ocenić, czy wynik jest rozsądny: $16\\pi$ to około $50$, a pole całego kwadratu jest równe $64$. Ćwiartka koła zajmuje większą część kwadratu, tak jak na rysunku."
+   "opowiesc": "Mamy obliczyć pole wspólnej części kwadratu i koła, którego środek leży w wierzchołku $A$, a promień jest równy bokowi kwadratu. Ustalimy, jaką częścią koła jest ten obszar.\n\n---\n\nBoki kwadratu wychodzące z wierzchołka $A$ są zarazem promieniami koła. Kąt między nimi jest prosty, a $90^\\circ$ to czwarta część kąta pełnego. Częścią wspólną jest zatem ćwierć koła.\n\n---\n\nPromień jest równy $8$, więc\n$$P=\\frac14\\cdot\\pi\\cdot8^2=\\frac{64\\pi}4=16\\pi.$$\n\nPoprawna jest odpowiedź A. Możemy ocenić, czy wynik jest rozsądny: $16\\pi$ to około $50$, a pole całego kwadratu jest równe $64$. Ćwiartka koła zajmuje większą część kwadratu, tak jak na rysunku.",
+   "latwosc_est": 0.62
   },
   {
    "id": "PP-2022-12-22",
@@ -921,8 +921,8 @@
     "$\\dfrac{|OC|}{|OD|}=\\dfrac{|BC|}{|AD|}$."
    ],
    "rozwiazanie": "Trójkąty $ODA$ i $OCB$ są podobne (kąty proste i kąty wierzchołkowe przy $O$). $\\dfrac{|OC|}{|OD|}=\\dfrac{|BC|}{|AD|}$, czyli $\\dfrac{|OC|}6=\\dfrac64$, więc $|OC|=9$.",
-   "latwosc_est": 0.52,
-   "opowiesc": "Mamy obliczyć długość odcinka $OC$. Odcinki $AC$ i $BD$ przecinają się w punkcie $O$ i tworzą dwa trójkąty: $ODA$ i $OCB$. Sprawdzimy, czy są one podobne.\n\n---\n\nKąty przy wierzchołkach $D$ i $C$ są proste. Kąty $AOD$ i $BOC$ są wierzchołkowe, więc mają równe miary. Trójkąty mają zatem po dwa równe kąty, czyli są podobne.\n\n---\n\nUstalamy odpowiadające sobie boki. Naprzeciw kątów przy wierzchołku $O$ leżą boki $BC$ i $AD$. Między wierzchołkiem $O$ a kątem prostym leżą boki $OC$ i $OD$. Zatem\n$$\\frac{|OC|}{|OD|}=\\frac{|BC|}{|AD|}.$$\n\n---\n\nPodstawiamy $|OD|=6$, $|BC|=6$ i $|AD|=4$:\n$$\\frac{|OC|}6=\\frac64,\\quad\\text{więc}\\quad|OC|=9.$$\n\nPoprawna jest odpowiedź A. Skala podobieństwa jest równa $\\frac64=\\frac32$: każdy bok trójkąta $OCB$ jest półtora raza dłuższy od odpowiedniego boku trójkąta $ODA$."
+   "opowiesc": "Mamy obliczyć długość odcinka $OC$. Odcinki $AC$ i $BD$ przecinają się w punkcie $O$ i tworzą dwa trójkąty: $ODA$ i $OCB$. Sprawdzimy, czy są one podobne.\n\n---\n\nKąty przy wierzchołkach $D$ i $C$ są proste. Kąty $AOD$ i $BOC$ są wierzchołkowe, więc mają równe miary. Trójkąty mają zatem po dwa równe kąty, czyli są podobne.\n\n---\n\nUstalamy odpowiadające sobie boki. Naprzeciw kątów przy wierzchołku $O$ leżą boki $BC$ i $AD$. Między wierzchołkiem $O$ a kątem prostym leżą boki $OC$ i $OD$. Zatem\n$$\\frac{|OC|}{|OD|}=\\frac{|BC|}{|AD|}.$$\n\n---\n\nPodstawiamy $|OD|=6$, $|BC|=6$ i $|AD|=4$:\n$$\\frac{|OC|}6=\\frac64,\\quad\\text{więc}\\quad|OC|=9.$$\n\nPoprawna jest odpowiedź A. Skala podobieństwa jest równa $\\frac64=\\frac32$: każdy bok trójkąta $OCB$ jest półtora raza dłuższy od odpowiedniego boku trójkąta $ODA$.",
+   "latwosc_est": 0.52
   },
   {
    "id": "PP-2022-12-23",
@@ -957,8 +957,8 @@
     "Oznacz bok rombu przez $x$: $|AF|=\\tfrac x{12}|AB|$, $|BF|=\\tfrac x{16}|AB|$, a razem dają $|AB|$."
    ],
    "rozwiazanie": "Niech $x$ będzie długością boku rombu. $EF\\parallel BD$, więc trójkąty $AFE$ i $ABD$ są podobne: $\\tfrac{|AF|}{|AB|}=\\tfrac x{12}$. $FG\\parallel AC$, więc trójkąty $BFG$ i $BAC$ są podobne: $\\tfrac{|BF|}{|AB|}=\\tfrac x{16}$. Ponieważ $|AF|+|BF|=|AB|$, mamy $\\tfrac x{12}+\\tfrac x{16}=1$, $\\tfrac{7x}{48}=1$, $x=\\tfrac{48}7$.",
-   "latwosc_est": 0.4,
-   "opowiesc": "Mamy obliczyć długość boku rombu wpisanego w równoległobok o przekątnych $16$ i $12$. Boki rombu są równoległe do przekątnych, więc przy wierzchołkach równoległoboku powstają małe trójkąty podobne do większych. Skorzystamy z dwóch z nich, tych, które stykają się wzdłuż boku $AB$.\n\n---\n\nDługość boku rombu oznaczmy przez $x$. Bok $EF$ jest równoległy do przekątnej $BD$, więc trójkąt $AFE$ jest podobny do trójkąta $ABD$. Porównujemy odpowiednie boki:\n$$\\frac{|AF|}{|AB|}=\\frac{|EF|}{|BD|}=\\frac x{12}.$$\n\n---\n\nPodobnie bok $FG$ jest równoległy do przekątnej $AC$, więc trójkąt $BFG$ jest podobny do trójkąta $BAC$:\n$$\\frac{|BF|}{|AB|}=\\frac{|FG|}{|AC|}=\\frac x{16}.$$\n\n---\n\nPunkt $F$ dzieli bok $AB$ na odcinki $AF$ i $BF$. Obliczone ułamki mówią, jaką częścią boku $AB$ jest każdy z nich, więc ich suma jest równa $1$:\n$$\\begin{aligned}\\frac x{12}+\\frac x{16}&=1\\\\\\frac{4x+3x}{48}&=1\\\\7x&=48\\\\x&=\\frac{48}7.\\end{aligned}$$\n\nBok rombu ma długość $\\frac{48}7$. Długości boku $AB$ nie znamy i okazała się niepotrzebna, bo wystarczyło wiedzieć, jaką jego część stanowią odcinki $AF$ i $BF$."
+   "opowiesc": "Mamy obliczyć długość boku rombu wpisanego w równoległobok o przekątnych $16$ i $12$. Boki rombu są równoległe do przekątnych, więc przy wierzchołkach równoległoboku powstają małe trójkąty podobne do większych. Skorzystamy z dwóch z nich, tych, które stykają się wzdłuż boku $AB$.\n\n---\n\nDługość boku rombu oznaczmy przez $x$. Bok $EF$ jest równoległy do przekątnej $BD$, więc trójkąt $AFE$ jest podobny do trójkąta $ABD$. Porównujemy odpowiednie boki:\n$$\\frac{|AF|}{|AB|}=\\frac{|EF|}{|BD|}=\\frac x{12}.$$\n\n---\n\nPodobnie bok $FG$ jest równoległy do przekątnej $AC$, więc trójkąt $BFG$ jest podobny do trójkąta $BAC$:\n$$\\frac{|BF|}{|AB|}=\\frac{|FG|}{|AC|}=\\frac x{16}.$$\n\n---\n\nPunkt $F$ dzieli bok $AB$ na odcinki $AF$ i $BF$. Obliczone ułamki mówią, jaką częścią boku $AB$ jest każdy z nich, więc ich suma jest równa $1$:\n$$\\begin{aligned}\\frac x{12}+\\frac x{16}&=1\\\\\\frac{4x+3x}{48}&=1\\\\7x&=48\\\\x&=\\frac{48}7.\\end{aligned}$$\n\nBok rombu ma długość $\\frac{48}7$. Długości boku $AB$ nie znamy i okazała się niepotrzebna, bo wystarczyło wiedzieć, jaką jego część stanowią odcinki $AF$ i $BF$.",
+   "latwosc_est": 0.4
   },
   {
    "id": "PP-2022-12-24",
@@ -995,8 +995,8 @@
     "$\\sin^2\\alpha=1-\\tfrac{16}{25}=\\tfrac9{25}$."
    ],
    "rozwiazanie": "Oznaczmy $\\alpha=\\sphericalangle BAC$. $\\sin^2\\alpha=1-\\left(\\tfrac45\\right)^2=\\tfrac9{25}$, a sinus kąta trójkąta jest dodatni, więc $\\sin\\alpha=\\tfrac35$. $P=\\tfrac12\\cdot3\\cdot4\\cdot\\tfrac35=\\tfrac{18}5$.",
-   "latwosc_est": 0.43,
-   "opowiesc": "Mamy obliczyć pole trójkąta, w którym znamy dwa boki, $|AC|=4$ i $|AB|=3$, oraz cosinus kąta między nimi, równy $\\frac45$. Pole obliczymy ze wzoru z sinusem tego kąta, więc najpierw wyznaczymy sinus.\n\n---\n\nOznaczmy kąt $BAC$ przez $\\alpha$. Z jedynki trygonometrycznej\n$$\\begin{aligned}\\sin^2\\alpha&=1-\\cos^2\\alpha\\\\&=1-\\frac{16}{25}=\\frac9{25}.\\end{aligned}$$\nSinus kąta trójkąta jest dodatni, zatem $\\sin\\alpha=\\frac35$.\n\n---\n\nPodstawiamy do wzoru na pole:\n$$\\begin{aligned}P&=\\frac12\\cdot|AB|\\cdot|AC|\\cdot\\sin\\alpha\\\\&=\\frac12\\cdot3\\cdot4\\cdot\\frac35=\\frac{18}5.\\end{aligned}$$\n\nPole trójkąta $ABC$ jest równe $\\frac{18}5$, czyli $3{,}6$. Długości $3$ i $4$ przypominają trójkąt prostokątny o bokach $3$, $4$, $5$, ale tutaj kąt między tymi bokami nie jest prosty, bo jego cosinus nie jest równy zero. Pole jest więc mniejsze od $6$."
+   "opowiesc": "Mamy obliczyć pole trójkąta, w którym znamy dwa boki, $|AC|=4$ i $|AB|=3$, oraz cosinus kąta między nimi, równy $\\frac45$. Pole obliczymy ze wzoru z sinusem tego kąta, więc najpierw wyznaczymy sinus.\n\n---\n\nOznaczmy kąt $BAC$ przez $\\alpha$. Z jedynki trygonometrycznej\n$$\\begin{aligned}\\sin^2\\alpha&=1-\\cos^2\\alpha\\\\&=1-\\frac{16}{25}=\\frac9{25}.\\end{aligned}$$\nSinus kąta trójkąta jest dodatni, zatem $\\sin\\alpha=\\frac35$.\n\n---\n\nPodstawiamy do wzoru na pole:\n$$\\begin{aligned}P&=\\frac12\\cdot|AB|\\cdot|AC|\\cdot\\sin\\alpha\\\\&=\\frac12\\cdot3\\cdot4\\cdot\\frac35=\\frac{18}5.\\end{aligned}$$\n\nPole trójkąta $ABC$ jest równe $\\frac{18}5$, czyli $3{,}6$. Długości $3$ i $4$ przypominają trójkąt prostokątny o bokach $3$, $4$, $5$, ale tutaj kąt między tymi bokami nie jest prosty, bo jego cosinus nie jest równy zero. Pole jest więc mniejsze od $6$.",
+   "latwosc_est": 0.43
   },
   {
    "id": "PP-2022-12-25.1",
@@ -1033,8 +1033,8 @@
     "Bok sześciokąta ma długość $2$; trójkąt $ABE$ jest prostokątny, a $|BE|=4$."
    ],
    "rozwiazanie": "Pole jednego z sześciu trójkątów równobocznych to $\\sqrt3$, więc $\\tfrac{a^2\\sqrt3}4=\\sqrt3$ i $a=2$. W trójkącie prostokątnym $ABE$: $|AB|=2$, $|BE|=4$, $|AE|=2\\sqrt3$. Pole: $\\tfrac12\\cdot2\\cdot2\\sqrt3=2\\sqrt3$.",
-   "latwosc_est": 0.49,
-   "opowiesc": "Mamy obliczyć pole trójkąta $ABE$, którego wierzchołki są wierzchołkami sześciokąta foremnego o polu $6\\sqrt3$. Wyznaczymy bok sześciokąta, a potem boki trójkąta.\n\n---\n\nSześciokąt foremny składa się z sześciu przystających trójkątów równobocznych. Pole każdego z nich to $6\\sqrt3:6=\\sqrt3$. Oznaczmy bok przez $a$:\n$$\\frac{a^2\\sqrt3}4=\\sqrt3,\\quad\\text{więc}\\quad a^2=4$$\ni $a=2$.\n\n---\n\nOdcinek $BE$ łączy przeciwległe wierzchołki sześciokąta, więc składa się z dwóch boków trójkątów równobocznych: $|BE|=4$. Boki $AB$ i $DE$ są równoległe i równe, a czworokąt $ABDE$ jest prostokątem. Kąt $BAE$ jest zatem prosty.\n\n---\n\nZ twierdzenia Pitagorasa\n$$|AE|=\\sqrt{4^2-2^2}=\\sqrt{12}=2\\sqrt3.$$\nPole trójkąta $ABE$:\n$$P=\\frac12\\cdot2\\cdot2\\sqrt3=2\\sqrt3.$$\n\nPoprawna jest odpowiedź C. Trójkąt $ABE$ zajmuje dokładnie trzecią część sześciokąta."
+   "opowiesc": "Mamy obliczyć pole trójkąta $ABE$, którego wierzchołki są wierzchołkami sześciokąta foremnego o polu $6\\sqrt3$. Wyznaczymy bok sześciokąta, a potem boki trójkąta.\n\n---\n\nSześciokąt foremny składa się z sześciu przystających trójkątów równobocznych. Pole każdego z nich to $6\\sqrt3:6=\\sqrt3$. Oznaczmy bok przez $a$:\n$$\\frac{a^2\\sqrt3}4=\\sqrt3,\\quad\\text{więc}\\quad a^2=4$$\ni $a=2$.\n\n---\n\nOdcinek $BE$ łączy przeciwległe wierzchołki sześciokąta, więc składa się z dwóch boków trójkątów równobocznych: $|BE|=4$. Boki $AB$ i $DE$ są równoległe i równe, a czworokąt $ABDE$ jest prostokątem. Kąt $BAE$ jest zatem prosty.\n\n---\n\nZ twierdzenia Pitagorasa\n$$|AE|=\\sqrt{4^2-2^2}=\\sqrt{12}=2\\sqrt3.$$\nPole trójkąta $ABE$:\n$$P=\\frac12\\cdot2\\cdot2\\sqrt3=2\\sqrt3.$$\n\nPoprawna jest odpowiedź C. Trójkąt $ABE$ zajmuje dokładnie trzecią część sześciokąta.",
+   "latwosc_est": 0.49
   },
   {
    "id": "PP-2022-12-25.2",
@@ -1071,8 +1071,8 @@
     "$AE$ to krótsza przekątna: dwie wysokości trójkąta równobocznego o boku $a$."
    ],
    "rozwiazanie": "$6\\cdot\\tfrac{a^2\\sqrt3}4=6\\sqrt3$, więc $a^2=4$, $a=2$. Krótsza przekątna sześciokąta foremnego to $a\\sqrt3$, czyli $|AE|=2\\sqrt3$.",
-   "latwosc_est": 0.49,
-   "opowiesc": "Mamy obliczyć długość odcinka $AE$ w sześciokącie foremnym o polu $6\\sqrt3$. Jest to krótsza przekątna sześciokąta. Najpierw z pola wyznaczymy bok.\n\n---\n\nPole sześciokąta foremnego o boku $a$ jest równe sumie pól sześciu trójkątów równobocznych:\n$$6\\cdot\\frac{a^2\\sqrt3}4=6\\sqrt3,\\quad\\text{więc}\\quad a^2=4$$\ni $a=2$.\n\n---\n\nTrójkąt $AFE$ ma dwa boki długości $2$ i kąt $120^\\circ$ między nimi. Wysokość opuszczona z wierzchołka $F$ dzieli go na dwa trójkąty prostokątne o kątach $30^\\circ$, $60^\\circ$, $90^\\circ$ i przeciwprostokątnej $2$. Dłuższa przyprostokątna każdego z nich ma długość $\\sqrt3$ i jest połową odcinka $AE$. Zatem\n$$|AE|=2\\cdot\\sqrt3=2\\sqrt3.$$\n\nPoprawna jest odpowiedź B. W sześciokącie foremnym o boku $a$ krótsza przekątna ma długość $a\\sqrt3$, a dłuższa $2a$."
+   "opowiesc": "Mamy obliczyć długość odcinka $AE$ w sześciokącie foremnym o polu $6\\sqrt3$. Jest to krótsza przekątna sześciokąta. Najpierw z pola wyznaczymy bok.\n\n---\n\nPole sześciokąta foremnego o boku $a$ jest równe sumie pól sześciu trójkątów równobocznych:\n$$6\\cdot\\frac{a^2\\sqrt3}4=6\\sqrt3,\\quad\\text{więc}\\quad a^2=4$$\ni $a=2$.\n\n---\n\nTrójkąt $AFE$ ma dwa boki długości $2$ i kąt $120^\\circ$ między nimi. Wysokość opuszczona z wierzchołka $F$ dzieli go na dwa trójkąty prostokątne o kątach $30^\\circ$, $60^\\circ$, $90^\\circ$ i przeciwprostokątnej $2$. Dłuższa przyprostokątna każdego z nich ma długość $\\sqrt3$ i jest połową odcinka $AE$. Zatem\n$$|AE|=2\\cdot\\sqrt3=2\\sqrt3.$$\n\nPoprawna jest odpowiedź B. W sześciokącie foremnym o boku $a$ krótsza przekątna ma długość $a\\sqrt3$, a dłuższa $2a$.",
+   "latwosc_est": 0.49
   },
   {
    "id": "PP-2022-12-26",
@@ -1108,8 +1108,8 @@
     "Skala to $\\tfrac{39}{13}=3$, więc wysokości są równe $3h$ i $h$, a razem dają $12$."
    ],
    "rozwiazanie": "$AB\\parallel CD$, więc trójkąty $ABO$ i $CDO$ są podobne w skali $\\tfrac{39}{13}=3$. Ich wysokości z punktu $O$ to $3h$ i $h$, a $3h+h=12$. Stąd $h=3$, a wysokość trójkąta $ABO$ jest równa $9$.",
-   "latwosc_est": 0.58,
-   "opowiesc": "Mamy obliczyć wysokość trójkąta $ABO$, którego wierzchołek $O$ jest punktem przecięcia przekątnych trapezu. Znamy wysokość trapezu i obwody trójkątów $ABO$ i $CDO$. Obwody posłużą do wyznaczenia skali podobieństwa.\n\n---\n\nPodstawy $AB$ i $CD$ są równoległe, więc kąty $OAB$ i $OCD$ są równe jako naprzemianległe. Kąty przy wierzchołku $O$ są równe jako wierzchołkowe. Trójkąty $ABO$ i $CDO$ są zatem podobne. Stosunek obwodów jest równy skali podobieństwa:\n$$k=\\frac{39}{13}=3.$$\n\n---\n\nW tej samej skali pozostają wysokości poprowadzone z punktu $O$. Jeśli wysokość trójkąta $CDO$ oznaczymy przez $h$, to wysokość trójkąta $ABO$ jest równa $3h$. Obie leżą na jednej prostej prostopadłej do podstaw i razem tworzą wysokość trapezu:\n$$3h+h=12,\\quad\\text{więc}\\quad h=3.$$\n\n---\n\nWysokość trójkąta $ABO$ to\n$$3h=3\\cdot3=9.$$\n\nPoprawna jest odpowiedź C. Odpowiedź A to wysokość mniejszego trójkąta, dlatego na końcu warto wrócić do pytania i sprawdzić, o który trójkąt chodzi."
+   "opowiesc": "Mamy obliczyć wysokość trójkąta $ABO$, którego wierzchołek $O$ jest punktem przecięcia przekątnych trapezu. Znamy wysokość trapezu i obwody trójkątów $ABO$ i $CDO$. Obwody posłużą do wyznaczenia skali podobieństwa.\n\n---\n\nPodstawy $AB$ i $CD$ są równoległe, więc kąty $OAB$ i $OCD$ są równe jako naprzemianległe. Kąty przy wierzchołku $O$ są równe jako wierzchołkowe. Trójkąty $ABO$ i $CDO$ są zatem podobne. Stosunek obwodów jest równy skali podobieństwa:\n$$k=\\frac{39}{13}=3.$$\n\n---\n\nW tej samej skali pozostają wysokości poprowadzone z punktu $O$. Jeśli wysokość trójkąta $CDO$ oznaczymy przez $h$, to wysokość trójkąta $ABO$ jest równa $3h$. Obie leżą na jednej prostej prostopadłej do podstaw i razem tworzą wysokość trapezu:\n$$3h+h=12,\\quad\\text{więc}\\quad h=3.$$\n\n---\n\nWysokość trójkąta $ABO$ to\n$$3h=3\\cdot3=9.$$\n\nPoprawna jest odpowiedź C. Odpowiedź A to wysokość mniejszego trójkąta, dlatego na końcu warto wrócić do pytania i sprawdzić, o który trójkąt chodzi.",
+   "latwosc_est": 0.58
   },
   {
    "id": "PP-2022-12-27",
@@ -1145,8 +1145,8 @@
     "Podstaw $x=0$: $9+(y-3)^2=13$."
    ],
    "rozwiazanie": "Dla $x=0$: $9+(y-3)^2=13$, $(y-3)^2=4$, więc $y-3=2$ lub $y-3=-2$. Stąd $y=5$ lub $y=1$: punkty $(0,1)$ i $(0,5)$.",
-   "latwosc_est": 0.65,
-   "opowiesc": "Mamy znaleźć punkty, w których okrąg $(x-3)^2+(y-3)^2=13$ przecina oś $Oy$. Każdy punkt tej osi ma pierwszą współrzędną równą zero, więc do równania okręgu podstawimy $x=0$.\n\n---\n\nOtrzymujemy równanie z jedną niewiadomą:\n$$\\begin{aligned}(0-3)^2+(y-3)^2&=13\\\\9+(y-3)^2&=13\\\\(y-3)^2&=4.\\end{aligned}$$\n\n---\n\nKwadrat jest równy $4$, gdy podnoszona liczba to $2$ albo $-2$:\n$$y-3=2\\quad\\text{lub}\\quad y-3=-2.$$\nStąd $y=5$ lub $y=1$.\n\nOkrąg przecina oś $Oy$ w punktach $(0,1)$ i $(0,5)$, czyli poprawna jest odpowiedź A. Środek okręgu ma drugą współrzędną równą $3$, a punkty przecięcia leżą symetrycznie, dwie jednostki pod nim i nad nim."
+   "opowiesc": "Mamy znaleźć punkty, w których okrąg $(x-3)^2+(y-3)^2=13$ przecina oś $Oy$. Każdy punkt tej osi ma pierwszą współrzędną równą zero, więc do równania okręgu podstawimy $x=0$.\n\n---\n\nOtrzymujemy równanie z jedną niewiadomą:\n$$\\begin{aligned}(0-3)^2+(y-3)^2&=13\\\\9+(y-3)^2&=13\\\\(y-3)^2&=4.\\end{aligned}$$\n\n---\n\nKwadrat jest równy $4$, gdy podnoszona liczba to $2$ albo $-2$:\n$$y-3=2\\quad\\text{lub}\\quad y-3=-2.$$\nStąd $y=5$ lub $y=1$.\n\nOkrąg przecina oś $Oy$ w punktach $(0,1)$ i $(0,5)$, czyli poprawna jest odpowiedź A. Środek okręgu ma drugą współrzędną równą $3$, a punkty przecięcia leżą symetrycznie, dwie jednostki pod nim i nad nim.",
+   "latwosc_est": 0.65
   },
   {
    "id": "PP-2022-12-28",
@@ -1182,8 +1182,8 @@
     "Oblicz iloczyn $\\tfrac13\\cdot(-3)$."
    ],
    "rozwiazanie": "$\\tfrac13\\cdot(-3)=-1$, więc proste $k$ i $l$ są prostopadłe.",
-   "latwosc_est": 0.64,
-   "opowiesc": "Mamy określić wzajemne położenie prostych $y=\\frac13x-1$ i $y=-3x+6$. Rozstrzygają o tym współczynniki kierunkowe.\n\n---\n\nWspółczynniki kierunkowe to $\\frac13$ i $-3$. Są różne, więc proste nie są równoległe i mają dokładnie jeden punkt wspólny. Odpadają odpowiedzi A i D.\n\n---\n\nSprawdzamy warunek prostopadłości. Dwie proste są prostopadłe, gdy iloczyn ich współczynników kierunkowych jest równy $-1$:\n$$\\frac13\\cdot(-3)=-1.$$\nWarunek jest spełniony.\n\nPoprawna jest odpowiedź B. Punkt $(0,-1)$ z odpowiedzi C leży tylko na prostej $k$. Dla $x=0$ na prostej $l$ otrzymujemy $y=6$."
+   "opowiesc": "Mamy określić wzajemne położenie prostych $y=\\frac13x-1$ i $y=-3x+6$. Rozstrzygają o tym współczynniki kierunkowe.\n\n---\n\nWspółczynniki kierunkowe to $\\frac13$ i $-3$. Są różne, więc proste nie są równoległe i mają dokładnie jeden punkt wspólny. Odpadają odpowiedzi A i D.\n\n---\n\nSprawdzamy warunek prostopadłości. Dwie proste są prostopadłe, gdy iloczyn ich współczynników kierunkowych jest równy $-1$:\n$$\\frac13\\cdot(-3)=-1.$$\nWarunek jest spełniony.\n\nPoprawna jest odpowiedź B. Punkt $(0,-1)$ z odpowiedzi C leży tylko na prostej $k$. Dla $x=0$ na prostej $l$ otrzymujemy $y=6$.",
+   "latwosc_est": 0.64
   },
   {
    "id": "PP-2022-12-29",
@@ -1219,8 +1219,8 @@
     "$\\dfrac{m-2}{2m-1}=-1$."
    ],
    "rozwiazanie": "Współczynnik kierunkowy prostej $AB$: $\\dfrac{m-2}{2m-1}=-1$, czyli $m-2=-2m+1$, $3m=3$, $m=1$. Wtedy $B=(2,1)$.",
-   "latwosc_est": 0.73,
-   "opowiesc": "Mamy znaleźć liczbę $m$, dla której prosta przechodząca przez punkty $A=(1,2)$ i $B=(2m,m)$ jest równoległa do prostej $y=-x-1$. Proste równoległe mają równe współczynniki kierunkowe, więc prosta $AB$ musi mieć współczynnik $-1$.\n\n---\n\nWspółczynnik kierunkowy prostej przechodzącej przez dwa punkty to iloraz różnicy drugich i różnicy pierwszych współrzędnych:\n$$\\frac{m-2}{2m-1}=-1.$$\nZakładamy, że $m\\ne\\frac12$. Dla $m=\\frac12$ prosta $AB$ jest pionowa i nie może być równoległa do $k$.\n\n---\n\nMnożymy obie strony przez $2m-1$:\n$$\\begin{aligned}m-2&=-(2m-1)\\\\m-2&=-2m+1\\\\3m&=3\\\\m&=1.\\end{aligned}$$\n\nPoprawna jest odpowiedź B. Dla $m=1$ punkt $B$ ma współrzędne $(2,1)$: przechodząc z $A$ do $B$, przesuwamy się o $1$ w prawo i o $1$ w dół, tak jak na prostej o współczynniku $-1$."
+   "opowiesc": "Mamy znaleźć liczbę $m$, dla której prosta przechodząca przez punkty $A=(1,2)$ i $B=(2m,m)$ jest równoległa do prostej $y=-x-1$. Proste równoległe mają równe współczynniki kierunkowe, więc prosta $AB$ musi mieć współczynnik $-1$.\n\n---\n\nWspółczynnik kierunkowy prostej przechodzącej przez dwa punkty to iloraz różnicy drugich i różnicy pierwszych współrzędnych:\n$$\\frac{m-2}{2m-1}=-1.$$\nZakładamy, że $m\\ne\\frac12$. Dla $m=\\frac12$ prosta $AB$ jest pionowa i nie może być równoległa do $k$.\n\n---\n\nMnożymy obie strony przez $2m-1$:\n$$\\begin{aligned}m-2&=-(2m-1)\\\\m-2&=-2m+1\\\\3m&=3\\\\m&=1.\\end{aligned}$$\n\nPoprawna jest odpowiedź B. Dla $m=1$ punkt $B$ ma współrzędne $(2,1)$: przechodząc z $A$ do $B$, przesuwamy się o $1$ w prawo i o $1$ w dół, tak jak na prostej o współczynniku $-1$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2022-12-30.1",
@@ -1257,8 +1257,8 @@
     "$V=\\tfrac13\\cdot9^2\\cdot9$."
    ],
    "rozwiazanie": "Podstawą jest kwadrat o boku $9$, a wysokość ostrosłupa jest równa krawędzi sześcianu: $V=\\tfrac13\\cdot81\\cdot9=243$.",
-   "latwosc_est": 0.64,
-   "opowiesc": "Mamy obliczyć objętość ostrosłupa, którego podstawą jest dolna ściana sześcianu, a wierzchołkiem środek górnej ściany. Skorzystamy ze wzoru $V=\\frac13\\cdot P_p\\cdot H$.\n\n---\n\nPodstawa jest kwadratem o boku $9$, więc\n$$P_p=9^2=81.$$\nPunkt $W$ leży na górnej ścianie, więc jego odległość od podstawy jest równa krawędzi sześcianu: $H=9$.\n\n---\n\nPodstawiamy:\n$$V=\\frac13\\cdot81\\cdot9=27\\cdot9=243.$$\n\nPoprawna jest odpowiedź A. Objętość całego sześcianu to $729$, a ostrosłup o tej samej podstawie i tej samej wysokości zajmuje jego trzecią część."
+   "opowiesc": "Mamy obliczyć objętość ostrosłupa, którego podstawą jest dolna ściana sześcianu, a wierzchołkiem środek górnej ściany. Skorzystamy ze wzoru $V=\\frac13\\cdot P_p\\cdot H$.\n\n---\n\nPodstawa jest kwadratem o boku $9$, więc\n$$P_p=9^2=81.$$\nPunkt $W$ leży na górnej ścianie, więc jego odległość od podstawy jest równa krawędzi sześcianu: $H=9$.\n\n---\n\nPodstawiamy:\n$$V=\\frac13\\cdot81\\cdot9=27\\cdot9=243.$$\n\nPoprawna jest odpowiedź A. Objętość całego sześcianu to $729$, a ostrosłup o tej samej podstawie i tej samej wysokości zajmuje jego trzecią część.",
+   "latwosc_est": 0.64
   },
   {
    "id": "PP-2022-12-30.2",
@@ -1294,8 +1294,8 @@
     "Przyprostokątne to $9$ i $\\tfrac{9\\sqrt2}2$; oblicz przeciwprostokątną z twierdzenia Pitagorasa."
    ],
    "rozwiazanie": "Niech $O$ będzie środkiem podstawy $ABCD$. $|AO|=\\tfrac{9\\sqrt2}2$, $|OW|=9$. $|AW|^2=\\tfrac{81}2+81=\\tfrac{243}2$, więc $|AW|=\\tfrac{9\\sqrt6}2$. $\\cos\\alpha=\\dfrac{|AO|}{|AW|}=\\dfrac{9\\sqrt2}{9\\sqrt6}=\\dfrac1{\\sqrt3}=\\dfrac{\\sqrt3}3$.",
-   "latwosc_est": 0.51,
-   "opowiesc": "Mamy obliczyć cosinus kąta między krawędzią boczną ostrosłupa a płaszczyzną podstawy. Kąt prostej z płaszczyzną mierzymy między prostą a jej rzutem prostokątnym, więc zaczniemy od znalezienia rzutu krawędzi $AW$.\n\n---\n\nOznaczmy przez $O$ środek kwadratu $ABCD$. Leży on dokładnie pod punktem $W$, dlatego rzutem krawędzi $AW$ na podstawę jest odcinek $AO$. Szukany kąt $\\alpha$ to kąt $WAO$ w trójkącie prostokątnym $AOW$.\n\n---\n\nOdcinek $AO$ jest połową przekątnej kwadratu o boku $9$:\n$$|AO|=\\frac{9\\sqrt2}2.$$\nDruga przyprostokątna to wysokość ostrosłupa, $|OW|=9$.\n\n---\n\nPrzeciwprostokątną obliczamy z twierdzenia Pitagorasa:\n$$\\begin{aligned}|AW|^2&=\\left(\\frac{9\\sqrt2}2\\right)^2+9^2\\\\&=\\frac{81}2+81=\\frac{243}2.\\end{aligned}$$\nZatem\n$$|AW|=\\frac{9\\sqrt3}{\\sqrt2}=\\frac{9\\sqrt6}2.$$\n\n---\n\nCosinus kąta ostrego to stosunek przyprostokątnej leżącej przy tym kącie do przeciwprostokątnej:\n$$\\cos\\alpha=\\frac{|AO|}{|AW|}=\\frac{9\\sqrt2}{9\\sqrt6}=\\frac1{\\sqrt3}=\\frac{\\sqrt3}3.$$\n\nCosinus kąta nachylenia krawędzi bocznej do płaszczyzny podstawy jest równy $\\frac{\\sqrt3}3$. Długość krawędzi sześcianu się skróciła, więc w każdym sześcianie kąt ten jest taki sam."
+   "opowiesc": "Mamy obliczyć cosinus kąta między krawędzią boczną ostrosłupa a płaszczyzną podstawy. Kąt prostej z płaszczyzną mierzymy między prostą a jej rzutem prostokątnym, więc zaczniemy od znalezienia rzutu krawędzi $AW$.\n\n---\n\nOznaczmy przez $O$ środek kwadratu $ABCD$. Leży on dokładnie pod punktem $W$, dlatego rzutem krawędzi $AW$ na podstawę jest odcinek $AO$. Szukany kąt $\\alpha$ to kąt $WAO$ w trójkącie prostokątnym $AOW$.\n\n---\n\nOdcinek $AO$ jest połową przekątnej kwadratu o boku $9$:\n$$|AO|=\\frac{9\\sqrt2}2.$$\nDruga przyprostokątna to wysokość ostrosłupa, $|OW|=9$.\n\n---\n\nPrzeciwprostokątną obliczamy z twierdzenia Pitagorasa:\n$$\\begin{aligned}|AW|^2&=\\left(\\frac{9\\sqrt2}2\\right)^2+9^2\\\\&=\\frac{81}2+81=\\frac{243}2.\\end{aligned}$$\nZatem\n$$|AW|=\\frac{9\\sqrt3}{\\sqrt2}=\\frac{9\\sqrt6}2.$$\n\n---\n\nCosinus kąta ostrego to stosunek przyprostokątnej leżącej przy tym kącie do przeciwprostokątnej:\n$$\\cos\\alpha=\\frac{|AO|}{|AW|}=\\frac{9\\sqrt2}{9\\sqrt6}=\\frac1{\\sqrt3}=\\frac{\\sqrt3}3.$$\n\nCosinus kąta nachylenia krawędzi bocznej do płaszczyzny podstawy jest równy $\\frac{\\sqrt3}3$. Długość krawędzi sześcianu się skróciła, więc w każdym sześcianie kąt ten jest taki sam.",
+   "latwosc_est": 0.51
   },
   {
    "id": "PP-2022-12-31",
@@ -1330,8 +1330,8 @@
     "$(3a)^3=27a^3$."
    ],
    "rozwiazanie": "$V=a^3$, a objętość sześcianu $\\mathcal G$ to $(3a)^3=27a^3=27V$.",
-   "latwosc_est": 0.58,
-   "opowiesc": "Mamy porównać objętości dwóch sześcianów, z których drugi ma krawędź trzy razy dłuższą. Zapiszemy obie objętości za pomocą długości $a$.\n\n---\n\nObjętość sześcianu $\\mathcal F$ to $V=a^3$. Krawędź sześcianu $\\mathcal G$ ma długość $3a$, więc jego objętość jest równa\n$$(3a)^3=3^3\\cdot a^3=27a^3.$$\n\n---\n\nPonieważ $a^3=V$, objętość sześcianu $\\mathcal G$ wynosi $27V$.\n\nPoprawna jest odpowiedź D. Możemy to sobie wyobrazić: większy sześcian da się ułożyć z małych, po trzy wzdłuż każdej krawędzi, czyli z $3\\cdot3\\cdot3=27$ sztuk."
+   "opowiesc": "Mamy porównać objętości dwóch sześcianów, z których drugi ma krawędź trzy razy dłuższą. Zapiszemy obie objętości za pomocą długości $a$.\n\n---\n\nObjętość sześcianu $\\mathcal F$ to $V=a^3$. Krawędź sześcianu $\\mathcal G$ ma długość $3a$, więc jego objętość jest równa\n$$(3a)^3=3^3\\cdot a^3=27a^3.$$\n\n---\n\nPonieważ $a^3=V$, objętość sześcianu $\\mathcal G$ wynosi $27V$.\n\nPoprawna jest odpowiedź D. Możemy to sobie wyobrazić: większy sześcian da się ułożyć z małych, po trzy wzdłuż każdej krawędzi, czyli z $3\\cdot3\\cdot3=27$ sztuk.",
+   "latwosc_est": 0.58
   },
   {
    "id": "PP-2022-12-32",
@@ -1366,8 +1366,8 @@
     "Wygrywające to $2$ części z $2+7=9$."
    ],
    "rozwiazanie": "Na każde $2$ losy wygrywające przypada $7$ przegrywających, więc wygrywające stanowią $\\tfrac2{2+7}=\\tfrac29$ wszystkich losów.",
-   "latwosc_est": 0.76,
-   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że kupiony los wygrywa, gdy stosunek losów wygrywających do przegrywających jest równy $2:7$. Prawdopodobieństwo to udział losów wygrywających we wszystkich losach, więc potrzebujemy ich łącznej liczby.\n\n---\n\nStosunek $2:7$ oznacza, że na każde $2$ losy wygrywające przypada $7$ przegrywających. Możemy więc zapisać, że losów wygrywających jest $2k$, a przegrywających $7k$. Wszystkich losów jest\n$$2k+7k=9k.$$\n\n---\n\nKażdy los ma jednakową szansę zakupu, zatem\n$$P=\\frac{2k}{9k}=\\frac29.$$\n\nPoprawna jest odpowiedź C. Ułamek $\\frac27$ z odpowiedzi D porównuje losy wygrywające z przegrywającymi, a w prawdopodobieństwie porównujemy je ze wszystkimi."
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że kupiony los wygrywa, gdy stosunek losów wygrywających do przegrywających jest równy $2:7$. Prawdopodobieństwo to udział losów wygrywających we wszystkich losach, więc potrzebujemy ich łącznej liczby.\n\n---\n\nStosunek $2:7$ oznacza, że na każde $2$ losy wygrywające przypada $7$ przegrywających. Możemy więc zapisać, że losów wygrywających jest $2k$, a przegrywających $7k$. Wszystkich losów jest\n$$2k+7k=9k.$$\n\n---\n\nKażdy los ma jednakową szansę zakupu, zatem\n$$P=\\frac{2k}{9k}=\\frac29.$$\n\nPoprawna jest odpowiedź C. Ułamek $\\frac27$ z odpowiedzi D porównuje losy wygrywające z przegrywającymi, a w prawdopodobieństwie porównujemy je ze wszystkimi.",
+   "latwosc_est": 0.76
   },
   {
    "id": "PP-2022-12-33",
@@ -1396,15 +1396,15 @@
     }
    ],
    "uwagi": [
-    "Zagadnienie spoza podstawy programowej z 2024 r (odchylenie standardowe). Wartość odchylenia jest podana, więc do rozwiązania wystarcza średnia."
+    "Zagadnienie spoza podstawy programowej z 2024 r. (odchylenie standardowe). Wartość odchylenia jest podana, więc do rozwiązania wystarcza średnia."
    ],
    "hint": [
     "Oblicz średnią liczbę wykiełkowanych nasion.",
     "Przedział ma końce $140-14$ i $140+14$."
    ],
    "rozwiazanie": "Średnia: $\\tfrac{133+140+119+147+161}5=\\tfrac{700}5=140$. Przedział: od $140-14=126$ do $140+14=154$. Mieszczą się w nim liczby $133$, $140$ i $147$, czyli donice I, II i IV.",
-   "latwosc_est": 0.61,
-   "opowiesc": "Mamy wskazać donice, w których liczba wykiełkowanych nasion różni się od średniej najwyżej o jedno odchylenie standardowe. Odchylenie jest podane: $\\sigma=14$. Musimy obliczyć średnią, a potem końce przedziału.\n\n---\n\nDodajemy liczby nasion ze wszystkich pięciu donic i dzielimy przez $5$:\n$$\\begin{aligned}&\\frac{133+140+119+147+161}5\\\\&=\\frac{700}5=140.\\end{aligned}$$\n\n---\n\nPrzedział zaczyna się o $14$ poniżej średniej i kończy o $14$ powyżej niej:\n$$\\begin{aligned}140-14&=126,\\\\140+14&=154.\\end{aligned}$$\n\n---\n\nSprawdzamy kolejne donice. Liczby $133$, $140$ i $147$ leżą między $126$ a $154$. Liczba $119$ jest za mała, a $161$ za duża.\n\nWarunek spełniają donice I, II i IV. Odchylenie standardowe mówi, jak bardzo wyniki są rozproszone wokół średniej: im jest większe, tym szerszy jest przedział."
+   "opowiesc": "Mamy wskazać donice, w których liczba wykiełkowanych nasion różni się od średniej najwyżej o jedno odchylenie standardowe. Odchylenie jest podane: $\\sigma=14$. Musimy obliczyć średnią, a potem końce przedziału.\n\n---\n\nDodajemy liczby nasion ze wszystkich pięciu donic i dzielimy przez $5$:\n$$\\begin{aligned}&\\frac{133+140+119+147+161}5\\\\&=\\frac{700}5=140.\\end{aligned}$$\n\n---\n\nPrzedział zaczyna się o $14$ poniżej średniej i kończy o $14$ powyżej niej:\n$$\\begin{aligned}140-14&=126,\\\\140+14&=154.\\end{aligned}$$\n\n---\n\nSprawdzamy kolejne donice. Liczby $133$, $140$ i $147$ leżą między $126$ a $154$. Liczba $119$ jest za mała, a $161$ za duża.\n\nWarunek spełniają donice I, II i IV. Odchylenie standardowe mówi, jak bardzo wyniki są rozproszone wokół średniej: im jest większe, tym szerszy jest przedział.",
+   "latwosc_est": 0.61
   }
  ]
 }

@@ -55,6 +55,8 @@ Aplikacja dobiera formy gramatyczne do płci ucznia (domyślnie po imieniu, do z
 
 **Znajdź błąd**: fałszywe rozumowanie (np. „dowód”, że 2 = 1), w którym uczeń wskazuje błędny krok. Po pierwszym chybionym wskazaniu dostaje drugą szansę, potem wyjaśnienie błędu i uwagę, gdzie ta pułapka czeka na maturze. Rozumowania z poziomu ucznia, najpierw nieobejrzane; treść w `matura/data/bledy.json`. Bez punktów i bez wpływu na prognozę; w ustawieniach ucznia zostaje tylko lista obejrzanych rozumowań.
 
+**Powrót do przeszłości**: sekcja na końcu listy w zakładce Ćwicz z zadaniami z dawnych matur o zagadnieniach, których nie ma w podstawie programowej z 2024 r. (na przykład twierdzenie o dwusiecznej kąta, odchylenie standardowe, indukcja matematyczna). Każdy temat zaczyna się krótkim objaśnieniem. Tych zadań nie ma w ćwiczeniach, tematach, quizie, powtórkach, próbie generalnej ani na ścieżce. Ich wyniki nie zmieniają prognozy ani stanu wymagań i nie wchodzą do statystyk zadań. Próba generalna z arkusza, z którego pochodzą, ma przez to mniej niż pełną liczbę punktów, a wynik podaje się względem punktów pozostałych zadań. Lista tematów i zadań: `matura/data/poza.json`.
+
 **Ciekawostki** (po włączeniu w Ustawieniach): ciekawostka dnia na Starcie i po zadaniu jedna jeszcze nieczytana ciekawostka z działu tego zadania. Treść w `matura/data/content.json` (pole `ciekawostki`), lista w panelu właściciela.
 
 ## Prognoza wyniku

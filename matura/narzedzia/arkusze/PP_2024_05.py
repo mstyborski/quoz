@@ -280,7 +280,7 @@ t('19', 'wybor', 1, 'IV', 'VII.2', WYB + '\n\nLiczba $\\sin^320^\\circ+\\cos^220
 t('20', 'wybor', 1, 'III', 'VIII.7', 'Dany jest trójkąt $KLM$, w którym $|KM|=a$, $|LM|=b$ oraz $a\\ne b$. Dwusieczna kąta $KML$ przecina bok $KL$ w punkcie $N$ takim, że $|KN|=c$, $|NL|=d$ oraz $|MN|=e$ (zobacz rysunek).\n\n' + WYB + '\n\nW trójkącie $KLM$ prawdziwa jest równość', rysunek=fig20(),
   opcje={'A': '$a\\cdot b=c\\cdot d$', 'B': '$a\\cdot d=b\\cdot c$', 'C': '$a\\cdot c=b\\cdot d$', 'D': '$a\\cdot b=e\\cdot e$'}, poprawna='B',
   bledy={'A': 'Proporcja z twierdzenia o dwusiecznej to $\\tfrac ac=\\tfrac bd$; mnożymy „na krzyż”.', 'C': 'Pomylone odcinki: bok $a$ jest po tej samej stronie co odcinek $c$, więc $\\tfrac ac=\\tfrac bd$.', 'D': 'Twierdzenie o dwusiecznej nie mówi o długości $e$ odcinka $MN$.'},
-  uwagi=[POZA[:-1] + ' (twierdzenie o dwusiecznej kąta).'],
+  uwagi=[POZA + ' (twierdzenie o dwusiecznej kąta).'],
   hint=['Dwusieczna dzieli przeciwległy bok w stosunku długości boków, które z nią sąsiadują.', '$\\dfrac ac=\\dfrac bd$.'],
   rozwiazanie='Z twierdzenia o dwusiecznej kąta: $\\dfrac{|KM|}{|KN|}=\\dfrac{|LM|}{|NL|}$, czyli $\\dfrac ac=\\dfrac bd$, a stąd $a\\cdot d=b\\cdot c$.')
 

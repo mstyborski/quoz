@@ -83,7 +83,7 @@ Mock Q Matury pokazuje stan sprzed przenosin na Supabase: `e2e_matura.py` i `e2e
 Ten sam test na serwerze Supabase (Postgres 16 lokalnie, Deno; bez Dockera i bez połączenia z Supabase):
 
 ```
-bash tests/supabase/uruchom.sh           # baza z supabase/migrations, serwer tests/supabase/serwer.ts na 8794: e2e_matura, import, logowanie, poziomy, odświeżanie, minuta oddechu, prośby o dostęp (e2e_matura_nabor)
+bash tests/supabase/uruchom.sh           # baza z supabase/migrations, serwer tests/supabase/serwer.ts na 8794: e2e_matura, import, logowanie, poziomy, odświeżanie, minuta oddechu, prośby o dostęp (e2e_matura_nabor), „Powrót do przeszłości” (e2e_matura_przeszlosc)
 bash tests/supabase/uruchom.sh serwer    # tylko baza i serwer: http://localhost:8794/matura/?k=ABC234
 bash tests/supabase/uruchom.sh logowanie [katalog_na_zrzuty]   # logowanie przez Google, Apple i e-mail (tests/e2e_matura_logowanie.py)
 ```

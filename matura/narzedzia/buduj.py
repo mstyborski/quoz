@@ -20,7 +20,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 DATA = os.path.join(ROOT, 'matura', 'data')
 ONLY_CHECK = '--sprawdz' in sys.argv
 TYPES = {'wybor', 'pf', 'uzupelnij', 'krotka', 'otwarte'}
-KAT_COLS = ['id', 'arkusz', 'poziom', 'nr', 'typ', 'pkt', 'wym_ogolne', 'wym_szczegolowe', 'latwosc_cke', 'blizniak_od', 'tp', 'latwosc_est', 'op']
+KAT_COLS = ['id', 'arkusz', 'poziom', 'nr', 'typ', 'pkt', 'wym_ogolne', 'wym_szczegolowe', 'latwosc_cke', 'blizniak_od', 'tp', 'latwosc_est', 'op', 'pz']
 errors, warns = [], []
 
 
@@ -146,6 +146,15 @@ def main():
     files = sorted(glob.glob(os.path.join(DATA, 'arkusze', '*.json')))
     OPOW = opowiesci(); OPOW_ALL = dict(OPOW)
     seen, sheets, rows, mathq, hashes = set(), [], [], [], {}
+    # zadania spoza podstawy z 2024 r. (sekcja „Powrót do przeszłości”); źródłem jest poza.json, a kolumna pz katalogu wskazuje temat
+    POZA = json.load(open(os.path.join(DATA, 'poza.json'), encoding='utf-8'))
+    PZ = {z: tp['id'] for tp in POZA['tematy'] for z in tp['z']}
+    if len(PZ) != sum(len(tp['z']) for tp in POZA['tematy']): err('poza.json', 'zadanie wpisane w dwóch miejscach')
+    for tp in POZA['tematy']:
+        for f in ('n', 'o'):
+            for disp, tex in math_segments(tp[f]):
+                if disp is None: err('poza.json', f'{tp["id"]}: niezamknięty znak $ przy „{tex}”')
+                else: mathq.append(['poza ' + tp['id'], f, disp, tex])
     topic_re = [(tp['id'], re.compile(tp['k'], re.I) if tp.get('k') else None) for tp in TOPICS]
     for fp in files:
         raw = open(fp, 'rb').read()
@@ -176,8 +185,12 @@ def main():
             txt = (t.get('tresc') or '') + ' ' + (t.get('wstep') or '')
             tp = [tid for tid, rx in topic_re if rx and rx.search(txt)]
             rows.append([t['id'], t['arkusz'], t['poziom'], t['nr'], t['typ'], t['pkt'], t.get('wym_ogolne') or [],
-                         t['wym_szczegolowe'], t.get('latwosc_cke'), t.get('blizniak_od'), tp, t.get('latwosc_est'), hsh(t['opowiesc']) if t.get('opowiesc') else None])
+                         t['wym_szczegolowe'], t.get('latwosc_cke'), t.get('blizniak_od'), tp, t.get('latwosc_est'), hsh(t['opowiesc']) if t.get('opowiesc') else None, None if t['id'] in POZA['zostaja'] else PZ.get(t.get('blizniak_od') or t['id'])])
+            if not {t['id'], t.get('blizniak_od')} & {*PZ, *POZA['zostaja']} and any(re.search(r'poza podstaw|poza (zakres|podstawę)|nie występuje w podstawie', u) for u in t.get('uwagi') or []):
+                warn(t['id'], 'uwaga mówi o zagadnieniu spoza podstawy, a zadania nie ma w poza.json')
         if meta.get('pkt') and pk != meta['pkt']: warn(ark, f'suma punktów {pk} ≠ {meta["pkt"]} z nagłówka arkusza')
+    for z in [*PZ, *POZA['zostaja']]:
+        if z not in seen: err('poza.json', f'nieznane zadanie {z}')
     for k in OPOW: err(k, 'opowieść do nieistniejącego zadania (data/opowiesci)')
     ruch_js = open(os.path.join(ROOT, 'matura', 'ruch.js'), encoding='utf-8').read()   # ruchome rysunki „@ruch nazwa”
     for tid, txt in OPOW_ALL.items():
@@ -258,6 +271,7 @@ def main():
         for r in idx['wiersze']: r[ci] = 1 if r[0] in ids else r[ci]
     core['arkusze'] = [{k: v for k, v in m.items() if k != 'kolejnosc'} for m in sheets]
     core['zal'] = {k: sorted(v) for k, v in sorted(G.items())}   # graf dla aplikacji: wymaganie → bezpośrednie fundamenty (źródłem jest zaleznosci.csv)
+    core['poza'] = [{k: tp[k] for k in ('id', 'n', 'o')} for tp in POZA['tematy']]   # tematy sekcji „Powrót do przeszłości” (źródłem jest poza.json)
     core_raw = json.dumps(core, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
     open(os.path.join(DATA, 'content.json'), 'wb').write(core_raw)
     kat = {'wersja': 1, 'rdzen': h8(core_raw), 'pliki': hashes, 'kol': KAT_COLS, 'zadania': rows}

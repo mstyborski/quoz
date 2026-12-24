@@ -348,7 +348,7 @@ t('32', 'wybor', 1, 'III', 'XII.1', 'Na loterii stosunek liczby losów wygrywaj�
 t('33', 'otwarte', 2, 'III', 'XII.2', 'W eksperymencie badano kiełkowanie nasion w pięciu donicach. Na koniec eksperymentu policzono wykiełkowane nasiona w każdej z donic:\n\n- w I donicy – $133$ nasiona\n- w II donicy – $140$ nasion\n- w III donicy – $119$ nasion\n- w IV donicy – $147$ nasion\n- w V donicy – $161$ nasion.\n\nOdchylenie standardowe liczby wykiełkowanych nasion jest równe ${\\sigma=14}$.\n\n**Podaj numery donic, w których liczba wykiełkowanych nasion mieści się w przedziale określonym przez jedno odchylenie standardowe od średniej. Zapisz obliczenia.**',
   schemat=[{'pkt': 2, 'kryterium': 'Końce przedziału $126$ i $154$ oraz numery donic: I, II, IV.'},
            {'pkt': 1, 'kryterium': 'Obliczenie średniej liczby wykiełkowanych nasion: $140$.'}],
-  uwagi=[POZA[:-1] + ' (odchylenie standardowe). Wartość odchylenia jest podana, więc do rozwiązania wystarcza średnia.'],
+  uwagi=[POZA + ' (odchylenie standardowe). Wartość odchylenia jest podana, więc do rozwiązania wystarcza średnia.'],
   hint=['Oblicz średnią liczbę wykiełkowanych nasion.', 'Przedział ma końce $140-14$ i $140+14$.'],
   rozwiazanie='Średnia: $\\tfrac{133+140+119+147+161}5=\\tfrac{700}5=140$. Przedział: od $140-14=126$ do $140+14=154$. Mieszczą się w nim liczby $133$, $140$ i $147$, czyli donice I, II i IV.')
 

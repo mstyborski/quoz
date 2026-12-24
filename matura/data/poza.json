@@ -1,0 +1,19 @@
+{
+ "opis": "Zadania, które wykraczają poza podstawę programową z 2024 r. Aplikacja pokazuje je tylko w sekcji „Powrót do przeszłości”. Bliźniak dołącza do oryginału sam, chyba że jest na liście „zostaja”. Na tej liście są zadania, które mimo związku z takim zagadnieniem zostają w zwykłych ćwiczeniach.",
+ "tematy": [
+  {"id": "dwusieczna", "n": "Twierdzenie o dwusiecznej kąta", "o": "Dwusieczna kąta trójkąta dzieli przeciwległy bok w takim stosunku, w jakim są długości dwóch pozostałych boków. Jeżeli dwusieczna kąta $ABC$ przecina bok $AC$ w punkcie $D$, to $\\dfrac{|AD|}{|DC|}=\\dfrac{|AB|}{|BC|}$.", "z": ["PP-2024-05-20", "PP-2022-09-22"]},
+  {"id": "odchylenie", "n": "Odchylenie standardowe", "o": "Odchylenie standardowe $\\sigma$ opisuje, jak bardzo dane są rozproszone wokół średniej $\\overline{x}$. Jest to pierwiastek ze średniej arytmetycznej kwadratów różnic między danymi a średnią.", "z": ["PP-2022-12-33"]},
+  {"id": "odbicie", "n": "Wykres funkcji $y=f(-x)$", "o": "Wykres funkcji $y=f(-x)$ jest odbiciem wykresu funkcji $y=f(x)$ względem osi $Oy$: punkt $(x,\\,y)$ przechodzi na punkt $(-x,\\,y)$.", "z": ["PP-2024-05-14.4"]},
+  {"id": "indukcja", "n": "Indukcja matematyczna", "o": "Dowód indukcyjny ma dwa kroki. Najpierw sprawdzamy twierdzenie dla $n=1$. Potem pokazujemy, że jeżeli jest ono prawdziwe dla pewnej liczby $k$, to jest prawdziwe także dla $k+1$. Stąd wynika, że twierdzenie zachodzi dla każdej liczby całkowitej dodatniej.", "z": ["PR-2003-05X-20"]},
+  {"id": "ciaglosc", "n": "Ciągłość funkcji w punkcie", "o": "Funkcja $f$ jest ciągła w punkcie $x_0$ należącym do przedziału, w którym jest określona, gdy istnieje granica $\\lim\\limits_{x\\to x_0}f(x)$ i jest ona równa wartości $f(x_0)$.", "z": ["PR-2003-01X-13", "PR-2003-05X-12"]},
+  {"id": "zlozenie", "n": "Złożenie funkcji", "o": "W złożeniu $g\\circ f$ wynik funkcji $f$ staje się argumentem funkcji $g$: $(g\\circ f)(x)=g(f(x))$. Najpierw działa więc funkcja $f$, a po niej funkcja $g$.", "z": ["PR-2003-05X-15"]},
+  {"id": "cotangens", "n": "Cotangens", "o": "Cotangens jest ilorazem cosinusa i sinusa: $\\operatorname{ctg}x=\\dfrac{\\cos x}{\\sin x}$ dla $\\sin x\\ne0$. Dla kątów, dla których tangens jest określony i różny od zera, jest jego odwrotnością.", "z": ["PR-2002-05X-17"]},
+  {"id": "izometrie", "n": "Izometrie płaszczyzny", "o": "Izometria to przekształcenie, które zachowuje odległości: obrazy dwóch punktów są od siebie tak samo oddalone jak same punkty. Izometriami są między innymi przesunięcia, obroty i symetrie.", "z": ["PR-2002-05X-13"]},
+  {"id": "jednokladnosc", "n": "Jednokładność", "o": "W jednokładności o środku $S$ i skali $k\\ne0$ obrazem punktu $A$ jest taki punkt $A'$, że $\\overrightarrow{SA'}=k\\cdot\\overrightarrow{SA}$. Gdy $k\\lt0$, środek jednokładności leży między punktem a jego obrazem.", "z": ["PR-2003-05X-14"]},
+  {"id": "kula", "n": "Stożek opisany na kuli", "o": "Stożek jest opisany na kuli, gdy kula jest styczna do jego podstawy i do każdej tworzącej. Przekrój osiowy sprowadza takie zadanie do trójkąta równoramiennego z okręgiem wpisanym.", "z": ["PR-2003-01X-21"]}
+ ],
+ "zostaja": {
+  "PR-2003-01X-17": "wystarcza twierdzenie Pitagorasa, iloczyn skalarny nie jest potrzebny",
+  "PR-2002-05X-17-B": "w bliźniaku zamiast cotangensa jest tangens"
+ }
+}

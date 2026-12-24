@@ -141,3 +141,4 @@ python3 tests/e2e_matura_opinie.py http://localhost:$PORT
 python3 tests/e2e_matura_nabor.py http://localhost:$PORT
 python3 tests/e2e_matura_przenosiny.py http://localhost:$PORT
 python3 tests/e2e_matura_statystyki.py http://localhost:$PORT
+python3 tests/e2e_matura_przeszlosc.py http://localhost:$PORT

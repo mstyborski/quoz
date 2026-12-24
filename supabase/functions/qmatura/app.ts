@@ -24,7 +24,7 @@ const TRYB: Record<string, string> = { a: 'arkusz po kolei', w: 'wybór ucznia',
 const FEELS: Record<string, string> = { ok: 'Rozumiem', doubt: 'Mam wątpliwość', talk: 'Chcę omówić', slip: 'Rozumiem, pomyłka' };
 const PSRC: Record<string, 1> = { zadanie: 1, menu: 1, ciekawostka: 1 };
 // rodzaje serii zadań (zdarzenie sesja); nazwy dla prowadzącego ma SEST w index.html
-const SEST = ['proba', 'sciezka', 'tydzien', 'powtorki', 'dobrane', 'dzial', 'wybor', 'szybka', 'krok', 'wyzwania'];
+const SEST = ['proba', 'sciezka', 'tydzien', 'powtorki', 'dobrane', 'dzial', 'wybor', 'szybka', 'krok', 'wyzwania', 'przeszlosc'];
 const MST: Record<string, 1> = { 'pasuje': 1, 'nie pasuje': 1, 'do wyboru': 1, 'prośba': 1 };
 const DURS = [15, 30, 45, 60, 90];
 const ANKN = 13;
