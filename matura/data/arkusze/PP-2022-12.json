@@ -1,0 +1,1410 @@
+{
+ "arkusz": {
+  "id": "PP-2022-12",
+  "nazwa": "Diagnostyczna CKE PP, grudzień 2022",
+  "poziom": "PP",
+  "pkt": 46,
+  "kolejnosc": 7.2
+ },
+ "tasks": [
+  {
+   "id": "PP-2022-12-1",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\left(5\\cdot5^{\\frac12}\\right)^{\\frac13}$ jest równa",
+   "opcje": {
+    "A": "$\\sqrt[6]5$",
+    "B": "$\\sqrt[3]{25}$",
+    "C": "$\\sqrt5$",
+    "D": "$\\sqrt[3]5$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Przy mnożeniu potęg o tej samej podstawie wykładniki się dodaje: $1+\\tfrac12=\\tfrac32$, a nie mnoży.",
+    "B": "To $5^{\\frac23}$, a wykładnik jest równy $\\tfrac32\\cdot\\tfrac13=\\tfrac12$.",
+    "D": "To $5^{\\frac13}$; pominięty czynnik $5^{\\frac12}$ pod nawiasem."
+   },
+   "hint": [
+    "Zapisz iloczyn w nawiasie jako jedną potęgę piątki.",
+    "$5\\cdot5^{\\frac12}=5^{\\frac32}$, a $\\tfrac32\\cdot\\tfrac13=\\tfrac12$."
+   ],
+   "rozwiazanie": "$\\left(5\\cdot5^{\\frac12}\\right)^{\\frac13}=\\left(5^{\\frac32}\\right)^{\\frac13}=5^{\\frac12}=\\sqrt5$.",
+   "latwosc_est": 0.71,
+   "opowiesc": "Mamy uprościć liczbę $\\left(5\\cdot5^{\\frac12}\\right)^{\\frac13}$. Wszystkie potęgi mają podstawę $5$, więc wystarczy uporządkować wykładniki, zaczynając od nawiasu.\n\n---\n\nLiczba $5$ to $5^1$. Przy mnożeniu potęg o tej samej podstawie wykładniki dodajemy:\n$$5\\cdot5^{\\frac12}=5^{1+\\frac12}=5^{\\frac32}.$$\n\n---\n\nPrzy potęgowaniu potęgi wykładniki mnożymy:\n$$\\left(5^{\\frac32}\\right)^{\\frac13}=5^{\\frac32\\cdot\\frac13}=5^{\\frac12}=\\sqrt5.$$\n\nPoprawna jest odpowiedź C. Pierwiastek sześcienny z odpowiedzi D powstałby wtedy, gdyby w nawiasie stała sama piątka."
+  },
+  {
+   "id": "PP-2022-12-2",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.8"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Pan Nowak kupił obligacje Skarbu Państwa za $40\\,000$ zł oprocentowane $7\\%$ w skali roku. Odsetki są naliczane i kapitalizowane co rok.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWartość obligacji kupionych przez pana Nowaka będzie po dwóch latach równa",
+   "szerokie": 1,
+   "opcje": {
+    "A": "$40\\,000\\cdot(1{,}07)^2$ zł",
+    "B": "$40\\,000\\cdot(1{,}7)^2$ zł",
+    "C": "$40\\,000\\cdot1{,}14$ zł",
+    "D": "$40\\,000\\cdot1{,}49$ zł"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Wzrost o $7\\%$ to mnożenie przez $1{,}07$; mnożenie przez $1{,}7$ oznacza wzrost o $70\\%$.",
+    "C": "Tak byłoby bez kapitalizacji. Odsetki za drugi rok liczy się od kwoty powiększonej już o odsetki za pierwszy rok.",
+    "D": "Liczba $0{,}49$ to $0{,}7^2$; po dwóch latach mnożnik jest równy $1{,}07^2=1{,}1449$."
+   },
+   "hint": [
+    "Ile razy wzrasta kwota po jednym roku?",
+    "Po roku: $40\\,000\\cdot1{,}07$. Po drugim roku ta nowa kwota znów rośnie o $7\\%$."
+   ],
+   "rozwiazanie": "Po każdym roku kwota rośnie $1{,}07$ raza, więc po dwóch latach wartość obligacji to $40\\,000\\cdot1{,}07\\cdot1{,}07=40\\,000\\cdot(1{,}07)^2$ zł, czyli $45\\,796$ zł.",
+   "latwosc_est": 0.78,
+   "opowiesc": "Mamy zapisać wartość obligacji po dwóch latach. Kupiono je za $40\\,000$ zł, oprocentowanie wynosi $7\\%$ w skali roku, a odsetki co rok powiększają kwotę. Prześledzimy, co dzieje się z nią rok po roku.\n\n---\n\nWzrost o $7\\%$ oznacza, że do całej kwoty dochodzi $0{,}07$ jej wartości. Kwota zostaje więc pomnożona przez $1+0{,}07=1{,}07$. Po pierwszym roku obligacje są warte\n$$40\\,000\\cdot1{,}07=42\\,800\\ \\text{zł}.$$\n\n---\n\nW drugim roku odsetki liczymy od tej nowej kwoty, więc mnożymy przez $1{,}07$ jeszcze raz:\n$$\\begin{aligned}&40\\,000\\cdot1{,}07\\cdot1{,}07\\\\&=40\\,000\\cdot(1{,}07)^2.\\end{aligned}$$\n\nPoprawna jest odpowiedź A. Po dwóch latach obligacje są warte $45\\,796$ zł. W odpowiedzi C pominięto odsetki od odsetek: $40\\,000\\cdot1{,}14$ to $45\\,600$ zł, czyli o $196$ zł mniej."
+  },
+  {
+   "id": "PP-2022-12-3",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 3",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IV.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Właściciel sklepu kupił w hurtowni $50$ par identycznych spodni po $x$ zł za parę i $40$ identycznych marynarek po $y$ zł za sztukę. Za zakupy w hurtowni zapłacił $8000$ zł. Po doliczeniu marży $50\\%$ na każdą parę spodni i $20\\%$ na każdą marynarkę ceny detaliczne spodni i marynarki były jednakowe.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nCenę pary spodni $x$ oraz cenę marynarki $y$, jakie trzeba zapłacić w hurtowni, można obliczyć z układu równań",
+   "szerokie": 1,
+   "opcje": {
+    "A": "$\\begin{cases}x+y=8000\\\\ 0{,}5x=0{,}2y\\end{cases}$",
+    "B": "$\\begin{cases}50x+40y=8000\\\\ 0{,}5x=0{,}2y\\end{cases}$",
+    "C": "$\\begin{cases}50x+40y=8000\\\\ 1{,}5x=1{,}2y\\end{cases}$",
+    "D": "$\\begin{cases}x+y=8000\\\\ 1{,}5x=1{,}2y\\end{cases}$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Pominięte liczby sztuk ($50$ i $40$), a w drugim równaniu przyrównane same marże.",
+    "B": "Drugie równanie porównuje same marże, a równe mają być całe ceny detaliczne.",
+    "D": "W pierwszym równaniu trzeba uwzględnić liczby sztuk: $50x+40y$."
+   },
+   "hint": [
+    "Ile kosztowało $50$ par spodni, a ile $40$ marynarek?",
+    "Cena powiększona o $50\\%$ to $1{,}5x$, a cena powiększona o $20\\%$ to $1{,}2y$."
+   ],
+   "rozwiazanie": "Zakupy: $50x+40y=8000$. Ceny detaliczne: $1{,}5x$ i $1{,}2y$; są równe, więc $1{,}5x=1{,}2y$. To układ C, a jego rozwiązanie to $x=80$, $y=100$.",
+   "latwosc_est": 0.58,
+   "opowiesc": "Mamy wybrać układ równań opisujący zakupy w hurtowni. Para spodni kosztuje $x$ zł, a marynarka $y$ zł. W treści są dwie informacje: łączny koszt zakupów i równość cen detalicznych. Każda z nich da jedno równanie.\n\n---\n\nZa $50$ par spodni zapłacono $50x$ zł, a za $40$ marynarek $40y$ zł. Razem było to $8000$ zł:\n$$50x+40y=8000.$$\n\n---\n\nCena detaliczna to cena z hurtowni powiększona o marżę. Dla spodni marża wynosi $50\\%$, więc cena detaliczna to $1{,}5x$. Dla marynarki marża wynosi $20\\%$, więc cena detaliczna to $1{,}2y$. Te ceny są jednakowe:\n$$1{,}5x=1{,}2y.$$\n\nPoprawna jest odpowiedź C. Równanie $0{,}5x=0{,}2y$ oznaczałoby równość samych marż, a o tej treść zadania nie mówi. Rozwiązaniem układu są liczby $x=80$ i $y=100$: spodnie i marynarka kosztują w sklepie po $120$ zł."
+  },
+  {
+   "id": "PP-2022-12-4",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 4",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "II.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "4",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Liczby rzeczywiste $x$ i $y$ są dodatnie oraz $x\\ne y$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWyrażenie $\\dfrac1{x-y}+\\dfrac1{x+y}$ można przekształcić do postaci",
+   "opcje": {
+    "A": "$\\dfrac2{x-y}$",
+    "B": "$\\dfrac2{x^2-y^2}$",
+    "C": "$\\dfrac{2x}{x^2-y^2}$",
+    "D": "$\\dfrac{-2xy}{x+y}$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Ułamki mają różne mianowniki, więc najpierw trzeba je sprowadzić do wspólnego mianownika.",
+    "B": "Dodane liczniki bez rozszerzenia ułamków: po rozszerzeniu to $(x+y)+(x-y)=2x$.",
+    "D": "Wspólnym mianownikiem jest $(x-y)(x+y)$, a licznik to suma $(x+y)+(x-y)$."
+   },
+   "hint": [
+    "Wspólnym mianownikiem jest $(x-y)(x+y)$.",
+    "W liczniku otrzymasz $(x+y)+(x-y)$."
+   ],
+   "rozwiazanie": "$\\dfrac1{x-y}+\\dfrac1{x+y}=\\dfrac{(x+y)+(x-y)}{(x-y)(x+y)}=\\dfrac{2x}{x^2-y^2}$.",
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy dodać ułamki $\\dfrac1{x-y}$ i $\\dfrac1{x+y}$. Mianowniki są różne, więc postępujemy tak jak ze zwykłymi ułamkami: szukamy wspólnego mianownika.\n\n---\n\nWspólnym mianownikiem jest iloczyn $(x-y)(x+y)$. Pierwszy ułamek rozszerzamy przez $x+y$, a drugi przez $x-y$:\n$$\\frac{x+y}{(x-y)(x+y)}+\\frac{x-y}{(x-y)(x+y)}.$$\n\n---\n\nDodajemy liczniki. Składniki $y$ i $-y$ się redukują:\n$$(x+y)+(x-y)=2x.$$\nW mianowniku rozpoznajemy różnicę kwadratów, więc cała suma jest równa\n$$\\frac{2x}{x^2-y^2}.$$\n\nPoprawna jest odpowiedź C. Możemy ją sprawdzić na liczbach: dla $x=2$ i $y=1$ mamy $\\frac11+\\frac13=\\frac43$, a wzór daje $\\frac{4}{4-1}=\\frac43$."
+  },
+  {
+   "id": "PP-2022-12-5",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 5",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "5",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWszystkich różnych liczb naturalnych czterocyfrowych, w których zapisie dziesiętnym wszystkie cyfry są różne, jest",
+   "opcje": {
+    "A": "$9\\cdot8\\cdot7\\cdot6$",
+    "B": "$9\\cdot9\\cdot8\\cdot7$",
+    "C": "$10\\cdot9\\cdot8\\cdot7$",
+    "D": "$9\\cdot10\\cdot10\\cdot10$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Pominięta cyfra $0$: na drugim miejscu może ona stać, więc jest tam $9$ możliwości.",
+    "C": "Policzone też zapisy zaczynające się od $0$; na pierwszym miejscu jest $9$ możliwości.",
+    "D": "To liczba wszystkich liczb czterocyfrowych, także z powtarzającymi się cyframi."
+   },
+   "hint": [
+    "Jakie cyfry mogą stać na pierwszym miejscu?",
+    "Na drugim miejscu nie może stać cyfra już użyta, ale może stać $0$."
+   ],
+   "rozwiazanie": "Pierwsza cyfra: $9$ możliwości (bez $0$). Druga: $9$ (z $0$, bez użytej cyfry). Trzecia: $8$. Czwarta: $7$. Razem $9\\cdot9\\cdot8\\cdot7=4536$.",
+   "latwosc_est": 0.72,
+   "opowiesc": "Mamy policzyć, ile jest liczb czterocyfrowych o wszystkich cyfrach różnych. Będziemy wybierać cyfry po kolei, od lewej do prawej, i liczyć możliwości na każdym miejscu.\n\n---\n\nNa pierwszym miejscu nie może stać $0$, bo liczba nie byłaby czterocyfrowa. Zostaje $9$ możliwości: od $1$ do $9$.\n\n---\n\nNa drugim miejscu może stać już $0$, ale nie może powtórzyć się pierwsza cyfra. Z dziesięciu cyfr odpada jedna, więc znów mamy $9$ możliwości. Na trzecim miejscu odpadają dwie użyte cyfry i zostaje $8$ możliwości, a na czwartym odpadają trzy i zostaje $7$.\n\n---\n\nZgodnie z regułą mnożenia takich liczb jest\n$$9\\cdot9\\cdot8\\cdot7=4536.$$\n\nPoprawna jest odpowiedź B. Dwie dziewiątki w tym iloczynie mają różne pochodzenie: pierwsza bierze się z wykluczenia zera, a druga z wykluczenia cyfry już użytej."
+  },
+  {
+   "id": "PP-2022-12-6",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 6",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.9",
+    "V.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "6",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Funkcja $f$ jest określona wzorem $f(x)=-\\log x$ dla wszystkich liczb rzeczywistych dodatnich $x$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWartość funkcji $f$ dla argumentu $x=\\sqrt{10}$ jest równa",
+   "opcje": {
+    "A": "$2$",
+    "B": "$\\left(-\\tfrac12\\right)$",
+    "C": "$\\tfrac12$",
+    "D": "$(-2)$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "$\\log100=2$, a tutaj logarytmujemy $\\sqrt{10}=10^{\\frac12}$.",
+    "C": "Pominięty minus stojący przed logarytmem.",
+    "D": "To $-\\log100$; dla $\\sqrt{10}$ wykładnik jest równy $\\tfrac12$."
+   },
+   "hint": [
+    "Zapis $\\log x$ bez podstawy oznacza logarytm przy podstawie $10$.",
+    "$\\sqrt{10}=10^{\\frac12}$; pamiętaj o minusie we wzorze funkcji."
+   ],
+   "rozwiazanie": "$f(\\sqrt{10})=-\\log\\sqrt{10}=-\\log10^{\\frac12}=-\\tfrac12$.",
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy obliczyć wartość funkcji $f(x)=-\\log x$ dla $x=\\sqrt{10}$. Logarytm zapisany bez podstawy to logarytm dziesiętny, więc warto przedstawić argument jako potęgę liczby $10$.\n\n---\n\nPierwiastek kwadratowy to potęga o wykładniku $\\frac12$, zatem $\\sqrt{10}=10^{\\frac12}$. Logarytm dziesiętny podaje wykładnik potęgi, do której trzeba podnieść $10$, czyli\n$$\\log\\sqrt{10}=\\log10^{\\frac12}=\\frac12.$$\n\n---\n\nWe wzorze funkcji przed logarytmem stoi minus:\n$$f\\left(\\sqrt{10}\\right)=-\\log\\sqrt{10}=-\\frac12.$$\n\nPoprawna jest odpowiedź B. Znak wyniku można było przewidzieć: liczba $\\sqrt{10}$ jest większa od $1$, więc jej logarytm jest dodatni, a wartość funkcji $f$ ujemna."
+  },
+  {
+   "id": "PP-2022-12-7.1",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 7.1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "7.1",
+   "typ": "krotka",
+   "pkt": 1,
+   "tresc": "**Zapisz zbiór wszystkich wartości funkcji $f$.**",
+   "wstep": "W kartezjańskim układzie współrzędnych $(x,y)$ przedstawiono fragment wykresu funkcji kwadratowej $f(x)=ax^2+bx+c$. Wierzchołek paraboli, która jest wykresem funkcji $f$, ma współrzędne $(5,-3)$. Jeden z punktów przecięcia paraboli z osią $Ox$ układu współrzędnych ma współrzędne $(4,0)$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 312 312\" width=\"312\" height=\"312\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"12\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"288\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"48\" y1=\"288\" x2=\"48\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"72\" y1=\"288\" x2=\"72\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"96\" y1=\"288\" x2=\"96\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"288\" x2=\"120\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"144\" y1=\"288\" x2=\"144\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"168\" y1=\"288\" x2=\"168\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"192\" y1=\"288\" x2=\"192\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"216\" y1=\"288\" x2=\"216\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"240\" y1=\"288\" x2=\"240\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"264\" y1=\"288\" x2=\"264\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"288\" y1=\"288\" x2=\"288\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"288\" x2=\"288\" y2=\"288\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"264\" x2=\"288\" y2=\"264\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"240\" x2=\"288\" y2=\"240\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"216\" x2=\"288\" y2=\"216\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"192\" x2=\"288\" y2=\"192\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"168\" x2=\"288\" y2=\"168\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"144\" x2=\"288\" y2=\"144\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"120\" x2=\"288\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"96\" x2=\"288\" y2=\"96\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"72\" x2=\"288\" y2=\"72\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"48\" x2=\"288\" y2=\"48\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"288\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"192\" x2=\"298\" y2=\"192\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"96\" y1=\"294\" x2=\"96\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"300\" y=\"208\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">x</text><text x=\"108\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">y</text><text x=\"24\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">−3</text><text x=\"48\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"72\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">−1</text><text x=\"120\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"144\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"168\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"184\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"216\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">5</text><text x=\"248\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">6</text><text x=\"264\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">7</text><text x=\"288\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">8</text><text x=\"91\" y=\"292\" text-anchor=\"end\" font-size=\"12\">−4</text><text x=\"91\" y=\"268\" text-anchor=\"end\" font-size=\"12\">−3</text><text x=\"91\" y=\"244\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"91\" y=\"220\" text-anchor=\"end\" font-size=\"12\">−1</text><text x=\"91\" y=\"172\" text-anchor=\"end\" font-size=\"12\">1</text><text x=\"91\" y=\"148\" text-anchor=\"end\" font-size=\"12\">2</text><text x=\"91\" y=\"124\" text-anchor=\"end\" font-size=\"12\">3</text><text x=\"91\" y=\"100\" text-anchor=\"end\" font-size=\"12\">4</text><text x=\"91\" y=\"76\" text-anchor=\"end\" font-size=\"12\">5</text><text x=\"91\" y=\"52\" text-anchor=\"end\" font-size=\"12\">6</text><text x=\"91\" y=\"28\" text-anchor=\"end\" font-size=\"12\">7</text><text x=\"91\" y=\"206\" text-anchor=\"end\" font-size=\"12\">0</text><polyline points=\"172.2,24 173.3,35.8 174.4,47.4 175.5,58.6 176.6,69.6 177.7,80.2 178.8,90.6 179.9,100.6 180.9,110.4 182,119.8 183.1,129 184.2,137.8 185.3,146.4 186.4,154.6 187.5,162.6 188.6,170.2 189.7,177.6 190.8,184.6 191.9,191.4 193,197.9 194.1,204 195.2,209.8 196.3,215.4 197.4,220.7 198.5,225.6 199.6,230.2 200.7,234.6 201.8,238.6 202.9,242.4 204,245.9 205,249 206.1,251.8 207.2,254.4 208.3,256.7 209.4,258.6 210.5,260.2 211.6,261.6 212.7,262.6 213.8,263.4 214.9,263.9 216,264 217.1,263.9 218.2,263.4 219.3,262.6 220.4,261.6 221.5,260.2 222.6,258.6 223.7,256.7 224.8,254.4 225.9,251.8 227,249 228,245.9 229.1,242.4 230.2,238.6 231.3,234.6 232.4,230.2 233.5,225.6 234.6,220.7 235.7,215.4 236.8,209.8 237.9,204 239,197.9 240.1,191.4 241.2,184.6 242.3,177.6 243.4,170.2 244.5,162.6 245.6,154.7 246.7,146.4 247.8,137.8 248.9,129 250,119.8 251.1,110.4 252.1,100.6 253.2,90.6 254.3,80.2 255.4,69.6 256.5,58.6 257.6,47.4 258.7,35.9 259.8,24\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"141.6\" y=\"86.4\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y = f(x)</text></svg>",
+   "luki": [
+    {
+     "etykieta": "Zbiorem wartości funkcji $f$ jest przedział",
+     "odpowiedz": "[-3,+∞)",
+     "akceptowane": [
+      "[-3,+∞)",
+      "[-3,∞)",
+      "<-3,+∞)",
+      "<-3,∞)",
+      "[-3,+oo)",
+      "[-3,oo)",
+      "[-3,+inf)",
+      "[-3,inf)"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "(-3,+∞)": "Liczba $-3$ jest wartością funkcji: $f(5)=-3$, więc przedział jest z lewej strony domknięty.",
+     "(-∞,-3]": "Ramiona paraboli są skierowane w górę, więc $-3$ jest wartością najmniejszą.",
+     "[5,+∞)": "Liczba $5$ to argument, dla którego funkcja ma wartość najmniejszą."
+    }
+   },
+   "hint": [
+    "Wartości funkcji odczytujemy z osi $Oy$.",
+    "Najniższym punktem paraboli jest wierzchołek $(5,-3)$."
+   ],
+   "rozwiazanie": "Wierzchołek $(5,-3)$ jest najniższym punktem paraboli, a ramiona są skierowane w górę. Zbiorem wartości jest $[-3,+\\infty)$.",
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy zapisać zbiór wartości funkcji kwadratowej, której wykres widzimy na rysunku. Zbiór wartości tworzą wszystkie drugie współrzędne punktów wykresu, dlatego patrzymy na niego w kierunku osi $Oy$.\n\n---\n\nRamiona paraboli są skierowane w górę, więc jej najniższym punktem jest wierzchołek $(5,-3)$. Najmniejszą wartością funkcji jest zatem $-3$, przyjmowana dla $x=5$.\n\n---\n\nRamiona wznoszą się bez ograniczeń, więc funkcja przyjmuje każdą wartość większą od $-3$. Zbiorem wartości jest przedział\n$$[-3,+\\infty).$$\n\nPrzedział jest domknięty przy liczbie $-3$, ponieważ funkcja tę wartość przyjmuje. Przy symbolu $+\\infty$ zawsze stawiamy nawias okrągły."
+  },
+  {
+   "id": "PP-2022-12-7.2",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 7.2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.9",
+    "V.8"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "7.2",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wyznacz wzór funkcji kwadratowej $f$ w postaci kanonicznej. Zapisz obliczenia.**",
+   "wstep": "W kartezjańskim układzie współrzędnych $(x,y)$ przedstawiono fragment wykresu funkcji kwadratowej $f(x)=ax^2+bx+c$. Wierzchołek paraboli, która jest wykresem funkcji $f$, ma współrzędne $(5,-3)$. Jeden z punktów przecięcia paraboli z osią $Ox$ układu współrzędnych ma współrzędne $(4,0)$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 312 312\" width=\"312\" height=\"312\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"12\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"288\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"48\" y1=\"288\" x2=\"48\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"72\" y1=\"288\" x2=\"72\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"96\" y1=\"288\" x2=\"96\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"288\" x2=\"120\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"144\" y1=\"288\" x2=\"144\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"168\" y1=\"288\" x2=\"168\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"192\" y1=\"288\" x2=\"192\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"216\" y1=\"288\" x2=\"216\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"240\" y1=\"288\" x2=\"240\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"264\" y1=\"288\" x2=\"264\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"288\" y1=\"288\" x2=\"288\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"288\" x2=\"288\" y2=\"288\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"264\" x2=\"288\" y2=\"264\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"240\" x2=\"288\" y2=\"240\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"216\" x2=\"288\" y2=\"216\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"192\" x2=\"288\" y2=\"192\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"168\" x2=\"288\" y2=\"168\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"144\" x2=\"288\" y2=\"144\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"120\" x2=\"288\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"96\" x2=\"288\" y2=\"96\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"72\" x2=\"288\" y2=\"72\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"48\" x2=\"288\" y2=\"48\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"288\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"192\" x2=\"298\" y2=\"192\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"96\" y1=\"294\" x2=\"96\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"300\" y=\"208\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">x</text><text x=\"108\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\">y</text><text x=\"24\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">−3</text><text x=\"48\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"72\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">−1</text><text x=\"120\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"144\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"168\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"184\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"216\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">5</text><text x=\"248\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">6</text><text x=\"264\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">7</text><text x=\"288\" y=\"206\" text-anchor=\"middle\" font-size=\"12\">8</text><text x=\"91\" y=\"292\" text-anchor=\"end\" font-size=\"12\">−4</text><text x=\"91\" y=\"268\" text-anchor=\"end\" font-size=\"12\">−3</text><text x=\"91\" y=\"244\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"91\" y=\"220\" text-anchor=\"end\" font-size=\"12\">−1</text><text x=\"91\" y=\"172\" text-anchor=\"end\" font-size=\"12\">1</text><text x=\"91\" y=\"148\" text-anchor=\"end\" font-size=\"12\">2</text><text x=\"91\" y=\"124\" text-anchor=\"end\" font-size=\"12\">3</text><text x=\"91\" y=\"100\" text-anchor=\"end\" font-size=\"12\">4</text><text x=\"91\" y=\"76\" text-anchor=\"end\" font-size=\"12\">5</text><text x=\"91\" y=\"52\" text-anchor=\"end\" font-size=\"12\">6</text><text x=\"91\" y=\"28\" text-anchor=\"end\" font-size=\"12\">7</text><text x=\"91\" y=\"206\" text-anchor=\"end\" font-size=\"12\">0</text><polyline points=\"172.2,24 173.3,35.8 174.4,47.4 175.5,58.6 176.6,69.6 177.7,80.2 178.8,90.6 179.9,100.6 180.9,110.4 182,119.8 183.1,129 184.2,137.8 185.3,146.4 186.4,154.6 187.5,162.6 188.6,170.2 189.7,177.6 190.8,184.6 191.9,191.4 193,197.9 194.1,204 195.2,209.8 196.3,215.4 197.4,220.7 198.5,225.6 199.6,230.2 200.7,234.6 201.8,238.6 202.9,242.4 204,245.9 205,249 206.1,251.8 207.2,254.4 208.3,256.7 209.4,258.6 210.5,260.2 211.6,261.6 212.7,262.6 213.8,263.4 214.9,263.9 216,264 217.1,263.9 218.2,263.4 219.3,262.6 220.4,261.6 221.5,260.2 222.6,258.6 223.7,256.7 224.8,254.4 225.9,251.8 227,249 228,245.9 229.1,242.4 230.2,238.6 231.3,234.6 232.4,230.2 233.5,225.6 234.6,220.7 235.7,215.4 236.8,209.8 237.9,204 239,197.9 240.1,191.4 241.2,184.6 242.3,177.6 243.4,170.2 244.5,162.6 245.6,154.7 246.7,146.4 247.8,137.8 248.9,129 250,119.8 251.1,110.4 252.1,100.6 253.2,90.6 254.3,80.2 255.4,69.6 256.5,58.6 257.6,47.4 258.7,35.9 259.8,24\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"141.6\" y=\"86.4\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y = f(x)</text></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $f(x)=3(x-5)^2-3$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis $f(x)=a(x-5)^2-3$ albo $f(x)=a(x-4)(x-6)$, albo postać ogólna $f(x)=3x^2-30x+72$."
+    }
+   ],
+   "hint": [
+    "Postać kanoniczna to $f(x)=a(x-p)^2+q$, gdzie $(p,q)$ jest wierzchołkiem.",
+    "Podstaw punkt $(4,0)$ do wzoru $f(x)=a(x-5)^2-3$."
+   ],
+   "rozwiazanie": "Wierzchołek $(5,-3)$: $f(x)=a(x-5)^2-3$. Punkt $(4,0)$ należy do wykresu: $a(4-5)^2-3=0$, więc $a=3$. Zatem $f(x)=3(x-5)^2-3$.",
+   "latwosc_est": 0.57,
+   "opowiesc": "Mamy wyznaczyć wzór funkcji w postaci kanonicznej $f(x)=a(x-p)^2+q$, gdzie $(p,q)$ to wierzchołek paraboli. Wierzchołek znamy, więc brakuje tylko współczynnika $a$. Znajdziemy go dzięki drugiemu znanemu punktowi.\n\n---\n\nWierzchołek ma współrzędne $(5,-3)$, stąd $p=5$ i $q=-3$:\n$$f(x)=a(x-5)^2-3.$$\n\n---\n\nPunkt $(4,0)$ należy do wykresu, więc $f(4)=0$. Podstawiamy:\n$$\\begin{aligned}a(4-5)^2-3&=0\\\\a\\cdot1&=3\\\\a&=3.\\end{aligned}$$\n\n---\n\nSzukany wzór to\n$$f(x)=3(x-5)^2-3.$$\n\nSprawdzimy go na drugim miejscu zerowym. Parabola jest symetryczna względem prostej $x=5$, więc przecina oś $Ox$ także w punkcie $(6,0)$. Rzeczywiście, $f(6)=3\\cdot1-3=0$. Dodatni współczynnik $a$ zgadza się z ramionami skierowanymi w górę."
+  },
+  {
+   "id": "PP-2022-12-8",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 8",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "8",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dana jest nierówność kwadratowa $$(3x-9)(x+k)<0$$ z niewiadomą $x$ i parametrem $k\\in\\mathbb R$. Rozwiązaniem tej nierówności jest przedział $(-2,3)$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $k$ jest równa",
+   "opcje": {
+    "A": "$(-2)$",
+    "B": "$2$",
+    "C": "$(-3)$",
+    "D": "$3$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Miejscem zerowym czynnika $x+k$ jest $-k$. Skoro $-k=-2$, to $k=2$.",
+    "C": "Miejsce zerowe $3$ pochodzi od czynnika $3x-9$, a nie od $x+k$.",
+    "D": "Dla $k=3$ przedziałem rozwiązań byłby $(-3,3)$."
+   },
+   "hint": [
+    "Końce przedziału rozwiązań to miejsca zerowe lewej strony nierówności.",
+    "Czynnik $3x-9$ zeruje się dla $x=3$, więc $x+k$ zeruje się dla $x=-2$."
+   ],
+   "rozwiazanie": "Miejsca zerowe lewej strony to $3$ (z czynnika $3x-9$) i $-k$. Końcami przedziału są $-2$ i $3$, więc $-k=-2$, czyli $k=2$.",
+   "latwosc_est": 0.77,
+   "opowiesc": "Mamy znaleźć liczbę $k$, dla której rozwiązaniem nierówności $(3x-9)(x+k)<0$ jest przedział $(-2,3)$. Końce tego przedziału są miejscami zerowymi lewej strony, więc porównamy je z miejscami zerowymi czynników.\n\n---\n\nCzynnik $3x-9$ jest równy zero dla $x=3$. To prawy koniec przedziału. Lewy koniec, czyli $-2$, musi więc pochodzić od czynnika $x+k$.\n\n---\n\nPodstawiamy $x=-2$ i żądamy, aby czynnik był równy zero:\n$$-2+k=0,\\quad\\text{czyli}\\quad k=2.$$\n\n---\n\nSprawdzamy: dla $k=2$ mamy nierówność $(3x-9)(x+2)<0$. Lewa strona to funkcja kwadratowa o dodatnim współczynniku przy $x^2$, więc wartości ujemne przyjmuje między miejscami zerowymi, czyli w przedziale $(-2,3)$.\n\nPoprawna jest odpowiedź B. Warto zapamiętać, że czynnik $x+k$ zeruje się dla liczby przeciwnej do $k$. Stąd bierze się zmiana znaku."
+  },
+  {
+   "id": "PP-2022-12-9",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 9",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "V.8"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "9",
+   "typ": "krotka",
+   "pkt": 1,
+   "tresc": "Dana jest funkcja kwadratowa $f(x)=ax^2+bx+c$, gdzie $a$, $b$ i $c$ są liczbami rzeczywistymi takimi, że $a\\ne0$ oraz $c<0$. Funkcja $f$ nie ma miejsc zerowych.\n\n**Dokończ zdanie tak, aby było prawdziwe. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.**\n\nWykres funkcji $f$ leży w całości\n\n**A.** nad osią $Ox$, **B.** pod osią $Ox$,\n\nponieważ\n\n**1.** $a<0$ i $b^2-4ac<0$.\n\n**2.** $a>0$ i $b^2-4ac<0$.\n\n**3.** $a<0$ i $b^2-4ac=0$.",
+   "luki": [
+    {
+     "etykieta": "Litera (A albo B):",
+     "odpowiedz": "B",
+     "akceptowane": [
+      "B",
+      "b"
+     ]
+    },
+    {
+     "etykieta": "Numer (1, 2 albo 3):",
+     "odpowiedz": "1",
+     "akceptowane": [
+      "1",
+      "1."
+     ]
+    }
+   ],
+   "schemat": [
+    {
+     "pkt": 1,
+     "kryterium": "Obie części odpowiedzi poprawne: B1."
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "A": "$f(0)=c<0$, więc punkt $(0,c)$ wykresu leży pod osią $Ox$, a wykres nie przecina tej osi."
+    },
+    "2": {
+     "2": "Przy $a>0$ ramiona są skierowane w górę i wykres nie mógłby leżeć w całości pod osią $Ox$.",
+     "3": "Gdy $b^2-4ac=0$, funkcja ma jedno miejsce zerowe, a z założenia nie ma żadnego."
+    }
+   },
+   "hint": [
+    "Po której stronie osi $Ox$ leży punkt $(0,c)$?",
+    "Brak miejsc zerowych oznacza ujemny wyróżnik. Jak muszą być skierowane ramiona paraboli?"
+   ],
+   "rozwiazanie": "Punkt $(0,c)$ należy do wykresu i leży pod osią $Ox$, bo $c<0$. Wykres nie przecina osi $Ox$, więc cały leży pod nią. Ramiona są zatem skierowane w dół ($a<0$), a wyróżnik jest ujemny. Odpowiedź B1.",
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy ustalić, po której stronie osi $Ox$ leży cała parabola, i wskazać uzasadnienie. Wiemy, że $c<0$ i że funkcja nie ma miejsc zerowych.\n\n---\n\nZaczynamy od punktu, który znamy. Dla $x=0$ mamy $f(0)=c$, więc wykres przechodzi przez punkt $(0,c)$. Skoro $c<0$, punkt ten leży pod osią $Ox$.\n\n---\n\nBrak miejsc zerowych oznacza, że parabola nie ma punktów wspólnych z osią $Ox$. Ma pod nią punkt $(0,c)$, a przejście na drugą stronę wymagałoby przecięcia osi. Cały wykres leży zatem pod osią, co odpowiada literze B.\n\n---\n\nPozostaje uzasadnienie. Parabola leżąca w całości pod osią $Ox$ ma ramiona skierowane w dół, więc $a<0$. Brak miejsc zerowych oznacza ujemny wyróżnik, czyli $b^2-4ac<0$. Oba warunki zapisano w punkcie 1.\n\nPoprawna odpowiedź to B1. W punkcie 3 wyróżnik jest równy zero, a wtedy parabola dotykałaby osi w jednym punkcie."
+  },
+  {
+   "id": "PP-2022-12-10",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 10",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "IV.1",
+    "V.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "10",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dany jest układ równań $$\\begin{cases}y=x-1\\\\y=-x+1\\end{cases}$$ Na którym z rysunków A–D przedstawiona jest interpretacja geometryczna tego układu równań? Wybierz właściwą odpowiedź spośród podanych.",
+   "opcje": {
+    "A": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 166 166\" width=\"166\" height=\"166\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"18\" y1=\"148\" x2=\"18\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"31\" y1=\"148\" x2=\"31\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"44\" y1=\"148\" x2=\"44\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"57\" y1=\"148\" x2=\"57\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"70\" y1=\"148\" x2=\"70\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"83\" y1=\"148\" x2=\"83\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"96\" y1=\"148\" x2=\"96\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"109\" y1=\"148\" x2=\"109\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"122\" y1=\"148\" x2=\"122\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"135\" y1=\"148\" x2=\"135\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"148\" y1=\"148\" x2=\"148\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"148\" x2=\"148\" y2=\"148\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"135\" x2=\"148\" y2=\"135\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"122\" x2=\"148\" y2=\"122\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"109\" x2=\"148\" y2=\"109\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"96\" x2=\"148\" y2=\"96\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"83\" x2=\"148\" y2=\"83\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"70\" x2=\"148\" y2=\"70\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"57\" x2=\"148\" y2=\"57\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"44\" x2=\"148\" y2=\"44\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"31\" x2=\"148\" y2=\"31\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"18\" x2=\"148\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"12\" y1=\"83\" x2=\"158\" y2=\"83\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"83\" y1=\"154\" x2=\"83\" y2=\"8\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"160\" y=\"99\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text><text x=\"95\" y=\"14\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y</text><line x1=\"31\" y1=\"148\" x2=\"148\" y2=\"31\" stroke=\"#222\" stroke-width=\"1.8\"/><line x1=\"31\" y1=\"18\" x2=\"148\" y2=\"135\" stroke=\"#222\" stroke-width=\"1.8\"/><text x=\"99\" y=\"98\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"75\" y=\"72\" text-anchor=\"middle\" font-size=\"14\">1</text></svg>",
+    "B": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 166 166\" width=\"166\" height=\"166\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"18\" y1=\"148\" x2=\"18\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"31\" y1=\"148\" x2=\"31\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"44\" y1=\"148\" x2=\"44\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"57\" y1=\"148\" x2=\"57\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"70\" y1=\"148\" x2=\"70\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"83\" y1=\"148\" x2=\"83\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"96\" y1=\"148\" x2=\"96\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"109\" y1=\"148\" x2=\"109\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"122\" y1=\"148\" x2=\"122\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"135\" y1=\"148\" x2=\"135\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"148\" y1=\"148\" x2=\"148\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"148\" x2=\"148\" y2=\"148\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"135\" x2=\"148\" y2=\"135\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"122\" x2=\"148\" y2=\"122\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"109\" x2=\"148\" y2=\"109\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"96\" x2=\"148\" y2=\"96\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"83\" x2=\"148\" y2=\"83\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"70\" x2=\"148\" y2=\"70\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"57\" x2=\"148\" y2=\"57\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"44\" x2=\"148\" y2=\"44\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"31\" x2=\"148\" y2=\"31\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"18\" x2=\"148\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"12\" y1=\"83\" x2=\"158\" y2=\"83\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"83\" y1=\"154\" x2=\"83\" y2=\"8\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"160\" y=\"99\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text><text x=\"95\" y=\"14\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y</text><line x1=\"31\" y1=\"148\" x2=\"148\" y2=\"31\" stroke=\"#222\" stroke-width=\"1.8\"/><line x1=\"18\" y1=\"31\" x2=\"135\" y2=\"148\" stroke=\"#222\" stroke-width=\"1.8\"/><text x=\"99\" y=\"98\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"75\" y=\"72\" text-anchor=\"middle\" font-size=\"14\">1</text></svg>",
+    "C": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 166 166\" width=\"166\" height=\"166\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"18\" y1=\"148\" x2=\"18\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"31\" y1=\"148\" x2=\"31\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"44\" y1=\"148\" x2=\"44\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"57\" y1=\"148\" x2=\"57\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"70\" y1=\"148\" x2=\"70\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"83\" y1=\"148\" x2=\"83\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"96\" y1=\"148\" x2=\"96\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"109\" y1=\"148\" x2=\"109\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"122\" y1=\"148\" x2=\"122\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"135\" y1=\"148\" x2=\"135\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"148\" y1=\"148\" x2=\"148\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"148\" x2=\"148\" y2=\"148\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"135\" x2=\"148\" y2=\"135\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"122\" x2=\"148\" y2=\"122\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"109\" x2=\"148\" y2=\"109\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"96\" x2=\"148\" y2=\"96\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"83\" x2=\"148\" y2=\"83\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"70\" x2=\"148\" y2=\"70\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"57\" x2=\"148\" y2=\"57\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"44\" x2=\"148\" y2=\"44\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"31\" x2=\"148\" y2=\"31\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"18\" x2=\"148\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"12\" y1=\"83\" x2=\"158\" y2=\"83\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"83\" y1=\"154\" x2=\"83\" y2=\"8\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"160\" y=\"99\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text><text x=\"95\" y=\"14\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y</text><line x1=\"18\" y1=\"135\" x2=\"135\" y2=\"18\" stroke=\"#222\" stroke-width=\"1.8\"/><line x1=\"18\" y1=\"31\" x2=\"135\" y2=\"148\" stroke=\"#222\" stroke-width=\"1.8\"/><text x=\"99\" y=\"98\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"75\" y=\"72\" text-anchor=\"middle\" font-size=\"14\">1</text></svg>",
+    "D": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 166 166\" width=\"166\" height=\"166\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"18\" y1=\"148\" x2=\"18\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"31\" y1=\"148\" x2=\"31\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"44\" y1=\"148\" x2=\"44\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"57\" y1=\"148\" x2=\"57\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"70\" y1=\"148\" x2=\"70\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"83\" y1=\"148\" x2=\"83\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"96\" y1=\"148\" x2=\"96\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"109\" y1=\"148\" x2=\"109\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"122\" y1=\"148\" x2=\"122\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"135\" y1=\"148\" x2=\"135\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"148\" y1=\"148\" x2=\"148\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"148\" x2=\"148\" y2=\"148\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"135\" x2=\"148\" y2=\"135\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"122\" x2=\"148\" y2=\"122\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"109\" x2=\"148\" y2=\"109\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"96\" x2=\"148\" y2=\"96\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"83\" x2=\"148\" y2=\"83\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"70\" x2=\"148\" y2=\"70\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"57\" x2=\"148\" y2=\"57\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"44\" x2=\"148\" y2=\"44\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"31\" x2=\"148\" y2=\"31\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"18\" x2=\"148\" y2=\"18\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"12\" y1=\"83\" x2=\"158\" y2=\"83\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"83\" y1=\"154\" x2=\"83\" y2=\"8\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"160\" y=\"99\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text><text x=\"95\" y=\"14\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y</text><line x1=\"18\" y1=\"135\" x2=\"135\" y2=\"18\" stroke=\"#222\" stroke-width=\"1.8\"/><line x1=\"31\" y1=\"18\" x2=\"148\" y2=\"135\" stroke=\"#222\" stroke-width=\"1.8\"/><text x=\"99\" y=\"98\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"75\" y=\"72\" text-anchor=\"middle\" font-size=\"14\">1</text></svg>"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Tu obie proste przecinają oś $Oy$ w punkcie $(0,-1)$, a prosta $y=-x+1$ przecina ją w $(0,1)$.",
+    "C": "Tu prosta rosnąca przechodzi przez $(0,1)$, a malejąca przez $(0,-1)$; w układzie jest odwrotnie.",
+    "D": "Tu obie proste przecinają oś $Oy$ w punkcie $(0,1)$, a prosta $y=x-1$ przecina ją w $(0,-1)$."
+   },
+   "hint": [
+    "Odczytaj z równań, w jakich punktach proste przecinają oś $Oy$.",
+    "Rozwiąż układ: w jakim punkcie przecinają się proste?"
+   ],
+   "rozwiazanie": "$x-1=-x+1$ daje $x=1$, $y=0$, więc proste przecinają się w punkcie $(1,0)$. Prosta rosnąca przecina oś $Oy$ w $(0,-1)$, a malejąca w $(0,1)$ – rysunek A.",
+   "latwosc_est": 0.64,
+   "opowiesc": "Mamy dopasować rysunek do układu równań $y=x-1$ i $y=-x+1$. Rozwiązaniem układu jest punkt wspólny dwóch prostych, więc obliczymy go i sprawdzimy, przez jakie punkty osi $Oy$ przechodzą te proste.\n\n---\n\nLewe strony obu równań są równe, więc porównujemy prawe:\n$$\\begin{aligned}x-1&=-x+1\\\\2x&=2\\\\x&=1.\\end{aligned}$$\nWtedy $y=1-1=0$. Proste przecinają się w punkcie $(1,0)$, który leży na osi $Ox$, na prawo od początku układu.\n\n---\n\nProsta $y=x-1$ jest rosnąca i przecina oś $Oy$ w punkcie $(0,-1)$. Prosta $y=-x+1$ jest malejąca i przecina tę oś w punkcie $(0,1)$. Tak jest na rysunku A.\n\nPoprawna jest odpowiedź A. Na rysunku C proste także przecinają się na osi $Ox$, ale w punkcie $(-1,0)$. Na rysunkach B i D punkt wspólny leży na osi $Oy$."
+  },
+  {
+   "id": "PP-2022-12-11",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 11",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "III.5",
+    "II.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "11",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dany jest wielomian $W$ określony wzorem $W(x)=x^3-2x^2-3x+6$ dla każdej liczby rzeczywistej $x$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWielomian $W$ przy rozkładzie na czynniki ma postać",
+   "szerokie": 1,
+   "opcje": {
+    "A": "$W(x)=(x+2)(x^2-3)$",
+    "B": "$W(x)=(x-2)(x^2-3)$",
+    "C": "$W(x)=(x+2)(x^2+3)$",
+    "D": "$W(x)=(x-2)(x^2+3)$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Po wymnożeniu wyraz z $x^2$ to $+2x^2$, a powinien być $-2x^2$.",
+    "C": "Po wymnożeniu otrzymujemy $x^3+2x^2+3x+6$.",
+    "D": "Po wymnożeniu otrzymujemy $x^3-2x^2+3x-6$."
+   },
+   "hint": [
+    "Pogrupuj wyrazy: dwa pierwsze i dwa ostatnie.",
+    "$x^2(x-2)-3(x-2)$; pamiętaj o znaku przy wyłączaniu $-3$."
+   ],
+   "rozwiazanie": "$x^3-2x^2-3x+6=x^2(x-2)-3(x-2)=(x-2)(x^2-3)$.",
+   "latwosc_est": 0.68,
+   "opowiesc": "Mamy rozłożyć na czynniki wielomian $W(x)=x^3-2x^2-3x+6$. Ma on cztery wyrazy, więc spróbujemy je pogrupować po dwa.\n\n---\n\nZ pierwszej pary wyłączamy przed nawias $x^2$, a z drugiej $-3$:\n$$\\begin{aligned}x^3-2x^2&=x^2(x-2),\\\\-3x+6&=-3(x-2).\\end{aligned}$$\nW obu nawiasach zostało to samo wyrażenie $x-2$, więc grupowanie się powiodło.\n\n---\n\nWyłączamy wspólny czynnik $x-2$:\n$$x^2(x-2)-3(x-2)=(x-2)\\left(x^2-3\\right).$$\n\nPoprawna jest odpowiedź B. O znaku w drugim nawiasie rozstrzygnęło wyłączenie liczby ujemnej: $-3\\cdot(-2)=+6$. Szybkim sprawdzeniem jest wyraz wolny: $-2\\cdot(-3)=6$. Taki sam daje odpowiedź C, ale tam po wymnożeniu wyraz z $x^2$ ma znak dodatni."
+  },
+  {
+   "id": "PP-2022-12-12",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 12",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "12",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nRównanie $\\dfrac{(4-x)(2x-3)}{(3x-5)(3-2x)}=0$ w zbiorze liczb rzeczywistych ma dokładnie",
+   "opcje": {
+    "A": "jedno rozwiązanie.",
+    "B": "dwa rozwiązania.",
+    "C": "trzy rozwiązania.",
+    "D": "cztery rozwiązania."
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Liczba $\\tfrac32$ zeruje licznik, ale także mianownik, więc nie należy do dziedziny.",
+    "C": "Liczby zerujące mianownik nie są rozwiązaniami: nie należą do dziedziny.",
+    "D": "Policzone miejsca zerowe licznika i mianownika razem; rozwiązaniami są tylko te miejsca zerowe licznika, które należą do dziedziny."
+   },
+   "hint": [
+    "Zacznij od dziedziny: $3x-5\\ne0$ i $3-2x\\ne0$.",
+    "Licznik zeruje się dla $4$ i $\\tfrac32$. Które z tych liczb należą do dziedziny?"
+   ],
+   "rozwiazanie": "Dziedzina: $x\\ne\\tfrac53$ i $x\\ne\\tfrac32$. Licznik zeruje się dla $x=4$ i $x=\\tfrac32$, ale $\\tfrac32$ nie należy do dziedziny. Jedynym rozwiązaniem jest $x=4$.",
+   "latwosc_est": 0.74,
+   "opowiesc": "Mamy ustalić, ile rozwiązań ma równanie\n$$\\frac{(4-x)(2x-3)}{(3x-5)(3-2x)}=0.$$\nUłamek jest równy zero wtedy, gdy jego licznik jest równy zero, a mianownik jest od zera różny. Oba warunki muszą być spełnione jednocześnie.\n\n---\n\nZaczynamy od dziedziny. Mianownik nie może być zerem, więc\n$$3x-5\\ne0\\quad\\text{i}\\quad3-2x\\ne0.$$\nStąd $x\\ne\\frac53$ oraz $x\\ne\\frac32$.\n\n---\n\nLicznik jest równy zero, gdy $4-x=0$ lub $2x-3=0$. Otrzymujemy dwie liczby: $x=4$ i $x=\\frac32$. Druga z nich nie należy do dziedziny, więc ją odrzucamy.\n\nRównanie ma dokładnie jedno rozwiązanie, $x=4$, czyli poprawna jest odpowiedź A. Czynniki $2x-3$ i $3-2x$ różnią się tylko znakiem, dlatego zerują się dla tej samej liczby."
+  },
+  {
+   "id": "PP-2022-12-13",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 13",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "13",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dana jest nierówność $$2-\\frac x2\\ge\\frac x3-3$$\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nNajwiększą liczbą całkowitą, która spełnia tę nierówność, jest",
+   "opcje": {
+    "A": "$6$",
+    "B": "$5$",
+    "C": "$7$",
+    "D": "$(-6)$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Nierówność jest nieostra, więc $6$ też ją spełnia: $2-3\\ge2-3$.",
+    "C": "Dla $x=7$ lewa strona to $-\\tfrac32$, a prawa $-\\tfrac23$; nierówność nie jest spełniona.",
+    "D": "Błąd znaku: z $-5x\\ge-30$ wynika $x\\le6$."
+   },
+   "hint": [
+    "Pomnóż obie strony przez $6$.",
+    "$12-3x\\ge2x-18$, czyli $-5x\\ge-30$."
+   ],
+   "rozwiazanie": "$12-3x\\ge2x-18$, $-5x\\ge-30$, $x\\le6$. Największą liczbą całkowitą spełniającą ten warunek jest $6$.",
+   "latwosc_est": 0.74,
+   "opowiesc": "Mamy znaleźć największą liczbę całkowitą spełniającą nierówność\n$$2-\\frac x2\\ge\\frac x3-3.$$\nRozwiążemy nierówność, a potem wybierzemy liczbę ze zbioru rozwiązań.\n\n---\n\nPozbywamy się ułamków. Najmniejszą wspólną wielokrotnością liczb $2$ i $3$ jest $6$, więc mnożymy obie strony przez $6$. Liczba $6$ jest dodatnia, zatem znak nierówności się nie zmienia:\n$$12-3x\\ge2x-18.$$\n\n---\n\nWyrazy z $x$ przenosimy na lewą stronę, a liczby na prawą:\n$$\\begin{aligned}-5x&\\ge-30\\\\x&\\le6.\\end{aligned}$$\nW ostatnim kroku dzieliliśmy przez liczbę ujemną, dlatego znak nierówności się odwrócił.\n\n---\n\nNierówność spełniają wszystkie liczby nie większe od $6$. Największą z nich jest $6$.\n\nPoprawna jest odpowiedź A. Sprawdźmy: dla $x=6$ obie strony są równe $-1$, a nierówność dopuszcza równość."
+  },
+  {
+   "id": "PP-2022-12-14",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 14",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "14",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wykaż, że dla każdej liczby naturalnej $n$ liczba $5n^2+15n$ jest podzielna przez $10$.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Pełne rozumowanie: postać $5n(n+3)$ i uzasadnienie, że iloczyn $n(n+3)$ jest parzysty, albo pełne rozpatrzenie obu przypadków: $n=2k$ oraz $n=2k+1$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać $5n(n+3)$ albo poprawne rozpatrzenie jednego z przypadków."
+    }
+   ],
+   "uwagi": [
+    "Sprawdzenie tezy tylko dla wybranych $n$ daje $0$ pkt."
+   ],
+   "hint": [
+    "Wyłącz wspólny czynnik $5n$ przed nawias.",
+    "$5n(n+3)$: wystarczy uzasadnić, że $n(n+3)$ jest liczbą parzystą. Liczby $n$ i $n+3$ różnią się o $3$."
+   ],
+   "rozwiazanie": "$5n^2+15n=5n(n+3)$. Liczby $n$ i $n+3$ różnią się o liczbę nieparzystą, więc jedna z nich jest parzysta. Zatem $n(n+3)=2k$ dla pewnej liczby naturalnej $k$ i $5n(n+3)=10k$, czyli liczba $5n^2+15n$ jest podzielna przez $10$.",
+   "latwosc_est": 0.41,
+   "opowiesc": "Mamy wykazać, że dla każdej liczby naturalnej $n$ liczba $5n^2+15n$ dzieli się przez $10$. Ponieważ $10=5\\cdot2$, zapiszemy wyrażenie jako iloczyn piątki i liczby parzystej.\n\n---\n\nWyłączamy wspólny czynnik przed nawias:\n$$5n^2+15n=5n(n+3).$$\nPodzielność przez $5$ już widać. Pozostaje uzasadnić, że iloczyn $n(n+3)$ jest liczbą parzystą.\n\n---\n\nRozważamy dwa przypadki, które obejmują wszystkie liczby naturalne. Jeżeli $n$ jest parzyste, to iloczyn $n(n+3)$ ma parzysty czynnik $n$, więc jest parzysty. Jeżeli $n$ jest nieparzyste, to $n+3$ jest sumą dwóch liczb nieparzystych, czyli liczbą parzystą. Wtedy iloczyn również jest parzysty.\n\n---\n\nW obu przypadkach $n(n+3)=2k$ dla pewnej liczby naturalnej $k$. Zatem\n$$5n(n+3)=5\\cdot2k=10k,$$\na więc liczba $5n^2+15n$ jest podzielna przez $10$. To należało wykazać.\n\nSprawdzenie kilku wartości, na przykład $n=1$, $2$, $3$, pomaga uwierzyć w tezę, ale jej nie dowodzi, bo liczb naturalnych jest nieskończenie wiele."
+  },
+  {
+   "id": "PP-2022-12-15",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 15",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.1",
+    "VI.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "15",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Oceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "wstep": "Dany jest ciąg $(a_n)$ określony wzorem $a_n=2n^2+n$ dla każdej liczby naturalnej $n\\ge1$.",
+   "stwierdzenia": [
+    "Ciąg $(a_n)$ jest malejący.",
+    "Ósmy wyraz ciągu $(a_n)$ jest równy $136$."
+   ],
+   "poprawna": "FP",
+   "bledy_pf": {
+    "1": "$a_1=3$, $a_2=10$, więc ciąg nie jest malejący.",
+    "2": "$a_8=2\\cdot64+8=136$."
+   },
+   "hint": [
+    "Oblicz dwa pierwsze wyrazy.",
+    "$a_8=2\\cdot8^2+8$."
+   ],
+   "rozwiazanie": "$a_1=3<a_2=10$, więc ciąg nie jest malejący (F). $a_8=2\\cdot8^2+8=128+8=136$ (P).",
+   "latwosc_est": 0.74,
+   "opowiesc": "Mamy ocenić dwa zdania o ciągu $a_n=2n^2+n$. Pierwsze dotyczy monotoniczności, a drugie wartości jednego wyrazu, więc wystarczą krótkie rachunki.\n\n---\n\nObliczamy dwa pierwsze wyrazy:\n$$\\begin{aligned}a_1&=2\\cdot1+1=3,\\\\a_2&=2\\cdot4+2=10.\\end{aligned}$$\nDrugi wyraz jest większy od pierwszego, więc ciąg nie jest malejący. Pierwsze zdanie jest fałszywe.\n\n---\n\nObliczamy ósmy wyraz, pamiętając, że najpierw wykonujemy potęgowanie:\n$$a_8=2\\cdot8^2+8=2\\cdot64+8=136.$$\nDrugie zdanie jest prawdziwe.\n\nOdpowiedź: F, P. Do obalenia pierwszego zdania wystarczyła jedna para wyrazów. Gdybyśmy chcieli wykazać, że ciąg jest rosnący, trzeba by zbadać różnicę $a_{n+1}-a_n$ dla każdego $n$."
+  },
+  {
+   "id": "PP-2022-12-16",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 16",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "16",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Pięciowyrazowy ciąg $\\left(-3,\\ \\frac12,\\ x,\\ y,\\ 11\\right)$ jest arytmetyczny.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczby $x$ oraz $y$ są równe",
+   "szerokie": 1,
+   "opcje": {
+    "A": "$x=4$ oraz $y=\\tfrac{15}2$",
+    "B": "$x=\\tfrac{15}2$ oraz $y=4$",
+    "C": "$x=-4$ oraz $y=\\tfrac{15}2$",
+    "D": "$x=-\\tfrac{15}2$ oraz $y=4$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Zamieniona kolejność: ciąg rośnie, więc $x<y$.",
+    "C": "Błąd znaku: $\\tfrac12+\\tfrac72=4$.",
+    "D": "Ciąg rośnie, więc $x$ musi leżeć między $\\tfrac12$ a $11$."
+   },
+   "hint": [
+    "Oblicz różnicę ciągu z dwóch pierwszych wyrazów.",
+    "$r=\\tfrac12-(-3)=\\tfrac72$."
+   ],
+   "rozwiazanie": "$r=\\tfrac12-(-3)=\\tfrac72$. $x=\\tfrac12+\\tfrac72=4$, $y=4+\\tfrac72=\\tfrac{15}2$. Sprawdzenie: $\\tfrac{15}2+\\tfrac72=11$.",
+   "latwosc_est": 0.62,
+   "opowiesc": "Mamy uzupełnić ciąg arytmetyczny $\\left(-3,\\ \\frac12,\\ x,\\ y,\\ 11\\right)$. W takim ciągu każdy wyraz powstaje z poprzedniego przez dodanie tej samej liczby, czyli różnicy $r$. Znamy dwa sąsiednie wyrazy, więc $r$ obliczymy od razu.\n\n---\n\nOd drugiego wyrazu odejmujemy pierwszy:\n$$r=\\frac12-(-3)=\\frac12+3=\\frac72.$$\n\n---\n\nDodajemy różnicę do kolejnych wyrazów:\n$$\\begin{aligned}x&=\\frac12+\\frac72=\\frac82=4,\\\\y&=4+\\frac72=\\frac{15}2.\\end{aligned}$$\n\nPoprawna jest odpowiedź A. Ostatni wyraz pozwala sprawdzić rachunki: $\\frac{15}2+\\frac72=\\frac{22}2=11$, zgodnie z treścią zadania."
+  },
+  {
+   "id": "PP-2022-12-17",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 17",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "17",
+   "typ": "uzupelnij",
+   "pkt": 2,
+   "tresc": "Dany jest ciąg geometryczny $(a_n)$, określony dla każdej liczby naturalnej $n\\ge1$. W tym ciągu $a_1=-5$, $a_2=15$, $a_3=-45$.\n\n**Dokończ zdanie. Wybierz dwie odpowiedzi tak, aby dla każdej z nich dokończenie poniższego zdania było prawdziwe.**\n\nWzór ogólny ciągu $(a_n)$ ma postać\n\nA. $a_n=-5\\cdot(-3)^{n-1}$\n\nB. $a_n=-5\\cdot(-3)^n$\n\nC. $a_n=-5\\cdot3^{n-1}$\n\nD. $a_n=-5\\cdot\\dfrac{(-3)^n}3$\n\nE. $a_n=5\\cdot\\dfrac{(-3)^n}3$\n\nF. $a_n=5\\cdot(-3)^n\\cdot3$",
+   "luki": [
+    {
+     "etykieta": "Pierwsza litera:",
+     "odpowiedz": "A",
+     "akceptowane": [
+      "A",
+      "a",
+      "E",
+      "e"
+     ]
+    },
+    {
+     "etykieta": "Druga litera:",
+     "odpowiedz": "E",
+     "akceptowane": [
+      "E",
+      "e",
+      "A",
+      "a"
+     ]
+    }
+   ],
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Dwie odpowiedzi, obie poprawne: A i E."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jedna poprawna odpowiedź."
+    }
+   ],
+   "uwagi": [
+    "Kolejność liter nie ma znaczenia; wpisz dwie różne litery."
+   ],
+   "bledy_luk": {
+    "1": {
+     "B": "Dla $n=1$ ten wzór daje $15$, a $a_1=-5$.",
+     "C": "Dla $n=2$ ten wzór daje $-15$, a $a_2=15$. Iloraz ciągu to $-3$.",
+     "D": "Dla $n=1$ ten wzór daje $5$, a $a_1=-5$.",
+     "F": "Dla $n=1$ ten wzór daje $-45$, a $a_1=-5$."
+    },
+    "2": {
+     "B": "Dla $n=1$ ten wzór daje $15$, a $a_1=-5$.",
+     "C": "Dla $n=2$ ten wzór daje $-15$, a $a_2=15$. Iloraz ciągu to $-3$.",
+     "D": "Dla $n=1$ ten wzór daje $5$, a $a_1=-5$.",
+     "F": "Dla $n=1$ ten wzór daje $-45$, a $a_1=-5$."
+    }
+   },
+   "hint": [
+    "Iloraz ciągu to $\\tfrac{15}{-5}=-3$; skorzystaj ze wzoru $a_n=a_1\\cdot q^{n-1}$.",
+    "Każdy wzór możesz sprawdzić, podstawiając $n=1$ i $n=2$."
+   ],
+   "rozwiazanie": "$q=\\tfrac{15}{-5}=-3$, więc $a_n=-5\\cdot(-3)^{n-1}$ (A). Ponieważ $(-3)^{n-1}=\\dfrac{(-3)^n}{-3}$, mamy też $a_n=-5\\cdot\\dfrac{(-3)^n}{-3}=5\\cdot\\dfrac{(-3)^n}3$ (E).",
+   "latwosc_est": 0.8,
+   "opowiesc": "Mamy wskazać dwa wzory opisujące ten sam ciąg geometryczny o wyrazach $-5$, $15$, $-45$. Najpierw zapiszemy wzór ogólny w znanej postaci, a potem poszukamy drugiego zapisu tej samej zależności.\n\n---\n\nIloraz ciągu to stosunek sąsiednich wyrazów:\n$$q=\\frac{15}{-5}=-3.$$\nZe wzoru $a_n=a_1\\cdot q^{n-1}$ otrzymujemy\n$$a_n=-5\\cdot(-3)^{n-1}.$$\nTo odpowiedź A.\n\n---\n\nW kilku pozostałych wzorach zamiast $(-3)^{n-1}$ występuje $(-3)^n$. Zmniejszenie wykładnika o $1$ to podzielenie przez podstawę, czyli przez $-3$:\n$$\\begin{aligned}a_n&=-5\\cdot\\frac{(-3)^n}{-3}\\\\&=5\\cdot\\frac{(-3)^n}3.\\end{aligned}$$\nDwa minusy się zniosły i otrzymaliśmy odpowiedź E.\n\n---\n\nPozostałe wzory odrzucamy, podstawiając małe $n$. Dla $n=1$ wzór B daje $15$, wzór D daje $5$, a wzór F daje $-45$, podczas gdy $a_1=-5$. Wzór C daje poprawny pierwszy wyraz, ale drugi jest w nim równy $-15$, a powinien być równy $15$.\n\nPoprawne są odpowiedzi A i E."
+  },
+  {
+   "id": "PP-2022-12-18",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 18",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "18",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Kąt $\\alpha$ jest ostry oraz $\\dfrac1{\\sin^2\\alpha}+\\dfrac1{\\cos^2\\alpha}=\\dfrac{64}9$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWartość wyrażenia $\\sin\\alpha\\cdot\\cos\\alpha$ jest równa",
+   "opcje": {
+    "A": "$\\tfrac83$",
+    "B": "$\\tfrac38$",
+    "C": "$\\tfrac{64}9$",
+    "D": "$\\tfrac9{64}$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "To odwrotność szukanej liczby. Iloczyn sinusa i cosinusa jest mniejszy od $1$.",
+    "C": "To $\\tfrac1{\\sin^2\\alpha\\cos^2\\alpha}$; trzeba odwrócić ułamek i wyciągnąć pierwiastek.",
+    "D": "To $\\sin^2\\alpha\\cdot\\cos^2\\alpha$; trzeba jeszcze wyciągnąć pierwiastek."
+   },
+   "hint": [
+    "Dodaj ułamki, sprowadzając je do wspólnego mianownika.",
+    "W liczniku otrzymasz $\\cos^2\\alpha+\\sin^2\\alpha=1$."
+   ],
+   "rozwiazanie": "$\\dfrac1{\\sin^2\\alpha}+\\dfrac1{\\cos^2\\alpha}=\\dfrac{\\cos^2\\alpha+\\sin^2\\alpha}{\\sin^2\\alpha\\cos^2\\alpha}=\\dfrac1{(\\sin\\alpha\\cos\\alpha)^2}=\\dfrac{64}9$, więc $(\\sin\\alpha\\cos\\alpha)^2=\\tfrac9{64}$. Kąt jest ostry, zatem $\\sin\\alpha\\cos\\alpha=\\tfrac38$.",
+   "latwosc_est": 0.63,
+   "opowiesc": "Mamy obliczyć iloczyn $\\sin\\alpha\\cdot\\cos\\alpha$, wiedząc, że\n$$\\frac1{\\sin^2\\alpha}+\\frac1{\\cos^2\\alpha}=\\frac{64}9.$$\nSamego kąta nie musimy znać. Dodamy ułamki i sprawdzimy, czy w wyniku pojawi się szukany iloczyn.\n\n---\n\nWspólnym mianownikiem jest $\\sin^2\\alpha\\cdot\\cos^2\\alpha$. Po dodaniu ułamków w liczniku otrzymujemy sumę kwadratów sinusa i cosinusa, czyli jedynkę trygonometryczną:\n$$\\frac{\\cos^2\\alpha+\\sin^2\\alpha}{\\sin^2\\alpha\\cdot\\cos^2\\alpha}=\\frac1{(\\sin\\alpha\\cdot\\cos\\alpha)^2}.$$\n\n---\n\nTa liczba jest równa $\\frac{64}9$, więc jej odwrotność to\n$$(\\sin\\alpha\\cdot\\cos\\alpha)^2=\\frac9{64}.$$\n\n---\n\nKąt $\\alpha$ jest ostry, więc sinus i cosinus są dodatnie i ich iloczyn też jest dodatni. Wyciągamy pierwiastek:\n$$\\sin\\alpha\\cdot\\cos\\alpha=\\frac38.$$\n\nPoprawna jest odpowiedź B. Odpowiedź A można odrzucić bez rachunków: sinus i cosinus kąta ostrego są mniejsze od $1$, więc ich iloczyn nie może być równy $\\frac83$."
+  },
+  {
+   "id": "PP-2022-12-19",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 19",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "19",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Punkty $A$, $B$, $C$ leżą na okręgu o środku $O$. Ponadto $|\\sphericalangle AOC|=130^\\circ$ oraz $|\\sphericalangle BOA|=110^\\circ$ (zobacz rysunek).\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nMiara kąta wewnętrznego $BAC$ trójkąta $ABC$ jest równa",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 255\" width=\"270\" height=\"255\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"50.1,177 210.1,191 152,31.5\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M135 128 L103.8 146 A36 36 0 0 1 141.3 92.5 Z\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"0.9\"/><path d=\"M135 128 L159.5 148.6 A32 32 0 0 1 107.3 144 Z\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"0.9\"/><circle cx=\"135\" cy=\"128\" r=\"98\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><polygon points=\"50.1,177 210.1,191 152,31.5\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"135\" y1=\"128\" x2=\"50.1\" y2=\"177\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"135\" y1=\"128\" x2=\"210.1\" y2=\"191\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"135\" y1=\"128\" x2=\"152\" y2=\"31.5\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"135\" cy=\"128\" r=\"2.4\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"118.2\" y=\"117.1\" text-anchor=\"middle\" font-size=\"12\">130°</text><text x=\"133.1\" y=\"149.9\" text-anchor=\"middle\" font-size=\"12\">110°</text><text x=\"148\" y=\"127\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">O</text><text x=\"41.1\" y=\"189\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"220.1\" y=\"202\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"154\" y=\"24.5\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text></svg>",
+   "opcje": {
+    "A": "$60^\\circ$",
+    "B": "$55^\\circ$",
+    "C": "$50^\\circ$",
+    "D": "$65^\\circ$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "To miara kąta $ACB$, opartego na tym samym łuku co kąt $BOA$.",
+    "C": "Kąt $BAC$ to połowa kąta $BOC$, który ma $120^\\circ$.",
+    "D": "To miara kąta $ABC$, opartego na tym samym łuku co kąt $AOC$."
+   },
+   "hint": [
+    "Kąty $AOC$, $BOA$ i $BOC$ dają razem $360^\\circ$.",
+    "$|\\sphericalangle BOC|=120^\\circ$, a kąt wpisany $BAC$ jest oparty na tym samym łuku."
+   ],
+   "rozwiazanie": "$|\\sphericalangle BOC|=360^\\circ-130^\\circ-110^\\circ=120^\\circ$. Kąt wpisany $BAC$ jest oparty na tym samym łuku $BC$, więc ma miarę $\\tfrac{120^\\circ}2=60^\\circ$.",
+   "latwosc_est": 0.77,
+   "opowiesc": "Mamy obliczyć miarę kąta $BAC$ trójkąta wpisanego w okrąg. Jest to kąt wpisany, oparty na łuku $BC$. Znajdziemy więc kąt środkowy oparty na tym samym łuku.\n\n---\n\nKąty $AOC$, $BOA$ i $BOC$ wypełniają cały kąt pełny wokół punktu $O$. Dwa z nich znamy:\n$$\\begin{aligned}|\\sphericalangle BOC|&=360^\\circ-130^\\circ-110^\\circ\\\\&=120^\\circ.\\end{aligned}$$\n\n---\n\nKąt wpisany jest połową kąta środkowego opartego na tym samym łuku:\n$$|\\sphericalangle BAC|=\\frac{120^\\circ}2=60^\\circ.$$\n\nPoprawna jest odpowiedź A. W ten sam sposób obliczymy pozostałe kąty trójkąta: $ABC$ ma $65^\\circ$, a $ACB$ ma $55^\\circ$. Razem $60^\\circ+65^\\circ+55^\\circ=180^\\circ$, więc wszystko się zgadza."
+  },
+  {
+   "id": "PP-2022-12-20",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 20",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "20",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Do wyznaczenia trzech boków pewnego kąpieliska w kształcie prostokąta należy użyć liny o długości $200$ m. Czwarty bok tego kąpieliska będzie pokrywał się z brzegiem plaży, który w tym miejscu jest linią prostą (zobacz rysunek).\n\n**Oblicz wymiary $a$ i $b$ kąpieliska tak, aby jego powierzchnia była największa. Zapisz obliczenia.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 185\" width=\"320\" height=\"185\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><rect x=\"8\" y=\"112\" width=\"304\" height=\"66\" fill=\"#d9d9d9\" stroke=\"none\"/><rect x=\"95\" y=\"42\" width=\"130\" height=\"70\" fill=\"#d9d9d9\" fill-opacity=\".45\" stroke=\"none\"/><line x1=\"8\" y1=\"112\" x2=\"312\" y2=\"112\" stroke=\"#222\" stroke-width=\"1.4\"/><polyline points=\"95,112 95,42 225,42 225,112\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-dasharray=\"5 4\"/><text x=\"82\" y=\"82\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">a</text><text x=\"160\" y=\"33\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">b</text><text x=\"160\" y=\"82\" text-anchor=\"middle\" font-size=\"14\">kąpielisko</text><line x1=\"225\" y1=\"74\" x2=\"255\" y2=\"52\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"268\" y=\"48\" text-anchor=\"middle\" font-size=\"13\">lina</text><text x=\"276\" y=\"100\" text-anchor=\"middle\" font-size=\"13\">woda</text><text x=\"160\" y=\"148\" text-anchor=\"middle\" font-size=\"14\">plaża</text></svg>",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna metoda i oba wymiary: $a=50$ m, $b=100$ m."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wzór funkcji pola jednej zmiennej z dziedziną, np. $a\\in(0,100)$, i pierwsza współrzędna wierzchołka: $a=50$ (albo $b=100$)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wzór funkcji pola jednej zmiennej: $P(a)=a(200-2a)$ albo $P(b)=\\tfrac12b(200-b)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Związek między wymiarami: $2a+b=200$."
+    }
+   ],
+   "hint": [
+    "Lina wyznacza trzy boki: dwa o długości $a$ i jeden o długości $b$.",
+    "$2a+b=200$, więc $b=200-2a$, a pole to $P(a)=a(200-2a)$ dla $a\\in(0,100)$."
+   ],
+   "rozwiazanie": "$2a+b=200$, więc $b=200-2a$, gdzie $a\\in(0,100)$. $P(a)=a(200-2a)=-2a^2+200a$. Parabola ma ramiona skierowane w dół, a jej wierzchołek leży w $a=\\dfrac{-200}{2\\cdot(-2)}=50\\in(0,100)$. Wtedy $b=200-100=100$. Wymiary: $a=50$ m, $b=100$ m.",
+   "latwosc_est": 0.52,
+   "opowiesc": "Mamy dobrać wymiary prostokątnego kąpieliska tak, aby jego pole było największe. Lina o długości $200$ m wyznacza tylko trzy boki, bo czwarty pokrywa się z brzegiem plaży. Zapiszemy pole jako funkcję jednej zmiennej i znajdziemy jej największą wartość.\n\n---\n\nLina biegnie wzdłuż dwóch boków długości $a$ i jednego boku długości $b$:\n$$2a+b=200,\\quad\\text{czyli}\\quad b=200-2a.$$\n\n---\n\nOba wymiary muszą być dodatnie. Z warunku $200-2a>0$ wynika $a<100$, więc $a\\in(0,100)$. Pole kąpieliska to\n$$\\begin{aligned}P(a)&=a\\cdot b\\\\&=a(200-2a)\\\\&=-2a^2+200a.\\end{aligned}$$\n\n---\n\nZobaczmy, co dzieje się na krańcach. Gdy $a$ jest bliskie $0$, kąpielisko jest długie, ale bardzo wąskie i jego pole jest bliskie zeru. Gdy $a$ jest bliskie $100$, prawie całą linę zużywają boki prostopadłe do brzegu, a bok $b$ kurczy się do zera. Pole znów jest znikome. Największe pole kryje się więc gdzieś pomiędzy.\n\n---\n\nFunkcja $P$ jest kwadratowa, a współczynnik przy $a^2$ jest ujemny, więc największą wartość przyjmuje w wierzchołku paraboli:\n$$a=\\frac{-200}{2\\cdot(-2)}=50.$$\nLiczba $50$ należy do przedziału $(0,100)$. Drugi wymiar to\n$$b=200-2\\cdot50=100.$$\n\nKąpielisko ma największą powierzchnię, gdy $a=50$ m i $b=100$ m. Jego pole jest wtedy równe $5000\\ \\text{m}^2$. Bok równoległy do brzegu jest dwa razy dłuższy od boku prostopadłego, więc na oba boki $a$ razem przypada tyle samo liny co na bok $b$."
+  },
+  {
+   "id": "PP-2022-12-21",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 21",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "VIII.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "21",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dany jest kwadrat $ABCD$ o boku długości $8$. Z wierzchołka $A$ zakreślono koło o promieniu równym długości boku kwadratu (zobacz rysunek).\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPole powierzchni części wspólnej koła i kwadratu jest równe",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 220\" width=\"230\" height=\"220\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><circle cx=\"110\" cy=\"112\" r=\"92\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><path d=\"M110,112 L202,112 A92,92 0 0 0 110,20 Z\" fill=\"#d9d9d9\" stroke=\"none\"/><polygon points=\"110,112 202,112 202,20 110,20\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"110\" y1=\"112\" x2=\"175.1\" y2=\"46.9\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"156\" y=\"128\" text-anchor=\"middle\" font-size=\"14\">8</text><text x=\"137\" y=\"73\" text-anchor=\"middle\" font-size=\"14\">8</text><text x=\"101\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"214\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"211\" y=\"16\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"107\" y=\"14\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text></svg>",
+   "opcje": {
+    "A": "$16\\pi$",
+    "B": "$8\\pi$",
+    "C": "$4\\sqrt2\\pi$",
+    "D": "$16\\sqrt2\\pi$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Pole koła to $64\\pi$, a jego czwarta część $16\\pi$.",
+    "C": "Promień jest równy $8$, a nie połowie przekątnej kwadratu.",
+    "D": "Promień jest równy $8$; przekątna kwadratu nie jest tu potrzebna."
+   },
+   "hint": [
+    "Jaką częścią całego koła jest część wspólna?",
+    "Kąt kwadratu ma $90^\\circ$, więc jest to ćwierć koła o promieniu $8$."
+   ],
+   "rozwiazanie": "Kąt przy wierzchołku $A$ ma $90^\\circ$, więc część wspólna to ćwierć koła o promieniu $8$: $\\tfrac14\\cdot\\pi\\cdot8^2=16\\pi$.",
+   "latwosc_est": 0.62,
+   "opowiesc": "Mamy obliczyć pole wspólnej części kwadratu i koła, którego środek leży w wierzchołku $A$, a promień jest równy bokowi kwadratu. Ustalimy, jaką częścią koła jest ten obszar.\n\n---\n\nBoki kwadratu wychodzące z wierzchołka $A$ są zarazem promieniami koła. Kąt między nimi jest prosty, a $90^\\circ$ to czwarta część kąta pełnego. Częścią wspólną jest zatem ćwierć koła.\n\n---\n\nPromień jest równy $8$, więc\n$$P=\\frac14\\cdot\\pi\\cdot8^2=\\frac{64\\pi}4=16\\pi.$$\n\nPoprawna jest odpowiedź A. Możemy ocenić, czy wynik jest rozsądny: $16\\pi$ to około $50$, a pole całego kwadratu jest równe $64$. Ćwiartka koła zajmuje większą część kwadratu, tak jak na rysunku."
+  },
+  {
+   "id": "PP-2022-12-22",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 22",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.8"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "22",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Odcinki $AC$ i $BD$ przecinają się w punkcie $O$. Ponadto $|AD|=4$ i $|OD|=|BC|=6$. Kąty $ODA$ i $BCO$ są proste (zobacz rysunek).\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDługość odcinka $OC$ jest równa",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 285 185\" width=\"285\" height=\"185\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><path d=\"M53.3 22.1 L65.8 30.4 A15 15 0 0 1 45 34.6 Z\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.9\"/><path d=\"M263.2 72 L263.2 87 A15 15 0 0 1 248.2 72 Z\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.9\"/><line x1=\"20\" y1=\"72\" x2=\"263.2\" y2=\"72\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"53.3\" y1=\"22.1\" x2=\"263.2\" y2=\"162\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"20\" y1=\"72\" x2=\"53.3\" y2=\"22.1\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"263.2\" y1=\"72\" x2=\"263.2\" y2=\"162\" stroke=\"#222\" stroke-width=\"1.4\"/><text x=\"11\" y=\"77\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"133.2\" y=\"64\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">O</text><text x=\"271.2\" y=\"67\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"53.3\" y=\"15.1\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"271.2\" y=\"174\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"27.6\" y=\"45\" text-anchor=\"middle\" font-size=\"14\">4</text><text x=\"99.7\" y=\"43\" text-anchor=\"middle\" font-size=\"14\">6</text><text x=\"274.2\" y=\"122\" text-anchor=\"middle\" font-size=\"14\">6</text></svg>",
+   "opcje": {
+    "A": "$9$",
+    "B": "$8$",
+    "C": "$2\\sqrt{13}$",
+    "D": "$3\\sqrt{13}$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Różnice boków nie są zachowane; w trójkątach podobnych równe są stosunki: $\\tfrac{|OC|}{6}=\\tfrac64$.",
+    "C": "To długość odcinka $AO$: $\\sqrt{4^2+6^2}$.",
+    "D": "To długość odcinka $OB$: $\\sqrt{6^2+9^2}$."
+   },
+   "hint": [
+    "Trójkąty $ODA$ i $OCB$ mają po kącie prostym i równe kąty przy wierzchołku $O$.",
+    "$\\dfrac{|OC|}{|OD|}=\\dfrac{|BC|}{|AD|}$."
+   ],
+   "rozwiazanie": "Trójkąty $ODA$ i $OCB$ są podobne (kąty proste i kąty wierzchołkowe przy $O$). $\\dfrac{|OC|}{|OD|}=\\dfrac{|BC|}{|AD|}$, czyli $\\dfrac{|OC|}6=\\dfrac64$, więc $|OC|=9$.",
+   "latwosc_est": 0.52,
+   "opowiesc": "Mamy obliczyć długość odcinka $OC$. Odcinki $AC$ i $BD$ przecinają się w punkcie $O$ i tworzą dwa trójkąty: $ODA$ i $OCB$. Sprawdzimy, czy są one podobne.\n\n---\n\nKąty przy wierzchołkach $D$ i $C$ są proste. Kąty $AOD$ i $BOC$ są wierzchołkowe, więc mają równe miary. Trójkąty mają zatem po dwa równe kąty, czyli są podobne.\n\n---\n\nUstalamy odpowiadające sobie boki. Naprzeciw kątów przy wierzchołku $O$ leżą boki $BC$ i $AD$. Między wierzchołkiem $O$ a kątem prostym leżą boki $OC$ i $OD$. Zatem\n$$\\frac{|OC|}{|OD|}=\\frac{|BC|}{|AD|}.$$\n\n---\n\nPodstawiamy $|OD|=6$, $|BC|=6$ i $|AD|=4$:\n$$\\frac{|OC|}6=\\frac64,\\quad\\text{więc}\\quad|OC|=9.$$\n\nPoprawna jest odpowiedź A. Skala podobieństwa jest równa $\\frac64=\\frac32$: każdy bok trójkąta $OCB$ jest półtora raza dłuższy od odpowiedniego boku trójkąta $ODA$."
+  },
+  {
+   "id": "PP-2022-12-23",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 23",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.8",
+    "VIII.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "23",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Przekątne równoległoboku $ABCD$ mają długości: $|AC|=16$ oraz $|BD|=12$. Wierzchołki $E$, $F$, $G$ oraz $H$ rombu $EFGH$ leżą na bokach równoległoboku $ABCD$ (zobacz rysunek). Boki tego rombu są równoległe do przekątnych równoległoboku.\n\n**Oblicz długość boku rombu $EFGH$. Zapisz obliczenia.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 212.24667493715032 217.83128918222482\" width=\"212.24667493715032\" height=\"217.83128918222482\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"55.3,97.1 85.4,191.8 154.9,120.8 124.8,26\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"24,191.8 131.5,191.8 186.2,26 78.8,26\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"24\" y1=\"191.8\" x2=\"186.2\" y2=\"26\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"131.5\" y1=\"191.8\" x2=\"78.8\" y2=\"26\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"15\" y=\"204.8\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"137.5\" y=\"207.8\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"196.2\" y=\"23\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"70.8\" y=\"21\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"43.3\" y=\"101.1\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">E</text><text x=\"85.4\" y=\"208.8\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">F</text><text x=\"166.9\" y=\"126.8\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">G</text><text x=\"124.8\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">H</text><text x=\"91.1\" y=\"113.9\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">O</text></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: bok rombu ma długość $\\tfrac{48}7$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zależność między odcinkami z podobieństwa trójkątów, np. $\\dfrac{|AF|}{|EF|}=\\dfrac{|AB|}{|BD|}$ albo $\\dfrac{|BF|}{|FG|}=\\dfrac{|AB|}{|AC|}$."
+    }
+   ],
+   "hint": [
+    "Trójkąt $AFE$ jest podobny do $ABD$, a trójkąt $BFG$ do $BAC$.",
+    "Oznacz bok rombu przez $x$: $|AF|=\\tfrac x{12}|AB|$, $|BF|=\\tfrac x{16}|AB|$, a razem dają $|AB|$."
+   ],
+   "rozwiazanie": "Niech $x$ będzie długością boku rombu. $EF\\parallel BD$, więc trójkąty $AFE$ i $ABD$ są podobne: $\\tfrac{|AF|}{|AB|}=\\tfrac x{12}$. $FG\\parallel AC$, więc trójkąty $BFG$ i $BAC$ są podobne: $\\tfrac{|BF|}{|AB|}=\\tfrac x{16}$. Ponieważ $|AF|+|BF|=|AB|$, mamy $\\tfrac x{12}+\\tfrac x{16}=1$, $\\tfrac{7x}{48}=1$, $x=\\tfrac{48}7$.",
+   "latwosc_est": 0.4,
+   "opowiesc": "Mamy obliczyć długość boku rombu wpisanego w równoległobok o przekątnych $16$ i $12$. Boki rombu są równoległe do przekątnych, więc przy wierzchołkach równoległoboku powstają małe trójkąty podobne do większych. Skorzystamy z dwóch z nich, tych, które stykają się wzdłuż boku $AB$.\n\n---\n\nDługość boku rombu oznaczmy przez $x$. Bok $EF$ jest równoległy do przekątnej $BD$, więc trójkąt $AFE$ jest podobny do trójkąta $ABD$. Porównujemy odpowiednie boki:\n$$\\frac{|AF|}{|AB|}=\\frac{|EF|}{|BD|}=\\frac x{12}.$$\n\n---\n\nPodobnie bok $FG$ jest równoległy do przekątnej $AC$, więc trójkąt $BFG$ jest podobny do trójkąta $BAC$:\n$$\\frac{|BF|}{|AB|}=\\frac{|FG|}{|AC|}=\\frac x{16}.$$\n\n---\n\nPunkt $F$ dzieli bok $AB$ na odcinki $AF$ i $BF$. Obliczone ułamki mówią, jaką częścią boku $AB$ jest każdy z nich, więc ich suma jest równa $1$:\n$$\\begin{aligned}\\frac x{12}+\\frac x{16}&=1\\\\\\frac{4x+3x}{48}&=1\\\\7x&=48\\\\x&=\\frac{48}7.\\end{aligned}$$\n\nBok rombu ma długość $\\frac{48}7$. Długości boku $AB$ nie znamy i okazała się niepotrzebna, bo wystarczyło wiedzieć, jaką jego część stanowią odcinki $AF$ i $BF$."
+  },
+  {
+   "id": "PP-2022-12-24",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 24",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.3",
+    "VII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "24",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Dany jest trójkąt $ABC$, w którym $|AC|=4$, $|AB|=3$, $\\cos\\sphericalangle BAC=\\dfrac45$.\n\n**Oblicz pole trójkąta $ABC$. Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $P=\\tfrac{18}5$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $\\sin\\sphericalangle BAC=\\tfrac35$ albo wysokości $h=\\tfrac{12}5$, albo $|BC|^2=\\tfrac{29}5$."
+    }
+   ],
+   "uwagi": [
+    "Trójkąt nie jest prostokątny, choć liczby $3$ i $4$ mogą to sugerować."
+   ],
+   "hint": [
+    "Pole trójkąta: $\\tfrac12\\cdot|AB|\\cdot|AC|\\cdot\\sin\\sphericalangle BAC$. Brakuje sinusa.",
+    "$\\sin^2\\alpha=1-\\tfrac{16}{25}=\\tfrac9{25}$."
+   ],
+   "rozwiazanie": "Oznaczmy $\\alpha=\\sphericalangle BAC$. $\\sin^2\\alpha=1-\\left(\\tfrac45\\right)^2=\\tfrac9{25}$, a sinus kąta trójkąta jest dodatni, więc $\\sin\\alpha=\\tfrac35$. $P=\\tfrac12\\cdot3\\cdot4\\cdot\\tfrac35=\\tfrac{18}5$.",
+   "latwosc_est": 0.43,
+   "opowiesc": "Mamy obliczyć pole trójkąta, w którym znamy dwa boki, $|AC|=4$ i $|AB|=3$, oraz cosinus kąta między nimi, równy $\\frac45$. Pole obliczymy ze wzoru z sinusem tego kąta, więc najpierw wyznaczymy sinus.\n\n---\n\nOznaczmy kąt $BAC$ przez $\\alpha$. Z jedynki trygonometrycznej\n$$\\begin{aligned}\\sin^2\\alpha&=1-\\cos^2\\alpha\\\\&=1-\\frac{16}{25}=\\frac9{25}.\\end{aligned}$$\nSinus kąta trójkąta jest dodatni, zatem $\\sin\\alpha=\\frac35$.\n\n---\n\nPodstawiamy do wzoru na pole:\n$$\\begin{aligned}P&=\\frac12\\cdot|AB|\\cdot|AC|\\cdot\\sin\\alpha\\\\&=\\frac12\\cdot3\\cdot4\\cdot\\frac35=\\frac{18}5.\\end{aligned}$$\n\nPole trójkąta $ABC$ jest równe $\\frac{18}5$, czyli $3{,}6$. Długości $3$ i $4$ przypominają trójkąt prostokątny o bokach $3$, $4$, $5$, ale tutaj kąt między tymi bokami nie jest prosty, bo jego cosinus nie jest równy zero. Pole jest więc mniejsze od $6$."
+  },
+  {
+   "id": "PP-2022-12-25.1",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 25.1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "VIII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "25.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPole trójkąta $ABE$ jest równe",
+   "wstep": "Dany jest sześciokąt foremny $ABCDEF$ o polu równym $6\\sqrt3$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 220\" width=\"250\" height=\"220\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"79,189.7 171,189.7 79,30.3\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"79,189.7 171,189.7 217,110 171,30.3 79,30.3 33,110\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><text x=\"74\" y=\"206.7\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"176\" y=\"206.7\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"229\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"176\" y=\"23.3\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"74\" y=\"23.3\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">E</text><text x=\"21\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">F</text></svg>",
+   "opcje": {
+    "A": "$6$",
+    "B": "$4\\sqrt3$",
+    "C": "$2\\sqrt3$",
+    "D": "$4$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Pole trójkąta $ABE$ to trzecia część pola sześciokąta, czyli $\\tfrac{6\\sqrt3}3$.",
+    "B": "To pole prostokąta $ABDE$; trójkąt $ABE$ jest jego połową.",
+    "D": "Zgubiony czynnik $\\sqrt3$: $|AE|=2\\sqrt3$."
+   },
+   "hint": [
+    "Sześciokąt foremny składa się z sześciu trójkątów równobocznych. Jakie jest pole jednego z nich?",
+    "Bok sześciokąta ma długość $2$; trójkąt $ABE$ jest prostokątny, a $|BE|=4$."
+   ],
+   "rozwiazanie": "Pole jednego z sześciu trójkątów równobocznych to $\\sqrt3$, więc $\\tfrac{a^2\\sqrt3}4=\\sqrt3$ i $a=2$. W trójkącie prostokątnym $ABE$: $|AB|=2$, $|BE|=4$, $|AE|=2\\sqrt3$. Pole: $\\tfrac12\\cdot2\\cdot2\\sqrt3=2\\sqrt3$.",
+   "latwosc_est": 0.49,
+   "opowiesc": "Mamy obliczyć pole trójkąta $ABE$, którego wierzchołki są wierzchołkami sześciokąta foremnego o polu $6\\sqrt3$. Wyznaczymy bok sześciokąta, a potem boki trójkąta.\n\n---\n\nSześciokąt foremny składa się z sześciu przystających trójkątów równobocznych. Pole każdego z nich to $6\\sqrt3:6=\\sqrt3$. Oznaczmy bok przez $a$:\n$$\\frac{a^2\\sqrt3}4=\\sqrt3,\\quad\\text{więc}\\quad a^2=4$$\ni $a=2$.\n\n---\n\nOdcinek $BE$ łączy przeciwległe wierzchołki sześciokąta, więc składa się z dwóch boków trójkątów równobocznych: $|BE|=4$. Boki $AB$ i $DE$ są równoległe i równe, a czworokąt $ABDE$ jest prostokątem. Kąt $BAE$ jest zatem prosty.\n\n---\n\nZ twierdzenia Pitagorasa\n$$|AE|=\\sqrt{4^2-2^2}=\\sqrt{12}=2\\sqrt3.$$\nPole trójkąta $ABE$:\n$$P=\\frac12\\cdot2\\cdot2\\sqrt3=2\\sqrt3.$$\n\nPoprawna jest odpowiedź C. Trójkąt $ABE$ zajmuje dokładnie trzecią część sześciokąta."
+  },
+  {
+   "id": "PP-2022-12-25.2",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 25.2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "VIII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "25.2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDługość odcinka $AE$ jest równa",
+   "wstep": "Dany jest sześciokąt foremny $ABCDEF$ o polu równym $6\\sqrt3$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 220\" width=\"250\" height=\"220\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"79,189.7 171,189.7 79,30.3\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"79,189.7 171,189.7 217,110 171,30.3 79,30.3 33,110\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><text x=\"74\" y=\"206.7\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"176\" y=\"206.7\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"229\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"176\" y=\"23.3\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"74\" y=\"23.3\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">E</text><text x=\"21\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">F</text></svg>",
+   "opcje": {
+    "A": "$2$",
+    "B": "$2\\sqrt3$",
+    "C": "$4\\sqrt3$",
+    "D": "$4$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "To długość boku sześciokąta.",
+    "C": "To dwa razy za dużo: $|AE|=a\\sqrt3$, gdzie $a=2$.",
+    "D": "To długość dłuższej przekątnej, na przykład $BE$."
+   },
+   "hint": [
+    "Oblicz bok sześciokąta z pola: $6\\cdot\\tfrac{a^2\\sqrt3}4=6\\sqrt3$.",
+    "$AE$ to krótsza przekątna: dwie wysokości trójkąta równobocznego o boku $a$."
+   ],
+   "rozwiazanie": "$6\\cdot\\tfrac{a^2\\sqrt3}4=6\\sqrt3$, więc $a^2=4$, $a=2$. Krótsza przekątna sześciokąta foremnego to $a\\sqrt3$, czyli $|AE|=2\\sqrt3$.",
+   "latwosc_est": 0.49,
+   "opowiesc": "Mamy obliczyć długość odcinka $AE$ w sześciokącie foremnym o polu $6\\sqrt3$. Jest to krótsza przekątna sześciokąta. Najpierw z pola wyznaczymy bok.\n\n---\n\nPole sześciokąta foremnego o boku $a$ jest równe sumie pól sześciu trójkątów równobocznych:\n$$6\\cdot\\frac{a^2\\sqrt3}4=6\\sqrt3,\\quad\\text{więc}\\quad a^2=4$$\ni $a=2$.\n\n---\n\nTrójkąt $AFE$ ma dwa boki długości $2$ i kąt $120^\\circ$ między nimi. Wysokość opuszczona z wierzchołka $F$ dzieli go na dwa trójkąty prostokątne o kątach $30^\\circ$, $60^\\circ$, $90^\\circ$ i przeciwprostokątnej $2$. Dłuższa przyprostokątna każdego z nich ma długość $\\sqrt3$ i jest połową odcinka $AE$. Zatem\n$$|AE|=2\\cdot\\sqrt3=2\\sqrt3.$$\n\nPoprawna jest odpowiedź B. W sześciokącie foremnym o boku $a$ krótsza przekątna ma długość $a\\sqrt3$, a dłuższa $2a$."
+  },
+  {
+   "id": "PP-2022-12-26",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 26",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.8"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "26",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dany jest trapez $ABCD$, w którym $AB\\parallel CD$ oraz przekątne $AC$ i $BD$ przecinają się w punkcie $O$ (zobacz rysunek). Wysokość tego trapezu jest równa $12$. Obwód trójkąta $ABO$ jest równy $39$, a obwód trójkąta $CDO$ jest równy $13$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWysokość trójkąta $ABO$ poprowadzona z punktu $O$ jest równa",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 175\" width=\"290\" height=\"175\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"24,146 225,146 167,26 100,26\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"24\" y1=\"146\" x2=\"167\" y2=\"26\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"225\" y1=\"146\" x2=\"100\" y2=\"26\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"173\" y1=\"26\" x2=\"262\" y2=\"26\" stroke=\"#222\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/><line x1=\"231\" y1=\"146\" x2=\"262\" y2=\"146\" stroke=\"#222\" stroke-width=\"0.9\" stroke-dasharray=\"5 4\"/><line x1=\"255\" y1=\"28\" x2=\"255\" y2=\"144\" stroke=\"#222\" stroke-width=\"1\"/><polygon points=\"251,34 255,27 259,34\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1\" stroke-linejoin=\"round\"/><polygon points=\"251,138 255,145 259,138\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1\" stroke-linejoin=\"round\"/><text x=\"271\" y=\"91\" text-anchor=\"middle\" font-size=\"14\">12</text><text x=\"15\" y=\"159\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"229\" y=\"163\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"167\" y=\"19\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"96\" y=\"19\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"144.2\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">O</text></svg>",
+   "opcje": {
+    "A": "$3$",
+    "B": "$4$",
+    "C": "$9$",
+    "D": "$6$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "To wysokość mniejszego trójkąta $CDO$.",
+    "B": "Wysokość $12$ dzielimy na $3+1=4$ równe części, a trójkąt $ABO$ ma ich trzy: $3\\cdot3=9$.",
+    "D": "Punkt $O$ nie leży w połowie wysokości, bo trójkąty nie są przystające."
+   },
+   "hint": [
+    "Trójkąty $ABO$ i $CDO$ są podobne. Jaka jest skala podobieństwa?",
+    "Skala to $\\tfrac{39}{13}=3$, więc wysokości są równe $3h$ i $h$, a razem dają $12$."
+   ],
+   "rozwiazanie": "$AB\\parallel CD$, więc trójkąty $ABO$ i $CDO$ są podobne w skali $\\tfrac{39}{13}=3$. Ich wysokości z punktu $O$ to $3h$ i $h$, a $3h+h=12$. Stąd $h=3$, a wysokość trójkąta $ABO$ jest równa $9$.",
+   "latwosc_est": 0.58,
+   "opowiesc": "Mamy obliczyć wysokość trójkąta $ABO$, którego wierzchołek $O$ jest punktem przecięcia przekątnych trapezu. Znamy wysokość trapezu i obwody trójkątów $ABO$ i $CDO$. Obwody posłużą do wyznaczenia skali podobieństwa.\n\n---\n\nPodstawy $AB$ i $CD$ są równoległe, więc kąty $OAB$ i $OCD$ są równe jako naprzemianległe. Kąty przy wierzchołku $O$ są równe jako wierzchołkowe. Trójkąty $ABO$ i $CDO$ są zatem podobne. Stosunek obwodów jest równy skali podobieństwa:\n$$k=\\frac{39}{13}=3.$$\n\n---\n\nW tej samej skali pozostają wysokości poprowadzone z punktu $O$. Jeśli wysokość trójkąta $CDO$ oznaczymy przez $h$, to wysokość trójkąta $ABO$ jest równa $3h$. Obie leżą na jednej prostej prostopadłej do podstaw i razem tworzą wysokość trapezu:\n$$3h+h=12,\\quad\\text{więc}\\quad h=3.$$\n\n---\n\nWysokość trójkąta $ABO$ to\n$$3h=3\\cdot3=9.$$\n\nPoprawna jest odpowiedź C. Odpowiedź A to wysokość mniejszego trójkąta, dlatego na końcu warto wrócić do pytania i sprawdzić, o który trójkąt chodzi."
+  },
+  {
+   "id": "PP-2022-12-27",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 27",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "27",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Na płaszczyźnie, w kartezjańskim układzie współrzędnych $(x,y)$, dany jest okrąg $\\mathcal O$ o równaniu $$(x-3)^2+(y-3)^2=13$$\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nOkrąg $\\mathcal O$ przecina oś $Oy$ w punktach o współrzędnych",
+   "szerokie": 1,
+   "opcje": {
+    "A": "$(0,1)$ i $(0,5)$.",
+    "B": "$(0,1)$ i $(0,-5)$.",
+    "C": "$(1,0)$ i $(5,0)$.",
+    "D": "$(0,-1)$ i $(0,5)$."
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Z $y-3=2$ wynika $y=5$, a nie $-5$.",
+    "C": "To punkty przecięcia okręgu z osią $Ox$.",
+    "D": "Z $y-3=-2$ wynika $y=1$, a nie $-1$."
+   },
+   "hint": [
+    "Punkty osi $Oy$ mają pierwszą współrzędną równą $0$.",
+    "Podstaw $x=0$: $9+(y-3)^2=13$."
+   ],
+   "rozwiazanie": "Dla $x=0$: $9+(y-3)^2=13$, $(y-3)^2=4$, więc $y-3=2$ lub $y-3=-2$. Stąd $y=5$ lub $y=1$: punkty $(0,1)$ i $(0,5)$.",
+   "latwosc_est": 0.65,
+   "opowiesc": "Mamy znaleźć punkty, w których okrąg $(x-3)^2+(y-3)^2=13$ przecina oś $Oy$. Każdy punkt tej osi ma pierwszą współrzędną równą zero, więc do równania okręgu podstawimy $x=0$.\n\n---\n\nOtrzymujemy równanie z jedną niewiadomą:\n$$\\begin{aligned}(0-3)^2+(y-3)^2&=13\\\\9+(y-3)^2&=13\\\\(y-3)^2&=4.\\end{aligned}$$\n\n---\n\nKwadrat jest równy $4$, gdy podnoszona liczba to $2$ albo $-2$:\n$$y-3=2\\quad\\text{lub}\\quad y-3=-2.$$\nStąd $y=5$ lub $y=1$.\n\nOkrąg przecina oś $Oy$ w punktach $(0,1)$ i $(0,5)$, czyli poprawna jest odpowiedź A. Środek okręgu ma drugą współrzędną równą $3$, a punkty przecięcia leżą symetrycznie, dwie jednostki pod nim i nad nim."
+  },
+  {
+   "id": "PP-2022-12-28",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 28",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "IX.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "28",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Na płaszczyźnie, w kartezjańskim układzie współrzędnych $(x,y)$, dane są proste $k$ oraz $l$ o równaniach $$\\begin{aligned}&k\\colon\\ y=\\tfrac13x-1\\\\&l\\colon\\ y=-3x+6\\end{aligned}$$\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nProste $k$ oraz $l$",
+   "szerokie": 1,
+   "opcje": {
+    "A": "nie mają punktów wspólnych.",
+    "B": "są prostopadłe.",
+    "C": "przecinają się w punkcie $P=(0,-1)$.",
+    "D": "się pokrywają."
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Współczynniki kierunkowe są różne, więc proste się przecinają.",
+    "C": "Punkt $(0,-1)$ leży na prostej $k$, ale nie na $l$: dla $x=0$ prosta $l$ przechodzi przez $(0,6)$.",
+    "D": "Proste mają różne współczynniki kierunkowe, więc nie mogą się pokrywać."
+   },
+   "hint": [
+    "Porównaj współczynniki kierunkowe obu prostych.",
+    "Oblicz iloczyn $\\tfrac13\\cdot(-3)$."
+   ],
+   "rozwiazanie": "$\\tfrac13\\cdot(-3)=-1$, więc proste $k$ i $l$ są prostopadłe.",
+   "latwosc_est": 0.64,
+   "opowiesc": "Mamy określić wzajemne położenie prostych $y=\\frac13x-1$ i $y=-3x+6$. Rozstrzygają o tym współczynniki kierunkowe.\n\n---\n\nWspółczynniki kierunkowe to $\\frac13$ i $-3$. Są różne, więc proste nie są równoległe i mają dokładnie jeden punkt wspólny. Odpadają odpowiedzi A i D.\n\n---\n\nSprawdzamy warunek prostopadłości. Dwie proste są prostopadłe, gdy iloczyn ich współczynników kierunkowych jest równy $-1$:\n$$\\frac13\\cdot(-3)=-1.$$\nWarunek jest spełniony.\n\nPoprawna jest odpowiedź B. Punkt $(0,-1)$ z odpowiedzi C leży tylko na prostej $k$. Dla $x=0$ na prostej $l$ otrzymujemy $y=6$."
+  },
+  {
+   "id": "PP-2022-12-29",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 29",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.1",
+    "IX.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "29",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Na płaszczyźnie, w kartezjańskim układzie współrzędnych $(x,y)$, dane są punkty $A=(1,2)$ i $B=(2m,m)$, gdzie $m$ jest liczbą rzeczywistą, oraz prosta $k$ o równaniu $y=-x-1$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nProsta przechodząca przez punkty $A$ i $B$ jest równoległa do prostej $k$, gdy",
+   "opcje": {
+    "A": "$m=-1$",
+    "B": "$m=1$",
+    "C": "$m=\\tfrac12$",
+    "D": "$m=2$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Wtedy $B=(-2,-1)$, a prosta $AB$ ma współczynnik kierunkowy $1$, czyli jest prostopadła do $k$.",
+    "C": "Wtedy $B=\\left(1,\\tfrac12\\right)$ i prosta $AB$ jest pionowa.",
+    "D": "Wtedy $B=(4,2)$ i prosta $AB$ jest pozioma."
+   },
+   "hint": [
+    "Prosta $AB$ ma mieć współczynnik kierunkowy $-1$.",
+    "$\\dfrac{m-2}{2m-1}=-1$."
+   ],
+   "rozwiazanie": "Współczynnik kierunkowy prostej $AB$: $\\dfrac{m-2}{2m-1}=-1$, czyli $m-2=-2m+1$, $3m=3$, $m=1$. Wtedy $B=(2,1)$.",
+   "latwosc_est": 0.73,
+   "opowiesc": "Mamy znaleźć liczbę $m$, dla której prosta przechodząca przez punkty $A=(1,2)$ i $B=(2m,m)$ jest równoległa do prostej $y=-x-1$. Proste równoległe mają równe współczynniki kierunkowe, więc prosta $AB$ musi mieć współczynnik $-1$.\n\n---\n\nWspółczynnik kierunkowy prostej przechodzącej przez dwa punkty to iloraz różnicy drugich i różnicy pierwszych współrzędnych:\n$$\\frac{m-2}{2m-1}=-1.$$\nZakładamy, że $m\\ne\\frac12$. Dla $m=\\frac12$ prosta $AB$ jest pionowa i nie może być równoległa do $k$.\n\n---\n\nMnożymy obie strony przez $2m-1$:\n$$\\begin{aligned}m-2&=-(2m-1)\\\\m-2&=-2m+1\\\\3m&=3\\\\m&=1.\\end{aligned}$$\n\nPoprawna jest odpowiedź B. Dla $m=1$ punkt $B$ ma współrzędne $(2,1)$: przechodząc z $A$ do $B$, przesuwamy się o $1$ w prawo i o $1$ w dół, tak jak na prostej o współczynniku $-1$."
+  },
+  {
+   "id": "PP-2022-12-30.1",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 30.1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "30.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nObjętość $V$ ostrosłupa $ABCDW$ jest równa",
+   "wstep": "Dany jest sześcian $ABCDEFGH$ o krawędzi długości $9$. Wierzchołki podstawy $ABCD$ sześcianu połączono odcinkami z punktem $W$, który jest punktem przecięcia przekątnych podstawy $EFGH$. Otrzymano w ten sposób ostrosłup prawidłowy czworokątny $ABCDW$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 225\" width=\"240\" height=\"225\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"24,200 142,200 196,146 78,146\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.1\" stroke-linejoin=\"round\"/><line x1=\"24\" y1=\"200\" x2=\"142\" y2=\"200\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"200\" x2=\"196\" y2=\"146\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"24\" y1=\"200\" x2=\"24\" y2=\"82\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"200\" x2=\"142\" y2=\"82\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"196\" y1=\"146\" x2=\"196\" y2=\"28\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"24\" y1=\"82\" x2=\"142\" y2=\"82\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"82\" x2=\"196\" y2=\"28\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"196\" y1=\"28\" x2=\"78\" y2=\"28\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"78\" y1=\"28\" x2=\"24\" y2=\"82\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"110\" y1=\"55\" x2=\"24\" y2=\"200\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"110\" y1=\"55\" x2=\"142\" y2=\"200\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"110\" y1=\"55\" x2=\"196\" y2=\"146\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"78\" y1=\"146\" x2=\"24\" y2=\"200\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"78\" y1=\"146\" x2=\"196\" y2=\"146\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"78\" y1=\"146\" x2=\"78\" y2=\"28\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"24\" y1=\"82\" x2=\"196\" y2=\"28\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"142\" y1=\"82\" x2=\"78\" y2=\"28\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"110\" y1=\"55\" x2=\"78\" y2=\"146\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><text x=\"207\" y=\"92\" text-anchor=\"middle\" font-size=\"14\">9</text><text x=\"110\" y=\"47\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">W</text><text x=\"22\" y=\"216\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"144\" y=\"216\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"207\" y=\"154\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"68\" y=\"149\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"14\" y=\"87\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">E</text><text x=\"152\" y=\"91\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">F</text><text x=\"206\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">G</text><text x=\"69\" y=\"29\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">H</text></svg>",
+   "opcje": {
+    "A": "$243$",
+    "B": "$364{,}5$",
+    "C": "$489$",
+    "D": "$729$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "To połowa objętości sześcianu; we wzorze na objętość ostrosłupa jest czynnik $\\tfrac13$.",
+    "C": "Objętość ostrosłupa to trzecia część objętości sześcianu: $729:3=243$.",
+    "D": "To objętość całego sześcianu."
+   },
+   "hint": [
+    "Jaką wysokość ma ten ostrosłup?",
+    "$V=\\tfrac13\\cdot9^2\\cdot9$."
+   ],
+   "rozwiazanie": "Podstawą jest kwadrat o boku $9$, a wysokość ostrosłupa jest równa krawędzi sześcianu: $V=\\tfrac13\\cdot81\\cdot9=243$.",
+   "latwosc_est": 0.64,
+   "opowiesc": "Mamy obliczyć objętość ostrosłupa, którego podstawą jest dolna ściana sześcianu, a wierzchołkiem środek górnej ściany. Skorzystamy ze wzoru $V=\\frac13\\cdot P_p\\cdot H$.\n\n---\n\nPodstawa jest kwadratem o boku $9$, więc\n$$P_p=9^2=81.$$\nPunkt $W$ leży na górnej ścianie, więc jego odległość od podstawy jest równa krawędzi sześcianu: $H=9$.\n\n---\n\nPodstawiamy:\n$$V=\\frac13\\cdot81\\cdot9=27\\cdot9=243.$$\n\nPoprawna jest odpowiedź A. Objętość całego sześcianu to $729$, a ostrosłup o tej samej podstawie i tej samej wysokości zajmuje jego trzecią część."
+  },
+  {
+   "id": "PP-2022-12-30.2",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 30.2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.2",
+    "VII.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "30.2",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Oblicz cosinus kąta nachylenia krawędzi bocznej ostrosłupa do płaszczyzny podstawy. Zapisz obliczenia.**",
+   "wstep": "Dany jest sześcian $ABCDEFGH$ o krawędzi długości $9$. Wierzchołki podstawy $ABCD$ sześcianu połączono odcinkami z punktem $W$, który jest punktem przecięcia przekątnych podstawy $EFGH$. Otrzymano w ten sposób ostrosłup prawidłowy czworokątny $ABCDW$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 225\" width=\"240\" height=\"225\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"24,200 142,200 196,146 78,146\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.1\" stroke-linejoin=\"round\"/><line x1=\"24\" y1=\"200\" x2=\"142\" y2=\"200\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"200\" x2=\"196\" y2=\"146\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"24\" y1=\"200\" x2=\"24\" y2=\"82\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"200\" x2=\"142\" y2=\"82\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"196\" y1=\"146\" x2=\"196\" y2=\"28\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"24\" y1=\"82\" x2=\"142\" y2=\"82\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"82\" x2=\"196\" y2=\"28\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"196\" y1=\"28\" x2=\"78\" y2=\"28\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"78\" y1=\"28\" x2=\"24\" y2=\"82\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"110\" y1=\"55\" x2=\"24\" y2=\"200\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"110\" y1=\"55\" x2=\"142\" y2=\"200\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"110\" y1=\"55\" x2=\"196\" y2=\"146\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"78\" y1=\"146\" x2=\"24\" y2=\"200\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"78\" y1=\"146\" x2=\"196\" y2=\"146\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"78\" y1=\"146\" x2=\"78\" y2=\"28\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"24\" y1=\"82\" x2=\"196\" y2=\"28\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"142\" y1=\"82\" x2=\"78\" y2=\"28\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"110\" y1=\"55\" x2=\"78\" y2=\"146\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><text x=\"207\" y=\"92\" text-anchor=\"middle\" font-size=\"14\">9</text><text x=\"110\" y=\"47\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">W</text><text x=\"22\" y=\"216\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"144\" y=\"216\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"207\" y=\"154\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"68\" y=\"149\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"14\" y=\"87\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">E</text><text x=\"152\" y=\"91\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">F</text><text x=\"206\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">G</text><text x=\"69\" y=\"29\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">H</text></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $\\cos\\alpha=\\tfrac{\\sqrt3}3$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie połowy przekątnej podstawy: $|AO|=\\tfrac{9\\sqrt2}2$."
+    }
+   ],
+   "hint": [
+    "Kąt leży w trójkącie prostokątnym: wysokość ostrosłupa, połowa przekątnej podstawy, krawędź boczna.",
+    "Przyprostokątne to $9$ i $\\tfrac{9\\sqrt2}2$; oblicz przeciwprostokątną z twierdzenia Pitagorasa."
+   ],
+   "rozwiazanie": "Niech $O$ będzie środkiem podstawy $ABCD$. $|AO|=\\tfrac{9\\sqrt2}2$, $|OW|=9$. $|AW|^2=\\tfrac{81}2+81=\\tfrac{243}2$, więc $|AW|=\\tfrac{9\\sqrt6}2$. $\\cos\\alpha=\\dfrac{|AO|}{|AW|}=\\dfrac{9\\sqrt2}{9\\sqrt6}=\\dfrac1{\\sqrt3}=\\dfrac{\\sqrt3}3$.",
+   "latwosc_est": 0.51,
+   "opowiesc": "Mamy obliczyć cosinus kąta między krawędzią boczną ostrosłupa a płaszczyzną podstawy. Kąt prostej z płaszczyzną mierzymy między prostą a jej rzutem prostokątnym, więc zaczniemy od znalezienia rzutu krawędzi $AW$.\n\n---\n\nOznaczmy przez $O$ środek kwadratu $ABCD$. Leży on dokładnie pod punktem $W$, dlatego rzutem krawędzi $AW$ na podstawę jest odcinek $AO$. Szukany kąt $\\alpha$ to kąt $WAO$ w trójkącie prostokątnym $AOW$.\n\n---\n\nOdcinek $AO$ jest połową przekątnej kwadratu o boku $9$:\n$$|AO|=\\frac{9\\sqrt2}2.$$\nDruga przyprostokątna to wysokość ostrosłupa, $|OW|=9$.\n\n---\n\nPrzeciwprostokątną obliczamy z twierdzenia Pitagorasa:\n$$\\begin{aligned}|AW|^2&=\\left(\\frac{9\\sqrt2}2\\right)^2+9^2\\\\&=\\frac{81}2+81=\\frac{243}2.\\end{aligned}$$\nZatem\n$$|AW|=\\frac{9\\sqrt3}{\\sqrt2}=\\frac{9\\sqrt6}2.$$\n\n---\n\nCosinus kąta ostrego to stosunek przyprostokątnej leżącej przy tym kącie do przeciwprostokątnej:\n$$\\cos\\alpha=\\frac{|AO|}{|AW|}=\\frac{9\\sqrt2}{9\\sqrt6}=\\frac1{\\sqrt3}=\\frac{\\sqrt3}3.$$\n\nCosinus kąta nachylenia krawędzi bocznej do płaszczyzny podstawy jest równy $\\frac{\\sqrt3}3$. Długość krawędzi sześcianu się skróciła, więc w każdym sześcianie kąt ten jest taki sam."
+  },
+  {
+   "id": "PP-2022-12-31",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 31",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "31",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dany jest sześcian $\\mathcal F$ o krawędzi długości $a$ i objętości $V$ oraz sześcian $\\mathcal G$ o krawędzi długości $3a$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nObjętość sześcianu $\\mathcal G$ jest równa",
+   "opcje": {
+    "A": "$3V$",
+    "B": "$9V$",
+    "C": "$18V$",
+    "D": "$27V$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Trzy razy rosną długości, a objętość rośnie $3^3$ razy.",
+    "B": "Dziewięć razy rosną pola powierzchni; objętość rośnie $3^3$ razy.",
+    "C": "Objętość rośnie $3\\cdot3\\cdot3=27$ razy."
+   },
+   "hint": [
+    "Zapisz objętość sześcianu o krawędzi $3a$.",
+    "$(3a)^3=27a^3$."
+   ],
+   "rozwiazanie": "$V=a^3$, a objętość sześcianu $\\mathcal G$ to $(3a)^3=27a^3=27V$.",
+   "latwosc_est": 0.58,
+   "opowiesc": "Mamy porównać objętości dwóch sześcianów, z których drugi ma krawędź trzy razy dłuższą. Zapiszemy obie objętości za pomocą długości $a$.\n\n---\n\nObjętość sześcianu $\\mathcal F$ to $V=a^3$. Krawędź sześcianu $\\mathcal G$ ma długość $3a$, więc jego objętość jest równa\n$$(3a)^3=3^3\\cdot a^3=27a^3.$$\n\n---\n\nPonieważ $a^3=V$, objętość sześcianu $\\mathcal G$ wynosi $27V$.\n\nPoprawna jest odpowiedź D. Możemy to sobie wyobrazić: większy sześcian da się ułożyć z małych, po trzy wzdłuż każdej krawędzi, czyli z $3\\cdot3\\cdot3=27$ sztuk."
+  },
+  {
+   "id": "PP-2022-12-32",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 32",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "32",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Na loterii stosunek liczby losów wygrywających do liczby losów przegrywających jest równy $2:7$. Zakupiono jeden los z tej loterii.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPrawdopodobieństwo zdarzenia polegającego na tym, że zakupiony los jest wygrywający, jest równe",
+   "opcje": {
+    "A": "$\\tfrac19$",
+    "B": "$\\tfrac12$",
+    "C": "$\\tfrac29$",
+    "D": "$\\tfrac27$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Na $9$ losów przypadają $2$ wygrywające, a nie $1$.",
+    "B": "Losów wygrywających jest mniej niż przegrywających, więc prawdopodobieństwo jest mniejsze od $\\tfrac12$.",
+    "D": "To stosunek losów wygrywających do przegrywających; dzielimy przez liczbę wszystkich losów."
+   },
+   "hint": [
+    "Ile części przypada na wszystkie losy?",
+    "Wygrywające to $2$ części z $2+7=9$."
+   ],
+   "rozwiazanie": "Na każde $2$ losy wygrywające przypada $7$ przegrywających, więc wygrywające stanowią $\\tfrac2{2+7}=\\tfrac29$ wszystkich losów.",
+   "latwosc_est": 0.76,
+   "opowiesc": "Mamy obliczyć prawdopodobieństwo, że kupiony los wygrywa, gdy stosunek losów wygrywających do przegrywających jest równy $2:7$. Prawdopodobieństwo to udział losów wygrywających we wszystkich losach, więc potrzebujemy ich łącznej liczby.\n\n---\n\nStosunek $2:7$ oznacza, że na każde $2$ losy wygrywające przypada $7$ przegrywających. Możemy więc zapisać, że losów wygrywających jest $2k$, a przegrywających $7k$. Wszystkich losów jest\n$$2k+7k=9k.$$\n\n---\n\nKażdy los ma jednakową szansę zakupu, zatem\n$$P=\\frac{2k}{9k}=\\frac29.$$\n\nPoprawna jest odpowiedź C. Ułamek $\\frac27$ z odpowiedzi D porównuje losy wygrywające z przegrywającymi, a w prawdopodobieństwie porównujemy je ze wszystkimi."
+  },
+  {
+   "id": "PP-2022-12-33",
+   "zrodlo": "CKE, test diagnostyczny z matematyki, poziom podstawowy, grudzień 2022, zad. 33",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2022-12",
+   "nr": "33",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "W eksperymencie badano kiełkowanie nasion w pięciu donicach. Na koniec eksperymentu policzono wykiełkowane nasiona w każdej z donic:\n\n- w I donicy – $133$ nasiona\n- w II donicy – $140$ nasion\n- w III donicy – $119$ nasion\n- w IV donicy – $147$ nasion\n- w V donicy – $161$ nasion.\n\nOdchylenie standardowe liczby wykiełkowanych nasion jest równe ${\\sigma=14}$.\n\n**Podaj numery donic, w których liczba wykiełkowanych nasion mieści się w przedziale określonym przez jedno odchylenie standardowe od średniej. Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Końce przedziału $126$ i $154$ oraz numery donic: I, II, IV."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie średniej liczby wykiełkowanych nasion: $140$."
+    }
+   ],
+   "uwagi": [
+    "Zagadnienie spoza podstawy programowej z 2024 r (odchylenie standardowe). Wartość odchylenia jest podana, więc do rozwiązania wystarcza średnia."
+   ],
+   "hint": [
+    "Oblicz średnią liczbę wykiełkowanych nasion.",
+    "Przedział ma końce $140-14$ i $140+14$."
+   ],
+   "rozwiazanie": "Średnia: $\\tfrac{133+140+119+147+161}5=\\tfrac{700}5=140$. Przedział: od $140-14=126$ do $140+14=154$. Mieszczą się w nim liczby $133$, $140$ i $147$, czyli donice I, II i IV.",
+   "latwosc_est": 0.61,
+   "opowiesc": "Mamy wskazać donice, w których liczba wykiełkowanych nasion różni się od średniej najwyżej o jedno odchylenie standardowe. Odchylenie jest podane: $\\sigma=14$. Musimy obliczyć średnią, a potem końce przedziału.\n\n---\n\nDodajemy liczby nasion ze wszystkich pięciu donic i dzielimy przez $5$:\n$$\\begin{aligned}&\\frac{133+140+119+147+161}5\\\\&=\\frac{700}5=140.\\end{aligned}$$\n\n---\n\nPrzedział zaczyna się o $14$ poniżej średniej i kończy o $14$ powyżej niej:\n$$\\begin{aligned}140-14&=126,\\\\140+14&=154.\\end{aligned}$$\n\n---\n\nSprawdzamy kolejne donice. Liczby $133$, $140$ i $147$ leżą między $126$ a $154$. Liczba $119$ jest za mała, a $161$ za duża.\n\nWarunek spełniają donice I, II i IV. Odchylenie standardowe mówi, jak bardzo wyniki są rozproszone wokół średniej: im jest większe, tym szerszy jest przedział."
+  }
+ ]
+}
