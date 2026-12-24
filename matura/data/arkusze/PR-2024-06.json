@@ -1,0 +1,630 @@
+{
+ "arkusz": {
+  "id": "PR-2024-06",
+  "nazwa": "Matura PR, czerwiec 2024",
+  "poziom": "PR",
+  "pkt": 50,
+  "kolejnosc": 7.8
+ },
+ "tasks": [
+  {
+   "id": "PR-2024-06-1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, czerwiec 2024 (termin dodatkowy), zad. 1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.14"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-06",
+   "nr": "1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "W chwili początkowej ($t=0$) zainicjowano pewną reakcję chemiczną, w której brał udział związek $A$. W wyniku tej reakcji masa $m$ związku $A$ zmieniała się w czasie zgodnie z zależnością\n$$m(t)=a\\cdot2^{-0{,}05\\cdot t}+b\\quad\\text{dla }t\\ge0,$$\ngdzie:\n\n$m$ – masa związku $A$ wyrażona w gramach,\n\n$t$ – czas wyrażony w sekundach (liczony od chwili $t=0$),\n\n$a$, $b$ – współczynniki liczbowe.\n\nMasa początkowa związku $A$ (tj. masa w chwili $t=0$) była równa $m_0$ gramów. Po osiągnięciu stanu równowagi (tj. gdy $t\\to\\infty$) masa tego związku była równa $\\frac19$ jego masy początkowej (zobacz rysunek).\n\n**Oblicz, po ilu sekundach (licząc od chwili zainicjowania tej reakcji) przereagowało $87{,}5\\%$ masy początkowej tego związku.** **Zapisz obliczenia.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 185\" width=\"270\" height=\"185\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"30\" y1=\"156\" x2=\"262\" y2=\"156\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><line x1=\"44\" y1=\"168\" x2=\"44\" y2=\"10\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><line x1=\"44\" y1=\"142.9\" x2=\"250\" y2=\"142.9\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><polyline points=\"44,38 48,47.3 52,55.7 56,63.4 60,70.4 64,76.8 68,82.6 72,88 76,92.8 80,97.2 84,101.3 88,104.9 92,108.3 96,111.3 100,114.1 104,116.7 108,119 112,121.1 116,123 120,124.8 124,126.4 128,127.8 132,129.2 136,130.4 140,131.5 144,132.5 148,133.4 152,134.2 156,135 160,135.7 164,136.3 168,136.9 172,137.4 176,137.9 180,138.4 184,138.8 188,139.1 192,139.5 196,139.8 200,140 204,140.3 208,140.5 212,140.7 216,140.9 220,141.1 224,141.2 228,141.4 232,141.5 236,141.6 240,141.8 244,141.9 248,141.9\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"38\" r=\"2.6\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"27\" y=\"43\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">m₀</text><text x=\"22\" y=\"147.9\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">m₀/9</text><text x=\"36\" y=\"171\" text-anchor=\"middle\" font-size=\"14\">0</text><text x=\"256\" y=\"173\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">t</text><text x=\"57\" y=\"18\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">m</text></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $120$ sekund."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wyznaczenie współczynnika $b=\\frac19m_0$ albo zapisanie związku $a+b=m_0$."
+    }
+   ],
+   "odpowiedz": "$120$ sekund",
+   "hint": [
+    "Gdy $t\\to\\infty$, składnik $a\\cdot2^{-0{,}05t}$ dąży do zera. Co mówi to o liczbie $b$?",
+    "Skoro przereagowało $87{,}5\\%$ masy, zostało $12{,}5\\%$, czyli $\\frac18m_0$."
+   ],
+   "rozwiazanie": "$b=\\frac19m_0$, $m(0)=a+b=m_0$, więc $a=\\frac89m_0$. $\\frac18m_0=\\frac89m_0\\cdot2^{-0{,}05t}+\\frac19m_0$, stąd $\\frac1{72}=\\frac89\\cdot2^{-0{,}05t}$, $2^{-0{,}05t}=\\frac1{64}=2^{-6}$, $t=120$.",
+   "latwosc_est": 0.57,
+   "opowiesc": "Szukamy chwili, w której przereagowało $87{,}5\\%$ masy związku $A$. We wzorze występują nieznane liczby $a$ i $b$. Wyrazimy je za pomocą masy początkowej $m_0$, korzystając z tego, co wiemy o początku i o końcu reakcji.\n\n---\n\nGdy czas rośnie bez ograniczenia, potęga $2^{-0{,}05t}$ dąży do zera. Masa dąży więc do liczby $b$. Z treści zadania wiemy, że masa w stanie równowagi to $\\frac19m_0$, zatem\n$$b=\\frac19m_0.$$\n\n---\n\nW chwili $t=0$ potęga jest równa $1$, więc $m(0)=a+b=m_0$. Stąd\n$$a=m_0-\\frac19m_0=\\frac89m_0.$$\nZależność ma postać\n$$m(t)=\\frac89m_0\\cdot2^{-0{,}05t}+\\frac19m_0.$$\n\n---\n\nSkoro przereagowało $87{,}5\\%$ masy początkowej, zostało $12{,}5\\%$, czyli $\\frac18m_0$. Szukamy więc $t$, dla którego\n$$\\frac89m_0\\cdot2^{-0{,}05t}+\\frac19m_0=\\frac18m_0.$$\nDzielimy obie strony przez $m_0$ i odejmujemy $\\frac19$:\n$$\\frac89\\cdot2^{-0{,}05t}=\\frac18-\\frac19=\\frac1{72}.$$\nMnożymy przez $\\frac98$:\n$$2^{-0{,}05t}=\\frac1{64}=2^{-6}.$$\n\n---\n\nFunkcja wykładnicza jest różnowartościowa, więc wykładniki są równe: $0{,}05t=6$ i $t=120$.\n\nPodana część masy przereagowała po $120$ sekundach.\n\nWarto zwrócić uwagę na dwa miejsca. Procent w treści zadania dotyczy masy, która zniknęła, a wzór opisuje masę, która została. Z kolei stała $b$ jest poziomem, do którego wykres się zbliża, i odpowiada jej asymptota pozioma."
+  },
+  {
+   "id": "PR-2024-06-2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, czerwiec 2024 (termin dodatkowy), zad. 2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-06",
+   "nr": "2",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Oblicz granicę**\n$$\\lim_{x\\to3^-}\\frac{|x-3|}{x^2-9}.$$\n**Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $-\\frac16$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapisanie wyrażenia w postaci $\\frac{-1}{x+3}$ dla $x\\in(-3,3)$."
+    }
+   ],
+   "odpowiedz": "$-\\frac16$",
+   "hint": [
+    "Dla $x$ mniejszych od $3$ liczba $x-3$ jest ujemna. Zapisz $|x-3|$ bez wartości bezwzględnej.",
+    "Rozłóż mianownik: $x^2-9=(x-3)(x+3)$, i skróć."
+   ],
+   "rozwiazanie": "Dla $x\\lt3$ mamy $|x-3|=-(x-3)$, więc $\\frac{|x-3|}{x^2-9}=\\frac{-(x-3)}{(x-3)(x+3)}=\\frac{-1}{x+3}$. Granica lewostronna w punkcie $3$ jest równa $-\\frac16$.",
+   "latwosc_est": 0.35,
+   "opowiesc": "Mamy obliczyć granicę lewostronną w punkcie $3$. Po podstawieniu $x=3$ licznik i mianownik są równe zeru, więc wyrażenie trzeba najpierw uprościć. Pomoże w tym informacja, że $x$ zbliża się do $3$ od lewej strony.\n\n---\n\nDla $x<3$ liczba $x-3$ jest ujemna, zatem\n$$|x-3|=-(x-3).$$\n\n---\n\nMianownik rozkładamy ze wzoru na różnicę kwadratów. Dla $x\\in(-3,3)$ możemy skrócić czynnik $x-3$, bo jest różny od zera:\n$$\\begin{aligned}\\frac{|x-3|}{x^2-9}&=\\frac{-(x-3)}{(x-3)(x+3)}\\\\&=\\frac{-1}{x+3}.\\end{aligned}$$\n\n---\n\nFunkcja $\\frac{-1}{x+3}$ jest ciągła w punkcie $3$, więc granicę obliczamy przez podstawienie:\n$$\\lim_{x\\to3^-}\\frac{-1}{x+3}=-\\frac16.$$\n\nSzukana granica jest równa $-\\frac16$.\n\nGdyby $x$ zbliżało się do $3$ od prawej strony, wartość bezwzględna nie zmieniałaby znaku i granica byłaby równa $\\frac16$. Granice jednostronne są różne, więc granica w punkcie $3$ nie istnieje. Dlatego w zadaniu podano stronę."
+  },
+  {
+   "id": "PR-2024-06-3",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, czerwiec 2024 (termin dodatkowy), zad. 3",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R3",
+    "XIII.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-06",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{2x+1}{x-4}$ dla każdej liczby rzeczywistej $x\\ne4$. W kartezjańskim układzie współrzędnych $(x,y)$ punkt $P=(x_0,5)$ należy do wykresu funkcji $f$.\n\n**Oblicz $x_0$ oraz wyznacz równanie stycznej do wykresu funkcji $f$ w punkcie $P$.** **Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wyniki: $x_0=7$ oraz $y=-x+12$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $x_0=7$ i wyznaczenie pochodnej $f'(x)=\\frac{2(x-4)-(2x+1)\\cdot1}{(x-4)^2}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $x_0=7$ albo wyznaczenie pochodnej funkcji $f$."
+    }
+   ],
+   "uwagi": [
+    "Błędne zastosowanie wzoru na pochodną ilorazu: co najwyżej $1$ pkt."
+   ],
+   "odpowiedz": "$x_0=7$, $y=-x+12$",
+   "hint": [
+    "Rozwiąż równanie $f(x_0)=5$.",
+    "Współczynnik kierunkowy stycznej to $f'(x_0)$. Skorzystaj ze wzoru na pochodną ilorazu."
+   ],
+   "rozwiazanie": "$\\frac{2x_0+1}{x_0-4}=5$, więc $2x_0+1=5x_0-20$ i $x_0=7$. $f'(x)=\\frac{2(x-4)-(2x+1)}{(x-4)^2}=\\frac{-9}{(x-4)^2}$, $f'(7)=-1$. Styczna: $y=-(x-7)+5=-x+12$.",
+   "latwosc_est": 0.42,
+   "opowiesc": "Znamy drugą współrzędną punktu $P$ na wykresie funkcji. Najpierw obliczymy pierwszą. Potem z pochodnej otrzymamy współczynnik kierunkowy stycznej, a na końcu zapiszemy jej równanie.\n\n---\n\nPunkt $P=(x_0,5)$ należy do wykresu, więc $f(x_0)=5$:\n$$\\frac{2x_0+1}{x_0-4}=5.$$\nMnożymy obie strony przez $x_0-4$, które jest różne od zera:\n$$2x_0+1=5x_0-20,\\qquad x_0=7.$$\n\n---\n\nPochodną obliczamy ze wzoru na pochodną ilorazu:\n$$\\begin{aligned}f'(x)&=\\frac{2(x-4)-(2x+1)\\cdot1}{(x-4)^2}\\\\&=\\frac{-9}{(x-4)^2}.\\end{aligned}$$\n\n---\n\nWspółczynnik kierunkowy stycznej jest równy wartości pochodnej w punkcie $x_0$:\n$$f'(7)=\\frac{-9}{3^2}=-1.$$\n\n---\n\nStyczna przechodzi przez punkt $P=(7,5)$, więc jej równanie to\n$$y=-1\\cdot(x-7)+5,$$\nczyli $y=-x+12$.\n\nOdpowiedź: $x_0=7$, a styczna ma równanie $y=-x+12$.\n\nPochodna tej funkcji jest ujemna w całej dziedzinie, dlatego każda styczna do wykresu opada. Nasz wynik jest z tym zgodny. W liczniku pochodnej łatwo zgubić nawias przy odejmowaniu $2x+1$, a wtedy zmienia się znak jedynki."
+  },
+  {
+   "id": "PR-2024-06-4",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, czerwiec 2024 (termin dodatkowy), zad. 4",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.R1",
+    "XI.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-06",
+   "nr": "4",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Doświadczenie losowe polega na dziesięciokrotnym rzucie symetryczną monetą.\n\n**Oblicz prawdopodobieństwo zdarzenia polegającego na tym, że w tym doświadczeniu losowym orzeł wypadł dokładnie trzy razy z rzędu, jeśli wiadomo, że wypadł dokładnie trzy razy.** **Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wynik: $\\frac1{15}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapisanie $|A\\cap B|=8$ i $|B|=\\binom{10}3$ albo prawdopodobieństw $P(A\\cap B)=\\frac8{2^{10}}$ i $P(B)=\\binom{10}3:2^{10}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapisanie $|A\\cap B|=8$ albo $|B|=\\binom{10}3$, albo jednego z prawdopodobieństw $P(B)$, $P(A\\cap B)$."
+    }
+   ],
+   "uwagi": [
+    "Prawdopodobieństwo zdarzenia $B$ można obliczyć także ze schematu Bernoullego."
+   ],
+   "odpowiedz": "$\\frac1{15}$",
+   "hint": [
+    "To prawdopodobieństwo warunkowe. Warunek „orzeł wypadł dokładnie trzy razy” ogranicza zbiór rozważanych wyników.",
+    "Ile jest ciągów dziesięciu rzutów z trzema orłami? W ilu z nich orły stoją obok siebie?"
+   ],
+   "rozwiazanie": "$B$ – wypadły dokładnie trzy orły, $A$ – trzy orły wypadły z rzędu. $|B|=\\binom{10}3=120$. Blok trzech orłów może zacząć się w rzucie od $1.$ do $8.$, więc $|A\\cap B|=8$. $P(A|B)=\\frac{8}{120}=\\frac1{15}$.",
+   "latwosc_est": 0.32,
+   "opowiesc": "Wiemy już, że w dziesięciu rzutach wypadły dokładnie trzy orły. Pytamy, jakie jest prawdopodobieństwo, że wypadły jeden po drugim. To prawdopodobieństwo warunkowe. Oznaczmy przez $B$ zdarzenie „wypadły dokładnie trzy orły”, a przez $A$ zdarzenie „trzy orły wypadły z rzędu”.\n\n---\n\nWynik doświadczenia to ciąg dziesięciu liter, z których każda oznacza orła albo reszkę. Wszystkie takie ciągi są jednakowo prawdopodobne. Ciąg z trzema orłami powstaje przez wybór trzech miejsc spośród dziesięciu:\n$$|B|=\\binom{10}3=\\frac{10\\cdot9\\cdot8}{6}=120.$$\n\n---\n\nW ilu z tych ciągów orły stoją obok siebie? Taki blok zajmuje trzy kolejne miejsca, a jego położenie wyznacza numer pierwszego orła. Może to być numer od $1$ do $8$, więc\n$$|A\\cap B|=8.$$\n\n---\n\nPrawdopodobieństwo warunkowe jest równe\n$$P(A|B)=\\frac{|A\\cap B|}{|B|}=\\frac8{120}=\\frac1{15}.$$\n\nSzukane prawdopodobieństwo wynosi $\\frac1{15}$.\n\nLiczba wszystkich ciągów, czyli $2^{10}$, nie wystąpiła w rachunku. W ilorazie prawdopodobieństw $P(A\\cap B)$ i $P(B)$ skraca się ona w liczniku i w mianowniku. Warunek „wypadły dokładnie trzy orły” sprawia, że rozważamy już tylko $120$ ciągów."
+  },
+  {
+   "id": "PR-2024-06-5",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, czerwiec 2024 (termin dodatkowy), zad. 5",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "III.R6",
+    "II.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-06",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że dla każdej liczby dodatniej $a$ i każdej liczby dodatniej $b$ takich, że $a+b=1$, prawdziwa jest nierówność**\n$$\\frac1{2a+b}+\\frac1{a+2b}\\ge\\frac43.$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wykorzystanie założenia i przekształcenie nierówności do postaci $4a^2-4a+1\\ge0$ albo $4b^2-4b+1\\ge0$, albo $a^2-2ab+b^2\\ge0$, albo nierówność między średnimi przekształcona do postaci, z której bezpośrednio wynika teza."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równoważna nierówność wymierna postaci $\\frac{P(a,b)}{Q(a,b)}\\ge0$ albo wielomianowa, np. $3(1+b)+3(a+1)\\ge4(a+1)(1+b)$, albo nierówność z jedną niewiadomą, albo nierówność między średnią harmoniczną i arytmetyczną odpowiednich liczb."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Skoro $a+b=1$, to $2a+b=a+1$ oraz $a+2b=b+1$.",
+    "Podstaw $b=1-a$, pomnóż przez dodatnie mianowniki i doprowadź nierówność do postaci z kwadratem."
+   ],
+   "rozwiazanie": "$2a+b=1+a$, $a+2b=1+b=2-a$. Nierówność $\\frac1{1+a}+\\frac1{2-a}\\ge\\frac43$ po pomnożeniu przez $3(1+a)(2-a)\\gt0$ jest równoważna $9\\ge4(2+a-a^2)$, czyli $4a^2-4a+1\\ge0$, tj. $(2a-1)^2\\ge0$. Ostatnia nierówność jest prawdziwa, więc prawdziwa jest też teza.",
+   "latwosc_est": 0.42,
+   "opowiesc": "Mamy udowodnić nierówność dla liczb dodatnich o sumie $1$. Założenie pozwala wyeliminować jedną z liczb. Potem usuniemy mianowniki i postaramy się zobaczyć po jednej stronie kwadrat, który jest zawsze nieujemny.\n\n---\n\nSkoro $a+b=1$, to\n$$2a+b=a+(a+b)=1+a.$$\nPodobnie $a+2b=1+b$, a ponieważ $b=1-a$, mamy $a+2b=2-a$. Teza przyjmuje postać\n$$\\frac1{1+a}+\\frac1{2-a}\\ge\\frac43.$$\n\n---\n\nDodajemy ułamki po lewej stronie:\n$$\\frac{(2-a)+(1+a)}{(1+a)(2-a)}=\\frac3{(1+a)(2-a)}.$$\nLiczby $a$ i $b$ są dodatnie, więc $1+a>0$ oraz $2-a=1+b>0$. Możemy pomnożyć nierówność przez dodatnią liczbę $3(1+a)(2-a)$ i otrzymać nierówność równoważną:\n$$9\\ge4(1+a)(2-a).$$\n\n---\n\nWykonujemy mnożenie i przenosimy wszystko na lewą stronę:\n$$\\begin{aligned}9&\\ge8+4a-4a^2,\\\\4a^2-4a+1&\\ge0,\\\\(2a-1)^2&\\ge0.\\end{aligned}$$\n\n---\n\nKwadrat liczby rzeczywistej jest nieujemny, więc ostatnia nierówność jest prawdziwa. Wszystkie przekształcenia były równoważne, zatem prawdziwa jest także nierówność z tezy, co należało wykazać.\n\nZ ostatniej postaci widać, że równość zachodzi tylko dla $a=\\frac12$, a wtedy także $b=\\frac12$. W dowodzie trzeba wyraźnie napisać, że mianowniki są dodatnie, bo od ich znaku zależy zwrot nierówności po pomnożeniu."
+  },
+  {
+   "id": "PR-2024-06-6",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, czerwiec 2024 (termin dodatkowy), zad. 6",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1",
+    "VIII.11"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-06",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Długości podstaw trapezu równoramiennego są równe $a$ oraz $b$, przy czym $a>b$. W ten trapez można wpisać okrąg.\n\n**Wykaż, że pole tego trapezu jest większe od $a\\cdot b$.**",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wyznaczenie pola trapezu w zależności od długości podstaw: $P=\\frac{a+b}2\\cdot\\sqrt{ab}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie, z którego można wyznaczyć wysokość, np. $\\left(\\frac{a-b}2\\right)^2+h^2=\\left(\\frac{a+b}2\\right)^2$, albo promień okręgu $r=\\sqrt{\\frac a2\\cdot\\frac b2}$, albo zapisanie, że wysokość jest średnią geometryczną podstaw."
+    }
+   ],
+   "uwagi": [
+    "Powołanie się na nierówność między średnią arytmetyczną i geometryczną różnych liczb dodatnich $a$ i $b$ kończy dowód."
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "W czworokącie opisanym na okręgu sumy długości przeciwległych boków są równe. Ile wynosi ramię?",
+    "Oblicz wysokość z twierdzenia Pitagorasa. Różnica kwadratów uprości się do $ab$."
+   ],
+   "rozwiazanie": "Ramię: $2c=a+b$, $c=\\frac{a+b}2$. $h^2=\\left(\\frac{a+b}2\\right)^2-\\left(\\frac{a-b}2\\right)^2=ab$, więc $P=\\frac{a+b}2\\sqrt{ab}$. Skoro $a\\ne b$, to $(\\sqrt a-\\sqrt b)^2\\gt0$, czyli $\\frac{a+b}2\\gt\\sqrt{ab}$. Zatem $P\\gt\\sqrt{ab}\\cdot\\sqrt{ab}=ab$.",
+   "latwosc_est": 0.34,
+   "opowiesc": "Trapez jest równoramienny i można w niego wpisać okrąg. Mamy porównać jego pole z iloczynem podstaw $ab$. Do wzoru na pole potrzebujemy wysokości, a tę obliczymy z ramienia i różnicy podstaw.\n\n---\n\nW czworokącie opisanym na okręgu sumy długości przeciwległych boków są równe. Jeśli $c$ oznacza ramię, to\n$$a+b=2c,\\qquad c=\\frac{a+b}2.$$\n\n---\n\nProwadzimy wysokość $h$ z końca krótszej podstawy. Odcina ona trójkąt prostokątny o przeciwprostokątnej $c$ i przyprostokątnych $h$ oraz $\\frac{a-b}2$. Z twierdzenia Pitagorasa\n$$\\begin{aligned}h^2&=\\left(\\frac{a+b}2\\right)^2-\\left(\\frac{a-b}2\\right)^2\\\\&=\\frac{4ab}4=ab,\\end{aligned}$$\nwięc $h=\\sqrt{ab}$.\n\n---\n\nPole trapezu jest równe\n$$P=\\frac{a+b}2\\cdot\\sqrt{ab}.$$\n\n---\n\nPorównujemy pierwszy czynnik z $\\sqrt{ab}$. Liczby $a$ i $b$ są różne, dlatego\n$$\\left(\\sqrt a-\\sqrt b\\right)^2>0.$$\nPo podniesieniu do kwadratu mamy $a+b>2\\sqrt{ab}$, czyli $\\frac{a+b}2>\\sqrt{ab}$. Stąd\n$$P>\\sqrt{ab}\\cdot\\sqrt{ab}=ab,$$\nco należało wykazać.\n\nW tym trapezie spotykają się dwie średnie. Ramię jest średnią arytmetyczną podstaw, a wysokość ich średnią geometryczną. Ramię jest przeciwprostokątną, a wysokość przyprostokątną tego samego trójkąta, więc nierówność między średnimi można zobaczyć na rysunku."
+  },
+  {
+   "id": "PR-2024-06-7",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, czerwiec 2024 (termin dodatkowy), zad. 7",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.R2",
+    "VI.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-06",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Nieskończony ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Suma wszystkich wyrazów ciągu $(a_n)$ o numerach nieparzystych jest równa $16$, tj. $a_1+a_3+a_5+\\ldots=16$. Ponadto $a_1+a_3=\\frac52\\cdot a_2$.\n\n**Wyznacz wzór ogólny na $n$-ty wyraz ciągu $(a_n)$.** **Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna metoda i wynik: $a_n=12\\cdot\\left(\\frac12\\right)^{n-1}$ albo $a_n=24\\cdot\\left(\\frac12\\right)^n$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Odrzucenie $q=2$ i równanie z jedną niewiadomą $a_1$: $\\frac{a_1}{1-\\left(\\frac12\\right)^2}=16$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie z niewiadomą $q$ i jego rozwiązania, np. $2q^2-5q+2=0$, $q=\\frac12$ oraz $q=2$, albo oba równania: $a_1+a_1q^2=\\frac52a_1q$ i $\\frac{a_1}{1-q^2}=16$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jedno z równań: $a_1+a_1q^2=\\frac52a_1q$ albo $\\frac{a_1}{1-q^2}=16$."
+    }
+   ],
+   "uwagi": [
+    "Zapisanie sumy jako $\\frac{a_1}{1-q}$ i konsekwentne rozwiązanie do końca: $3$ pkt.",
+    "Pomylenie ciągu geometrycznego z arytmetycznym: $0$ pkt."
+   ],
+   "odpowiedz": "$a_n=12\\cdot\\left(\\frac12\\right)^{n-1}$",
+   "hint": [
+    "Z warunku $a_1+a_3=\\frac52a_2$ otrzymasz równanie z samym ilorazem.",
+    "Wyrazy o numerach nieparzystych też tworzą ciąg geometryczny. Jego iloraz to $q^2$, a szereg ma sumę tylko dla $|q|\\lt1$."
+   ],
+   "rozwiazanie": "$a_1\\ne0$ (suma jest równa $16$), więc $1+q^2=\\frac52q$, $2q^2-5q+2=0$, $q=\\frac12$ lub $q=2$. Szereg $a_1+a_1q^2+a_1q^4+\\ldots$ jest zbieżny tylko dla $|q|\\lt1$, zatem $q=\\frac12$. $\\frac{a_1}{1-\\frac14}=16$, $a_1=12$. $a_n=12\\cdot\\left(\\frac12\\right)^{n-1}$.",
+   "latwosc_est": 0.39,
+   "opowiesc": "Mamy znaleźć wzór ciągu geometrycznego. Potrzebujemy jego ilorazu $q$ i pierwszego wyrazu. Warunek $a_1+a_3=\\frac52a_2$ pozwoli obliczyć iloraz, a z sumy szeregu otrzymamy $a_1$.\n\n---\n\nZapisujemy wyrazy za pomocą $a_1$ i $q$:\n$$a_1+a_1q^2=\\frac52a_1q.$$\nLiczba $a_1$ jest różna od zera, bo w przeciwnym razie suma nie byłaby równa $16$. Dzielimy przez nią i porządkujemy:\n$$2q^2-5q+2=0.$$\n\n---\n\nWyróżnik jest równy $25-16=9$, więc\n$$q=\\frac{5-3}4=\\frac12\\quad\\text{lub}\\quad q=\\frac{5+3}4=2.$$\n\n---\n\nWyrazy o numerach nieparzystych to $a_1$, $a_1q^2$, $a_1q^4$ i tak dalej. Tworzą one ciąg geometryczny o ilorazie $q^2$. Nieskończona suma istnieje tylko wtedy, gdy $|q^2|<1$. Warunek ten spełnia $q=\\frac12$, a nie spełnia go $q=2$.\n\n---\n\nKorzystamy ze wzoru na sumę szeregu geometrycznego:\n$$\\frac{a_1}{1-\\left(\\frac12\\right)^2}=16.$$\nMianownik jest równy $\\frac34$, więc $a_1=16\\cdot\\frac34=12$.\n\n---\n\nCiąg jest określony wzorem $a_n=12\\cdot\\left(\\frac12\\right)^{n-1}$.\n\nSprawdzenie: $a_1=12$, $a_2=6$, $a_3=3$, a $12+3=\\frac52\\cdot6$. W tym zadaniu trzeba pamiętać, że szereg, który sumujemy, ma iloraz $q^2$. Po podstawieniu do wzoru samego $q$ wyszłoby $a_1=8$."
+  },
+  {
+   "id": "PR-2024-06-8",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, czerwiec 2024 (termin dodatkowy), zad. 8",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.R7",
+    "VII.R8",
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-06",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "W okrąg o promieniu $4$ wpisano trójkąt $ABC$. Długość boku $AB$ jest równa $6$. Bok $BC$ ma długość $4\\sqrt3$ i jest najdłuższym bokiem tego trójkąta.\n\n**Oblicz długość boku $AC$ trójkąta $ABC$.** **Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna metoda i wynik: $|AC|=\\sqrt{21}-3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie z jedną niewiadomą $|AC|$, np. $(4\\sqrt3)^2=|AC|^2+6^2-2\\cdot6\\cdot|AC|\\cdot\\left(-\\frac12\\right)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie miary kąta $BAC$: $120^\\circ$, albo cosinusa kąta $ACB$: $\\frac{\\sqrt7}4$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie, w którym jedyną niewiadomą jest miara kąta $BAC$ albo $ACB$, np. $\\frac{4\\sqrt3}{\\sin|\\sphericalangle BAC|}=8$."
+    }
+   ],
+   "uwagi": [
+    "Rozważenie kątów $60^\\circ$ i $120^\\circ$ bez odrzucenia wyniku $3+\\sqrt{21}$: co najwyżej $3$ pkt."
+   ],
+   "odpowiedz": "$|AC|=\\sqrt{21}-3$",
+   "hint": [
+    "Z twierdzenia sinusów obliczysz sinus kąta $BAC$. Odpowiadają mu dwa kąty: ostry i rozwarty.",
+    "Sprawdź oba przypadki twierdzeniem cosinusów i wykorzystaj informację, że $BC$ jest najdłuższym bokiem."
+   ],
+   "rozwiazanie": "$\\frac{4\\sqrt3}{\\sin\\alpha}=8$, więc $\\sin\\alpha=\\frac{\\sqrt3}2$ i $\\alpha=60^\\circ$ lub $\\alpha=120^\\circ$, gdzie $\\alpha=|\\sphericalangle BAC|$. Niech $x=|AC|$. Dla $60^\\circ$: $48=x^2+36-6x$, $x=3+\\sqrt{21}\\gt4\\sqrt3$, sprzeczność z tym, że $BC$ jest najdłuższy. Dla $120^\\circ$: $48=x^2+36+6x$, $x^2+6x-12=0$, $x=-3+\\sqrt{21}$.",
+   "latwosc_est": 0.29,
+   "opowiesc": "W trójkącie wpisanym w okrąg o promieniu $4$ znamy dwa boki, a szukamy trzeciego. Promień okręgu opisanego występuje w twierdzeniu sinusów i pozwoli znaleźć kąt przy wierzchołku $A$. Potem użyjemy twierdzenia cosinusów.\n\n---\n\nOznaczmy $\\alpha=|\\sphericalangle BAC|$. Naprzeciw tego kąta leży bok $BC$, więc\n$$\\frac{4\\sqrt3}{\\sin\\alpha}=2\\cdot4,\\qquad\\sin\\alpha=\\frac{\\sqrt3}2.$$\nW trójkącie taki sinus mogą mieć dwa kąty: $60^\\circ$ albo $120^\\circ$. Rozważymy oba przypadki. Niech $x=|AC|$.\n\n---\n\nDla $\\alpha=60^\\circ$ twierdzenie cosinusów daje\n$$\\begin{aligned}48&=x^2+36-2\\cdot6\\cdot x\\cdot\\frac12,\\\\0&=x^2-6x-12.\\end{aligned}$$\nJedyne dodatnie rozwiązanie to $x=3+\\sqrt{21}\\approx7{,}58$. Bok $AC$ byłby wtedy dłuższy od boku $BC$, który ma długość $4\\sqrt3\\approx6{,}93$. Jest to sprzeczne z treścią zadania, więc ten przypadek odrzucamy.\n\n---\n\nDla $\\alpha=120^\\circ$ cosinus jest równy $-\\frac12$:\n$$\\begin{aligned}48&=x^2+36+6x,\\\\0&=x^2+6x-12.\\end{aligned}$$\nWyróżnik jest równy $36+48=84$, a $\\sqrt{84}=2\\sqrt{21}$. Dodatnie rozwiązanie to\n$$x=\\frac{-6+2\\sqrt{21}}2=\\sqrt{21}-3.$$\n\n---\n\nBok $AC$ ma długość $\\sqrt{21}-3\\approx1{,}58$. Najdłuższym bokiem jest wtedy $BC$, tak jak w treści zadania.\n\nMożna też od razu odrzucić kąt $60^\\circ$. Naprzeciw najdłuższego boku leży największy kąt trójkąta, a kąt $60^\\circ$ byłby największy tylko w trójkącie równobocznym. Boki $AB$ i $BC$ są jednak różnej długości."
+  },
+  {
+   "id": "PR-2024-06-9",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, czerwiec 2024 (termin dodatkowy), zad. 9",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6",
+    "VII.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-06",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie**\n$$\\sin(6x)+\\sqrt3\\cdot\\sin(5x)+\\sin(4x)=0.$$\n**Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna metoda i wynik: $x=\\frac{k\\pi}5$ oraz $x=-\\frac56\\pi+2k\\pi$, oraz $x=\\frac56\\pi+2k\\pi$, gdzie $k\\in\\mathbb{Z}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie w zbiorze liczb rzeczywistych jednego z równań: $\\sin(5x)=0$ albo $\\cos x=-\\frac{\\sqrt3}2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Alternatywa równań: $\\sin(5x)=0$ lub $\\cos x=-\\frac{\\sqrt3}2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zastosowanie wzoru na sumę sinusów: $2\\sin(5x)\\cos x+\\sqrt3\\sin(5x)=0$, albo wzorów na sinus sumy i różnicy kątów."
+    }
+   ],
+   "odpowiedz": "$x=\\frac{k\\pi}5$ lub $x=-\\frac56\\pi+2k\\pi$, lub $x=\\frac56\\pi+2k\\pi$, gdzie $k\\in\\mathbb{Z}$",
+   "hint": [
+    "Zastosuj wzór na sumę sinusów do $\\sin(6x)+\\sin(4x)$.",
+    "Wyłącz $\\sin(5x)$ przed nawias. Nie dziel przez to wyrażenie, bo może być równe zeru."
+   ],
+   "rozwiazanie": "$\\sin6x+\\sin4x=2\\sin5x\\cos x$, więc $\\sin5x\\,(2\\cos x+\\sqrt3)=0$. $\\sin5x=0$ daje $x=\\frac{k\\pi}5$, a $\\cos x=-\\frac{\\sqrt3}2$ daje $x=\\pm\\frac56\\pi+2k\\pi$, gdzie $k\\in\\mathbb{Z}$.",
+   "latwosc_est": 0.31,
+   "opowiesc": "Równanie zawiera sinusy trzech kątów: $6x$, $5x$ i $4x$. Kąt $5x$ leży w środku między dwoma pozostałymi, więc wzór na sumę sinusów powinien doprowadzić do wspólnego czynnika $\\sin5x$.\n\n---\n\nDodajemy pierwszy i trzeci składnik:\n$$\\begin{aligned}&\\sin6x+\\sin4x\\\\&=2\\sin\\frac{6x+4x}2\\cos\\frac{6x-4x}2\\\\&=2\\sin5x\\cos x.\\end{aligned}$$\n\n---\n\nRównanie przyjmuje postać\n$$2\\sin5x\\cos x+\\sqrt3\\sin5x=0.$$\nWyłączamy wspólny czynnik:\n$$\\sin5x\\left(2\\cos x+\\sqrt3\\right)=0.$$\nStąd $\\sin5x=0$ lub $\\cos x=-\\frac{\\sqrt3}2$.\n\n---\n\nZ pierwszego równania $5x=k\\pi$, czyli\n$$x=\\frac{k\\pi}5,\\quad k\\in\\mathbb{Z}.$$\n\n---\n\nW drugim cosinus jest ujemny. Ponieważ $\\cos\\frac\\pi6=\\frac{\\sqrt3}2$, w przedziale $[0,\\pi]$ pasuje kąt $\\pi-\\frac\\pi6=\\frac56\\pi$. Cosinus jest funkcją parzystą o okresie $2\\pi$, zatem\n$$x=\\frac56\\pi+2k\\pi\\quad\\text{lub}\\quad x=-\\frac56\\pi+2k\\pi,$$\ngdzie $k\\in\\mathbb{Z}$.\n\n---\n\nRozwiązaniami równania są liczby $\\frac{k\\pi}5$, $\\frac56\\pi+2k\\pi$ oraz $-\\frac56\\pi+2k\\pi$, gdzie $k$ jest dowolną liczbą całkowitą.\n\nGdybyśmy podzielili równanie przez $\\sin5x$, zostałyby tylko dwie ostatnie serie rozwiązań. Wyłączenie wspólnego czynnika przed nawias chroni przed taką stratą."
+  },
+  {
+   "id": "PR-2024-06-10",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, czerwiec 2024 (termin dodatkowy), zad. 10",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.3",
+    "X.5",
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-06",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Długość krawędzi podstawy graniastosłupa prawidłowego trójkątnego jest równa $a$. Sinus kąta między przekątnymi ścian bocznych wychodzącymi z jednego wierzchołka graniastosłupa jest równy $\\dfrac{\\sqrt{11}}6$.\n\n**Wyznacz pole powierzchni całkowitej tego graniastosłupa.** **Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna metoda i wynik: $\\frac{\\sqrt3a^2}2+3\\sqrt2a^2$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wyznaczenie wysokości graniastosłupa: $a\\sqrt2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie z jedną niewiadomą (wysokością $H$), np. $(H^2+a^2)+(H^2+a^2)-2(H^2+a^2)\\cdot\\frac56=a^2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie cosinusa kąta między przekątnymi: $\\frac56$, albo zastosowanie twierdzenia cosinusów do trójkąta wyznaczonego przez te przekątne i krawędź podstawy."
+    }
+   ],
+   "odpowiedz": "$P=\\frac{\\sqrt3a^2}2+3\\sqrt2a^2$",
+   "hint": [
+    "Obie przekątne i krawędź podstawy tworzą trójkąt równoramienny o podstawie $a$. Oblicz cosinus jego kąta między ramionami.",
+    "Kwadrat ramienia to $H^2+a^2$. Zastosuj twierdzenie cosinusów."
+   ],
+   "rozwiazanie": "Kąt $\\alpha$ między przekątnymi jest ostry (podstawa $a$ jest krótsza od ramienia), więc $\\cos\\alpha=\\sqrt{1-\\frac{11}{36}}=\\frac56$. Dla $d^2=H^2+a^2$: $a^2=2d^2-2d^2\\cdot\\frac56=\\frac13d^2$, więc $d^2=3a^2$ i $H=a\\sqrt2$. $P=2\\cdot\\frac{a^2\\sqrt3}4+3a\\cdot a\\sqrt2=\\frac{\\sqrt3a^2}2+3\\sqrt2a^2$.",
+   "latwosc_est": 0.28,
+   "opowiesc": "Znamy krawędź podstawy graniastosłupa i sinus kąta między dwiema przekątnymi ścian bocznych. Do pola powierzchni brakuje wysokości $H$. Znajdziemy ją w trójkącie, który tworzą obie przekątne i krawędź podstawy.\n\n---\n\nPrzekątne wychodzą z jednego wierzchołka i kończą się w dwóch wierzchołkach drugiej podstawy. Razem z krawędzią o długości $a$ tworzą trójkąt równoramienny. Każda z nich jest przekątną prostokąta o bokach $a$ i $H$, więc jej kwadrat to\n$$d^2=H^2+a^2.$$\n\n---\n\nOznaczmy kąt między przekątnymi przez $\\alpha$. Podstawa $a$ jest krótsza od ramienia $d$, więc $\\alpha$ jest najmniejszym kątem tego trójkąta i musi być ostry. Dlatego\n$$\\begin{aligned}\\cos\\alpha&=\\sqrt{1-\\left(\\frac{\\sqrt{11}}6\\right)^2}\\\\&=\\sqrt{\\frac{25}{36}}=\\frac56.\\end{aligned}$$\n\n---\n\nStosujemy twierdzenie cosinusów:\n$$\\begin{aligned}a^2&=d^2+d^2-2\\cdot d\\cdot d\\cdot\\frac56\\\\&=\\frac13d^2.\\end{aligned}$$\nStąd $d^2=3a^2$, a więc $H^2+a^2=3a^2$ i $H=a\\sqrt2$.\n\n---\n\nNa pole powierzchni całkowitej składają się dwa trójkąty równoboczne i trzy prostokąty:\n$$\\begin{aligned}P&=2\\cdot\\frac{a^2\\sqrt3}4+3\\cdot a\\cdot a\\sqrt2\\\\&=\\frac{\\sqrt3a^2}2+3\\sqrt2a^2.\\end{aligned}$$\n\nPole powierzchni całkowitej graniastosłupa jest równe $\\frac{\\sqrt3a^2}2+3\\sqrt2a^2$.\n\nZnając sam sinus, nie wiemy jeszcze, czy kąt jest ostry, czy rozwarty. Rozstrzygnęło to porównanie boków trójkąta i takie uzasadnienie powinno znaleźć się w rozwiązaniu."
+  },
+  {
+   "id": "PR-2024-06-11",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, czerwiec 2024 (termin dodatkowy), zad. 11",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "IX.3",
+    "IX.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-06",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "W kartezjańskim układzie współrzędnych $(x,y)$ prosta o równaniu $3x+y+2=0$ przecina parabolę o równaniu $y=x^2-2x-8$ w punktach $A$ oraz $B$, które są kolejnymi wierzchołkami równoległoboku $ABCD$. Wierzchołek $A$ ma pierwszą współrzędną ujemną. Wierzchołek $C$ leży na prostej o równaniu $y=-\\frac12x+1$ i ma pierwszą współrzędną dodatnią. Odległość punktu $C$ od prostej zawierającej bok $AB$ równoległoboku jest równa $\\dfrac{9\\sqrt{10}}5$.\n\n**Oblicz długość boku $BC$ tego równoległoboku.** **Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Pełne rozwiązanie: $A=(-3,7)$, $B=(2,-8)$, $C=(6,-2)$ i $|BC|=2\\sqrt{13}$. Punkty są sumą trzech etapów: współrzędne $A$ i $B$ (0–2), współrzędne $C$ (0–3), długość $BC$ (0–1)."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Pełne wykonanie dwóch pierwszych etapów."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Współrzędne $A$ i $B$ oraz równanie z jedną niewiadomą, z którego można obliczyć współrzędną punktu $C$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Współrzędne $A$ i $B$ oraz zapis $C=\\left(c,-\\frac12c+1\\right)$, albo same współrzędne punktu $C$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Współrzędne $A=(-3,7)$ i $B=(2,-8)$, albo równanie $\\frac{\\left|3c-\\frac12c+1+2\\right|}{\\sqrt{10}}=\\frac{9\\sqrt{10}}5$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie z jedną niewiadomą prowadzące do współrzędnych $A$ i $B$, np. $x^2+x-6=0$, albo zapis $C=\\left(c,-\\frac12c+1\\right)$."
+    }
+   ],
+   "odpowiedz": "$|BC|=2\\sqrt{13}$",
+   "hint": [
+    "Punkty $A$ i $B$ znajdziesz z układu równań prostej i paraboli.",
+    "Zapisz $C=\\left(c,-\\frac12c+1\\right)$ i użyj wzoru na odległość punktu od prostej $3x+y+2=0$."
+   ],
+   "rozwiazanie": "$x^2-2x-8=-3x-2$, $x^2+x-6=0$, $x=-3$ lub $x=2$: $A=(-3,7)$, $B=(2,-8)$. $C=\\left(c,-\\frac12c+1\\right)$, $\\frac{|2{,}5c+3|}{\\sqrt{10}}=\\frac{9\\sqrt{10}}5$, $|2{,}5c+3|=18$, $c\\gt0$, więc $c=6$ i $C=(6,-2)$. $|BC|=\\sqrt{4^2+6^2}=\\sqrt{52}=2\\sqrt{13}$.",
+   "latwosc_est": 0.31,
+   "opowiesc": "Szukamy długości boku $BC$, więc potrzebujemy współrzędnych punktów $B$ i $C$. Punkt $B$ znajdziemy jako przecięcie prostej z parabolą. Punkt $C$ leży na znanej prostej, a jego położenie na niej wyznaczy podana odległość od prostej $AB$.\n\n---\n\nZ równania prostej mamy $y=-3x-2$. Przyrównujemy to do wzoru paraboli:\n$$\\begin{aligned}x^2-2x-8&=-3x-2,\\\\x^2+x-6&=0.\\end{aligned}$$\nRozwiązaniami są $x=-3$ oraz $x=2$. Punkt $A$ ma ujemną pierwszą współrzędną, więc\n$$A=(-3,7),\\qquad B=(2,-8).$$\n\n---\n\nPunkt $C$ leży na prostej $y=-\\frac12x+1$. Zapisujemy go za pomocą jednej niewiadomej $c>0$:\n$$C=\\left(c,\\,-\\frac12c+1\\right).$$\n\n---\n\nOdległość punktu $C$ od prostej $3x+y+2=0$ jest równa\n$$\\frac{\\left|3c-\\frac12c+1+2\\right|}{\\sqrt{3^2+1^2}}=\\frac{9\\sqrt{10}}5.$$\nMnożymy obie strony przez $\\sqrt{10}$. Prawa strona to teraz $\\frac{9\\cdot10}5=18$, więc\n$$\\left|\\frac52c+3\\right|=18.$$\nDla dodatniego $c$ wyrażenie pod wartością bezwzględną jest dodatnie. Zatem $\\frac52c=15$ i $c=6$. Punkt $C$ ma współrzędne $(6,-2)$.\n\n---\n\nObliczamy odległość punktów $B=(2,-8)$ i $C=(6,-2)$:\n$$\\begin{aligned}|BC|&=\\sqrt{(6-2)^2+(-2+8)^2}\\\\&=\\sqrt{16+36}=\\sqrt{52}=2\\sqrt{13}.\\end{aligned}$$\n\nBok $BC$ ma długość $2\\sqrt{13}$.\n\nPodana w treści odległość punktu $C$ od prostej $AB$ to wysokość równoległoboku. Wynosi ona około $5{,}69$, a bok $BC$ około $7{,}21$. Wysokość nie może być dłuższa od boku, więc wynik jest rozsądny."
+  },
+  {
+   "id": "PR-2024-06-12",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, czerwiec 2024 (termin dodatkowy), zad. 12",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R5",
+    "III.R3",
+    "III.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-06",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "**Wyznacz wszystkie wartości parametru $m$, dla których równanie**\n$$(3-m)x^2+(m+1)x-(m+1)^2=0$$\n**ma dwa różne rozwiązania rzeczywiste $x_1$, $x_2$ spełniające warunek**\n$$x_1^2+x_2^2=x_1\\cdot x_2+7.$$\n**Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Pełne rozwiązanie: $m=1$ oraz $m=\\frac{-3-2\\sqrt{42}}3$. Punkty są sumą trzech etapów: warunek $\\Delta\\gt0$ (0–1), warunek na rozwiązania (0–4), część wspólna (0–1)."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Poprawne wykonanie dwóch etapów wartych razem $5$ pkt."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Etap drugi w całości: $m=1$, $m=\\frac{-3-2\\sqrt{42}}3$, $m=\\frac{-3+2\\sqrt{42}}3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "W drugim etapie: równanie $3m^3+3m^2-59m+53=0$ i jego rozkład, np. $(m-1)(3m^2+6m-53)=0$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "W drugim etapie: równanie z niewiadomą $m$, np. $\\left(-\\frac{m+1}{3-m}\\right)^2-2\\cdot\\frac{-(m+1)^2}{3-m}=\\frac{-(m+1)^2}{3-m}+7$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Rozwiązanie warunku $\\Delta\\gt0$: $m\\in(-\\infty,-1)\\cup\\left(-1,\\frac{13}4\\right)$, albo postać $(x_1+x_2)^2-2x_1x_2=x_1x_2+7$."
+    }
+   ],
+   "uwagi": [
+    "Rozwiązywanie warunku $\\Delta\\ge0$ zamiast $\\Delta\\gt0$: $0$ pkt za pierwszy etap."
+   ],
+   "odpowiedz": "$m=1$ lub $m=\\frac{-3-2\\sqrt{42}}3$",
+   "hint": [
+    "Równanie musi być kwadratowe i mieć dodatni wyróżnik. Wyłącz $(m+1)^2$ przed nawias.",
+    "Zapisz warunek jako $(x_1+x_2)^2-3x_1x_2=7$ i użyj wzorów Viète’a."
+   ],
+   "rozwiazanie": "$m\\ne3$ i $\\Delta=(m+1)^2+4(3-m)(m+1)^2=(m+1)^2(13-4m)\\gt0$, więc $m\\lt\\frac{13}4$, $m\\ne-1$, $m\\ne3$. Warunek: $(x_1+x_2)^2-3x_1x_2=7$, czyli $\\frac{(m+1)^2}{(3-m)^2}+\\frac{3(m+1)^2}{3-m}=7$. Po pomnożeniu przez $(3-m)^2$: $3m^3+3m^2-59m+53=0$, $(m-1)(3m^2+6m-53)=0$, $m=1$ lub $m=\\frac{-3\\pm2\\sqrt{42}}3$. Liczba $\\frac{-3+2\\sqrt{42}}3\\approx3{,}32$ jest większa od $\\frac{13}4$, więc odpada.",
+   "latwosc_est": 0.39,
+   "opowiesc": "Dla każdej wartości parametru $m$ mamy inne równanie. Szukamy tych wartości, dla których są dwa różne rozwiązania i spełniają one podany warunek. Warunek $x_1^2+x_2^2=x_1x_2+7$ zapiszemy wygodniej: $x_1^2+x_2^2-x_1x_2=7$.\n\n@ruch parabola-3m\n\nNa rysunku rozwiązania równania są punktami, w których wykres przecina oś $Ox$. Przesuwajmy suwak i patrzmy na liczbę pod wykresem. Dla $m=1$ jest ona równa dokładnie $7$. Druga taka wartość leży w pobliżu $m=-5{,}3$. Dla $m=-1$ równanie ma tylko jedno rozwiązanie, a parabola dotyka osi. Dla $m=3$ wykres jest prostą, a gdy $m$ przekroczy $3{,}25$, punktów wspólnych z osią już nie ma.\n\n---\n\nZaczynamy od istnienia dwóch rozwiązań. Równanie musi być kwadratowe, więc $m\\ne3$. Obliczamy wyróżnik:\n$$\\begin{aligned}\\Delta&=(m+1)^2+4(3-m)(m+1)^2\\\\&=(m+1)^2(13-4m).\\end{aligned}$$\nJest on dodatni, gdy $m\\ne-1$ oraz $m<\\frac{13}4$.\n\n---\n\nSumę kwadratów wyrażamy przez sumę i iloczyn rozwiązań:\n$$x_1^2+x_2^2-x_1x_2=(x_1+x_2)^2-3x_1x_2.$$\nWzory Viète’a [czyt. wieta] dają\n$$\\begin{aligned}x_1+x_2&=-\\frac{m+1}{3-m},\\\\x_1x_2&=-\\frac{(m+1)^2}{3-m}.\\end{aligned}$$\n\n---\n\nPodstawiamy do warunku:\n$$\\frac{(m+1)^2}{(3-m)^2}+\\frac{3(m+1)^2}{3-m}=7.$$\nMnożymy przez $(3-m)^2$:\n$$(m+1)^2(10-3m)=7(3-m)^2.$$\nPo wykonaniu działań i uporządkowaniu otrzymujemy\n$$3m^3+3m^2-59m+53=0.$$\n\n---\n\nSuma współczynników jest równa zeru, więc jednym z rozwiązań jest $m=1$. Dzielimy wielomian przez $m-1$:\n$$(m-1)\\left(3m^2+6m-53\\right)=0.$$\nDla trójmianu w nawiasie $\\Delta_m=36+636=672$, a $\\sqrt{672}=4\\sqrt{42}$. Pozostałe rozwiązania to\n$$\\frac{-3-2\\sqrt{42}}3\\quad\\text{oraz}\\quad\\frac{-3+2\\sqrt{42}}3.$$\n\n---\n\nSprawdzamy warunki z początku. Liczba $1$ jest mniejsza od $\\frac{13}4$, podobnie jak $\\frac{-3-2\\sqrt{42}}3\\approx-5{,}32$. Trzecia liczba, $\\frac{-3+2\\sqrt{42}}3\\approx3{,}32$, jest większa od $\\frac{13}4$. Wyróżnik jest dla niej ujemny, więc ją odrzucamy.\n\nWarunki zadania spełniają $m=1$ oraz $m=\\frac{-3-2\\sqrt{42}}3$.\n\nOdrzucona wartość spełnia równanie otrzymane ze wzorów Viète’a, chociaż rozwiązania rzeczywiste wtedy nie istnieją. Z tego powodu warunek $\\Delta>0$ trzeba zawsze sprawdzić osobno."
+  },
+  {
+   "id": "PR-2024-06-13.1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, czerwiec 2024 (termin dodatkowy), zad. 13.1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.5",
+    "VIII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-06",
+   "nr": "13.1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wykaż, że objętość $V$ każdego z takich ostrosłupów w zależności od długości $R$ promienia okręgu opisanego na podstawie ostrosłupa jest określona wzorem**\n$$V(R)=\\frac{\\sqrt3}4\\cdot(6R^2-R^3).$$",
+   "wstep": "Rozważamy wszystkie ostrosłupy prawidłowe trójkątne, w których suma wysokości $H$ ostrosłupa oraz promienia $R$ okręgu opisanego na podstawie tego ostrosłupa jest równa $6$.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wyznaczenie pola podstawy w zależności od $R$: $\\frac{(R\\sqrt3)^2\\cdot\\sqrt3}4$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Podstawa jest trójkątem równobocznym. Jak długość jego boku zależy od promienia okręgu opisanego?",
+    "Bok ma długość $R\\sqrt3$, a wysokość ostrosłupa to $H=6-R$."
+   ],
+   "rozwiazanie": "$R=\\frac{a\\sqrt3}3$, więc $a=R\\sqrt3$ i $P_p=\\frac{a^2\\sqrt3}4=\\frac{3\\sqrt3R^2}4$. $H=6-R$, zatem $V=\\frac13\\cdot\\frac{3\\sqrt3R^2}4\\cdot(6-R)=\\frac{\\sqrt3}4(6R^2-R^3)$.",
+   "latwosc_est": 0.29,
+   "opowiesc": "Mamy wyprowadzić wzór na objętość ostrosłupa, w którym zmienną jest promień $R$ okręgu opisanego na podstawie. Objętość zależy od pola podstawy i od wysokości, więc obie te wielkości wyrazimy przez $R$.\n\n---\n\nPodstawa ostrosłupa prawidłowego trójkątnego jest trójkątem równobocznym. Promień okręgu opisanego na takim trójkącie o boku $a$ to $\\frac23$ jego wysokości:\n$$R=\\frac23\\cdot\\frac{a\\sqrt3}2=\\frac{a\\sqrt3}3.$$\nStąd $a=\\frac{3R}{\\sqrt3}=R\\sqrt3$.\n\n---\n\nPole podstawy jest równe\n$$P_p=\\frac{a^2\\sqrt3}4=\\frac{3R^2\\cdot\\sqrt3}4.$$\n\n---\n\nZ warunku $H+R=6$ mamy $H=6-R$. Podstawiamy do wzoru na objętość:\n$$\\begin{aligned}V&=\\frac13\\cdot P_p\\cdot H\\\\&=\\frac13\\cdot\\frac{3\\sqrt3R^2}4\\cdot(6-R)\\\\&=\\frac{\\sqrt3}4\\left(6R^2-R^3\\right).\\end{aligned}$$\n\nOtrzymaliśmy wzór z treści zadania, co należało wykazać.\n\nObie długości, $R$ i $H$, muszą być dodatnie. Dlatego $R$ może przyjmować tylko wartości z przedziału $(0,6)$ i ten przedział będzie dziedziną funkcji w drugiej części zadania."
+  },
+  {
+   "id": "PR-2024-06-13.2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom rozszerzony, czerwiec 2024 (termin dodatkowy), zad. 13.2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R6",
+    "XIII.R5",
+    "XIII.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-06",
+   "nr": "13.2",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Objętość $V$ ostrosłupa w zależności od długości $R$ promienia okręgu opisanego na podstawie ostrosłupa jest określona wzorem\n$$V(R)=\\frac{\\sqrt3}4\\cdot(6R^2-R^3)$$\ndla $R\\in(0,6)$.\n\n**Wyznacz długość promienia okręgu opisanego na podstawie tego z rozważanych ostrosłupów, którego objętość jest największa. Oblicz tę największą objętość.** **Zapisz obliczenia.**",
+   "wstep": "Rozważamy wszystkie ostrosłupy prawidłowe trójkątne, w których suma wysokości $H$ ostrosłupa oraz promienia $R$ okręgu opisanego na podstawie tego ostrosłupa jest równa $6$.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Uzasadnienie, że funkcja $V$ przyjmuje wartość największą dla $R=4$, i obliczenie tej wartości: $8\\sqrt3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Uzasadnienie (np. przez badanie monotoniczności), że funkcja $V$ przyjmuje wartość największą dla $R=4$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie miejsca zerowego pochodnej: $R=4$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wyznaczenie pochodnej: $V'(R)=\\frac{\\sqrt3}4(12R-3R^2)$, albo nierówność między średnimi liczb $R$, $R$ oraz $12-2R$."
+    }
+   ],
+   "uwagi": [
+    "Uzasadnieniem jest zbadanie znaku pochodnej i opisanie monotoniczności funkcji $V$ (słownie albo strzałkami) albo wskazanie, że jedyne maksimum lokalne jest zarazem wartością największą."
+   ],
+   "odpowiedz": "$R=4$, $V_{max}=8\\sqrt3$",
+   "hint": [
+    "Oblicz pochodną i znajdź jej miejsca zerowe w przedziale $(0,6)$.",
+    "Zbadaj znak pochodnej na lewo i na prawo od $R=4$."
+   ],
+   "rozwiazanie": "$V'(R)=\\frac{\\sqrt3}4(12R-3R^2)=\\frac{3\\sqrt3}4R(4-R)$. W przedziale $(0,6)$ pochodna zeruje się dla $R=4$, jest dodatnia dla $R\\in(0,4)$ i ujemna dla $R\\in(4,6)$. Funkcja $V$ rośnie w $(0,4]$ i maleje w $[4,6)$, więc największą wartość przyjmuje dla $R=4$: $V(4)=\\frac{\\sqrt3}4(96-64)=8\\sqrt3$.",
+   "latwosc_est": 0.38,
+   "opowiesc": "Szukamy ostrosłupa o największej objętości wśród tych, w których $H+R=6$. Gdy promień rośnie, podstawa się powiększa, ale wysokość maleje. Te dwie zmiany działają w przeciwne strony, więc od razu nie widać, gdzie leży maksimum.\n\n@ruch ostroslup-6\n\nPrzesuńmy suwak od jednego końca do drugiego. Gdy $R$ zbliża się do zera, ostrosłup staje się cienki jak igła i jego objętość zbliża się do zera. Gdy $R$ zbliża się do $6$, wysokość prawie znika, ostrosłup jest płaski, a jego objętość znowu zbliża się do zera. Końce przedziału $(0,6)$ do dziedziny nie należą i nie one dadzą największą objętość. Szukamy jej wewnątrz przedziału, tam, gdzie kropki na wykresie są najwyżej.\n\n---\n\nObliczamy pochodną funkcji $V(R)=\\frac{\\sqrt3}4\\left(6R^2-R^3\\right)$:\n$$\\begin{aligned}V'(R)&=\\frac{\\sqrt3}4\\left(12R-3R^2\\right)\\\\&=\\frac{3\\sqrt3}4R(4-R).\\end{aligned}$$\n\n---\n\nW przedziale $(0,6)$ czynnik $R$ jest dodatni, więc znak pochodnej zależy od czynnika $4-R$. Pochodna zeruje się dla $R=4$. Dla $R\\in(0,4)$ jest dodatnia, a dla $R\\in(4,6)$ ujemna.\n\n---\n\nFunkcja $V$ rośnie zatem w przedziale $(0,4]$, a maleje w przedziale $[4,6)$. Dla $R=4$ przyjmuje wartość największą:\n$$\\begin{aligned}V(4)&=\\frac{\\sqrt3}4\\left(6\\cdot16-64\\right)\\\\&=\\frac{\\sqrt3}4\\cdot32=8\\sqrt3.\\end{aligned}$$\n\n---\n\nNajwiększą objętość ma ostrosłup, w którym promień okręgu opisanego na podstawie jest równy $4$. Objętość ta wynosi $8\\sqrt3\\approx13{,}86$.\n\nWysokość jest wtedy równa $2$, a więc stanowi trzecią część sumy $H+R$. Promień wchodzi do wzoru na objętość w kwadracie, a wysokość w pierwszej potędze. Dlatego opłaca się przeznaczyć na promień dwa razy więcej."
+  }
+ ]
+}

@@ -358,6 +358,47 @@
     inp.addEventListener('input', draw); draw();
   };
 
+  // PR-2024-06-12: y = (3 − m)x² + (m + 1)x − (m + 1)²; warunek x₁² + x₂² − x₁x₂ = 7
+  F['parabola-3m'] = el => {
+    const U = uklad(el, { x0: -7, x1: 7, y0: -20, y1: 10, k: 1, kx: 2, gy: 5, ky: 5, H: 300, m0: -7, m1: 3.5, st: 0.1, mv: -3, aria: 'Parabola y = (3 − m)x² + (m + 1)x − (m + 1)² zależna od m' });
+    const draw = () => {
+      const m = Math.round(+U.inp.value * 10) / 10, a = 3 - m, b = m + 1, c = -b * b, D = b * b * (13 - 4 * m), li = Math.abs(a) < 1e-9;
+      const r = li ? [-c / b] : D < -1e-9 ? [] : D < 1e-9 ? [-b / (2 * a)] : [(-b - Math.sqrt(D)) / (2 * a), (-b + Math.sqrt(D)) / (2 * a)].sort((u, v) => u - v);
+      U.pl.innerHTML = `<path d="${U.path(x => a * x * x + b * x + c)}" class="r-cv"/>` + r.map(x => x >= -7 && x <= 7 ? `<circle cx="${U.X(x)}" cy="${U.Y(0)}" r="5" class="r-pt"/>` : '').join('');
+      U.mv.textContent = mm(m);
+      U.out.innerHTML = li ? 'Równanie jest liniowe i ma jedno rozwiązanie.' : r.length < 2 ? (r.length ? 'Jedno rozwiązanie.' : 'Brak rozwiązań rzeczywistych.')
+        : `Rozwiązania: <b>${mm(r[0])}</b> i <b>${mm(r[1])}</b>.<br><i>x</i>₁² + <i>x</i>₂² − <i>x</i>₁<i>x</i>₂ = <b>${mm(r[0] * r[0] + r[1] * r[1] - r[0] * r[1])}</b>`;
+    };
+    U.inp.addEventListener('input', draw); draw();
+  };
+
+  // PR-2024-06-13.2: ostrosłup prawidłowy trójkątny, H + R = 6; objętość V(R) = √3/4 · (6R² − R³)
+  F['ostroslup-6'] = el => {
+    const V = R => Math.sqrt(3) / 4 * (6 * R * R - R * R * R), S = 21;
+    const G = slady({ x0: 0, x1: 6, y0: 0, y1: 15, xt: [0, 1, 2, 3, 4, 5, 6], yt: [5, 10, 15], xl: 'R', yl: 'V' });
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 200" role="img" aria-label="Ostrosłup prawidłowy trójkątny, w którym suma wysokości i promienia okręgu opisanego na podstawie jest równa 6">
+      <polygon class="r-t"/><g class="r-e"></g><g class="r-lb"><text class="r-lh">H</text><text class="r-lr">R</text></g></svg>
+      <label class="rsl"><span>Przesuń suwak: promień <i>R</i> = <b class="r-xv"></b></span>
+      <input type="range" min="0.2" max="5.8" step="0.1" value="1.5" aria-label="promień okręgu opisanego na podstawie"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const R = +inp.value, H = 6 - R, O = [150, 158], w = R * Math.sqrt(3) / 2;
+      const P = (x, y, z) => [O[0] + S * (x - 0.16 * y), O[1] - S * (z + 0.25 * y)];
+      const A = P(-w, R / 2, 0), B = P(0, -R, 0), C = P(w, R / 2, 0), T = P(0, 0, H);
+      const L = (u, v, d) => `<line x1="${u[0]}" y1="${u[1]}" x2="${v[0]}" y2="${v[1]}" class="${d ? 'r-h' : 'r-axs'}"/>`;
+      q('.r-t').setAttribute('points', [A, B, C, T].map(p => p.join(',')).join(' '));
+      q('.r-e').innerHTML = L(A, B) + L(B, C) + L(A, T) + L(B, T) + L(C, T) + L(A, C, H > R / 8) + L(O, T, 1) + L(O, C, 1);
+      const at = (c, x, y) => { const e = q(c); e.setAttribute('x', x); e.setAttribute('y', y) };
+      at('.r-lh', O[0] - 15, O[1] - S * H / 2 + 5); at('.r-lr', (O[0] + C[0]) / 2 - 3, (O[1] + C[1]) / 2 + 15);
+      q('.r-xv').textContent = pl(R, 1);
+      q('.rout').innerHTML = `Wysokość <i>H</i> = <b>${pl(H, 1)}</b>, objętość <i>V</i> ≈ <b>${pl(V(R), 2)}</b>`;
+      G.add(R, V(R));
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   // PR-2026-05-12.2: kwietnik – trójkąt równoramienny opisany na kole o promieniu 2; podstawa x, pole P(x) = 2x³/(x² − 16)
   F['kwietnik'] = el => {
     const h = x => 4 * x * x / (x * x - 16), P = x => 2 * x * x * x / (x * x - 16);
