@@ -308,6 +308,31 @@
     inp.addEventListener('input', draw); draw();
   };
 
+  // PP-2026-12-34: trójkąt KLM w kwadracie o boku 12; |AK| = x, |DM| = 2x, |CL| = 3x; pole P(x) = 4x² − 18x + 72
+  F['trojkat-klm'] = el => {
+    const P = x => 4 * x * x - 18 * x + 72, S = 14, X = v => 66 + v * S, Y = v => 188 - v * S;
+    const G = slady({ x0: 0, x1: 4, y0: 45, y1: 75, xt: [0, 1, 2, 3, 4], yt: [50, 60, 70], xl: 'x', yl: 'P' });
+    el.innerHTML = `<svg class="rfig" viewBox="0 0 300 212" role="img" aria-label="Trójkąt KLM wpisany w kwadrat ABCD">
+      <polygon class="r-t"/><path d="M${X(0)} ${Y(0)}H${X(12)}V${Y(12)}H${X(0)}Z" class="r-axs" fill="none"/><polygon class="r-o"/>
+      <g class="r-lb"><text x="${X(0) - 15}" y="${Y(0) + 15}">A</text><text x="${X(12) + 6}" y="${Y(0) + 15}">B</text><text x="${X(12) + 6}" y="${Y(12) - 4}">C</text><text x="${X(0) - 15}" y="${Y(12) - 4}">D</text>
+      <text class="r-lK">K</text><text class="r-lL">L</text><text class="r-lM">M</text></g></svg>
+      <label class="rsl"><span>Przesuń suwak: <i>x</i> = |<i>AK</i>| = <b class="r-xv"></b></span>
+      <input type="range" min="0.1" max="3.9" step="0.05" value="1" aria-label="długość odcinka AK"></label>
+      <div class="rout"></div>${G.html}`;
+    G.bind(el);
+    const q = s => el.querySelector(s), inp = q('input');
+    const draw = () => {
+      const x = +inp.value, K = [0, x], L = [12, 12 - 3 * x], M = [2 * x, 12], pts = [K, L, M].map(p => X(p[0]) + ',' + Y(p[1])).join(' ');
+      q('.r-t').setAttribute('points', pts); q('.r-o').setAttribute('points', pts);
+      const at = (c, u, v) => { const e = q(c); e.setAttribute('x', u); e.setAttribute('y', v) };
+      at('.r-lK', X(0) - 15, Y(Math.max(x, .9)) + 4); at('.r-lL', X(12) + 6, Y(Math.min(L[1], 11.1)) + 4); at('.r-lM', X(M[0]) - 5, Y(12) - 5);
+      q('.r-xv').textContent = pl(x, 2);
+      q('.rout').innerHTML = `Pole trójkąta <i>KLM</i> ≈ <b>${pl(P(x), 2)}</b>`;
+      G.add(x, P(x));
+    };
+    inp.addEventListener('input', draw); draw();
+  };
+
   // PR-2026-05-12.2: kwietnik – trójkąt równoramienny opisany na kole o promieniu 2; podstawa x, pole P(x) = 2x³/(x² − 16)
   F['kwietnik'] = el => {
     const h = x => 4 * x * x / (x * x - 16), P = x => 2 * x * x * x / (x * x - 16);

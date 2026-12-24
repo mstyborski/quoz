@@ -1,0 +1,1391 @@
+{
+ "arkusz": {
+  "id": "PP-2026-12",
+  "nazwa": "Próbna CKE PP, grudzień 2026",
+  "poziom": "PP",
+  "pkt": 50,
+  "kolejnosc": 0.9
+ },
+ "tasks": [
+  {
+   "id": "PP-2026-12-1",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\sqrt{\\dfrac19+\\dfrac1{16}}$ jest równa",
+   "opcje": {
+    "A": "$\\dfrac15$",
+    "B": "$\\dfrac17$",
+    "C": "$\\dfrac5{12}$",
+    "D": "$\\dfrac7{12}$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Ułamków nie dodaje się przez dodanie mianowników: $\\frac19+\\frac1{16}\\ne\\frac1{25}$.",
+    "B": "Suma $3+4$ w mianowniku nie wynika z żadnego działania na tych ułamkach. Trzeba je sprowadzić do wspólnego mianownika.",
+    "D": "To $\\frac13+\\frac14$, czyli suma pierwiastków. Pierwiastek z sumy nie jest sumą pierwiastków."
+   },
+   "hint": [
+    "Najpierw wykonaj dodawanie pod pierwiastkiem.",
+    "Wspólnym mianownikiem jest $9\\cdot16=144$."
+   ],
+   "rozwiazanie": "$\\frac19+\\frac1{16}=\\frac{16+9}{144}=\\frac{25}{144}$, więc $\\sqrt{\\frac{25}{144}}=\\frac5{12}$.",
+   "latwosc_est": 0.78,
+   "opowiesc": "Mamy obliczyć pierwiastek z sumy dwóch ułamków. Kolejność jest tu ważna: najpierw wykonujemy działanie pod pierwiastkiem, a dopiero potem pierwiastkujemy.\n\n---\n\nSprowadzamy ułamki do wspólnego mianownika $9\\cdot16=144$:\n$$\\frac19+\\frac1{16}=\\frac{16}{144}+\\frac{9}{144}=\\frac{25}{144}.$$\n\n---\n\nPierwiastek z ułamka jest równy ilorazowi pierwiastków, więc\n$$\\sqrt{\\frac{25}{144}}=\\frac{\\sqrt{25}}{\\sqrt{144}}=\\frac5{12}.$$\n\nPoprawna jest odpowiedź C. Gdybyśmy pierwiastkowali każdy ułamek osobno, otrzymalibyśmy $\\frac13+\\frac14=\\frac7{12}$, czyli odpowiedź D. Pierwiastek z sumy nie jest jednak sumą pierwiastków. Widać to na prostym przykładzie: $\\sqrt{9+16}=5$, a $\\sqrt9+\\sqrt{16}=7$."
+  },
+  {
+   "id": "PP-2026-12-2",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\left|2-|1-7|\\right|$ jest równa",
+   "opcje": {
+    "A": "$4$",
+    "B": "$6$",
+    "C": "$8$",
+    "D": "$10$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "To wartość $|1-7|$. Trzeba ją jeszcze odjąć od $2$.",
+    "C": "To $2+6$, a w wyrażeniu jest odejmowanie: $2-6$.",
+    "D": "To $2+8$. Tymczasem $|1-7|=6$, a tę liczbę odejmujemy."
+   },
+   "hint": [
+    "Zacznij od wewnętrznej wartości bezwzględnej.",
+    "$|1-7|=6$, więc zostaje $|2-6|$."
+   ],
+   "rozwiazanie": "$|1-7|=|-6|=6$, zatem $|2-6|=|-4|=4$.",
+   "latwosc_est": 0.79,
+   "opowiesc": "W wyrażeniu $\\left|2-|1-7|\\right|$ jedna wartość bezwzględna znajduje się wewnątrz drugiej. Postępujemy jak z nawiasami: zaczynamy od wewnętrznej i przechodzimy na zewnątrz.\n\n---\n\nRóżnica $1-7$ jest równa $-6$, a odległość tej liczby od zera wynosi $6$:\n$$|1-7|=|-6|=6.$$\n\n---\n\nWstawiamy otrzymaną liczbę do całego wyrażenia:\n$$|2-6|=|-4|=4.$$\n\nPoprawna jest odpowiedź A. Znak minus przed wewnętrzną wartością bezwzględną zostaje na swoim miejscu, bo nie należy do niej. Dlatego od $2$ odejmujemy $6$. Gdybyśmy te liczby dodali, wyszłoby $8$, czyli odpowiedź C."
+  },
+  {
+   "id": "PP-2026-12-3",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 3",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\dfrac{4^9\\cdot6^9\\cdot3^{10}}{8^9}$ jest równa",
+   "opcje": {
+    "A": "$3^{18}$",
+    "B": "$3^{19}$",
+    "C": "$3^{90}$",
+    "D": "$3^{180}$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Czynnik $3^{10}$ ma wykładnik $10$, więc suma wykładników to $9+10$.",
+    "C": "Przy mnożeniu potęg wykładniki dodajemy: $9+10$, zamiast mnożyć $9\\cdot10$.",
+    "D": "Przy mnożeniu potęg o tej samej podstawie wykładniki dodajemy."
+   },
+   "hint": [
+    "Potęgi o wykładniku $9$ zbierz razem: $\\left(\\frac{4\\cdot6}{8}\\right)^9$.",
+    "$\\frac{4\\cdot6}{8}=3$."
+   ],
+   "rozwiazanie": "$\\frac{4^9\\cdot6^9}{8^9}=\\left(\\frac{24}8\\right)^9=3^9$, więc cała liczba to $3^9\\cdot3^{10}=3^{19}$.",
+   "latwosc_est": 0.68,
+   "opowiesc": "Mamy zapisać podany ułamek jako potęgę trójki. Występują w nim trzy potęgi o tym samym wykładniku $9$, więc wygodnie będzie zebrać je w jedną. Rozkładanie wszystkich liczb na czynniki pierwsze także prowadzi do celu, ale trwa dłużej.\n\n---\n\nPrzy mnożeniu i dzieleniu potęg o równych wykładnikach działania wykonujemy na podstawach:\n$$\\frac{4^9\\cdot6^9}{8^9}=\\left(\\frac{4\\cdot6}{8}\\right)^9=3^9.$$\n\n---\n\nZostaje jeszcze czynnik $3^{10}$. Podstawy są teraz równe, więc wykładniki dodajemy:\n$$3^9\\cdot3^{10}=3^{9+10}=3^{19}.$$\n\nPoprawna jest odpowiedź B. Użyliśmy dwóch różnych praw. Przy równych wykładnikach mnożymy podstawy, a przy równych podstawach dodajemy wykładniki."
+  },
+  {
+   "id": "PP-2026-12-4",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 4",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "4",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nJeżeli $\\log_23=m$, to liczba $\\log_212$ jest równa",
+   "opcje": {
+    "A": "$3m$",
+    "B": "$4m$",
+    "C": "$m+2$",
+    "D": "$m+4$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "$3m=\\log_23^3=\\log_227$.",
+    "B": "$4m=\\log_23^4=\\log_281$. Logarytm iloczynu jest sumą logarytmów.",
+    "D": "Składnikiem jest $\\log_24=2$, a nie sama liczba $4$."
+   },
+   "hint": [
+    "Rozłóż $12=3\\cdot4$.",
+    "Logarytm iloczynu jest sumą logarytmów, a $\\log_24=2$."
+   ],
+   "rozwiazanie": "$\\log_212=\\log_2(3\\cdot4)=\\log_23+\\log_24=m+2$.",
+   "latwosc_est": 0.78,
+   "opowiesc": "Znamy liczbę $\\log_23=m$ i chcemy przez nią wyrazić $\\log_212$. Trzeba więc powiązać dwunastkę z trójką, a to, co zostanie, zapisać jako potęgę dwójki, czyli podstawy logarytmu.\n\n---\n\nZapisujemy $12=3\\cdot4$. Logarytm iloczynu jest sumą logarytmów, dlatego\n$$\\log_212=\\log_2(3\\cdot4)=\\log_23+\\log_24.$$\n\n---\n\nPierwszy składnik to $m$. Drugi jest równy $2$, ponieważ $2^2=4$. Zatem\n$$\\log_212=m+2.$$\n\nPoprawna jest odpowiedź C. Wynik zgadza się z przybliżeniem: liczba $3$ leży między $2$ a $4$, więc $m$ jest między $1$ a $2$. Z kolei $12$ leży między $8$ a $16$, więc $\\log_212$ powinien być między $3$ a $4$ i rzeczywiście taki jest."
+  },
+  {
+   "id": "PP-2026-12-5",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 5",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "II.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "5",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDla każdej liczby rzeczywistej $x$ wartość wyrażenia $9x^2-(x-1)^2$ jest równa wartości wyrażenia",
+   "opcje": {
+    "A": "$(2x-1)(4x-1)$",
+    "B": "$(2x-1)(4x+1)$",
+    "C": "$(2x+1)(4x-1)$",
+    "D": "$(2x+1)(4x+1)$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "W pierwszym czynniku $3x-(x-1)=2x+1$: minus przed nawiasem zmienia znak jedynki.",
+    "B": "Znaki jedynek są zamienione. $3x-(x-1)=2x+1$, a $3x+(x-1)=4x-1$.",
+    "D": "W drugim czynniku $3x+(x-1)=4x-1$."
+   },
+   "hint": [
+    "To różnica kwadratów: $(3x)^2-(x-1)^2$.",
+    "Skorzystaj ze wzoru $a^2-b^2=(a-b)(a+b)$, gdzie $a=3x$, $b=x-1$."
+   ],
+   "rozwiazanie": "$(3x)^2-(x-1)^2=\\left(3x-(x-1)\\right)\\left(3x+(x-1)\\right)=(2x+1)(4x-1)$.",
+   "latwosc_est": 0.77,
+   "opowiesc": "Mamy zapisać wyrażenie $9x^2-(x-1)^2$ w postaci iloczynu. Rozpoznajemy w nim różnicę kwadratów, bo $9x^2=(3x)^2$. Skorzystamy ze wzoru $a^2-b^2=(a-b)(a+b)$.\n\n---\n\nPrzyjmujemy $a=3x$ oraz $b=x-1$. Całe wyrażenie $x-1$ gra tu rolę jednej liczby, dlatego podczas podstawiania zostawiamy je w nawiasie:\n$$\\begin{aligned}&(3x)^2-(x-1)^2\\\\&=\\left(3x-(x-1)\\right)\\left(3x+(x-1)\\right).\\end{aligned}$$\n\n---\n\nOpuszczamy nawiasy wewnętrzne. W pierwszym czynniku minus zmienia oba znaki:\n$$3x-(x-1)=2x+1.$$\nW drugim znaki się nie zmieniają:\n$$3x+(x-1)=4x-1.$$\n\nWyrażenie jest równe $(2x+1)(4x-1)$, więc poprawna jest odpowiedź C. Szybkie sprawdzenie dla $x=1$: wyrażenie ma wartość $9$, a iloczyn $3\\cdot3$ także."
+  },
+  {
+   "id": "PP-2026-12-6",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 6",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "II.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "6",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDla każdej liczby rzeczywistej $x$ różnej od $(-3)$, $0$ oraz $1$ wartość wyrażenia\n$$\\frac{x^2+6x+9}{x^2-x}:\\frac{2x+6}{x}$$\njest równa wartości wyrażenia",
+   "opcje": {
+    "A": "$\\dfrac1{2x-2}$",
+    "B": "$\\dfrac{x+3}{2x-2}$",
+    "C": "$\\dfrac{x+9}{2x}$",
+    "D": "$\\dfrac{6x+9}{2x+6}$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "W liczniku jest $(x+3)^2$, a skraca się tylko jeden czynnik $x+3$.",
+    "C": "Skracać można tylko wspólne czynniki całego licznika i mianownika, a nie pojedyncze składniki sumy.",
+    "D": "Z licznika i mianownika nie wolno usuwać $x^2$, które jest składnikiem sumy."
+   },
+   "hint": [
+    "Dzielenie zamień na mnożenie przez odwrotność i rozłóż wyrażenia na czynniki.",
+    "$x^2+6x+9=(x+3)^2$, $x^2-x=x(x-1)$, $2x+6=2(x+3)$."
+   ],
+   "rozwiazanie": "$\\frac{(x+3)^2}{x(x-1)}\\cdot\\frac{x}{2(x+3)}=\\frac{x+3}{2(x-1)}=\\frac{x+3}{2x-2}$.",
+   "latwosc_est": 0.69,
+   "opowiesc": "Mamy podzielić przez siebie dwa wyrażenia wymierne i uprościć wynik. Zamienimy dzielenie na mnożenie przez odwrotność, rozłożymy wszystko na czynniki i skrócimy to, co wspólne. Założenia o liczbie $x$ zapewniają, że nigdzie nie dzielimy przez zero.\n\n---\n\nRozkładamy kolejne wyrażenia:\n$$\\begin{aligned}x^2+6x+9&=(x+3)^2,\\\\x^2-x&=x(x-1),\\\\2x+6&=2(x+3).\\end{aligned}$$\n\n---\n\nDzielenie przez ułamek to mnożenie przez jego odwrotność:\n$$\\frac{(x+3)^2}{x(x-1)}\\cdot\\frac{x}{2(x+3)}.$$\nSkracamy czynnik $x$ oraz jeden czynnik $x+3$. Drugi czynnik $x+3$ zostaje w liczniku:\n$$\\frac{x+3}{2(x-1)}=\\frac{x+3}{2x-2}.$$\n\nPoprawna jest odpowiedź B. Rozkład na czynniki jest potrzebny, bo skracać wolno tylko czynniki całego licznika i całego mianownika. Pojedynczych składników sumy skracać nie można."
+  },
+  {
+   "id": "PP-2026-12-7",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 7",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "IV.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "7",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Na rysunku, w kartezjańskim układzie współrzędnych $(x,y)$, przedstawiono interpretację geometryczną jednego z poniższych układów równań A–D.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nUkładem równań, którego interpretację geometryczną przedstawiono na rysunku, jest",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 288 288\" width=\"288\" height=\"288\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"264\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"48\" y1=\"264\" x2=\"48\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"72\" y1=\"264\" x2=\"72\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"96\" y1=\"264\" x2=\"96\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"264\" x2=\"120\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"144\" y1=\"264\" x2=\"144\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"168\" y1=\"264\" x2=\"168\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"192\" y1=\"264\" x2=\"192\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"216\" y1=\"264\" x2=\"216\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"240\" y1=\"264\" x2=\"240\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"264\" y1=\"264\" x2=\"264\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"264\" x2=\"264\" y2=\"264\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"240\" x2=\"264\" y2=\"240\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"216\" x2=\"264\" y2=\"216\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"192\" x2=\"264\" y2=\"192\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"168\" x2=\"264\" y2=\"168\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"144\" x2=\"264\" y2=\"144\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"120\" x2=\"264\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"96\" x2=\"264\" y2=\"96\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"72\" x2=\"264\" y2=\"72\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"48\" x2=\"264\" y2=\"48\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"264\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"144\" x2=\"274\" y2=\"144\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"144\" y1=\"270\" x2=\"144\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"276\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"156\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><text x=\"24\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">−5</text><text x=\"48\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">−4</text><text x=\"72\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">−3</text><text x=\"96\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">−2</text><text x=\"120\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"168\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"192\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"216\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"240\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">4</text><text x=\"264\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">5</text><text x=\"138\" y=\"268\" text-anchor=\"end\" font-size=\"13\">−5</text><text x=\"138\" y=\"244\" text-anchor=\"end\" font-size=\"13\">−4</text><text x=\"138\" y=\"220\" text-anchor=\"end\" font-size=\"13\">−3</text><text x=\"138\" y=\"196\" text-anchor=\"end\" font-size=\"13\">−2</text><text x=\"138\" y=\"172\" text-anchor=\"end\" font-size=\"13\">−1</text><text x=\"138\" y=\"124\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"138\" y=\"100\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"138\" y=\"76\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"138\" y=\"52\" text-anchor=\"end\" font-size=\"13\">4</text><text x=\"138\" y=\"28\" text-anchor=\"end\" font-size=\"13\">5</text><text x=\"138\" y=\"159\" text-anchor=\"end\" font-size=\"13\">0</text><line x1=\"16.8\" y1=\"247.2\" x2=\"247.2\" y2=\"16.8\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"192\" y1=\"271.2\" x2=\"192\" y2=\"16.8\" stroke=\"#222\" stroke-width=\"2\"/></svg>",
+   "opcje": {
+    "A": "$\\begin{cases}x-y=1\\\\ x=2\\end{cases}$",
+    "B": "$\\begin{cases}-x+y=1\\\\ x=2\\end{cases}$",
+    "C": "$\\begin{cases}x-y=1\\\\ y=2\\end{cases}$",
+    "D": "$\\begin{cases}-x+y=1\\\\ y=2\\end{cases}$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Równanie $x-y=1$ to prosta $y=x-1$, która przecina oś $Oy$ w punkcie $(0,-1)$.",
+    "C": "Prosta $y=2$ jest pozioma, a na rysunku druga prosta jest pionowa. Ponadto $x-y=1$ to $y=x-1$.",
+    "D": "Prosta $y=2$ jest pozioma, a na rysunku druga prosta jest pionowa."
+   },
+   "hint": [
+    "Pionowa prosta przecina oś $Ox$ w punkcie $(2,0)$. Jakie ma równanie?",
+    "Prosta ukośna przechodzi przez punkty $(0,1)$ i $(-1,0)$. Podstaw je do równań."
+   ],
+   "rozwiazanie": "Prosta pionowa ma równanie $x=2$. Prosta ukośna przechodzi przez $(0,1)$ i $(-1,0)$, więc ma równanie $y=x+1$, czyli $-x+y=1$.",
+   "latwosc_est": 0.67,
+   "opowiesc": "Na rysunku są dwie proste. Każda odpowiada jednemu równaniu układu, a punkt przecięcia jest jego rozwiązaniem. Odczytamy równania obu prostych i porównamy je z odpowiedziami.\n\n---\n\nPionowa prosta składa się z punktów, które mają pierwszą współrzędną równą $2$. Jej równanie to $x=2$. Prosta $y=2$ byłaby pozioma, więc odpowiedzi C i D odpadają.\n\n---\n\nDruga prosta przechodzi przez punkty $(0,1)$ i $(-1,0)$. Gdy $x$ rośnie o $1$, $y$ także rośnie o $1$, zatem równanie tej prostej to\n$$y=x+1,$$\nco możemy zapisać jako\n$$-x+y=1.$$\n\nPoprawna jest odpowiedź B. Rozwiązaniem układu jest para $x=2$ i $y=3$, a na rysunku proste rzeczywiście przecinają się w punkcie $(2,3)$. Dla odpowiedzi A punkt przecięcia miałby współrzędne $(2,1)$."
+  },
+  {
+   "id": "PP-2026-12-8",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 8",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.3",
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "8",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Oceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "wstep": "Funkcja $f$ zmiennej $x$ jest określona za pomocą tabeli.\n\n| $x$ | $0$ | $2$ | $4$ | $6$ | $8$ | $10$ | $12$ |\n|---|---|---|---|---|---|---|---|\n| $f(x)$ | $-3$ | $0$ | $4$ | $5$ | $7$ | $8$ | $10$ |",
+   "stwierdzenia": [
+    "Funkcja $f$ ma dwa miejsca zerowe.",
+    "Funkcja $f$ jest rosnąca."
+   ],
+   "poprawna": "FP",
+   "bledy_pf": {
+    "1": "Miejsce zerowe to argument, dla którego $f(x)=0$. Taki jest tylko $x=2$. Liczba $f(0)=-3$ jest różna od zera.",
+    "2": "Każdemu większemu argumentowi z tabeli odpowiada większa wartość."
+   },
+   "hint": [
+    "Szukaj zera w dolnym wierszu tabeli.",
+    "Porównaj kolejne wartości w dolnym wierszu."
+   ],
+   "rozwiazanie": "$f(x)=0$ tylko dla $x=2$, więc jest jedno miejsce zerowe (F). Wartości $-3<0<4<5<7<8<10$ rosną wraz z argumentami (P).",
+   "latwosc_est": 0.69,
+   "opowiesc": "Funkcję podano za pomocą tabeli, więc wszystko, co o niej wiemy, zapisano w dwóch wierszach. Górny zawiera argumenty, dolny wartości. Sprawdzimy po kolei oba stwierdzenia.\n\n---\n\nMiejsce zerowe to argument, dla którego wartość funkcji jest równa zeru. W dolnym wierszu zero występuje tylko raz, pod argumentem $2$. Liczba $0$ w górnym wierszu jest argumentem, a odpowiada jej wartość $f(0)=-3$. Funkcja ma więc jedno miejsce zerowe i pierwsze stwierdzenie jest fałszywe.\n\n---\n\nFunkcja jest rosnąca, gdy większym argumentom odpowiadają większe wartości. Argumenty w tabeli zapisano od najmniejszego do największego, a wartości spełniają\n$$-3<0<4<5<7<8<10.$$\nKażda następna jest większa od poprzedniej, więc drugie stwierdzenie jest prawdziwe.\n\nPoprawna odpowiedź to F, P. Kolejne przyrosty wartości nie muszą być równe. Dla funkcji rosnącej wystarczy, że wszystkie są dodatnie."
+  },
+  {
+   "id": "PP-2026-12-9",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 9",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "9",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Funkcja liniowa $f$ jest określona wzorem $f(x)=2x-7$. W kartezjańskim układzie współrzędnych $(x,y)$ wykres funkcji $f$ przechodzi przez punkt $P=(3k+1,\\ k)$, gdzie $k$ jest pewną liczbą rzeczywistą.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $k$ jest równa",
+   "opcje": {
+    "A": "$(-8)$",
+    "B": "$\\left(-\\dfrac57\\right)$",
+    "C": "$1$",
+    "D": "$\\dfrac65$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "To wynik po zamianie współrzędnych: $3k+1=2k-7$. Argumentem jest pierwsza współrzędna.",
+    "B": "To rozwiązanie równania $k=-6k-5$. Znak przy $6k$ powinien być dodatni.",
+    "D": "To rozwiązanie równania $k=6k+1-7$. Liczbę $2$ trzeba pomnożyć przez oba składniki sumy $3k+1$."
+   },
+   "hint": [
+    "Punkt leży na wykresie, gdy jego druga współrzędna jest wartością funkcji dla pierwszej.",
+    "Rozwiąż równanie $k=2(3k+1)-7$."
+   ],
+   "rozwiazanie": "$k=2(3k+1)-7=6k-5$, więc $5k=5$ i $k=1$. Punkt $P=(4,1)$ leży na wykresie, bo $2\\cdot4-7=1$.",
+   "latwosc_est": 0.7,
+   "opowiesc": "Punkt należy do wykresu funkcji, gdy jego druga współrzędna jest wartością funkcji dla pierwszej. Z tego warunku otrzymamy równanie z niewiadomą $k$.\n\n---\n\nPierwsza współrzędna punktu $P$ to $3k+1$, a druga to $k$. Zatem $f(3k+1)=k$, czyli\n$$2(3k+1)-7=k.$$\n\n---\n\nRozwiązujemy równanie. Liczbę $2$ mnożymy przez oba składniki w nawiasie:\n$$\\begin{aligned}6k+2-7&=k,\\\\5k&=5,\\\\k&=1.\\end{aligned}$$\n\nPoprawna jest odpowiedź C. Sprawdźmy ją: dla $k=1$ punkt $P$ ma współrzędne $(4,1)$, a $f(4)=2\\cdot4-7=1$. Zgadza się. Najłatwiej o pomyłkę przy zamianie ról współrzędnych. Równanie $2k-7=3k+1$ prowadziłoby do liczby $-8$, czyli do odpowiedzi A."
+  },
+  {
+   "id": "PP-2026-12-10",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 10",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.8",
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "10",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=-2(x-7)^2+4$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nZbiorem wartości funkcji $f$ jest przedział",
+   "opcje": {
+    "A": "$(-\\infty,4]$",
+    "B": "$(-\\infty,7]$",
+    "C": "$[4,+\\infty)$",
+    "D": "$[7,+\\infty)$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Liczba $7$ to pierwsza współrzędna wierzchołka. O zbiorze wartości decyduje druga, czyli $4$.",
+    "C": "Współczynnik $-2$ jest ujemny, więc ramiona paraboli są skierowane w dół, a $4$ jest wartością największą.",
+    "D": "Liczba $7$ to pierwsza współrzędna wierzchołka, a ramiona paraboli są skierowane w dół."
+   },
+   "hint": [
+    "Odczytaj współrzędne wierzchołka z postaci kanonicznej.",
+    "Sprawdź znak współczynnika przed kwadratem."
+   ],
+   "rozwiazanie": "Wierzchołek paraboli to $(7,4)$, a $a=-2\\lt0$, więc $4$ jest największą wartością. Zbiór wartości: $(-\\infty,4]$.",
+   "latwosc_est": 0.68,
+   "opowiesc": "Wzór $f(x)=-2(x-7)^2+4$ jest zapisany w postaci kanonicznej, więc od razu widać w nim wierzchołek paraboli. Zbiór wartości odczytamy z położenia wierzchołka i z kierunku ramion.\n\n---\n\nWyrażenie $(x-7)^2$ jest nieujemne, a zero przyjmuje dla $x=7$. Po pomnożeniu przez $-2$ otrzymujemy liczbę niedodatnią, więc\n$$-2(x-7)^2+4\\le4.$$\nNajwiększą wartością funkcji jest $4$. Przyjmuje ją dla $x=7$, czyli w wierzchołku $(7,4)$.\n\n---\n\nWspółczynnik przed kwadratem jest ujemny, zatem ramiona paraboli są skierowane w dół. Funkcja przyjmuje wszystkie wartości nie większe od $4$, więc zbiorem jej wartości jest\n$$(-\\infty,4].$$\n\nPoprawna jest odpowiedź A. Liczba $7$ mówi, gdzie funkcja osiąga największą wartość, a liczba $4$ mówi, ile ta wartość wynosi. Zbiór wartości zależy od tej drugiej."
+  },
+  {
+   "id": "PP-2026-12-11",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 11",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.14",
+    "V.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "11",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Podczas ładowania pewnego kondensatora ładunek $Q$ znajdujący się na tym kondensatorze zmienia się w czasie zgodnie z zależnością\n$$Q(t)=300-100\\cdot2^{-0{,}1t}\\quad\\text{dla }t\\ge0,$$\ngdzie:\n\n$t$ – czas (w sekundach), liczony od chwili $t=0$,\n\n$Q$ – ładunek (w milikulombach) na kondensatorze w chwili $t$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nŁadunek (w milikulombach) na tym kondensatorze w chwili $t=20$ s jest równy",
+   "opcje": {
+    "A": "$200$",
+    "B": "$225$",
+    "C": "$250$",
+    "D": "$275$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "To ładunek w chwili $t=0$.",
+    "B": "Odejmujemy $100\\cdot2^{-2}=25$, a nie $75$.",
+    "C": "To ładunek w chwili $t=10$ s, gdy wykładnik jest równy $-1$."
+   },
+   "hint": [
+    "Podstaw $t=20$ i oblicz wykładnik.",
+    "$2^{-2}=\\frac14$."
+   ],
+   "rozwiazanie": "$Q(20)=300-100\\cdot2^{-2}=300-100\\cdot\\frac14=275$.",
+   "latwosc_est": 0.76,
+   "opowiesc": "Mamy obliczyć ładunek na kondensatorze po $20$ sekundach. Wzór jest gotowy, więc wystarczy podstawić $t=20$ i uważnie wykonać działania na potędze o wykładniku ujemnym.\n\n---\n\nNajpierw wykładnik:\n$$-0{,}1\\cdot20=-2.$$\nPotęga o wykładniku ujemnym jest odwrotnością potęgi o wykładniku dodatnim, więc\n$$2^{-2}=\\frac1{2^2}=\\frac14.$$\n\n---\n\nWstawiamy tę wartość do wzoru. Mnożenie wykonujemy przed odejmowaniem:\n$$\\begin{aligned}Q(20)&=300-100\\cdot\\frac14\\\\&=300-25=275.\\end{aligned}$$\n\nŁadunek jest równy $275$ milikulombów i poprawna jest odpowiedź D. Wzór opowiada też, jak przebiega ładowanie. Na początku $Q(0)=200$, a po każdych $10$ sekundach brakująca do $300$ część zmniejsza się o połowę: najpierw brakuje $100$, potem $50$, potem $25$."
+  },
+  {
+   "id": "PP-2026-12-12",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 12",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.7",
+    "VI.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "12",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nTrzywyrazowy ciąg $(2m,\\ m,\\ 2)$ jest geometryczny, gdy liczba $m$ jest równa",
+   "opcje": {
+    "A": "$0$",
+    "B": "$\\dfrac12$",
+    "C": "$2$",
+    "D": "$4$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Ciąg $(0,0,2)$ nie jest geometryczny: mnożąc $0$ przez dowolny iloraz, nie otrzymamy $2$.",
+    "B": "Dla $m=\\frac12$ ciąg to $\\left(1,\\frac12,2\\right)$. Pierwszy iloraz jest równy $\\frac12$, a drugi $4$.",
+    "C": "Dla $m=2$ ciąg to $(4,2,2)$. Pierwszy iloraz jest równy $\\frac12$, a drugi $1$."
+   },
+   "hint": [
+    "Drugi wyraz jest połową pierwszego. Jaki jest iloraz ciągu?",
+    "Trzeci wyraz to $m\\cdot\\frac12=2$."
+   ],
+   "rozwiazanie": "Dla $m\\ne0$ iloraz jest równy $\\frac m{2m}=\\frac12$, więc $2=\\frac12m$ i $m=4$. Ciąg $(8,4,2)$ jest geometryczny. Dla $m=0$ ciąg $(0,0,2)$ nie jest geometryczny.",
+   "latwosc_est": 0.69,
+   "opowiesc": "Trzy liczby $2m$, $m$, $2$ mają tworzyć ciąg geometryczny. W takim ciągu każdy następny wyraz powstaje z poprzedniego przez pomnożenie przez ten sam iloraz. Znajdziemy iloraz z dwóch pierwszych wyrazów, a potem wykorzystamy trzeci.\n\n---\n\nDla $m\\ne0$ drugi wyraz jest połową pierwszego, więc iloraz jest równy\n$$q=\\frac{m}{2m}=\\frac12.$$\nTrzeci wyraz musi być połową drugiego:\n$$2=\\frac12m,\\qquad\\text{czyli}\\qquad m=4.$$\n\n---\n\nOsobno sprawdzamy $m=0$, bo w tym przypadku nie wolno było dzielić. Otrzymujemy ciąg $(0,0,2)$. Nie jest on geometryczny, ponieważ po pomnożeniu zera przez dowolną liczbę znowu mamy zero.\n\nPoprawna jest odpowiedź D, a ciąg to $(8,4,2)$. Warunek $m^2=2m\\cdot2$ daje dwa rozwiązania, $0$ i $4$. Dlatego po jego użyciu trzeba sprawdzić, czy otrzymany ciąg naprawdę jest geometryczny."
+  },
+  {
+   "id": "PP-2026-12-13",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 13",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "13",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Ciąg $(a_n)$ jest określony następująco:\n$$\\begin{cases}a_1=2\\\\ a_2=3\\\\ a_{n+2}=n\\cdot a_n\\cdot a_{n+1}\\end{cases}$$\ndla każdej liczby naturalnej $n\\ge1$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nCzwarty wyraz ciągu $(a_n)$ jest równy",
+   "opcje": {
+    "A": "$5$",
+    "B": "$36$",
+    "C": "$216$",
+    "D": "$139\\,968$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "To suma $a_1+a_2$. We wzorze jest iloczyn $n\\cdot a_n\\cdot a_{n+1}$.",
+    "C": "Tak wychodzi, gdy za $n$ podstawi się numer obliczanego wyrazu. Dla $a_3$ mamy $n=1$, a dla $a_4$ mamy $n=2$.",
+    "D": "Czwarty wyraz otrzymujemy po dwóch krokach: $a_3=1\\cdot2\\cdot3$, a potem $a_4=2\\cdot3\\cdot6$."
+   },
+   "hint": [
+    "Trzeci wyraz otrzymasz dla $n=1$: $a_3=1\\cdot a_1\\cdot a_2$.",
+    "Czwarty wyraz otrzymasz dla $n=2$."
+   ],
+   "rozwiazanie": "$a_3=1\\cdot2\\cdot3=6$, $a_4=2\\cdot a_2\\cdot a_3=2\\cdot3\\cdot6=36$.",
+   "latwosc_est": 0.75,
+   "opowiesc": "Ciąg określono rekurencyjnie. Znamy dwa pierwsze wyrazy, a każdy następny obliczamy z dwóch poprzednich. Aby poznać czwarty wyraz, musimy najpierw obliczyć trzeci.\n\n---\n\nWe wzorze $a_{n+2}=n\\cdot a_n\\cdot a_{n+1}$ numer obliczanego wyrazu to $n+2$. Trzeci wyraz otrzymujemy więc dla $n=1$:\n$$a_3=1\\cdot a_1\\cdot a_2=1\\cdot2\\cdot3=6.$$\n\n---\n\nCzwarty wyraz otrzymujemy dla $n=2$:\n$$a_4=2\\cdot a_2\\cdot a_3=2\\cdot3\\cdot6=36.$$\n\nPoprawna jest odpowiedź B. Trzeba tu pilnować znaczenia litery $n$. Oznacza ona numer wcześniejszego z dwóch mnożonych wyrazów i jest o $2$ mniejsza od numeru wyrazu, który obliczamy. Kto podstawi za $n$ numer obliczanego wyrazu, otrzyma $216$, czyli odpowiedź C."
+  },
+  {
+   "id": "PP-2026-12-14",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 14",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "14",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Kąt $\\alpha$ jest ostry i spełnia warunek $4\\sin^2\\alpha+4\\cos^2\\alpha=\\dfrac{\\sin\\alpha}{2\\cos\\alpha}$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nTangens kąta $\\alpha$ jest równy",
+   "opcje": {
+    "A": "$\\dfrac12$",
+    "B": "$2$",
+    "C": "$4$",
+    "D": "$8$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Prawa strona to $\\frac12\\operatorname{tg}\\alpha$, a lewa jest równa $4$.",
+    "B": "Lewa strona jest równa $4$, a nie $1$, bo oba składniki są pomnożone przez $4$.",
+    "C": "Prawa strona to połowa tangensa, więc $\\operatorname{tg}\\alpha$ jest dwa razy większy od $4$."
+   },
+   "hint": [
+    "Wyłącz $4$ przed nawias i skorzystaj z jedynki trygonometrycznej.",
+    "Prawa strona to $\\frac12\\operatorname{tg}\\alpha$."
+   ],
+   "rozwiazanie": "$4(\\sin^2\\alpha+\\cos^2\\alpha)=4$, a $\\frac{\\sin\\alpha}{2\\cos\\alpha}=\\frac12\\operatorname{tg}\\alpha$. Stąd $\\operatorname{tg}\\alpha=8$.",
+   "latwosc_est": 0.62,
+   "opowiesc": "Szukamy tangensa kąta ostrego, który spełnia podane równanie. Po lewej stronie widać prawie gotową jedynkę trygonometryczną, a po prawej prawie gotowy tangens. Uprościmy obie strony osobno.\n\n---\n\nPo lewej wyłączamy $4$ przed nawias. Dla każdego kąta $\\sin^2\\alpha+\\cos^2\\alpha=1$, więc\n$$4\\left(\\sin^2\\alpha+\\cos^2\\alpha\\right)=4\\cdot1=4.$$\n\n---\n\nPo prawej iloraz sinusa i cosinusa jest tangensem, a dwójka z mianownika zostaje jako czynnik $\\frac12$:\n$$\\frac{\\sin\\alpha}{2\\cos\\alpha}=\\frac12\\operatorname{tg}\\alpha.$$\nRównanie przyjmuje postać $4=\\frac12\\operatorname{tg}\\alpha$, skąd\n$$\\operatorname{tg}\\alpha=8.$$\n\nPoprawna jest odpowiedź D. Tangens kąta ostrego może być dowolną liczbą dodatnią, więc wynik $8$ jest możliwy. Kąt o takim tangensie ma około $83^\\circ$."
+  },
+  {
+   "id": "PP-2026-12-15",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 15",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "15",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Oceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "wstep": "W okręgu $\\mathcal{O}$ kąt środkowy $\\alpha$ oraz kąt wpisany $\\beta$ są oparte na tym samym łuku. Suma miar kątów $\\alpha$ oraz $\\beta$ jest równa $135^\\circ$.",
+   "stwierdzenia": [
+    "Kąt $\\alpha$ jest prosty.",
+    "Kąt $\\beta$ ma miarę $45^\\circ$."
+   ],
+   "poprawna": "PP",
+   "bledy_pf": {
+    "1": "Z $\\alpha=2\\beta$ i $\\alpha+\\beta=135^\\circ$ wynika $\\alpha=90^\\circ$.",
+    "2": "$3\\beta=135^\\circ$, więc $\\beta=45^\\circ$."
+   },
+   "hint": [
+    "Kąt środkowy jest dwa razy większy od kąta wpisanego opartego na tym samym łuku.",
+    "Podstaw $\\alpha=2\\beta$ do sumy."
+   ],
+   "rozwiazanie": "$\\alpha=2\\beta$, więc $3\\beta=135^\\circ$. Stąd $\\beta=45^\\circ$ (P) i $\\alpha=90^\\circ$ (P).",
+   "latwosc_est": 0.74,
+   "opowiesc": "Kąt środkowy i kąt wpisany są oparte na tym samym łuku, a suma ich miar wynosi $135^\\circ$. Znamy związek między takimi kątami, więc z sumy obliczymy każdy z nich.\n\n---\n\nKąt środkowy jest dwa razy większy od kąta wpisanego opartego na tym samym łuku, czyli\n$$\\alpha=2\\beta.$$\n\n---\n\nPodstawiamy to do sumy:\n$$2\\beta+\\beta=135^\\circ,\\qquad3\\beta=135^\\circ.$$\nStąd $\\beta=45^\\circ$ oraz $\\alpha=2\\cdot45^\\circ=90^\\circ$.\n\nKąt $\\alpha$ jest prosty, więc pierwsze stwierdzenie jest prawdziwe. Kąt $\\beta$ ma miarę $45^\\circ$, więc drugie także jest prawdziwe. Poprawna odpowiedź to P, P. Można na to spojrzeć jak na podział: suma $135^\\circ$ składa się z trzech równych części, z których dwie przypadają na kąt środkowy, a jedna na wpisany."
+  },
+  {
+   "id": "PP-2026-12-16",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 16",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "16",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Pole trójkąta równoramiennego jest równe $36$. Kąt między ramionami tego trójkąta ma miarę $30^\\circ$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDługość ramienia tego trójkąta jest równa",
+   "opcje": {
+    "A": "$6$",
+    "B": "$6\\sqrt2$",
+    "C": "$12$",
+    "D": "$12\\sqrt2$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "To rozwiązanie równania $a^2=36$. We wzorze na pole są jeszcze czynniki $\\frac12$ oraz $\\sin30^\\circ$.",
+    "B": "Tak wychodzi z równania $\\frac12a^2=36$. Pominięto jeden z czynników: $\\frac12$ albo $\\sin30^\\circ=\\frac12$.",
+    "D": "Tak wychodzi z równania $\\frac18a^2=36$. We wzorze są tylko dwa czynniki równe $\\frac12$."
+   },
+   "hint": [
+    "Skorzystaj ze wzoru $P=\\frac12ab\\sin\\gamma$, gdzie oba boki to ramiona.",
+    "$\\frac12a^2\\sin30^\\circ=36$."
+   ],
+   "rozwiazanie": "$\\frac12a^2\\sin30^\\circ=\\frac14a^2=36$, więc $a^2=144$ i $a=12$.",
+   "latwosc_est": 0.6,
+   "opowiesc": "Znamy pole trójkąta równoramiennego i kąt między ramionami, a szukamy długości ramienia. Pasuje tu wzór na pole, w którym występują dwa boki i kąt między nimi.\n\n---\n\nOznaczmy długość ramienia przez $a$. Oba boki tworzące kąt $30^\\circ$ mają tę samą długość, więc\n$$P=\\frac12\\cdot a\\cdot a\\cdot\\sin30^\\circ.$$\nPonieważ $\\sin30^\\circ=\\frac12$, pole jest równe $\\frac14a^2$.\n\n---\n\nZ treści zadania $P=36$, zatem\n$$\\frac14a^2=36,\\qquad a^2=144.$$\nDługość jest liczbą dodatnią, więc $a=12$.\n\nPoprawna jest odpowiedź C. W rachunku pojawiły się dwa czynniki $\\frac12$ z różnych źródeł: jeden ze wzoru na pole, drugi z wartości sinusa. Pominięcie jednego z nich daje $a^2=72$, czyli odpowiedź B."
+  },
+  {
+   "id": "PP-2026-12-17",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 17",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "17",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Trapez $\\mathcal{T}_1$, o polu równym $10$ i obwodzie równym $20$, jest podobny do trapezu $\\mathcal{T}_2$. Pole trapezu $\\mathcal{T}_2$ jest równe $90$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nObwód trapezu $\\mathcal{T}_2$ jest równy",
+   "opcje": {
+    "A": "$60$",
+    "B": "$100$",
+    "C": "$180$",
+    "D": "$1620$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Obwód zwiększono o tyle, o ile wzrosło pole. W figurach podobnych stały jest stosunek długości, a nie różnica.",
+    "C": "Pole wzrosło $9$ razy, ale obwód zmienia się w skali $k=\\sqrt9=3$.",
+    "D": "Stosunek pól to $9=k^2$, więc obwód mnożymy przez $k=3$, a nie przez $9^2$."
+   },
+   "hint": [
+    "Stosunek pól figur podobnych jest równy $k^2$.",
+    "$k^2=\\frac{90}{10}=9$, a obwody mają się do siebie jak $k$."
+   ],
+   "rozwiazanie": "$k^2=\\frac{90}{10}=9$, więc $k=3$. Obwód $\\mathcal{T}_2$: $3\\cdot20=60$.",
+   "latwosc_est": 0.46,
+   "opowiesc": "Trapezy są podobne. Znamy oba pola i obwód pierwszego trapezu, a szukamy obwodu drugiego. Najpierw z pól obliczymy skalę podobieństwa, a potem użyjemy jej do obwodu.\n\n---\n\nStosunek pól figur podobnych jest równy kwadratowi skali:\n$$k^2=\\frac{90}{10}=9.$$\nSkala jest dodatnia, więc $k=3$.\n\n---\n\nObwód jest sumą długości boków, a każdy bok zwiększa się $k$ razy. Obwód również zwiększa się trzykrotnie:\n$$3\\cdot20=60.$$\n\nPoprawna jest odpowiedź A. Aby zapamiętać tę zależność, wyobraźmy sobie kwadrat o boku trzy razy dłuższym. Jego obwód rośnie trzykrotnie, ale mieści się w nim dziewięć mniejszych kwadratów, więc pole rośnie dziewięciokrotnie. Tak samo jest w trapezach."
+  },
+  {
+   "id": "PP-2026-12-18.1",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 18.1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "18.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDługość okręgu $\\mathcal{O}$ jest równa",
+   "wstep": "W kartezjańskim układzie współrzędnych $(x,y)$ dany jest okrąg $\\mathcal{O}$ o równaniu\n$$x^2+(y-1)^2=12.$$",
+   "opcje": {
+    "A": "$4\\sqrt3\\pi$",
+    "B": "$12\\pi$",
+    "C": "$24\\pi$",
+    "D": "$144\\pi$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "To pole koła: $\\pi r^2=12\\pi$. Długość okręgu to $2\\pi r$.",
+    "C": "Liczba $12$ jest kwadratem promienia. Promień jest równy $\\sqrt{12}=2\\sqrt3$.",
+    "D": "To pole koła o promieniu $12$. Tutaj $r^2=12$, a pytamy o długość okręgu."
+   },
+   "hint": [
+    "Po prawej stronie równania okręgu stoi $r^2$.",
+    "$r=\\sqrt{12}=2\\sqrt3$, a długość okręgu to $2\\pi r$."
+   ],
+   "rozwiazanie": "$r^2=12$, więc $r=2\\sqrt3$. Długość okręgu: $2\\pi\\cdot2\\sqrt3=4\\sqrt3\\pi$.",
+   "latwosc_est": 0.64,
+   "opowiesc": "Mamy obliczyć długość okręgu podanego równaniem. Potrzebny jest promień, a ten odczytamy z prawej strony równania.\n\n---\n\nW równaniu okręgu\n$$(x-a)^2+(y-b)^2=r^2$$\npo prawej stronie stoi kwadrat promienia. U nas $r^2=12$, więc\n$$r=\\sqrt{12}=\\sqrt{4\\cdot3}=2\\sqrt3.$$\n\n---\n\nDługość okręgu jest równa\n$$2\\pi r=2\\pi\\cdot2\\sqrt3=4\\sqrt3\\,\\pi.$$\n\nPoprawna jest odpowiedź A. Pozostałe odpowiedzi powstają z typowych pomyłek. Liczba $12\\pi$ to pole koła, a nie długość okręgu, natomiast $24\\pi$ wychodzi po uznaniu dwunastki za promień. Środek okręgu, czyli punkt $(0,1)$, nie był tu w ogóle potrzebny, bo położenie okręgu nie wpływa na jego długość."
+  },
+  {
+   "id": "PP-2026-12-18.2",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 18.2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.5",
+    "IX.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "18.2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Okrąg $\\mathcal{K}$ jest obrazem okręgu $\\mathcal{O}$ w symetrii osiowej względem osi $Ox$ układu współrzędnych.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nOkrąg $\\mathcal{K}$ jest określony równaniem",
+   "wstep": "W kartezjańskim układzie współrzędnych $(x,y)$ dany jest okrąg $\\mathcal{O}$ o równaniu\n$$x^2+(y-1)^2=12.$$",
+   "opcje": {
+    "A": "$x^2+(y-1)^2=12$",
+    "B": "$x^2+(y+1)^2=12$",
+    "C": "$(x-1)^2+y^2=12$",
+    "D": "$(x+1)^2+y^2=12$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "To okrąg $\\mathcal{O}$. Byłby on swoim obrazem w symetrii względem osi $Oy$, bo jego środek na niej leży.",
+    "C": "To okrąg o środku $(1,0)$. Symetria względem osi $Ox$ nie zamienia współrzędnych miejscami.",
+    "D": "To okrąg o środku $(-1,0)$. Symetria względem osi $Ox$ zmienia tylko znak drugiej współrzędnej."
+   },
+   "hint": [
+    "Symetria nie zmienia promienia. Wystarczy znaleźć obraz środka.",
+    "Środek $(0,1)$ przechodzi na $(0,-1)$."
+   ],
+   "rozwiazanie": "Środek $(0,1)$ przechodzi w symetrii względem osi $Ox$ na $(0,-1)$, a promień się nie zmienia. Równanie: $x^2+(y+1)^2=12$.",
+   "latwosc_est": 0.65,
+   "opowiesc": "Okrąg $\\mathcal{K}$ jest odbiciem okręgu $\\mathcal{O}$ względem osi $Ox$. Symetria zachowuje odległości, więc promień się nie zmieni. Wystarczy znaleźć nowy środek.\n\n---\n\nŚrodek okręgu $\\mathcal{O}$ odczytujemy z równania $x^2+(y-1)^2=12$. Jest nim punkt $(0,1)$.\n\nW symetrii względem osi $Ox$ pierwsza współrzędna zostaje taka sama, a druga zmienia znak. Środkiem okręgu $\\mathcal{K}$ jest zatem punkt $(0,-1)$.\n\n---\n\nZapisujemy równanie okręgu o środku $(0,-1)$ i takim samym promieniu:\n$$x^2+\\left(y-(-1)\\right)^2=12,$$\nczyli\n$$x^2+(y+1)^2=12.$$\n\nPoprawna jest odpowiedź B. Do tego samego wyniku dojdziemy, zastępując w równaniu $y$ przez $-y$, ponieważ $(-y-1)^2=(y+1)^2$."
+  },
+  {
+   "id": "PP-2026-12-19",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 19",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "19",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "W kartezjańskim układzie współrzędnych $(x,y)$ punkty $A=(-2,-4)$ oraz $B=(5,\\ y_B)$ leżą na prostej $l$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWspółczynnik kierunkowy prostej $l$ jest równy $3$, gdy",
+   "opcje": {
+    "A": "$y_B=-20$",
+    "B": "$y_B=10$",
+    "C": "$y_B=15$",
+    "D": "$y_B=17$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Dla $y_B=-20$ prosta opada, a współczynnik kierunkowy jest ujemny.",
+    "B": "Dla $y_B=10$ współczynnik jest równy $\\frac{10+4}{7}=2$.",
+    "C": "To $3\\cdot5$. Prosta $y=3x$ nie przechodzi przez punkt $A$."
+   },
+   "hint": [
+    "Współczynnik kierunkowy to $\\frac{y_B-y_A}{x_B-x_A}$.",
+    "$\\frac{y_B+4}{5+2}=3$."
+   ],
+   "rozwiazanie": "$\\frac{y_B-(-4)}{5-(-2)}=\\frac{y_B+4}{7}=3$, więc $y_B+4=21$ i $y_B=17$.",
+   "latwosc_est": 0.71,
+   "opowiesc": "Prosta $l$ przechodzi przez punkt $A=(-2,-4)$ i przez punkt $B=(5,y_B)$. Mamy tak dobrać drugą współrzędną punktu $B$, aby współczynnik kierunkowy był równy $3$.\n\n---\n\nWspółczynnik kierunkowy to przyrost drugiej współrzędnej podzielony przez przyrost pierwszej:\n$$\\frac{y_B-(-4)}{5-(-2)}=\\frac{y_B+4}{7}.$$\n\n---\n\nPrzyrównujemy go do $3$:\n$$\\frac{y_B+4}{7}=3,\\qquad y_B+4=21.$$\nStąd $y_B=17$.\n\nPoprawna jest odpowiedź D. Można też rozumować bez wzoru. Współczynnik kierunkowy $3$ oznacza, że przy przejściu o $1$ w prawo wznosimy się o $3$. Od $A$ do $B$ idziemy o $7$ w prawo, więc wznosimy się o $21$, a $-4+21=17$. Wiele pomyłek bierze się w tym zadaniu z odejmowania liczb ujemnych, dlatego warto zapisać nawiasy."
+  },
+  {
+   "id": "PP-2026-12-20",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 20",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.5",
+    "VIII.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "20",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Tworząca stożka o promieniu podstawy $1$ ma długość $2$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPowierzchnia boczna tego stożka po rozłożeniu na płaszczyźnie jest wycinkiem koła o kącie środkowym o mierze",
+   "opcje": {
+    "A": "$60^\\circ$",
+    "B": "$90^\\circ$",
+    "C": "$120^\\circ$",
+    "D": "$180^\\circ$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "To kąt rozwarcia tego stożka, bo jego przekrój osiowy jest trójkątem równobocznym. Pytanie dotyczy kąta wycinka.",
+    "B": "Łuk wycinka o kącie $90^\\circ$ i promieniu $2$ ma długość $\\pi$, a obwód podstawy to $2\\pi$.",
+    "C": "Łuk wycinka o kącie $120^\\circ$ i promieniu $2$ ma długość $\\frac43\\pi$, a obwód podstawy to $2\\pi$."
+   },
+   "hint": [
+    "Promieniem wycinka jest tworząca, a jego łuk ma długość obwodu podstawy.",
+    "Porównaj $2\\pi\\cdot1$ z obwodem koła o promieniu $2$."
+   ],
+   "rozwiazanie": "Łuk wycinka ma długość $2\\pi\\cdot1=2\\pi$. Okrąg o promieniu $2$ ma długość $4\\pi$, więc wycinek jest połową koła i ma kąt $180^\\circ$.",
+   "latwosc_est": 0.62,
+   "opowiesc": "Po rozcięciu wzdłuż tworzącej powierzchnia boczna stożka staje się wycinkiem koła. Szukamy kąta środkowego tego wycinka. Ustalimy, jaki jest jego promień i jaka jest długość jego łuku.\n\n---\n\nPromieniem wycinka jest tworząca stożka, czyli $2$. Łuk wycinka przed rozłożeniem otaczał podstawę, więc jego długość jest równa obwodowi podstawy:\n$$2\\pi\\cdot1=2\\pi.$$\n\n---\n\nCały okrąg o promieniu $2$ ma długość $4\\pi$. Łuk wycinka stanowi zatem\n$$\\frac{2\\pi}{4\\pi}=\\frac12$$\ntego okręgu, a kąt środkowy jest równy $\\frac12\\cdot360^\\circ=180^\\circ$.\n\nPoprawna jest odpowiedź D. Powierzchnia boczna tego stożka po rozłożeniu jest półkolem. Łatwo to sprawdzić samemu: wystarczy wyciąć z papieru półkole i skleić jego prosty brzeg. W ogólności kąt wycinka jest równy $\\frac rl\\cdot360^\\circ$, gdzie $r$ to promień podstawy, a $l$ to tworząca."
+  },
+  {
+   "id": "PP-2026-12-21",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 21",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "21",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Odcinek $AB$ jest wysokością walca i ma długość $h$, a odcinek $AS$ jest promieniem podstawy walca. Miara kąta $ASB$ jest równa $45^\\circ$ (zobacz rysunek).\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPole powierzchni całkowitej tego walca jest równe",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 190\" width=\"230\" height=\"190\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"47,155.8 47,43.8 115,146\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M115 146 L79.4 151.1 A36 36 0 0 1 95.1 116 Z\" fill=\"white\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"94\" y=\"141.6\" text-anchor=\"middle\" font-size=\"13\">45°</text><ellipse cx=\"115\" cy=\"34\" rx=\"90\" ry=\"15\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><path d=\"M25 146 A90 15 0 0 0 205 146\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><path d=\"M25 146 A90 15 0 0 1 205 146\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"25\" y1=\"34\" x2=\"25\" y2=\"146\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"205\" y1=\"34\" x2=\"205\" y2=\"146\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"115\" cy=\"146\" r=\"2.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"47\" y=\"172.8\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"56\" y=\"37.8\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"126\" y=\"151\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">S</text><text x=\"38\" y=\"104\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">h</text></svg>",
+   "opcje": {
+    "A": "$4\\pi h^2$",
+    "B": "$4\\pi h^3$",
+    "C": "$4\\sqrt2\\pi h^2$",
+    "D": "$4\\sqrt2\\pi h^3$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Pole powierzchni zależy od kwadratu długości. Sześcian długości pojawia się we wzorach na objętość.",
+    "C": "Długość $h\\sqrt2$ ma odcinek $SB$. Promień podstawy jest równy $h$.",
+    "D": "Pole powierzchni zależy od kwadratu długości, a promień podstawy jest równy $h$."
+   },
+   "hint": [
+    "Trójkąt $SAB$ jest prostokątny i ma kąt $45^\\circ$. Jaką długość ma $AS$?",
+    "Do wzoru $P=2\\pi r(r+h)$ podstaw $r=h$."
+   ],
+   "rozwiazanie": "Trójkąt $SAB$ ma kąt prosty przy $A$ i kąt $45^\\circ$ przy $S$, więc $r=|AS|=|AB|=h$. $P=2\\pi r(r+h)=2\\pi h\\cdot2h=4\\pi h^2$.",
+   "latwosc_est": 0.62,
+   "opowiesc": "Mamy wyrazić pole powierzchni całkowitej walca za pomocą samej wysokości $h$. Brakuje nam promienia podstawy. Znajdziemy go w trójkącie $SAB$.\n\n---\n\nWysokość walca jest prostopadła do podstawy, więc trójkąt $SAB$ ma kąt prosty przy wierzchołku $A$. Kąt przy $S$ ma $45^\\circ$, zatem kąt przy $B$ również ma $45^\\circ$. Trójkąt jest równoramienny, a jego przyprostokątne są równe:\n$$|AS|=|AB|=h.$$\nPromień podstawy jest więc równy $h$.\n\n---\n\nPodstawiamy $r=h$ do wzoru na pole powierzchni całkowitej walca:\n$$\\begin{aligned}P&=2\\pi r(r+h)\\\\&=2\\pi h(h+h)=4\\pi h^2.\\end{aligned}$$\n\nPoprawna jest odpowiedź A. Dwie odpowiedzi można odrzucić bez liczenia. Pole mierzymy w jednostkach kwadratowych, więc $h$ musi wystąpić w drugiej potędze. Wzory z $h^3$ opisywałyby objętość."
+  },
+  {
+   "id": "PP-2026-12-22",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 22",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "22",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWszystkich liczb naturalnych trzycyfrowych parzystych, w których zapisie dziesiętnym cyfry setek i jedności są równe, jest",
+   "opcje": {
+    "A": "$40$",
+    "B": "$50$",
+    "C": "$160$",
+    "D": "$200$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Cyfra jedności $0$ wymagałaby cyfry setek $0$, a wtedy liczba nie jest trzycyfrowa.",
+    "C": "Cyfry setek i jedności nie wybieramy osobno. Wybór jednej wyznacza drugą.",
+    "D": "Cyfry setek i jedności są równe, więc wybieramy jedną z nich, i to spośród czterech cyfr."
+   },
+   "hint": [
+    "Cyfra jedności jest parzysta i równa cyfrze setek. Czy może być zerem?",
+    "Cyfrę skrajną wybierasz spośród $2,4,6,8$, a środkową dowolnie."
+   ],
+   "rozwiazanie": "Skrajne cyfry są równe, parzyste i różne od $0$: $4$ możliwości. Cyfra dziesiątek: $10$ możliwości. Razem $4\\cdot10=40$.",
+   "latwosc_est": 0.77,
+   "opowiesc": "Liczymy liczby trzycyfrowe parzyste, w których pierwsza i ostatnia cyfra są takie same. Przykładami są $252$ i $888$. Ustalimy, ile jest możliwości dla cyfr skrajnych, a ile dla środkowej.\n\n---\n\nLiczba jest parzysta, więc cyfra jedności jest jedną z cyfr $0,2,4,6,8$. Ta sama cyfra stoi na miejscu setek, a tam zero stać nie może. Zostają cztery możliwości: $2,4,6,8$. Wybór jednej cyfry skrajnej wyznacza od razu drugą.\n\n---\n\nCyfra dziesiątek jest dowolna, więc można ją wybrać na $10$ sposobów. Z reguły mnożenia otrzymujemy\n$$4\\cdot10=40.$$\n\nTakich liczb jest $40$ i poprawna jest odpowiedź A. Gdy dwie cyfry są od siebie zależne, w iloczynie pojawia się tylko jeden czynnik za obie. Gdybyśmy wybierali je niezależnie, do wyniku trafiłyby też liczby takie jak $254$."
+  },
+  {
+   "id": "PP-2026-12-23",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 23",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "23",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Doświadczenie losowe polega na trzykrotnym rzucie symetryczną sześcienną kostką do gry, która na każdej ściance ma inną liczbę oczek – od jednego do sześciu oczek. Zdarzenie $A$ polega na tym, że w trzecim rzucie otrzymamy parzystą liczbę oczek.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPrawdopodobieństwo zdarzenia $A$ jest równe",
+   "opcje": {
+    "A": "$\\dfrac12$",
+    "B": "$\\dfrac16$",
+    "C": "$\\dfrac1{12}$",
+    "D": "$\\dfrac1{72}$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "To prawdopodobieństwo jednego konkretnego wyniku w trzecim rzucie. Wyników parzystych jest trzy.",
+    "C": "Wyniki pierwszych dwóch rzutów są dowolne, więc nie zmniejszają prawdopodobieństwa.",
+    "D": "To $\\frac3{6^3}$. W liczniku zabrakło wszystkich możliwości dla dwóch pierwszych rzutów: $6\\cdot6\\cdot3$."
+   },
+   "hint": [
+    "Czy wyniki dwóch pierwszych rzutów mają wpływ na zdarzenie $A$?",
+    "$|\\Omega|=6^3$, $|A|=6\\cdot6\\cdot3$."
+   ],
+   "rozwiazanie": "$|\\Omega|=6^3=216$, $|A|=6\\cdot6\\cdot3=108$, więc $P(A)=\\frac{108}{216}=\\frac12$.",
+   "latwosc_est": 0.77,
+   "opowiesc": "Rzucamy kostką trzy razy, ale zdarzenie $A$ dotyczy tylko trzeciego rzutu. Sprawdzimy, czy dwa pierwsze rzuty mają wpływ na wynik.\n\n---\n\nWszystkich możliwych wyników trzech rzutów jest\n$$|\\Omega|=6\\cdot6\\cdot6=216.$$\nW zdarzeniu $A$ pierwszy i drugi rzut mogą być dowolne, a w trzecim muszą wypaść $2$, $4$ albo $6$ oczek:\n$$|A|=6\\cdot6\\cdot3=108.$$\n\n---\n\nPrawdopodobieństwo jest równe\n$$P(A)=\\frac{108}{216}=\\frac12.$$\n\nPoprawna jest odpowiedź A. Czynniki $6\\cdot6$ skróciły się w liczniku i w mianowniku, bo wyniki dwóch pierwszych rzutów niczego nie zmieniają. Można więc było od razu powiedzieć, że na trzech z sześciu ścianek jest parzysta liczba oczek."
+  },
+  {
+   "id": "PP-2026-12-24",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 24",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XII.2",
+    "XII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "24",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Oceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "wstep": "Na diagramie przedstawiono wyniki sprawdzianu z matematyki w pewnej klasie maturalnej. Na osi poziomej podano oceny, które uzyskali uczniowie tej klasy, a na osi pionowej podano liczbę uczniów, którzy otrzymali daną ocenę.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 230\" width=\"330\" height=\"230\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"70\" y1=\"184\" x2=\"318\" y2=\"184\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"188\" text-anchor=\"end\" font-size=\"13\">0</text><line x1=\"70\" y1=\"159.7\" x2=\"318\" y2=\"159.7\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"163.7\" text-anchor=\"end\" font-size=\"13\">1</text><line x1=\"70\" y1=\"135.4\" x2=\"318\" y2=\"135.4\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"139.4\" text-anchor=\"end\" font-size=\"13\">2</text><line x1=\"70\" y1=\"111.1\" x2=\"318\" y2=\"111.1\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"115.1\" text-anchor=\"end\" font-size=\"13\">3</text><line x1=\"70\" y1=\"86.9\" x2=\"318\" y2=\"86.9\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"90.9\" text-anchor=\"end\" font-size=\"13\">4</text><line x1=\"70\" y1=\"62.6\" x2=\"318\" y2=\"62.6\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"66.6\" text-anchor=\"end\" font-size=\"13\">5</text><line x1=\"70\" y1=\"38.3\" x2=\"318\" y2=\"38.3\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"42.3\" text-anchor=\"end\" font-size=\"13\">6</text><line x1=\"70\" y1=\"14\" x2=\"318\" y2=\"14\" stroke=\"#bbb\" stroke-width=\"0.6\"/><text x=\"62\" y=\"18\" text-anchor=\"end\" font-size=\"13\">7</text><rect x=\"79.1\" y=\"111.1\" width=\"23.1\" height=\"72.9\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"90.7\" y=\"201\" text-anchor=\"middle\" font-size=\"13\">1</text><rect x=\"120.4\" y=\"62.6\" width=\"23.1\" height=\"121.4\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"132\" y=\"201\" text-anchor=\"middle\" font-size=\"13\">2</text><rect x=\"161.8\" y=\"62.6\" width=\"23.1\" height=\"121.4\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"173.3\" y=\"201\" text-anchor=\"middle\" font-size=\"13\">3</text><rect x=\"203.1\" y=\"62.6\" width=\"23.1\" height=\"121.4\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"214.7\" y=\"201\" text-anchor=\"middle\" font-size=\"13\">4</text><rect x=\"244.4\" y=\"38.3\" width=\"23.1\" height=\"145.7\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"256\" y=\"201\" text-anchor=\"middle\" font-size=\"13\">5</text><rect x=\"285.8\" y=\"86.9\" width=\"23.1\" height=\"97.1\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.1\"/><text x=\"297.3\" y=\"201\" text-anchor=\"middle\" font-size=\"13\">6</text><line x1=\"70\" y1=\"14\" x2=\"70\" y2=\"184\" stroke=\"#222\" stroke-width=\"1.2\"/><line x1=\"70\" y1=\"184\" x2=\"318\" y2=\"184\" stroke=\"#222\" stroke-width=\"1.2\"/><text x=\"194\" y=\"224\" text-anchor=\"middle\" font-size=\"13\">ocena</text><text x=\"26\" y=\"91\" text-anchor=\"middle\" font-size=\"13\">liczba</text><text x=\"26\" y=\"107\" text-anchor=\"middle\" font-size=\"13\">uczniów</text></svg>",
+   "stwierdzenia": [
+    "Dominanta ocen uzyskanych z tego sprawdzianu przez uczniów tej klasy jest równa $6$.",
+    "Prawdopodobieństwo zdarzenia polegającego na tym, że wybrany losowo uczeń z tej klasy otrzymał z tego sprawdzianu szóstkę, jest równe $\\dfrac17$."
+   ],
+   "poprawna": "FP",
+   "bledy_pf": {
+    "1": "Dominanta to ocena, która wystąpiła najczęściej, czyli $5$. Liczba $6$ mówi, ile osób ją otrzymało.",
+    "2": "Uczniów jest $3+5+5+5+6+4=28$, a szóstkę otrzymało $4$ z nich: $\\frac4{28}=\\frac17$."
+   },
+   "hint": [
+    "Dominanta to ocena pod najwyższym słupkiem.",
+    "Dodaj wysokości wszystkich słupków, aby obliczyć liczbę uczniów."
+   ],
+   "rozwiazanie": "Najwyższy słupek ma ocena $5$, więc dominanta to $5$ (F). Uczniów jest $28$, szóstek $4$, prawdopodobieństwo: $\\frac4{28}=\\frac17$ (P).",
+   "latwosc_est": 0.77,
+   "opowiesc": "Diagram pokazuje, ile osób otrzymało każdą z ocen. Wysokość słupka to liczba uczniów, a podpis pod słupkiem to ocena. Od rozróżnienia tych dwóch informacji zależy poprawna odpowiedź.\n\n---\n\nDominanta jest wartością, która występuje najczęściej. Najwyższy słupek ma wysokość $6$ i stoi nad oceną $5$. Najczęstszą oceną była więc piątka i dominanta jest równa $5$. Pierwsze stwierdzenie jest fałszywe.\n\n---\n\nAby obliczyć prawdopodobieństwo, potrzebujemy liczby wszystkich uczniów. Dodajemy wysokości słupków:\n$$3+5+5+5+6+4=28.$$\nSzóstkę otrzymały $4$ osoby, więc prawdopodobieństwo jej wylosowania wynosi\n$$\\frac4{28}=\\frac17.$$\nDrugie stwierdzenie jest prawdziwe.\n\nPoprawna odpowiedź to F, P. Liczba $6$ z pierwszego stwierdzenia rzeczywiście pojawia się przy najwyższym słupku, ale oznacza liczbę piątek w klasie."
+  },
+  {
+   "id": "PP-2026-12-25",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 25",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "25",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wykaż, że dla każdej liczby całkowitej $k$, która przy dzieleniu przez $5$ daje resztę $4$, liczba $2k^2+8$ jest podzielna przez $10$.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne przekształcenia i pełne rozumowanie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać $2(5n+4)^2+8$ albo $2(5n-1)^2+8$, albo $2(k-1)(k+1)+10$, albo zapisanie, że liczba $k^2$ przy dzieleniu przez $5$ daje resztę $1$."
+    }
+   ],
+   "uwagi": [
+    "Sprawdzenie tezy tylko dla wybranych wartości $k$: $0$ pkt."
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Zapisz $k$ w postaci $5n+4$, gdzie $n$ jest liczbą całkowitą.",
+    "Podstaw, podnieś do kwadratu i wyłącz $10$ przed nawias."
+   ],
+   "rozwiazanie": "$k=5n+4$, $n\\in\\mathbb{Z}$. $2(5n+4)^2+8=50n^2+80n+40=10(5n^2+8n+4)$. Liczba $5n^2+8n+4$ jest całkowita, więc $2k^2+8$ dzieli się przez $10$.",
+   "latwosc_est": 0.45,
+   "opowiesc": "Mamy wykazać podzielność przez $10$ dla wszystkich liczb całkowitych, które przy dzieleniu przez $5$ dają resztę $4$. Takich liczb jest nieskończenie wiele, więc sprawdzenie kilku nie wystarczy. Zapiszemy je wspólnym wzorem i doprowadzimy wyrażenie do postaci „$10$ razy liczba całkowita”.\n\n---\n\nLiczba, która przy dzieleniu przez $5$ daje resztę $4$, ma postać\n$$k=5n+4,$$\ngdzie $n$ jest liczbą całkowitą.\n\n---\n\nPodstawiamy i korzystamy ze wzoru na kwadrat sumy:\n$$\\begin{aligned}2k^2+8&=2(5n+4)^2+8\\\\&=2\\left(25n^2+40n+16\\right)+8\\\\&=50n^2+80n+40.\\end{aligned}$$\n\n---\n\nKażdy składnik dzieli się przez $10$, więc wyłączamy tę liczbę przed nawias:\n$$2k^2+8=10\\left(5n^2+8n+4\\right).$$\nLiczba $n$ jest całkowita, zatem $5n^2+8n+4$ też jest liczbą całkowitą. Wynika stąd, że $2k^2+8$ jest podzielne przez $10$, co należało wykazać.\n\nRachunek byłby krótszy przy zapisie $k=5n-1$. Liczba o $1$ mniejsza od wielokrotności piątki również daje resztę $4$, a kwadrat $(5n-1)^2$ ma mniejsze współczynniki."
+  },
+  {
+   "id": "PP-2026-12-26",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 26",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.5",
+    "II.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "26",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Rozwiąż równanie**\n$$3(x^2-5)(4x^2-20x+25)=0.$$\n**Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i rozwiązania: $x=-\\sqrt5$, $x=\\sqrt5$, $x=\\frac52$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapisanie dwóch równań $x^2-5=0$ oraz $4x^2-20x+25=0$ albo postaci $3(x-\\sqrt5)(x+\\sqrt5)(2x-5)^2=0$, albo rozwiązanie jednego z tych równań."
+    }
+   ],
+   "uwagi": [
+    "Trzy poprawne rozwiązania zapisane w postaci przedziału lub sumy przedziałów, jak dla nierówności: $1$ pkt."
+   ],
+   "odpowiedz": "$x=-\\sqrt5$, $x=\\sqrt5$, $x=\\frac52$",
+   "hint": [
+    "Iloczyn jest równy zeru, gdy co najmniej jeden z czynników jest równy zeru.",
+    "$4x^2-20x+25=(2x-5)^2$."
+   ],
+   "rozwiazanie": "$x^2-5=0$ lub $4x^2-20x+25=0$. Z pierwszego: $x=-\\sqrt5$ lub $x=\\sqrt5$. Drugie to $(2x-5)^2=0$, więc $x=\\frac52$.",
+   "latwosc_est": 0.62,
+   "opowiesc": "Mamy rozwiązać równanie, w którym iloczyn jest równy zeru. Nie wymnażamy nawiasów, bo postać iloczynowa bardzo ułatwia zadanie. Iloczyn jest równy zeru wtedy, gdy co najmniej jeden z czynników jest równy zeru.\n\n---\n\nCzynnik $3$ jest różny od zera, więc zostają dwa równania:\n$$x^2-5=0\\quad\\text{lub}\\quad4x^2-20x+25=0.$$\n\n---\n\nPierwsze równanie zapisujemy jako $x^2=5$. Ma ono dwa rozwiązania:\n$$x=-\\sqrt5\\quad\\text{lub}\\quad x=\\sqrt5.$$\n\n---\n\nW drugim równaniu rozpoznajemy kwadrat różnicy, bo $4x^2=(2x)^2$, $25=5^2$ oraz $20x=2\\cdot2x\\cdot5$. Zatem\n$$(2x-5)^2=0,$$\nczyli $2x-5=0$ i $x=\\frac52$.\n\n---\n\nRównanie ma trzy rozwiązania: $-\\sqrt5$, $\\sqrt5$ oraz $\\frac52$.\n\nKto nie zauważy wzoru skróconego mnożenia, może obliczyć wyróżnik: $\\Delta=400-400=0$, a jedynym rozwiązaniem jest $x=\\frac{20}8=\\frac52$. Częstym przeoczeniem jest natomiast zapisanie tylko dodatniego rozwiązania równania $x^2=5$."
+  },
+  {
+   "id": "PP-2026-12-27",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 27",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.3",
+    "III.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "27",
+   "typ": "uzupelnij",
+   "pkt": 2,
+   "tresc": "Uzupełnij zdania. Wpisz odpowiednie przedziały w wykropkowanych miejscach, aby zdania były prawdziwe.\n\n1. Zbiorem wszystkich rozwiązań nierówności $\\dfrac{1-3x}{2}\\gt\\dfrac{x-4}{3}$ jest przedział … .\n\n2. Zbiorem wszystkich rozwiązań nierówności $x^2\\le9$ jest przedział … .",
+   "luki": [
+    {
+     "etykieta": "1. Przedział (nieskończoność możesz wpisać jako oo):",
+     "odpowiedz": "(-∞,1)",
+     "akceptowane": [
+      "(-∞,1)",
+      "(-oo,1)",
+      "(-inf,1)",
+      "(−∞,1)"
+     ]
+    },
+    {
+     "etykieta": "2. Przedział:",
+     "odpowiedz": "[-3,3]",
+     "akceptowane": [
+      "[-3,3]",
+      "<-3,3>"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "(1,+∞)": "Przy dzieleniu nierówności przez liczbę ujemną zmienia się jej zwrot.",
+     "(1,∞)": "Przy dzieleniu nierówności przez liczbę ujemną zmienia się jej zwrot.",
+     "(-∞,1]": "Nierówność jest ostra, więc liczba $1$ do niej nie należy."
+    },
+    "2": {
+     "(-3,3)": "Nierówność jest nieostra: $(-3)^2=3^2=9$, więc końce należą do zbioru.",
+     "(-∞,3]": "Liczby mniejsze od $-3$ nie spełniają nierówności, na przykład $(-4)^2=16$."
+    }
+   },
+   "uwagi": [
+    "Przedział z zamienionymi końcami, np. $[3,-3]$, CKE uznaje tylko przy dostosowaniu kryteriów do specyficznych trudności w uczeniu się matematyki."
+   ],
+   "hint": [
+    "Pomnóż obie strony pierwszej nierówności przez $6$.",
+    "Druga nierówność mówi, że $|x|\\le3$."
+   ],
+   "rozwiazanie": "1. $3(1-3x)\\gt2(x-4)$, $3-9x\\gt2x-8$, $-11x\\gt-11$, $x\\lt1$: przedział $(-\\infty,1)$. 2. $(x-3)(x+3)\\le0$: przedział $[-3,3]$.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne uzupełnienie dwóch zdań."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Poprawne uzupełnienie jednego zdania."
+    }
+   ],
+   "latwosc_est": 0.74,
+   "opowiesc": "Mamy podać przedziały, które są zbiorami rozwiązań dwóch nierówności. Pierwsza jest liniowa i trzeba w niej pilnować zwrotu. Druga jest kwadratowa i można ją odczytać jako zdanie o odległości od zera.\n\n---\n\nW pierwszej nierówności mnożymy obie strony przez $6$, czyli wspólny mianownik. Liczba $6$ jest dodatnia, więc zwrot się nie zmienia:\n$$\\begin{aligned}3(1-3x)&>2(x-4),\\\\3-9x&>2x-8,\\\\-11x&>-11.\\end{aligned}$$\nTeraz dzielimy przez liczbę ujemną $-11$ i zwrot się odwraca: $x<1$. Zbiorem rozwiązań jest przedział $(-\\infty,1)$.\n\n---\n\nDruga nierówność to $x^2\\le9$. Kwadrat liczby jest nie większy od $9$, gdy jej odległość od zera jest nie większa od $3$:\n$$|x|\\le3,\\quad\\text{czyli}\\quad-3\\le x\\le3.$$\nZbiorem rozwiązań jest przedział $[-3,3]$.\n\n---\n\nPierwszy przedział jest otwarty przy liczbie $1$, bo nierówność jest ostra. Drugi zawiera oba końce, ponieważ $(-3)^2=3^2=9$, a nierówność jest nieostra."
+  },
+  {
+   "id": "PP-2026-12-28",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 28",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.4",
+    "V.2",
+    "V.12"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "28",
+   "typ": "uzupelnij",
+   "pkt": 3,
+   "tresc": "Funkcje $f$ oraz $h$ są określone następująco:\n$$f(x)=\\begin{cases}-\\frac53x-\\frac{10}3&\\text{dla }x\\in[-5,1]\\\\[4pt] \\frac52x-\\frac{15}2&\\text{dla }x\\in(1,3)\\end{cases}$$\n$$h(x)=f(x-3)\\quad\\text{dla }x\\in[-2,6)$$\nWykres funkcji $f$ przedstawiono w kartezjańskim układzie współrzędnych $(x,y)$ na rysunku.\n\nUzupełnij zdania. Wpisz odpowiednie liczby w wykropkowanych miejscach, aby zdania były prawdziwe.\n\n1. Największa wartość funkcji $f$ jest równa … .\n\n2. Funkcja $f$ przyjmuje wartość $4$ dla argumentu … .\n\n3. Miejscem zerowym funkcji $h$ jest liczba … .",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 288 288\" width=\"288\" height=\"288\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"264\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"48\" y1=\"264\" x2=\"48\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"72\" y1=\"264\" x2=\"72\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"96\" y1=\"264\" x2=\"96\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"264\" x2=\"120\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"144\" y1=\"264\" x2=\"144\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"168\" y1=\"264\" x2=\"168\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"192\" y1=\"264\" x2=\"192\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"216\" y1=\"264\" x2=\"216\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"240\" y1=\"264\" x2=\"240\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"264\" y1=\"264\" x2=\"264\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"264\" x2=\"264\" y2=\"264\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"240\" x2=\"264\" y2=\"240\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"216\" x2=\"264\" y2=\"216\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"192\" x2=\"264\" y2=\"192\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"168\" x2=\"264\" y2=\"168\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"144\" x2=\"264\" y2=\"144\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"120\" x2=\"264\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"96\" x2=\"264\" y2=\"96\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"72\" x2=\"264\" y2=\"72\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"48\" x2=\"264\" y2=\"48\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"264\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"144\" x2=\"274\" y2=\"144\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"144\" y1=\"270\" x2=\"144\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"276\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"156\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><text x=\"24\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">−5</text><text x=\"48\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">−4</text><text x=\"72\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">−3</text><text x=\"96\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">−2</text><text x=\"120\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"168\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"192\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"216\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"240\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">4</text><text x=\"264\" y=\"159\" text-anchor=\"middle\" font-size=\"13\">5</text><text x=\"138\" y=\"268\" text-anchor=\"end\" font-size=\"13\">−5</text><text x=\"138\" y=\"244\" text-anchor=\"end\" font-size=\"13\">−4</text><text x=\"138\" y=\"220\" text-anchor=\"end\" font-size=\"13\">−3</text><text x=\"138\" y=\"196\" text-anchor=\"end\" font-size=\"13\">−2</text><text x=\"138\" y=\"172\" text-anchor=\"end\" font-size=\"13\">−1</text><text x=\"138\" y=\"124\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"138\" y=\"100\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"138\" y=\"76\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"138\" y=\"52\" text-anchor=\"end\" font-size=\"13\">4</text><text x=\"138\" y=\"28\" text-anchor=\"end\" font-size=\"13\">5</text><text x=\"138\" y=\"159\" text-anchor=\"end\" font-size=\"13\">0</text><line x1=\"24\" y1=\"24\" x2=\"168\" y2=\"264\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"168\" y1=\"264\" x2=\"216\" y2=\"144\" stroke=\"#222\" stroke-width=\"2\"/><circle cx=\"24\" cy=\"24\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"216\" cy=\"144\" r=\"3.2\" fill=\"white\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"91.2\" y=\"62.4\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y = f(x)</text></svg>",
+   "luki": [
+    {
+     "etykieta": "1. Największa wartość funkcji $f$:",
+     "odpowiedz": "5",
+     "akceptowane": [
+      "5"
+     ]
+    },
+    {
+     "etykieta": "2. Argument, dla którego $f(x)=4$:",
+     "odpowiedz": "-22/5",
+     "akceptowane": [
+      "-22/5",
+      "-4,4",
+      "-4 2/5",
+      "-4i2/5",
+      "(-22/5)",
+      "(-4,4)"
+     ]
+    },
+    {
+     "etykieta": "3. Miejsce zerowe funkcji $h$:",
+     "odpowiedz": "1",
+     "akceptowane": [
+      "1"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "-5": "To najmniejsza wartość funkcji. Największą odczytasz w najwyższym punkcie wykresu."
+    },
+    "2": {
+     "-4,5": "Odczyt z rysunku jest tu za mało dokładny. Rozwiąż równanie $-\\frac53x-\\frac{10}3=4$.",
+     "-10": "To wartość $f(4)$ z pierwszego wzoru. Szukamy argumentu, dla którego wartość jest równa $4$."
+    },
+    "3": {
+     "-5": "Wykres $y=f(x-3)$ powstaje przez przesunięcie wykresu $f$ o $3$ jednostki w prawo.",
+     "-2": "To miejsce zerowe funkcji $f$. Wykres funkcji $h$ jest przesunięty o $3$ jednostki w prawo.",
+     "6": "Punkt $(3,0)$ nie należy do wykresu $f$, więc $6$ nie należy do dziedziny funkcji $h$."
+    }
+   },
+   "hint": [
+    "Największa wartość to druga współrzędna najwyższego punktu wykresu. Argument, dla którego $f(x)=4$, oblicz z pierwszego wzoru.",
+    "Wykres funkcji $h$ to wykres funkcji $f$ przesunięty o $3$ jednostki w prawo."
+   ],
+   "rozwiazanie": "1. $f(-5)=5$. 2. $-\\frac53x-\\frac{10}3=4$, więc $-5x=22$ i $x=-\\frac{22}5$. 3. $f(x)=0$ tylko dla $x=-2$ (liczba $3$ nie należy do dziedziny), więc $h(x)=0$ dla $x-3=-2$, czyli $x=1$.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawne uzupełnienie trzech zdań."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne uzupełnienie dwóch zdań."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Poprawne uzupełnienie jednego zdania."
+    }
+   ],
+   "latwosc_est": 0.62,
+   "opowiesc": "Mamy trzy pytania o funkcje $f$ i $h$. Część odpowiedzi odczytamy z wykresu, a jedną trzeba obliczyć ze wzoru, ponieważ z rysunku nie da się jej odczytać dokładnie.\n\n---\n\nNajwyższym punktem wykresu funkcji $f$ jest jego lewy koniec, czyli zamalowany punkt $(-5,5)$. Największa wartość funkcji jest równa $5$.\n\n---\n\nWartość $4$ funkcja przyjmuje na lewym odcinku, niedaleko lewego końca. Korzystamy z pierwszego wzoru:\n$$-\\frac53x-\\frac{10}3=4.$$\nPo pomnożeniu przez $3$ otrzymujemy $-5x-10=12$, więc $-5x=22$ i\n$$x=-\\frac{22}5=-4{,}4.$$\nTa liczba należy do przedziału $[-5,1]$. Na drugim odcinku wartości są ujemne, zatem innego argumentu nie ma.\n\n---\n\nFunkcja $f$ ma jedno miejsce zerowe: $x=-2$. W punkcie $(3,0)$ kółko jest puste, więc liczba $3$ nie należy do dziedziny. Wykres funkcji $h(x)=f(x-3)$ powstaje przez przesunięcie wykresu $f$ o $3$ jednostki w prawo. Miejsce zerowe też się przesuwa:\n$$-2+3=1.$$\n\nW wykropkowane miejsca wpisujemy kolejno $5$, $-\\frac{22}5$ oraz $1$."
+  },
+  {
+   "id": "PP-2026-12-29",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 29",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.9",
+    "V.8"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "29",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=-2x^2+bx+c$, gdzie $b$ oraz $c$ są pewnymi liczbami rzeczywistymi. Zbiorem wszystkich argumentów, dla których funkcja $f$ przyjmuje wartości dodatnie, jest przedział $(-2,8)$.\n\n**Oblicz współczynniki $b$ oraz $c$. Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wyniki: $b=12$ oraz $c=32$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać iloczynowa $f(x)=-2(x+2)(x-8)$ albo układ dwóch niezależnych równań z niewiadomymi $b$ i $c$, albo obliczenie jednego ze współczynników."
+    }
+   ],
+   "odpowiedz": "$b=12$, $c=32$",
+   "hint": [
+    "Końce przedziału $(-2,8)$ są miejscami zerowymi funkcji $f$.",
+    "Zapisz wzór w postaci iloczynowej $f(x)=-2(x+2)(x-8)$ i wymnóż nawiasy."
+   ],
+   "rozwiazanie": "Miejsca zerowe to $-2$ i $8$, więc $f(x)=-2(x+2)(x-8)=-2(x^2-6x-16)=-2x^2+12x+32$. Stąd $b=12$, $c=32$.",
+   "latwosc_est": 0.56,
+   "opowiesc": "Znamy współczynnik $-2$ przy $x^2$ i wiemy, dla jakich argumentów funkcja przyjmuje wartości dodatnie. Szukamy współczynników $b$ i $c$. Przedział dodatnich wartości wskaże miejsca zerowe, a one pozwolą zapisać wzór funkcji.\n\n---\n\nRamiona paraboli są skierowane w dół, więc wykres leży nad osią $Ox$ dokładnie między miejscami zerowymi. Końce przedziału $(-2,8)$ są zatem miejscami zerowymi funkcji:\n$$x_1=-2,\\qquad x_2=8.$$\n\n---\n\nZapisujemy wzór w postaci iloczynowej $f(x)=a(x-x_1)(x-x_2)$ dla $a=-2$:\n$$f(x)=-2(x+2)(x-8).$$\n\n---\n\nWymnażamy nawiasy, a potem mnożymy wszystko przez $-2$:\n$$\\begin{aligned}f(x)&=-2\\left(x^2-6x-16\\right)\\\\&=-2x^2+12x+32.\\end{aligned}$$\n\nPorównujemy z postacią $-2x^2+bx+c$ i odczytujemy $b=12$ oraz $c=32$.\n\nWynik można sprawdzić przez podstawienie. Dla $x=-2$ mamy $-8-24+32=0$, a dla $x=8$ mamy $-128+96+32=0$."
+  },
+  {
+   "id": "PP-2026-12-30",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 30",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "30",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Pewien ciąg arytmetyczny ma dokładnie $100$ wyrazów, a suma wszystkich jego wyrazów jest równa $21\\,000$. Ostatni wyraz tego ciągu jest $34$ razy większy od pierwszego wyrazu tego ciągu.\n\n**Oblicz pierwszy wyraz tego ciągu. Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $a_1=12$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie z niewiadomą $a_1$, np. $\\frac{a_1+34a_1}{2}\\cdot100=21\\,000$, albo układ równań pozwalający obliczyć $a_1$."
+    }
+   ],
+   "uwagi": [
+    "Pomylenie ciągu arytmetycznego z geometrycznym, uznanie $21\\,000$ za setny wyraz albo zapis $a_{100}=a_1+34$: $0$ pkt.",
+    "Sam wynik $a_1=12$ bez obliczeń: $0$ pkt."
+   ],
+   "odpowiedz": "$a_1=12$",
+   "hint": [
+    "Zapisz ostatni wyraz za pomocą pierwszego: $a_{100}=34a_1$.",
+    "Skorzystaj ze wzoru $S_n=\\frac{a_1+a_n}{2}\\cdot n$ dla $n=100$."
+   ],
+   "rozwiazanie": "$a_{100}=34a_1$, więc $\\frac{a_1+34a_1}{2}\\cdot100=21\\,000$, $35a_1=420$ i $a_1=12$.",
+   "latwosc_est": 0.59,
+   "opowiesc": "Szukamy pierwszego wyrazu ciągu arytmetycznego, który ma $100$ wyrazów. Znamy ich sumę i wiemy, ile razy ostatni wyraz jest większy od pierwszego. We wzorze na sumę występują właśnie wyraz pierwszy i ostatni, więc nie będziemy potrzebowali różnicy ciągu.\n\n---\n\nOstatni wyraz jest $34$ razy większy od pierwszego:\n$$a_{100}=34a_1.$$\n\n---\n\nWstawiamy to do wzoru na sumę:\n$$\\frac{a_1+a_{100}}2\\cdot100=21\\,000,$$\nczyli\n$$\\frac{35a_1}2\\cdot100=21\\,000.$$\n\n---\n\nPo lewej stronie $\\frac{100}2=50$, więc $1750a_1=21\\,000$. Stąd\n$$a_1=\\frac{21\\,000}{1750}=12.$$\n\nPierwszy wyraz ciągu jest równy $12$. Ostatni to $34\\cdot12=408$, a średnia tych dwóch wyrazów wynosi $210$. Sto wyrazów o średniej $210$ daje sumę $21\\,000$, więc wszystko się zgadza."
+  },
+  {
+   "id": "PP-2026-12-31",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 31",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "IX.2",
+    "VIII.9",
+    "IX.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "31",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Wierzchołki trapezu $ABCD$ o polu równym $90$ leżą na dodatnich półosiach kartezjańskiego układu współrzędnych $(x,y)$ (zobacz rysunek). Końce krótszej podstawy $CD$ trapezu leżą na prostej o równaniu $y=-\\frac13x+2$.\n\n**Oblicz współrzędne wierzchołków trapezu $ABCD$ oraz wysokość tego trapezu. Zapisz obliczenia.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 150\" width=\"330\" height=\"150\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><polygon points=\"304.4,122 26,29.2 26,98.8 95.6,122\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"8\" y1=\"122\" x2=\"324\" y2=\"122\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><line x1=\"26\" y1=\"146\" x2=\"26\" y2=\"8\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><line x1=\"37.6\" y1=\"125.5\" x2=\"37.6\" y2=\"118.5\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"22.5\" y1=\"110.4\" x2=\"29.5\" y2=\"110.4\" stroke=\"#222\" stroke-width=\"1.4\"/><text x=\"304.4\" y=\"139\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"14\" y=\"33.2\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"14\" y=\"99.8\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"95.6\" y=\"139\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"39.6\" y=\"139\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"15\" y=\"115.4\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"17\" y=\"138\" text-anchor=\"middle\" font-size=\"14\">0</text><text x=\"318\" y=\"140\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text><text x=\"14\" y=\"14\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">y</text></svg>",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna metoda i wyniki: $A=(24,0)$, $B=(0,8)$, $C=(0,2)$, $D=(6,0)$ oraz $h=\\frac{9\\sqrt{10}}5$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Współrzędne wszystkich wierzchołków albo wysokość trapezu, albo równanie z jedną niewiadomą, z którego bezpośrednio wynikają współrzędne punktów $A$ i $B$ oraz wysokość."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Skala podobieństwa trójkątów $OAB$ i $ODC$: $k=4$, albo $A=(3b,0)$, $B=(0,b)$ i pole trójkąta $OAB$ równe $96$, albo $A=(3b,0)$, $B=(0,b)$ i wysokość trapezu zapisana za pomocą $b$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Współrzędne $C=(0,2)$ i $D=(6,0)$ albo podobieństwo trójkątów $OAB$ i $ODC$, albo zapis $A=(3b,0)$ i $B=(0,b)$."
+    }
+   ],
+   "uwagi": [
+    "Jeden błąd z listy CKE (np. zły związek współczynników prostych równoległych albo błędny wzór na odległość) i rozwiązanie doprowadzone konsekwentnie do końca: $2$ pkt."
+   ],
+   "odpowiedz": "$A=(24,0)$, $B=(0,8)$, $C=(0,2)$, $D=(6,0)$, $h=\\frac{9\\sqrt{10}}5$",
+   "hint": [
+    "Punkty $C$ i $D$ to przecięcia danej prostej z osiami. Prosta $AB$ jest do niej równoległa, więc $A=(3b,0)$ i $B=(0,b)$.",
+    "Pole trapezu to różnica pól trójkątów $OAB$ i $ODC$. Z tego obliczysz $b$, a potem wysokość ze wzoru na pole trapezu."
+   ],
+   "rozwiazanie": "$C=(0,2)$, $D=(6,0)$. $AB\\parallel CD$, więc $A=(3b,0)$, $B=(0,b)$. $\\frac12\\cdot3b\\cdot b-\\frac12\\cdot6\\cdot2=90$, $b^2=64$, $b=8$: $A=(24,0)$, $B=(0,8)$. $|CD|=2\\sqrt{10}$, $|AB|=8\\sqrt{10}$, więc $\\frac{10\\sqrt{10}}2\\cdot h=90$ i $h=\\frac{18}{\\sqrt{10}}=\\frac{9\\sqrt{10}}5$.",
+   "latwosc_est": 0.4,
+   "opowiesc": "Mamy znaleźć współrzędne czterech wierzchołków trapezu i jego wysokość. Dwa wierzchołki wyznaczymy od razu z podanej prostej. Dwa pozostałe obliczymy, korzystając z równoległości podstaw i z pola. Na końcu użyjemy wzoru na pole trapezu.\n\n---\n\nPunkty $C$ i $D$ leżą na prostej $y=-\\frac13x+2$ oraz na osiach. Dla $x=0$ mamy $y=2$, więc $C=(0,2)$. Dla $y=0$ mamy $\\frac13x=2$, więc $D=(6,0)$.\n\n---\n\nProsta $AB$ jest równoległa do prostej $CD$, zatem jej równanie to $y=-\\frac13x+b$. Przecina ona osie w punktach\n$$B=(0,b),\\qquad A=(3b,0).$$\n\n---\n\nTrapez powstaje z trójkąta $OAB$ po odcięciu trójkąta $ODC$, gdzie $O$ jest początkiem układu współrzędnych. Oba trójkąty są prostokątne, więc\n$$\\frac12\\cdot3b\\cdot b-\\frac12\\cdot6\\cdot2=90.$$\nOtrzymujemy $\\frac32b^2=96$, czyli $b^2=64$. Punkt $B$ leży na dodatniej półosi, więc $b=8$. Zatem $A=(24,0)$ i $B=(0,8)$.\n\n---\n\nDługości podstaw obliczamy z twierdzenia Pitagorasa:\n$$\\begin{aligned}|CD|&=\\sqrt{6^2+2^2}=2\\sqrt{10},\\\\|AB|&=\\sqrt{24^2+8^2}=8\\sqrt{10}.\\end{aligned}$$\nZe wzoru na pole trapezu\n$$\\frac{2\\sqrt{10}+8\\sqrt{10}}2\\cdot h=90,$$\nczyli $5\\sqrt{10}\\cdot h=90$ i\n$$h=\\frac{18}{\\sqrt{10}}=\\frac{9\\sqrt{10}}5.$$\n\n---\n\nWierzchołkami trapezu są punkty $A=(24,0)$, $B=(0,8)$, $C=(0,2)$ i $D=(6,0)$, a jego wysokość jest równa $\\frac{9\\sqrt{10}}5\\approx5{,}69$.\n\nDo liczby $b$ prowadzi też podobieństwo. Pola trójkątów $OAB$ i $ODC$ są równe $96$ i $6$, więc ich stosunek to $16$, a skala podobieństwa wynosi $4$."
+  },
+  {
+   "id": "PP-2026-12-32",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 32",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.5",
+    "X.2",
+    "VII.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "32",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Wysokość ostrosłupa prawidłowego czworokątnego jest równa $12$. Ściana boczna tego ostrosłupa jest nachylona do płaszczyzny podstawy pod takim kątem $\\alpha$, że $\\cos\\alpha=\\dfrac{\\sqrt7}4$.\n\n**Oblicz objętość tego ostrosłupa. Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wynik: $V=1792$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie połowy krawędzi podstawy ($4\\sqrt7$), krawędzi podstawy ($8\\sqrt7$) albo jej kwadratu ($448$)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie z jedną niewiadomą, np. $(\\sqrt7x)^2+12^2=(4x)^2$, albo równoważny układ dwóch równań, albo $\\operatorname{tg}\\alpha=\\frac3{\\sqrt7}$."
+    }
+   ],
+   "odpowiedz": "$V=1792$",
+   "hint": [
+    "Kąt $\\alpha$ leży w trójkącie prostokątnym, którego bokami są wysokość ostrosłupa, połowa krawędzi podstawy i wysokość ściany bocznej.",
+    "Oznacz połowę krawędzi podstawy przez $\\sqrt7x$, a wysokość ściany bocznej przez $4x$."
+   ],
+   "rozwiazanie": "Połowa krawędzi podstawy to $\\sqrt7x$, wysokość ściany bocznej $4x$. $7x^2+144=16x^2$, więc $x=4$. Krawędź podstawy $a=2\\cdot4\\sqrt7=8\\sqrt7$, $a^2=448$. $V=\\frac13\\cdot448\\cdot12=1792$.",
+   "latwosc_est": 0.48,
+   "opowiesc": "Znamy wysokość ostrosłupa i cosinus kąta nachylenia ściany bocznej do podstawy. Szukamy objętości, a do niej brakuje pola podstawy. Znajdziemy trójkąt prostokątny, w którym leży kąt $\\alpha$, i obliczymy z niego krawędź podstawy.\n\n---\n\nNiech $O$ będzie środkiem podstawy, $S$ wierzchołkiem ostrosłupa, a $E$ środkiem krawędzi podstawy. Odcinki $OE$ i $SE$ są prostopadłe do tej krawędzi, więc kąt między nimi jest kątem nachylenia ściany bocznej. Trójkąt $SOE$ ma kąt prosty przy $O$. Jego boki to wysokość $|SO|=12$, połowa krawędzi podstawy $|OE|$ i wysokość ściany bocznej $|SE|$.\n\n---\n\nW tym trójkącie\n$$\\cos\\alpha=\\frac{|OE|}{|SE|}=\\frac{\\sqrt7}4.$$\nOznaczamy zatem $|OE|=\\sqrt7x$ i $|SE|=4x$, gdzie $x>0$. Z twierdzenia Pitagorasa\n$$7x^2+12^2=16x^2.$$\nStąd $9x^2=144$, $x^2=16$ i $x=4$.\n\n---\n\nPołowa krawędzi podstawy ma długość $4\\sqrt7$, więc cała krawędź to $a=8\\sqrt7$. Pole podstawy jest równe\n$$a^2=64\\cdot7=448.$$\n\n---\n\nObjętość ostrosłupa wynosi\n$$V=\\frac13\\cdot448\\cdot12=1792.$$\n\nNajważniejsze było odnalezienie właściwego kąta. Kąt nachylenia ściany bocznej leży przy środku krawędzi podstawy. Przy wierzchołku podstawy leży inny kąt, kąt nachylenia krawędzi bocznej."
+  },
+  {
+   "id": "PP-2026-12-33",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 33",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "33",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Sześciowyrazowy ciąg $(-11,\\ 0,\\ x,\\ 2x+1,\\ 3x,\\ 100)$ jest rosnący. Mediana wyrazów tego ciągu jest równa $5$.\n\n**Oblicz liczbę $x$ oraz średnią arytmetyczną wszystkich wyrazów tego ciągu. Zapisz obliczenia.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wyniki: $x=3$, średnia $18$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $x=3$ albo zapisanie średniej w postaci $x+15$."
+    }
+   ],
+   "odpowiedz": "$x=3$, średnia $18$",
+   "hint": [
+    "Ciąg jest rosnący, więc wyrazy są już uporządkowane. Mediana to średnia trzeciego i czwartego.",
+    "Rozwiąż równanie $\\frac{x+(2x+1)}2=5$."
+   ],
+   "rozwiazanie": "$\\frac{x+2x+1}2=5$, więc $3x=9$ i $x=3$. Ciąg $(-11,0,3,7,9,100)$ jest rosnący. Średnia: $\\frac{-11+0+3+7+9+100}6=\\frac{108}6=18$.",
+   "latwosc_est": 0.65,
+   "opowiesc": "Mamy obliczyć $x$ z podanej mediany, a następnie średnią wszystkich wyrazów. Mediana wymaga uporządkowania liczb. Ciąg jest rosnący, więc to uporządkowanie już mamy.\n\n---\n\nWyrazów jest sześć, czyli parzysta liczba. Mediana jest wtedy średnią arytmetyczną dwóch środkowych wyrazów, trzeciego i czwartego:\n$$\\frac{x+(2x+1)}2=5.$$\nOtrzymujemy $3x+1=10$, więc $x=3$.\n\n---\n\nDla $x=3$ ciąg ma postać $(-11,0,3,7,9,100)$. Rzeczywiście jest rosnący, więc wartość $x$ spełnia wszystkie warunki zadania.\n\n---\n\nObliczamy średnią:\n$$\\begin{aligned}&\\frac{-11+0+3+7+9+100}6\\\\&=\\frac{108}6=18.\\end{aligned}$$\n\nLiczba $x$ jest równa $3$, a średnia arytmetyczna wyrazów ciągu wynosi $18$.\n\nMediana jest równa $5$, a średnia aż $18$. Różnicę powoduje jedna duża liczba, $100$. Podnosi ona średnią, a na medianę nie wpływa, bo mediana zależy tu tylko od dwóch środkowych wyrazów."
+  },
+  {
+   "id": "PP-2026-12-34",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom podstawowy, grudzień 2026, zad. 34",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII",
+    "V.10"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2026-12",
+   "nr": "34",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Dany jest kwadrat $ABCD$ o boku długości $12$. Rozważamy wszystkie trójkąty $KLM$ spełniające jednocześnie następujące warunki:\n\n- punkty $K$, $L$ oraz $M$ leżą na bokach – odpowiednio – $AD$, $BC$ oraz $CD$ kwadratu $ABCD$,\n- $|DM|=2\\cdot|AK|$ oraz $|CL|=3\\cdot|AK|$ (zobacz rysunek).\n\nOznaczmy długość odcinka $AK$ przez $x$, gdzie $x\\in(0,4)$. Niech $P(x)$ oznacza pole trójkąta $KLM$ w zależności od $x$.\n\n**Wyznacz wzór funkcji $P$ zmiennej $x$, gdzie $x\\in(0,4)$. Oblicz długość $x$ odcinka $AK$, dla której pole trójkąta $KLM$ jest najmniejsze. Zapisz obliczenia.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 225\" width=\"230\" height=\"225\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"30,159.1 200.4,136.4 103.8,25.6\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"30,196 200.4,196 200.4,25.6 30,25.6\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"210\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"210.4\" y=\"210\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"210.4\" y=\"20.6\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"20\" y=\"20.6\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"17\" y=\"164.1\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">K</text><text x=\"212.4\" y=\"141.4\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">L</text><text x=\"103.8\" y=\"17.6\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">M</text><text x=\"19\" y=\"182.5\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text><text x=\"115.2\" y=\"214\" text-anchor=\"middle\" font-size=\"14\">12</text></svg>",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wyniki: $P(x)=4x^2-18x+72$ oraz $x=\\frac94$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wyznaczenie wzoru na pole trójkąta $KLM$ w zależności od $x$ albo suma pól pozostałych figur $-4x^2+18x+72$ wraz z argumentem $x=\\frac94$, dla którego jest ona największa."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pola co najmniej dwóch spośród figur $KMD$, $LCM$, $ABLK$ w zależności od $x$ albo współrzędne punktów $K$, $L$, $M$."
+    }
+   ],
+   "uwagi": [
+    "Sam zapis $x=\\frac94$ albo obliczenie pola tylko dla wybranych wartości $x$: $0$ pkt.",
+    "Rozwiązanie z pochodną bez uzasadnienia, że w jej miejscu zerowym pole jest najmniejsze: co najwyżej $2$ pkt."
+   ],
+   "odpowiedz": "$P(x)=4x^2-18x+72$, $x=\\frac94$",
+   "hint": [
+    "Od pola kwadratu odejmij pola trójkątów $KDM$ i $MCL$ oraz trapezu $ABLK$.",
+    "$|DK|=12-x$, $|DM|=2x$, $|CM|=12-2x$, $|CL|=3x$, $|BL|=12-3x$."
+   ],
+   "rozwiazanie": "$P_{KDM}=\\frac12\\cdot2x(12-x)=12x-x^2$, $P_{MCL}=\\frac12\\cdot3x(12-2x)=18x-3x^2$, $P_{ABLK}=\\frac{x+12-3x}2\\cdot12=72-12x$. $P(x)=144-(72+18x-4x^2)=4x^2-18x+72$. Ramiona paraboli są skierowane w górę, a jej wierzchołek ma pierwszą współrzędną $\\frac{18}8=\\frac94\\in(0,4)$, więc pole jest najmniejsze dla $x=\\frac94$.",
+   "latwosc_est": 0.49,
+   "opowiesc": "Na bokach kwadratu leżą punkty $K$, $L$ i $M$, a ich położenie zależy od jednej długości $x$. Gdy zmieniamy $x$, zmienia się cały trójkąt $KLM$ razem ze swoim polem. Szukamy wzoru na to pole i takiej wartości $x$, dla której jest ono najmniejsze. Zacznijmy od obserwacji.\n\n@ruch trojkat-klm\n\nPrzesuńmy suwak od lewego do prawego końca i patrzmy na kropki. Pole najpierw maleje, a potem znowu rośnie. Gdy $x$ zbliża się do zera, punkty $K$, $M$ i $L$ zbliżają się do wierzchołków $A$, $D$ i $C$, a pole do połowy pola kwadratu, czyli do $72$. Gdy $x$ zbliża się do $4$, punkt $L$ dociera do wierzchołka $B$, a pole zbliża się do $64$. Dalej punkt $L$ nie zmieściłby się na boku i stąd warunek $x<4$. Najmniejszego pola szukamy więc wewnątrz przedziału $(0,4)$.\n\n---\n\nBezpośrednie obliczenie pola trójkąta $KLM$ byłoby kłopotliwe, bo nie znamy jego wysokości. Łatwiej odjąć od kwadratu trzy pozostałe części. Zapisujemy potrzebne długości:\n$$\\begin{aligned}|DK|&=12-x,&|DM|&=2x,\\\\|CM|&=12-2x,&|CL|&=3x,\\\\|BL|&=12-3x.&&\\end{aligned}$$\n\n---\n\nTrójkąty $KDM$ i $MCL$ są prostokątne, a czworokąt $ABLK$ jest trapezem o wysokości $12$. Ich pola są równe\n$$\\begin{aligned}P_{KDM}&=\\tfrac12\\cdot2x(12-x)=12x-x^2,\\\\P_{MCL}&=\\tfrac12\\cdot3x(12-2x)\\\\&=18x-3x^2,\\\\P_{ABLK}&=\\frac{x+12-3x}2\\cdot12\\\\&=72-12x.\\end{aligned}$$\nSuma tych pól to $72+18x-4x^2$.\n\n---\n\nOdejmujemy ją od pola kwadratu, równego $144$:\n$$P(x)=4x^2-18x+72.$$\nTo funkcja kwadratowa, a współczynnik przy $x^2$ jest dodatni. Ramiona paraboli są skierowane w górę i najmniejsza wartość przypada w wierzchołku, jeśli tylko należy on do dziedziny:\n$$x=\\frac{18}{2\\cdot4}=\\frac94.$$\nLiczba $\\frac94=2{,}25$ leży w przedziale $(0,4)$.\n\n---\n\nPole trójkąta $KLM$ opisuje wzór $P(x)=4x^2-18x+72$ dla $x\\in(0,4)$, a najmniejsze jest ono dla $x=\\frac94$. Wynosi wtedy $51{,}75$, co zgadza się z najniższym położeniem kropek na wykresie."
+  }
+ ]
+}
