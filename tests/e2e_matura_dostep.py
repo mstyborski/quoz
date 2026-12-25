@@ -72,6 +72,7 @@ with sync_playwright() as p:
     ok(pa.locator('.utag').count() == 2 and 'dostęp zakończony' in tx and 'dostęp do' in tx, 'lista: oznaczenie i termin przy uczniach')
     pa.select_option('#gf', 'Próba FB'); pa.wait_for_timeout(200)
     ok(pa.locator('.ulr').count() == 2, 'filtr „Oznaczenie: Próba FB” pokazuje tylko uczestników próby')
+    ok(pa.locator('.ulr .unr').all_inner_texts() == ['1.', '2.'], 'po zawężeniu listy numery liczą się od 1')
     if SHOTS: pa.screenshot(path=os.path.join(SHOTS, 'dostep_lista.png'), full_page=True)
     pa.select_option('#gf', ''); pa.wait_for_timeout(200)
     ok(pa.locator('.utag').count() == 0 and 'Zenon' in pa.inner_text('.ul') and 'Ola Próbna' not in pa.inner_text('.ul'), 'filtr „bez oznaczenia”')

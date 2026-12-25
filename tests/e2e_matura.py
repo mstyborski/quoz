@@ -278,6 +278,7 @@ with sync_playwright() as p:
     pg.screenshot(path='/tmp/baza.png', full_page=True)
     pg.evaluate("go('lista')"); pg.wait_for_selector('.ulr [data-kl="ABC-234"]')
     ok(pg.locator('.ulr').count() == len([x for x in api({'type': 'admin', 'pin': '1213', 'op': 'load'})['students']]), 'zwarta lista: jeden wiersz na ucznia')
+    ok(pg.locator('.ulr .unr').all_inner_texts() == [f'{i + 1}.' for i in range(pg.locator('.ulr').count())], 'uczniowie ponumerowani po kolei')
     pg.fill('#nn', 'Ela Dodana'); pg.click('#add'); pg.wait_for_selector('.modal .tlink.kod')
     kd = pg.inner_text('.modal .tlink.kod code'); lk = pg.get_attribute('.modal .tlink:nth-of-type(2) .cpy', 'data-cpy')
     ok(re.fullmatch(r'[A-Z0-9]{3}-[A-Z0-9]{3}', kd) and lk.endswith('?k=' + kd.replace('-', '')) and 'Dodano ucznia' in pg.inner_text('.modal'), 'po dodaniu ucznia okno z kodem i linkiem logowania')
