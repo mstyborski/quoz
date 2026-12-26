@@ -21,6 +21,11 @@ export const subList = (v: unknown) => String(v ?? '').split(/[,;\n]/).map((x) =
 // Zdjęcia profilowe graczy (gra na żywo): domyślnie wyłączone, serwer dokłada ustawienie do sekcji „Uczestnicy”.
 export const FOTO_LABEL = 'Zdjęcia graczy (gra na żywo)';
 const FOTO_H = 24, FOTO_MAX = 60000, FOTO_PX = 640, FOTO_N = 300;
+// Dżingiel na ekranie dla sali przed pierwszym pytaniem: ustawienie dokładane tak samo jak podkategorie. Start gry ustawia
+// wtedy początek pierwszego pytania o INTRO_MS później, a do tego czasu stan gry pokazuje fazę 'intro' (bez treści pytania).
+export const JING_LABEL = 'Dżingiel przed pierwszym pytaniem';
+const INTRO_MS = 9500;
+const inIntro = (st: O) => st.phase === 'question' && st.startedAt > Date.now();
 const KIND_NAME: O = { opin: 'Opinia', open: 'Głosowanie jawne', vote: 'Głosowanie' };
 
 // ---------- drobiazgi ----------
@@ -72,9 +77,13 @@ async function loadK(sql: Sql): Promise<K> {
   };
 }
 function withSub(list: O[]): O[] {
-  if (list.some((o) => o.label === SUB_LABEL)) return list;
-  const i = list.findIndex((o) => o.label === 'Kategoria do gry'), it = { label: SUB_LABEL, value: '', kind: 'subs' };
-  return i < 0 ? list.concat([it]) : list.slice(0, i + 1).concat([it], list.slice(i + 1));
+  const add = (l: O[], after: string, it: O) => {
+    if (l.some((o) => o.label === it.label)) return l;
+    const i = l.findIndex((o) => o.label === after);
+    return i < 0 ? l.concat([it]) : l.slice(0, i + 1).concat([it], l.slice(i + 1));
+  };
+  return add(add(list, 'Kategoria do gry', { label: SUB_LABEL, value: '', kind: 'subs' }),
+    'Czas na pytanie (s)', { label: JING_LABEL, value: 'Nie', opts: ['Nie', 'Tak'], strict: true });
 }
 function withFoto(list: O[]): O[] {
   if (!list.length || list.some((o) => o.label === FOTO_LABEL)) return list;
@@ -99,6 +108,7 @@ function cfgOf(k: K) {
     category: String(c['Kategoria do gry'] || 'Wszystkie'),
     subs: subList(c[SUB_LABEL]),
     time: Number(c['Czas na pytanie (s)']) || 20,
+    jingle: c[JING_LABEL] === 'Tak',
     phone: String(c['Telefon w trybie na żywo pokazuje'] || '').indexOf('Tylko') === 0 ? 'buttons' : 'full',
     open: (c['Gra z przerwami'] === 'Nie' || open === '' || open === undefined || String(open).toLowerCase() === 'wszystkie') ? 999 : Number(open) || 0,
     pinLen: Number(k.pin.n) || 0,
@@ -149,11 +159,11 @@ class X {
 }
 
 // ---------- pytania ----------
-async function questions(x: X, category: string, subs: string[] = []): Promise<O[]> {
+async function questions(x: X, category: string, subs: string[] = [], off = false): Promise<O[]> {
   const out: O[] = [];
   (await x.qrows()).forEach((it) => {
     const r = it.v as string[];
-    if (!r[1] || String(r[7]).toUpperCase() !== 'TAK') return;
+    if (!r[1] || (!off && String(r[7]).toUpperCase() !== 'TAK')) return;
     if (category && category !== 'Wszystkie' && String(r[0]) !== category) return;
     if (subs.length && subs.indexOf(nkey(r[15])) < 0) return;
     const kind = kindOf(r[11]);
@@ -170,7 +180,8 @@ async function questions(x: X, category: string, subs: string[] = []): Promise<O
   });
   return out;
 }
-async function questionById(x: X, id: number) { return (await questions(x, 'Wszystkie')).find((q) => q.id === Number(id)) || null; }
+// Pytanie z trwającej gry: także wyłączone w jej trakcie (np. „Wyłącz użyte” w panelu), żeby gra się nie zacięła.
+async function questionById(x: X, id: number) { return (await questions(x, 'Wszystkie', [], true)).find((q) => q.id === Number(id)) || null; }
 async function pick(x: X, seedStr: string | number) {
   const c = x.c, list = await questions(x, c.category, c.subs);
   if (c.random) {
@@ -373,7 +384,7 @@ function roundRows(raw: unknown[][], i: number, rnd: number) {
   return Object.keys(by).map((k) => by[k]);
 }
 async function stateOut(x: X, p: O) {
-  const c = x.c, st = x.k.stan, out: O = {
+  const c = x.c, st: O = inIntro(x.k.stan) ? { ...x.k.stan, phase: 'intro' } : x.k.stan, out: O = {
     mode: c.mode, phone: c.phone, time: c.time, change: c.change, title: c.title, sub: c.sub, now: Date.now(),
     game: st.game, phase: st.phase, i: st.i, n: st.ids.length, startedAt: st.startedAt, round: st.round || 1, peer: c.peer,
   };
@@ -420,6 +431,7 @@ async function stateOut(x: X, p: O) {
     const rows = liveRows(raw);
     out.joined = rk.length;
     out.answered = (st.round || 1) > 1 ? roundRows(raw, st.i, st.round).length : rows.filter((r) => Number(r[3]) === st.i).length;
+    if (st.phase === 'lobby') out.jingle = c.jingle ? 1 : 0;
     if (st.phase === 'lobby') { out.names = rk.map((r) => r.name); out.nteam = rk.map((r) => r.team || ''); }
     if (c.teams.length && st.phase !== 'lobby') out.trank = teamRank(rk, c);
     if ((st.phase === 'reveal' || st.phase === 'discuss') && q) {
@@ -600,12 +612,13 @@ async function host(x: X, d: O) {
       st = { game: 'g' + now, phase: 'lobby', i: -1, ids: [], startedAt: 0 };
     } else if (cmd === 'start') {
       if (!ids0.length) return { ok: 0, error: 'brak pytań' };
-      st.ids = ids0; st.i = 0; st.phase = 'question'; st.startedAt = now; st.round = 1;
+      st.ids = ids0; st.i = 0; st.phase = 'question'; st.startedAt = now + (c.jingle ? INTRO_MS : 0); st.round = 1;
       // migawka pytań do zakładki „Wyniki” (analiza pytań działa także po późniejszej zmianie treści)
       const pyt = picked.map((q) => ({ id: q.id, q: q.q, o: q.o, kind: q.kind, c: q.c, val: q.val, tol: q.tol, cat: q.cat }));
       await tx`insert into qquiz.gry (gra, quiz, pyt) values (${st.game}, ${c.title + (c.sub ? ' · ' + c.sub : '')}, ${tx.json(pyt)})
         on conflict (gra) do update set pyt = excluded.pyt, quiz = excluded.quiz, czas = now()`;
-    } else if (cmd === 'reveal') { if (st.phase === 'question' || st.phase === 'discuss') st.phase = 'reveal'; }
+    } else if (cmd === 'skip' || (inIntro(st) && (cmd === 'next' || cmd === 'reveal' || cmd === 'discuss'))) { if (inIntro(st)) st.startedAt = now; }
+    else if (cmd === 'reveal') { if (st.phase === 'question' || st.phase === 'discuss') st.phase = 'reveal'; }
     else if (cmd === 'discuss') { if (st.phase === 'question' && (st.round || 1) === 1) st.phase = 'discuss'; }
     else if (cmd === 'revote') { if (st.phase === 'discuss') { st.phase = 'question'; st.round = 2; st.startedAt = now; } }
     else if (cmd === 'break') { if (st.phase === 'reveal' || st.phase === 'ranking') st.phase = 'break'; }
@@ -792,17 +805,31 @@ function admSettings(k: K) {
 }
 const gameActive = (k: K) => ['question', 'reveal', 'ranking', 'break'].indexOf(k.stan.phase) >= 0;
 const pActive = (k: K) => k.pstan.phase === 'topic';
+// Pytania użyte w grach na żywo: pokazane na ekranie, czyli do ostatniego pytania z odpowiedzią (w bieżącej grze do bieżącego).
+// Rozpoznawane po id albo, po ponownym wczytaniu listy z pliku, po treści. Zwraca funkcję: wiersz → czas ostatniej gry albo 0.
+async function usedQuestions(x: X) {
+  const st = x.k.stan, cur = st.phase !== 'lobby' && !inIntro(st) ? st.i : -1, by: O = {};
+  (await x.sql`select p.v->>'id' id, p.v->>'q' q, max(g.czas) czas from qquiz.gry g
+      left join (select gra, max(i) i from qquiz.live group by gra) l on l.gra = g.gra
+      cross join lateral jsonb_array_elements(g.pyt) with ordinality p(v, nr)
+      where p.nr - 1 <= greatest(coalesce(l.i, -1), case when g.gra = ${st.game} then ${cur}::int else -1 end)
+      group by 1, 2`).forEach((r) => {
+    const t = new Date(r.czas).getTime();
+    for (const k of ['i' + r.id, 'q' + nkey(r.q)]) by[k] = Math.max(by[k] || 0, t);
+  });
+  return (r: O): number => Math.max(by['i' + r.id] || 0, by['q' + nkey(r.v[1])] || 0);
+}
 async function admLoad(x: X) {
-  const c = x.c, st = x.k.stan, rows = await x.qrows(), prows = await x.prows();
+  const c = x.c, st = x.k.stan, rows = await x.qrows(), prows = await x.prows(), used = await usedQuestions(x);
   const rowOf = (list: O[], id: number) => (list.find((r) => r.id === id) || {}).row;
   return {
-    ok: 1, settings: admSettings(x.k), categories: x.k.kategorie.slice(), questions: rows.map((r) => ({ row: r.row, id: r.id, v: r.v })),
+    ok: 1, settings: admSettings(x.k), categories: x.k.kategorie.slice(), questions: rows.map((r) => ({ row: r.row, id: r.id, v: r.v, u: used(r) })),
     media: Object.keys(x.k.folder).filter((n) => /\.[a-z0-9]{2,5}$/.test(n)).sort(),
     topics: prows.map((r) => ({ row: r.row, v: r.v })), pgame: { phase: x.k.pstan.phase, i: x.k.pstan.i, n: x.k.pstan.ids.length },
     puse: (await ptopics(x, c.pset)).map((t) => t.row),
     game: { phase: st.phase, i: st.i, n: st.ids.length, active: gameActive(x.k) },
     use: (await pick(x, 'g' + Date.now())).map((q) => rowOf(rows, q.id)), random: c.random, title: c.title, sub: c.sub, swieta: x.k.swieta,
-    weakPin: c.pinLen < 8, imp: 1, gexp: 0, wyn: 1,
+    weakPin: c.pinLen < 8, imp: 1, gexp: 0, wyn: 1, uzyte: 1,
   };
 }
 async function admSet(x: X, changes: O[]) {
@@ -1374,7 +1401,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     if (type === 'answer') {
       const i = Number(d.i), choice = num(d.choice), now = Date.now(), rnd = Number(d.round) || 1;
       if (st.game !== (d.game || st.game) || st.phase !== 'question' || i !== st.i || rnd !== (st.round || 1)) return json({ ok: 0, late: 1 });
-      if (now - st.startedAt > (c.time * 1000) + 2000) return json({ ok: 0, late: 1 });
+      if (now < st.startedAt || now - st.startedAt > (c.time * 1000) + 2000) return json({ ok: 0, late: 1 });
       const q = await questionById(x, st.ids[i]);
       if (!q || !isFinite(choice) || (q.kind !== 'num' && !(choice >= 0 && choice < q.o.length && choice === Math.floor(choice)))) return json({ ok: 0 });
       return json(await sql.begin(async (tx) => {

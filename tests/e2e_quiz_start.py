@@ -1,0 +1,95 @@
+# Q Quiz na serwerze Supabase: dżingiel przed pierwszym pytaniem (faza „intro”), rozmiar pytania na ekranie dla sali
+# i wyłączanie pytań użytych w grach. Użycie: bash tests/supabase/uruchom.sh qquiz (albo QQ_TESTY=e2e_quiz_start …).
+import json, os, re, sys, time, urllib.parse, urllib.request
+from playwright.sync_api import sync_playwright
+
+B = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8796"
+SHOTS = os.environ.get("SHOTS", "")
+JING = "Dżingiel przed pierwszym pytaniem"
+def api(p): return json.loads(urllib.request.urlopen(B + p).read())
+def post(o): return json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps(o).encode(), method="POST")).read())
+def host(cmd): return post({"type": "host", "cmd": cmd, "pin": "1213"})
+def adm(**o): return post({"type": "admin", "pin": "1213", **o})
+def setv(l, v): api("/__set?label=" + urllib.parse.quote(l) + "&value=" + urllib.parse.quote(v))
+def state(): return api("/exec?action=state&full=1&name=Ala")
+def block_cdn(ctx): ctx.route(re.compile(r"^https?://(?!localhost|127\.0\.0\.1)"), lambda r: r.abort())
+def shot(pg, n):
+    if SHOTS: pg.screenshot(path=f"{SHOTS}/{n}.png")
+
+results = []
+def check(name, cond):
+    results.append((name, bool(cond))); print(("OK  " if cond else "BŁĄD") + " " + name)
+
+api("/__reset"); setv("Tryb gry", "Na żywo"); setv("Liczba pytań w quizie", "3"); host("reset")
+check("ustawienie dżingla domyślnie wyłączone", [s for s in adm(op="load")["settings"] if s.get("label") == JING][0]["value"] == "Nie")
+check("nieznana wartość ustawienia odrzucona", not adm(op="set", changes=[{"label": JING, "value": "Może"}]).get("ok"))
+
+with sync_playwright() as p:
+    # polityka autoodtwarzania jak w zwykłym Chrome: dźwięk dopiero po geście na stronie
+    br = p.chromium.launch(args=["--autoplay-policy=document-user-activation-required"], ignore_default_args=["--mute-audio"])
+    ctx = br.new_context(viewport={"width": 1920, "height": 1080}); block_cdn(ctx); ctx.add_init_script("localStorage.setItem('pin','1213')")
+    ctx.on("dialog", lambda d: d.accept())
+    adminp = ctx.new_page(); adminp.set_viewport_size({"width": 1200, "height": 900})
+    adminp.goto(B + "/v2/#admin/prowadzenie"); adminp.wait_for_selector("#jgt")
+    check("lobby: dżingiel wyłączony", "wyłączony" in adminp.inner_text("#runbox"))
+    adminp.click("#jgt"); adminp.wait_for_function("document.querySelector('#runbox').innerText.includes('włączony')&&!document.querySelector('#runbox').innerText.includes('wyłączony')")
+    shot(adminp, "panel-lobby")
+    pc = br.new_context(viewport={"width": 390, "height": 800}, has_touch=True); block_cdn(pc)
+    ph = pc.new_page(); ph.goto(B + "/v2/"); ph.fill("#nm", "Ala"); ph.click("#go")
+    tv = ctx.new_page(); errs = []; tv.on("pageerror", lambda e: errs.append(str(e))); tv.goto(B + "/v2/#tv")
+    tv.wait_for_selector("#dzh"); check("ekran prosi o jedno kliknięcie, aby włączyć dźwięk", True)
+    tv.mouse.click(900, 600); tv.wait_for_timeout(1500)
+    check("po kliknięciu podpowiedź znika", tv.query_selector("#dzh") is None)
+    shot(tv, "tv-lobby")
+    tv.evaluate("window.__au=[];const P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){__au.push(this);return P.call(this)};0")
+    tv.keyboard.press("Space"); t0 = time.time()
+    tv.wait_for_selector("#dzin.on"); s = state()
+    check("faza intro bez treści pytania", s["phase"] == "intro" and "q" not in s)
+    r = post({"type": "answer", "name": "Ala", "game": s["game"], "i": 0, "round": 1, "choice": 1, "ms": 0})
+    check("odpowiedź w czasie dżingla odrzucona", r.get("late") == 1)
+    tv.wait_for_timeout(2500)
+    a = tv.evaluate("(()=>{const a=__au[__au.length-1];return a&&{t:a.currentTime,p:a.paused,m:a.muted,s:a.src}})()")
+    check("dźwięk gra (" + str(a) + ")", a and a["t"] > 1 and not a["p"] and not a["m"])
+    check("telefon: „Zaczynamy!”", "Zaczynamy!" in ph.inner_text("body"))
+    tv.wait_for_timeout(3200); shot(tv, "tv-dzingiel")
+    tv.wait_for_selector(".timer", timeout=8000); d = time.time() - t0
+    check("pierwsze pytanie samo po ok. 9,5 s (%.1f s)" % d, 9 < d < 11.5)
+    tv.wait_for_timeout(600)
+    check("ramka dżingla schowana, pełny czas na zegarze", not tv.query_selector("#dzin.on") and int(tv.inner_text("#tm")) >= state()["time"] - 2)
+    fs = tv.evaluate("parseFloat(getComputedStyle(document.querySelector('.qbig')).fontSize)")
+    check("pytanie większe niż dawne 44 px (%.0f px)" % fs, fs > 55); shot(tv, "tv-pytanie")
+    ph.wait_for_selector("button.tile"); ph.click('button.tile[data-i="0"]'); time.sleep(1)
+    # wyłączenie bieżącego pytania w trakcie gry nie psuje gry
+    L = adm(op="load"); used = [q for q in L["questions"] if q["u"]]
+    check("w trakcie gry użyte jest tylko pierwsze pytanie", len(used) == 1)
+    adm(op="qactive", value="NIE", items=[{"row": used[0]["row"], "orig": used[0]["v"][1]}])
+    check("wyłączone pytanie nadal widoczne w grze", (state().get("q") or {}).get("q") == used[0]["v"][1])
+    adm(op="qactive", value="TAK", items=[{"row": used[0]["row"], "orig": used[0]["v"][1]}])
+    host("reveal"); time.sleep(2); shot(tv, "tv-odpowiedz"); host("next"); time.sleep(.3)
+    ph.wait_for_function("document.body.textContent.includes('Pytanie 2 z')"); ph.wait_for_selector("[data-i],#num,input"); host("reveal"); host("final")
+    adminp.bring_to_front(); adminp.wait_for_selector("#usoff"); n = len([q for q in adm(op="load")["questions"] if q["u"]])
+    check("po grze panel sam proponuje „Wyłącz użyte” (" + adminp.inner_text("#usoff") + ")", str(n) in adminp.inner_text("#usoff") and n >= 1)
+    shot(adminp, "panel-final"); adminp.click("#usoff"); adminp.wait_for_selector("#usoff", state="detached")
+    qs = adm(op="load")["questions"]
+    check("użyte wyłączone, pozostałe bez zmian", all(q["v"][7] == "NIE" for q in qs if q["u"]) and len([q for q in qs if q["v"][7] == "TAK"]) == len([q for q in L["questions"] if q["v"][7] == "TAK"]) - n)
+    adminp.click('[data-t="q"]'); adminp.select_option("#fst", "used"); adminp.wait_for_selector("#uqon")
+    check("filtr „Użyte w grach”", len(adminp.query_selector_all(".qrow")) == n and len(adminp.query_selector_all(".qused")) == n); shot(adminp, "panel-pytania")
+    adminp.click("#uqon"); adminp.wait_for_selector("#uqoff")
+    check("ponowne włączenie", all(q["v"][7] == "TAK" for q in adm(op="load")["questions"] if q["u"]))
+    # sterowanie z telefonu, pominięcie dżingla, brak przeskoku do pytania 2
+    host("reset"); host("start"); check("skrót „Pomiń”", state()["phase"] == "intro"); host("next"); s = state()
+    check("„dalej” w czasie dżingla pokazuje pytanie 1", s["phase"] == "question" and s["i"] == 0)
+    host("skip"); check("spóźnione „Pomiń” niczego nie zmienia", state()["i"] == 0 and abs(state()["startedAt"] - s["startedAt"]) < 1)
+    setv(JING, "Nie"); host("reset"); host("start"); check("bez dżingla gra rusza od razu", state()["phase"] == "question")
+    # długie pytanie mieści się na ekranie
+    q = [x for x in adm(op="load")["questions"] if x["id"] == state()["q"]["id"]][0]; v = q["v"][:]; v[1] = "Bardzo długie pytanie, które zajmuje kilka wierszy na ekranie. " * 8
+    adm(op="qsave", row=q["row"], orig=q["v"][1], v=v); tv.reload(); tv.wait_for_selector(".qbig"); time.sleep(1)
+    for w, h in [(1920, 1080), (1280, 720)]:
+        tv.set_viewport_size({"width": w, "height": h}); time.sleep(.4)
+        check("długie pytanie mieści się w %d×%d" % (w, h), tv.evaluate("document.querySelector('.wrap').getBoundingClientRect().height<=innerHeight+3"))
+    shot(tv, "tv-dlugie"); check("bez błędów JS " + str(errs), not errs)
+    br.close()
+
+bad = [n for n, ok in results if not ok]
+print("\n%d/%d testów zaliczonych" % (len(results) - len(bad), len(results)))
+sys.exit(1 if bad else 0)

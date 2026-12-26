@@ -10,6 +10,8 @@ Pytania należą do **kategorii** (np. przedmiot „Analiza matematyczna 3”) i
 
 Pytania, tematy i ustawienia redaguje się w panelu (zakładki Pytania, Głosowania i opinie, Ustawienia). Zakładka Pytania ma wyszukiwanie, filtry, włączanie i wyłączanie, zmianę kolejności i edycję. „Wczytaj z pliku” przyjmuje XLSX albo CSV w układzie karty Pytania (kolumny A–P) i dopisuje pytania albo zastępuje całą listę. „Eksport” zapisuje listę (całą albo po filtrze) jako XLSX, CSV albo kopię do nowego arkusza Google. Arkusz quizu dostaje kopię pytań i tematów co około 5 minut. Pytania z karty arkusza można wysłać do bazy z menu „Quiz” → „QUOZ: …”.
 
+**Pytania użyte w grach.** Pytanie pokazane w grze na żywo dostaje na liście datę ostatniej gry. Gra Wyzwania i Grand Prix nie oznacza pytań. Po grze i w lobby zakładka Prowadzenie podaje, ile pytań z bieżącej kategorii już użyto, a przycisk **Wyłącz użyte** wyłącza je wszystkie naraz. Ten sam przycisk jest w zakładce Pytania i działa tam na pytania wybrane filtrem kategorii, podkategorii i wyszukiwaniem. Filtr „Użyte w grach” pokazuje same użyte pytania, a **Włącz użyte** przywraca je do gry. Próbna gra też oznacza pytania.
+
 „Przejrzyj quiz” pokazuje pytania w kolejności i wyglądzie z gry, bez uruchamiania jej. Tak najłatwiej sprawdzić wzory przed zajęciami.
 
 ## Punktacja
@@ -27,6 +29,8 @@ gdzie $t$ to czas odpowiedzi, a $T$ to „Czas na pytanie”. Dla pytań A–D i
 Prowadzący otwiera **Ekran dla sali** (`v2/#tv`) na rzutniku. Uczestnicy skanują kod QR, podają pseudonim (niepowtarzalny w grze) i, jeśli prowadzący włączył „Dane uczestnika”, np. numer indeksu. Dane uczestnika nie pojawiają się na ekranie. Kod QR jest w rogu ekranu przez całą grę, więc spóźnieni mogą dołączyć w każdej chwili.
 
 Grę prowadzi się z zakładki **▶ Prowadzenie**, także na telefonie. Jeden duży przycisk wykonuje następny krok: start, odsłonięcie, następne pytanie, wynik końcowy. Obok są ranking, przerwa i dyskusja. Prowadzący widzi tam poprawną odpowiedź, liczbę odpowiedzi i treść następnego pytania. Na komputerze z zalogowanym panelem ekran dla sali ma własny pasek, który chowa się po 3 sekundach. Skróty: spacja albo strzałka w prawo (także pilot do prezentacji) to następny krok, R to ranking, P przerwa. „Zakończ grę i zacznij od nowa” przenosi grę do wyników; odpowiedzi nie są kasowane.
+
+**Dżingiel przed pierwszym pytaniem** włącza się w lobby (zakładka Prowadzenie) albo w Ustawieniach. Po „Start gry” ekran dla sali odtwarza ośmiosekundową animację z muzyką, a pierwsze pytanie pojawia się samo po 9,5 sekundy; czas na odpowiedź liczy się dopiero od tej chwili. „Pomiń dżingiel” od razu przechodzi do pytania. Przeglądarka odtworzy dźwięk dopiero po jednym kliknięciu na ekranie dla sali, o czym przypomina napis w lobby. Podpis pod napisem „Zaczynamy” to nazwa i podtytuł quizu.
 
 Ustawienia przebiegu: czas na pytanie, zmiana odpowiedzi w czasie pytania, losowa kolejność pytań (ta sama dla wszystkich w danej grze), co pokazuje telefon (same przyciski A–D albo pytanie z odpowiedziami), gra z przerwami z tekstem planszy przerwy. **Drużyny** (nazwy po przecinku, do 12) każą wybrać drużynę przy dołączaniu, a ranking drużyn liczy średnią albo sumę punktów członków.
 

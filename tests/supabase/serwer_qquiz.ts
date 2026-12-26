@@ -48,7 +48,7 @@ async function reset() {
 }
 console.log(JSON.stringify(await reset()));
 
-const CT: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png',
+const CT: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.mp3': 'audio/mpeg',
   '.css': 'text/css', '.woff2': 'font/woff2', '.md': 'text/markdown; charset=utf-8', '.webmanifest': 'application/manifest+json' };
 Deno.serve({ port: PORT, onListen: () => console.log(`Q Quiz na Postgresie: http://localhost:${PORT}/v2/`) }, async (req) => {
   const u = new URL(req.url);

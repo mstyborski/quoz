@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>QUOZ – dżingiel</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poiret+One&display=swap">
+<style>
+  :root {
+    --zloto: linear-gradient(180deg, #fff4c7 0%, #f0cf6a 20%, #b8862b 44%, #6b4510 52%, #c8962f 60%, #f7e08f 80%, #9a6a1c 100%);
+  }
+  html, body { margin: 0; height: 100%; background: #050505; overflow: hidden; }
+  body { font-family: "Poiret One", "Josefin Sans", "Futura", "Century Gothic", "Avenir Next", "Trebuchet MS", sans-serif; color: #e9c86a; cursor: default; }
+  #tlo { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #scena { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+  #logo { width: min(62vw, 105vh); height: auto; overflow: visible; will-change: transform, opacity, filter; }
+  #ozdobnik { width: min(46vw, 78vh); height: auto; margin-top: 3.2vh; overflow: visible; }
+  .napis { text-transform: uppercase; text-align: center; background: var(--zloto); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; }
+  #tytul { font-size: min(6.4vw, 10.5vh); letter-spacing: 0.22em; margin-top: 2.6vh; font-weight: 400; line-height: 1.1; filter: drop-shadow(0 0 0.35vh rgba(255, 214, 120, .35)); }
+  #podtytul { font-size: min(2.2vw, 3.7vh); letter-spacing: 0.42em; margin-top: 1.8vh; opacity: .9; }
+  #lokal { position: fixed; left: 50%; bottom: 5.5vh; transform: translateX(-50%); max-height: 9vh; max-width: 22vw; opacity: 0; display: none; }
+  #pomoc { position: fixed; left: 0; right: 0; bottom: 2vh; text-align: center; font: 14px/1.5 system-ui, sans-serif; color: #8d7440; letter-spacing: .04em; transition: opacity .6s; }
+  #pomoc b { color: #e9c86a; font-weight: 600; }
+  body.czysto #pomoc { display: none; }
+  body.ukryj-kursor { cursor: none; }
+</style>
+</head>
+<body>
+<canvas id="tlo"></canvas>
+<div id="scena">
+  <svg id="logo" viewBox="-20 -20 1040 300" aria-label="QUOZ">
+    <defs>
+      <linearGradient id="g-zloto" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="250">
+        <stop offset="0" stop-color="#fff6d0"/>
+        <stop offset=".18" stop-color="#f2d26e"/>
+        <stop offset=".42" stop-color="#b8862b"/>
+        <stop offset=".5" stop-color="#6a440f"/>
+        <stop offset=".58" stop-color="#c8962f"/>
+        <stop offset=".8" stop-color="#f8e294"/>
+        <stop offset="1" stop-color="#94651a"/>
+      </linearGradient>
+      <linearGradient id="g-blysk" gradientUnits="userSpaceOnUse" x1="-400" y1="0" x2="-100" y2="120">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".45" stop-color="#fffbe8" stop-opacity=".0"/>
+        <stop offset=".5" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset=".55" stop-color="#fffbe8" stop-opacity=".0"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="poswiata" x="-20%" y="-40%" width="140%" height="180%">
+        <feGaussianBlur stdDeviation="9" result="b"/>
+        <feColorMatrix in="b" type="matrix" values="1 0 0 0 0.25  0 .8 0 0 0.15  0 0 .3 0 0  0 0 0 .55 0"/>
+      </filter>
+      <g id="litery" fill="none" stroke-linecap="butt" stroke-linejoin="miter">
+        <circle cx="120" cy="130" r="100"/>
+        <path d="M176 186 L240 250"/>
+        <path d="M300 30 V140 A90 90 0 0 0 480 140 V30"/>
+        <circle cx="640" cy="130" r="100"/>
+        <path d="M790 30 H970 L790 230 H970"/>
+      </g>
+    </defs>
+    <use href="#litery" stroke="#d8a840" stroke-width="34" filter="url(#poswiata)" id="logo-poswiata"/>
+    <use href="#litery" stroke="url(#g-zloto)" stroke-width="34"/>
+    <use href="#litery" stroke="#0a0805" stroke-width="5"/>
+    <use href="#litery" stroke="url(#g-blysk)" stroke-width="34" style="mix-blend-mode:screen"/>
+  </svg>
+  <svg id="ozdobnik" viewBox="0 0 600 40" aria-hidden="true">
+    <g stroke="url(#g-zloto)" fill="none" stroke-width="2.2">
+      <path id="oz-l" d="M282 20 H20 M262 13 H70 M262 27 H70" pathLength="1"/>
+      <path id="oz-p" d="M318 20 H580 M338 13 H530 M338 27 H530" pathLength="1"/>
+      <path d="M300 4 L316 20 L300 36 L284 20 Z" fill="url(#g-zloto)" id="oz-romb"/>
+    </g>
+  </svg>
+  <div id="tytul" class="napis"></div>
+  <div id="podtytul" class="napis"></div>
+</div>
+<img id="lokal" alt="">
+<input id="plik" type="file" accept="image/*" hidden>
+<div id="pomoc"><b>S</b> start · <b>K</b> koniec · <b>Spacja</b> powtórz · <b>F</b> pełny ekran · <b>L</b> logo lokalu · <b>H</b> ukryj podpowiedź</div>
+
+<script>
+(() => {
+  "use strict";
+  // Dżingiel QUOZ. Samodzielnie: strona z klawiszami S, K, Spacja, F, L, H. W Quizie: ramka na ekranie dla sali (v2/index.html, tvPage),
+  // która woła QuozDzingiel.play("start", { podtytul, audio }) z własnym, odblokowanym wcześniej elementem audio.
+  const AUDIO = { start: "start.mp3", koniec: "koniec.mp3" };
+  const CUES = {
+ "start": {
+  "hit": 0.9,
+  "stabs": [
+   0.9,
+   1.38,
+   2.1,
+   2.58,
+   3.3,
+   3.9
+  ],
+  "final": 4.5,
+  "sparkle": 4.575,
+  "button": 6.15,
+  "end": 7.95
+ },
+ "koniec": {
+  "hit": 1.111,
+  "stabs": [
+   0.556,
+   1.111,
+   2.778,
+   3.333,
+   4.444
+  ],
+  "final": 5.0,
+  "button": 7.333,
+  "end": 9.033
+ }
+};
+  // ============================================
+
+  const P = new URLSearchParams(location.search);
+  const TEKSTY = {
+    start:  { tytul: "Zaczynamy",          podtytul: "Quiz na żywo" },
+    koniec: { tytul: "Koniec quizu", podtytul: "Dziękujemy za wspólną zabawę" },
+  };
+  const SPOKOJ = matchMedia("(prefers-reduced-motion: reduce)").matches || P.get("spokojnie") === "1";
+  const BEZ_DZWIEKU = P.get("cisza") === "1";
+  if (P.get("czysto") === "1") document.body.classList.add("czysto");
+
+  const $ = id => document.getElementById(id);
+  const cv = $("tlo"), ctx = cv.getContext("2d");
+  const logo = $("logo"), blysk = $("g-blysk"), tytul = $("tytul"), podtytul = $("podtytul");
+  const ozL = $("oz-l"), ozP = $("oz-p"), romb = $("oz-romb"), ozdobnik = $("ozdobnik"), lokal = $("lokal");
+
+  // ---------- narzędzia ----------
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lin = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const easeBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const decay = (t, t0, tau) => t < t0 ? 0 : Math.exp(-(t - t0) / tau);
+  function prng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  // ---------- płótno ----------
+  let W = 0, H = 0, DPR = 1;
+  function resize() {
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  addEventListener("resize", () => { resize(); draw(); });
+  resize();
+
+  // sprite iskry (gwiazdka 4-ramienna z poświatą)
+  const spark = document.createElement("canvas"); spark.width = spark.height = 64;
+  (() => {
+    const c = spark.getContext("2d");
+    const g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, "rgba(255,250,225,1)"); g.addColorStop(.18, "rgba(255,222,140,.75)"); g.addColorStop(1, "rgba(255,200,90,0)");
+    c.fillStyle = g; c.fillRect(0, 0, 64, 64);
+    c.fillStyle = "rgba(255,252,235,.95)";
+    c.beginPath(); c.moveTo(32, 0); c.lineTo(35, 29); c.lineTo(64, 32); c.lineTo(35, 35); c.lineTo(32, 64); c.lineTo(29, 35); c.lineTo(0, 32); c.lineTo(29, 29); c.closePath(); c.fill();
+  })();
+
+  const ZLOTA = ["#fff3c4", "#f4d47a", "#e0b44c", "#c8962f", "#a87522", "#fbe7a6", "#d9d9d9"];
+  const rnd = prng(1920);
+  const N = SPOKOJ ? 0 : 1;
+  const gwiazdy = Array.from({ length: 80 * N }, () => ({ x: rnd(), y: rnd(), s: 8 + rnd() * 22, f: .6 + rnd() * 1.6, p: rnd() * 6.28 }));
+  const zbieranie = Array.from({ length: 90 * N }, () => ({ a: rnd() * 6.28, r: .55 + rnd() * .7, s: 6 + rnd() * 16, d: rnd() * .25 }));
+  const konfetti = n => Array.from({ length: n * N }, () => {
+    const a = -Math.PI / 2 + (rnd() - .5) * 2.6, v = .35 + rnd() * .95;
+    return { vx: Math.cos(a) * v, vy: Math.sin(a) * v - .25, w: 5 + rnd() * 9, h: 9 + rnd() * 14, rot: rnd() * 6.28, om: 4 + rnd() * 10, c: ZLOTA[(rnd() * ZLOTA.length) | 0], sp: rnd() < .25 };
+  });
+  const konfettiStart = konfetti(170), konfettiKoniec = konfetti(110);
+  const opadanie = Array.from({ length: 70 * N }, () => ({ x: rnd(), d: rnd() * .5, v: .55 + rnd() * .7, s: 6 + rnd() * 16, w: rnd() * 6.28 }));
+
+  // ---------- stan ----------
+  let tryb = P.get("tryb") === "koniec" ? "koniec" : "start";
+  let t0 = null;          // performance.now() początku odtwarzania
+  let tStat = -1;         // czas wymuszony (podgląd / nagrywanie)
+  let aktywny = false;
+  const audio = new Audio();
+  audio.preload = "auto";
+
+  function ustawTeksty(opcje = {}) {
+    const d = TEKSTY[tryb];
+    tytul.textContent = opcje.tytul ?? P.get(tryb === "start" ? "tytul" : "tytul_koniec") ?? P.get("tytul") ?? d.tytul;
+    podtytul.textContent = opcje.podtytul ?? P.get(tryb === "start" ? "podtytul" : "podtytul_koniec") ?? P.get("podtytul") ?? d.podtytul;
+  }
+
+  // ---------- rysowanie ----------
+  function ramka(p, alfa, puls) {
+    // podwójna ramka art déco ze schodkowymi narożnikami, rysowana od środka krawędzi
+    const m = Math.min(W, H) * .045, s = Math.min(W, H) * .035;
+    ctx.save();
+    ctx.globalAlpha = alfa;
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, "#f6dc8a"); g.addColorStop(.35, "#a8772a"); g.addColorStop(.5, "#fff0b8"); g.addColorStop(.65, "#a8772a"); g.addColorStop(1, "#f6dc8a");
+    ctx.strokeStyle = g;
+    ctx.shadowColor = "rgba(255,210,110,.6)"; ctx.shadowBlur = 6 + 18 * puls;
+    for (const [inset, lw] of [[m, 2.2], [m + s * .45, 1]]) {
+      const x0 = inset, y0 = inset, x1 = W - inset, y1 = H - inset, k = s;
+      ctx.lineWidth = lw;
+      const pts = [[(x0 + x1) / 2, y0], [x1 - k, y0], [x1 - k, y0 + k * .35], [x1 - k * .35, y0 + k * .35], [x1 - k * .35, y0 + k], [x1, y0 + k],
+        [x1, y1 - k], [x1 - k * .35, y1 - k], [x1 - k * .35, y1 - k * .35], [x1 - k, y1 - k * .35], [x1 - k, y1],
+        [x0 + k, y1], [x0 + k, y1 - k * .35], [x0 + k * .35, y1 - k * .35], [x0 + k * .35, y1 - k], [x0, y1 - k],
+        [x0, y0 + k], [x0 + k * .35, y0 + k], [x0 + k * .35, y0 + k * .35], [x0 + k, y0 + k * .35], [x0 + k, y0], [(x0 + x1) / 2, y0]];
+      let len = 0; for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      // dwa pióra rozchodzą się od góry w obie strony
+      for (const dir of [1, -1]) {
+        ctx.beginPath();
+        const seq = dir === 1 ? pts : [...pts].reverse();
+        ctx.moveTo(seq[0][0], seq[0][1]);
+        let left = len / 2 * p;
+        for (let i = 1; i < seq.length && left > 0; i++) {
+          const [ax, ay] = seq[i - 1], [bx, by] = seq[i], d = Math.hypot(bx - ax, by - ay);
+          const f = Math.min(1, left / d); ctx.lineTo(ax + (bx - ax) * f, ay + (by - ay) * f); left -= d;
+        }
+        ctx.stroke();
+      }
+    }
+    // wachlarze w narożnikach
+    if (p >= 1) {
+      ctx.lineWidth = 1.2; ctx.shadowBlur = 4;
+      const r0 = s * 1.1;
+      for (const [cx, cy, a0] of [[m, m, 0], [W - m, m, Math.PI / 2], [W - m, H - m, Math.PI], [m, H - m, -Math.PI / 2]]) {
+        for (let i = 1; i <= 3; i++) { ctx.beginPath(); ctx.arc(cx, cy, r0 + i * s * .32, a0 + .25, a0 + Math.PI / 2 - .25); ctx.stroke(); }
+      }
+    }
+    ctx.restore();
+  }
+
+  function promienie(cx, cy, skala, alfa, obrot) {
+    if (alfa <= 0.001) return;
+    const R = Math.hypot(W, H) * .75 * skala, n = 36;
+    ctx.save();
+    ctx.translate(cx, cy); ctx.rotate(obrot);
+    const g = ctx.createRadialGradient(0, 0, R * .05, 0, 0, R);
+    g.addColorStop(0, `rgba(255,226,150,${.42 * alfa})`); g.addColorStop(.35, `rgba(214,168,72,${.2 * alfa})`); g.addColorStop(1, "rgba(160,110,30,0)");
+    ctx.fillStyle = g;
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2, w = (i % 2 ? .022 : .05);
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(a - w) * R, Math.sin(a - w) * R); ctx.lineTo(Math.cos(a + w) * R, Math.sin(a + w) * R);
+      ctx.closePath(); ctx.fill();
+    }
+    // koncentryczne łuki
+    ctx.strokeStyle = `rgba(230,190,100,${.28 * alfa})`; ctx.lineWidth = 1;
+    for (let i = 1; i <= 4; i++) { ctx.beginPath(); ctx.arc(0, 0, Math.min(W, H) * (.36 + i * .07) * skala, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.restore();
+  }
+
+  function iskra(x, y, s, a) {
+    if (a <= 0.01) return;
+    ctx.globalAlpha = Math.min(1, a);
+    ctx.drawImage(spark, x - s / 2, y - s / 2, s, s);
+  }
+
+  function konfettiRysuj(lista, t, tb, cx, cy) {
+    const tau = t - tb; if (tau <= 0 || tau > 7) return;
+    const S = Math.min(W, H) * 1.25, k = 1.25, g = .55;
+    for (const c of lista) {
+      const e = (1 - Math.exp(-k * tau)) / k;
+      const x = cx + c.vx * S * e + Math.sin(tau * 2 + c.rot) * 12;
+      const y = cy + c.vy * S * e + g * S * (tau - e) / k * .9;
+      if (y > H + 40) continue;
+      const fl = Math.cos(c.rot + c.om * tau), a = clamp(1.4 - tau / 5);
+      if (c.sp) { iskra(x, y, c.w * 3.2, a * (.4 + .6 * Math.abs(fl))); continue; }
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(c.rot + tau * c.om * .3);
+      ctx.fillStyle = Math.abs(fl) > .85 ? "#fffbe6" : c.c;
+      ctx.fillRect(-c.w / 2, -c.h / 2 * Math.abs(fl), c.w, c.h * Math.abs(fl) + .5);
+      ctx.restore();
+    }
+  }
+
+  function gwiazdyRysuj(t, widocznosc) {
+    if (widocznosc <= 0) return;
+    for (const s of gwiazdy) {
+      const tw = Math.pow(.5 + .5 * Math.sin(t * s.f * 2.2 + s.p), 6);
+      iskra(s.x * W, s.y * H, s.s * (.6 + tw), widocznosc * tw * .9);
+    }
+  }
+
+  function pulsy(t, lista, tau = .16) { let p = 0; for (const s of lista) p += decay(t, s, tau); return Math.min(p, 1.3); }
+
+  function draw() {
+    const t = tStat >= 0 ? tStat : (t0 === null ? (aktywny ? 0 : -1) : (performance.now() - t0) / 1000);
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#050505"; ctx.fillRect(0, 0, W, H);
+    const r = logo.getBoundingClientRect();
+    const cx = W / 2, cy = r.top + r.height * .46 || H * .4;
+    if (t < 0) { // ekran oczekiwania
+      ramka(1, .35, 0); ustawDOM({ logoA: .25, skala: 1, jasnosc: 1, tytA: 0, podA: 0, oz: 0, sh: -1 }); return;
+    }
+    const C = CUES[tryb];
+    const puls = pulsy(t, C.stabs);
+    const idle = t > C.end;
+
+    if (tryb === "start") {
+      const hit = C.hit, fin = C.final, btn = C.button ?? 1e9;
+      const ramP = easeInOut(lin(t, 0, hit));
+      const rayA = easeOut(lin(t, hit, hit + .35)) * (.75 + .25 * puls);
+      const rayS = SPOKOJ ? 1 : .2 + .8 * easeBack(lin(t, hit, hit + .6)) + .04 * puls;
+      promienie(cx, cy, rayS, rayA, SPOKOJ ? 0 : t * .05);
+      ramka(ramP, .9, puls + decay(t, fin, .5));
+      // zbieranie iskier do środka
+      if (t < hit + .1) for (const z of zbieranie) {
+        const q = easeInOut(lin(t, z.d, hit)), rr = z.r * Math.max(W, H) * (1 - q);
+        iskra(cx + Math.cos(z.a + q * 1.4) * rr, cy + Math.sin(z.a + q * 1.4) * rr * .7, z.s, lin(t, z.d, z.d + .2) * (1 - lin(t, hit, hit + .1)));
+      }
+      gwiazdyRysuj(t, lin(t, hit, hit + 1) * .8);
+      konfettiRysuj(konfettiStart, t, fin, cx, cy);
+      // błysk
+      const fl = .65 * decay(t, hit, .14) + .55 * decay(t, fin, .22) + .35 * decay(t, btn, .18);
+      if (fl > .01) { ctx.globalAlpha = 1; const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * .7); g.addColorStop(0, `rgba(255,246,214,${fl})`); g.addColorStop(1, "rgba(255,220,140,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+      const wej = easeOut(lin(t, hit, hit + .45));
+      ustawDOM({
+        logoA: wej, skala: (SPOKOJ ? 1 : 1.35 - .35 * wej) * (1 + .025 * puls + .04 * decay(t, btn, .15)), jasnosc: 1 + 1.2 * decay(t, hit, .25) + .8 * decay(t, fin, .3) + .6 * decay(t, btn, .25) + .25 * puls,
+        tytA: lin(t, fin, fin + .5), tytLS: .7 - .48 * easeOut(lin(t, fin, fin + 1.1)), podA: lin(t, fin + .7, fin + 1.4), oz: easeOut(lin(t, fin + .1, fin + .9)),
+        sh: blyskFaza(t, fin + .15, 1.1),
+      });
+    } else {
+      const hit = C.hit, fin = C.final, btn = C.button;
+      const rayA = (.55 + .3 * puls) * (1 - .55 * easeInOut(lin(t, fin, btn))) + .5 * decay(t, btn, .35);
+      const rayS = SPOKOJ ? 1 : 1 - .18 * easeInOut(lin(t, fin, btn)) + .03 * puls + .1 * decay(t, btn, .3);
+      promienie(cx, cy, rayS, rayA * lin(t, 0, .3) + 0, SPOKOJ ? 0 : -t * .04);
+      ramka(1, .9, puls + decay(t, btn, .5));
+      for (const o of opadanie) {
+        const tau = t - o.d; if (tau < 0) continue;
+        const y = -0.05 * H + tau * o.v * H * .9, x = o.x * W + Math.sin(tau * 2 + o.w) * 20;
+        iskra(x, y, o.s, clamp(1 - tau / 2.4));
+      }
+      gwiazdyRysuj(t, .8 * (1 - .4 * lin(t, btn, btn + 1.5)));
+      konfettiRysuj(konfettiKoniec, t, btn, cx, cy);
+      const fl = .3 * decay(t, hit, .14) + .6 * decay(t, btn, .2);
+      if (fl > .01) { ctx.globalAlpha = 1; const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * .7); g.addColorStop(0, `rgba(255,246,214,${fl})`); g.addColorStop(1, "rgba(255,220,140,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+      ustawDOM({
+        logoA: lin(t, 0, .25), skala: (1 + .02 * puls) * (1 - .06 * easeInOut(lin(t, fin, btn))) * (1 + .04 * decay(t, btn, .15)),
+        jasnosc: 1 + .25 * puls + 1.0 * decay(t, btn, .3),
+        tytA: lin(t, fin, fin + .6), tytLS: .6 - .38 * easeOut(lin(t, fin, fin + 1.6)), podA: lin(t, fin + .9, fin + 1.6), oz: easeOut(lin(t, fin, fin + .8)),
+        sh: blyskFaza(t, fin + .05, 1.6),
+      });
+    }
+    // spokojny połysk co kilka sekund po zakończeniu
+    if (idle && !SPOKOJ) { const ph = ((t - C.end) % 6) / 1.4; if (ph < 1) setBlysk(ph); }
+    ctx.globalAlpha = 1;
+  }
+
+  function blyskFaza(t, a, d) { const x = (t - a) / d; return x >= 0 && x <= 1 ? x : -1; }
+  function setBlysk(x) { // x 0..1 -> pasmo przesuwa się przez litery
+    const p = -450 + x * 1700;
+    blysk.setAttribute("x1", p); blysk.setAttribute("x2", p + 300); blysk.setAttribute("y2", 120);
+  }
+  function ustawDOM(s) {
+    logo.style.opacity = s.logoA;
+    logo.style.transform = `scale(${s.skala})`;
+    logo.style.filter = `brightness(${s.jasnosc.toFixed(3)}) drop-shadow(0 0 ${(1 + (s.jasnosc - 1) * 2).toFixed(2)}vh rgba(255,205,110,.45))`;
+    tytul.style.opacity = s.tytA; podtytul.style.opacity = s.podA;
+    if (s.tytLS !== undefined) tytul.style.letterSpacing = s.tytLS.toFixed(3) + "em";
+    // długie napisy: dopasowanie do 84% szerokości ekranu
+    for (const el of [tytul, podtytul]) { const w = el.offsetWidth; el.style.transform = w > W * .84 ? `scale(${(W * .84 / w).toFixed(4)})` : ""; }
+    ozdobnik.style.opacity = s.oz > 0 ? 1 : 0;
+    ozL.style.strokeDasharray = `${s.oz} 1`; ozP.style.strokeDasharray = `${s.oz} 1`;
+    romb.style.opacity = s.oz; romb.style.transformOrigin = "300px 20px"; romb.style.transform = `rotate(${(1 - s.oz) * 180}deg)`;
+    if (s.sh >= 0) setBlysk(s.sh); else setBlysk(-1);
+    if (lokal.src) lokal.style.opacity = Math.max(s.podA, s.logoA > .99 && tryb === "koniec" ? 1 : 0);
+  }
+
+  // ---------- pętla i sterowanie ----------
+  let raf = 0;
+  function loop() { draw(); raf = requestAnimationFrame(loop); }
+
+  function play(m, opcje) {
+    if (m === "start" || m === "koniec") tryb = m;
+    ustawTeksty(opcje || {});
+    aktywny = true; tStat = -1; t0 = null;
+    $("pomoc").style.opacity = 0;
+    document.body.classList.add("ukryj-kursor");
+    const ruszaj = () => { if (t0 === null) t0 = performance.now(); };
+    if (BEZ_DZWIEKU) { ruszaj(); return Promise.resolve(); }
+    const au = opcje && opcje.audio || audio;
+    if (au === audio) { audio.pause(); audio.src = AUDIO[tryb]; }
+    au.currentTime = 0;
+    au.onplaying = () => { t0 = performance.now() - au.currentTime * 1000; };
+    return au.play().catch(err => { console.warn("Odtwarzanie dźwięku zablokowane – animacja bez dźwięku.", err); ruszaj(); });
+  }
+
+  function pelnyEkran() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+
+  addEventListener("keydown", e => {
+    const k = e.key.toLowerCase();
+    if (k === "s") play("start");
+    else if (k === "k" || k === "e") play("koniec");
+    else if (k === " " || k === "enter") { e.preventDefault(); play(tryb); }
+    else if (k === "f") pelnyEkran();
+    else if (k === "h") document.body.classList.toggle("czysto");
+    else if (k === "l") $("plik").click();
+  });
+  addEventListener("click", () => play(tryb));
+  $("plik").addEventListener("change", e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { lokal.src = rd.result; lokal.style.display = "block"; try { localStorage.setItem("quoz-dzingiel-logo", rd.result); } catch (_) {} };
+    rd.readAsDataURL(f);
+  });
+  try { const z = localStorage.getItem("quoz-dzingiel-logo"); if (z) { lokal.src = z; lokal.style.display = "block"; } } catch (_) {}
+
+  // osadzanie w QUOZ: iframe + postMessage({ typ: "quoz-dzingiel", tryb: "start" | "koniec", tytul?, podtytul? })
+  addEventListener("message", e => {
+    const d = e.data; if (!d || d.typ !== "quoz-dzingiel") return;
+    play(d.tryb, { tytul: d.tytul, podtytul: d.podtytul }).then(() => {});
+  });
+  audio.addEventListener("ended", () => { try { parent !== window && parent.postMessage({ typ: "quoz-dzingiel-koniec", tryb }, "*"); } catch (_) {} });
+
+  window.QuozDzingiel = {
+    play, cues: CUES,
+    renderAt(m, t, opcje) { tryb = m; ustawTeksty(opcje || {}); tStat = t; aktywny = true; $("pomoc").style.display = "none"; cancelAnimationFrame(raf); draw(); },
+  };
+
+  ustawTeksty();
+  loop();
+  if (P.get("auto") === "1") play(tryb);
+})();
+</script>
+</body>
+</html>
