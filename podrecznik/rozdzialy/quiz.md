@@ -34,7 +34,7 @@ Grę prowadzi się z zakładki **▶ Prowadzenie**, także na telefonie. Jeden d
 
 Ustawienia przebiegu: czas na pytanie, zmiana odpowiedzi w czasie pytania, losowa kolejność pytań (ta sama dla wszystkich w danej grze), co pokazuje telefon (same przyciski A–D albo pytanie z odpowiedziami), gra z przerwami z tekstem planszy przerwy. **Drużyny** (nazwy po przecinku, do 12) każą wybrać drużynę przy dołączaniu, a ranking drużyn liczy średnią albo sumę punktów członków.
 
-**Wyniki na ekranie dla sali.** W ustawieniach, w sekcji „Wyniki na ekranie sali”, wybiera się osobno widok rankingu w trakcie gry, wyników na przerwie i wyniku końcowego. Domyślnie jest to lista. Zmiana działa od razu, także w trakcie gry. Widoki pokazują do 20 najlepszych graczy i biorą kolory ze skórki ustawionej w przeglądarce ekranu dla sali.
+**Wyniki na ekranie dla sali.** W ustawieniach, w sekcji „Wyniki na ekranie sali”, wybiera się osobno widok rankingu w trakcie gry, wyników na przerwie i wyniku końcowego. Domyślnie są to Wieżowce, Reflektory i Podium, a w każdym z tych miejsc można wybrać inny widok albo zwykłą listę. Zmiana działa od razu, także w trakcie gry. Widoki pokazują do 20 najlepszych graczy i biorą kolory ze skórki ustawionej w przeglądarce ekranu dla sali.
 
 - **Wieżowce**: każdy gracz ma swój wieżowiec, stale w tym samym miejscu, w kolejności alfabetycznej. Wysokość odpowiada punktom, a okna świecą po dobrej odpowiedzi na ostatnie pytanie.
 - **Piramida szampana**: im wyższe miejsce, tym wyższe piętro. Strzałka pokazuje, o ile miejsc gracz przesunął się po ostatnim pytaniu.

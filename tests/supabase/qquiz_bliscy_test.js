@@ -33,6 +33,7 @@ const Q = (kat, t, c = 'A') => [kat, t, 'a1', 'b1', 'c1', 'd1', c, 'TAK', 'Tekst
   // ustawienia i treść
   const la = await adm({ op: 'load' }, A.pin, A.kod), et = la.settings.map((s) => s.label || s.section).join('|');
   ok('Ania: panel z własnymi ustawieniami', la.ok && la.wlasc === 0 && la.questions.length === kat.ile && la.settings.find((s) => s.label === 'Nazwa quizu').value === 'Quiz' && la.settings.find((s) => s.label === 'Podtytuł (np. nazwa wydarzenia)').value === '', la);
+  ok('Ania: domyślne widoki wyników', ['Ranking w trakcie gry', 'Wyniki na przerwie', 'Wynik końcowy'].map((n) => (la.settings.find((s) => s.label === n) || {}).value).join() === 'Wieżowce,Reflektory,Podium', la.settings);
   ok('Ania: bez Grand Prix, folderu i adresów właściciela', !/GRAND PRIX|Folder|ADRESY|Adres quizu/.test(et), et);
   ok('Ania: kategorie tylko ze skopiowanych pytań', JSON.stringify(la.categories) === JSON.stringify([kat.n]), la.categories);
   await adm({ op: 'set', changes: [{ label: 'Nazwa quizu', value: 'Quiz Ani' }, { label: 'Kategoria do gry', value: kat.n }, { label: 'Liczba pytań w quizie', value: '3' }] }, A.pin, A.kod);

@@ -73,6 +73,7 @@ python3 tests/e2e_quiz_foto.py http://localhost:8796 [katalog_na_zrzuty]   # zdj
 python3 tests/e2e_quiz_wyniki.py http://localhost:8796 [katalog_na_zrzuty]   # widoki wyników na ekranie sali; tylko serwer Supabase (uruchom.sh qquiz)
 python3 tests/e2e_quiz_bliscy.py http://localhost:8796 [katalog_na_zrzuty]   # quizy bliskich: zaproszenie, dwie gry naraz, menu; tylko serwer Supabase
 node tests/supabase/qquiz_bliscy_test.js http://localhost:8796   # quizy bliskich: rozdzielenie danych i uprawnień (API)
+bash tests/supabase/qquiz_widoki_migracja.sh   # migracja domyślnych widoków wyników (uruchamia ją uruchom.sh qquiz)
 QQ_TESTY=e2e_quiz_start bash tests/supabase/uruchom.sh qquiz   # dżingiel, użyte pytania, rozmiar pytania (tylko serwer Supabase)
 ```
 

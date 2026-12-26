@@ -54,6 +54,8 @@ with sync_playwright() as p:
     check("telefon: bonus i seria po odsłonięciu", "bonus za serię +200" in body and "Seria poprawnych odpowiedzi: 3" in body)
     check("telefon: miejsce drużyny", "Drużyna Czerwoni: miejsce" in body)
     host("ranking"); time.sleep(2.5)
+    check("TV: drużyny także w domyślnym widoku", "Drużyny" in tv.inner_text("body") and "Czerwoni" in tv.inner_text("body"))
+    post({"type": "admin", "op": "set", "pin": "1213", "changes": [{"label": "Ranking w trakcie gry", "value": "Lista"}]}); time.sleep(2.5)   # seria przy graczu jest na liście
     check("TV: ranking drużyn i seria 🔥 przy graczu", "Drużyny" in tv.inner_text("body") and "🔥 3" in tv.inner_text("body"))
     tv.screenshot(path="/tmp/teams_tv.png")
     setv("Wynik drużyny", "Suma"); time.sleep(2.5)

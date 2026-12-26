@@ -30,9 +30,9 @@ const inIntro = (st: O) => st.phase === 'question' && st.startedAt > Date.now();
 export const WID_SEC = 'WYNIKI NA EKRANIE SALI (gra na żywo)';
 const WID = ['Lista', 'Wieżowce', 'Piramida szampana', 'Wyścig'];
 export const WID_SET: O[] = [
-  { label: 'Ranking w trakcie gry', value: 'Lista', opts: WID.concat(['Reflektory']), strict: true },
-  { label: 'Wyniki na przerwie', value: 'Lista', opts: WID.concat(['Reflektory']), strict: true },
-  { label: 'Wynik końcowy', value: 'Lista', opts: WID.concat(['Podium']), strict: true },
+  { label: 'Ranking w trakcie gry', value: 'Wieżowce', opts: WID.concat(['Reflektory']), strict: true },
+  { label: 'Wyniki na przerwie', value: 'Reflektory', opts: WID.concat(['Reflektory']), strict: true },
+  { label: 'Wynik końcowy', value: 'Podium', opts: WID.concat(['Podium']), strict: true },
 ];
 const KIND_NAME: O = { opin: 'Opinia', open: 'Głosowanie jawne', vote: 'Głosowanie' };
 
@@ -159,7 +159,7 @@ function cfgOf(k: K) {
     freeFrom: local(c['Tryb dowolny: otwarty od']),
     freeTo: local(c['Tryb dowolny: otwarty do']),
     foto: c[FOTO_LABEL] === 'Włączone',
-    widok: { r: c['Ranking w trakcie gry'] || 'Lista', p: c['Wyniki na przerwie'] || 'Lista', k: c['Wynik końcowy'] || 'Lista' },
+    widok: { r: c['Ranking w trakcie gry'] || WID_SET[0].value, p: c['Wyniki na przerwie'] || WID_SET[1].value, k: c['Wynik końcowy'] || WID_SET[2].value },
     title: String(c['Nazwa quizu'] || 'Quiz').trim(),
     sub: Object.prototype.hasOwnProperty.call(c, 'Podtytuł (np. nazwa wydarzenia)') ? String(c['Podtytuł (np. nazwa wydarzenia)']).trim() : '',
     gp: c['Grand Prix'] === 'Włączone',

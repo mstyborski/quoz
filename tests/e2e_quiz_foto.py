@@ -38,7 +38,7 @@ with sync_playwright() as p:
     set0 = [o for o in adm({"op": "load"})["settings"] if o.get("label") == L]
     check("ustawienie jest w panelu, domyślnie wyłączone", set0 and set0[0]["value"] == "Wyłączone")
     check("wyłączone: ekran dołączania bez zdjęcia", a.locator(".fbx input").count() == 0)
-    adm({"op": "set", "changes": [{"label": L, "value": "Włączone"}]})
+    adm({"op": "set", "changes": [{"label": L, "value": "Włączone"}] + [{"label": x, "value": "Lista"} for x in ("Ranking w trakcie gry", "Wyniki na przerwie", "Wynik końcowy")]})   # tu zdjęcia na liście; inne widoki: e2e_quiz_wyniki.py
     a.reload(); a.wait_for_selector("#fbx input", state="attached")
     a.fill("#nm", "Ala"); a.set_input_files("#fbx input[capture]", f(face("#3b7dd8"))); a.wait_for_selector("#fbx img.pav")
     check("pseudonim zostaje po wybraniu zdjęcia", a.input_value("#nm") == "Ala")

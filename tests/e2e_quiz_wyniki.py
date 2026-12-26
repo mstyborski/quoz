@@ -1,5 +1,5 @@
 # Widoki wyników na ekranie sali: Wieżowce, Piramida szampana, Wyścig, Reflektory, Podium (serwer Supabase: bash tests/supabase/uruchom.sh qquiz).
-# Sprawdza: domyślnie lista; wybór w panelu dla rankingu, przerwy i wyniku końcowego; 20 graczy, zdjęcia i inicjały; miejsca zgodne z rankingiem;
+# Sprawdza: domyślnie Wieżowce, Reflektory i Podium; wybór w panelu dla rankingu, przerwy i wyniku końcowego; 20 graczy, zdjęcia i inicjały; miejsca zgodne z rankingiem;
 # podium odsłaniane po kolei z ekranu i z panelu, telefon bez wyniku przed odsłonięciem; lista na wąskim oknie; mieszczenie się treści.
 # Użycie: python3 tests/e2e_quiz_wyniki.py [http://localhost:8796] [katalog na zrzuty]
 import json, re, sys, time, urllib.parse, urllib.request
@@ -37,7 +37,7 @@ with sync_playwright() as p:
         if pin: c.add_init_script("localStorage.setItem('pin','1213')")
         g = c.new_page(); g.on("pageerror", lambda e: errs.append(str(e))); g.on("dialog", lambda d: d.accept()); return g
     s0 = adm({"op": "load"})["settings"]; lab = {o.get("label"): o for o in s0}
-    check("trzy ustawienia w panelu, domyślnie lista", all(lab.get(x, {}).get("value") == "Lista" for x in (R, P, K)) and any("WYNIKI NA EKRANIE" in str(o.get("section")) for o in s0))
+    check("trzy ustawienia w panelu, domyślnie Wieżowce, Reflektory i Podium", [lab.get(x, {}).get("value") for x in (R, P, K)] == ["Wieżowce", "Reflektory", "Podium"] and any("WYNIKI NA EKRANIE" in str(o.get("section")) for o in s0))
     sets(f="Włączone")
     ph = page(390, 800); ph.goto(B + "/v2/"); ph.fill("#nm", "Ania"); ph.click("#go"); until(lambda: state()["joined"] == 1)
     cols = ["#3b7dd8", "#d86a3b", "#2e9a57", "#8e44ad", "#c99410", "#0e8c8c"]; imgs = [ph.evaluate(IMG, c) for c in cols]
@@ -54,7 +54,8 @@ with sync_playwright() as p:
         host("reveal")
     tv = page(1920, 1080, True); tv.goto(B + "/v2/#tv"); tv.wait_for_selector(".hostbar")
     play(0, 1); host("ranking")
-    check("domyślnie zwykła lista, najwyżej 10 wierszy", until(lambda: tv.locator(".rk").count() == 10) and tv.locator(".qw").count() == 0)
+    check("ranking bez wybierania w panelu: Wieżowce", until(lambda: tv.locator('.qw[data-widok="wiezowce"]').count() == 1)); sets(r="Lista")
+    check("wybrana lista: najwyżej 10 wierszy", until(lambda: tv.locator(".rk").count() == 10) and tv.locator(".qw").count() == 0)
     rk = state()["rank"]; check("serwer podaje 20 osób", len(rk) == 20 and all(r["pr"] == 0 for r in rk))
     host("next"); play(1, 2); sets(r="Wieżowce", p="Reflektory", k="Podium"); host("ranking"); time.sleep(.3); rk = state()["rank"]
     check("ruch: punkty i miejsce sprzed pytania", all(r["pr"] >= 1 for r in rk) and any(r["pr"] != k + 1 for k, r in enumerate(rk)) and all(r["pts"] > r["pp"] if r["ok"] else r["pts"] == r["pp"] for r in rk))
@@ -89,7 +90,9 @@ with sync_playwright() as p:
     pa = page(390, 1000, True); pa.goto(B + "/v2/#admin/prowadzenie"); pa.wait_for_selector(".pmain")
     host("next"); check("Podium: najpierw miejsca od czwartego", view("podium") and tv.locator(".qw [data-p]").count() == 17 and tv.locator(".stg .av").count() == 0); top = [r["name"] for r in state()["rank"][:3]]
     check("telefon nie zdradza wyniku przed odsłonięciem", until(lambda: "Czas na podium" in ph.inner_text("body")) and "Miejsce" not in ph.inner_text("body"))
-    shot("podium-0"); check("panel ma przycisk trzeciego miejsca", until(lambda: "Odsłoń 3. miejsce" in pa.inner_text(".pmain")))
+    shot("podium-0"); tv.set_viewport_size({"width": 700, "height": 900})
+    check("wąskie okno: lista z zakrytą pierwszą trójką", until(lambda: tv.locator(".rk").count() == 10) and tv.locator(".rk b").all_inner_texts()[:4] == ["?"] * 3 + [state()["rank"][3]["name"]]); tv.set_viewport_size({"width": 1920, "height": 1080}); view("podium")
+    check("panel ma przycisk trzeciego miejsca", until(lambda: "Odsłoń 3. miejsce" in pa.inner_text(".pmain")))
     pa.click(".pmain"); check("trzecie miejsce odsłonięte z panelu", until(lambda: tv.locator(".stg .av").count() == 1) and tv.locator(".stg .av").get_attribute("data-av") == top[2])
     tv.keyboard.press("Space"); check("drugie miejsce spacją", until(lambda: tv.locator(".stg .av").count() == 2)); time.sleep(1.2)
     tv.keyboard.press("Space"); check("pierwsze miejsce i konfetti", until(lambda: tv.locator(".stg .av").count() == 3 and tv.locator(".cf").count() > 0)); time.sleep(2.5)
