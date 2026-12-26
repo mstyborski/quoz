@@ -64,6 +64,16 @@ Zakładka **Wyniki** zbiera gry na żywo, dni Wyzwania i klasyfikację Grand Pri
 
 Treść pytań zapisuje się w chwili startu gry, więc późniejsza poprawka pytania nie zmienia analizy. „Pobierz XLSX” zapisuje ranking i analizę. „Usuń z panelu” chowa grę tylko z tej listy; odpowiedzi zostają w bazie i w arkuszu (karty Odpowiedzi i Historia wyników). Trwającej gry nie można usunąć.
 
+## Quizy bliskich
+
+Zakładka **Bliscy** (tylko w panelu właściciela) pozwala oddać Quiz innym osobom, najwyżej 30. Każda dostaje własny link (`v2/?q=kod#admin`), ośmiocyfrowy PIN, pytania, tematy głosowań, ustawienia i wyniki. Gry toczą się równocześnie i nie wpływają na siebie; ten sam pseudonim może wystąpić w kilku z nich.
+
+Wpisz imię, zaznacz kategorie do skopiowania (nieobowiązkowo) i naciśnij „Utwórz quiz”. Pojawi się gotowa wiadomość z linkiem i PIN-em. PIN widać tylko wtedy; w razie zgubienia „Nowy PIN” zastępuje poprzedni. Skopiowane pytania są włączone, a ich późniejsze zmiany u jednej osoby nie przechodzą do drugiej. „Dołóż pytania” dodaje kolejne kategorie i pomija te, które już tam są.
+
+Osoba zaproszona ma w panelu to samo co Ty, oprócz Grand Prix, arkusza Google, folderu na Dysku, ruchu na stronach i motywu świątecznego. Zdjęcia i nagrania podaje pełnym adresem, a wyniki pobiera jako XLSX. Goście dołączają kodem QR z jej ekranu dla sali; sam adres `v2/` prowadzi do Twojego quizu.
+
+Na liście widzisz liczbę pytań i gier, ostatnie otwarcie panelu i to, czy trwa gra. Panel nie pokazuje cudzych pytań ani wyników. „Wyłącz” zamyka link i panel, a dane zostają. „Usuń” kasuje quiz razem z wynikami, bez możliwości przywrócenia.
+
 ## Arkusz quizu
 
 Po przeniesieniu do bazy arkusz jest raportem: co 5 minut pobiera odpowiedzi, historię wyników, klasyfikację GP oraz kopię pytań i tematów. Treść redaguje się w panelu. Z arkusza wysyła się tylko Terminarz GP, mapę plików z folderu multimediów oraz, na życzenie, pytania albo tematy z bieżącej karty.

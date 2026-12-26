@@ -353,7 +353,7 @@ const gDecks = (v: unknown) => (Array.isArray(v) ? v : []).map((x) => clean(x, 6
 
 // Import z quizu: pytania Q Quizu z bazy (kolumny jak w karcie Pytania).
 async function quizRows(sql: Sql): Promise<string[][]> {
-  return (await sql`select v from qquiz.pytania order by poz, id`).map((r) => (r.v as unknown[]).map((x) => x === null || x === undefined ? '' : String(x))).filter((r) => String(r[1] || '').trim());
+  return (await sql`select v from qquiz.pytania where prow = '' order by poz, id`).map((r) => (r.v as unknown[]).map((x) => x === null || x === undefined ? '' : String(x))).filter((r) => String(r[1] || '').trim());
 }
 function quizBack(r: string[]) {
   const kind = String(r[11] || '').toLowerCase(); let a: string;
@@ -374,7 +374,7 @@ async function cardList(sql: Sql) {
 async function admin(sql: Sql, d: O, c: C) {
   const bad = await pinErr(sql, 'qf', c.pin, d.pin); if (bad) return bad;
   const op = d.op;
-  if (op === 'load') { const n = await sql`select count(*)::int as n from qfiszki.uczestnicy`; const q = await sql`select count(*)::int as n from qquiz.pytania`; return { ok: 1, title: c.title, palette: c.palette, decks: decks(await cards(sql)), users: n[0].n, quiz: q[0].n > 0, edit: 1 }; }
+  if (op === 'load') { const n = await sql`select count(*)::int as n from qfiszki.uczestnicy`; const q = await sql`select count(*)::int as n from qquiz.pytania where prow = ''`; return { ok: 1, title: c.title, palette: c.palette, decks: decks(await cards(sql)), users: n[0].n, quiz: q[0].n > 0, edit: 1 }; }
   if (op === 'stats') return { ok: 1, stats: await stats(sql, String(d.deck || ''), c) };
   if (op === 'quizcats') {
     const m: O = {}, order: string[] = [];

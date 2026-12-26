@@ -34,8 +34,23 @@
   var FLAG = 'quoz_prow';
   // PIN-y paneli prowadzącego (każdy moduł trzyma własny). Nie liczą się dane uczestnika: kod ucznia Q Matury (qm_login)
   // ani PIN uczestnika fiszek (qf_pin) – PIN prowadzącego fiszek to qf_apin.
-  function pinKeys() { var out = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^(pin|qt_pin|qt_.+_pin|qp_pin|qf_apin|impo_pin|qm_pin|qk_pin|qi_pin)$/.test(k) && localStorage.getItem(k)) out.push(k); } } catch (e) {} return out; }
+  function pinKeys() { var out = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^(pin|qt_pin|qt_.+_pin|qp_pin|qf_apin|impo_pin|qm_pin|qk_pin|qi_pin|qz_[a-z0-9]{5}_pin)$/.test(k) && localStorage.getItem(k)) out.push(k); } } catch (e) {} return out; }
   function isHost() { try { if (localStorage.getItem(FLAG)) return true; } catch (e) {} return pinKeys().length > 0; }
+  // Quiz bliskiej osoby (v2/?q=kod, PIN w kluczu qz_<kod>_pin): na stronach quizu kod z adresu, gdzie indziej ostatni quiz z PIN-em,
+  // chyba że to urządzenie właściciela (ma PIN głównego quizu albo tryb prowadzącego).
+  function tylkoQuiz() { try { if (localStorage.getItem(FLAG)) return false; } catch (e) {} var k = pinKeys(); return k.length > 0 && k.every(function (x) { return x.indexOf('qz_') === 0; }); }
+  function quizKod() {
+    if (rel().indexOf('v2/') === 0) { var m = location.search.match(/[?&]q=([a-z0-9]{5})(&|$)/i); if (m) return m[1].toLowerCase(); }
+    if (!tylkoQuiz()) return '';
+    return pinKeys().pop().split('_')[1];
+  }
+  function adres(href) {
+    var u = new URL(ROOT + href, location.href), q = href.indexOf('v2/') === 0 ? quizKod() : '';
+    if (q) u.search = (u.search ? u.search + '&' : '?') + 'q=' + q;
+    // ten sam moduł z innym testem (?t=…): link bez parametru zostaje przy bieżącym teście
+    else if (u.pathname === location.pathname && !u.search && location.search && !/glosowanie/.test(location.search)) u.search = location.search;
+    return u;
+  }
   function enterHost() { try { localStorage.setItem(FLAG, '1'); } catch (e) {} refresh(); open(); }
   function logoutAll() { pinKeys().forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); try { localStorage.removeItem(FLAG); } catch (e) {} location.href = ROOT; }
   function ic(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[k] || '') + '</svg>'; }
@@ -54,9 +69,7 @@
   // widoki uczestnika – tylko na urządzeniu prowadzącego (powrót do panelu). Q Matura ma własne menu, więc tam nic nie dokładamy.
   function wanted() { var c = current(); if (c === 'home' || c === 'profil') return true; if (c === 'podr') return isHost(); if (c === 'matura' || !c) return false; return hostView() || isHost(); }
   function go(href) {
-    var u = new URL(ROOT + href, location.href);
-    // ten sam moduł z innym testem (?t=…): link bez parametru zostaje przy bieżącym teście
-    if (u.pathname === location.pathname && !u.search && location.search && !/glosowanie/.test(location.search)) u.search = location.search;
+    var u = adres(href);
     // ta sama strona, inna kotwica: adres zmieniamy od razu i przeładowujemy (samo location.href bez kotwicy anulowałby reload)
     if (u.pathname === location.pathname && u.search === location.search) { try { history.pushState(null, '', u.href); } catch (e) { location.href = u.href; return; } location.reload(); }
     else location.href = u.href;
@@ -88,11 +101,11 @@
     '@keyframes qnf{from{opacity:0}}@keyframes qns{from{transform:translateX(-100%)}}',
     '@media print{.qn-fab,.qn-bar{display:none}}'
   ].join('\n');
-  function here(href) { var u = new URL(ROOT + href, location.href); if (u.pathname === location.pathname && !u.search && location.search && !/glosowanie/.test(location.search)) u.search = location.search; return u.pathname === location.pathname && u.search === location.search && u.hash === location.hash; }
+  function here(href) { var u = adres(href); return u.pathname === location.pathname && u.search === location.search && u.hash === location.hash; }
   function mod(k) { return MODS.filter(function (m) { return m.k === k; })[0]; }
   function item(href, icon, label, on, extra) { return '<button class="qn-it' + (on ? ' on' : '') + '" data-go="' + href + '">' + ic(icon) + '<span>' + label + '</span>' + (extra || '') + '</button>'; }
   function paneHtml() {
-    var cur = current(), host = isHost(), h = '';
+    var cur = current(), host = isHost(), tq = host && tylkoQuiz(), h = '';
     h += '<div class="qn-h"><b>QUOZ' + (host ? '<i>prowadzący</i>' : '') + '</b><button class="qn-x" aria-label="Zamknij menu">×</button></div>';
     h += item('', 'home', 'Strona główna', cur === 'home') + '<hr>';
     if (!host) {
@@ -101,12 +114,14 @@
     } else {
       // prowadzący: moduł prowadzi do panelu; bieżący moduł rozwija swoje widoki i widok uczestnika
       h += '<div class="qn-g">Prowadzenie</div>';
-      h += MODS.map(function (m) {
+      h += MODS.filter(function (m) { return !tq || m.k === 'v2' || m.k === 'glos'; }).map(function (m) {
         var on = cur === m.k, s = item(m.h[0][1], m.ic, m.n, on);
-        if (on) s += '<div class="qn-sub">' + m.h.map(function (x) { return '<button data-go="' + x[1] + '"' + (here(x[1]) ? ' class="on"' : '') + '>' + x[0] + '</button>'; }).join('') +
+        if (on) s += '<div class="qn-sub">' + m.h.filter(function (x) { return x[1] !== 'v2/#gp' || !quizKod(); }).map(function (x) { return '<button data-go="' + x[1] + '"' + (here(x[1]) ? ' class="on"' : '') + '>' + x[0] + '</button>'; }).join('') +
           '<button data-go="' + m.u + '"' + (!hostView() ? ' class="on"' : '') + '>Widok uczestnika</button></div>';
         return s;
       }).join('');
+      // prowadzi tylko własny quiz: pozostałe moduły jak dla uczestnika
+      if (tq) h += '<div class="qn-g">Pozostałe</div>' + MODS.filter(function (m) { return m.k !== 'v2' && m.k !== 'glos'; }).map(function (m) { return item(m.u, m.ic, m.n, cur === m.k); }).join('');
     }
     h += '<div class="qn-sp"></div><hr>';
     if (host) h += item('podrecznik/', 'book', 'Podręcznik QUOZ', cur === 'podr');
@@ -132,7 +147,12 @@
   function idle() { if (!fab) return; fab.classList.remove('idle'); clearTimeout(idleT); if (/^#(tv|sala|host)/.test(location.hash) || !hostView() && current() !== 'home' && current() !== 'profil') idleT = setTimeout(function () { fab && fab.classList.add('idle'); }, 3000); }
   // Strona główna: klasa qn-prow pokazuje odnośniki do paneli przy kafelkach; „Wejście dla prowadzących” włącza tryb.
   function homeMarks() {
-    var host = isHost(); document.documentElement.classList.toggle('qn-prow', host);
+    var host = isHost(), tq = host && tylkoQuiz(); document.documentElement.classList.toggle('qn-prow', host);
+    if (current() === 'home') Array.prototype.forEach.call(document.querySelectorAll('.links'), function (l) {
+      var a = l.querySelectorAll('a'), quiz = false;
+      Array.prototype.forEach.call(a, function (x) { var h = x.getAttribute('data-h') || x.getAttribute('href'); if (h.indexOf('v2/') !== 0) return; quiz = true; x.setAttribute('data-h', h); x.setAttribute('href', tq ? adres(h).href : h); });
+      l.style.display = tq && !quiz ? 'none' : '';
+    });
     var door = document.getElementById('qn-door'); if (door && !door.onclick) door.onclick = function (e) { e.preventDefault(); enterHost(); };
   }
   function refresh() { homeMarks(); mount(); }
@@ -148,6 +168,7 @@
     // Pasek na dole (telefon) tylko u prowadzącego i nie w widoku uczestnika – tam wystarcza dyskretny przycisk menu.
     if (host && (hostView() || cur === 'home' || cur === 'profil' || cur === 'podr')) {
       var tabs = [['home', 'Start', ''], ['v2', 'Quiz', 'v2/#admin'], ['test', 'Test', 'test/#host'], ['matura', 'Matura', 'matura/#admin']];
+      if (tylkoQuiz()) tabs = tabs.slice(0, 2);
       bar = document.createElement('nav'); bar.className = 'qn-bar'; bar.setAttribute('aria-label', 'Nawigacja QUOZ');
       bar.innerHTML = tabs.map(function (t) { var icon = t[0] === 'home' ? 'home' : mod(t[0]).ic; return '<button data-go="' + t[2] + '"' + (cur === t[0] ? ' class="on"' : '') + '>' + ic(icon) + t[1] + '</button>'; }).join('') +
         '<button data-menu>' + ic('menu') + 'Menu</button>';

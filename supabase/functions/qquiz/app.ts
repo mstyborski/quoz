@@ -72,15 +72,23 @@ function cell(v: unknown): string {
 }
 const esc1 = (x: string) => /^[=+]/.test(x) ? "'" + x : x;
 
+// ---------- quizy bliskich ----------
+// p = kod quizu bliskiej osoby (tabela qquiz.prowadzacy), '' = quiz właściciela. Każde zapytanie do tabel z kolumną prow musi
+// ją uwzględnić; klucze w kv, zakresy pseudonimów oraz identyfikatory gier i sesji zawierają kod, więc się nie powtarzają.
+const KOD_RE = /^[a-z0-9]{5}$/;
+const pk = (p: string, k: string) => p ? p + '/' + k : k;
+const newId = (l: 'g' | 'p', p: string, now = Date.now()) => l + now + (p ? '_' + p : '');
+const idTime = (id: unknown) => parseInt(String(id).slice(1), 10) || 0;
+
 // ---------- stan modułu (jedno zapytanie na żądanie) ----------
 type K = { ustawienia: O[]; pin: O; kategorie: string[]; stan: O; pstan: O; folder: O; terminarz: unknown[][]; tresc: string; swieta: boolean };
-async function loadK(sql: Sql): Promise<K> {
-  const rows = await sql`select klucz, v from qquiz.kv
+async function loadK(sql: Sql, p = ''): Promise<K> {
+  const rows = await sql`select klucz, v from qquiz.kv where ${p ? sql`klucz like ${p + '/%'}` : sql`klucz not like '%/%'`}
     union all select 'swieta', wartosc from wspolne.ustawienia where modul = 'quoz' and klucz = 'swieta'`;
-  const m: O = {}; rows.forEach((r) => { m[r.klucz] = r.v; });
+  const m: O = {}; rows.forEach((r) => { m[p && r.klucz.indexOf(p + '/') === 0 ? r.klucz.slice(p.length + 1) : r.klucz] = r.v; });
   return {
     ustawienia: withWid(withFoto(withSub(Array.isArray(m.ustawienia) ? m.ustawienia : []))), pin: m.pin || {}, kategorie: Array.isArray(m.kategorie) ? m.kategorie : [],
-    stan: m.stan || { game: 'g0', phase: 'lobby', i: -1, ids: [], startedAt: 0 }, pstan: m.pstan || { sid: 'p0', phase: 'lobby', i: -1, ids: [] },
+    stan: m.stan || { game: p ? 'g0_' + p : 'g0', phase: 'lobby', i: -1, ids: [], startedAt: 0 }, pstan: m.pstan || { sid: p ? 'p0_' + p : 'p0', phase: 'lobby', i: -1, ids: [] },
     folder: m.folder || {}, terminarz: Array.isArray(m.terminarz) ? m.terminarz : [], tresc: String(m.tresc || ''), swieta: m.swieta === true || m.swieta === '1',
   };
 }
@@ -108,11 +116,11 @@ function withWid(list: O[]): O[] {
   if (i < 0) i = list.length;
   return list.slice(0, i).concat([{ section: WID_SEC }], add, list.slice(i));
 }
-async function putKv(sql: Sql, k: string, v: unknown) {
-  await sql`insert into qquiz.kv (klucz, v, zmiana) values (${k}, ${sql.json(v as never)}, now())
+async function putKv(sql: Sql, p: string, k: string, v: unknown) {
+  await sql`insert into qquiz.kv (klucz, v, zmiana) values (${pk(p, k)}, ${sql.json(v as never)}, now())
     on conflict (klucz) do update set v = excluded.v, zmiana = now()`;
 }
-const touchTresc = (sql: Sql) => putKv(sql, 'tresc', new Date().toISOString());
+const touchTresc = (sql: Sql, p = '') => putKv(sql, p, 'tresc', new Date().toISOString());
 
 function cfgOf(k: K) {
   const c: O = {};
@@ -168,10 +176,10 @@ type C = ReturnType<typeof cfgOf>;
 class X {
   k!: K; c!: C;
   private _q: O[] | null = null; private _p: O[] | null = null; private _m: O | null = null;
-  constructor(public sql: Sql) {}
-  async init() { this.k = await loadK(this.sql); this.c = cfgOf(this.k); return this; }
-  async qrows() { if (!this._q) this._q = (await this.sql`select id, v from qquiz.pytania order by poz, id`).map((r, i) => ({ id: Number(r.id), row: i + 2, v: r.v })); return this._q; }
-  async prows() { if (!this._p) this._p = (await this.sql`select id, v from qquiz.ankiety order by poz, id`).map((r, i) => ({ id: Number(r.id), row: i + 2, v: r.v })); return this._p; }
+  constructor(public sql: Sql, public p = '') {}
+  async init() { this.k = await loadK(this.sql, this.p); this.c = cfgOf(this.k); return this; }
+  async qrows() { if (!this._q) this._q = (await this.sql`select id, v from qquiz.pytania where prow = ${this.p} order by poz, id`).map((r, i) => ({ id: Number(r.id), row: i + 2, v: r.v })); return this._q; }
+  async prows() { if (!this._p) this._p = (await this.sql`select id, v from qquiz.ankiety where prow = ${this.p} order by poz, id`).map((r, i) => ({ id: Number(r.id), row: i + 2, v: r.v })); return this._p; }
   async mcache() { if (!this._m) { this._m = {}; (await this.sql`select klucz, v from qquiz.media where do_kiedy > now()`).forEach((r) => { this._m![r.klucz] = r.v; }); } return this._m; }
   reset() { this._q = null; this._p = null; }
 }
@@ -260,7 +268,7 @@ async function mediaFor(x: X, q: O): Promise<O> {
         on conflict (klucz) do update set v = excluded.v, do_kiedy = excluded.do_kiedy`;
     }
   }
-  if (!out.img && !out.audio && !out.err) out.err = 'Nie znaleziono pliku "' + src + '" w folderze (sprawdź nazwę i pole Folder w ustawieniach; listę plików przysyła arkusz co kilka minut).';
+  if (!out.img && !out.audio && !out.err) out.err = x.p ? 'Nie znaleziono pliku "' + src + '" (podaj pełny adres zdjęcia albo nagrania).' : 'Nie znaleziono pliku "' + src + '" w folderze (sprawdź nazwę i pole Folder w ustawieniach; listę plików przysyła arkusz co kilka minut).';
   return out;
 }
 
@@ -276,11 +284,11 @@ async function withMeta(x: X, o: O) {
 }
 
 // ---------- pseudonimy ----------
-async function claim(sql: Sql, scope: string, name: string, tok: unknown, uid?: unknown): Promise<O> {
+async function claim(sql: Sql, p: string, scope: string, name: string, tok: unknown, uid?: unknown): Promise<O> {
   const key = nkey(name);
   if (!key) return { ok: 0 };
   const u = uid ? String(uid).slice(0, 60) : '';
-  const ins = await sql`insert into qquiz.pseudonimy (zakres, klucz, pseudonim, tok, uid) values (${scope}, ${key}, ${String(name).trim().slice(0, 20)}, ${String(tok)}, ${u})
+  const ins = await sql`insert into qquiz.pseudonimy (prow, zakres, klucz, pseudonim, tok, uid) values (${p}, ${scope}, ${key}, ${String(name).trim().slice(0, 20)}, ${String(tok)}, ${u})
     on conflict (zakres, klucz) do nothing returning tok`;
   if (ins.length) return { ok: 1 };
   const [r] = await sql`select tok from qquiz.pseudonimy where zakres = ${scope} and klucz = ${key}`;
@@ -298,8 +306,8 @@ async function uidMap(sql: Sql, scope: string) {
 // Publiczny stan gry podaje tylko, kto ma zdjęcie (pseudonim → id); samo zdjęcie serwer oddaje wyłącznie z PIN-em prowadzącego.
 // Zdjęcia poprzednich gier i starsze niż 24 godziny usuwa każde wejście na dowolną stronę QUOZ (licznik wejść) i do Quizu.
 async function fotoPurge(sql: Sql) {
-  await sql`delete from qquiz.foto where czas < now() - make_interval(hours => ${FOTO_H})
-    or gra is distinct from (select v->>'game' from qquiz.kv where klucz = 'stan')`;
+  await sql`delete from qquiz.foto f where f.czas < now() - make_interval(hours => ${FOTO_H})
+    or not exists (select 1 from qquiz.kv where (klucz = 'stan' or klucz like '%/stan') and v->>'game' = f.gra)`;
 }
 // JPEG w base64: nagłówek, rozmiar pliku i wymiary (z segmentu SOF), żeby ekran sali nie dostał niczego innego niż małe zdjęcie.
 export function jpegOk(b: string): boolean {
@@ -468,12 +476,12 @@ async function stateOut(x: X, p: O) {
       out.rank = rk.slice(0, 20).map((r) => ({ name: r.name, pts: r.pts, good: r.good, team: r.team, streak: r.streak, seria: r.seria, ok: good[r.name] || 0, pp: st.i > 0 && was[r.name] ? was[r.name].p : 0, pr: st.i > 0 && was[r.name] ? was[r.name].r : 0 }));
       out.widok = c.widok;
     }
-    if (c.mode === 'free') out.freerank = (await freeRanking(x.sql, c)).slice(0, 10);
+    if (c.mode === 'free') out.freerank = (await freeRanking(x.sql, x.p, c)).slice(0, 10);
   }
   return out;
 }
 // Zapis zakończonej gry na żywo do historii (raz na grę).
-async function archiveLive(sql: Sql, game: string, c: C, nq: number | '') {
+async function archiveLive(sql: Sql, prow: string, game: string, c: C, nq: number | '') {
   if (!game) return 0;
   return await sql.begin(async (tx) => {
     await tx`select pg_advisory_xact_lock(hashtext(${'qq_arch|' + game}))`;
@@ -481,17 +489,17 @@ async function archiveLive(sql: Sql, game: string, c: C, nq: number | '') {
     if (h) return 0;
     const arr = liveScores(await liveRaw(tx as unknown as Sql, game), c.streak);
     if (!arr.length) return 0;
-    const uids = await uidMap(tx as unknown as Sql, game), when = new Date(Number(String(game).slice(1)) || Date.now()), quiz = c.title + (c.sub ? ' · ' + c.sub : '');
-    const rows = arr.map((p, i) => ({ czas_gry: when, tryb: 'Na żywo', gra: game, quiz, miejsce: i + 1, pseudonim: p.name, dane: uids[nkey(p.name)] || '', pkt: p.pts, dobre: p.good, lpytan: String(nq) }));
-    await tx`insert into qquiz.historia ${tx(rows, 'czas_gry', 'tryb', 'gra', 'quiz', 'miejsce', 'pseudonim', 'dane', 'pkt', 'dobre', 'lpytan')}`;
+    const uids = await uidMap(tx as unknown as Sql, game), when = new Date(idTime(game) || Date.now()), quiz = c.title + (c.sub ? ' · ' + c.sub : '');
+    const rows = arr.map((p, i) => ({ prow, czas_gry: when, tryb: 'Na żywo', gra: game, quiz, miejsce: i + 1, pseudonim: p.name, dane: uids[nkey(p.name)] || '', pkt: p.pts, dobre: p.good, lpytan: String(nq) }));
+    await tx`insert into qquiz.historia ${tx(rows, 'prow', 'czas_gry', 'tryb', 'gra', 'quiz', 'miejsce', 'pseudonim', 'dane', 'pkt', 'dobre', 'lpytan')}`;
     return rows.length;
   });
 }
 
 // ---------- tryb dowolny ----------
-async function freeRows(sql: Sql, c: C) {
+async function freeRows(sql: Sql, p: string, c: C) {
   const from = c.freeFrom ? c.freeFrom : new Date(0);
-  return (await sql`select id, czas, pseudonim, pkt, dobre, proba from qquiz.wolne where czas >= ${from} order by id`)
+  return (await sql`select id, czas, pseudonim, pkt, dobre, proba from qquiz.wolne where prow = ${p} and czas >= ${from} order by id`)
     .map((r) => ({ name: String(r.pseudonim), key: nkey(r.pseudonim), pts: Number(r.pkt) || 0, good: Number(r.dobre) || 0, att: String(r.proba || ('w' + r.id)) }))
     .filter((r) => r.name);
 }
@@ -500,9 +508,9 @@ function freeAttempts(key: string, rows: O[]) {
   rows.forEach((r) => { if (r.key === key && !seen[r.att]) { seen[r.att] = 1; out.push(r.att); } });
   return out;
 }
-async function freeRanking(sql: Sql, c: C) {
+async function freeRanking(sql: Sql, prow: string, c: C) {
   const by: O = {};
-  (await freeRows(sql, c)).forEach((r) => {
+  (await freeRows(sql, prow, c)).forEach((r) => {
     const p = by[r.key] || (by[r.key] = { name: r.name, order: [], att: {} });
     if (!p.att[r.att]) { p.att[r.att] = { pts: r.pts, good: r.good }; p.order.push(r.att); }
     else if (r.pts >= p.att[r.att].pts) p.att[r.att] = { pts: r.pts, good: r.good };
@@ -538,13 +546,13 @@ async function roundQuestions(x: X, round: O) {
   for (let i = qs.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)), t = qs[i]; qs[i] = qs[j]; qs[j] = t; }
   return qs.slice(0, round.cnt || c.gpN);
 }
-async function gpRows(sql: Sql) {
-  return (await sql`select czas, runda, klucz, pseudonim, proba, pkt, dobre from qquiz.gp_odp order by id`)
+async function gpRows(sql: Sql, p: string) {
+  return (await sql`select czas, runda, klucz, pseudonim, proba, pkt, dobre from qquiz.gp_odp where prow = ${p} order by id`)
     .map((r) => [r.czas, r.runda, r.klucz, r.pseudonim, r.proba, r.pkt, r.dobre]);
 }
 async function gpRanking(x: X) {
   const by: O = {}; let maxRound = 0;
-  (await gpRows(x.sql)).forEach((r) => {
+  (await gpRows(x.sql, x.p)).forEach((r) => {
     const k = String(r[2]), n = Number(r[1]), pts = Number(r[5]) || 0; if (!k) return;
     if (n > maxRound) maxRound = n;
     const p = by[k] || (by[k] = { name: String(r[3]), key: k, per: {}, total: 0, rounds: 0 });
@@ -566,7 +574,7 @@ async function gpPublic(x: X, name: string) {
   if (c.gp && r) {
     out.round = { n: r.n, end: r.end, start: r.start, count: (await roundQuestions(x, r)).length };
     if (name) {
-      const [{ n }] = await x.sql`select count(*)::int as n from qquiz.gp_odp where runda = ${r.n} and klucz = ${nkey(name)}`;
+      const [{ n }] = await x.sql`select count(*)::int as n from qquiz.gp_odp where prow = ${x.p} and runda = ${r.n} and klucz = ${nkey(name)}`;
       out.tries = n;
     }
   }
@@ -591,9 +599,9 @@ async function gpSubmit(x: X, p: O) {
   const det: O[] = [];
   const res = await x.sql.begin(async (tx) => {
     const t = tx as unknown as Sql;
-    await tx`select pg_advisory_xact_lock(hashtext(${'qq_gp|' + key}))`;
-    if (!(await claim(t, 'gp', name, p.tok)).ok) return { ok: 0, taken: 1 };
-    const [{ n: tries }] = await tx`select count(*)::int as n from qquiz.gp_odp where runda = ${r.n} and klucz = ${key}`;
+    await tx`select pg_advisory_xact_lock(hashtext(${'qq_gp|' + x.p + '|' + key}))`;
+    if (!(await claim(t, x.p, pk(x.p, 'gp'), name, p.tok)).ok) return { ok: 0, taken: 1 };
+    const [{ n: tries }] = await tx`select count(*)::int as n from qquiz.gp_odp where prow = ${x.p} and runda = ${r.n} and klucz = ${key}`;
     if (tries >= c.gpLimit) return { ok: 0, limit: 1 };
     const a = String(p.a || '').split(','), m = String(p.m || '').split(',');
     let pts = 0, good = 0, gst = 0;
@@ -607,7 +615,7 @@ async function gpSubmit(x: X, p: O) {
       pts += sc.pts + bon;
       det.push({ bonus: bon, ch, c: q.c, ok: sc.ok, kind: q.kind, val: q.val, tol: q.tol, expl: q.expl, cap: q.cap || (await mediaFor(x, q)).auto || '' });
     }
-    await tx`insert into qquiz.gp_odp (runda, klucz, pseudonim, proba, pkt, dobre) values (${r.n}, ${key}, ${name}, ${tries + 1}, ${pts}, ${good})`;
+    await tx`insert into qquiz.gp_odp (prow, runda, klucz, pseudonim, proba, pkt, dobre) values (${x.p}, ${r.n}, ${key}, ${name}, ${tries + 1}, ${pts}, ${good})`;
     return { ok: 1, pts, good, n: qs.length, attempt: tries + 1, left: Math.max(0, c.gpLimit - tries - 1) };
   });
   if (!res.ok) return res;
@@ -619,9 +627,9 @@ async function gpSubmit(x: X, p: O) {
 // ---------- PIN prowadzącego ----------
 // Blokada po 10 błędnych PIN-ach w ciągu 10 minut; brak PIN-u zamyka panel i ekran TV.
 async function pinErr(x: X, given: unknown): Promise<O | null> {
-  if (await peek(x.sql, 'qq_pinfail') >= 10) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
+  if (await peek(x.sql, pk(x.p, 'qq_pinfail')) >= 10) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
   if (!x.k.pin.h) return { ok: 0, error: 'Nie ustawiono PIN-u prowadzącego (panel: Ustawienia).' };
-  if (!(await checkPin(String(given ?? '').trim(), x.k.pin.h))) { await bump(x.sql, 'qq_pinfail', 600); return { ok: 0, error: 'pin' }; }
+  if (!(await checkPin(String(given ?? '').trim(), x.k.pin.h))) { await bump(x.sql, pk(x.p, 'qq_pinfail'), 600); return { ok: 0, error: 'pin' }; }
   return null;
 }
 
@@ -632,18 +640,18 @@ async function host(x: X, d: O) {
   const picked = cmd === 'start' ? await pick(x, 'g' + now) : [], ids0 = picked.map((q) => q.id);
   let prevGame = '', prevN: number | '' = '';
   const r: O = await x.sql.begin(async (tx) => {
-    await tx`insert into qquiz.kv (klucz, v) values ('stan', ${tx.json(x.k.stan)}) on conflict do nothing`;
-    const [row] = await tx`select v from qquiz.kv where klucz = 'stan' for update`;
+    await tx`insert into qquiz.kv (klucz, v) values (${pk(x.p, 'stan')}, ${tx.json(x.k.stan)}) on conflict do nothing`;
+    const [row] = await tx`select v from qquiz.kv where klucz = ${pk(x.p, 'stan')} for update`;
     let st: O = row.v;
     if (cmd === 'reset') {
       prevGame = st.game; prevN = st.ids.length;
-      st = { game: 'g' + now, phase: 'lobby', i: -1, ids: [], startedAt: 0 };
+      st = { game: newId('g', x.p, now), phase: 'lobby', i: -1, ids: [], startedAt: 0 };
     } else if (cmd === 'start') {
       if (!ids0.length) return { ok: 0, error: 'brak pytań' };
       st.ids = ids0; st.i = 0; st.phase = 'question'; st.startedAt = now + (c.jingle ? INTRO_MS : 0); st.round = 1;
       // migawka pytań do zakładki „Wyniki” (analiza pytań działa także po późniejszej zmianie treści)
       const pyt = picked.map((q) => ({ id: q.id, q: q.q, o: q.o, kind: q.kind, c: q.c, val: q.val, tol: q.tol, cat: q.cat }));
-      await tx`insert into qquiz.gry (gra, quiz, pyt) values (${st.game}, ${c.title + (c.sub ? ' · ' + c.sub : '')}, ${tx.json(pyt)})
+      await tx`insert into qquiz.gry (prow, gra, quiz, pyt) values (${x.p}, ${st.game}, ${c.title + (c.sub ? ' · ' + c.sub : '')}, ${tx.json(pyt)})
         on conflict (gra) do update set pyt = excluded.pyt, quiz = excluded.quiz, czas = now()`;
     } else if (cmd === 'skip' || (inIntro(st) && (cmd === 'next' || cmd === 'reveal' || cmd === 'discuss'))) { if (inIntro(st)) st.startedAt = now; }
     else if (cmd === 'reveal') { if (st.phase === 'question' || st.phase === 'discuss') st.phase = 'reveal'; }
@@ -654,13 +662,13 @@ async function host(x: X, d: O) {
     else if (cmd === 'next') { if (st.i + 1 < st.ids.length) { st.i++; st.phase = 'question'; st.startedAt = now; st.round = 1; } else if (st.phase !== 'final') { st.phase = 'final'; st.odsl = 0; } }
     else if (cmd === 'odslon') { if (st.phase === 'final') st.odsl = Math.min(3, (Number(st.odsl) || 0) + 1); }
     else if (cmd === 'final') { if (st.phase !== 'final') { st.phase = 'final'; st.odsl = 0; } }
-    await tx`update qquiz.kv set v = ${tx.json(st)}, zmiana = now() where klucz = 'stan'`;
+    await tx`update qquiz.kv set v = ${tx.json(st)}, zmiana = now() where klucz = ${pk(x.p, 'stan')}`;
     return { ok: 1, phase: st.phase, i: st.i, st };
   });
   if (!r.ok) return r;
   try {
-    if (prevGame) { await fotoPurge(x.sql); await archiveLive(x.sql, prevGame, c, prevN); }
-    if (r.st.phase === 'final') await archiveLive(x.sql, r.st.game, c, r.st.ids.length);
+    if (prevGame) { await fotoPurge(x.sql); await archiveLive(x.sql, x.p, prevGame, c, prevN); }
+    if (r.st.phase === 'final') await archiveLive(x.sql, x.p, r.st.game, c, r.st.ids.length);
   } catch (e) { console.error(e); }
   return { ok: 1, phase: r.phase, i: r.i };
 }
@@ -724,18 +732,18 @@ async function pAnswer(x: X, d: O) {
     if (t.kind === 'opin' || !(ch >= 0 && ch < t.o.length && ch === Math.floor(ch))) return { ok: 0 };
     const who = t.kind === 'open' ? String(d.who || '').replace(/\s+/g, ' ').trim().slice(0, 60) : '';
     if (t.kind === 'open' && who.length < 3) return { ok: 0, who: 1 };
-    await x.sql`insert into qquiz.ankiety_odp (sesja, i, tok, rodzaj, wartosc, kto) values (${ps.sid}, ${ps.i}, ${tok}, 'G', ${String(ch)}, ${who})`;
+    await x.sql`insert into qquiz.ankiety_odp (prow, sesja, i, tok, rodzaj, wartosc, kto) values (${x.p}, ${ps.sid}, ${ps.i}, ${tok}, 'G', ${String(ch)}, ${who})`;
     return { ok: 1 };
   }
   const text = String(d.text || '').replace(/\s+/g, ' ').trim().slice(0, PMAXLEN), cid = String(d.cid || '').slice(0, 40);
   if (t.kind !== 'opin' || !text || !cid) return { ok: 0 };
   return await x.sql.begin(async (tx) => {
     await tx`select pg_advisory_xact_lock(hashtext(${'qq_op|' + tok}))`;
-    const [dup] = await tx`select 1 from qquiz.ankiety_odp where cid = ${cid} limit 1`;
+    const [dup] = await tx`select 1 from qquiz.ankiety_odp where prow = ${x.p} and cid = ${cid} limit 1`;
     if (dup) return { ok: 1, dup: 1 };
     const [{ n }] = await tx`select count(*)::int as n from qquiz.ankiety_odp where sesja = ${ps.sid} and i = ${ps.i} and tok = ${tok} and rodzaj = 'O'`;
     if (n >= PMAXOP) return { ok: 0, limit: 1 };
-    await tx`insert into qquiz.ankiety_odp (sesja, i, tok, rodzaj, wartosc, cid) values (${ps.sid}, ${ps.i}, ${tok}, 'O', ${text}, ${cid})`;
+    await tx`insert into qquiz.ankiety_odp (prow, sesja, i, tok, rodzaj, wartosc, cid) values (${x.p}, ${ps.sid}, ${ps.i}, ${tok}, 'O', ${text}, ${cid})`;
     return { ok: 1 };
   });
 }
@@ -744,25 +752,25 @@ async function pHost(x: X, d: O) {
   const cmd = d.cmd;
   if (cmd === 'phide') {
     const oid = String(d.oid || '');
-    if (oid) await x.sql`update qquiz.ankiety_odp set ukryta = true where id = (select id from qquiz.ankiety_odp where cid = ${oid} order by id limit 1)`;
+    if (oid) await x.sql`update qquiz.ankiety_odp set ukryta = true where id = (select id from qquiz.ankiety_odp where prow = ${x.p} and cid = ${oid} order by id limit 1)`;
     return { ok: 1 };
   }
   const ids0 = cmd === 'pstart' ? (await ptopics(x, x.c.pset)) : [];
   return await x.sql.begin(async (tx) => {
-    await tx`insert into qquiz.kv (klucz, v) values ('pstan', ${tx.json(x.k.pstan)}) on conflict do nothing`;
-    const [row] = await tx`select v from qquiz.kv where klucz = 'pstan' for update`;
+    await tx`insert into qquiz.kv (klucz, v) values (${pk(x.p, 'pstan')}, ${tx.json(x.k.pstan)}) on conflict do nothing`;
+    const [row] = await tx`select v from qquiz.kv where klucz = ${pk(x.p, 'pstan')} for update`;
     let ps: O = row.v;
     if (cmd === 'pstart') {
       if (!ids0.length) return { ok: 0, error: 'Brak aktywnych tematów w zestawie „' + x.c.pset + '”.' };
-      ps = { sid: 'p' + Date.now(), phase: 'topic', i: 0, ids: ids0.map((t) => t.id) };
-      const now = new Date(), rows = ids0.map((t, i) => ({ sesja: ps.sid, czas: now, nazwa: '', zestaw: x.c.pset, nr: i + 1, rodzaj: KIND_NAME[t.kind], temat: t.t, opcje: t.o.join(' | ') }));
-      await tx`insert into qquiz.historia_glos ${tx(rows, 'sesja', 'czas', 'nazwa', 'zestaw', 'nr', 'rodzaj', 'temat', 'opcje')}`;
+      ps = { sid: newId('p', x.p), phase: 'topic', i: 0, ids: ids0.map((t) => t.id) };
+      const now = new Date(), rows = ids0.map((t, i) => ({ prow: x.p, sesja: ps.sid, czas: now, nazwa: '', zestaw: x.c.pset, nr: i + 1, rodzaj: KIND_NAME[t.kind], temat: t.t, opcje: t.o.join(' | ') }));
+      await tx`insert into qquiz.historia_glos ${tx(rows, 'prow', 'sesja', 'czas', 'nazwa', 'zestaw', 'nr', 'rodzaj', 'temat', 'opcje')}`;
     } else if (cmd === 'pnext') { if (ps.phase === 'topic') { if (ps.i + 1 < ps.ids.length) ps.i++; else ps.phase = 'end'; } }
     else if (cmd === 'pprev') { if (ps.phase === 'end') ps.phase = 'topic'; else if (ps.i > 0) ps.i--; }
     else if (cmd === 'pend') ps.phase = 'end';
-    else if (cmd === 'preset') ps = { sid: 'p' + Date.now(), phase: 'lobby', i: -1, ids: [] };
+    else if (cmd === 'preset') ps = { sid: newId('p', x.p), phase: 'lobby', i: -1, ids: [] };
     else return { ok: 0 };
-    await tx`update qquiz.kv set v = ${tx.json(ps)}, zmiana = now() where klucz = 'pstan'`;
+    await tx`update qquiz.kv set v = ${tx.json(ps)}, zmiana = now() where klucz = ${pk(x.p, 'pstan')}`;
     return { ok: 1, phase: ps.phase, i: ps.i };
   });
 }
@@ -770,7 +778,7 @@ async function pHost(x: X, d: O) {
 async function pHistAll(x: X) {
   const ses: O = {}, order: string[] = [];
   const S = (sid: string) => { if (!ses[sid]) { ses[sid] = { sid, start: 0, name: '', set: '', topics: {}, first: 0, last: 0, logged: false }; order.push(sid); } return ses[sid]; };
-  (await x.sql`select sesja, czas, nazwa, zestaw, nr, rodzaj, temat, opcje from qquiz.historia_glos order by id`).forEach((r) => {
+  (await x.sql`select sesja, czas, nazwa, zestaw, nr, rodzaj, temat, opcje from qquiz.historia_glos where prow = ${x.p} order by id`).forEach((r) => {
     const sid = String(r.sesja); if (!sid) return;
     const s = S(sid); s.logged = true;
     if (r.czas) s.start = new Date(r.czas).getTime();
@@ -780,12 +788,12 @@ async function pHistAll(x: X) {
   });
   const cur = x.k.pstan;
   if (cur.ids && cur.ids.length && !ses[cur.sid]) {
-    const y = S(cur.sid); y.start = Number(String(cur.sid).slice(1)) || 0;
+    const y = S(cur.sid); y.start = idTime(cur.sid);
     for (let i = 0; i < cur.ids.length; i++) { const t = await ptopicById(x, cur.ids[i]); if (t) y.topics[i] = { i, kind: t.kind, t: t.t, o: t.o }; }
   }
-  (await x.sql`select czas, sesja, i, tok, rodzaj, wartosc, cid, ukryta, kto from qquiz.ankiety_odp order by id`).forEach((q) => {
+  (await x.sql`select czas, sesja, i, tok, rodzaj, wartosc, cid, ukryta, kto from qquiz.ankiety_odp where prow = ${x.p} order by id`).forEach((q) => {
     const r = [q.czas, q.sesja, q.i, q.tok, q.rodzaj, q.wartosc, q.cid, q.ukryta ? 'TAK' : '', q.kto];
-    const sid = String(r[1]); if (!sid || sid === 'p0') return;
+    const sid = String(r[1]); if (!sid || /^p0(_|$)/.test(sid)) return;
     const s = S(sid), i = Number(r[2]), tm = r[0] ? new Date(r[0]).getTime() : 0;
     if (tm) { if (!s.first || tm < s.first) s.first = tm; if (tm > s.last) s.last = tm; }
     let t = s.topics[i];
@@ -793,7 +801,7 @@ async function pHistAll(x: X) {
     (t.rows || (t.rows = [])).push(r);
   });
   return order.map((sid) => {
-    const s = ses[sid]; if (!s.start) s.start = s.first || Number(String(sid).slice(1)) || 0;
+    const s = ses[sid]; if (!s.start) s.start = s.first || idTime(sid);
     const ts = Object.keys(s.topics).map(Number).sort((a, b) => a - b).map((i) => pHistTopic(s.topics[i]));
     const people: O = {}; ts.forEach((t) => { (t._who || []).forEach((w: string) => { people[w] = 1; }); delete t._who; });
     return { sid, start: s.start, name: s.name, set: s.set, logged: s.logged, topics: ts, people: Object.keys(people).length, answers: ts.reduce((a, t) => a + (t.kind === 'opin' ? t.total : t.voters), 0) };
@@ -839,9 +847,9 @@ const pActive = (k: K) => k.pstan.phase === 'topic';
 async function usedQuestions(x: X) {
   const st = x.k.stan, cur = st.phase !== 'lobby' && !inIntro(st) ? st.i : -1, by: O = {};
   (await x.sql`select p.v->>'id' id, p.v->>'q' q, max(g.czas) czas from qquiz.gry g
-      left join (select gra, max(i) i from qquiz.live group by gra) l on l.gra = g.gra
+      left join (select gra, max(i) i from qquiz.live where prow = ${x.p} group by gra) l on l.gra = g.gra
       cross join lateral jsonb_array_elements(g.pyt) with ordinality p(v, nr)
-      where p.nr - 1 <= greatest(coalesce(l.i, -1), case when g.gra = ${st.game} then ${cur}::int else -1 end)
+      where g.prow = ${x.p} and p.nr - 1 <= greatest(coalesce(l.i, -1), case when g.gra = ${st.game} then ${cur}::int else -1 end)
       group by 1, 2`).forEach((r) => {
     const t = new Date(r.czas).getTime();
     for (const k of ['i' + r.id, 'q' + nkey(r.q)]) by[k] = Math.max(by[k] || 0, t);
@@ -858,7 +866,7 @@ async function admLoad(x: X) {
     puse: (await ptopics(x, c.pset)).map((t) => t.row),
     game: { phase: st.phase, i: st.i, n: st.ids.length, active: gameActive(x.k) },
     use: (await pick(x, 'g' + Date.now())).map((q) => rowOf(rows, q.id)), random: c.random, title: c.title, sub: c.sub, swieta: x.k.swieta,
-    weakPin: c.pinLen < 8, imp: 1, gexp: 0, wyn: 1, uzyte: 1,
+    weakPin: c.pinLen < 8, wlasc: x.p ? 0 : 1, imp: 1, gexp: 0, wyn: 1, uzyte: 1,
   };
 }
 async function admSet(x: X, changes: O[]) {
@@ -873,11 +881,11 @@ async function admSet(x: X, changes: O[]) {
   }
   for (const ch of changes) {
     const v = String(ch.value === undefined ? '' : ch.value).trim();
-    if (ch.label === PIN_LABEL) { await putKv(x.sql, 'pin', { h: await hashPin(v), n: v.length }); await log(x.sql, M, 'panel', 'zmiana PIN-u'); }
+    if (ch.label === PIN_LABEL) { await putKv(x.sql, x.p, 'pin', { h: await hashPin(v), n: v.length }); await log(x.sql, M, 'panel', 'zmiana PIN-u', x.p); }
     else by[ch.label].value = v;
   }
-  await putKv(x.sql, 'ustawienia', x.k.ustawienia);
-  if (changes.some((ch) => ch.label === FOTO_LABEL && String(ch.value) !== 'Włączone')) await x.sql`delete from qquiz.foto`;
+  await putKv(x.sql, x.p, 'ustawienia', x.k.ustawienia);
+  if (changes.some((ch) => ch.label === FOTO_LABEL && String(ch.value) !== 'Włączone')) await x.sql`delete from qquiz.foto where gra = ${x.k.stan.game}`;
   return { ok: 1 };
 }
 // Normalizacja pytania z panelu (te same zasady co w Apps Script).
@@ -929,8 +937,8 @@ function checkRow(l: L, list: O[], row: unknown, orig: unknown): { it?: O; error
   if (String(it.v[l.col]).replace(/^'/, '') !== String(orig).replace(/^'/, '') && String(it.v[l.col]) !== String(orig)) return { error: l.what + ' w wierszu ' + r + ' ' + l.gone + ' w międzyczasie. Odśwież listę.' };
   return { it };
 }
-async function renumber(sql: Sql, l: L) {
-  await sql.unsafe(`update qquiz.${l.tab} p set poz = s.n from (select id, row_number() over (order by poz, id) as n from qquiz.${l.tab}) s where p.id = s.id and p.poz <> s.n`);
+async function renumber(sql: Sql, p: string, l: L) {
+  await sql.unsafe(`update qquiz.${l.tab} p set poz = s.n from (select id, row_number() over (order by poz, id) as n from qquiz.${l.tab} where prow = $1) s where p.id = s.id and p.poz <> s.n`, [p]);
 }
 async function listSave(x: X, l: L, d: O, v: string[], busy: boolean, busyMsg: string) {
   const list = l.tab === 'pytania' ? await x.qrows() : await x.prows(), row = Number(d.row) || 0;
@@ -945,26 +953,26 @@ async function listSave(x: X, l: L, d: O, v: string[], busy: boolean, busyMsg: s
     if (busy) return { ok: 0, error: busyMsg };
     poz = after - 1 + 0.5;   // po przenumerowaniu poz = miejsce na liście (1, 2, …)
   } else poz = list.length + 1;
-  await renumber(x.sql, l);
-  await x.sql.unsafe(`insert into qquiz.${l.tab} (poz, v) values ($1, $2)`, [poz, x.sql.json(v) as never]);
-  await renumber(x.sql, l);
+  await renumber(x.sql, x.p, l);
+  await x.sql.unsafe(`insert into qquiz.${l.tab} (poz, v, prow) values ($1, $2, $3)`, [poz, x.sql.json(v) as never, x.p]);
+  await renumber(x.sql, x.p, l);
   return { ok: 1, row: after >= 2 && after < list.length + 1 ? after + 1 : list.length + 2 };
 }
 async function listShift(x: X, l: L, d: O, kind: 'delete' | 'move') {
   const list = l.tab === 'pytania' ? await x.qrows() : await x.prows(), row = Number(d.row), ch = checkRow(l, list, row, d.orig);
   if (ch.error) return { ok: 0, error: ch.error };
-  if (kind === 'delete') { await x.sql.unsafe(`delete from qquiz.${l.tab} where id = $1`, [ch.it!.id]); await renumber(x.sql, l); return { ok: 1 }; }
+  if (kind === 'delete') { await x.sql.unsafe(`delete from qquiz.${l.tab} where id = $1`, [ch.it!.id]); await renumber(x.sql, x.p, l); return { ok: 1 }; }
   const to = Number(d.to) || (row + (Number(d.dir) < 0 ? -1 : 1));
   if (to < 2 || to > list.length + 1 || to === row) return { ok: 1 };
-  await renumber(x.sql, l);
+  await renumber(x.sql, x.p, l);
   await x.sql.unsafe(`update qquiz.${l.tab} set poz = $1 where id = $2`, [(to - 1) + (row < to ? 0.5 : -0.5), ch.it!.id]);
-  await renumber(x.sql, l);
+  await renumber(x.sql, x.p, l);
   return { ok: 1 };
 }
 async function addCategory(x: X, cat: string) {
   if (!cat || cat === 'Wszystkie' || x.k.kategorie.indexOf(cat) >= 0) return;
   x.k.kategorie.push(cat);
-  await putKv(x.sql, 'kategorie', x.k.kategorie);
+  await putKv(x.sql, x.p, 'kategorie', x.k.kategorie);
 }
 // Wczytanie wielu pytań lub tematów (plik XLSX/CSV z panelu albo karta arkusza): dopisanie na końcu albo zastąpienie listy.
 async function bulk(x: X, l: L, rows: unknown[][], mode: string, strict: boolean) {
@@ -980,11 +988,11 @@ async function bulk(x: X, l: L, rows: unknown[][], mode: string, strict: boolean
   if (!vals.length) return { ok: 0, error: 'W pliku nie ma ' + (isQ ? 'pytań' : 'tematów') + '.' };
   if (mode === 'replace') {
     if (isQ ? gameActive(x.k) : pActive(x.k)) return { ok: 0, error: isQ ? 'Trwa gra na żywo. Listę pytań można zastąpić w lobby albo po wyniku końcowym.' : 'Trwa sesja głosowania. Listę tematów można zastąpić przed startem albo po zakończeniu.' };
-    await x.sql.unsafe(`delete from qquiz.${l.tab}`);
+    await x.sql.unsafe(`delete from qquiz.${l.tab} where prow = $1`, [x.p]);
   }
-  const [{ m }] = await x.sql.unsafe(`select coalesce(max(poz), 0) as m from qquiz.${l.tab}`);
-  const recs = vals.map((v, i) => ({ poz: Number(m) + i + 1, v: x.sql.json(v as never) }));
-  for (let i = 0; i < recs.length; i += 500) await x.sql`insert into ${x.sql('qquiz.' + l.tab)} ${x.sql(recs.slice(i, i + 500), 'poz', 'v')}`;
+  const [{ m }] = await x.sql.unsafe(`select coalesce(max(poz), 0) as m from qquiz.${l.tab} where prow = $1`, [x.p]);
+  const recs = vals.map((v, i) => ({ prow: x.p, poz: Number(m) + i + 1, v: x.sql.json(v as never) }));
+  for (let i = 0; i < recs.length; i += 500) await x.sql`insert into ${x.sql('qquiz.' + l.tab)} ${x.sql(recs.slice(i, i + 500), 'prow', 'poz', 'v')}`;
   if (isQ) for (const v of vals) await addCategory(x, v[0]);
   return { ok: 1, n: vals.length };
 }
@@ -1009,7 +1017,12 @@ async function admPTicket(x: X, d: O) {
 async function admin(x: X, d: O): Promise<O> {
   const pe = await pinErr(x, d.pin); if (pe) return pe;
   const op = d.op;
-  if (op === 'load') return await admLoad(x);
+  if (op === 'load') {
+    if (x.p) await x.sql`update qquiz.prowadzacy set ostatnio = now() where kod = ${x.p} and (ostatnio is null or ostatnio < now() - interval '10 minutes')`;
+    return await admLoad(x);
+  }
+  if (x.p && (op === 'traffic' || op === 'season')) return { ok: 0, error: 'Ta część panelu należy do właściciela QUOZ.' };
+  if (/^b[A-Z]/.test(String(op || ''))) return x.p ? { ok: 0, error: 'Ta część panelu należy do właściciela QUOZ.' } : await bliscy(x, d);
   if (op === 'traffic') return await traffic(x.sql, Number(d.days) || 90);
   if (op === 'phist') return { ok: 1, sessions: await pHistAll(x), title: x.c.title, gexp: 0 };
   if (op === 'pexport') return { ok: 0, error: 'Quiz działa na nowym serwerze: historię pobierzesz jako plik XLSX (przycisk „Pobierz XLSX”), który otworzysz także w Arkuszach Google.' };
@@ -1019,17 +1032,17 @@ async function admin(x: X, d: O): Promise<O> {
     const rodzaj = d.rodzaj === 'wolne' ? 'wolne' : 'live', klucz = String(d.klucz || '').slice(0, 200);
     if (!klucz) return { ok: 0, error: 'Brak gry do usunięcia.' };
     if (rodzaj === 'live' && klucz === x.k.stan.game && gameActive(x.k)) return { ok: 0, error: 'Ta gra właśnie trwa. Usuniesz ją z panelu po wyniku końcowym.' };
-    await x.sql`insert into qquiz.ukryte (rodzaj, klucz) values (${rodzaj}, ${klucz}) on conflict (rodzaj, klucz) do update set czas = now()`;
+    await x.sql`insert into qquiz.ukryte (prow, rodzaj, klucz) values (${x.p}, ${rodzaj}, ${pk(x.p, klucz)}) on conflict (rodzaj, klucz) do update set czas = now()`;
     return await wyniki(x);
   }
   if (op === 'phname') {
     const name = String(d.name || '').replace(/\s+/g, ' ').trim().slice(0, 80);
-    const r = await x.sql`update qquiz.historia_glos set nazwa = ${esc1(name)} where sesja = ${String(d.sid || '')}`;
+    const r = await x.sql`update qquiz.historia_glos set nazwa = ${esc1(name)} where prow = ${x.p} and sesja = ${String(d.sid || '')}`;
     return r.count ? { ok: 1, sessions: await pHistAll(x) } : { ok: 0, error: 'Tej sesji nie ma w spisie historii (sesja sprzed zapisu historii).' };
   }
   const r: O = await x.sql.begin(async (tx) => {
-    await tx`select pg_advisory_xact_lock(hashtext('qq_admin'))`;
-    const t = new X(tx as unknown as Sql); await t.init();
+    await tx`select pg_advisory_xact_lock(hashtext(${pk(x.p, 'qq_admin')}))`;
+    const t = new X(tx as unknown as Sql, x.p); await t.init();
     let res: O;
     const Q = (v: string[]) => v;
     if (op === 'set') res = await admSet(t, Array.isArray(d.changes) ? d.changes : []);
@@ -1064,15 +1077,128 @@ async function admin(x: X, d: O): Promise<O> {
       await tx`insert into wspolne.ustawienia (modul, klucz, wartosc) values ('quoz', 'swieta', ${tx.json(!!d.on)}) on conflict (modul, klucz) do update set wartosc = excluded.wartosc`;
       res = { ok: 1 };
     } else return { ok: 0, error: 'Nieznana operacja' };
-    if (res.ok && op !== 'season' && op !== 'set') await touchTresc(tx as unknown as Sql);
-    if (res.ok && op === 'set') await touchTresc(tx as unknown as Sql);
+    if (res.ok && op !== 'season' && op !== 'set') await touchTresc(tx as unknown as Sql, x.p);
+    if (res.ok && op === 'set') await touchTresc(tx as unknown as Sql, x.p);
     return res;
   });
   if (!r.ok) return r;
-  const fresh = await new X(x.sql).init();
+  const fresh = await new X(x.sql, x.p).init();
   const out: O = await admLoad(fresh);
   if (r.n !== undefined) out.n = r.n;
   return out;
+}
+
+// ---------- quizy bliskich: zakładka „Bliscy” w panelu właściciela ----------
+// Właściciel zakłada quiz, podaje osobie link z kodem (?q=kod) i PIN, może dołożyć jej swoje pytania, wyłączyć quiz albo go usunąć.
+// Widzi tylko liczby, bez treści cudzych pytań i wyników. PIN wraca do przeglądarki tylko raz, przy utworzeniu; w bazie jest skrót.
+const BRAK = { ok: 0, brak: 1, error: 'Tego quizu nie ma albo jest wyłączony. Sprawdź link u osoby, która go przysłała.' };
+const BLISCY_MAX = 30;
+const PTABS = ['pytania', 'ankiety', 'pseudonimy', 'live', 'wolne', 'gp_odp', 'ankiety_odp', 'historia_glos', 'historia', 'gry', 'ukryte'];
+// Kod quizu z żądania: '' = quiz właściciela, null = nieznany albo wyłączony.
+async function przestrzen(sql: Sql, kod: unknown): Promise<string | null> {
+  if (kod === undefined || kod === null || kod === '') return '';
+  const k = String(kod).toLowerCase(); if (!KOD_RE.test(k)) return null;
+  const [r] = await sql`select 1 from qquiz.prowadzacy where kod = ${k} and aktywny`;
+  return r ? k : null;
+}
+const losowe = (abc: string, n: number) => {
+  let out = ''; const lim = 256 - 256 % abc.length;
+  while (out.length < n) for (const b of crypto.getRandomValues(new Uint8Array(16))) if (b < lim && out.length < n) out += abc[b % abc.length];
+  return out;
+};
+// Ustawienia nowego quizu: te same pola co u właściciela, bez Grand Prix, folderu na Dysku i adresów (należą do arkusza właściciela).
+// Pola związane z wydarzeniami właściciela wracają do wartości początkowych, pozostałe (np. czas na pytanie) przechodzą bez zmian.
+const NOWE: O = {
+  'Nazwa quizu': 'Quiz', 'Podtytuł (np. nazwa wydarzenia)': '', 'Tryb gry': 'Na żywo', 'Kategoria do gry': 'Wszystkie', [SUB_LABEL]: '',
+  'Zestaw głosowań i opinii': 'Wszystkie', 'Liczba pytań w quizie': '10', 'Runda quizu': 'Wszystkie', 'Drużyny (nazwy po przecinku)': '',
+  'Logo (nazwa pliku z folderu lub adres)': '', 'Dane uczestnika (opcjonalne)': 'Wyłączone', 'Odblokowane pytania (tryb dowolny)': 'Wszystkie',
+  'Tryb dowolny: otwarty od': '', 'Tryb dowolny: otwarty do': '', 'Ponowne głosowanie (peer instruction)': 'Nie', [FOTO_LABEL]: 'Wyłączone',
+};
+export function noweUstawienia(list: O[]): O[] {
+  const out: O[] = []; let off = false;
+  list.forEach((o) => {
+    if (o.section !== undefined) off = /GRAND PRIX|MULTIMEDIA|ADRESY/i.test(String(o.section));
+    if (off || o.readonly) return;
+    if (o.section !== undefined) { out.push({ section: o.section }); return; }
+    const n: O = { ...o, value: Object.prototype.hasOwnProperty.call(NOWE, o.label) ? NOWE[o.label] : o.label === PIN_LABEL ? '' : o.value };
+    if (n.opts && !n.strict && /^(Nazwa quizu|Podtytuł)/.test(o.label)) delete n.opts;
+    out.push(n);
+  });
+  return out;
+}
+// Kopia pytań właściciela z wybranych kategorii: wszystkie włączone, bez powtórzeń tych, które już są w quizie tej osoby.
+// Zdjęcia i nagrania z folderu właściciela dostają pełny adres, bo nowy quiz nie zna mapy folderu.
+async function kopiuj(x: X, kod: string, kat: string[]) {
+  const t = await new X(x.sql, kod).init(), klucz = (v: string[]) => nkey(v[0]) + '|' + nkey(v[1]), jest = new Set((await t.qrows()).map((r) => klucz(r.v)));
+  const rows = (await x.qrows()).filter((r) => r.v[1] && kat.indexOf(String(r.v[0])) >= 0 && !jest.has(klucz(r.v))).map((r) => {
+    const v = r.v.map(str); while (v.length < QCOLS) v.push('');
+    const id = v[9] ? x.k.folder[v[9].trim().toLowerCase()] : '';
+    if (id) v[9] = 'https://drive.google.com/file/d/' + id + '/view';
+    v[7] = 'TAK'; return v;
+  });
+  if (!rows.length) return 0;
+  const r = await bulk(t, LQ, rows, 'append', false);
+  return r.ok ? rows.length : 0;
+}
+async function bliscyLista(x: X) {
+  const rows = await x.sql`select p.kod, p.nazwa, p.aktywny, p.utworzono, p.ostatnio,
+      (select count(*)::int from qquiz.pytania q where q.prow = p.kod) pytan,
+      (select count(distinct gra)::int from qquiz.live l where l.prow = p.kod and l.i >= 0) gier,
+      (select v->>'phase' from qquiz.kv where klucz = p.kod || '/stan') faza
+    from qquiz.prowadzacy p order by p.utworzono`;
+  const kat: O = {}; (await x.qrows()).forEach((r) => { if (r.v[1]) kat[r.v[0]] = (kat[r.v[0]] || 0) + 1; });
+  return { ok: 1, max: BLISCY_MAX, kategorie: Object.keys(kat).map((n) => ({ n, ile: kat[n] })),
+    bliscy: rows.map((r) => ({ kod: r.kod, nazwa: r.nazwa, on: r.aktywny ? 1 : 0, od: r.utworzono, ost: r.ostatnio, pytan: r.pytan, gier: r.gier,
+      trwa: ['question', 'discuss', 'reveal', 'ranking', 'break'].indexOf(r.faza) >= 0 ? 1 : 0 })) };
+}
+async function bliscy(x: X, d: O): Promise<O> {
+  const op = d.op, kod = String(d.kod_b || ''), kat = (Array.isArray(d.kat) ? d.kat : []).map(String);
+  if (op === 'bLista') return await bliscyLista(x);
+  const r: O = await x.sql.begin(async (tx) => {
+    const t = tx as unknown as Sql, o = await new X(t).init();
+    await tx`select pg_advisory_xact_lock(hashtext('qq_bliscy'))`;
+    if (op === 'bDodaj') {
+      const nazwa = clean(d.nazwa, 40); if (!nazwa) return { ok: 0, error: 'Podaj imię osoby.' };
+      const [{ n }] = await tx`select count(*)::int as n from qquiz.prowadzacy`;
+      if (n >= BLISCY_MAX) return { ok: 0, error: 'Można założyć najwyżej ' + BLISCY_MAX + ' quizów. Usuń któryś z nieużywanych.' };
+      let k = ''; const pin = losowe('0123456789', 8);
+      for (;;) { k = losowe('abcdefghjkmnpqrstuvwxyz23456789', 5); if ((await tx`insert into qquiz.prowadzacy (kod, nazwa) values (${k}, ${nazwa}) on conflict do nothing returning kod`).length) break; }
+      await putKv(t, k, 'pin', { h: await hashPin(pin), n: pin.length });
+      await putKv(t, k, 'ustawienia', noweUstawienia(o.k.ustawienia));
+      await putKv(t, k, 'kategorie', []);
+      await putKv(t, k, 'stan', { game: newId('g', k), phase: 'lobby', i: -1, ids: [], startedAt: 0 });
+      await putKv(t, k, 'pstan', { sid: newId('p', k), phase: 'lobby', i: -1, ids: [] });
+      const ile = kat.length ? await kopiuj(o, k, kat) : 0;
+      if (!ile) await putKv(t, k, 'kategorie', ['Ogólne']);
+      await log(t, M, 'panel', 'nowy quiz bliskiej osoby', k);
+      return { ok: 1, nowy: { kod: k, pin, nazwa }, n: ile };
+    }
+    const [b] = await tx`select kod, nazwa from qquiz.prowadzacy where kod = ${kod} for update`;
+    if (!b) return { ok: 0, error: 'Tego quizu już nie ma. Odśwież listę.' };
+    if (op === 'bPin') {
+      const pin = losowe('0123456789', 8);
+      await putKv(t, kod, 'pin', { h: await hashPin(pin), n: pin.length });
+      await tx`delete from wspolne.limity where klucz = ${pk(kod, 'qq_pinfail')}`;
+      await log(t, M, 'panel', 'nowy PIN quizu bliskiej osoby', kod);
+      return { ok: 1, nowy: { kod, pin, nazwa: b.nazwa } };
+    }
+    if (op === 'bKopia') {
+      if (!kat.length) return { ok: 0, error: 'Zaznacz co najmniej jedną kategorię.' };
+      await tx`select pg_advisory_xact_lock(hashtext(${pk(kod, 'qq_admin')}))`;
+      return { ok: 1, n: await kopiuj(o, kod, kat) };
+    }
+    if (op === 'bStan') { await tx`update qquiz.prowadzacy set aktywny = ${!!d.on} where kod = ${kod}`; return { ok: 1 }; }
+    if (op === 'bUsun') {
+      for (const tab of PTABS) await tx.unsafe(`delete from qquiz.${tab} where prow = $1`, [kod]);
+      await tx`delete from qquiz.foto where right(gra, 6) = ${'_' + kod}`;
+      await tx`delete from qquiz.kv where klucz like ${kod + '/%'}`;
+      await tx`delete from qquiz.prowadzacy where kod = ${kod}`;
+      await log(t, M, 'panel', 'usunięcie quizu bliskiej osoby', kod);
+      return { ok: 1 };
+    }
+    return { ok: 0, error: 'Nieznana operacja' };
+  });
+  return r.ok ? { ...await bliscyLista(await new X(x.sql).init()), ...r } : r;
 }
 
 // ---------- zakładka „Wyniki” w panelu ----------
@@ -1080,18 +1206,18 @@ async function admin(x: X, d: O): Promise<O> {
 // „Usuń z panelu” zapisuje grę w qquiz.ukryte: dane zostają w bazie i w raporcie do arkusza Google.
 async function wyniki(x: X) {
   const sql = x.sql, hid: O = {};
-  (await sql`select rodzaj, klucz, czas from qquiz.ukryte`).forEach((r) => { hid[r.rodzaj + '|' + r.klucz] = new Date(r.czas).getTime(); });
+  (await sql`select rodzaj, klucz, czas from qquiz.ukryte where prow = ${x.p}`).forEach((r) => { hid[r.rodzaj + '|' + (x.p ? r.klucz.slice(x.p.length + 1) : r.klucz)] = new Date(r.czas).getTime(); });
   const gry: O = {};
-  (await sql`select gra, quiz, jsonb_array_length(pyt) n from qquiz.gry`).forEach((r) => { gry[r.gra] = r; });
+  (await sql`select gra, quiz, jsonb_array_length(pyt) n from qquiz.gry where prow = ${x.p}`).forEach((r) => { gry[r.gra] = r; });
   const hq: O = {};
-  (await sql`select gra, min(quiz) quiz, min(lpytan) lp from qquiz.historia group by gra`).forEach((r) => { hq[r.gra] = r; });
+  (await sql`select gra, min(quiz) quiz, min(lpytan) lp from qquiz.historia where prow = ${x.p} group by gra`).forEach((r) => { hq[r.gra] = r; });
   const live = (await sql`select gra, min(czas) od, max(czas) koniec, count(distinct gracz) graczy, count(*) filter (where i >= 0) odp, max(i) maxi
-      from qquiz.live group by gra order by min(czas) desc`)
+      from qquiz.live where prow = ${x.p} group by gra order by min(czas) desc`)
     .filter((r) => !hid['live|' + r.gra] && Number(r.odp) > 0)
     .map((r) => ({ klucz: r.gra, czas: r.od, koniec: r.koniec, quiz: (gry[r.gra] || {}).quiz || (hq[r.gra] || {}).quiz || '', graczy: Number(r.graczy),
       pytan: gry[r.gra] ? Number(gry[r.gra].n) : (Number((hq[r.gra] || {}).lp) || Number(r.maxi) + 1), biezaca: r.gra === x.k.stan.game, trwa: r.gra === x.k.stan.game && gameActive(x.k) }));
   const by: O = {};
-  (await sql`select czas, pseudonim, quiz from qquiz.wolne order by id`).forEach((r) => {
+  (await sql`select czas, pseudonim, quiz from qquiz.wolne where prow = ${x.p} order by id`).forEach((r) => {
     // sesja Wyzwania ukryta do chwili usunięcia; późniejsze wyniki z tego dnia wracają na listę
     const k = (r.quiz || '') + '|' + dayOf(new Date(r.czas)), h = hid['wolne|' + k]; if (h && new Date(r.czas).getTime() <= h) return;
     const g = by[k] || (by[k] = { klucz: k, quiz: r.quiz || '', dzien: dayOf(new Date(r.czas)), czas: r.czas, ludzie: {}, prob: 0 });
@@ -1108,8 +1234,8 @@ async function wynik(x: X, d: O) {
   const sql = x.sql;
   if (d.rodzaj === 'wolne') {
     const k = String(d.klucz || ''), cut = k.lastIndexOf('|'), quiz = k.slice(0, cut), dzien = k.slice(cut + 1);
-    const rows0 = (await sql`select id, czas, pseudonim, pkt, dobre, uid, proba from qquiz.wolne where quiz = ${quiz} order by id`);
-    const [uk] = await sql`select czas from qquiz.ukryte where rodzaj = 'wolne' and klucz = ${k}`, cut0 = uk ? new Date(uk.czas).getTime() : 0;
+    const rows0 = (await sql`select id, czas, pseudonim, pkt, dobre, uid, proba from qquiz.wolne where prow = ${x.p} and quiz = ${quiz} order by id`);
+    const [uk] = await sql`select czas from qquiz.ukryte where rodzaj = 'wolne' and klucz = ${pk(x.p, k)}`, cut0 = uk ? new Date(uk.czas).getTime() : 0;
     const rows = rows0.filter((r) => dayOf(new Date(r.czas)) === dzien && new Date(r.czas).getTime() > cut0);
     const by: O = {};
     rows.forEach((r) => {
@@ -1127,7 +1253,8 @@ async function wynik(x: X, d: O) {
     return { ok: 1, rodzaj: 'wolne', klucz: k, quiz, dzien, rank };
   }
   const game = String(d.klucz || '');
-  const raw = await liveRaw(sql, game);
+  const [own] = await sql`select 1 from qquiz.live where gra = ${game} and prow = ${x.p} limit 1`;
+  const raw = own ? await liveRaw(sql, game) : [];
   if (!raw.length) return { ok: 0, error: 'Tej gry nie ma w bazie.' };
   const [g] = await sql`select quiz, pyt from qquiz.gry where gra = ${game}`;
   const uids = await uidMap(sql, game);
@@ -1179,10 +1306,11 @@ async function traffic(sql: Sql, days: number) {
 export async function importAll(sql: Sql, d: O, force = false) {
   return await sql.begin(async (tx) => {
     await tx`select pg_advisory_xact_lock(hashtext('qq_admin'))`;
-    const [{ n }] = await tx`select (select count(*) from qquiz.pytania) + (select count(*) from qquiz.ankiety) + (select count(*) from qquiz.live) + (select count(*) from qquiz.wolne) as n`;
+    const [{ n }] = await tx`select (select count(*) from qquiz.pytania where prow = '') + (select count(*) from qquiz.ankiety where prow = '') + (select count(*) from qquiz.live where prow = '') + (select count(*) from qquiz.wolne where prow = '') as n`;
     if (Number(n) > 0 && !force) return { ok: 0, error: 'Baza Quizu ma już dane; przeniesienie wykonuje się tylko raz. Pytania i tematy można dosłać pozycją „wyślij pytania i tematy z arkusza”.' };
-    for (const t of ['pytania', 'ankiety', 'pseudonimy', 'live', 'wolne', 'gp_odp', 'ankiety_odp', 'historia_glos', 'historia', 'foto']) await tx.unsafe(`delete from qquiz.${t}`);
-    await tx`delete from qquiz.kv where klucz not in ('stan', 'pstan')`;
+    for (const t of ['pytania', 'ankiety', 'pseudonimy', 'live', 'wolne', 'gp_odp', 'ankiety_odp', 'historia_glos', 'historia']) await tx.unsafe(`delete from qquiz.${t} where prow = ''`);
+    await tx`delete from qquiz.foto where gra not like '%\\_%'`;
+    await tx`delete from qquiz.kv where klucz not in ('stan', 'pstan') and klucz not like '%/%'`;
     const t = tx as unknown as Sql, cards: O = d.cards || {};
     const rowsOf = (name: string, cols: number) => (Array.isArray(cards[name]) ? cards[name] : []).slice(1)
       .filter((r: unknown[]) => Array.isArray(r) && r.some((v) => v !== '' && v !== null && v !== undefined))
@@ -1195,12 +1323,12 @@ export async function importAll(sql: Sql, d: O, force = false) {
     // ustawienia (bez PIN-u w treści) i PIN jako skrót
     const sets: O[] = (Array.isArray(d.settings) ? d.settings : []).map((o: O) => o.section !== undefined ? { section: String(o.section) } :
       { label: String(o.label), value: o.label === PIN_LABEL ? '' : cell(o.value), row: o.row, ...(o.cats ? { cats: 1, strict: !!o.strict } : Array.isArray(o.opts) ? { opts: o.opts.map(String), strict: !!o.strict } : {}), ...(o.kind ? { kind: o.kind } : {}), ...(o.readonly ? { readonly: true } : {}) });
-    await putKv(t, 'ustawienia', sets);
+    await putKv(t, '', 'ustawienia', sets);
     const pin = String(d.pin ?? '').trim();
-    await putKv(t, 'pin', /^\d{4,12}$/.test(pin) ? { h: await hashPin(pin), n: pin.length } : {});
-    await putKv(t, 'kategorie', (Array.isArray(d.kategorie) ? d.kategorie : []).map(String).map((s: string) => s.trim()).filter((s: string) => s && s !== 'Wszystkie'));
-    await putKv(t, 'folder', d.folder && typeof d.folder === 'object' ? d.folder : {});
-    await putKv(t, 'terminarz', Array.isArray(d.terminarz) ? d.terminarz : []);
+    await putKv(t, '', 'pin', /^\d{4,12}$/.test(pin) ? { h: await hashPin(pin), n: pin.length } : {});
+    await putKv(t, '', 'kategorie', (Array.isArray(d.kategorie) ? d.kategorie : []).map(String).map((s: string) => s.trim()).filter((s: string) => s && s !== 'Wszystkie'));
+    await putKv(t, '', 'folder', d.folder && typeof d.folder === 'object' ? d.folder : {});
+    await putKv(t, '', 'terminarz', Array.isArray(d.terminarz) ? d.terminarz : []);
     await ins('pytania', rowsOf('Pytania', QCOLS).map((v: unknown[], i: number) => ({ poz: i + 1, v: tx.json(v.map(cell) as never) })), ['poz', 'v']);
     await ins('ankiety', rowsOf('Ankiety', PCOLS).map((v: unknown[], i: number) => ({ poz: i + 1, v: tx.json(v.map(cell) as never) })), ['poz', 'v']);
     const seenN: O = {};
@@ -1231,12 +1359,12 @@ export async function importAll(sql: Sql, d: O, force = false) {
     if (d.swieta !== undefined) await tx`insert into wspolne.ustawienia (modul, klucz, wartosc) values ('quoz', 'swieta', ${tx.json(!!d.swieta)}) on conflict (modul, klucz) do update set wartosc = excluded.wartosc`;
     // gra i sesja głosowania zaczynają od lobby; wcześniejsze gry są w historii
     const now = Date.now();
-    await putKv(t, 'stan', { game: 'g' + now, phase: 'lobby', i: -1, ids: [], startedAt: 0 });
-    await putKv(t, 'pstan', { sid: 'p' + now, phase: 'lobby', i: -1, ids: [] });
+    await putKv(t, '', 'stan', { game: 'g' + now, phase: 'lobby', i: -1, ids: [], startedAt: 0 });
+    await putKv(t, '', 'pstan', { sid: 'p' + now, phase: 'lobby', i: -1, ids: [] });
     await touchTresc(t);
     await log(t, M, 'arkusz', 'przeniesienie z arkusza');
-    const [c] = await tx`select (select count(*) from qquiz.pytania)::int as p, (select count(*) from qquiz.ankiety)::int as a, (select count(*) from qquiz.live)::int as l,
-      (select count(*) from qquiz.wolne)::int as w, (select count(*) from qquiz.gp_odp)::int as g, (select count(*) from qquiz.ankiety_odp)::int as o, (select count(*) from qquiz.historia)::int as h`;
+    const [c] = await tx`select (select count(*) from qquiz.pytania where prow = '')::int as p, (select count(*) from qquiz.ankiety where prow = '')::int as a, (select count(*) from qquiz.live where prow = '')::int as l,
+      (select count(*) from qquiz.wolne where prow = '')::int as w, (select count(*) from qquiz.gp_odp where prow = '')::int as g, (select count(*) from qquiz.ankiety_odp where prow = '')::int as o, (select count(*) from qquiz.historia where prow = '')::int as h`;
     return { ok: 1, count: c, pin: !!pin };
   });
 }
@@ -1255,50 +1383,50 @@ async function tresc(sql: Sql, d: O) {
 }
 // Menu arkusza: koniec sezonu Grand Prix (klasyfikację arkusz kopiuje wcześniej do nowej karty) i usunięcie gracza.
 async function gpArchive(sql: Sql) {
-  const a = await sql`delete from qquiz.gp_odp`, b = await sql`delete from qquiz.pseudonimy where zakres = 'gp'`;
+  const a = await sql`delete from qquiz.gp_odp where prow = ''`, b = await sql`delete from qquiz.pseudonimy where zakres = 'gp'`;
   await log(sql, M, 'arkusz', 'koniec sezonu Grand Prix', String(a.count + b.count));
   return { ok: 1, n: a.count + b.count };
 }
 async function release(sql: Sql, name: string) {
   const key = nkey(name); if (!key) return { ok: 0, error: 'Podaj pseudonim.' };
   const k = await loadK(sql);
-  const a = await sql`delete from qquiz.pseudonimy where klucz = ${key}`;
+  const a = await sql`delete from qquiz.pseudonimy where prow = '' and klucz = ${key}`;
   const ids = (await sql`select id, gracz from qquiz.live where gra = ${k.stan.game}`).filter((r) => nkey(r.gracz) === key).map((r) => r.id);
   const b = ids.length ? await sql`delete from qquiz.live where id = any(${ids})` : { count: 0 };
-  await sql`delete from qquiz.foto where klucz = ${key}`;
+  await sql`delete from qquiz.foto where gra = ${k.stan.game} and klucz = ${key}`;
   await log(sql, M, 'arkusz', 'usunięcie gracza', key);
   return { ok: 1, n: a.count + b.count };
 }
 async function sync(sql: Sql, d: O) {
-  if (d.folder && typeof d.folder === 'object') await putKv(sql, 'folder', d.folder);
-  if (Array.isArray(d.terminarz)) await putKv(sql, 'terminarz', d.terminarz);
+  if (d.folder && typeof d.folder === 'object') await putKv(sql, '', 'folder', d.folder);
+  if (Array.isArray(d.terminarz)) await putKv(sql, '', 'terminarz', d.terminarz);
   return { ok: 1 };
 }
 // Raport do arkusza: karty w układzie z Apps Script. Karty treści (Pytania, Kategorie, Ankiety) tylko po zmianie w panelu.
 export async function report(sql: Sql, d: O = {}) {
   const x = await new X(sql).init(), c = x.c;
-  const [sig] = await sql`select concat_ws('|', (select max(zmiana) from qquiz.kv), (select max(id) from qquiz.live), (select max(id) from qquiz.wolne),
-    (select max(id) from qquiz.gp_odp), (select max(id) from qquiz.ankiety_odp), (select count(*) from qquiz.ankiety_odp where ukryta), (select max(id) from qquiz.historia_glos),
-    (select string_agg(nazwa, ',') from qquiz.historia_glos), (select max(id) from qquiz.historia), (select count(*) from qquiz.pseudonimy), (select max(czas) from qquiz.pseudonimy),
-    (select string_agg(uid, ',') from qquiz.pseudonimy)) as s`;
+  const [sig] = await sql`select concat_ws('|', (select max(zmiana) from qquiz.kv where klucz not like '%/%'), (select max(id) from qquiz.live where prow = ''), (select max(id) from qquiz.wolne where prow = ''),
+    (select max(id) from qquiz.gp_odp where prow = ''), (select max(id) from qquiz.ankiety_odp where prow = ''), (select count(*) from qquiz.ankiety_odp where prow = '' and ukryta), (select max(id) from qquiz.historia_glos where prow = ''),
+    (select string_agg(nazwa, ',') from qquiz.historia_glos where prow = ''), (select max(id) from qquiz.historia where prow = ''), (select count(*) from qquiz.pseudonimy where prow = ''), (select max(czas) from qquiz.pseudonimy where prow = ''),
+    (select string_agg(uid, ',') from qquiz.pseudonimy where prow = '')) as s`;
   const at = await (async () => { const b = new TextEncoder().encode(sig.s || ''); const h = await crypto.subtle.digest('SHA-256', b); return btoa(String.fromCharCode(...new Uint8Array(h))).slice(0, 24); })();
   const tat = x.k.tresc;
   if (d.since && d.since === at && (d.tsince === tat)) return { ok: 1, same: 1, at, tat };
   const sheets: O = {};
   const F = (v: unknown) => v ? new Date(v as string).toISOString() : '';
   sheets['Odpowiedzi'] = [['Czas', 'Pseudonim', 'Punkty', 'Poprawne', 'Dane uczestnika', 'Quiz', 'Próba'],
-    ...(await sql`select * from qquiz.wolne order by id`).map((r) => [F(r.czas), r.pseudonim, r.pkt, r.dobre, r.uid, r.quiz, r.proba])];
+    ...(await sql`select * from qquiz.wolne where prow = '' order by id`).map((r) => [F(r.czas), r.pseudonim, r.pkt, r.dobre, r.uid, r.quiz, r.proba])];
   sheets['Odpowiedzi live'] = [['Czas', 'Gra', 'Pseudonim', 'Pytanie', 'Wybór', 'Poprawna', 'Punkty', 'ms', 'Głosowanie', 'Drużyna'],
-    ...(await sql`select * from qquiz.live order by id`).map((r) => [F(r.czas), r.gra, r.gracz, r.i, r.wybor, r.ok, r.pkt, r.ms, r.i < 0 ? '' : r.runda, r.druzyna])];
+    ...(await sql`select * from qquiz.live where prow = '' order by id`).map((r) => [F(r.czas), r.gra, r.gracz, r.i, r.wybor, r.ok, r.pkt, r.ms, r.i < 0 ? '' : r.runda, r.druzyna])];
   sheets['Odpowiedzi GP'] = [['Czas', 'Runda', 'Klucz', 'Pseudonim', 'Próba', 'Punkty', 'Poprawne'],
-    ...(await gpRows(sql)).map((r) => [F(r[0]), ...r.slice(1)])];
+    ...(await gpRows(sql, '')).map((r) => [F(r[0]), ...r.slice(1)])];
   sheets['Odpowiedzi ankiet'] = [['Czas', 'Sesja', 'Temat (nr)', 'Kod urządzenia', 'Rodzaj', 'Wartość', 'Id opinii', 'Ukryta', 'Głosujący (głosowanie jawne)'],
-    ...(await sql`select * from qquiz.ankiety_odp order by id`).map((r) => [F(r.czas), r.sesja, r.i, r.tok, r.rodzaj, r.rodzaj === 'G' ? Number(r.wartosc) : r.wartosc, r.cid, r.ukryta ? 'TAK' : '', r.kto])];
+    ...(await sql`select * from qquiz.ankiety_odp where prow = '' order by id`).map((r) => [F(r.czas), r.sesja, r.i, r.tok, r.rodzaj, r.rodzaj === 'G' ? Number(r.wartosc) : r.wartosc, r.cid, r.ukryta ? 'TAK' : '', r.kto])];
   sheets['Historia głosowań'] = [['Sesja', 'Rozpoczęta', 'Nazwa', 'Zestaw', 'Nr', 'Rodzaj', 'Temat', 'Opcje (oddzielone |)'],
-    ...(await sql`select * from qquiz.historia_glos order by id`).map((r) => [r.sesja, F(r.czas), r.nazwa, r.zestaw, r.nr, r.rodzaj, r.temat, r.opcje])];
+    ...(await sql`select * from qquiz.historia_glos where prow = '' order by id`).map((r) => [r.sesja, F(r.czas), r.nazwa, r.zestaw, r.nr, r.rodzaj, r.temat, r.opcje])];
   sheets['Historia wyników'] = [['Data gry', 'Tryb', 'Identyfikator gry', 'Quiz', 'Miejsce', 'Pseudonim', 'Dane uczestnika', 'Punkty', 'Poprawne', 'Liczba pytań'],
-    ...(await sql`select * from qquiz.historia order by id`).map((r) => [F(r.czas_gry), r.tryb, r.gra, r.quiz, r.miejsce ?? '', r.pseudonim, r.dane, r.pkt ?? '', r.dobre ?? '', r.lpytan])];
-  const names = await sql`select * from qquiz.pseudonimy order by czas, zakres, klucz`;
+    ...(await sql`select * from qquiz.historia where prow = '' order by id`).map((r) => [F(r.czas_gry), r.tryb, r.gra, r.quiz, r.miejsce ?? '', r.pseudonim, r.dane, r.pkt ?? '', r.dobre ?? '', r.lpytan])];
+  const names = await sql`select * from qquiz.pseudonimy where prow = '' order by czas, zakres, klucz`;
   sheets['Pseudonimy'] = [['Gra', 'Klucz', 'Pseudonim', 'Kod urządzenia', 'Czas', 'Dane uczestnika (niewidoczne na ekranie)'],
     ...names.map((r) => [r.zakres, r.klucz, r.pseudonim, r.tok, F(r.czas), r.uid])];
   // Ranking: tryb dowolny albo bieżąca gra na żywo (jak karta Ranking w Apps Script; kolumny wykresu Z:AA zostają)
@@ -1306,10 +1434,10 @@ export async function report(sql: Sql, d: O = {}) {
   if (c.mode === 'free') {
     const u = await uidMap(sql, 'free');
     sheets['Ranking'] = [['Tryb dowolny · ' + c.title + (c.sub ? ' · ' + c.sub : '') + ' ' + (c.freeBest ? '(najlepszy wynik gracza)' : '(pierwsza próba gracza)'), '', '', '', ''],
-      ['Miejsce', 'Pseudonim', 'Punkty', 'Poprawne', 'Dane uczestnika'], ...(await freeRanking(sql, c)).slice(0, 295).map((p, i) => [i + 1, p.name, p.pts, p.good, u[nkey(p.name)] || ''])];
+      ['Miejsce', 'Pseudonim', 'Punkty', 'Poprawne', 'Dane uczestnika'], ...(await freeRanking(sql, '', c)).slice(0, 295).map((p, i) => [i + 1, p.name, p.pts, p.good, u[nkey(p.name)] || ''])];
   } else {
     const u = await uidMap(sql, st.game), rk = liveScores(await liveRaw(sql, st.game), c.streak);
-    sheets['Ranking'] = [[rk.length ? 'Gra na żywo · ' + c.title + (c.sub ? ' · ' + c.sub : '') + ' · ' + fmtMin(Number(String(st.game).slice(1)) || Date.now()) : 'Gra na żywo · czekamy na graczy', '', '', '', ''],
+    sheets['Ranking'] = [[rk.length ? 'Gra na żywo · ' + c.title + (c.sub ? ' · ' + c.sub : '') + ' · ' + fmtMin(idTime(st.game) || Date.now()) : 'Gra na żywo · czekamy na graczy', '', '', '', ''],
       ['Miejsce', 'Pseudonim', 'Punkty', 'Poprawne', 'Dane uczestnika'], ...rk.slice(0, 295).map((p, i) => [i + 1, p.name, p.pts, p.good, u[nkey(p.name)] || ''])];
   }
   const gp = await gpRanking(x), m = gp.maxRound || 1, head: unknown[] = ['Miejsce', 'Pseudonim', 'Suma', 'Rozegrane rundy'];
@@ -1317,7 +1445,7 @@ export async function report(sql: Sql, d: O = {}) {
   sheets['Klasyfikacja GP'] = [head, ...gp.map((p, i) => { const row: unknown[] = [i + 1, p.name, p.total, p.rounds]; for (let n = 1; n <= m; n++) row.push(p.per[n] === undefined ? '' : p.per[n]); return row; })];
   // Wyniki imienne: kto (dane niewidoczne na ekranie) ile zdobył punktów
   const free: O = {}, gpk: O = {}, live: O = {};
-  (await freeRanking(sql, c)).forEach((r) => { free[nkey(r.name)] = r; });
+  (await freeRanking(sql, '', c)).forEach((r) => { free[nkey(r.name)] = r; });
   gp.forEach((r) => { gpk[r.key] = { pts: r.total, good: '' }; });
   liveScores(await liveRaw(sql, st.game), c.streak).forEach((r) => { live[nkey(r.name)] = r; });
   const wi = names.map((r) => {
@@ -1350,7 +1478,8 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
         return json({ ok: 1, swieta: !!(r && (r.wartosc === true || r.wartosc === '1')) });
       }
       if (action === 'gpsubmit' || action === 'claim') { const g = await gate(sql, req, '', M); if (g) return json(g); }
-      const x = await new X(sql).init(), c = x.c;
+      const q = await przestrzen(sql, p.kod); if (q === null) return json(BRAK);
+      const x = await new X(sql, q).init(), c = x.c;
       if (action === '') return json({ open: c.open });
       if (action === 'config') await fotoPurge(sql);
       if (action === 'config') return json(await withMeta(x, { win: freeWindow(c, 0), mode: c.mode, open: c.open, time: c.time, phone: c.phone, category: c.category, change: c.change, flimit: c.freeLimit, fbest: c.freeBest, frank: c.freeRank, streak: c.streak, teams: c.teams.length ? c.teams : null, foto: c.foto ? 1 : 0 }));
@@ -1361,7 +1490,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
       if (action === 'state') return json(await withMeta(x, await stateOut(x, p)));
       if (action === 'freerank') {
         if (!c.freeRank) return json({ ok: 0, off: 1 });
-        const fr = await freeRanking(sql, c), key = nkey(p.name || ''); let me = null;
+        const fr = await freeRanking(sql, x.p, c), key = nkey(p.name || ''); let me = null;
         fr.forEach((r, k) => { if (nkey(r.name) === key) me = { place: k + 1, of: fr.length, pts: r.pts, good: r.good, pct: fr.length > 1 ? Math.round(100 * fr.filter((v) => v.pts < r.pts).length / (fr.length - 1)) : 100 }; });
         return json({ ok: 1, best: c.freeBest, top: fr.slice(0, 10).map((r) => ({ name: r.name, pts: r.pts })), me });
       }
@@ -1370,10 +1499,10 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
       if (action === 'gpquestions') return json(await withMeta(x, await gpQuestions(x)));
       if (action === 'gpsubmit') return json(await gpSubmit(x, p));
       if (action === 'claim') {
-        const scope = p.scope === 'live' ? x.k.stan.game : (p.scope === 'gp' ? 'gp' : 'free');
+        const scope = p.scope === 'live' ? x.k.stan.game : pk(x.p, p.scope === 'gp' ? 'gp' : 'free');
         if (!p.tok) return json({ ok: 0 });
-        const cr: O = await claim(sql, scope, String(p.name || '').slice(0, 20), p.tok, p.id);
-        if (cr.ok && scope === 'free') { cr.tries = freeAttempts(nkey(p.name), await freeRows(sql, c)).length; cr.limit = c.freeLimit; cr.best = c.freeBest; }
+        const cr: O = await claim(sql, x.p, scope, String(p.name || '').slice(0, 20), p.tok, p.id);
+        if (cr.ok && scope === pk(x.p, 'free')) { cr.tries = freeAttempts(nkey(p.name), await freeRows(sql, x.p, c)).length; cr.limit = c.freeLimit; cr.best = c.freeBest; }
         return json(cr);
       }
       return json({ error: 'unknown action' });
@@ -1395,17 +1524,18 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
       if (type === 'release') return json(await release(sql, String(d.name || '')));
       return json(await report(sql, d));
     }
-    const x = await new X(sql).init(), c = x.c;
+    const q0 = await przestrzen(sql, d.kod); if (q0 === null) return json(BRAK);
+    const x = await new X(sql, q0).init(), c = x.c;
     if (type === 'result') {
       if (freeWindow(c, 300000).status !== 'open') return json({ ok: 0, closed: 1 });
       const name = String(d.name ?? '').slice(0, 20);
-      if (d.tok && !(await claim(sql, 'free', name, d.tok)).ok) return json({ ok: 0, taken: 1 });
+      if (d.tok && !(await claim(sql, x.p, pk(x.p, 'free'), name, d.tok)).ok) return json({ ok: 0, taken: 1 });
       const att = String(d.att || ('x' + Date.now())).slice(0, 24);
       return json(await sql.begin(async (tx) => {
-        await tx`select pg_advisory_xact_lock(hashtext(${'qq_free|' + nkey(name)}))`;
-        const at = freeAttempts(nkey(name), await freeRows(tx as unknown as Sql, c));
+        await tx`select pg_advisory_xact_lock(hashtext(${'qq_free|' + x.p + '|' + nkey(name)}))`;
+        const at = freeAttempts(nkey(name), await freeRows(tx as unknown as Sql, x.p, c));
         if (at.indexOf(att) < 0 && at.length >= c.freeLimit) return { ok: 0, limit: 1 };
-        await tx`insert into qquiz.wolne (pseudonim, pkt, dobre, uid, quiz, proba) values (${name}, ${Number(d.pts) || 0}, ${Number(d.good) || 0}, ${String(d.id || '').slice(0, 60)}, ${c.title + (c.sub ? ' · ' + c.sub : '')}, ${att})`;
+        await tx`insert into qquiz.wolne (prow, pseudonim, pkt, dobre, uid, quiz, proba) values (${x.p}, ${name}, ${Number(d.pts) || 0}, ${Number(d.good) || 0}, ${String(d.id || '').slice(0, 60)}, ${c.title + (c.sub ? ' · ' + c.sub : '')}, ${att})`;
         return { ok: 1 };
       }));
     }
@@ -1417,13 +1547,13 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     const st = x.k.stan, name = String(d.name || '').slice(0, 20);
     if (!name) return json({ ok: 0 });
     if (type === 'join') {
-      if (!d.tok || !(await claim(sql, st.game, name, d.tok)).ok) return json({ ok: 0, taken: 1 });
+      if (!d.tok || !(await claim(sql, x.p, st.game, name, d.tok)).ok) return json({ ok: 0, taken: 1 });
       if (c.teams.length && c.teams.indexOf(String(d.team || '')) < 0) return json({ ok: 0, team: 1 });
       const team = c.teams.indexOf(String(d.team || '')) >= 0 ? String(d.team) : '';
       await sql.begin(async (tx) => {
         await tx`select pg_advisory_xact_lock(hashtext(${'qq_pl|' + st.game + '|' + name}))`;
         const [j] = await tx`select 1 from qquiz.live where gra = ${st.game} and gracz = ${name} and i = -1 limit 1`;
-        if (!j) await tx`insert into qquiz.live (gra, gracz, i, wybor, druzyna) values (${st.game}, ${name}, -1, -1, ${team})`;
+        if (!j) await tx`insert into qquiz.live (prow, gra, gracz, i, wybor, druzyna) values (${x.p}, ${st.game}, ${name}, -1, -1, ${team})`;
       });
       return json({ ok: 1 });
     }
@@ -1440,7 +1570,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
         if (prev && !c.change) return { ok: 0, dup: 1, choice: Number(prev.wybor) };
         const ms = Math.min(c.time * 1000, Math.max(Number(d.ms) || 0, now - st.startedAt - 2000, 0));
         const sc = score(q, choice, ms, c.time);
-        await tx`insert into qquiz.live (gra, gracz, i, wybor, ok, pkt, ms, runda) values (${st.game}, ${name}, ${i}, ${choice}, ${sc.ok}, ${sc.pts}, ${Math.round(ms)}, ${st.round || 1})`;
+        await tx`insert into qquiz.live (prow, gra, gracz, i, wybor, ok, pkt, ms, runda) values (${x.p}, ${st.game}, ${name}, ${i}, ${choice}, ${sc.ok}, ${sc.pts}, ${Math.round(ms)}, ${st.round || 1})`;
         return { ok: 1, choice };
       }));
     }
@@ -1453,9 +1583,9 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
 
 // Dla testów: zmiana jednego ustawienia z pominięciem panelu (odpowiednik edycji karty Sterowanie).
 export async function setSetting(sql: Sql, label: string, value: string) {
-  if (label === PIN_LABEL) { await putKv(sql, 'pin', value ? { h: await hashPin(value), n: value.length } : {}); return; }
+  if (label === PIN_LABEL) { await putKv(sql, '', 'pin', value ? { h: await hashPin(value), n: value.length } : {}); return; }
   const k = await loadK(sql);
   k.ustawienia.forEach((o) => { if (o.label === label) o.value = value; });
-  await putKv(sql, 'ustawienia', k.ustawienia);
+  await putKv(sql, '', 'ustawienia', k.ustawienia);
 }
 export const _test = { clean };

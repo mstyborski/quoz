@@ -39,7 +39,7 @@ if [[ "${1:-}" == qquiz ]]; then   # Q Quiz (v2): serwer na porcie 8796 i testy 
   curl -sf "http://localhost:8796/exec?action=config" >/dev/null || { cat /tmp/quoz_qquiz.log; exit 1; }
   if [[ "${2:-}" == serwer ]]; then echo "Serwer: http://localhost:8796/v2/  (Ctrl+C kończy)"; wait $SRV; exit; fi
   export QQ_DENO=1; FAIL=0
-  for t in ${QQ_TESTY:-e2e_live e2e_admin e2e_kinds e2e_open e2e_freerank e2e_teams e2e_poll e2e_hist e2e_quiz_foto e2e_quiz_start e2e_quiz_wyniki}; do
+  for t in ${QQ_TESTY:-e2e_live e2e_admin e2e_kinds e2e_open e2e_freerank e2e_teams e2e_poll e2e_hist e2e_quiz_foto e2e_quiz_start e2e_quiz_wyniki e2e_quiz_bliscy}; do
     echo "== $t"; python3 tests/$t.py http://localhost:8796 || FAIL=1
   done
   # zabezpieczenia (formuły, blokada PIN-u, rozmiar żądania) razem z serwerem Q Matury na tej samej bazie
@@ -51,6 +51,7 @@ if [[ "${1:-}" == qquiz ]]; then   # Q Quiz (v2): serwer na porcie 8796 i testy 
   node tests/supabase/qquiz_arkusz_test.js http://localhost:8796 || FAIL=1
   node tests/supabase/qquiz_podkategorie_test.js http://localhost:8796 || FAIL=1
   node tests/supabase/qquiz_wyniki_test.js http://localhost:8796 || FAIL=1
+  node tests/supabase/qquiz_bliscy_test.js http://localhost:8796 || FAIL=1
   exit $FAIL
 fi
 if [[ "${1:-}" == moduly ]]; then   # Q Impo, Q Pytania, Q Fiszki: serwery na portach 8797–8799, testy e2e i arkusz ↔ baza

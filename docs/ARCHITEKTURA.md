@@ -159,6 +159,11 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   Widoki wyników (od 2026-12-26): `state&full=1` podaje w `rank` do 20 osób z polami `pp`, `pr` (punkty i miejsce przed
   ostatnim pytaniem), `ok` i `seria`, w `widok` wybór z ustawień, a przy podium `podium: {o, z}`; miejsca odsłania
   komenda `host` → `odslon`.
+  Quizy bliskich (od 2026-12-26, migracja `20261226200000`): właściciel zakłada w panelu osobne quizy (`qquiz.prowadzacy`),
+  a każde żądanie z `kod` dotyczy tylko jednego z nich; bez `kod` – quizu właściciela. Rozdziela je kolumna `prow`
+  oraz kod w kluczach `kv`, zakresach pseudonimów i identyfikatorach gier i sesji. PIN i blokada po błędnych PIN-ach są
+  osobne. Operacje `bLista`, `bDodaj`, `bPin`, `bKopia`, `bStan`, `bUsun` (z `kod_b`) działają tylko z PIN-em właściciela.
+  Nieznany albo wyłączony kod daje `{ ok: 0, brak: 1 }`. Raport, przeniesienie i inne operacje arkusza pomijają te quizy.
 
 - **Q Impo, Q Pytania, Q Fiszki** (`supabase/functions/qimpo/`, `qpytania/`, `qfiszki/`, schematy o tych samych nazwach,
   migracja `20261210150000`, wspólne części w `supabase/functions/_shared/modul.ts`). Adresy `…/functions/v1/<funkcja>`

@@ -42,6 +42,8 @@ async function reset() {
   stats.answerPosts = 0; stats.failNext = 0;
   const fx: Fx = JSON.parse(await Deno.readTextFile(FIX));
   await sql`delete from wspolne.limity where klucz like ${'qq_%'} or klucz like ${'ip|qquiz|%'}`;
+  for (const t of ['pytania', 'ankiety', 'pseudonimy', 'live', 'wolne', 'gp_odp', 'ankiety_odp', 'historia_glos', 'historia', 'gry', 'ukryte']) await sql.unsafe(`delete from qquiz.${t} where prow <> ''`);
+  await sql`delete from qquiz.prowadzacy`;
   await sql`delete from qquiz.kv`; await sql`delete from qquiz.media`;
   await sql`delete from wspolne.ustawienia where modul = 'quoz' and klucz = 'swieta'`;
   return await importAll(sql, payload(fx), true);

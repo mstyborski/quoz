@@ -71,6 +71,8 @@ node tests/server.js 8787
 XLSXJS=<ścieżka do xlsx.full.min.js> python3 tests/e2e_hist.py http://localhost:8787 [katalog_na_zrzuty]   # bez XLSXJS pomija test pliku XLSX
 python3 tests/e2e_quiz_foto.py http://localhost:8796 [katalog_na_zrzuty]   # zdjęcia graczy; tylko serwer Supabase (uruchom.sh qquiz)
 python3 tests/e2e_quiz_wyniki.py http://localhost:8796 [katalog_na_zrzuty]   # widoki wyników na ekranie sali; tylko serwer Supabase (uruchom.sh qquiz)
+python3 tests/e2e_quiz_bliscy.py http://localhost:8796 [katalog_na_zrzuty]   # quizy bliskich: zaproszenie, dwie gry naraz, menu; tylko serwer Supabase
+node tests/supabase/qquiz_bliscy_test.js http://localhost:8796   # quizy bliskich: rozdzielenie danych i uprawnień (API)
 QQ_TESTY=e2e_quiz_start bash tests/supabase/uruchom.sh qquiz   # dżingiel, użyte pytania, rozmiar pytania (tylko serwer Supabase)
 ```
 
