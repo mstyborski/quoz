@@ -48,6 +48,10 @@ Gracz bez zdjęcia ma w kółku inicjały. Na telefonie i w oknie węższym niż
 
 Zdjęcia pokazują tylko ekran dla sali i panel, w przeglądarce zalogowanej PIN-em prowadzącego. Bez zalogowania ekran dla sali pokazuje litery. Gracz usuwa swoje zdjęcie w lobby, na przerwie, w rankingu albo po grze. Prowadzący usuwa je w zakładce Prowadzenie, a gracz nie doda wtedy kolejnego w tej grze. Zdjęcia nie trafiają do wyników ani do arkusza. Serwer kasuje je, gdy zaczyna się nowa gra albo gdy wyłączysz ustawienie. Zdjęcia starszego niż 24 godziny nie pokazuje, a kasuje je przy najbliższym wejściu na dowolną stronę QUOZ. Kopie zapasowe bazy znikają po 7 dniach.
 
+**Reakcje graczy.** W grze na żywo gracz ma na dole telefonu pięć ikonek: serce, brawa, śmiech, zdziwienie i konfetti. Dotknięta ikonka po chwili leci przez ekran dla sali, podpisana pseudonimem. Każdy może wysłać jedną na 10 sekund; pasek pod ikonkami pokazuje, ile zostało do następnej. Gdy na ekranie jest pytanie, dyskusja albo odpowiedź, ikonki lecą tylko pasem po prawej stronie, pod kodem QR, i nie zasłaniają treści. W lobby, w rankingu, na przerwie i po grze korzystają z całego ekranu. Jeśli wiele osób wyśle to samo naraz, jedna ikonka leci z kilkoma podpisami. Reakcje nie wpływają na punkty i nie trafiają do wyników ani do arkusza.
+
+Reakcje są domyślnie włączone. Wyłącza je przełącznik w zakładce Prowadzenie, także w trakcie gry, albo ustawienie „Reakcje graczy (gra na żywo)” w sekcji Uczestnicy. Na ekranie dla sali otwartym na telefonie podczas pytania ich nie widać, bo nie ma tam wolnego miejsca.
+
 **Ponowne głosowanie** (peer instruction, metoda Mazura): po pierwszym głosowaniu ekran pokazuje rozkład odpowiedzi bez wskazania poprawnej, uczestnicy dyskutują w parach i głosują drugi raz, a dopiero potem następuje odsłonięcie. Wyniki pokazują oba rozkłady. Duża zmiana między turami wskazuje pytania warte omówienia.
 
 ## Wyzwanie

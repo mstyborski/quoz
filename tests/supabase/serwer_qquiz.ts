@@ -1,7 +1,8 @@
 // Lokalny serwer testowy Q Quizu (v2) na Postgresie: ten sam kod co Edge Function (supabase/functions/qquiz/app.ts),
 // strony z repozytorium z podmienionym SCRIPT_URL i pomocnicze adresy jak w tests/server.js, żeby te same testy e2e
 // działały bez zmian: /__reset (przeniesienie z pliku FIX tak, jak robi to arkusz), /__set?label&value (zmiana ustawienia),
-// /__sheet?n=<karta> (karta z raportu do arkusza, tekst z = + - @ jak w arkuszu z apostrofem), /__stats, /__fail?n.
+// /__sheet?n=<karta> (karta z raportu do arkusza, tekst z = + - @ jak w arkuszu z apostrofem), /__stats, /__fail?n,
+// /__reakcje (koniec 10 sekund przerwy między reakcjami u wszystkich graczy).
 // Użycie: bash tests/supabase/uruchom.sh qquiz
 import postgres from 'npm:postgres@3.4.5';
 import { handle, importAll, report, setSetting } from '../../supabase/functions/qquiz/app.ts';
@@ -42,7 +43,7 @@ async function reset() {
   stats.answerPosts = 0; stats.failNext = 0;
   const fx: Fx = JSON.parse(await Deno.readTextFile(FIX));
   await sql`delete from wspolne.limity where klucz like ${'qq_%'} or klucz like ${'ip|qquiz|%'}`;
-  for (const t of ['pytania', 'ankiety', 'pseudonimy', 'live', 'wolne', 'gp_odp', 'ankiety_odp', 'historia_glos', 'historia', 'gry', 'ukryte']) await sql.unsafe(`delete from qquiz.${t} where prow <> ''`);
+  for (const t of ['pytania', 'ankiety', 'pseudonimy', 'live', 'wolne', 'gp_odp', 'ankiety_odp', 'historia_glos', 'historia', 'gry', 'ukryte', 'reakcje']) await sql.unsafe(`delete from qquiz.${t} where prow <> ''`);
   await sql`delete from qquiz.prowadzacy`;
   await sql`delete from qquiz.kv`; await sql`delete from qquiz.media`;
   await sql`delete from wspolne.ustawienia where modul = 'quoz' and klucz = 'swieta'`;
@@ -66,6 +67,7 @@ Deno.serve({ port: PORT, onListen: () => console.log(`Q Quiz na Postgresie: http
   if (u.pathname === '/__reset') return Response.json(await reset());
   if (u.pathname === '/__stats') return Response.json(stats);
   if (u.pathname === '/__fail') { stats.failNext = Number(u.searchParams.get('n')) || 1; return Response.json({ ok: 1 }); }
+  if (u.pathname === '/__reakcje') { await sql`update qquiz.reakcje set czas = czas - interval '30 seconds'`; return Response.json({ ok: 1 }); }
   if (u.pathname === '/__created') return Response.json([]);
   if (u.pathname === '/__set') { await setSetting(sql, u.searchParams.get('label') || '', u.searchParams.get('value') || ''); return Response.json({ ok: 1 }); }
   if (u.pathname === '/__sheet') {

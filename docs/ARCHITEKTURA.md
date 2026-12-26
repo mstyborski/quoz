@@ -155,7 +155,10 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   przez `gparch` i `release`. Operacje arkusza wymagają sekretu `QQUIZ_TOKEN`. Eksport historii głosowań do nowego
   arkusza Google zastępuje plik XLSX (`gexp: 0` w odpowiedzi). Zdjęcia graczy (od 2026-12-26, domyślnie wyłączone) leżą
   w `qquiz.foto` jako JPEG 320 × 320; telefon wysyła je z kodem urządzenia (`type: 'foto'`, `name`, `tok`, `img`), a serwer
-  oddaje (`ids`) i usuwa (`usun`) tylko z PIN-em. `fotoPurge` kasuje zdjęcia poprzednich gier i starsze niż 24 godziny.
+  oddaje (`ids`) i usuwa (`usun`) tylko z PIN-em. `fotoPurge` kasuje zdjęcia poprzednich gier i starsze niż 24 godziny. Reakcje graczy
+  (od 2026-12-26) leżą w `qquiz.reakcje`: jeden wiersz na gracza, więc limit 10 sekund sprawdza samo zapytanie (`type: 'reakcja'`,
+  `name`, `tok`, `ikona`; odpowiedź podaje w `za`, za ile ms wolno wysłać następną), a stan gry z `full=1` zwraca w `rea` te
+  z ostatnich 12 sekund; znikają z nową grą, najpóźniej po godzinie od wysłania przy najbliższym sprzątaniu.
   Widoki wyników (od 2026-12-26): `state&full=1` podaje w `rank` do 20 osób z polami `pp`, `pr` (punkty i miejsce przed
   ostatnim pytaniem), `ok` i `seria`, w `widok` wybór z ustawień, a przy podium `podium: {o, z}`; miejsca odsłania
   komenda `host` → `odslon`.
