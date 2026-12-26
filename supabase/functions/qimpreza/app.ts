@@ -149,23 +149,31 @@ async function guestView(sql: Sql, w: O, g: O): Promise<O> {
       (select count(*)::int from qimpreza.przydzialy p where p.zadanie = z.id) as zajete,
       exists (select 1 from qimpreza.przydzialy p where p.zadanie = z.id and p.gosc = ${g.id}) as moje
     from qimpreza.zadania z where z.wydarzenie = ${w.id} order by z.poz, z.id`;
-  const [q] = await sql`select id, typ, tresc, warianty, poprawna, tolerancja, ciekawostka, pokaz_autora, status, uwaga from qimpreza.pytania where autor = ${g.id}`;
+  const qs = await sql`select id, typ, tresc, warianty, poprawna, tolerancja, ciekawostka, pokaz_autora, podpis, status, uwaga from qimpreza.pytania where autor = ${g.id} order by id`;
   // potrawy zgłoszone przez innych gości (bez imion), żeby uniknąć powtórzeń
   const jz = w.jedzenie_pyt ? await sql`select min(jedzenie) as co, count(*)::int as n from qimpreza.goscie
     where wydarzenie = ${w.id} and id <> ${g.id} and jedzenie <> '' and odp in ('tak', 'moze') group by lower(jedzenie) order by min(jedzenie)` : [];
   const [st] = await sql`select coalesce(sum(osoby) filter (where odp = 'tak'), 0)::int as tak, count(*) filter (where odp is not null)::int as odp from qimpreza.goscie where wydarzenie = ${w.id}`;
+  const P = qs.map((q: O) => ({ id: Number(q.id), typ: q.typ, tresc: q.tresc, warianty: q.warianty, poprawna: q.poprawna, tolerancja: q.tolerancja, ciekawostka: q.ciekawostka,
+    pokaz_autora: q.pokaz_autora, podpis: q.podpis || '', status: q.status, uwaga: q.uwaga }));
   return {
     ok: 1, ev: pub(w),
-    me: { imie: g.imie, odp: g.odp || '', osoby: g.osoby, uwaga: g.uwaga, jedzenie: g.jedzenie || '', kto: g.kto || [], odp_czas: iso(g.odp_czas) },
+    me: { imie: g.imie, odp: g.odp || '', osoby: g.osoby, uwaga: g.uwaga, jedzenie: g.jedzenie || '', kto: ktoIds(g.kto), odp_czas: iso(g.odp_czas) },
     zgloszone: jz.map((r: O) => ({ co: r.co, n: r.n })),
     zadania: zs.map((z: O) => ({ id: Number(z.id), nazwa: z.nazwa, opis: z.opis, kategoria: z.kategoria, limit: z.limit_osob, zajete: z.zajete, gospodarz: z.gospodarz, moje: z.moje })),
-    pytanie: q ? { id: Number(q.id), typ: q.typ, tresc: q.tresc, warianty: q.warianty, poprawna: q.poprawna, tolerancja: q.tolerancja, ciekawostka: q.ciekawostka,
-      pokaz_autora: q.pokaz_autora, status: q.status, uwaga: q.uwaga } : null,
-    mozna: { odp: open(w, w.termin_odp), zadania: open(w, null), pytanie: open(w, w.termin_pytan) },
+    pytania: P,
+    pytanie: P[0] || null,   // dawny klient
+    mozna: { odp: open(w, w.termin_odp), zadania: open(w, null), pytanie: open(w, w.termin_pytan), wpisy: limitWpisow(g) },
     razem: { osoby: st.tak, odpowiedzi: st.odp },
   };
 }
 
+// Ile wpisów (ciekawostek i pytań, osobno) może dodać jeden osobisty link: tyle, ile osób w odpowiedzi; wpis pary
+// („Ania i Bartek K.”, „A. & B.”) co najmniej 2; najwyżej 5. Każdy wpis jest osobny, więc nic się nie nadpisuje.
+export const para = (imie: unknown) => /\s(i|oraz)\s|&|\+/i.test(String(imie || ''));
+export function limitWpisow(g: O): number { return Math.min(5, Math.max(1, Number(g.osoby) || 1, para(g.imie) ? 2 : 1)); }
+// Ciekawostki mają stałe id (dawne wpisy bez id dostają „s<numer>” według kolejności, która się nie zmienia).
+export const ktoIds = (a: unknown): O[] => (Array.isArray(a) ? a : []).map((k: O, i: number) => ({ id: String(k.id || 's' + i), imie: String(k.imie || ''), tekst: String(k.tekst || '') }));
 // „Kto to?”: lista { imie, tekst }; przy jednej ciekawostce bez imienia bierzemy imię z zaproszenia.
 export function ktoNorm(x: unknown, g: O): { kto?: O[]; error?: string } {
   const a = (Array.isArray(x) ? x : []).slice(0, 2).map((y: O) => ({ imie: clean(y && y.imie, 30), tekst: clean(y && y.tekst, 200) })).filter((y) => y.tekst);
@@ -265,36 +273,73 @@ async function guestOp(sql: Sql, d: O, ip: string, env: Env): Promise<O> {
     if (err) return { ...(await guestView(sql, w, g)), ok: 0, error: err };
     return await guestView(sql, w, g);
   }
-  if (op === 'zapiszKto') {   // „Kto to?”: do dwóch ciekawostek (para), każda z imieniem osoby; termin jak dla pytań
+  if (op === 'zapiszKto' || op === 'dodajKto' || op === 'zmienKto' || op === 'usunKto') {
+    // „Kto to?”: każda ciekawostka to osobny wpis z imieniem osoby. Dodanie dopisuje na koniec listy, poprawa i usunięcie
+    // dotyczą jednego wpisu (po id), więc dwie osoby z tego samego linku nie nadpisują sobie nawzajem.
     if (!w.kto_pyt) return { ok: 0, error: 'Gospodarz nie zbiera ciekawostek.' };
     if (!open(w, w.termin_pytan)) return { ok: 0, error: 'Termin wpisywania ciekawostek minął.' };
     if (g.odp !== 'tak' && g.odp !== 'moze') return { ok: 0, error: 'Najpierw odpowiedz „Będę” albo „Może”.' };
-    const r = ktoNorm(d.kto, g);
-    if (r.error) return { ok: 0, error: r.error };
-    await sql`update qimpreza.goscie set kto = ${JSON.stringify(r.kto)}::text::jsonb where id = ${g.id}`;
-    return await guestView(sql, w, (await sql`select * from qimpreza.goscie where id = ${g.id}`)[0]);
+    const lim = limitWpisow(g), wiele = lim > 1;
+    // dawny klient wysyłał całą listę (zapiszKto): dopisujemy tylko zdania, których jeszcze nie ma
+    const nowe: O[] = op === 'zapiszKto' ? (Array.isArray(d.kto) ? d.kto : []) : op === 'dodajKto' ? [{ imie: d.imie, tekst: d.tekst }] : [];
+    const err = await sql.begin(async (t) => {
+      const [r] = await t`select kto from qimpreza.goscie where id = ${g.id} for update`;
+      const L = ktoIds(r.kto);
+      if (op === 'usunKto') {
+        const i = L.findIndex((k) => k.id === String(d.id)); if (i < 0) return 'Tej ciekawostki już nie ma. Odśwież stronę.';
+        L.splice(i, 1);
+      } else if (op === 'zmienKto') {
+        const k = L.find((k) => k.id === String(d.id)); if (!k) return 'Tej ciekawostki już nie ma. Odśwież stronę.';
+        const tekst = clean(d.tekst, 200), imie = clean(d.imie, 30) || (wiele ? '' : clean(g.imie, 30));
+        if (!tekst) return 'Wpisz ciekawostkę.';
+        if (!imie) return 'Wpisz imię osoby, której dotyczy ciekawostka.';
+        k.tekst = tekst; k.imie = imie;
+      } else {
+        for (const x of nowe) {
+          const tekst = clean(x && x.tekst, 200), imie = clean(x && x.imie, 30) || (wiele && op === 'dodajKto' ? '' : clean(g.imie, 30));
+          if (!tekst) { if (op === 'dodajKto') return 'Wpisz ciekawostkę.'; continue; }
+          if (!imie) return 'Wpisz imię osoby, której dotyczy ciekawostka.';
+          if (L.some((k) => k.tekst.toLowerCase() === tekst.toLowerCase())) continue;
+          if (L.length >= lim) return lim === 1 ? 'Ciekawostka jest już zapisana. Możesz ją poprawić.' : 'Z tego zaproszenia zapisano już ' + lim + ' ciekawostki (tyle, ile osób).';
+          L.push({ id: newCode(6), imie, tekst });
+        }
+      }
+      await t`update qimpreza.goscie set kto = ${JSON.stringify(L)}::text::jsonb where id = ${g.id}`;
+      return '';
+    });
+    const g2 = (await sql`select * from qimpreza.goscie where id = ${g.id}`)[0];
+    if (err) return { ...(await guestView(sql, w, g2)), ok: 0, error: err };
+    return await guestView(sql, w, g2);
   }
   if (op === 'zapiszPytanie' || op === 'usunPytanie') {
+    // Każde pytanie to osobny wpis; z jednego linku najwyżej limitWpisow(g). Poprawa i usunięcie po id pytania.
     if (!open(w, w.termin_pytan)) return { ok: 0, error: 'Termin dodawania pytań minął.' };
-    const [cur] = await sql`select id, status from qimpreza.pytania where autor = ${g.id}`;
-    if (cur && cur.status === 'zatwierdzone') return { ok: 0, error: 'Gospodarz zatwierdził już Twoje pytanie, więc nie można go zmienić.' };
+    const id = int(d.id);
+    const [cur] = id ? await sql`select id, status from qimpreza.pytania where id = ${id} and autor = ${g.id}` : [];
+    if (id && !cur) return { ...(await guestView(sql, w, g)), ok: 0, error: 'Tego pytania już nie ma. Odśwież stronę.' };
+    if (cur && cur.status === 'zatwierdzone') return { ok: 0, error: 'Gospodarz zatwierdził już to pytanie, więc nie można go zmienić.' };
     if (op === 'usunPytanie') {
       if (cur) await sql`delete from qimpreza.pytania where id = ${cur.id}`;
+      else if (!id) return { ok: 0, error: 'Wskaż pytanie do usunięcia.' };
       return await guestView(sql, w, g);
     }
     const n = normQ(d);
     if (n.error) return { ok: 0, error: n.error };
-    const q = n.q!;
-    if (!d.id) {   // nowe pytanie: jedno na gościa
-      const r = await sql`insert into qimpreza.pytania (wydarzenie, autor, typ, tresc, warianty, poprawna, tolerancja, ciekawostka, pokaz_autora, poz)
-        values (${w.id}, ${g.id}, ${q.typ}, ${q.tresc}, ${q.warianty}, ${q.poprawna}, ${q.tolerancja}, ${q.ciekawostka}, ${q.pokaz_autora},
-          (select coalesce(max(poz), 0) + 1 from qimpreza.pytania where wydarzenie = ${w.id}))
-        on conflict (autor) do nothing returning id`;
-      if (!r.length) return { ok: 0, error: 'Masz już jedno pytanie. Możesz je poprawić.' };
+    const q = n.q!, podpis = clean(d.podpis, 30), lim = limitWpisow(g);
+    if (!cur) {
+      const err = await sql.begin(async (t) => {
+        await t`select id from qimpreza.goscie where id = ${g.id} for update`;   // dwa zapisy z jednego linku naraz nie przekroczą limitu
+        const [c] = await t`select count(*)::int as n from qimpreza.pytania where autor = ${g.id}`;
+        if (c.n >= lim) return lim === 1 ? 'Masz już jedno pytanie. Możesz je poprawić.' : 'Z tego zaproszenia dodano już ' + lim + ' pytania (tyle, ile osób).';
+        await t`insert into qimpreza.pytania (wydarzenie, autor, typ, tresc, warianty, poprawna, tolerancja, ciekawostka, pokaz_autora, podpis, poz)
+          values (${w.id}, ${g.id}, ${q.typ}, ${q.tresc}, ${q.warianty}, ${q.poprawna}, ${q.tolerancja}, ${q.ciekawostka}, ${q.pokaz_autora}, ${podpis},
+            (select coalesce(max(poz), 0) + 1 from qimpreza.pytania where wydarzenie = ${w.id}))`;
+        return '';
+      });
+      if (err) return { ...(await guestView(sql, w, g)), ok: 0, error: err };
     } else {
-      if (!cur || Number(cur.id) !== int(d.id)) return { ok: 0, error: 'Nie znaleziono Twojego pytania. Odśwież stronę.' };
       await sql`update qimpreza.pytania set typ = ${q.typ}, tresc = ${q.tresc}, warianty = ${q.warianty}, poprawna = ${q.poprawna}, tolerancja = ${q.tolerancja},
-        ciekawostka = ${q.ciekawostka}, pokaz_autora = ${q.pokaz_autora}, status = 'nowe', zmiana = now() where id = ${cur.id}`;
+        ciekawostka = ${q.ciekawostka}, pokaz_autora = ${q.pokaz_autora}, podpis = ${podpis}, status = 'nowe', zmiana = now() where id = ${cur.id}`;
     }
     return await guestView(sql, w, g);
   }
@@ -340,7 +385,7 @@ async function panel(sql: Sql, w: O, owner: boolean, env: Env = () => undefined)
   const zs = await sql`select z.id, z.nazwa, z.opis, z.kategoria, z.limit_osob, z.gospodarz,
       coalesce((select json_agg(json_build_object('id', g.id, 'imie', g.imie) order by p.czas) from qimpreza.przydzialy p join qimpreza.goscie g on g.id = p.gosc where p.zadanie = z.id), '[]') as kto
     from qimpreza.zadania z where z.wydarzenie = ${w.id} order by z.poz, z.id`;
-  const qs = await sql`select q.id, q.autor, g.imie as autor_imie, q.typ, q.tresc, q.warianty, q.poprawna, q.tolerancja, q.ciekawostka, q.pokaz_autora,
+  const qs = await sql`select q.id, q.autor, g.imie as autor_imie, q.typ, q.tresc, q.warianty, q.poprawna, q.tolerancja, q.ciekawostka, q.pokaz_autora, q.podpis,
       q.status, q.uwaga, q.runda, q.zmiana from qimpreza.pytania q join qimpreza.goscie g on g.id = q.autor where q.wydarzenie = ${w.id} order by q.runda, q.poz, q.id`;
   const ev = pub(w);
   return {
@@ -348,7 +393,7 @@ async function panel(sql: Sql, w: O, owner: boolean, env: Env = () => undefined)
       termin_odp_l: w.odp_l || '', termin_pytan_l: w.pyt_l || '', powiadom: w.powiadom || '', mail: !!env('RESEND_API_KEY'), whatsapp: waList(w).map((x) => ({ tel: x.tel })), podglad: w.podglad || '' },
     goscie: gs.map((g: O) => ({ id: Number(g.id), imie: g.imie, kod: g.kod, odp: g.odp || '', osoby: g.osoby, uwaga: g.uwaga, jedzenie: g.jedzenie || '', kto: g.kto || [], odp_czas: iso(g.odp_czas), zadania: g.zadania })),
     zadania: zs.map((z: O) => ({ id: Number(z.id), nazwa: z.nazwa, opis: z.opis, kategoria: z.kategoria, limit: z.limit_osob, gospodarz: z.gospodarz, kto: z.kto })),
-    pytania: qs.map((q: O) => ({ id: Number(q.id), autor: Number(q.autor), autor_imie: q.autor_imie, typ: q.typ, tresc: q.tresc, warianty: q.warianty, poprawna: q.poprawna,
+    pytania: qs.map((q: O) => ({ id: Number(q.id), autor: Number(q.autor), autor_imie: q.podpis || q.autor_imie, wpis: q.autor_imie, podpis: q.podpis || '', typ: q.typ, tresc: q.tresc, warianty: q.warianty, poprawna: q.poprawna,
       tolerancja: q.tolerancja, ciekawostka: q.ciekawostka, pokaz_autora: q.pokaz_autora, status: q.status, uwaga: q.uwaga, runda: q.runda, zmiana: iso(q.zmiana) })),
   };
 }

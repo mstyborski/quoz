@@ -97,6 +97,7 @@ textarea.in{resize:vertical;min-height:84px}
 .brak{color:var(--mid);font-weight:700}
 .kto-ex{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6;margin:8px 0}
 .pvh{margin:14px 0 6px;font-size:15px;color:var(--accent)}.pvh:first-of-type{margin-top:4px}
+.qbox+.qbox{margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
 .slowo h3{margin:16px 0 4px;font-size:16px;color:var(--accent)}.slowo h3:first-of-type{margin-top:4px}.slowo p{margin:0 0 6px;line-height:1.55}
 .lead{font-size:19px;line-height:1.55;margin:6px 2px 18px}
 html[data-qskin=gatsby] .greet{text-align:center}
@@ -217,7 +218,7 @@ function guestStart(w) {
   if (m) { ls('g_' + w, m[1].toUpperCase()); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
   G.g = ls('g_' + w);
   guestLoad();
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && G.g && !G.form) guestLoad(true); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && G.g && !G.form && !(G.ktoF && (G.ktoF.tekst || G.ktoF.id))) guestLoad(true); });
 }
 function guestLoad(quiet) {
   var p = G.g ? post({ type: 'gosc', w: G.w, g: G.g, op: 'ja' }) : get('action=wydarzenie&w=' + encodeURIComponent(G.w));
@@ -227,7 +228,7 @@ function guestLoad(quiet) {
   }).then(function (d) {
     if (!d.ok) { $('app').innerHTML = '<div class="hero">' + QMARK + '</div><h1>Q Impreza</h1><p class="sub">' + esc(d.error || 'Nie znaleziono wydarzenia.') + '</p>'; return; }
     G.d = d; G.ev = d.ev; skin(d.ev.motyw); document.title = d.ev.nazwa + ' · zaproszenie';
-    if (!quiet || !G.form) guestDraw();
+    if (!quiet || (!G.form && !(G.ktoF && (G.ktoF.tekst || G.ktoF.id)))) guestDraw();
   }).catch(function () { if (!quiet) $('app').innerHTML = '<p class="sub">' + NET + '</p><p><button class="btn" onclick="guestLoad()">Spróbuj ponownie</button></p>'; });
 }
 function guestOp(o, msg) {
@@ -383,69 +384,94 @@ function qWire(f, name, redraw) {
   qPrev(f, name);
 }
 function qPayload(f) { qRead(f); return { typ: f.typ, tresc: f.tresc, warianty: f.warianty, poprawna: f.typ === 'liczba' ? String(f.poprawna).replace(',', '.') : f.poprawna, tolerancja: String(f.tolerancja || '').replace(',', '.'), ciekawostka: f.ciekawostka, pokaz_autora: f.pokaz_autora }; }
-// „Kto to?”: ciekawostka o sobie do zabawy w zgadywanie (para może wpisać dwie, każdą z imieniem)
+// „Kto to?”: ciekawostki o sobie do zabawy w zgadywanie. Każda to osobny wpis; z jednego linku tyle, ile osób (para co najmniej 2).
+// Dodanie dopisuje nowy wpis, poprawa i usunięcie dotyczą jednego wpisu, więc dwie osoby z tego samego linku nic sobie nie nadpisują.
 function ktoHTML(d) {
   var me = d.me, ev = d.ev;
   if (!ev.kto || (me.odp !== 'tak' && me.odp !== 'moze')) return '';
-  var can = d.mozna.pytanie, two = me.osoby >= 2, f = G.kto || (me.kto || []).map(function (k) { return { imie: k.imie, tekst: k.tekst }; });
-  while (f.length < (two ? 2 : 1)) f.push({ imie: '', tekst: '' });
-  if (!two) f = f.slice(0, 1);
-  G.kto = f;
-  var h = '<div class="card" id="ktocard"><h2>Kto to? Ciekawostka o ' + (two ? 'Was' : 'Tobie') + '</h2>' +
+  var can = d.mozna.pytanie, lim = d.mozna.wpisy || 1, wiele = lim > 1, L = me.kto || [], f = G.ktoF;
+  var h = '<div class="card" id="ktocard"><h2>Kto to? Ciekawostka o ' + (wiele ? 'Was' : 'Tobie') + '</h2>' +
     '<p style="margin-top:0">Podczas imprezy zagramy w „Kto to?”. Na ekranie pojawi się zdanie bez imienia, a goście na telefonach zgadną, czyje jest. Potem autor w minutę opowiada tę historię.</p>' +
     '<p>Wpisz jedno prawdziwe zdanie o sobie, o którym większość gości nie wie: nietypowe hobby, przygoda z podróży, dawna praca, mały rekord, zabawne zdarzenie.</p>' +
     '<div class="kto-ex"><b>Na przykład:</b><br>„W liceum zdobyłem medal w szermierce.”<br>„Jako dziecko wystąpiłam w reklamie jogurtu.”<br>„Przepłynąłem kajakiem z Helu do Gdyni.”<br>„Raz zgubiłam się w Wenecji na całą noc.”</div>' +
-    '<p class="note">Nie wpisuj niczego, o czym nie chcesz opowiadać przy wszystkich. Gospodarz widzi zdanie z imieniem, a inni goście poznają je dopiero w czasie zabawy.</p>';
-  f.forEach(function (k, i) {
-    if (two) h += '<label class="lab" for="kti' + i + '">' + (i ? 'Druga osoba: imię (nieobowiązkowo)' : 'Imię osoby') + '</label><input class="in" id="kti' + i + '" maxlength="30" value="' + esc(k.imie) + '"' + (can ? '' : ' disabled') + ' placeholder="np. ' + (i ? 'Marcin' : 'Sylwia') + '">';
-    h += '<label class="lab" for="ktt' + i + '">' + (two ? 'Jej lub jego ciekawostka' : 'Twoja ciekawostka') + '</label><textarea class="in" id="ktt' + i + '" rows="2" maxlength="200"' + (can ? '' : ' disabled') + ' placeholder="Jedno zdanie, do 200 znaków">' + esc(k.tekst) + '</textarea>';
-  });
-  if (can) h += '<div class="row" style="margin-top:12px"><button class="btn" id="ktsave">' + ((me.kto || []).length ? 'Zapisz zmianę' : 'Zapisz ciekawostkę') + '</button></div><p class="note" style="margin:8px 0 0">' + ((me.kto || []).length ? 'Zapisano. ' : '') + 'Można ją zmienić do ' + esc(fmtShort(ev.termin_pytan, ev.strefa)) + '.</p>';
-  else h += '<p class="note">' + ((me.kto || []).length ? 'Ciekawostka zapisana. ' : '') + 'Termin wpisywania minął.</p>';
+    '<p class="note">Nie wpisuj niczego, o czym nie chcesz opowiadać przy wszystkich. Gospodarz widzi zdanie z imieniem, a inni goście poznają je dopiero w czasie zabawy.' +
+    (wiele ? ' Każda osoba z tego zaproszenia może dodać własną ciekawostkę, także ze swojego telefonu.' : '') + '</p>';
+  if (L.length) h += '<div class="glist" style="margin-top:10px">' + L.map(function (k) {
+    return '<div class="grow"><div><div class="nm">„' + esc(k.tekst) + '”</div><div class="dt">' + esc(k.imie) + '</div></div>' +
+      (can ? '<div class="acts"><button class="ib" data-kted="' + esc(k.id) + '" title="Popraw" aria-label="Popraw ciekawostkę">✎</button><button class="ib del" data-ktdel="' + esc(k.id) + '" title="Usuń" aria-label="Usuń ciekawostkę">🗑</button></div>' : '') + '</div>';
+  }).join('') + '</div>';
+  if (can && f) {
+    h += '<div style="margin-top:12px">' + (wiele ? '<label class="lab" for="kti">Imię osoby, której dotyczy</label><input class="in" id="kti" maxlength="30" value="' + esc(f.imie) + '" placeholder="np. Sylwia">' : '') +
+      '<label class="lab" for="ktt">' + (f.id ? 'Poprawiona ciekawostka' : 'Ciekawostka') + '</label><textarea class="in" id="ktt" rows="2" maxlength="200" placeholder="Jedno zdanie, do 200 znaków">' + esc(f.tekst) + '</textarea>' +
+      '<div class="row" style="margin-top:12px"><button class="btn" id="ktsave">' + (f.id ? 'Zapisz poprawkę' : 'Zapisz ciekawostkę') + '</button>' + (L.length || f.id ? '<button class="btn ghost" id="ktcancel">Anuluj</button>' : '') + '</div></div>';
+  } else if (can && L.length < lim) {
+    h += '<div class="row" style="margin-top:12px"><button class="btn' + (L.length ? ' ghost' : '') + '" id="ktnew">' + (L.length ? 'Dodaj ciekawostkę drugiej osoby' : 'Dodaj ciekawostkę') + '</button></div>';
+  }
+  if (can) h += '<p class="note" style="margin:8px 0 0">' + (L.length ? 'Zapisano: ' + L.length + (wiele ? ' z ' + lim : '') + '. ' : '') + 'Ciekawostki można poprawiać do ' + esc(fmtShort(ev.termin_pytan, ev.strefa)) + '.</p>';
+  else h += '<p class="note">' + (L.length ? 'Ciekawostka zapisana. ' : '') + 'Termin wpisywania minął.</p>';
   return h + '</div>';
 }
 function ktoWire(d) {
   if (!$('ktocard')) return;
-  var keep = function () { G.kto.forEach(function (k, i) { if ($('kti' + i)) k.imie = $('kti' + i).value; if ($('ktt' + i)) k.tekst = $('ktt' + i).value; }); };
+  var L = d.me.kto || [], lim = d.mozna.wpisy || 1;
+  if (!G.ktoF && !L.length && d.mozna.pytanie) { G.ktoF = { id: '', imie: '', tekst: '' }; return guestDraw(); }   // pusta lista: od razu formularz
+  var keep = function () { if (!G.ktoF) return; if ($('kti')) G.ktoF.imie = $('kti').value; if ($('ktt')) G.ktoF.tekst = $('ktt').value; };
   Array.prototype.forEach.call(document.querySelectorAll('#ktocard .in'), function (el) { el.oninput = keep; });
+  if ($('ktnew')) $('ktnew').onclick = function () { G.ktoF = { id: '', imie: '', tekst: '' }; guestDraw(); if ($('kti')) $('kti').focus(); else if ($('ktt')) $('ktt').focus(); };
+  if ($('ktcancel')) $('ktcancel').onclick = function () { G.ktoF = null; guestDraw(); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-kted]'), function (b) { b.onclick = function () { var k = L.find(function (x) { return x.id === b.getAttribute('data-kted'); }); if (k) { G.ktoF = { id: k.id, imie: k.imie, tekst: k.tekst }; guestDraw(); } }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ktdel]'), function (b) { b.onclick = function () {
+    QOkno.pytaj({ tytul: 'Usunąć tę ciekawostkę?', ok: 'Usuń', grozne: true }).then(function (y) { if (y) guestOp({ op: 'usunKto', id: b.getAttribute('data-ktdel') }, 'Ciekawostka usunięta.'); });
+  }; });
   if ($('ktsave')) $('ktsave').onclick = function () {
-    keep(); this.disabled = true;
-    guestOp({ op: 'zapiszKto', kto: G.kto }, 'Zapisano ciekawostkę.').then(function (r) { if (r.ok) G.kto = null; guestDraw(); });
+    keep(); var f = G.ktoF, b = this; b.disabled = true;
+    guestOp(f.id ? { op: 'zmienKto', id: f.id, imie: f.imie, tekst: f.tekst } : { op: 'dodajKto', imie: f.imie, tekst: f.tekst }, 'Zapisano ciekawostkę.').then(function (r) { if (r.ok) { G.ktoF = null; guestDraw(); } else b.disabled = false; });
   };
 }
+function qCardHTML(q, can, ev) {
+  var h = '<div class="qbox"><p style="margin:0 0 8px"><span class="status ' + q.status + '">' + STAT[q.status] + '</span>' + (q.podpis ? ' <span class="note">· ' + esc(q.podpis) + '</span>' : '') + '</p><div class="qcard"><div class="note">' + TYP[q.typ] + '</div><div class="qt">' + esc(q.tresc) + '</div>' +
+    (q.typ === 'abcd' ? '<div class="qa">' + q.warianty.map(function (v, i) { return 'ABCD'[i] === q.poprawna ? '<b>' + 'ABCD'[i] + '. ' + esc(v) + '</b>' : 'ABCD'[i] + '. ' + esc(v); }).join(' · ') + '</div>' : q.typ === 'pf' ? '<div class="qa">Poprawna: <b>' + (q.poprawna === 'P' ? 'Prawda' : 'Fałsz') + '</b></div>' : '<div class="qa">Poprawna: <b>' + esc(String(q.poprawna).replace('.', ',')) + (q.tolerancja ? ' ± ' + esc(String(q.tolerancja).replace('.', ',')) : '') + '</b></div>') +
+    (q.ciekawostka ? '<div class="qa" style="margin-top:6px">Ciekawostka: ' + esc(q.ciekawostka) + '</div>' : '') + '</div>';
+  if (q.uwaga) h += '<div class="banner" style="background:var(--mid)">Uwaga gospodarza: ' + esc(q.uwaga) + '</div>';
+  if (can && q.status !== 'zatwierdzone') h += '<div class="row" style="margin-top:10px"><button class="btn sm" data-qedit="' + q.id + '">Popraw pytanie</button><button class="btn ghost sm" data-qdel="' + q.id + '">Usuń</button></div>';
+  return h + '</div>';
+}
 function questionHTML(d) {
-  var q = d.pytanie, can = d.mozna.pytanie && !(q && q.status === 'zatwierdzone'), ev = d.ev;
-  var h = '<div class="card"><h2>Twoje pytanie do Quizu</h2>';
-  if (q && !G.form) {
-    h += '<p style="margin:0 0 8px"><span class="status ' + q.status + '">' + STAT[q.status] + '</span></p><div class="qcard"><div class="note">' + TYP[q.typ] + '</div><div class="qt">' + esc(q.tresc) + '</div>' +
-      (q.typ === 'abcd' ? '<div class="qa">' + q.warianty.map(function (v, i) { return 'ABCD'[i] === q.poprawna ? '<b>' + 'ABCD'[i] + '. ' + esc(v) + '</b>' : 'ABCD'[i] + '. ' + esc(v); }).join(' · ') + '</div>' : q.typ === 'pf' ? '<div class="qa">Poprawna: <b>' + (q.poprawna === 'P' ? 'Prawda' : 'Fałsz') + '</b></div>' : '<div class="qa">Poprawna: <b>' + esc(String(q.poprawna).replace('.', ',')) + (q.tolerancja ? ' ± ' + esc(String(q.tolerancja).replace('.', ',')) : '') + '</b></div>') +
-      (q.ciekawostka ? '<div class="qa" style="margin-top:6px">Ciekawostka: ' + esc(q.ciekawostka) + '</div>' : '') + '</div>';
-    if (q.uwaga) h += '<div class="banner" style="background:var(--mid)">Uwaga gospodarza: ' + esc(q.uwaga) + '</div>';
-    if (can) h += '<div class="row" style="margin-top:12px"><button class="btn sm" id="qedit">Popraw pytanie</button><button class="btn ghost sm" id="qdel">Usuń</button></div><p class="note">Pytanie można poprawiać do ' + esc(fmtShort(ev.termin_pytan, ev.strefa)) + ' albo do zatwierdzenia przez gospodarza.</p>';
-    else if (q.status !== 'zatwierdzone') h += '<p class="note">Termin dodawania pytań minął.</p>';
+  var Q = d.pytania || (d.pytanie ? [d.pytanie] : []), can = d.mozna.pytanie, ev = d.ev, lim = d.mozna.wpisy || 1, wiele = lim > 1;
+  var h = '<div class="card"><h2>' + (wiele || Q.length > 1 ? 'Pytania do Quizu' : 'Twoje pytanie do Quizu') + '</h2>';
+  var lista = Q.filter(function (q) { return !G.form || G.form.id !== q.id; }).map(function (q) { return qCardHTML(q, can, ev); }).join('');
+  h += lista;
+  if (!can) return h + '<p class="note" style="margin:' + (Q.length ? '8px 0 0' : '0') + '">Termin dodawania pytań minął.</p></div>';
+  if (!G.form) {
+    if (Q.length < lim) h += (Q.length ? '' : '<p class="sub" style="margin-top:0">' + (wiele ? 'Każda osoba z tego zaproszenia może dodać jedno pytanie do wspólnego Quizu, także ze swojego telefonu.' : 'Każdy gość może dodać jedno pytanie do wspólnego Quizu.') + '</p>') +
+      '<div class="row" style="margin-top:12px"><button class="btn' + (Q.length ? ' ghost' : '') + '" id="qnew">' + (Q.length ? 'Dodaj pytanie drugiej osoby' : 'Dodaj pytanie') + '</button></div>';
+    if (Q.length) h += '<p class="note">' + (wiele ? 'Pytań: ' + Q.length + ' z ' + lim + '. ' : '') + 'Pytanie można poprawiać do ' + esc(fmtShort(ev.termin_pytan, ev.strefa)) + ' albo do zatwierdzenia przez gospodarza.</p>';
     return h + '</div>';
   }
-  if (!can) return h + '<p class="note" style="margin:0">Termin dodawania pytań minął.</p></div>';
-  if (!G.form) return h + '<p class="sub" style="margin-top:0">Każdy gość może dodać jedno pytanie do wspólnego Quizu.</p><div class="row" style="margin-top:12px"><button class="btn" id="qnew">Dodaj pytanie</button></div></div>';
-  h += '<p class="note" style="margin-top:0">Pytanie dotyczy wspólnych wspomnień albo mijającego roku, ma jedną niesporną odpowiedź i nikogo nie ośmiesza.</p>' + qFormHTML(G.form) +
+  h += '<div id="qform"' + (lista ? ' style="margin-top:14px"' : '') + '><p class="note" style="margin-top:0">Pytanie dotyczy wspólnych wspomnień albo mijającego roku, ma jedną niesporną odpowiedź i nikogo nie ośmiesza.</p>' +
+    (wiele ? '<label class="lab" for="qpod">Twoje imię (nieobowiązkowo)</label><input class="in" id="qpod" maxlength="30" value="' + esc(G.form.podpis || '') + '" placeholder="np. Sylwia">' : '') + qFormHTML(G.form) +
     '<div id="qerr" class="err" role="alert"></div><div class="row" style="margin-top:12px"><button class="btn" id="qsave">Zapisz pytanie</button><button class="btn ghost" id="qcancel">Anuluj</button></div>' +
-    '<p class="note">Pytanie można poprawiać do ' + esc(fmtShort(ev.termin_pytan, ev.strefa)) + ' albo do zatwierdzenia przez gospodarza.</p>';
+    '<p class="note">Pytanie można poprawiać do ' + esc(fmtShort(ev.termin_pytan, ev.strefa)) + ' albo do zatwierdzenia przez gospodarza.</p></div>';
   return h + '</div>';
 }
 function questionWire(d) {
+  var Q = d.pytania || (d.pytanie ? [d.pytanie] : []);
+  var podpis = function () { return G.form && $('qpod') ? $('qpod').value.trim() : (G.form && G.form.podpis) || ''; };
   if ($('qnew')) $('qnew').onclick = function () { G.form = qBlank(); guestDraw(); };
-  if ($('qedit')) $('qedit').onclick = function () { G.form = qCopy(d.pytanie); guestDraw(); };
-  if ($('qdel')) $('qdel').onclick = function () { QOkno.pytaj({ tytul: 'Usunąć pytanie?', ok: 'Usuń', grozne: true }).then(function (y) { if (y) guestOp({ op: 'usunPytanie' }, 'Pytanie usunięte.'); }); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-qedit]'), function (b) { b.onclick = function () { var q = Q.find(function (x) { return x.id === +b.getAttribute('data-qedit'); }); if (q) { G.form = qCopy(q); G.form.podpis = q.podpis || ''; guestDraw(); } }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-qdel]'), function (b) { b.onclick = function () { QOkno.pytaj({ tytul: 'Usunąć pytanie?', ok: 'Usuń', grozne: true }).then(function (y) { if (y) guestOp({ op: 'usunPytanie', id: +b.getAttribute('data-qdel') }, 'Pytanie usunięte.'); }); }; });
   if (!G.form) return;
-  qWire(G.form, d.me.imie, function () { guestDraw(); });
+  if ($('qpod')) $('qpod').oninput = function () { G.form.podpis = this.value; qPrev(G.form, this.value.trim() || d.me.imie); };
+  qWire(G.form, podpis() || d.me.imie, function () { G.form.podpis = podpis(); guestDraw(); });
   $('qcancel').onclick = function () { G.form = null; guestDraw(); };
   $('qsave').onclick = function () {
-    var b = this, o = qPayload(G.form); o.op = 'zapiszPytanie'; if (G.form.id) o.id = G.form.id; b.disabled = true;
+    var b = this, o = qPayload(G.form); o.op = 'zapiszPytanie'; o.podpis = podpis(); if (G.form.id) o.id = G.form.id; b.disabled = true;
     o.type = 'gosc'; o.w = G.w; o.g = G.g;
     post(o).then(function (r) {
       b.disabled = false;
-      if (!r.ok) { $('qerr').textContent = r.error || 'Nie udało się zapisać.'; return; }
-      G.d = r; G.form = null; toast('Pytanie zapisane. Dziękujemy!'); guestDraw();
+      if (r.me) G.d = r;   // także przy błędzie: świeży stan (np. pytanie drugiej osoby zapisane w międzyczasie)
+      if (!r.ok) { if (r.me) { guestDraw(); } if ($('qerr')) $('qerr').textContent = r.error || 'Nie udało się zapisać.'; else toast(r.error || 'Nie udało się zapisać.', 1); return; }
+      G.form = null; toast('Pytanie zapisane. Dziękujemy!'); guestDraw();
     }).catch(function () { b.disabled = false; $('qerr').textContent = NET; });
   };
 }

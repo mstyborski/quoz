@@ -1,7 +1,7 @@
 // Q Impreza: test kontraktu API na lokalnym serwerze (tests/supabase/serwer_qimpreza.ts).
 // Sprawdza: zakładanie wydarzenia (tylko właściciel), PIN gospodarza tylko do jego wydarzenia, 20 gości z osobistymi kodami,
 // zaproszenie bez imion gości, odpowiedź i jej zmianę przed terminem oraz blokadę po terminie, ten sam błąd dla złego
-// i nieistniejącego kodu, limit miejsc w zadaniu przy jednoczesnych zapisach, jedno pytanie na gościa każdego typu,
+// i nieistniejącego kodu, limit miejsc w zadaniu przy jednoczesnych zapisach, pytania i ciekawostki jako osobne wpisy (limit = liczba osób),
 // moderację, eksport CSV i pliku do Quizu (zgodność z normQ Quizu), logo, ekran sali, usunięcie danych gościa,
 // ręczne i automatyczne usunięcie wydarzenia z gośćmi, przydziałami, pytaniami i logo.
 // Użycie: node tests/supabase/qimpreza_test.js http://localhost:8801
@@ -123,13 +123,22 @@ const local = (ms) => { const t = new Date(Date.now() + ms + 3600e3); return t.t
   ok(P.ev.kto === true && (await get('action=wydarzenie&w=' + W)).ev.kto === true, 'Kto to?: włączone');
   ok((await gs(B, 'zapiszKto', { kto: [{ tekst: 'Coś' }] })).error.includes('Najpierw'), 'Kto to?: tylko po odpowiedzi „Będę” albo „Może”');
   J = await gs(A, 'zapiszKto', { kto: [{ tekst: 'W liceum zdobyłam medal w szermierce.' }] });
-  ok(J.ok && J.me.kto.length === 1 && J.me.kto[0].imie === 'Ania K.', 'jedna ciekawostka: imię z zaproszenia');
-  ok((await gs(C, 'zapiszKto', { kto: [{ imie: 'Celina', tekst: 'A' }, { imie: 'celina', tekst: 'B' }] })).error.includes('różnych'), 'dwie ciekawostki tej samej osoby odrzucone');
-  J = await gs(C, 'zapiszKto', { kto: [{ imie: 'Celina', tekst: 'Jako dziecko wystąpiłam w reklamie.' }, { imie: 'Cezary', tekst: 'Przepłynąłem kajakiem z Helu do Gdyni.' }] });
-  ok(J.ok && J.me.kto.length === 2, 'para: dwie ciekawostki z imionami');
+  ok(J.ok && J.me.kto.length === 1 && J.me.kto[0].imie === 'Ania K.' && J.me.kto[0].id && J.mozna.wpisy === 2, 'jedna ciekawostka: imię z zaproszenia, limit 2 przy 2 osobach');
+  // ten sam link na drugim telefonie (dawna strona wysyła całą listę): wpis dopisany, pierwszy zostaje
+  J = await gs(A, 'zapiszKto', { kto: [{ imie: 'Bartek', tekst: 'Jako dziecko wystąpiłem w reklamie.' }] });
+  ok(J.ok && J.me.kto.length === 2 && J.me.kto[0].tekst.includes('szermierce'), 'druga osoba z tego samego linku nie nadpisuje ciekawostki');
+  ok(((await gs(A, 'dodajKto', { tekst: 'Bez imienia' })).error || '').includes('imię'), 'przy kilku osobach imię jest wymagane');
+  ok(((await gs(A, 'dodajKto', { imie: 'Ktoś', tekst: 'Trzecia' })).error || '').includes('już'), 'limit ciekawostek = liczba osób');
+  const kb = J.me.kto[1].id;
+  J = await gs(A, 'zmienKto', { id: kb, imie: 'Bartek', tekst: 'Przepłynąłem kajakiem z Helu do Gdyni.' });
+  ok(J.ok && J.me.kto.length === 2 && J.me.kto[1].tekst.includes('kajakiem') && J.me.kto[0].tekst.includes('szermierce'), 'poprawa jednej ciekawostki zostawia drugą');
+  ok(((await gs(A, 'usunKto', { id: 'ZZZZZZ' })).error || '').includes('Odśwież'), 'usunięcie nieistniejącej ciekawostki');
+  J = await gs(C, 'dodajKto', { tekst: 'Raz zgubiłam się w Wenecji na całą noc.' });
+  ok(J.ok && J.me.kto.length === 1 && J.mozna.wpisy === 1, 'pojedynczy gość: jedna ciekawostka z imieniem z zaproszenia');
+  ok(((await gs(C, 'dodajKto', { tekst: 'Druga' })).error || '').includes('już'), 'pojedynczy gość: druga ciekawostka odrzucona');
   ok(!JSON.stringify(await gs(D, 'ja')).includes('szermierce'), 'cudza ciekawostka niewidoczna dla gościa');
   ok(((await host('eksportKto')).error || '').includes('co najmniej 4'), 'runda wymaga 4 osób');
-  await gs(D, 'zapiszKto', { kto: [{ tekst: 'Raz zgubiłem się w Wenecji na całą noc.' }] });
+  await gs(D, 'dodajKto', { tekst: 'Mam kolekcję stu kubków.' });
   const KX = await host('eksportKto');
   ok(KX.ok && KX.rows.length === 5 && KX.rows.slice(1).every((r) => r[1].startsWith('Kto to? ') && r[11] === 'A–D' && r[15] === 'Kto to?' && r[12].replace(/\.$/, '') === 'Historię opowie: ' + r[2 + 'ABCD'.indexOf(r[6])].replace(/\.$/, '') && !r[12].endsWith('..') && new Set(r.slice(2, 6)).size === 4),
     'runda „Kto to?” do Quizu ' + JSON.stringify(KX.rows && KX.rows[1]));
@@ -176,8 +185,17 @@ const local = (ms) => { const t = new Date(Date.now() + ms + 3600e3); return t.t
   // pytania: każdy typ, jedno na gościa
   J = await gs(A, 'zapiszPytanie', { typ: 'abcd', tresc: 'Gdzie byliśmy latem?', warianty: ['Hel', 'Sopot', 'Mazury', 'Tatry'], poprawna: 'C', ciekawostka: 'Padało przez tydzień.' });
   ok(J.ok && J.pytanie && J.pytanie.status === 'nowe' && J.pytanie.pokaz_autora === true, 'pytanie A–D zapisane ' + JSON.stringify(J.error || ''));
-  const dup = await gs(A, 'zapiszPytanie', { typ: 'pf', tresc: 'Drugie', poprawna: 'P' });
-  ok(dup.ok === 0 && /już/.test(dup.error), 'drugie pytanie tego samego gościa odrzucone');
+  // A ma 2 osoby: druga osoba z tego samego linku dodaje własne pytanie z podpisem, trzecie jest odrzucone
+  let J2 = await gs(A, 'zapiszPytanie', { typ: 'pf', tresc: 'Drugie', poprawna: 'P', podpis: 'Bartek' });
+  ok(J2.ok && J2.pytania.length === 2 && J2.pytania[1].podpis === 'Bartek' && J2.pytania[0].tresc === 'Gdzie byliśmy latem?', 'drugie pytanie z tego samego linku jako osobny wpis');
+  const dup = await gs(A, 'zapiszPytanie', { typ: 'pf', tresc: 'Trzecie', poprawna: 'P' });
+  ok(dup.ok === 0 && /już/.test(dup.error), 'pytań najwyżej tyle, ile osób');
+  ok((await host('zestawienie')).pytania.find((q) => q.id === J2.pytania[1].id).autor_imie === 'Bartek', 'gospodarz widzi podpis osoby z pary');
+  J2 = await gs(A, 'usunPytanie', { id: J2.pytania[1].id });
+  ok(J2.ok && J2.pytania.length === 1, 'usunięcie jednego pytania zostawia drugie');
+  ok((await gs(C, 'zapiszPytanie', { typ: 'pf', tresc: 'X', poprawna: 'P' })).ok, 'pojedynczy gość: pierwsze pytanie');
+  ok(/już/.test((await gs(C, 'zapiszPytanie', { typ: 'pf', tresc: 'Y', poprawna: 'P' })).error || ''), 'pojedynczy gość: drugie pytanie odrzucone');
+  await gs(C, 'usunPytanie', { id: (await gs(C, 'ja')).pytania[0].id });
   J = await gs(A, 'zapiszPytanie', { id: J.pytanie.id, typ: 'abcd', tresc: 'Gdzie byliśmy w lipcu?', warianty: ['Hel', 'Sopot', 'Mazury', 'Tatry'], poprawna: 'C', ciekawostka: 'Padało przez tydzień.' });
   ok(J.ok && J.pytanie.tresc === 'Gdzie byliśmy w lipcu?', 'poprawa pytania');
   ok((await gs(C, 'zapiszPytanie', { typ: 'abcd', tresc: 'X', warianty: ['a', 'a', 'b', 'c'], poprawna: 'A' })).ok === 0, 'powtórzone odpowiedzi A–D odrzucone');
