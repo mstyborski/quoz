@@ -153,7 +153,9 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   (`sync`) i pobiera raport (`report`: karty wyników w dawnym układzie, kopia Pytań, Kategorii i Ankiet tylko po zmianie
   w panelu). Z dowolnej karty można wysłać pytania albo tematy (`tresc`), a koniec sezonu GP i usunięcie gracza idą
   przez `gparch` i `release`. Operacje arkusza wymagają sekretu `QQUIZ_TOKEN`. Eksport historii głosowań do nowego
-  arkusza Google zastępuje plik XLSX (`gexp: 0` w odpowiedzi).
+  arkusza Google zastępuje plik XLSX (`gexp: 0` w odpowiedzi). Zdjęcia graczy (od 2026-12-26, domyślnie wyłączone) leżą
+  w `qquiz.foto` jako JPEG 320 × 320; telefon wysyła je z kodem urządzenia (`type: 'foto'`, `name`, `tok`, `img`), a serwer
+  oddaje (`ids`) i usuwa (`usun`) tylko z PIN-em. `fotoPurge` kasuje zdjęcia poprzednich gier i starsze niż 24 godziny.
 
 - **Q Impo, Q Pytania, Q Fiszki** (`supabase/functions/qimpo/`, `qpytania/`, `qfiszki/`, schematy o tych samych nazwach,
   migracja `20261210150000`, wspólne części w `supabase/functions/_shared/modul.ts`). Adresy `…/functions/v1/<funkcja>`

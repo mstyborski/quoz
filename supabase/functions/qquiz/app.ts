@@ -18,6 +18,9 @@ const PIN_LABEL = 'PIN prowadzącego';
 // arkusza, więc serwer dokłada je zaraz po „Kategoria do gry”; pusta wartość oznacza wszystkie podkategorie.
 export const SUB_LABEL = 'Podkategorie do gry';
 export const subList = (v: unknown) => String(v ?? '').split(/[,;\n]/).map((x) => nkey(x)).filter((x) => x);
+// Zdjęcia profilowe graczy (gra na żywo): domyślnie wyłączone, serwer dokłada ustawienie do sekcji „Uczestnicy”.
+export const FOTO_LABEL = 'Zdjęcia graczy (gra na żywo)';
+const FOTO_H = 24, FOTO_MAX = 60000, FOTO_PX = 640, FOTO_N = 300;
 const KIND_NAME: O = { opin: 'Opinia', open: 'Głosowanie jawne', vote: 'Głosowanie' };
 
 // ---------- drobiazgi ----------
@@ -63,7 +66,7 @@ async function loadK(sql: Sql): Promise<K> {
     union all select 'swieta', wartosc from wspolne.ustawienia where modul = 'quoz' and klucz = 'swieta'`;
   const m: O = {}; rows.forEach((r) => { m[r.klucz] = r.v; });
   return {
-    ustawienia: withSub(Array.isArray(m.ustawienia) ? m.ustawienia : []), pin: m.pin || {}, kategorie: Array.isArray(m.kategorie) ? m.kategorie : [],
+    ustawienia: withFoto(withSub(Array.isArray(m.ustawienia) ? m.ustawienia : [])), pin: m.pin || {}, kategorie: Array.isArray(m.kategorie) ? m.kategorie : [],
     stan: m.stan || { game: 'g0', phase: 'lobby', i: -1, ids: [], startedAt: 0 }, pstan: m.pstan || { sid: 'p0', phase: 'lobby', i: -1, ids: [] },
     folder: m.folder || {}, terminarz: Array.isArray(m.terminarz) ? m.terminarz : [], tresc: String(m.tresc || ''), swieta: m.swieta === true || m.swieta === '1',
   };
@@ -72,6 +75,12 @@ function withSub(list: O[]): O[] {
   if (list.some((o) => o.label === SUB_LABEL)) return list;
   const i = list.findIndex((o) => o.label === 'Kategoria do gry'), it = { label: SUB_LABEL, value: '', kind: 'subs' };
   return i < 0 ? list.concat([it]) : list.slice(0, i + 1).concat([it], list.slice(i + 1));
+}
+function withFoto(list: O[]): O[] {
+  if (!list.length || list.some((o) => o.label === FOTO_LABEL)) return list;
+  let i = list.findIndex((o) => o.label === 'Informacja przy polu danych');
+  if (i < 0) i = list.findIndex((o) => o.label === SUB_LABEL);
+  return list.slice(0, i + 1).concat([{ label: FOTO_LABEL, value: 'Wyłączone', opts: ['Wyłączone', 'Włączone'], strict: true }], list.slice(i + 1));
 }
 async function putKv(sql: Sql, k: string, v: unknown) {
   await sql`insert into qquiz.kv (klucz, v, zmiana) values (${k}, ${sql.json(v as never)}, now())
@@ -114,6 +123,7 @@ function cfgOf(k: K) {
     round: (() => { const n = Number(c['Runda quizu']); return isNaN(n) || n <= 0 ? 0 : Math.floor(n); })(),
     freeFrom: local(c['Tryb dowolny: otwarty od']),
     freeTo: local(c['Tryb dowolny: otwarty do']),
+    foto: c[FOTO_LABEL] === 'Włączone',
     title: String(c['Nazwa quizu'] || 'Quiz').trim(),
     sub: Object.prototype.hasOwnProperty.call(c, 'Podtytuł (np. nazwa wydarzenia)') ? String(c['Podtytuł (np. nazwa wydarzenia)']).trim() : '',
     gp: c['Grand Prix'] === 'Włączone',
@@ -255,6 +265,59 @@ async function uidMap(sql: Sql, scope: string) {
   return m;
 }
 
+// ---------- zdjęcia graczy ----------
+// Publiczny stan gry podaje tylko, kto ma zdjęcie (pseudonim → id); samo zdjęcie serwer oddaje wyłącznie z PIN-em prowadzącego.
+// Zdjęcia poprzednich gier i starsze niż 24 godziny usuwa każde wejście na dowolną stronę QUOZ (licznik wejść) i do Quizu.
+async function fotoPurge(sql: Sql) {
+  await sql`delete from qquiz.foto where czas < now() - make_interval(hours => ${FOTO_H})
+    or gra is distinct from (select v->>'game' from qquiz.kv where klucz = 'stan')`;
+}
+// JPEG w base64: nagłówek, rozmiar pliku i wymiary (z segmentu SOF), żeby ekran sali nie dostał niczego innego niż małe zdjęcie.
+export function jpegOk(b: string): boolean {
+  if (b.length > FOTO_MAX * 4 / 3 + 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(b)) return false;
+  let a: Uint8Array; try { a = Uint8Array.from(atob(b), (c) => c.charCodeAt(0)); } catch { return false; }
+  if (a[0] !== 0xff || a[1] !== 0xd8) return false;
+  for (let i = 2; i + 9 < a.length;) {
+    if (a[i] !== 0xff) return false;
+    const m = a[i + 1], len = a[i + 2] * 256 + a[i + 3];
+    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) {
+      const h = a[i + 5] * 256 + a[i + 6], w = a[i + 7] * 256 + a[i + 8];
+      return w > 0 && h > 0 && w <= FOTO_PX && h <= FOTO_PX;
+    }
+    if (m === 0xda || len < 2) return false;
+    i += 2 + len;
+  }
+  return false;
+}
+async function foto(x: X, d: O): Promise<O> {
+  const sql = x.sql, game = x.k.stan.game;
+  if (d.pin !== undefined) {   // ekran sali i panel
+    const pe = await pinErr(x, d.pin); if (pe) return pe;
+    if (d.usun !== undefined) {
+      const r = await sql`update qquiz.foto set dane = '', id = '' where gra = ${game} and klucz = ${nkey(d.usun)}`;
+      return { ok: 1, n: r.count };
+    }
+    const ids = (Array.isArray(d.ids) ? d.ids : []).slice(0, 30).map(String), out: O = {};
+    if (x.c.foto && ids.length) (await sql`select id, dane from qquiz.foto where gra = ${game} and dane <> '' and id = any(${ids})
+      and czas > now() - make_interval(hours => ${FOTO_H})`).forEach((r) => { out[r.id] = r.dane; });
+    return { ok: 1, foto: out };
+  }
+  const key = nkey(String(d.name || '').slice(0, 20)), img = String(d.img || '');
+  const [own] = await sql`select tok from qquiz.pseudonimy where zakres = ${game} and klucz = ${key}`;
+  if (!own || !d.tok || String(own.tok) !== String(d.tok)) return { ok: 0, tok: 1 };
+  if (!img) { await sql`delete from qquiz.foto where gra = ${game} and klucz = ${key} and dane <> ''`; return { ok: 1, id: '' }; }
+  if (!x.c.foto || x.c.mode !== 'live') return { ok: 0, off: 1 };
+  if (!jpegOk(img)) return { ok: 0, zle: 1 };
+  if (await bump(sql, 'qq_foto|' + game + '|' + key, 600) > 20) return { ok: 0, limit: 1 };
+  await fotoPurge(sql);
+  const [{ n }] = await sql`select count(*)::int as n from qquiz.foto where gra = ${game} and klucz <> ${key}`;
+  if (n >= FOTO_N) return { ok: 0, limit: 1 };
+  const id = crypto.randomUUID().slice(0, 13);
+  const r = await sql`insert into qquiz.foto as f (gra, klucz, id, dane) values (${game}, ${key}, ${id}, ${img})
+    on conflict (gra, klucz) do update set id = excluded.id, dane = excluded.dane, czas = now() where f.dane <> '' returning id`;
+  return r.length ? { ok: 1, id } : { ok: 0, blok: 1 };
+}
+
 // ---------- gra na żywo ----------
 // Wiersze w układzie karty „Odpowiedzi live”: czas, gra, pseudonim, pytanie, wybór, poprawna, punkty, ms, głosowanie, drużyna.
 async function liveRaw(sql: Sql, game: string): Promise<unknown[][]> {
@@ -322,6 +385,14 @@ async function stateOut(x: X, p: O) {
   const raw = await liveRaw(x.sql, st.game), rk = liveScores(raw, c.streak);
   out.streakOn = c.streak; out.teams = c.teams.length ? c.teams : null;
   const name = p.name ? String(p.name) : '';
+  // zdjęcia: gracz widzi stan swojego ('' brak, 'x' usunięte przez prowadzącego), ekran sali i panel – kto je ma
+  out.foto = c.foto ? 1 : 0;
+  if (c.foto && (name || p.full)) {
+    const by: O = {};
+    (await x.sql`select klucz, id from qquiz.foto where gra = ${st.game} and czas > now() - make_interval(hours => ${FOTO_H})`).forEach((r) => { by[r.klucz] = r.id || 'x'; });
+    if (name) out.mfot = by[nkey(name)] || '';
+    if (p.full) { out.fot = {}; rk.forEach((r) => { const f = by[nkey(r.name)]; if (f && f !== 'x') out.fot[r.name] = f; }); }
+  }
   if (name && st.phase === 'question') {
     const mine = raw.filter((r) => String(r[2]) === name.slice(0, 20) && Number(r[3]) === st.i && (Number(r[8]) || 1) === (st.round || 1)).pop();
     if (mine) out.mine = Number(mine[4]);
@@ -546,7 +617,7 @@ async function host(x: X, d: O) {
   });
   if (!r.ok) return r;
   try {
-    if (prevGame) await archiveLive(x.sql, prevGame, c, prevN);
+    if (prevGame) { await fotoPurge(x.sql); await archiveLive(x.sql, prevGame, c, prevN); }
     if (r.st.phase === 'final') await archiveLive(x.sql, r.st.game, c, r.st.ids.length);
   } catch (e) { console.error(e); }
   return { ok: 1, phase: r.phase, i: r.i };
@@ -750,6 +821,7 @@ async function admSet(x: X, changes: O[]) {
     else by[ch.label].value = v;
   }
   await putKv(x.sql, 'ustawienia', x.k.ustawienia);
+  if (changes.some((ch) => ch.label === FOTO_LABEL && String(ch.value) !== 'Włączone')) await x.sql`delete from qquiz.foto`;
   return { ok: 1 };
 }
 // Normalizacja pytania z panelu (te same zasady co w Apps Script).
@@ -1053,7 +1125,7 @@ export async function importAll(sql: Sql, d: O, force = false) {
     await tx`select pg_advisory_xact_lock(hashtext('qq_admin'))`;
     const [{ n }] = await tx`select (select count(*) from qquiz.pytania) + (select count(*) from qquiz.ankiety) + (select count(*) from qquiz.live) + (select count(*) from qquiz.wolne) as n`;
     if (Number(n) > 0 && !force) return { ok: 0, error: 'Baza Quizu ma już dane; przeniesienie wykonuje się tylko raz. Pytania i tematy można dosłać pozycją „wyślij pytania i tematy z arkusza”.' };
-    for (const t of ['pytania', 'ankiety', 'pseudonimy', 'live', 'wolne', 'gp_odp', 'ankiety_odp', 'historia_glos', 'historia']) await tx.unsafe(`delete from qquiz.${t}`);
+    for (const t of ['pytania', 'ankiety', 'pseudonimy', 'live', 'wolne', 'gp_odp', 'ankiety_odp', 'historia_glos', 'historia', 'foto']) await tx.unsafe(`delete from qquiz.${t}`);
     await tx`delete from qquiz.kv where klucz not in ('stan', 'pstan')`;
     const t = tx as unknown as Sql, cards: O = d.cards || {};
     const rowsOf = (name: string, cols: number) => (Array.isArray(cards[name]) ? cards[name] : []).slice(1)
@@ -1137,6 +1209,7 @@ async function release(sql: Sql, name: string) {
   const a = await sql`delete from qquiz.pseudonimy where klucz = ${key}`;
   const ids = (await sql`select id, gracz from qquiz.live where gra = ${k.stan.game}`).filter((r) => nkey(r.gracz) === key).map((r) => r.id);
   const b = ids.length ? await sql`delete from qquiz.live where id = any(${ids})` : { count: 0 };
+  await sql`delete from qquiz.foto where klucz = ${key}`;
   await log(sql, M, 'arkusz', 'usunięcie gracza', key);
   return { ok: 1, n: a.count + b.count };
 }
@@ -1223,7 +1296,8 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
       if (action === 'gpsubmit' || action === 'claim') { const g = await gate(sql, req, '', M); if (g) return json(g); }
       const x = await new X(sql).init(), c = x.c;
       if (action === '') return json({ open: c.open });
-      if (action === 'config') return json(await withMeta(x, { win: freeWindow(c, 0), mode: c.mode, open: c.open, time: c.time, phone: c.phone, category: c.category, change: c.change, flimit: c.freeLimit, fbest: c.freeBest, frank: c.freeRank, streak: c.streak, teams: c.teams.length ? c.teams : null }));
+      if (action === 'config') await fotoPurge(sql);
+      if (action === 'config') return json(await withMeta(x, { win: freeWindow(c, 0), mode: c.mode, open: c.open, time: c.time, phone: c.phone, category: c.category, change: c.change, flimit: c.freeLimit, fbest: c.freeBest, frank: c.freeRank, streak: c.streak, teams: c.teams.length ? c.teams : null, foto: c.foto ? 1 : 0 }));
       if (action === 'questions') {
         const qs = []; for (const q of await pick(x, freeSeed(c))) qs.push(await pubQ(x, q, true));
         return json(await withMeta(x, { win: freeWindow(c, 0), time: c.time, open: c.open, change: c.change, questions: qs }));
@@ -1254,7 +1328,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     let d: O; try { d = JSON.parse(body); } catch { return json({ ok: 0, error: 'json' }); }
     if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
     const type = d.type || 'result';
-    if (type === 'hit') return json(await hit(sql, d));
+    if (type === 'hit') { await fotoPurge(sql); return json(await hit(sql, d)); }
     if (['import', 'tresc', 'sync', 'report', 'gparch', 'release'].indexOf(type) >= 0) {
       const tok = env('QQUIZ_TOKEN') || '';
       if (tok.length < 32 || !safeEq(String(d.token ?? ''), tok)) { await bump(sql, 'qq_token_blad', 600); return json({ ok: 0, error: 'token' }); }
@@ -1282,6 +1356,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     if (type === 'host' && String(d.cmd || '').charAt(0) === 'p') return json(await pHost(x, d));
     if (type === 'host') return json(await host(x, d));
     if (type === 'pvote' || type === 'popin') return json(await pAnswer(x, d));
+    if (type === 'foto') return json(await foto(x, d));
     if (type === 'admin') return json(await admin(x, d));
     const st = x.k.stan, name = String(d.name || '').slice(0, 20);
     if (!name) return json({ ok: 0 });

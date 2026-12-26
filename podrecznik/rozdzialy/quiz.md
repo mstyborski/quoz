@@ -30,6 +30,10 @@ Grę prowadzi się z zakładki **▶ Prowadzenie**, także na telefonie. Jeden d
 
 Ustawienia przebiegu: czas na pytanie, zmiana odpowiedzi w czasie pytania, losowa kolejność pytań (ta sama dla wszystkich w danej grze), co pokazuje telefon (same przyciski A–D albo pytanie z odpowiedziami), gra z przerwami z tekstem planszy przerwy. **Drużyny** (nazwy po przecinku, do 12) każą wybrać drużynę przy dołączaniu, a ranking drużyn liczy średnią albo sumę punktów członków.
 
+**Zdjęcia graczy.** Ustawienie „Zdjęcia graczy (gra na żywo)” (sekcja Uczestnicy) jest domyślnie wyłączone. Po włączeniu gracz może przed dołączeniem albo w lobby zrobić sobie zdjęcie lub wybrać je z galerii. Zdjęcie jest nieobowiązkowe; kto go nie doda, ma w kółku pierwszą literę pseudonimu. Kółka widać w lobby (z pseudonimem pod spodem), w czołówce po odsłonięciu odpowiedzi, w rankingu, na przerwie i w wyniku końcowym. Dopóki nikt nie doda zdjęcia, ekran wygląda jak dotąd.
+
+Zdjęcia pokazują tylko ekran dla sali i panel, w przeglądarce zalogowanej PIN-em prowadzącego. Bez zalogowania ekran dla sali pokazuje litery. Gracz usuwa swoje zdjęcie w lobby, na przerwie, w rankingu albo po grze. Prowadzący usuwa je w zakładce Prowadzenie, a gracz nie doda wtedy kolejnego w tej grze. Zdjęcia nie trafiają do wyników ani do arkusza. Serwer kasuje je, gdy zaczyna się nowa gra albo gdy wyłączysz ustawienie. Zdjęcia starszego niż 24 godziny nie pokazuje, a kasuje je przy najbliższym wejściu na dowolną stronę QUOZ. Kopie zapasowe bazy znikają po 7 dniach.
+
 **Ponowne głosowanie** (peer instruction, metoda Mazura): po pierwszym głosowaniu ekran pokazuje rozkład odpowiedzi bez wskazania poprawnej, uczestnicy dyskutują w parach i głosują drugi raz, a dopiero potem następuje odsłonięcie. Wyniki pokazują oba rozkłady. Duża zmiana między turami wskazuje pytania warte omówienia.
 
 ## Wyzwanie

@@ -39,7 +39,7 @@ if [[ "${1:-}" == qquiz ]]; then   # Q Quiz (v2): serwer na porcie 8796 i testy 
   curl -sf "http://localhost:8796/exec?action=config" >/dev/null || { cat /tmp/quoz_qquiz.log; exit 1; }
   if [[ "${2:-}" == serwer ]]; then echo "Serwer: http://localhost:8796/v2/  (Ctrl+C kończy)"; wait $SRV; exit; fi
   export QQ_DENO=1; FAIL=0
-  for t in ${QQ_TESTY:-e2e_live e2e_admin e2e_kinds e2e_open e2e_freerank e2e_teams e2e_poll e2e_hist}; do
+  for t in ${QQ_TESTY:-e2e_live e2e_admin e2e_kinds e2e_open e2e_freerank e2e_teams e2e_poll e2e_hist e2e_quiz_foto}; do
     echo "== $t"; python3 tests/$t.py http://localhost:8796 || FAIL=1
   done
   # zabezpieczenia (formuły, blokada PIN-u, rozmiar żądania) razem z serwerem Q Matury na tej samej bazie
