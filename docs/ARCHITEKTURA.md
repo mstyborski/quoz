@@ -156,6 +156,9 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   arkusza Google zastępuje plik XLSX (`gexp: 0` w odpowiedzi). Zdjęcia graczy (od 2026-12-26, domyślnie wyłączone) leżą
   w `qquiz.foto` jako JPEG 320 × 320; telefon wysyła je z kodem urządzenia (`type: 'foto'`, `name`, `tok`, `img`), a serwer
   oddaje (`ids`) i usuwa (`usun`) tylko z PIN-em. `fotoPurge` kasuje zdjęcia poprzednich gier i starsze niż 24 godziny.
+  Widoki wyników (od 2026-12-26): `state&full=1` podaje w `rank` do 20 osób z polami `pp`, `pr` (punkty i miejsce przed
+  ostatnim pytaniem), `ok` i `seria`, w `widok` wybór z ustawień, a przy podium `podium: {o, z}`; miejsca odsłania
+  komenda `host` → `odslon`.
 
 - **Q Impo, Q Pytania, Q Fiszki** (`supabase/functions/qimpo/`, `qpytania/`, `qfiszki/`, schematy o tych samych nazwach,
   migracja `20261210150000`, wspólne części w `supabase/functions/_shared/modul.ts`). Adresy `…/functions/v1/<funkcja>`

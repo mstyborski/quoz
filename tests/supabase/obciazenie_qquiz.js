@@ -59,7 +59,7 @@ const host = (cmd) => post({ type: 'host', cmd, pin: PIN });
   const q = (p) => Math.round(times[Math.min(times.length - 1, Math.floor(p * times.length))]);
   console.log(`${N} graczy na żywo: ${times.length} żądań w ${(wall / 1000).toFixed(1)} s (stan odpytany ${polls} razy), mediana ${q(0.5)} ms, 95. centyl ${q(0.95)} ms, max ${q(1)} ms`);
   const changes = Math.ceil(N / 5) * 5;
-  const okAll = fin.phase === 'final' && fin.joined === N && joins === N && ans === N * 5 + changes && fin.rank.length === 10;
+  const okAll = fin.phase === 'final' && fin.joined === N && joins === N && ans === N * 5 + changes && fin.rank.length === Math.min(20, N);
   if (!okAll) { console.error('BŁĄD: faza', fin.phase, 'graczy', fin.joined, 'dołączeń', joins, 'odpowiedzi', ans, 'oczekiwano', N * 5 + changes); process.exit(1); }
   console.log('ok   raport: ' + N + ' graczy, ' + ans + ' zapisów odpowiedzi (w tym ' + changes + ' zmian zdania), ranking końcowy');
   await fetch(BASE + '/__reset');

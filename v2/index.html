@@ -288,6 +288,7 @@ details.acard>summary small{color:var(--muted);font-size:13px}details.acard>summ
 <body>
 <div id="app"></div>
 <script src="../vendor/qrcode.min.js"></script>
+<script src="wyniki.js?v=1"></script>
 <script>
 var SCRIPT_URL="https://script.google.com/macros/s/AKfycbz4e9oBETSZ1E2W5HgDCMPa7KP2Uzk7VcQupOLNoCw4yFNaVEXits1yqmRA9E-XT5jb/exec";if(window.QUOZ_API&&QUOZ_API.v2)SCRIPT_URL=QUOZ_API.v2;
 var QT="Quiz",QS="";
@@ -390,6 +391,8 @@ function tbarHtml(){return'<div class="tbar" id="tbar"><i></i></div>'}
 function tbarSet(left,total){var b=document.getElementById("tbar"),t=document.getElementById("tm"),w=left<=5;if(b){b.querySelector("i").style.width=Math.max(0,Math.min(100,100*left/total)).toFixed(1)+"%";b.classList.toggle("warn",w)}if(t)t.classList.toggle("warn",w)}
 function pbarHtml(a,n){return'<div class="pbar"><i style="width:'+(n?Math.round(100*Math.min(a,n)/n):0)+'%"></i></div>'}
 /* Kroki prowadzącego: główny przycisk (następny krok) i przyciski dodatkowe; wspólne dla ekranu dla sali i zakładki Prowadzenie */
+/* Podium odsłaniane po kolei: ile miejsc jest jeszcze zakrytych (0, gdy wynik końcowy jest listą) */
+function podLeft(st){return st&&st.phase==="final"&&st.podium?Math.max(0,st.podium.z-st.podium.o):0}
 function hostSteps(st,poll){var p=st.phase,last=st.i+1>=st.n,m=null,s=[];
  if(poll){if(p==="lobby")m={c:"pstart",l:"Start"};else if(p==="topic"){m={c:"pnext",l:last?"Zakończ głosowanie":"Następny temat →"};if(st.i>0)s.push({c:"pprev",l:"← Poprzedni temat"})}else if(p==="end")s.push({c:"pprev",l:"← Wróć do ostatniego tematu"});
   return{main:m,sec:s,reset:{c:"preset",l:"Nowa sesja głosowania",q:"Zacząć nową sesję? Ekran wróci do strony startowej, a dotychczasowe odpowiedzi zostaną w arkuszu."}}}
@@ -401,6 +404,7 @@ function hostSteps(st,poll){var p=st.phase,last=st.i+1>=st.n,m=null,s=[];
  else if(p==="reveal"){m={c:"next",l:last?"Wynik końcowy":"Następne pytanie"};s.push({c:"ranking",l:"Ranking"},{c:"break",l:"Przerwa"})}
  else if(p==="ranking"){m={c:"next",l:last?"Wynik końcowy":"Następne pytanie"};s.push({c:"break",l:"Przerwa"})}
  else if(p==="break")m={c:"next",l:"Wróć do gry"};
+ else if(p==="final"&&podLeft(st))m={c:"odslon",l:"Odsłoń "+podLeft(st)+". miejsce"};
  return{main:m,sec:s,reset:{c:"reset",l:"Zakończ grę i zacznij od nowa",q:"Zakończyć grę i zacząć od nowa? Ranking zostanie wyzerowany, a odpowiedzi tej gry trafią do historii w arkuszu."}}}
 /* Zmiana miejsc w rankingu względem poprzedniego pytania (zapamiętywana na urządzeniu prowadzącego) */
 var RKS={};
@@ -471,7 +475,7 @@ function livePlayer(LC){
  function draw(){
   if(!joined){if(!document.getElementById("nm")){nameScreen();fDraw()}return}
   if(!st){show('<p class="sub">Łączenie…</p>');return}
-  var K=key(),a=ans[K],ast=a===undefined?"":conf[K]===a?"ok":fail[K]?"fail":"send",sig=[st.phase,st.i,st.game,st.round,a,ast,st.change,st.me&&st.me.pts,st.first].join("|");if(sig===lastSig)return;lastSig=sig;
+  var K=key(),a=ans[K],ast=a===undefined?"":conf[K]===a?"ok":fail[K]?"fail":"send",sig=[st.phase,st.i,st.game,st.round,a,ast,st.change,st.me&&st.me.pts,st.first,podLeft(st)].join("|");if(sig===lastSig)return;lastSig=sig;
   var h="",q=st.q;
   if(st.phase==="lobby")h='<p class="eyebrow">'+QT+' · na żywo</p><h1 class="big">Cześć, '+esc(name)+'!</h1><div class="msg">Prowadzący zaraz rozpocznie grę. Pytania pojawią się tutaj same; zostaw tę stronę otwartą.'+(st.me&&st.me.of>1?'<br>W grze: <b>'+st.me.of+'</b> osób.':'')+'</div><div style="height:18px"></div>'+fBox();
   else if(st.phase==="intro")h='<p class="eyebrow">'+QT+' · na żywo</p><h1 class="big">Zaczynamy!</h1><div class="msg">Spójrz na ekran główny. Pierwsze pytanie pojawi się tutaj za chwilę.</div>';
@@ -489,6 +493,7 @@ function livePlayer(LC){
    h='<p class="eyebrow">Pytanie '+(st.i+1)+' z '+st.n+'</p><h1 class="big" style="font-size:clamp(24px,5vw,40px)">'+(l?(good?'<span class="ok">Dobrze!</span>':'<span class="bad">Tym razem nie.</span>'):'<span class="bad">'+(ans[K]!==undefined?'Odpowiedź nie dotarła do serwera.':'Brak odpowiedzi.')+'</span>')+'</h1><div class="msg">Poprawna odpowiedź: <b>'+esc(corrText(q))+'</b>'+(l&&q.kind==="num"?'<br>Twoja odpowiedź: '+fmtN(l.choice):'')+(q.cap?'<br>'+esc(q.cap):'')+(l?'<br>Za to pytanie: +'+l.pts+' pkt'+(l.bonus?' oraz bonus za serię <b>+'+l.bonus+'</b>':'')+'.':'')+(st.me&&st.me.streak>=2?'<br>🔥 Seria poprawnych odpowiedzi: <b>'+st.me.streak+'</b>':'')+(st.me&&st.me.tplace?'<br>Drużyna '+esc(st.me.team)+': miejsce '+st.me.tplace.place+' z '+st.me.tplace.of+' ('+st.me.tplace.pts+' pkt)':'')+(st.me?'<br>Razem '+st.me.pts+' pkt, miejsce '+st.me.place+' z '+st.me.of+'.':'')+'</div>'+explHtml(q)}
   else if(st.phase==="break")h='<p class="eyebrow">Przerwa</p><h1 class="big">'+esc(BRK)+'</h1><div class="msg">'+(st.me?'Masz '+st.me.pts+' pkt, miejsce '+st.me.place+' z '+st.me.of+'. ':'')+'Nie zamykaj tej strony.</div>';
   else if(st.phase==="ranking")h='<p class="eyebrow">Ranking</p><h1 class="big">'+(st.me?'Miejsce '+st.me.place+' z '+st.me.of:'Ranking')+'</h1><div class="msg">'+(st.me?'Masz '+st.me.pts+' pkt. ':'')+'Sprawdź ranking na ekranie głównym.</div>';
+  else if(podLeft(st))h='<p class="eyebrow">Koniec quizu</p><h1 class="big">Czas na podium</h1><div class="msg">Najlepszą trójkę zobaczysz za chwilę na ekranie głównym.</div>';
   else h='<p class="eyebrow">Koniec quizu</p><h1 class="big">'+(st.me?'Twój wynik: '+st.me.pts+' pkt':'Koniec quizu')+'</h1><div class="msg">'+(st.me?'Miejsce '+st.me.place+' z '+st.me.of+'. ':'')+'Dziękujemy za grę!</div>';
   if(["break","ranking","final"].indexOf(st.phase)>=0)h+='<div style="height:18px"></div>'+fBox(1);
   show(h);fDraw();if(st.phase==="question")tbarSet((st.time*1000-(Date.now()+off-st.startedAt))/1000,st.time);
@@ -557,9 +562,15 @@ function tvPage(){
  function dzSync(){if(st.mode==="live"&&(st.jingle||st.phase==="intro"))dzLoad();
   if(st.phase==="intro"){clearTimeout(DZ.t);DZ.t=setTimeout(tick,Math.max(50,st.startedAt-(Date.now()+off)+60));if(DZ.on===st.game)return;DZ.on=st.game;if(DZ.ready)dzPlay();else DZ.wait=true}
   else if(DZ.on){DZ.on="";DZ.wait=false;DZ.f.classList.remove("on");DZ.a.pause()}}
+ /* ranking, przerwa i wynik końcowy w widoku wybranym w ustawieniach (wyniki.js); ta sama scena jest tylko poprawiana, bez powtarzania ruchu */
+ function scene(v){stopAudio();document.body.classList.remove("withqr");var b=app.querySelector(".hostbar");if(b)b.remove();
+  QWyn.show(app,v,{i:st.i,n:st.n,game:st.game,phase:st.phase,rank:st.rank,podium:st.podium,trank:st.trank,brk:BRK,logo:LOGO,img:function(n){return FOT&&Object.prototype.hasOwnProperty.call(FOT,n)&&FIMG[FOT[n]]||""},qr:function(e){qr(e,100)}});
+  app.insertAdjacentHTML("beforeend",hostBarHtml(st,false,""));wireHostBar(st,false,HB.run)}
+ addEventListener("resize",function(){if(st&&st.widok)draw()});
  function draw(){
   if(!st){show('<p class="sub">Łączenie…</p>');return}
-  var sig=JSON.stringify([st.mode,st.phase,st.i,st.game,st.round,st.joined,st.answered,st.dist,st.dist1,st.rank,st.names,st.nteam,st.trank,st.freerank,st.jingle,ls("pin")?1:0,fotSig()]);if(sig===lastSig)return;lastSig=sig;
+  var sig=JSON.stringify([st.mode,st.phase,st.i,st.game,st.round,st.joined,st.answered,st.dist,st.dist1,st.rank,st.names,st.nteam,st.trank,st.freerank,st.jingle,ls("pin")?1:0,fotSig(),st.widok,st.podium,BRK,LOGO,window.QWyn?QWyn.widok(st):""]);if(sig===lastSig)return;lastSig=sig;
+  var wd=window.QWyn?QWyn.widok(st):"";if(wd){scene(wd);return}if(window.QWyn)QWyn.stop();
   var h="",q=st.q,p=st.phase,live=st.mode==="live",corner=live&&["question","discuss","reveal","ranking","break"].indexOf(p)>=0;
   if(!live){
    var fr=st.freerank||[],mx=fr.length?fr[0].pts:0;
@@ -773,14 +784,14 @@ function adminPage(){
     if(q.kind==="num")h+='<div class="pans"><div class="good"><span>Poprawna odpowiedź</span><b>'+(cr&&isFinite(cr.val)?esc(fmtN(cr.val)+(cr.tol?" ± "+fmtN(cr.tol):"")):"?")+'</b></div></div>';
     else{var d=st.dist||[];h+='<div class="pans">'+q.o.map(function(o,k){var g=cr&&cr.c===k;return'<div'+(g?' class="good"':'')+'><span>'+(q.kind==="tf"?"":LET[k]+". ")+esc(o)+(g?' <small>✓ poprawna</small>':'')+'</span>'+(st.dist?'<b>'+(d[k]||0)+'</b>':'')+'</div>'}).join("")+'</div>'}
     if(p==="question")h+='<div class="pmeta"><div><span class="pnum" id="rtm">'+Math.max(0,Math.ceil(rLeft()))+'</span><small>sekund</small></div><div><span class="pnum">'+(st.answered||0)+'<span style="font-size:.5em;color:var(--muted)"> / '+(st.joined||0)+'</span></span><small>odpowiedzi</small></div></div>'+tbarHtml()}
-   if(p==="final")h+='<p class="sub" style="margin:0">Wyniki końcowe są na ekranie dla sali. Kolejną grę rozpoczniesz przyciskiem poniżej.</p>'}
+   if(p==="final")h+='<p class="sub" style="margin:0">'+(podLeft(st)?"Pozostali gracze są już na ekranie dla sali. Miejsca na podium odsłaniasz po kolei, a telefony pokażą wynik dopiero po odsłonięciu pierwszego.":"Wyniki końcowe są na ekranie dla sali. Kolejną grę rozpoczniesz przyciskiem poniżej.")+'</p>'}
   if(!st._poll&&(p==="lobby"||p==="final"))h+=usedRun();
   if(S.main)h+='<button class="btn pmain" data-rc="'+S.main.c+'">'+esc(S.main.l)+'</button>';
   else if(p==="final")h+='<button class="btn pmain" data-rc="'+S.reset.c+'">Nowa gra</button>';
   if(S.sec.length)h+='<div class="psec">'+S.sec.map(function(x){return'<button class="btn ghost" data-rc="'+x.c+'">'+esc(x.l)+'</button>'}).join("")+'</div>';
   if(!st._poll&&!D.random&&D.use.length===st.n&&st.i+1<st.n&&["question","discuss","reveal","ranking","break"].indexOf(p)>=0){var nx=qOfRow(D.use[st.i+1]);if(nx)h+='<div class="pnext">Następne pytanie: <b>'+esc(nx.q)+'</b></div>'}
   if(p==="lobby"&&!st._poll&&setting(JINL)!=="")h+='<div class="pnext prow"><span>Dżingiel przed pierwszym pytaniem: <b>'+(setting(JINL)==="Tak"?"włączony":"wyłączony")+'</b></span><button class="btn ghost" id="jgt">'+(setting(JINL)==="Tak"?"Wyłącz":"Włącz")+'</button><a class="btn ghost" href="dzingiel/" target="_blank" rel="noopener">Podgląd ↗</a></div>';
-  if(p!=="lobby"&&(p!=="final"||st._poll))h+='<p class="pdanger"><button data-rc="'+S.reset.c+'">'+esc(S.reset.l)+'</button></p>';
+  if(p!=="lobby"&&(p!=="final"||st._poll||S.main))h+='<p class="pdanger"><button data-rc="'+S.reset.c+'">'+esc(S.reset.l)+'</button></p>';
   h+=links+'</div><div class="acard"><h3 class="asec">'+(st._poll?'Jak to działa':'Ranking')+'</h3>';
   if(st._poll)h+='<p class="sub" style="margin:0;font-size:15px">Uczestnicy głosują anonimowo na telefonach. Główny przycisk przełącza tematy na ekranie dla sali i na telefonach. Na komputerze podłączonym do rzutnika ten sam krok wykonasz spacją albo pilotem do prezentacji.</p>';
   else{var rk=st.rank||[];h+=rk.length?'<ol class="prk">'+rk.slice(0,10).map(function(r){return'<li><span>'+esc(r.name)+(r.team?' <small style="color:var(--muted)">'+esc(r.team)+'</small>':'')+'</span><b>'+r.pts+' pkt</b></li>'}).join("")+'</ol>':'<p class="sub" style="margin:0;font-size:15px">Ranking pojawi się po pierwszym odsłonięciu odpowiedzi.</p>';
@@ -788,7 +799,7 @@ function adminPage(){
   if(!st._poll&&FOT)h+='<h3 class="asec" style="margin-top:20px">Zdjęcia graczy</h3><div class="ppl">'+Object.keys(FOT).map(function(n){return personHtml(n,'<button class="fdl" data-fdel="'+esc(n)+'" aria-label="Usuń zdjęcie: '+esc(n)+'">Usuń zdjęcie</button>')}).join("")+'</div><p class="sub" style="margin:12px 0 0;font-size:14px">Po usunięciu zdjęcia gracz nie doda kolejnego w tej grze. Wszystkie zdjęcia znikają, gdy rozpoczniesz nową grę, najpóźniej po 24 godzinach.</p>';
   return h+'</div></div>'}
  function runHtml(){if(!RS)runTick();RSIG="";return'<div id="runbox">'+runInner()+'</div>'}
- function runPaint(){var b=document.getElementById("runbox");if(!b)return;var st=RS||{},sig=JSON.stringify([st.phase,st.i,st.game,st.round,st.joined,st.answered,st.dist,st.rank,st.names,st.sid,st.agg,st.t,st.freerank,st.mode,RERR,fotSig()]);if(sig===RSIG)return;RSIG=sig;b.innerHTML=runInner();wireRun();tbarSet(rLeft(),st.time||1)}
+ function runPaint(){var b=document.getElementById("runbox");if(!b)return;var st=RS||{},sig=JSON.stringify([st.phase,st.i,st.game,st.round,st.joined,st.answered,st.dist,st.rank,st.names,st.sid,st.agg,st.t,st.podium,st.freerank,st.mode,RERR,fotSig()]);if(sig===RSIG)return;RSIG=sig;b.innerHTML=runInner();wireRun();tbarSet(rLeft(),st.time||1)}
  function rcmd(c){if(RBUSY)return;var S=RS?hostSteps(RS,RS._poll):null;if(S&&c===S.reset.c&&!confirm(S.reset.q))return;RBUSY=true;Array.prototype.forEach.call(document.querySelectorAll("[data-rc]"),function(b){b.disabled=true});
   postJ({type:"host",cmd:c,pin:pin}).then(function(r){RBUSY=false;if(r&&r.error==="pin"){login("Sesja wygasła lub PIN został zmieniony. Zaloguj się ponownie.");return}if(r&&r.error)toast(r.error,1);RSIG="";runTick()}).catch(function(){RBUSY=false;RSIG="";toast("Brak połączenia z serwerem. Spróbuj ponownie.",1);runPaint()})}
  /* Pytania użyte w grach na żywo (pole u z serwera: czas ostatniej gry, w której pytanie było na ekranie). */
@@ -925,7 +936,7 @@ function adminPage(){
  function keysNow(){return cur("Tryb gry").indexOf("Głosowanie")===0?["Tryb gry","Zestaw głosowań i opinii","Nazwa quizu","Podtytuł (np. nazwa wydarzenia)"]:["Tryb gry","Kategoria do gry",SUBL,"Liczba pytań w quizie","Czas na pytanie (s)"].concat(cur("Tryb gry")==="Na żywo"?[JINL]:[],["Nazwa quizu","Podtytuł (np. nazwa wydarzenia)"])}
  function cur(l){return dirty.hasOwnProperty(l)?dirty[l]:setting(l)}
  function secOff(name){var m=cur("Tryb gry"),live=m==="Na żywo",free=m==="Wyzwanie",poll=m.indexOf("Głosowanie")===0,n=String(name).toUpperCase();
-  if(n.indexOf("DRUŻYNY")>=0)return live?"":"dotyczy gry na żywo";
+  if(n.indexOf("DRUŻYNY")>=0||n.indexOf("WYNIKI NA EKRANIE")>=0)return live?"":"dotyczy gry na żywo";
   if(n.indexOf("WYZWANIE")>=0)return free?"":"dotyczy trybu Wyzwanie";
   if(n.indexOf("GRAND PRIX")>=0)return cur("Grand Prix")==="Włączone"?"":"Grand Prix wyłączone";
   if(poll&&/PYTANIA I CZAS|PRZERWY|UCZESTNICY|MULTIMEDIA/.test(n))return"nie dotyczy głosowania";

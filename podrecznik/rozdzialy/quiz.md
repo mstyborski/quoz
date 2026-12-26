@@ -34,6 +34,16 @@ Grę prowadzi się z zakładki **▶ Prowadzenie**, także na telefonie. Jeden d
 
 Ustawienia przebiegu: czas na pytanie, zmiana odpowiedzi w czasie pytania, losowa kolejność pytań (ta sama dla wszystkich w danej grze), co pokazuje telefon (same przyciski A–D albo pytanie z odpowiedziami), gra z przerwami z tekstem planszy przerwy. **Drużyny** (nazwy po przecinku, do 12) każą wybrać drużynę przy dołączaniu, a ranking drużyn liczy średnią albo sumę punktów członków.
 
+**Wyniki na ekranie dla sali.** W ustawieniach, w sekcji „Wyniki na ekranie sali”, wybiera się osobno widok rankingu w trakcie gry, wyników na przerwie i wyniku końcowego. Domyślnie jest to lista. Zmiana działa od razu, także w trakcie gry. Widoki pokazują do 20 najlepszych graczy i biorą kolory ze skórki ustawionej w przeglądarce ekranu dla sali.
+
+- **Wieżowce**: każdy gracz ma swój wieżowiec, stale w tym samym miejscu, w kolejności alfabetycznej. Wysokość odpowiada punktom, a okna świecą po dobrej odpowiedzi na ostatnie pytanie.
+- **Piramida szampana**: im wyższe miejsce, tym wyższe piętro. Strzałka pokazuje, o ile miejsc gracz przesunął się po ostatnim pytaniu.
+- **Wyścig**: pierwsza dziesiątka na torach, następna dziesiątka pod nimi. Płomień oznacza liczbę dobrych odpowiedzi z rzędu.
+- **Reflektory** (ranking i przerwa): największy awans po ostatnim pytaniu, najdłuższa trwająca seria dobrych odpowiedzi i prowadzący w rankingu. Awans i serię wybiera się spośród 20 najlepszych.
+- **Podium** (wynik końcowy): od razu widać miejsca od czwartego, a trzecie, drugie i pierwsze prowadzący odsłania po kolei tym samym przyciskiem co następne pytanie. Do odsłonięcia pierwszego miejsca telefony nie pokazują wyniku.
+
+Gracz bez zdjęcia ma w kółku inicjały. Na telefonie i w oknie węższym niż 900 pikseli ekran dla sali pokazuje listę.
+
 **Zdjęcia graczy.** Ustawienie „Zdjęcia graczy (gra na żywo)” (sekcja Uczestnicy) jest domyślnie wyłączone. Po włączeniu gracz może przed dołączeniem albo w lobby zrobić sobie zdjęcie lub wybrać je z galerii. Zdjęcie jest nieobowiązkowe; kto go nie doda, ma w kółku pierwszą literę pseudonimu. Kółka widać w lobby (z pseudonimem pod spodem), w czołówce po odsłonięciu odpowiedzi, w rankingu, na przerwie i w wyniku końcowym. Dopóki nikt nie doda zdjęcia, ekran wygląda jak dotąd.
 
 Zdjęcia pokazują tylko ekran dla sali i panel, w przeglądarce zalogowanej PIN-em prowadzącego. Bez zalogowania ekran dla sali pokazuje litery. Gracz usuwa swoje zdjęcie w lobby, na przerwie, w rankingu albo po grze. Prowadzący usuwa je w zakładce Prowadzenie, a gracz nie doda wtedy kolejnego w tej grze. Zdjęcia nie trafiają do wyników ani do arkusza. Serwer kasuje je, gdy zaczyna się nowa gra albo gdy wyłączysz ustawienie. Zdjęcia starszego niż 24 godziny nie pokazuje, a kasuje je przy najbliższym wejściu na dowolną stronę QUOZ. Kopie zapasowe bazy znikają po 7 dniach.

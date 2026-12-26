@@ -26,6 +26,14 @@ const FOTO_H = 24, FOTO_MAX = 60000, FOTO_PX = 640, FOTO_N = 300;
 export const JING_LABEL = 'Dżingiel przed pierwszym pytaniem';
 const INTRO_MS = 9500;
 const inIntro = (st: O) => st.phase === 'question' && st.startedAt > Date.now();
+// Widok wyników na ekranie sali (gra na żywo): domyślnie lista; serwer dokłada własną sekcję przed „Przerwy”. Widoki rysuje v2/wyniki.js.
+export const WID_SEC = 'WYNIKI NA EKRANIE SALI (gra na żywo)';
+const WID = ['Lista', 'Wieżowce', 'Piramida szampana', 'Wyścig'];
+export const WID_SET: O[] = [
+  { label: 'Ranking w trakcie gry', value: 'Lista', opts: WID.concat(['Reflektory']), strict: true },
+  { label: 'Wyniki na przerwie', value: 'Lista', opts: WID.concat(['Reflektory']), strict: true },
+  { label: 'Wynik końcowy', value: 'Lista', opts: WID.concat(['Podium']), strict: true },
+];
 const KIND_NAME: O = { opin: 'Opinia', open: 'Głosowanie jawne', vote: 'Głosowanie' };
 
 // ---------- drobiazgi ----------
@@ -71,7 +79,7 @@ async function loadK(sql: Sql): Promise<K> {
     union all select 'swieta', wartosc from wspolne.ustawienia where modul = 'quoz' and klucz = 'swieta'`;
   const m: O = {}; rows.forEach((r) => { m[r.klucz] = r.v; });
   return {
-    ustawienia: withFoto(withSub(Array.isArray(m.ustawienia) ? m.ustawienia : [])), pin: m.pin || {}, kategorie: Array.isArray(m.kategorie) ? m.kategorie : [],
+    ustawienia: withWid(withFoto(withSub(Array.isArray(m.ustawienia) ? m.ustawienia : []))), pin: m.pin || {}, kategorie: Array.isArray(m.kategorie) ? m.kategorie : [],
     stan: m.stan || { game: 'g0', phase: 'lobby', i: -1, ids: [], startedAt: 0 }, pstan: m.pstan || { sid: 'p0', phase: 'lobby', i: -1, ids: [] },
     folder: m.folder || {}, terminarz: Array.isArray(m.terminarz) ? m.terminarz : [], tresc: String(m.tresc || ''), swieta: m.swieta === true || m.swieta === '1',
   };
@@ -90,6 +98,15 @@ function withFoto(list: O[]): O[] {
   let i = list.findIndex((o) => o.label === 'Informacja przy polu danych');
   if (i < 0) i = list.findIndex((o) => o.label === SUB_LABEL);
   return list.slice(0, i + 1).concat([{ label: FOTO_LABEL, value: 'Wyłączone', opts: ['Wyłączone', 'Włączone'], strict: true }], list.slice(i + 1));
+}
+function withWid(list: O[]): O[] {
+  const add = WID_SET.filter((w) => !list.some((o) => o.label === w.label)).map((w) => ({ ...w }));
+  if (!list.length || !add.length) return list;
+  const sec = list.findIndex((o) => o.section && String(o.section).indexOf('WYNIKI NA EKRANIE') >= 0);
+  if (sec >= 0) return list.slice(0, sec + 1).concat(add, list.slice(sec + 1));
+  let i = list.findIndex((o) => o.section && /PRZERWY/i.test(String(o.section)));
+  if (i < 0) i = list.length;
+  return list.slice(0, i).concat([{ section: WID_SEC }], add, list.slice(i));
 }
 async function putKv(sql: Sql, k: string, v: unknown) {
   await sql`insert into qquiz.kv (klucz, v, zmiana) values (${k}, ${sql.json(v as never)}, now())
@@ -134,6 +151,7 @@ function cfgOf(k: K) {
     freeFrom: local(c['Tryb dowolny: otwarty od']),
     freeTo: local(c['Tryb dowolny: otwarty do']),
     foto: c[FOTO_LABEL] === 'Włączone',
+    widok: { r: c['Ranking w trakcie gry'] || 'Lista', p: c['Wyniki na przerwie'] || 'Lista', k: c['Wynik końcowy'] || 'Lista' },
     title: String(c['Nazwa quizu'] || 'Quiz').trim(),
     sub: Object.prototype.hasOwnProperty.call(c, 'Podtytuł (np. nazwa wydarzenia)') ? String(c['Podtytuł (np. nazwa wydarzenia)']).trim() : '',
     gp: c['Grand Prix'] === 'Włączone',
@@ -360,6 +378,7 @@ function liveScores(raw: unknown[][], streakOn: boolean) {
     if (streakOn) for (let i = 0; i <= maxI; i++) {
       if (p.ans[i]) { st++; const b = bonus(st); if (b) { p.lb[i] = b; p.bonus += b; } } else if (Object.prototype.hasOwnProperty.call(p.ans, i) || i < maxI) st = 0;
     }
+    p.seria = 0; for (let i = maxI; i >= 0 && p.ans[i]; i--) p.seria++;
     p.streak = st; p.pts += p.bonus; delete p.ans;
     return p;
   }).sort((a, b) => b.pts - a.pts);
@@ -396,6 +415,8 @@ async function stateOut(x: X, p: O) {
   const raw = await liveRaw(x.sql, st.game), rk = liveScores(raw, c.streak);
   out.streakOn = c.streak; out.teams = c.teams.length ? c.teams : null;
   const name = p.name ? String(p.name) : '';
+  // podium odsłaniane przez prowadzącego: o – odsłonięte miejsca, z – wszystkie
+  if (st.phase === 'final' && c.widok.k === 'Podium' && rk.length) { const z = Math.min(3, rk.length); out.podium = { o: Math.min(z, Number(st.odsl) || 0), z }; }
   // zdjęcia: gracz widzi stan swojego ('' brak, 'x' usunięte przez prowadzącego), ekran sali i panel – kto je ma
   out.foto = c.foto ? 1 : 0;
   if (c.foto && (name || p.full)) {
@@ -439,7 +460,14 @@ async function stateOut(x: X, p: O) {
       if ((st.round || 1) === 2 || st.phase === 'discuss') out.dist1 = dist(q, roundRows(raw, st.i, 1));
       if (st.phase === 'discuss') delete out.dist;
     }
-    if (['reveal', 'ranking', 'break', 'final'].indexOf(st.phase) >= 0) out.rank = rk.slice(0, 10).map((r) => ({ name: r.name, pts: r.pts, good: r.good, team: r.team, streak: r.streak }));
+    if (['reveal', 'ranking', 'break', 'final'].indexOf(st.phase) >= 0) {
+      // pp i pr: punkty i miejsce przed ostatnim pytaniem, ok: dobra odpowiedź na nie (ruch w widokach wyników)
+      const was: O = {}, good: O = {};
+      liveScores(raw.filter((r) => Number(r[3]) < st.i), c.streak).forEach((r, k) => { was[r.name] = { p: r.pts, r: k + 1 }; });
+      rows.forEach((r) => { if (Number(r[3]) === st.i && Number(r[5])) good[String(r[2])] = 1; });
+      out.rank = rk.slice(0, 20).map((r) => ({ name: r.name, pts: r.pts, good: r.good, team: r.team, streak: r.streak, seria: r.seria, ok: good[r.name] || 0, pp: st.i > 0 && was[r.name] ? was[r.name].p : 0, pr: st.i > 0 && was[r.name] ? was[r.name].r : 0 }));
+      out.widok = c.widok;
+    }
     if (c.mode === 'free') out.freerank = (await freeRanking(x.sql, c)).slice(0, 10);
   }
   return out;
@@ -623,8 +651,9 @@ async function host(x: X, d: O) {
     else if (cmd === 'revote') { if (st.phase === 'discuss') { st.phase = 'question'; st.round = 2; st.startedAt = now; } }
     else if (cmd === 'break') { if (st.phase === 'reveal' || st.phase === 'ranking') st.phase = 'break'; }
     else if (cmd === 'ranking') { if (st.phase === 'reveal') st.phase = 'ranking'; }
-    else if (cmd === 'next') { if (st.i + 1 < st.ids.length) { st.i++; st.phase = 'question'; st.startedAt = now; st.round = 1; } else st.phase = 'final'; }
-    else if (cmd === 'final') st.phase = 'final';
+    else if (cmd === 'next') { if (st.i + 1 < st.ids.length) { st.i++; st.phase = 'question'; st.startedAt = now; st.round = 1; } else if (st.phase !== 'final') { st.phase = 'final'; st.odsl = 0; } }
+    else if (cmd === 'odslon') { if (st.phase === 'final') st.odsl = Math.min(3, (Number(st.odsl) || 0) + 1); }
+    else if (cmd === 'final') { if (st.phase !== 'final') { st.phase = 'final'; st.odsl = 0; } }
     await tx`update qquiz.kv set v = ${tx.json(st)}, zmiana = now() where klucz = 'stan'`;
     return { ok: 1, phase: st.phase, i: st.i, st };
   });
