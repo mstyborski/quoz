@@ -254,6 +254,46 @@ async function opinie(sql: Sql) {
   return { list: L, skip };
 }
 
+// ---------- kalendarz z linią czasu (tylko właściciel) ----------
+// Nazwy kategorii i stanów dla właściciela ma KLK (vKal) w index.html – trzymaj zgodne.
+const KKAT = ['aplikacja', 'tresci', 'post', 'dostep', 'webinar', 'matura'], KSTAN = ['propozycja', 'plan', 'zrobione'];
+function kalWpis(x: O): O | string {
+  const real = (v: unknown) => { const s = day(v), t = new Date(s + 'T12:00:00Z'); return s && !isNaN(t.getTime()) && t.toISOString().slice(0, 10) === s ? s : ''; };
+  const data = real(x?.data), koniec = x?.koniec ? real(x.koniec) : null, tytul = clean(x?.tytul, 160), link = clean(x?.link, 500);
+  if (!data || koniec === '') return 'Podaj poprawną datę.';
+  if (koniec && koniec < data) return 'Ostatni dzień nie może być wcześniejszy niż pierwszy.';
+  if (!tytul) return 'Wpisz nazwę zdarzenia.';
+  if (!KKAT.includes(x.kat)) return 'Wybierz rodzaj zdarzenia.';
+  if (link && !/^https:\/\/\S+$/.test(link)) return 'Odnośnik musi zaczynać się od https://';
+  return { data, koniec: koniec === data ? null : koniec, godz: hhmm(x.godz), tytul, opis: String(x.opis ?? '').trim().slice(0, 1000), kat: x.kat,
+    stan: KSTAN.includes(x.stan) ? x.stan : 'plan', wazne: !!x.wazne, link };
+}
+async function kalendarz(sql: Sql, d: O, who: string): Promise<O> {
+  let id = '', n = 0;
+  if (d.del) {
+    await sql`delete from qmatura.kalendarz where id::text = ${String(d.del)}`; await log(sql, M, who, 'usunięcie zdarzenia z kalendarza', String(d.del).slice(0, 20));
+  } else if (d.set) {
+    const w = kalWpis(d.set); if (typeof w === 'string') return { ok: 0, error: w };
+    const [r] = d.set.id ? await sql`update qmatura.kalendarz set ${sql(w)} where id::text = ${String(d.set.id)} returning id::text as id` : await sql`insert into qmatura.kalendarz ${sql(w)} returning id::text as id`;
+    if (!r) return { ok: 0, error: 'Tego zdarzenia nie ma już w kalendarzu.' };
+    id = r.id;
+  } else if (d.wczytaj) {   // plik ze zdarzeniami: wszystko albo nic; wpis o znanym kluczu zostaje poprawiony, nie powielony
+    const L = Array.isArray(d.wczytaj) ? d.wczytaj : [];
+    if (!L.length || L.length > 500) return { ok: 0, error: 'Plik powinien zawierać od 1 do 500 zdarzeń.' };
+    const W: O[] = [], seen = new Set<string>();
+    for (const x of L) {
+      const w = kalWpis(x), klucz = clean(x?.klucz, 60);
+      if (typeof w === 'string') return { ok: 0, error: `Zdarzenie ${W.length + 1}: ${w}` };
+      if (!klucz || seen.has(klucz)) return { ok: 0, error: `Zdarzenie ${W.length + 1}: brakuje klucza albo się powtarza.` };
+      seen.add(klucz); W.push({ klucz, ...w });
+    }
+    await sql.begin(async (tx: Sql) => { for (const w of W) { const { klucz: _, ...u } = w; await tx`insert into qmatura.kalendarz ${tx(w)} on conflict (klucz) do update set ${tx(u)}`; } });
+    n = W.length; await log(sql, M, who, 'wczytanie zdarzeń do kalendarza', String(n));
+  }
+  const list = await sql`select id::text as id, data::text as data, coalesce(koniec::text, '') as koniec, godz, tytul, opis, kat, stan, wazne, link from qmatura.kalendarz order by kalendarz.data, lpad(godz, 5, '0'), kalendarz.id`;
+  return { ok: 1, list, id, n };
+}
+
 // ---------- prośby o dostęp próbny (formularz matura/proba/) ----------
 // Formularz jest publiczny, więc chronią go: podpisane zadanie obliczeniowe dla przeglądarki (jednorazowe, ważne 2 godziny,
 // niewidoczne dla ucznia), najkrótszy czas wypełniania, pole-pułapka oraz limity na adres i łącznie. Konto powstaje dopiero po decyzji
@@ -687,6 +727,7 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
     const o = await opinie(sql); await sql`update qmatura.opinie set nowa = false where nowa and id::text = any(${o.list.map((x: O) => x.id)})`;
     return { ok: 1, ...o };
   }
+  if (op === 'kalendarz') return owner ? await kalendarz(sql, d, me.login) : { ok: 0, error: 'Kalendarz widzi tylko właściciel.' };
   if (op === 'nabor') return owner ? await nabAdmin(sql, d, c, me) : { ok: 0, error: 'Prośby o dostęp rozpatruje tylko właściciel.' };
   // Logowanie przez konta zewnętrzne: które sposoby widzą uczniowie (włącza właściciel po skonfigurowaniu dostawców w Supabase).
   if (op === 'logowanie') {
