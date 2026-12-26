@@ -444,7 +444,7 @@ with sync_playwright() as p:
         if pg5.locator('#cf [data-p]').count(): pg5.click('#cf [data-p="2"]')
         else: pg5.click('#fc')
         pg5.wait_for_selector('.grade')
-        ok(pg5.locator('.nck.y').count() == 1 and pg5.locator('.nck.n').count() == 1 and 'z karty' in pg5.inner_text('.nck.n'), '@liczby: po odsłonięciu (a) dobrze, (b) źle z liczbą z karty')
+        ok(pg5.locator('.nck.y').count() == 1 and pg5.locator('.nck.n').count() == 1 and 'z karty' in pg5.inner_text('.nck.n').replace('\xa0', ' '), '@liczby: po odsłonięciu (a) dobrze, (b) źle z liczbą z karty')
         ok('@liczby' not in pg5.inner_text('#fc'), '@liczby: wiersz opisu nie jest widoczny na karcie')
         if SHOTS: pg5.screenshot(path=SHOTS + '/fiszki_liczby.png')
         pg5.close()
