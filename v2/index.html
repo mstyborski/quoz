@@ -264,7 +264,7 @@ body:not(.host):not(.admin) .tiles.fill .tile .sym{font-size:28px}
 .pnum{font-size:44px;font-weight:800;color:var(--accent);line-height:1}
 .pmeta{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin:6px 0}
 .pmeta small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-.pnext{font-size:15px;color:var(--muted);border-top:1px solid var(--border);margin-top:12px;padding-top:10px}.pnext b{color:var(--text)}.prow{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}.prow .btn{font-size:15px;padding:9px 14px;text-decoration:none}.pnext.prow+.pmain{margin-top:12px}.qused{color:var(--accent)}
+.pnext{font-size:15px;color:var(--muted);border-top:1px solid var(--border);margin-top:12px;padding-top:10px}.pnext b{color:var(--text)}.prow{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}.prow .btn{font-size:15px;padding:9px 14px;text-decoration:none}.prow select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 12px;min-height:42px}.pnext.prow+.pmain{margin-top:12px}.qused{color:var(--accent)}
 .plinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.plinks .btn{font-size:15px;padding:10px 14px;text-decoration:none}
 .prk{margin:6px 0 0;padding:0;list-style:none;font-size:16px}.prk li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)}
 .pdanger{margin-top:14px;font-size:14px}.pdanger button{background:none;border:0;color:var(--bad);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
@@ -561,13 +561,14 @@ function tvPage(){
  function remaining(){return Math.max(0,Math.ceil(left()))}
  /* dżingiel przed pierwszym pytaniem (faza „intro”): ramka dzingiel/ na cały ekran, dźwięk z elementu odblokowanego pierwszym
     kliknięciem albo klawiszem na tej stronie, bo bez tego przeglądarka nie pozwala odtwarzać dźwięku */
- var DZ={f:null,a:null,snd:false,on:"",ready:false};
- function dzLoad(){if(DZ.f)return;var f=DZ.f=document.createElement("iframe");f.id="dzin";f.title="Dżingiel";f.setAttribute("aria-hidden","true");f.tabIndex=-1;f.onload=function(){DZ.ready=true;if(DZ.wait){DZ.wait=false;dzPlay()}};f.src="dzingiel/?czysto=1";document.body.appendChild(f);DZ.a=new Audio("dzingiel/start.mp3");DZ.a.preload="auto";if(DZ.snd)dzUnlock()}
+ var DZ={f:null,a:null,k:"",snd:false,on:"",ready:false};
+ function dzLoad(k){if(DZ.k===k)return;if(DZ.f)DZ.f.remove();DZ.k=k;DZ.ready=false;var f=DZ.f=document.createElement("iframe");f.id="dzin";f.title="Dżingiel";f.setAttribute("aria-hidden","true");f.tabIndex=-1;f.onload=function(){if(DZ.f!==f)return;DZ.ready=true;if(DZ.wait){DZ.wait=false;dzPlay()}};f.src="dzingiel/"+(k==="krotki"?"krotki.html":"")+"?czysto=1";document.body.appendChild(f);if(!DZ.a){DZ.a=new Audio();DZ.a.preload="auto"}DZ.a.src="dzingiel/"+k+".mp3";if(DZ.snd)dzUnlock()}
  function dzUnlock(){var a=DZ.a;if(!a||DZ.on||DZ.un)return;DZ.un=1;a.muted=true;a.play().then(function(){if(!DZ.on){a.pause();a.currentTime=0}a.muted=false}).catch(function(){a.muted=false;DZ.un=0})}
  function dzGest(){DZ.snd=true;dzUnlock();var e=document.getElementById("dzh");if(e)e.remove()}
  ["pointerdown","keydown"].forEach(function(e){document.addEventListener(e,dzGest,true)});
- function dzPlay(){DZ.a.muted=false;DZ.f.classList.add("on");try{DZ.f.contentWindow.QuozDzingiel.play("start",{podtytul:QT+(QS?" · "+QS:""),audio:DZ.a})}catch(e){}}
- function dzSync(){if(st.mode==="live"&&(st.jingle||st.phase==="intro"))dzLoad();
+ function cssv(n){return getComputedStyle(document.body).getPropertyValue(n).trim()}
+ function dzPlay(){DZ.a.muted=false;DZ.f.classList.add("on");try{DZ.f.contentWindow.QuozDzingiel.play("start",{podtytul:QT+(QS?" · "+QS:""),audio:DZ.a,kolory:{tlo:cssv("--bg"),tekst:cssv("--text"),drugi:cssv("--muted"),akcent:cssv("--accent")}})}catch(e){}}
+ function dzSync(){if(st.mode==="live"&&st.jingle&&!DZ.on)dzLoad(st.jingle==="krotki"?"krotki":"start");
   if(st.phase==="intro"){clearTimeout(DZ.t);DZ.t=setTimeout(tick,Math.max(50,st.startedAt-(Date.now()+off)+60));if(DZ.on===st.game)return;DZ.on=st.game;if(DZ.ready)dzPlay();else DZ.wait=true}
   else if(DZ.on){DZ.on="";DZ.wait=false;DZ.f.classList.remove("on");DZ.a.pause()}}
  /* ranking, przerwa i wynik końcowy w widoku wybranym w ustawieniach (wyniki.js); ta sama scena jest tylko poprawiana, bez powtarzania ruchu */
@@ -798,7 +799,7 @@ function adminPage(){
   else if(p==="final")h+='<button class="btn pmain" data-rc="'+S.reset.c+'">Nowa gra</button>';
   if(S.sec.length)h+='<div class="psec">'+S.sec.map(function(x){return'<button class="btn ghost" data-rc="'+x.c+'">'+esc(x.l)+'</button>'}).join("")+'</div>';
   if(!st._poll&&!D.random&&D.use.length===st.n&&st.i+1<st.n&&["question","discuss","reveal","ranking","break"].indexOf(p)>=0){var nx=qOfRow(D.use[st.i+1]);if(nx)h+='<div class="pnext">Następne pytanie: <b>'+esc(nx.q)+'</b></div>'}
-  if(p==="lobby"&&!st._poll&&setting(JINL)!=="")h+='<div class="pnext prow"><span>Dżingiel przed pierwszym pytaniem: <b>'+(setting(JINL)==="Tak"?"włączony":"wyłączony")+'</b></span><button class="btn ghost" id="jgt">'+(setting(JINL)==="Tak"?"Wyłącz":"Włącz")+'</button><a class="btn ghost" href="dzingiel/" target="_blank" rel="noopener">Podgląd ↗</a></div>';
+  if(p==="lobby"&&!st._poll&&setting(JINL)!=="")h+='<div class="pnext prow"><label for="jgs">Dżingiel przed pierwszym pytaniem</label><select id="jgs">'+[["Nie","bez dżingla"],["Krótki","krótki (3 s)"],["Sylwestrowy","sylwestrowy (8 s)"]].map(function(o){return'<option value="'+o[0]+'"'+(setting(JINL)===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select>'+(setting(JINL)==="Nie"?"":'<a class="btn ghost" href="dzingiel/'+(setting(JINL)==="Krótki"?"krotki.html":"")+'" target="_blank" rel="noopener">Podgląd ↗</a>')+'</div>';
   if(p!=="lobby"&&(p!=="final"||st._poll||S.main))h+='<p class="pdanger"><button data-rc="'+S.reset.c+'">'+esc(S.reset.l)+'</button></p>';
   h+=links+'</div><div class="acard"><h3 class="asec">'+(st._poll?'Jak to działa':'Ranking')+'</h3>';
   if(st._poll)h+='<p class="sub" style="margin:0;font-size:15px">Uczestnicy głosują anonimowo na telefonach. Główny przycisk przełącza tematy na ekranie dla sali i na telefonach. Na komputerze podłączonym do rzutnika ten sam krok wykonasz spacją albo pilotem do prezentacji.</p>';
@@ -817,7 +818,7 @@ function adminPage(){
  function usedRun(){var P=D.questions.filter(inPool),n=usedL(P,true).length,left=P.filter(function(q){return q.v[7]==="TAK"}).length-n;if(!n)return"";
   return'<div class="pnext prow"><span>Aktywne pytania użyte już w grach: <b>'+n+'</b>. Nieużyte: <b>'+left+'</b>.</span><button class="btn ghost" id="usoff">Wyłącz użyte ('+n+')</button></div>'}
  function wireRun(){var uo=document.getElementById("usoff");if(uo)uo.onclick=function(){usedSet(usedL(D.questions.filter(inPool),true),false)};
-  var jg=document.getElementById("jgt");if(jg)jg.onclick=function(){var on=setting(JINL)!=="Tak",k=dirty;run({op:"set",changes:[{label:JINL,value:on?"Tak":"Nie"}]},on?"Dżingiel włączony.":"Dżingiel wyłączony.").then(function(ok){if(ok){delete k[JINL];dirty=k}})};
+  var jg=document.getElementById("jgs");if(jg)jg.onchange=function(){var w=jg.value,k=dirty;run({op:"set",changes:[{label:JINL,value:w}]},w==="Nie"?"Dżingiel wyłączony.":"Wybrano "+w.toLowerCase()+" dżingiel.").then(function(ok){if(ok){delete k[JINL];dirty=k}})};
   Array.prototype.forEach.call(document.querySelectorAll("[data-rc]"),function(b){b.onclick=function(){rcmd(b.getAttribute("data-rc"))}});var v=document.getElementById("rvw");if(v)v.onclick=review;
   Array.prototype.forEach.call(document.querySelectorAll("[data-fdel]"),function(b){b.onclick=function(){var n=b.getAttribute("data-fdel");if(!confirm("Usunąć zdjęcie gracza "+n+"?"))return;b.disabled=true;postJ({type:"foto",pin:pin,usun:n}).then(function(r){if(!r.ok)toast(r.error||"Nie udało się usunąć zdjęcia.",1);RSIG="";runTick()}).catch(function(){b.disabled=false;toast("Brak połączenia z serwerem. Spróbuj ponownie.",1)})}})}
  /* próba quizu: pytania w kolejności i wyglądzie z gry, bez uruchamiania gry */

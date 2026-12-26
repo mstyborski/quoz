@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>QUOZ – krótki dżingiel</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root { --tlo: #0F2A43; --tekst: #F4F1EA; --drugi: #C9D6E2; --akcent: #F09A5E; }
+  html, body { margin: 0; height: 100%; background: var(--tlo); overflow: hidden; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tekst); }
+  #tlo { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #scena { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+  #logo { width: min(66vw, 112vh); height: auto; overflow: visible; }
+  #logo g { fill: none; stroke: var(--tekst); stroke-width: 36; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; }
+  #logo g:first-child { stroke: var(--akcent); }
+  .napis { white-space: nowrap; opacity: 0; }
+  #tytul { font-size: min(8vw, 13vh); font-weight: 800; line-height: 1.1; margin-top: 6vh; }
+  #podtytul { font-size: min(2.8vw, 4.6vh); color: var(--drugi); margin-top: 1.6vh; }
+  #pomoc { position: fixed; left: 0; right: 0; bottom: 4vh; text-align: center; font-size: 18px; color: var(--drugi); }
+  body.czysto #pomoc { display: none; }
+</style>
+</head>
+<body>
+<canvas id="tlo"></canvas>
+<div id="scena">
+  <svg id="logo" viewBox="0 0 1000 270" role="img" aria-label="QUOZ">
+    <g><circle cx="120" cy="130" r="100"/><path d="M176 186 L236 246"/></g>
+    <g><path d="M300 30 V140 A90 90 0 0 0 480 140 V30"/></g>
+    <g><circle cx="640" cy="130" r="100"/></g>
+    <g><path d="M800 30 H960 L800 230 H960"/></g>
+  </svg>
+  <div id="tytul" class="napis">Zaczynamy!</div>
+  <div id="podtytul" class="napis"></div>
+</div>
+<div id="pomoc">Kliknij, aby odtworzyć dżingiel.</div>
+
+<script>
+(() => {
+  "use strict";
+  // Krótki dżingiel (3 s) do gier towarzyskich. W Quizie działa w ramce na ekranie dla sali (v2/index.html, tvPage) i ma to samo
+  // wywołanie co sylwestrowy: QuozDzingiel.play("start", { podtytul, audio, kolory }). Dźwięk i chwile zdarzeń: krotki.py.
+  const CUES = { litery: [.10, .35, .60, .85], akord: 1.10, koniec: 1.60, end: 3 };
+  const P = new URLSearchParams(location.search);
+  if (P.get("czysto") === "1") document.body.classList.add("czysto");
+  const SPOKOJ = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = id => document.getElementById(id), cv = $("tlo"), ctx = cv.getContext("2d");
+  const litery = [...document.querySelectorAll("#logo g")], tytul = $("tytul"), podtytul = $("podtytul");
+  const lin = (t, a, d) => Math.min(1, Math.max(0, (t - a) / d));
+  const sprezyna = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-5.5 * x) * Math.cos(11 * x);
+
+  const barwa = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  let paleta = [];
+  function ustawKolory(k) {
+    for (const n in k || {}) if (k[n]) document.documentElement.style.setProperty("--" + n, k[n]);
+    paleta = ["--akcent", "--tekst", "--drugi"].map(barwa);
+  }
+
+  // kropki konfetti: stały układ, żeby animacja za każdym razem wyglądała tak samo
+  const los = i => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+  const kropki = Array.from({ length: SPOKOJ ? 0 : 90 }, (_, i) => {
+    const a = los(i) * 2 * Math.PI, v = .35 + .75 * los(i + 200);
+    return { vx: Math.cos(a) * v, vy: Math.sin(a) * v * .7 - .25, r: 4 + 9 * los(i + 400), c: i % 3 };
+  });
+
+  let W = 0, H = 0;
+  function rozmiar() { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+  addEventListener("resize", () => { rozmiar(); rysuj(teraz()); });
+
+  function rysuj(t) {
+    ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+    const S = Math.min(W, H);
+    litery.forEach((g, i) => {
+      const x = lin(t, CUES.litery[i], .5), s = SPOKOJ ? 1 : sprezyna(x), podskok = SPOKOJ ? 0 : Math.sin(Math.PI * lin(t, CUES.koniec + i * .045, .32));
+      g.style.opacity = SPOKOJ ? x : lin(t, CUES.litery[i], .06);
+      g.style.transform = `translateY(${(-26 * podskok).toFixed(1)}px) scale(${(2 - s).toFixed(3)}, ${s.toFixed(3)})`;
+      // krąg rozchodzący się od litery
+      const f = lin(t, CUES.litery[i], .9);
+      if (f > 0 && f < 1 && !SPOKOJ) {
+        const r = g.getBoundingClientRect();
+        ctx.globalAlpha = .35 * (1 - f); ctx.strokeStyle = paleta[i ? 1 : 0]; ctx.lineWidth = S * .012 * (1 - f) + 1;
+        ctx.beginPath(); ctx.arc(r.left + r.width / 2, r.top + r.height / 2, S * (.12 + .4 * (1 - (1 - f) ** 3)), 0, 2 * Math.PI); ctx.stroke();
+      }
+    });
+    const tau = t - CUES.koniec;
+    if (tau > 0) for (const k of kropki) {
+      const e = (1 - Math.exp(-2.2 * tau)) / 2.2, y = H * .45 + k.vy * S * 1.9 * e + .32 * S * tau * tau;
+      ctx.globalAlpha = Math.max(0, 1 - tau / 2.2); ctx.fillStyle = paleta[k.c];
+      ctx.beginPath(); ctx.arc(W / 2 + k.vx * W * 1.1 * e, y, k.r * S / 900, 0, 2 * Math.PI); ctx.fill();
+    }
+    const a = lin(t, CUES.akord, .4), s = SPOKOJ ? 1 : .7 + .3 * sprezyna(a);
+    // długi podpis: dopasowanie do 88% szerokości ekranu
+    tytul.style.opacity = lin(t, CUES.akord, .1); tytul.style.transform = `scale(${s.toFixed(3)})`;
+    podtytul.style.opacity = lin(t, CUES.koniec, .3); podtytul.style.transform = `scale(${Math.min(1, W * .88 / (podtytul.offsetWidth || 1)).toFixed(3)})`;
+  }
+
+  const wlasne = new Audio("krotki.mp3"); wlasne.preload = "auto";
+  let t0 = null, raf = 0;
+  const teraz = () => t0 === null ? 0 : (performance.now() - t0) / 1000;
+  function petla() { const t = teraz(); rysuj(t); raf = t < CUES.koniec + 2.5 ? requestAnimationFrame(petla) : 0; }
+  function play(_, opcje = {}) {
+    ustawKolory(opcje.kolory); podtytul.textContent = opcje.podtytul ?? P.get("podtytul") ?? "";
+    $("pomoc").style.display = "none";
+    const au = opcje.audio || wlasne, ruszaj = () => { t0 = performance.now() - au.currentTime * 1000; cancelAnimationFrame(raf); petla(); };
+    t0 = null; rysuj(0); au.currentTime = 0; au.onplaying = ruszaj;
+    return au.play().catch(() => { au.onplaying = null; ruszaj(); });   // dźwięk zablokowany: sama animacja
+  }
+  addEventListener("click", () => play());
+  addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); play(); } });
+  window.QuozDzingiel = { play, cues: CUES };
+  ustawKolory(); rozmiar();
+  if (P.get("czysto") !== "1") rysuj(CUES.koniec + 2.5);
+})();
+</script>
+</body>
+</html>

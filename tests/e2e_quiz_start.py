@@ -30,9 +30,9 @@ with sync_playwright() as p:
     ctx = br.new_context(viewport={"width": 1920, "height": 1080}); block_cdn(ctx); ctx.add_init_script("localStorage.setItem('pin','1213')")
     ctx.on("dialog", lambda d: d.accept())
     adminp = ctx.new_page(); adminp.set_viewport_size({"width": 1200, "height": 900})
-    adminp.goto(B + "/v2/#admin/prowadzenie"); adminp.wait_for_selector("#jgt")
-    check("lobby: dżingiel wyłączony", "wyłączony" in adminp.inner_text("#runbox"))
-    adminp.click("#jgt"); adminp.wait_for_function("document.querySelector('#runbox').innerText.includes('włączony')&&!document.querySelector('#runbox').innerText.includes('wyłączony')")
+    adminp.goto(B + "/v2/#admin/prowadzenie"); adminp.wait_for_selector("#jgs")
+    check("lobby: dżingiel wyłączony", adminp.input_value("#jgs") == "Nie")
+    adminp.select_option("#jgs", "Krótki"); adminp.wait_for_selector('#runbox a[href="dzingiel/krotki.html"]')
     shot(adminp, "panel-lobby")
     pc = br.new_context(viewport={"width": 390, "height": 800}, has_touch=True); block_cdn(pc)
     ph = pc.new_page(); ph.goto(B + "/v2/"); ph.fill("#nm", "Ala"); ph.click("#go")
@@ -41,6 +41,10 @@ with sync_playwright() as p:
     tv.mouse.click(900, 600); tv.wait_for_timeout(1500)
     check("po kliknięciu podpowiedź znika", tv.query_selector("#dzh") is None)
     shot(tv, "tv-lobby")
+    # zmiana dżingla w lobby: ekran podmienia ramkę i dźwięk bez ponownego kliknięcia
+    check("ekran wczytał krótki dżingiel", "krotki.html" in tv.get_attribute("#dzin", "src"))
+    adminp.bring_to_front(); adminp.select_option("#jgs", "Sylwestrowy"); adminp.wait_for_selector('#runbox a[href="dzingiel/"]'); tv.bring_to_front()
+    tv.wait_for_function("!document.querySelector('#dzin').src.includes('krotki')"); tv.wait_for_timeout(1000)
     tv.evaluate("window.__au=[];const P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){__au.push(this);return P.call(this)};0")
     tv.keyboard.press("Space"); t0 = time.time()
     tv.wait_for_selector("#dzin.on"); s = state()
@@ -80,6 +84,14 @@ with sync_playwright() as p:
     host("reset"); host("start"); check("skrót „Pomiń”", state()["phase"] == "intro"); host("next"); s = state()
     check("„dalej” w czasie dżingla pokazuje pytanie 1", s["phase"] == "question" and s["i"] == 0)
     host("skip"); check("spóźnione „Pomiń” niczego nie zmienia", state()["i"] == 0 and abs(state()["startedAt"] - s["startedAt"]) < 1)
+    # krótki dżingiel: gra w barwach ekranu, pytanie po ok. 4,5 s; dawna wartość „Tak” to sylwestrowy
+    setv(JING, "Tak"); check("dawne „Tak” to dżingiel sylwestrowy", [x for x in adm(op="load")["settings"] if x.get("label") == JING][0]["value"] == "Sylwestrowy")
+    setv(JING, "Krótki"); host("reset"); tv.bring_to_front(); tv.wait_for_selector('#dzin[src*="krotki"]', state="attached"); tv.wait_for_timeout(1000)
+    tv.keyboard.press("Space"); t0 = time.time(); tv.wait_for_selector("#dzin.on"); tv.wait_for_timeout(900); shot(tv, "tv-krotki-1")
+    a = tv.evaluate("(()=>{const a=__au[__au.length-1];return{t:a.currentTime,p:a.paused,m:a.muted,s:a.src}})()"); tv.wait_for_timeout(1100); shot(tv, "tv-krotki-2")
+    check("krótki dżingiel gra (" + str(a) + ")", a["t"] > .4 and not a["p"] and not a["m"] and "krotki.mp3" in a["s"])
+    f = tv.frames[-1]; check("krótki dżingiel w kolorach ekranu", f.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--tlo').trim()") == tv.evaluate("getComputedStyle(document.body).getPropertyValue('--bg').trim()"))
+    tv.wait_for_selector(".timer", timeout=6000); d = time.time() - t0; check("po krótkim pytanie po ok. 4,5 s (%.1f s)" % d, 4 < d < 6.5)
     setv(JING, "Nie"); host("reset"); host("start"); check("bez dżingla gra rusza od razu", state()["phase"] == "question")
     # długie pytanie mieści się na ekranie
     q = [x for x in adm(op="load")["questions"] if x["id"] == state()["q"]["id"]][0]; v = q["v"][:]; v[1] = "Bardzo długie pytanie, które zajmuje kilka wierszy na ekranie. " * 8

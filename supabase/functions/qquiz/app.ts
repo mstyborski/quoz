@@ -24,7 +24,9 @@ const FOTO_H = 24, FOTO_MAX = 60000, FOTO_PX = 640, FOTO_N = 300;
 // Dżingiel na ekranie dla sali przed pierwszym pytaniem: ustawienie dokładane tak samo jak podkategorie. Start gry ustawia
 // wtedy początek pierwszego pytania o INTRO_MS później, a do tego czasu stan gry pokazuje fazę 'intro' (bez treści pytania).
 export const JING_LABEL = 'Dżingiel przed pierwszym pytaniem';
-const INTRO_MS = 9500;
+// Wartość „Tak” z pierwszej wersji ustawienia oznacza dżingiel sylwestrowy.
+const JING_OPTS = ['Nie', 'Krótki', 'Sylwestrowy'], JING_KIND: O = { 'Krótki': 'krotki', 'Sylwestrowy': 'start' };
+const INTRO_MS: O = { krotki: 4500, start: 9500 };
 const inIntro = (st: O) => st.phase === 'question' && st.startedAt > Date.now();
 // Widok wyników na ekranie sali (gra na żywo): domyślnie lista; serwer dokłada własną sekcję przed „Przerwy”. Widoki rysuje v2/wyniki.js.
 export const WID_SEC = 'WYNIKI NA EKRANIE SALI (gra na żywo)';
@@ -99,7 +101,8 @@ function withSub(list: O[]): O[] {
     return i < 0 ? l.concat([it]) : l.slice(0, i + 1).concat([it], l.slice(i + 1));
   };
   return add(add(list, 'Kategoria do gry', { label: SUB_LABEL, value: '', kind: 'subs' }),
-    'Czas na pytanie (s)', { label: JING_LABEL, value: 'Nie', opts: ['Nie', 'Tak'], strict: true });
+    'Czas na pytanie (s)', { label: JING_LABEL, value: 'Nie' })
+    .map((o) => o.label === JING_LABEL ? { ...o, value: o.value === 'Tak' ? 'Sylwestrowy' : o.value, opts: JING_OPTS, strict: true } : o);
 }
 function withFoto(list: O[]): O[] {
   if (!list.length || list.some((o) => o.label === FOTO_LABEL)) return list;
@@ -133,7 +136,7 @@ function cfgOf(k: K) {
     category: String(c['Kategoria do gry'] || 'Wszystkie'),
     subs: subList(c[SUB_LABEL]),
     time: Number(c['Czas na pytanie (s)']) || 20,
-    jingle: c[JING_LABEL] === 'Tak',
+    jingle: JING_KIND[c[JING_LABEL]] || '',
     phone: String(c['Telefon w trybie na żywo pokazuje'] || '').indexOf('Tylko') === 0 ? 'buttons' : 'full',
     open: (c['Gra z przerwami'] === 'Nie' || open === '' || open === undefined || String(open).toLowerCase() === 'wszystkie') ? 999 : Number(open) || 0,
     pinLen: Number(k.pin.n) || 0,
@@ -460,7 +463,7 @@ async function stateOut(x: X, p: O) {
     const rows = liveRows(raw);
     out.joined = rk.length;
     out.answered = (st.round || 1) > 1 ? roundRows(raw, st.i, st.round).length : rows.filter((r) => Number(r[3]) === st.i).length;
-    if (st.phase === 'lobby') out.jingle = c.jingle ? 1 : 0;
+    if (st.phase === 'lobby' || st.phase === 'intro') out.jingle = c.jingle;
     if (st.phase === 'lobby') { out.names = rk.map((r) => r.name); out.nteam = rk.map((r) => r.team || ''); }
     if (c.teams.length && st.phase !== 'lobby') out.trank = teamRank(rk, c);
     if ((st.phase === 'reveal' || st.phase === 'discuss') && q) {
@@ -648,7 +651,7 @@ async function host(x: X, d: O) {
       st = { game: newId('g', x.p, now), phase: 'lobby', i: -1, ids: [], startedAt: 0 };
     } else if (cmd === 'start') {
       if (!ids0.length) return { ok: 0, error: 'brak pytań' };
-      st.ids = ids0; st.i = 0; st.phase = 'question'; st.startedAt = now + (c.jingle ? INTRO_MS : 0); st.round = 1;
+      st.ids = ids0; st.i = 0; st.phase = 'question'; st.startedAt = now + (INTRO_MS[c.jingle] || 0); st.round = 1;
       // migawka pytań do zakładki „Wyniki” (analiza pytań działa także po późniejszej zmianie treści)
       const pyt = picked.map((q) => ({ id: q.id, q: q.q, o: q.o, kind: q.kind, c: q.c, val: q.val, tol: q.tol, cat: q.cat }));
       await tx`insert into qquiz.gry (prow, gra, quiz, pyt) values (${x.p}, ${st.game}, ${c.title + (c.sub ? ' · ' + c.sub : '')}, ${tx.json(pyt)})
