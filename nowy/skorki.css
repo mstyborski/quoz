@@ -30,14 +30,21 @@ html[data-sk=notatki] :is(.wm,.live b,svg text){font-family:Nunito,Arial,sans-se
 html[data-sk=notatki] .hero{background:url(wezel.webp) right -30px top -20px/172px no-repeat,var(--wosk) 0 0/190px,var(--hero);border-radius:0 0 26px 26px}
 @media(min-width:660px){html[data-sk=notatki] .hero{background:url(wezel.webp) right 4px top -26px/330px no-repeat,var(--wosk) 0 0/190px,var(--hero)}}
 html[data-sk=notatki] .live>*{border-radius:20px}
-html[data-sk=notatki] .live>*:nth-child(6n+1){background:var(--wosk) 0px 0px/190px,#c4d5f2}
-html[data-sk=notatki] .live>*:nth-child(6n+2){background:var(--wosk) 37px 61px/190px,#f6cabf}
-html[data-sk=notatki] .live>*:nth-child(6n+3){background:var(--wosk) 74px 122px/190px,#f8df9f}
-html[data-sk=notatki] .live>*:nth-child(6n+4){background:var(--wosk) 111px 183px/190px,#c5e3cb}
-html[data-sk=notatki] .live>*:nth-child(6n+5){background:var(--wosk) 148px 244px/190px,#f9d0a0}
-html[data-sk=notatki] .live>*:nth-child(6n+6){background:var(--wosk) 185px 305px/190px,#dccdec}
 html[data-sk=notatki] .live small{color:#4a4360}
 html[data-sk=notatki] .go{background:var(--wosk) 20px 50px/190px,var(--bt);border-radius:18px;font-weight:800}
 html[data-sk=notatki] :is(.sf,.chips button,.lk a,.st button){border-radius:16px}
 html[data-sk=notatki] b{font-weight:800}
 html[data-sk=notatki] dialog{border-radius:28px 28px 0 0}
+/* „Notatki”: szkice matematyczne (nowy/szkice, rysuje je narzedzia/szkice.py) w wolnym rogu kafelka, w nagłówku i w stopce, nigdy pod tekstem. */
+html[data-sk=notatki]{--szk:42px}
+html[data-sk=notatki] .live>*:nth-child(6n+1){background:url(szkice/osie.webp) right 8px top 7px/auto var(--szk) no-repeat,var(--wosk) 0px 0px/190px,#c4d5f2}
+html[data-sk=notatki] .live>*:nth-child(6n+2){background:url(szkice/gauss.webp) right 8px top 7px/auto var(--szk) no-repeat,var(--wosk) 37px 61px/190px,#f6cabf}
+html[data-sk=notatki] .live>*:nth-child(6n+3){background:url(szkice/calka.webp) right 8px top 7px/auto var(--szk) no-repeat,var(--wosk) 74px 122px/190px,#f8df9f}
+html[data-sk=notatki] .live>*:nth-child(6n+4){background:url(szkice/obrot.webp) right 8px top 7px/auto var(--szk) no-repeat,var(--wosk) 111px 183px/190px,#c5e3cb}
+html[data-sk=notatki] .live>*:nth-child(6n+5){background:url(szkice/gamma.webp) right 8px top 7px/auto var(--szk) no-repeat,var(--wosk) 148px 244px/190px,#f9d0a0}
+html[data-sk=notatki] .live>*:nth-child(6n+6){background:url(szkice/okrag.webp) right 8px top 7px/auto var(--szk) no-repeat,var(--wosk) 185px 305px/190px,#dccdec}
+html[data-sk=notatki] [data-w=tresci] .hero{background:url(szkice/osie.webp) right 74px top 7px/auto 48px no-repeat,var(--wosk) 0 0/190px,var(--hero)}
+html[data-sk=notatki] [data-w=wyniki] .hero{background:url(szkice/gauss.webp) right 74px top 7px/auto 48px no-repeat,var(--wosk) 0 0/190px,var(--hero)}
+html[data-sk=notatki] footer{background:url(szkice/cauchy.webp) center 18px/auto 54px no-repeat;padding-top:84px}
+@media(max-width:359px){html[data-sk=notatki]{--szk:32px}}
+@media(min-width:900px){html[data-sk=notatki]{--szk:62px}html[data-sk=notatki] :is([data-w=tresci],[data-w=wyniki]) .hero{background-size:auto 78px,190px;background-position:right max(118px,calc((100% - 1040px)/2 + 88px)) top 10px,0 0}html[data-sk=notatki] footer{background-size:auto 80px;padding-top:112px}}

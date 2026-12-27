@@ -265,7 +265,7 @@
   const okno = () => (location.hash.match(/^#okno\/([a-z]+)$/) || [])[1] || '';
   const widok = () => { if (okno()) return ost; const v = location.hash.slice(1); return host() ? (/^(tresci|wyniki|szukaj)$/.test(v) ? v : 'start') : v === 'kod' ? 'kod' : 'start'; };
   function rysuj() {
-    const v = widok(); document.body.classList.toggle('ucz', !host());
+    const v = widok(); document.body.classList.toggle('ucz', !host()); document.body.dataset.w = v;
     $('scr').innerHTML = V[v]();
     $('bar').hidden = !host();
     $('bar').innerHTML = [['start', 'Start'], ['tresci', 'Treści'], ['wyniki', 'Wyniki'], ['szukaj', 'Szukaj']].map((x) => `<a href="#${x[0]}" class="${v === x[0] ? 'on' : ''}"${v === x[0] ? ' aria-current="page"' : ''}>${ic(x[0])}${x[1]}</a>`).join('');
