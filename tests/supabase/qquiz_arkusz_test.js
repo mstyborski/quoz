@@ -12,7 +12,7 @@ const ok = (c, m) => { if (!c) { console.log('BŁĄD ' + m); process.exit(1); } 
 const post = async (o) => (await fetch(BASE + '/exec', { method: 'POST', body: JSON.stringify(o) })).json();
 const get = async (q) => (await fetch(BASE + '/exec?' + q)).json();
 const adm = (o) => post(Object.assign({ type: 'admin', pin: PIN }, o));
-const psql = (q) => execSync('psql -h /tmp -p 54329 -U postgres -d quoz_test -At -c ' + JSON.stringify(q)).toString().trim();
+const psql = (q) => execSync('psql -h /tmp -p 54329 -U postgres -d ' + (process.env.QUOZ_DB || 'quoz_test') + ' -At -c ' + JSON.stringify(q)).toString().trim();
 (async () => {
   const env = makeEnv(JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixture.json'), 'utf8')));
   const alerts = []; let answer = 'OK', prompt = ''; const queue = [];

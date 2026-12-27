@@ -7,13 +7,15 @@
 #         bash tests/supabase/uruchom.sh qquiz      (Q Quiz: testy e2e Quizu i Głosowań, 65 graczy, arkusz; „qquiz serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh qkolo      (Q Koło: test API i e2e ucznia, tablicy i panelu; „qkolo serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh qimpreza   (Q Impreza: test API i e2e gościa, panelu i ekranu sali; „qimpreza serwer” – sam serwer)
+#         bash tests/supabase/uruchom.sh limity     (limity prób PIN-ów i kodów we wszystkich ośmiu modułach, około minuty)
 #         bash tests/supabase/uruchom.sh logowanie  (Q Matura: tylko logowanie przez Google, Apple i e-mail na atrapie Supabase Auth)
 #         bash tests/supabase/uruchom.sh serwer     (tylko baza i serwer na porcie 8794, do ręcznego oglądania)
 # Wymagania: Postgres 16 (initdb, pg_ctl), Deno (np. npm i -g deno), Python 3 z Playwright.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 PGBIN=${PGBIN:-$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)}
-DIR=${QUOZ_PG:-/tmp/quoz_pg}; PORT_PG=54329; PORT=8794
+DIR=${QUOZ_PG:-/tmp/quoz_pg}; PORT_PG=54329; PORT=${PORT_M:-8794}
+DB=${QUOZ_DB:-quoz_test}   # osobna baza (QUOZ_DB) i port Q Matury (PORT_M) pozwalają uruchomić kilka trybów naraz
 DENO=${DENO:-$(command -v deno || echo /tmp/dn/node_modules/.bin/deno)}
 RUN=(); [[ $(id -u) == 0 ]] && RUN=(su postgres -c)
 pgdo() { if [[ ${#RUN[@]} -gt 0 ]]; then "${RUN[@]}" "$*"; else bash -c "$*"; fi; }
@@ -25,13 +27,26 @@ if ! pg_isready -h /tmp -p $PORT_PG >/dev/null 2>&1; then
   sleep 2
 fi
 P="psql -h /tmp -p $PORT_PG -U postgres -v ON_ERROR_STOP=1 -q"
-$P -c "drop database if exists quoz_test" -c "create database quoz_test"
+$P -c "drop database if exists $DB" -c "create database $DB"
 # role, które w Supabase istnieją zawsze (migracje odbierają im uprawnienia)
-$P -d quoz_test -c "do \$\$ begin create role anon nologin; exception when duplicate_object then null; end \$\$;" \
+$P -d $DB -c "do \$\$ begin create role anon nologin; exception when duplicate_object then null; end \$\$;" \
   -c "do \$\$ begin create role authenticated nologin; exception when duplicate_object then null; end \$\$;"
-for f in supabase/migrations/*.sql; do $P -d quoz_test -f "$f"; done
+for f in supabase/migrations/*.sql; do $P -d $DB -f "$f"; done
 
-export DATABASE_URL="postgres://postgres@localhost:$PORT_PG/quoz_test"
+export DATABASE_URL="postgres://postgres@localhost:$PORT_PG/$DB"
+if [[ "${1:-}" == limity ]]; then   # limity prób: wszystkie serwery na jednej bazie, porty 8811–8818
+  PIDS=(); trap 'kill ${PIDS[*]} 2>/dev/null' EXIT; FAIL=0; p=8811; L=()
+  for m in "qmatura serwer.ts" "qquiz serwer_qquiz.ts" "qtest serwer_qtest.ts" "impo serwer_moduly.ts impo" "pytania serwer_moduly.ts pytania" "fiszki serwer_moduly.ts fiszki" "qkolo serwer_qkolo.ts" "qimpreza serwer_qimpreza.ts"; do
+    set -- $m; f=$2; n=$1; shift 2
+    "$DENO" run --allow-net --allow-read --allow-env tests/supabase/$f "$@" $p > /tmp/quoz_limity_$n.log 2>&1 & PIDS+=($!); L+=("$n:$p"); p=$((p+1))
+  done
+  for x in "${L[@]}"; do
+    for i in $(seq 1 60); do curl -sf "http://localhost:${x#*:}/exec?action=config" >/dev/null && break; sleep 1; done
+    node tests/supabase/limity_test.js ${x%:*} http://localhost:${x#*:} || FAIL=1
+  done
+  python3 tests/supabase/limity_ui.py http://localhost:8812 http://localhost:8813 || FAIL=1   # panel w przeglądarce
+  exit $FAIL
+fi
 if [[ "${1:-}" == qquiz ]]; then   # Q Quiz (v2): serwer na porcie 8796 i testy e2e Quizu oraz Głosowań
   "$DENO" run --allow-net --allow-read --allow-env tests/supabase/serwer_qquiz.ts 8796 > /tmp/quoz_qquiz.log 2>&1 &
   SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT

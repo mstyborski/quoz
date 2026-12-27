@@ -28,7 +28,7 @@ const sheet = async (n) => (await fetch(BASE + '/__sheet?n=' + encodeURIComponen
   await fetch(BASE + '/__reset');
   ok((await post({ type: 'import', token: 'zly', sheets })).error === 'token', 'import bez właściwego tokenu odrzucony');
   ok(/nie jest pusta/.test((await post({ type: 'import', token: 'test-import-token-0123456789abcdef0123', sheets })).error), 'import do niepustej bazy odrzucony');
-  const q = 'psql -h /tmp -p 54329 -U postgres -d quoz_test -q -c';
+  const q = 'psql -h /tmp -p 54329 -U postgres -d ' + (process.env.QUOZ_DB || 'quoz_test') + ' -q -c';
   execSync(q + ' "truncate qmatura.uczniowie, wspolne.prowadzacy cascade"');
   const r = await post({ type: 'import', token: 'test-import-token-0123456789abcdef0123', sheets });
   ok(r.ok && r.imported.Uczniowie === 2 && r.imported.Nauczyciele === 1 && r.imported.zdarzenia === 4, 'import: uczniowie, nauczyciel, zdarzenia (' + JSON.stringify(r.imported) + ')');

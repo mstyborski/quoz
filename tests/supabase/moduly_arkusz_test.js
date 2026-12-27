@@ -110,7 +110,7 @@ async function prepare(t, mod) {
     await prepare(t, 'fiszki');
     const L = await t.post({ type: 'login', name: 'Ola', pin: '4321' });
     ok(L.ok && L.decks.find((d) => d.name === deck).boxes[1] === 1, 'fiszki: dawny PIN działa w bazie, postęp przeniesiony');
-    const ph = execFileSync('psql', ['-h', '/tmp', '-p', '54329', '-U', 'postgres', '-d', 'quoz_test', '-At', '-c', "select pin from qfiszki.uczestnicy where klucz = 'ola'"]).toString().trim();
+    const ph = execFileSync('psql', ['-h', '/tmp', '-p', '54329', '-U', 'postgres', '-d', process.env.QUOZ_DB || 'quoz_test', '-At', '-c', "select pin from qfiszki.uczestnicy where klucz = 'ola'"]).toString().trim();
     ok(ph.split('$').length === 3, 'fiszki: po logowaniu dawny skrót PIN-u zastąpiony PBKDF2');
     ok((await t.post({ type: 'login', name: 'Ola', pin: '4321' })).ok === 1 && (await t.post({ type: 'login', name: 'Ola', pin: '1111' })).ok === 0, 'fiszki: logowanie po zmianie skrótu');
     const k = t.env.__ss.getSheetByName('Karty').d; k.push([deck, 'Nowa karta z arkusza', 'Odpowiedź', '', 'TAK', '']);
@@ -129,9 +129,9 @@ async function prepare(t, mod) {
     t.env.quozTick();
     const L3 = await t.post({ type: 'login', name: 'Ola', pin: '4321' });
     ok(L3.ok, 'fiszki: kolejna publikacja kart (z dopisanymi z importu) nie psuje logowania');
-    const n = execFileSync('psql', ['-h', '/tmp', '-p', '54329', '-U', 'postgres', '-d', 'quoz_test', '-At', '-c', "select count(*) from qfiszki.karty where talia = 'Z quizu'"]).toString().trim();
+    const n = execFileSync('psql', ['-h', '/tmp', '-p', '54329', '-U', 'postgres', '-d', process.env.QUOZ_DB || 'quoz_test', '-At', '-c', "select count(*) from qfiszki.karty where talia = 'Z quizu'"]).toString().trim();
     t.env.PropertiesService.getScriptProperties().setProperty('QUOZ_BRUD', '1'); t.env.quozTick();
-    const n2 = execFileSync('psql', ['-h', '/tmp', '-p', '54329', '-U', 'postgres', '-d', 'quoz_test', '-At', '-c', "select count(*) from qfiszki.karty where talia = 'Z quizu'"]).toString().trim();
+    const n2 = execFileSync('psql', ['-h', '/tmp', '-p', '54329', '-U', 'postgres', '-d', process.env.QUOZ_DB || 'quoz_test', '-At', '-c', "select count(*) from qfiszki.karty where talia = 'Z quizu'"]).toString().trim();
     ok(n === n2 && Number(n) === im.added, 'fiszki: publikacja z arkusza zachowuje karty z importu');
     // redakcja talii w panelu (v2.1): scalanie z publikacją arkusza i pełna karta Karty w raporcie
     const id0 = L0.cards[0].id, K = () => t.env.__ss.getSheetByName('Karty').d, row = (id) => K().find((r) => r[5] === id);

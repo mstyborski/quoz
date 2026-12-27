@@ -150,7 +150,7 @@ var $ = function (id) { return document.getElementById(id); };
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem('qi_' + k) || ''; if (v === null) localStorage.removeItem('qi_' + k); else localStorage.setItem('qi_' + k, v); } catch (e) { return ''; } }
 function get(q) { return fetch(API + '?' + q + '&t=' + Date.now()).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
-function post(o) { return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+function post(o) { return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(window.QUOZ_URZ?QUOZ_URZ(o):o) }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
 function toast(t, bad) { var e = document.createElement('div'); e.className = 'toast' + (bad ? ' bad' : ''); e.setAttribute('role', 'status'); e.textContent = t; document.body.appendChild(e); setTimeout(function () { e.remove(); }, bad ? 4200 : 2600); }
 var NET = 'Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.';
 var touch = function () { return window.matchMedia && matchMedia('(pointer:coarse)').matches; };

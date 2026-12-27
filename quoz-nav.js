@@ -52,7 +52,7 @@
     return u;
   }
   function enterHost() { try { localStorage.setItem(FLAG, '1'); } catch (e) {} refresh(); open(); }
-  function logoutAll() { pinKeys().forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); try { localStorage.removeItem(FLAG); } catch (e) {} location.href = ROOT; }
+  function logoutAll() { try { localStorage.removeItem('quoz_urz'); } catch (e) {} pinKeys().forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); try { localStorage.removeItem(FLAG); } catch (e) {} location.href = ROOT; }
   function ic(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[k] || '') + '</svg>'; }
   function rel() { var p = location.pathname; return p.indexOf(ROOT) === 0 ? p.slice(ROOT.length) : p.replace(/^\//, ''); }
   function current() {

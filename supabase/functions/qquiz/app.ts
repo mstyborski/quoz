@@ -4,7 +4,7 @@
 // blokuje tylko to, co zmienia (wiersz stanu gry, gracza, pseudonim), a pytania i tematy mają stałe id, więc „wiersz”
 // w panelu to tylko miejsce na liście. Arkusz Google przenosi dane raz (typ 'import'), może dosyłać pytania i tematy
 // ('tresc'), przekazuje mapę plików z folderu na Dysku i terminarz GP ('sync') i pobiera raport z wynikami ('report').
-import { bump, checkPin, clean, dayOf, gate, hashPin, json, log, peek, safeEq, TZ, type Sql } from '../_shared/wspolne.ts';
+import { bump, clean, dayOf, gate, hashPin, ipOf, json, log, probaPin, safeEq, TZ, type Sql, ZA_DUZO } from '../_shared/wspolne.ts';
 
 const M = 'qquiz';
 // deno-lint-ignore no-explicit-any
@@ -343,7 +343,7 @@ export function jpegOk(b: string): boolean {
 async function foto(x: X, d: O): Promise<O> {
   const sql = x.sql, game = x.k.stan.game;
   if (d.pin !== undefined) {   // ekran sali i panel
-    const pe = await pinErr(x, d.pin); if (pe) return pe;
+    const pe = await pinErr(x, d); if (pe) return pe;
     if (d.usun !== undefined) {
       const r = await sql`update qquiz.foto set dane = '', id = '' where gra = ${game} and klucz = ${nkey(d.usun)}`;
       return { ok: 1, n: r.count };
@@ -661,17 +661,16 @@ async function gpSubmit(x: X, p: O) {
 }
 
 // ---------- PIN prowadzącego ----------
-// Blokada po 10 błędnych PIN-ach w ciągu 10 minut; brak PIN-u zamyka panel i ekran TV.
-async function pinErr(x: X, given: unknown): Promise<O | null> {
-  if (await peek(x.sql, pk(x.p, 'qq_pinfail')) >= 10) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
+// Limit prób osobny dla każdego quizu (probaPin w _shared/wspolne.ts); brak PIN-u zamyka panel i ekran TV.
+async function pinErr(x: X, d: O): Promise<O | null> {
   if (!x.k.pin.h) return { ok: 0, error: 'Nie ustawiono PIN-u prowadzącego (panel: Ustawienia).' };
-  if (!(await checkPin(String(given ?? '').trim(), x.k.pin.h))) { await bump(x.sql, pk(x.p, 'qq_pinfail'), 600); return { ok: 0, error: 'pin' }; }
-  return null;
+  const r = await probaPin(x.sql, { mod: 'qq_pin|' + x.p, ip: String(d._ip), dev: d.dev, pin: String(d.pin ?? '').trim(), konta: [{ konto: '', h: x.k.pin.h }] });
+  return r === 'limit' ? { ok: 0, error: ZA_DUZO } : r ? null : { ok: 0, error: 'pin' };
 }
 
 // ---------- komendy ekranu TV (gra na żywo) ----------
 async function host(x: X, d: O) {
-  const pe = await pinErr(x, d.pin); if (pe) return pe;
+  const pe = await pinErr(x, d); if (pe) return pe;
   const c = x.c, cmd = d.cmd, now = Date.now();
   const picked = cmd === 'start' ? await pick(x, 'g' + now) : [], ids0 = picked.map((q) => q.id);
   let prevGame = '', prevN: number | '' = '';
@@ -784,7 +783,7 @@ async function pAnswer(x: X, d: O) {
   });
 }
 async function pHost(x: X, d: O) {
-  const pe = await pinErr(x, d.pin); if (pe) return pe;
+  const pe = await pinErr(x, d); if (pe) return pe;
   const cmd = d.cmd;
   if (cmd === 'phide') {
     const oid = String(d.oid || '');
@@ -1051,7 +1050,7 @@ async function admPTicket(x: X, d: O) {
 }
 
 async function admin(x: X, d: O): Promise<O> {
-  const pe = await pinErr(x, d.pin); if (pe) return pe;
+  const pe = await pinErr(x, d); if (pe) return pe;
   const op = d.op;
   if (op === 'load') {
     if (x.p) await x.sql`update qquiz.prowadzacy set ostatnio = now() where kod = ${x.p} and (ostatnio is null or ostatnio < now() - interval '10 minutes')`;
@@ -1214,7 +1213,7 @@ async function bliscy(x: X, d: O): Promise<O> {
     if (op === 'bPin') {
       const pin = losowe('0123456789', 8);
       await putKv(t, kod, 'pin', { h: await hashPin(pin), n: pin.length });
-      await tx`delete from wspolne.limity where klucz = ${pk(kod, 'qq_pinfail')}`;
+      await tx`delete from wspolne.limity where starts_with(klucz, ${'qq_pin|' + kod + '|'})`;
       await log(t, M, 'panel', 'nowy PIN quizu bliskiej osoby', kod);
       return { ok: 1, nowy: { kod, pin, nazwa: b.nazwa } };
     }
@@ -1549,6 +1548,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     const g = await gate(sql, req, big ? '' : body, M); if (g) return json(g);
     let d: O; try { d = JSON.parse(body); } catch { return json({ ok: 0, error: 'json' }); }
     if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
+    d._ip = ipOf(req);   // adres do limitów prób
     const type = d.type || 'result';
     if (type === 'hit') { await fotoPurge(sql); return json(await hit(sql, d)); }
     if (['import', 'tresc', 'sync', 'report', 'gparch', 'release'].indexOf(type) >= 0) {

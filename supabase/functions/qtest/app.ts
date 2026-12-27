@@ -4,7 +4,7 @@
 // czas na test to suma czasów wylosowanych pytań liczona od startu, po terminie (z zapasem GRACE_MS) zmiany nie są
 // przyjmowane. Różnica: stan próby leży w wierszu qtest.proby i zmienia się pod blokadą tego wiersza, więc 65 osób
 // zapisuje odpowiedzi równolegle. Treść testu publikuje arkusz Google (typ 'publish'), wyniki pobiera raportem ('report').
-import { checkPin, clean, gate, hashPin, json, log, peek, bump, safeEq, stamp, TZ, type Sql } from '../_shared/wspolne.ts';
+import { bump, clean, gate, hashPin, ipOf, json, log, probaPin, safeEq, stamp, TZ, type Sql, ZA_DUZO } from '../_shared/wspolne.ts';
 
 const M = 'qtest';
 // deno-lint-ignore no-explicit-any
@@ -363,9 +363,9 @@ async function hostState(sql: Sql, key: string) {
     from: c.from ? stamp(c.from) : '', to: c.to ? stamp(c.to) : '' };
 }
 async function host(sql: Sql, t: O, d: O, c: C) {
-  const lk = 'qt_pin|' + t.skrot;
-  if (await peek(sql, lk) >= 10) return { ok: 0, error: 'pin' };
-  if (!t.pin_hash || !(await checkPin(String(d.pin ?? '').trim(), t.pin_hash))) { await bump(sql, lk, 600); return { ok: 0, error: 'pin' }; }
+  const pr = await probaPin(sql, { mod: 'qt_pin|' + t.skrot, ip: String(d._ip), dev: d.dev, pin: String(d.pin ?? '').trim(), konta: [{ konto: '', h: t.pin_hash || '' }] });
+  if (pr === 'limit') return { ok: 0, error: ZA_DUZO };
+  if (!pr) return { ok: 0, error: 'pin' };
   const cmd = String(d.cmd || ''), key = t.skrot, now = Date.now();
   if (cmd === 'open') {                     // otwórz teraz na podaną liczbę minut (tylko start testu; trwające próby kończą się normalnie)
     const m = Math.min(Math.max(Number(d.min) || 15, 1), 600);
@@ -533,6 +533,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     const g = await gate(sql, req, big ? '' : body, M); if (g) return json(g);
     let d: O; try { d = JSON.parse(body); } catch { return json({ ok: 0, error: 'json' }); }
     if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
+    d._ip = ipOf(req);   // adres do limitów prób
     if (d.type === 'publish' || d.type === 'report' || d.type === 'clear') {
       const tok = env('QTEST_TOKEN') || '';
       if (tok.length < 32 || !safeEq(String(d.token ?? ''), tok)) { await bump(sql, 'qt_token_blad', 600); return json({ ok: 0, error: 'token' }); }

@@ -26,6 +26,20 @@
   window.QUOZ_SERWIS = window.QUOZ_SERWIS || {
     matura: ''
   };
+  // Rozpoznawanie urządzenia prowadzącego: do żądań z PIN-em panelu dochodzi losowy identyfikator tej przeglądarki (pole dev).
+  // Urządzenie, na którym podano dobry PIN, ma na serwerze własny licznik błędnych prób, więc cudze próby nie zamykają na nim panelu.
+  // Uczestnicy, uczniowie i goście identyfikatora nie dostają. „Wyloguj z paneli” w menu QUOZ go usuwa.
+  var urz = '';
+  window.QUOZ_URZ = function (o) {
+    if (!o || !o.pin || !/^(admin|host|foto)$/.test(o.type)) return o;
+    try { urz = localStorage.getItem('quoz_urz') || ''; } catch (e) {}
+    if (!urz && window.crypto && crypto.getRandomValues) {
+      urz = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      try { localStorage.setItem('quoz_urz', urz); } catch (e) {}
+    }
+    if (urz) o.dev = urz;
+    return o;
+  };
   // Serwer „centralny” (quiz, v2): motyw świąteczny i licznik wejść.
   window.QUOZ_HUB = QUOZ_API.v2 || 'https://script.google.com/macros/s/AKfycbz4e9oBETSZ1E2W5HgDCMPa7KP2Uzk7VcQupOLNoCw4yFNaVEXits1yqmRA9E-XT5jb/exec';
 

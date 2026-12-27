@@ -2,7 +2,7 @@
 // Pokój gry to jeden wiersz qimpo.gry z całym stanem w JSON, blokowany przy każdej zmianie (select … for update),
 // więc gracze różnych gier sobie nie przeszkadzają. Hasła i ustawienia redaguje się w panelu (#admin) albo w arkuszu
 // (karta Sterowanie publikuje się sama); arkusz co 5 minut pobiera raport: hasła i historię rund.
-import { clean, gate, json, log, type Sql } from '../_shared/wspolne.ts';
+import { clean, gate, ipOf, json, log, type Sql } from '../_shared/wspolne.ts';
 import { cell, type Def, Kv, nkey, type O, PALS, panelSettings, pinErr, pinValue, PIN_LABEL, publishCfg, setting, stamp, tokenErr } from '../_shared/modul.ts';
 
 const M = 'qimpo', S = 'qimpo';
@@ -282,7 +282,7 @@ async function newCode(sql: Sql) {
   throw new Error('Nie udało się wylosować kodu gry.');
 }
 async function host(sql: Sql, d: O, c: C) {
-  const bad = await pinErr(sql, 'qi', c.pin, d.pin); if (bad) return bad;
+  const bad = await pinErr(sql, 'qi_impo', c.pin, d); if (bad) return bad;
   const cmd = d.cmd;
   if (cmd === 'check') return { ok: 1 };
   if (cmd === 'create') {
@@ -316,7 +316,7 @@ async function admLoad(sql: Sql, c: C) {
     words: ws.map((w) => ({ row: w.row, cat: w.cat, word: w.word, alt: w.alt, on: w.on })), cats: cats(ws) };
 }
 async function admin(sql: Sql, d: O, c: C) {
-  const bad = await pinErr(sql, 'qi', c.pin, d.pin); if (bad) return bad;
+  const bad = await pinErr(sql, 'qi_impo', c.pin, d); if (bad) return bad;
   const op = d.op;
   if (op === 'load') return await admLoad(sql, c);
   const r: O = await sql.begin(async (t) => {
@@ -446,6 +446,8 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     const big = /^\{"type":"import"/.test(body) && body.length <= 10e6;
     const gt = await gate(sql, req, big ? '' : body, M); if (gt) return json(gt);
     let d: O; try { d = JSON.parse(body); } catch { return json({ ok: 0, error: 'json' }); }
+    if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
+    d._ip = ipOf(req);   // adres do limitów prób
     if (['import', 'publish', 'report'].indexOf(d.type) >= 0) {
       const te = await tokenErr(sql, 'qi', d.token, env('QIMPO_TOKEN')); if (te) return te;
       if (d.type === 'import') return json(await importAll(sql, d));

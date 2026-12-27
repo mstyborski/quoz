@@ -3,7 +3,7 @@
 // POST z JSON jako text/plain, odpowiedź { ok: 1, … } albo { ok: 0, error }.
 // Role: gość (kod wydarzenia + osobisty kod z linku), gospodarz (PIN wydarzenia) i właściciel QUOZ (PIN z wspolne.prowadzacy,
 // widzi wszystkie wydarzenia i jako jedyny je zakłada). Odczyty publiczne (zaproszenie, ekran sali) nie zawierają imion gości.
-import { bump, checkPin, clean, gate, hashPin, json, log, peek, safeEq, type Sql, today } from '../_shared/wspolne.ts';
+import { bump, clean, gate, hashPin, ipOf, json, type Konto, log, peek, probaPin, safeEq, type Sql, today, ZA_DUZO } from '../_shared/wspolne.ts';
 
 const M = 'qimpreza';
 // deno-lint-ignore no-explicit-any
@@ -27,7 +27,6 @@ const localDT = (v: unknown) => { const m = /^(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d
 const dateOr = (v: unknown) => /^\d{4}-\d{2}-\d{2}$/.test(String(v ?? '')) ? String(v) : null;
 function zoneOk(z: string) { try { new Intl.DateTimeFormat('pl', { timeZone: z }); return true; } catch { return false; } }
 const iso = (t: unknown) => t ? new Date(t as string).toISOString() : '';
-function ipOf(req: Request) { return (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'brak'; }
 
 // Liczba z przecinkiem albo kropką (odpowiedź liczbowa w pytaniu do Quizu).
 export function asNum(v: unknown): number | null {
@@ -352,30 +351,18 @@ async function guestOp(sql: Sql, d: O, ip: string, env: Env): Promise<O> {
 }
 
 // ---------- gospodarz i właściciel ----------
-const pinMemo = new Map<string, number>();
-async function pinOk(pin: string, h: string): Promise<boolean> {
-  const k = h + '|' + pin, t = pinMemo.get(k);
-  if (t && t > Date.now()) return true;
-  if (!(await checkPin(pin, h))) return false;
-  if (pinMemo.size > 200) pinMemo.clear();
-  pinMemo.set(k, Date.now() + 5 * 60000);
-  return true;
-}
 // Właściciel (PIN z wspolne.prowadzacy) widzi wszystkie wydarzenia; gospodarz tylko swoje (kod wydarzenia + PIN wydarzenia).
 async function hostAuth(sql: Sql, d: O, ip: string): Promise<O> {
-  if (await peek(sql, 'qi_pin|' + ip) >= 10 || await peek(sql, 'qi_pin_all') >= 200) return { error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
-  const pin = String(d.pin ?? '').trim();
-  const w = d.w ? await evByCode(sql, ckey(d.w)) : null;
-  if (pin) {
-    const [o] = await sql`select pin_hash from wspolne.prowadzacy where login = '' and rola = 'owner'`;
-    if (o && o.pin_hash && await pinOk(pin, o.pin_hash)) {
-      if (d.w && !w) return { error: 'Nie ma wydarzenia o tym kodzie.' };
-      return { owner: true, w };
-    }
-    if (w && w.pin_hash && await pinOk(pin, w.pin_hash)) return { owner: false, w };
-  }
-  await bump(sql, 'qi_pin|' + ip, 600); await bump(sql, 'qi_pin_all', 600);
-  return { error: 'pin' };
+  const pin = String(d.pin ?? '').trim(), w = d.w ? await evByCode(sql, ckey(d.w)) : null;
+  const [o] = await sql`select pin_hash from wspolne.prowadzacy where login = '' and rola = 'owner'`;
+  const konta: Konto[] = [];
+  if (o && o.pin_hash) konta.push({ konto: 'wlasciciel', h: o.pin_hash });
+  if (w && w.pin_hash) konta.push({ konto: 'w' + w.id, h: w.pin_hash });
+  const r = await probaPin(sql, { mod: 'qi_pin', ip, dev: d.dev, pin, konta, pula: '' });
+  if (r === 'limit') return { error: ZA_DUZO };
+  if (!r) return { error: 'pin' };
+  if (r.konto !== 'wlasciciel') return { owner: false, w };
+  return d.w && !w ? { error: 'Nie ma wydarzenia o tym kodzie.' } : { owner: true, w };
 }
 
 async function panel(sql: Sql, w: O, owner: boolean, env: Env = () => undefined): Promise<O> {

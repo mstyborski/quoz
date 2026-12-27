@@ -332,8 +332,8 @@ function tex(el){kxLoad().then(function(){if(window.renderMathInElement)renderMa
 function pageUrl(){return location.href.split("#")[0]}
 function brak(d){if(!d||!d.brak)return d;document.body.className="";show('<p class="eyebrow">Quiz</p><h1 class="big">Tego quizu nie ma</h1><div class="msg">'+esc(d.error||"")+'</div>');return new Promise(function(){})}
 function get(q){return fetch(SCRIPT_URL+"?"+q+(KOD?"&kod="+encodeURIComponent(KOD):"")+"&t="+Date.now()).then(function(r){return r.json()}).then(brak)}
-function post(o){if(KOD)o.kod=KOD;try{return fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)})}catch(e){}}
-function postJ(o){if(KOD)o.kod=KOD;return fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(brak)}
+function post(o){if(KOD)o.kod=KOD;try{return fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(window.QUOZ_URZ?QUOZ_URZ(o):o)})}catch(e){}}
+function postJ(o){if(KOD)o.kod=KOD;return fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(window.QUOZ_URZ?QUOZ_URZ(o):o)}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(brak)}
 function tok(){var t=ls("tok");if(!t){t=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+Date.now().toString(36);ls("tok",t)}return t}
 function idField(){return IDL?'<input class="name" id="uid" maxlength="60" style="margin:0 0 6px" placeholder="'+esc(IDL.label)+' (opcjonalnie)" value="'+esc(ls("uid")||"")+'"><p class="sub" style="font-size:15px;margin:0 0 14px">'+esc(IDL.info)+'</p>':""}
 function idSave(){var e=document.getElementById("uid");if(e)ls("uid",e.value.trim().slice(0,60))}

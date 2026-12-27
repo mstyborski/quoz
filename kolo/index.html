@@ -284,7 +284,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function
 var STU = ['login', 'stan', 'odp', 'wsk', 'gotowe', 'pomoc', 'rozw', 'slajdy', 'wyklad'];
 function post(o) {
   if (U.pv && STU.indexOf(o.type) >= 0) return pvPost(o);
-  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) })
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(window.QUOZ_URZ?QUOZ_URZ(o):o) })
     .then(function (r) { return r.json(); }).catch(function () { return { ok: 0, error: 'Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.', net: 1 }; });
 }
 // Podgląd prowadzącego: żądania ucznia idą przez panel (PIN), a postęp żyje tylko w tej karcie przeglądarki.

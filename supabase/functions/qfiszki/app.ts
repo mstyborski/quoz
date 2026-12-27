@@ -3,7 +3,7 @@
 // grupy, uczestników i postępy prowadzi baza, a arkusz co 5 minut pobiera raport (karty Grupy, Uczestnicy, Postępy).
 // PIN-y uczestników: dawne skróty z arkusza działają do pierwszego logowania, potem zastępuje je skrót PBKDF2.
 // Import z quizu czyta pytania Q Quizu prosto z bazy (schemat qquiz).
-import { bump, checkPin, clean, gate, hashPin, json, log, peek, today, type Sql } from '../_shared/wspolne.ts';
+import { clean, gate, hashPin, ipOf, json, kodLimit, kodZly, log, pinOk as pinSkrot, probaPin, today, type Sql } from '../_shared/wspolne.ts';
 import { cell, type Def, djb, Kv, nkey, type O, PALS, pinErr, pinValue, PIN_LABEL, publishCfg, setting, stamp, time, tn, tokenErr } from '../_shared/modul.ts';
 
 const M = 'qfiszki', S = 'qfiszki';
@@ -93,17 +93,8 @@ const albumList = (v: unknown) => [...new Set((Array.isArray(v) ? v : String(v ?
 const onList = (g: G, name: string) => g.albums.indexOf(album(name)) >= 0 && /^\s*\d+\s*$/.test(name);
 
 // ---------- logowanie ----------
-// Sprawdzony PIN uczestnika pamiętamy kilka minut w pamięci instancji: talia i zapis postępów wysyłają go przy każdym żądaniu.
-const memo = new Map<string, number>();
 async function pinOk(pin: string, key: string, stored: string) {
-  if (stored.indexOf('$') > 0) {
-    const k = key + '|' + stored + '|' + pin, t = memo.get(k);
-    if (t && t > Date.now()) return true;
-    if (!(await checkPin(pin, stored))) return false;
-    if (memo.size > 2000) memo.clear();
-    memo.set(k, Date.now() + 10 * 60000);
-    return true;
-  }
+  if (stored.indexOf('$') > 0) return await pinSkrot(pin, stored);
   return stored === djb(key + '|' + pin + '|qf');   // dawny skrót z arkusza
 }
 async function access(sql: Sql, u: U, out: O): Promise<O> {
@@ -121,12 +112,12 @@ async function auth(sql: Sql, d: O, c: C, create: boolean): Promise<O> {
   const raw = clean(d.name, 24), name = /^[\d\s-]+$/.test(raw) ? raw.replace(/\D/g, '') : raw, key = nkey(name), pin = String(d.pin || '').trim();
   if (name.length < 2) return { error: 'Pseudonim musi mieć co najmniej 2 znaki.' };
   if (!/^\d{4,8}$/.test(pin)) return { error: 'PIN to od 4 do 8 cyfr.' };
-  const fk = 'qf_fail|' + djb(key);
-  if (await peek(sql, fk) >= 8) return { error: 'Zbyt wiele błędnych PIN-ów dla tego pseudonimu. Spróbuj za 10 minut.' };
   const [r] = await sql`select * from qfiszki.uczestnicy where klucz = ${key}`;
   if (r) {
     const u = uOf(r);
-    if (!(await pinOk(pin, key, u.ph))) { await bump(sql, fk, 600); return { error: 'Ten pseudonim jest zajęty albo PIN jest błędny.' }; }
+    const pr = await probaPin(sql, { mod: 'qf_ucz|' + djb(key), ip: String(d._ip), pin, na: 8, lacz: 16, konta: [{ konto: key, h: u.ph, ok: () => pinOk(pin, key, u.ph) }] });
+    if (pr === 'limit') return { error: 'Zbyt wiele błędnych PIN-ów dla tego pseudonimu. Spróbuj za 10 minut.' };
+    if (!pr) return { error: 'Ten pseudonim jest zajęty albo PIN jest błędny.' };
     if (u.ph.indexOf('$') < 0) await sql`update qfiszki.uczestnicy set pin = ${await hashPin(pin)} where klucz = ${key}`;
     return await access(sql, u, { key, name: u.name });
   }
@@ -135,12 +126,12 @@ async function auth(sql: Sql, d: O, c: C, create: boolean): Promise<O> {
   // Grupa z listą numerów albumu (np. studenci przedmiotu): pseudonimem jest numer albumu z listy, kod zaproszenia nie jest potrzebny.
   // Grupa bez listy: konto zakłada się kodem zaproszenia.
   const code = ckey(d.code);
-  if (await peek(sql, 'qf_code') >= 20) return { error: 'Zbyt wiele nieudanych prób. Spróbuj za 10 minut.', needCode: 1 };
+  if (await kodLimit(sql, 'qf_code', String(d._ip))) return { error: 'Zbyt wiele nieudanych prób. Spróbuj za 10 minut.', needCode: 1 };
   const gs = (await groups(sql)).filter((x) => x.on);
   let g: G | undefined;
   if (code) {
     g = gs.find((x) => x.code && x.code === code);
-    if (!g) { await bump(sql, 'qf_code', 600); return { error: 'Nieprawidłowy albo nieaktywny kod zaproszenia.', needCode: 1 }; }
+    if (!g) { await kodZly(sql, 'qf_code', String(d._ip)); return { error: 'Nieprawidłowy albo nieaktywny kod zaproszenia.', needCode: 1 }; }
     if (g.albums.length && !onList(g, name)) return { error: 'Tego numeru albumu nie ma na liście uczestników przedmiotu. Sprawdź numer albo napisz do prowadzącego.' };
   } else {
     g = gs.find((x) => x.albums.length && onList(x, name));
@@ -156,7 +147,6 @@ async function auth(sql: Sql, d: O, c: C, create: boolean): Promise<O> {
     const [again] = await sql`select * from qfiszki.uczestnicy where klucz = ${key}`;
     return again && await pinOk(pin, key, again.pin) ? await access(sql, uOf(again), { key, name: again.pseudonim }) : { error: 'Ten pseudonim jest zajęty albo PIN jest błędny.' };
   }
-  memo.set(key + '|' + ph + '|' + pin, Date.now() + 10 * 60000);
   return { key, name, created: 1, al: g.decks.length ? g.decks : null };
 }
 
@@ -372,7 +362,7 @@ async function cardList(sql: Sql) {
   return { ok: 1, decks: order.map((k) => ({ name: k, n: n[k] })), cards: cs.map((x) => ({ id: x.id, deck: x.deck, f: x.f, b: x.b, h: x.h, on: x.on })) };
 }
 async function admin(sql: Sql, d: O, c: C) {
-  const bad = await pinErr(sql, 'qf', c.pin, d.pin); if (bad) return bad;
+  const bad = await pinErr(sql, 'qf', c.pin, d); if (bad) return bad;
   const op = d.op;
   if (op === 'load') { const n = await sql`select count(*)::int as n from qfiszki.uczestnicy`; const q = await sql`select count(*)::int as n from qquiz.pytania where prow = ''`; return { ok: 1, title: c.title, palette: c.palette, decks: decks(await cards(sql)), users: n[0].n, quiz: q[0].n > 0, edit: 1 }; }
   if (op === 'stats') return { ok: 1, stats: await stats(sql, String(d.deck || ''), c) };
@@ -473,7 +463,6 @@ async function admin(sql: Sql, d: O, c: C) {
       return { ok: 1, msg: 'Usunięto konto ' + u.pseudonim + ' i jego postępy.' };
     });
     if (!r.ok) return r;
-    for (const k of [...memo.keys()]) if (k.startsWith(String(d.key) + '|')) memo.delete(k);
     return { ...(await accessView(sql)), msg: r.msg };
   }
   if (op === 'uset' || op === 'gadd' || op === 'gset' || op === 'gdel') {
@@ -639,6 +628,8 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     const big = /^\{"type":"(import|publish)"/.test(body) && body.length <= 20e6;
     const gt = await gate(sql, req, big ? '' : body, M); if (gt) return json(gt);
     let d: O; try { d = JSON.parse(body); } catch { return json({ ok: 0, error: 'json' }); }
+    if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
+    d._ip = ipOf(req);   // adres do limitów prób
     if (['import', 'publish', 'report'].indexOf(d.type) >= 0) {
       const te = await tokenErr(sql, 'qf', d.token, env('QFISZKI_TOKEN')); if (te) return te;
       if (d.type === 'import') return json(await importAll(sql, d));

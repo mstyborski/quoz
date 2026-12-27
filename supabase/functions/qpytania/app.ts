@@ -3,7 +3,7 @@
 // telefonów („czy coś się zmieniło?”) kosztuje jedno małe zapytanie. Ustawienia publikuje arkusz (karta Sterowanie);
 // arkusz co 5 minut pobiera raport: karty Sesje i Pytania w dawnym układzie. Eksport do nowego arkusza Google
 // nie jest dostępny (serwer nie ma dostępu do Dysku właściciela); zostaje plik XLSX z panelu.
-import { clean as one, gate, json, log, type Sql } from '../_shared/wspolne.ts';
+import { clean as one, gate, ipOf, json, log, type Sql } from '../_shared/wspolne.ts';
 import { cell, type Def, djb, Kv, type O, PALS, pinErr, pinValue, PIN_LABEL, publishCfg, setting, stamp, time, tn, tokenErr, yes } from '../_shared/modul.ts';
 
 const M = 'qpytania', S = 'qpytania';
@@ -172,7 +172,7 @@ async function newCode(sql: Sql) {
 }
 const FMT = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
 async function host(sql: Sql, d: O, c: C) {
-  const bad = await pinErr(sql, 'qp', c.pin, d.pin); if (bad) return bad;
+  const bad = await pinErr(sql, 'qp', c.pin, d); if (bad) return bad;
   const cmd = d.cmd;
   if (cmd === 'check') return { ok: 1 };
   if (cmd === 'list') return await list(sql, c);
@@ -304,6 +304,8 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     const big = /^\{"type":"import"/.test(body) && body.length <= 20e6;
     const gt = await gate(sql, req, big ? '' : body, M); if (gt) return json(gt);
     let d: O; try { d = JSON.parse(body); } catch { return json({ ok: 0, error: 'json' }); }
+    if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
+    d._ip = ipOf(req);   // adres do limitów prób
     if (['import', 'publish', 'report'].indexOf(d.type) >= 0) {
       const te = await tokenErr(sql, 'qp', d.token, env('QPYTANIA_TOKEN')); if (te) return te;
       if (d.type === 'import') return json(await importAll(sql, d));

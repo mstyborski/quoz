@@ -217,6 +217,11 @@ Strony są publiczne, a wszystkie decyzje zapadają na serwerze. Zasady obowiąz
    łącznie z apostrofem). Na serwerze wszystko, co trafia do arkusza, przechodzi przez `qsecCell_`/`qsecRow_`/
    `qsecRows_` (tekst zaczynający się od `= + - @` nie staje się formułą). Na nowym serwerze: zapytania
    parametryzowane do bazy i ta sama neutralizacja przy eksporcie do CSV/XLSX.
+   Na Supabase PIN sprawdza `probaPin` (`_shared/wspolne.ts`, od 2026-12-27): próba jest zliczana przed sprawdzeniem i zwracana
+   po trafieniu, więc żądania równoległe nie omijają limitu. Liczniki: 10 na adres (`cf-connecting-ip`) i 50 łącznie w 10 minut;
+   urządzenie prowadzącego (pole `dev`, losowy identyfikator z `quoz-config.js`, w bazie skrót na 90 dni) ma własne 10 prób.
+   Uczestnik Fiszek: 8 na adres i 16 łącznie, uczeń Koła: 5 i 10. Kody uczniów, kody grup i zaproszeń (`kodLimit`, `kodZly`): zliczane
+   tylko błędne, 30 na adres i 300 łącznie. Nowe miejsce z PIN-em musi korzystać z `probaPin`. Test: `tests/supabase/limity_test.js`.
 4. **Limity:** `qsecGate_` ogranicza rozmiar żądania (250 kB) i liczbę zapisów na minutę dla całego modułu (900),
    a moduły mają własne limity (pytania z urządzenia, próby logowania, odstęp między pytaniami). Na nowym serwerze:
    limit na adres IP i na urządzenie (np. w reverse proxy) zamiast jednego globalnego licznika.

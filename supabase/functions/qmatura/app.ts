@@ -2,7 +2,7 @@
 // dane w Postgresie (schemat qmatura). Treść zadań zostaje w repozytorium; serwer przechowuje wyłącznie dane uczniów.
 // Uprawnienia sprawdza serwer: uczeń widzi tylko siebie, nauczyciel swoich uczniów, właściciel wszystkich.
 // Dodatkowo: import z arkusza Google (jednorazowe przeniesienie) i eksport do arkusza (raporty właściciela), oba na token.
-import { bump, checkPin, clean, day, gate, hashPin, hhmm, json, log, peek, safeEq, type Sql, stamp, today } from '../_shared/wspolne.ts';
+import { bump, clean, day, gate, hashPin, hhmm, ipOf, json, kodLimit, kodZly, log, peek, probaPin, safeEq, type Sql, stamp, today, ZA_DUZO } from '../_shared/wspolne.ts';
 
 const M = 'qmatura';
 type O = Record<string, any>;
@@ -86,9 +86,9 @@ async function userByKey(sql: Sql, key: string): Promise<O | undefined> {
 async function auth(sql: Sql, d: O): Promise<O> {
   const key = ckey(d.code);
   if (key.length < 6) return { error: 'Wpisz swój kod (6 znaków, np. ABC-123).' };
-  if (await peek(sql, 'qm_kod_blad') >= 30) return { error: 'Zbyt wiele błędnych kodów. Spróbuj za 10 minut.' };
+  if (await kodLimit(sql, 'qm_kod', String(d._ip))) return { error: 'Zbyt wiele błędnych kodów. Spróbuj za 10 minut.' };
   const u = await userByKey(sql, key);
-  if (!u) { await bump(sql, 'qm_kod_blad', 600); return { error: 'Nie znam tego kodu. Sprawdź go albo zapytaj prowadzącego.' }; }
+  if (!u) { await kodZly(sql, 'qm_kod', String(d._ip)); return { error: 'Nie znam tego kodu. Sprawdź go albo zapytaj prowadzącego.' }; }
   if (!u.aktywny) return { error: 'Twój dostęp jest wyłączony. Skontaktuj się z prowadzącym.' };
   if (ended(u)) return { error: ENDED(u) };
   return u;
@@ -470,9 +470,9 @@ const AUTH_OFF = 'Logowanie przez Google, Apple i e-mail jest wyłączone. Zalog
 const AUTH_BAD = 'Nie udało się potwierdzić logowania. Spróbuj jeszcze raz albo zaloguj się kodem.';
 async function loginAuth(sql: Sql, d: O, c: Cfg, env: Env) {
   if (!c.providers.length) return { ok: 0, error: AUTH_OFF };
-  if (await peek(sql, 'qm_kod_blad') >= 30) return { ok: 0, error: 'Zbyt wiele nieudanych prób. Spróbuj za 10 minut.' };
+  if (await kodLimit(sql, 'qm_kod', String(d._ip))) return { ok: 0, error: 'Zbyt wiele nieudanych prób. Spróbuj za 10 minut.' };
   const a = await authUser(env, d.auth, d.via);
-  if (!a) { await bump(sql, 'qm_kod_blad', 600); return { ok: 0, error: AUTH_BAD }; }
+  if (!a) { await kodZly(sql, 'qm_kod', String(d._ip)); return { ok: 0, error: AUTH_BAD }; }
   const [k] = await sql`select kod from qmatura.konta where auth_id = ${a.id}`;
   let u: O | undefined = k ? await userByKey(sql, ckey(k.kod)) : undefined;
   if (!u && d.code) {
@@ -553,11 +553,13 @@ async function sync(sql: Sql, d: O) {
 // ---------- prowadzący ----------
 type Me = { role: 'owner' | 'teacher'; login: string; name: string; tag?: string; until?: string; del?: string };
 async function who(sql: Sql, d: O): Promise<Me | { error: string }> {
-  if (await peek(sql, 'qm_pin_blad') >= 10) return { error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
   const login = String(d.login ?? '').trim().toLowerCase(), pin = String(d.pin ?? '').trim();
   const [t] = await sql`select login, rola, imie, pin_hash, aktywny, ustawienia from wspolne.prowadzacy where login = ${login}`;
   if (!login && (!t || !t.pin_hash)) return { error: 'Nie ustawiono PIN-u prowadzącego.' };
-  if (t && await checkPin(pin, t.pin_hash)) {
+  // limit łączny osobno dla każdego loginu, limit na adres wspólny dla wszystkich loginów
+  const r = await probaPin(sql, { mod: 'qm_pin', ip: String(d._ip), dev: d.dev, pin, konta: [{ konto: login.slice(0, 40), h: t && t.pin_hash || '' }] });
+  if (r === 'limit') return { error: ZA_DUZO };
+  if (t && r) {
     if (t.rola === 'owner') return { role: 'owner', login: '', name: 'właściciel' };
     if (!t.aktywny) return { error: 'Twoje konto jest wyłączone. Skontaktuj się z właścicielem Q Matury.' };
     const tu = tuntil(t);
@@ -565,7 +567,7 @@ async function who(sql: Sql, d: O): Promise<Me | { error: string }> {
     await sql`update wspolne.prowadzacy set ostatnio = now() where login = ${login}`;
     return { role: 'teacher', login: t.login, name: t.imie, tag: tq(t).tag || '', ...(tu ? { until: tu, del: delDay(tu) } : {}) };
   }
-  await bump(sql, 'qm_pin_blad', 600); return { error: 'pin' };
+  return { error: 'pin' };
 }
 const mine = (me: Me, u: O) => me.role === 'owner' || u.nauczyciel === me.login;
 async function myUser(sql: Sql, me: Me, code: unknown): Promise<O | null> {
@@ -1129,6 +1131,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     const g = await gate(sql, req, big ? '' : body, M); if (g) return json(g);
     let d: O; try { d = JSON.parse(body); } catch { return json({ ok: 0, error: 'json' }); }
     if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
+    d._ip = ipOf(req);   // adres do limitów prób
     const c = await cfg(sql);
     if (d.type === 'login') return json(await login(sql, d, c, env));
     if (d.type === 'konta') return json(await konta(sql, d, c, env));
@@ -1140,7 +1143,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     if (d.type === 'meet') return json(await smeet(sql, d));
     if (d.type === 'import' || d.type === 'export') {
       const tok = env(d.type === 'import' ? 'QUOZ_IMPORT_TOKEN' : 'QUOZ_EXPORT_TOKEN') || '';
-      if (tok.length < 32 || !safeEq(String(d.token ?? ''), tok)) { await bump(sql, 'qm_pin_blad', 600); return json({ ok: 0, error: 'token' }); }
+      if (tok.length < 32 || !safeEq(String(d.token ?? ''), tok)) { await bump(sql, 'qm_token_blad', 600); return json({ ok: 0, error: 'token' }); }
       if (d.type === 'import') return json(await importSheets(sql, d.sheets || {}, false));
       await log(sql, M, 'eksport', 'eksport do arkusza Google'); return json({ ok: 1, sheets: await exportSheets(sql) });
     }

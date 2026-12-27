@@ -59,6 +59,21 @@ export async function peek(sql: Sql, key: string): Promise<number> {
   return r ? r.licznik : 0;
 }
 
+// Cofnięcie zarezerwowanej próby (tylko w trwającym oknie).
+async function unbump(sql: Sql, keys: string[]) {
+  await sql`update wspolne.limity set licznik = greatest(licznik - 1, 0) where klucz = any(${keys}) and do_kiedy >= now()`;
+}
+
+// Adres, z którego przyszło żądanie, do liczenia błędnych prób. Cloudflare przed Supabase nadpisuje cf-connecting-ip, a pierwszy
+// element x-forwarded-for może podać sam klient, dlatego oprócz limitu na adres jest zawsze limit łączny. IPv6 liczymy całą siecią /64.
+export function ipOf(req: Request): string {
+  const ip = (req.headers.get('cf-connecting-ip') || (req.headers.get('x-forwarded-for') || '').split(',')[0]).trim().slice(0, 60);
+  if (ip.indexOf(':') < 0 || ip.indexOf('.') > 0) return ip || 'brak';
+  const [a, b] = ip.toLowerCase().split('::'), l = a ? a.split(':') : [], r = b ? b.split(':') : [];
+  const full = b === undefined ? l : [...l, ...Array(Math.max(0, 8 - l.length - r.length)).fill('0'), ...r];
+  return full.slice(0, 4).map((x) => x.replace(/^0+(?=.)/, '')).join(':') + '::/64';
+}
+
 // Brama każdego POST-a: rozmiar treści i liczba żądań z jednego adresu na minutę (klasa za jednym NAT-em mieści się z zapasem).
 export const LIMIT = { maxBody: 250000, perIpPerMin: 1200 };
 export async function gate(sql: Sql, req: Request, body: string, modul: string): Promise<Record<string, unknown> | null> {
@@ -87,6 +102,81 @@ export async function checkPin(pin: string, stored: string): Promise<boolean> {
   if (!it || !salt || !h || !pin) return false;
   return safeEq(await derive(pin, unb64(salt), Number(it)), h);
 }
+// Sprawdzony PIN pamiętamy kilka minut w pamięci instancji (60 000 iteracji to kilkadziesiąt milisekund).
+const pinMemo = new Map<string, number>();
+const memoOk = (k: string) => (pinMemo.get(k) || 0) > Date.now();
+function memoSet(k: string) { if (pinMemo.size > 2000) pinMemo.clear(); pinMemo.set(k, Date.now() + 5 * 60000); }
+export async function pinOk(pin: string, h: string): Promise<boolean> {
+  const k = h + '|' + pin;
+  if (memoOk(k)) return true;
+  if (!(await checkPin(pin, h))) return false;
+  memoSet(k); return true;
+}
+
+// ---------- limit prób PIN-u ----------
+// Próba jest zliczana przed sprawdzeniem PIN-u (jedną instrukcją SQL), a po trafieniu zwracana, więc wysłanie wielu PIN-ów naraz
+// nie omija limitu. Liczniki: adres (na) i łącznie (lacz). Urządzenie, na którym wcześniej podano dobry PIN, ma własny licznik,
+// dlatego cudze błędne próby, także z tej samej sieci w sali, nie zamykają panelu prowadzącemu.
+// Urządzenie to losowy identyfikator z przeglądarki (pole dev, quoz-config.js); w bazie jest tylko jego skrót związany z kontem
+// i skrótem PIN-u, więc zmiana PIN-u kasuje zaufanie. mod: przedrostek kluczy, np. 'qm_pin'.
+export type Konto = { konto: string; h: string; ok?: () => Promise<boolean> };
+export type Proba = { mod: string; ip: string; dev?: unknown; pin: string; konta: Konto[]; na?: number; lacz?: number; pula?: string };
+const OKNO = 600, ZNANE_DNI = 90;
+async function skrot(s: string) { return b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))).slice(0, 32); }
+// Wynik: konto, do którego pasuje PIN, null (błędny PIN) albo 'limit'.
+export async function probaPin(sql: Sql, p: Proba): Promise<Konto | null | 'limit'> {
+  const dev = /^[A-Za-z0-9_-]{20,64}$/.test(String(p.dev ?? '')) ? String(p.dev) : '', na = p.na ?? 10, lacz = p.lacz ?? 50;
+  const dobry = (k: Konto) => k.ok ? k.ok() : pinOk(p.pin, k.h);
+  const mk = (k: Konto) => [p.mod, k.konto, dev, k.h, p.pin].join('|');
+  if (dev) for (const k of p.konta) if (memoOk(mk(k))) return k;
+  // rezerwacja próby we wszystkich podanych licznikach; nadmiar w pierwszym nie obciąża następnych
+  const proba = async (limity: [string, number][], konta: Konto[]): Promise<Konto | null | 'limit'> => {
+    const wziete: string[] = [];
+    try {
+      for (const [k, max] of limity) {
+        if (await bump(sql, k, OKNO) > max) { if (wziete.length) await unbump(sql, wziete); return 'limit'; }
+        wziete.push(k);
+      }
+      for (const k of konta) if (await dobry(k)) { await unbump(sql, wziete); return k; }
+      return null;
+    } catch (e) { if (wziete.length) await unbump(sql, wziete).catch(() => {}); throw e; }
+  };
+  const klucze = new Map<Konto, string>(), nieznane: Konto[] = [];
+  let limit = false;
+  if (dev) for (const k of p.konta) klucze.set(k, `${p.mod}|zn|${await skrot([k.konto, dev, k.h].join('|'))}`);
+  const znane = dev ? new Set((await sql`select klucz from wspolne.limity where klucz = any(${[...klucze.values()]}) and do_kiedy >= now()`).map((r) => r.klucz)) : new Set();
+  const trafione = async (k: Konto) => {
+    if (dev) {
+      await sql`insert into wspolne.limity (klucz, licznik, do_kiedy) values (${klucze.get(k)!}, 0, now() + make_interval(days => ${ZNANE_DNI}))
+        on conflict (klucz) do update set do_kiedy = excluded.do_kiedy`;
+      memoSet(mk(k));
+      // przy okazji porządek: adresy i dawne liczniki nie zostają w bazie dłużej niż dobę po końcu okna
+      if (Math.random() < 0.05) await sql`delete from wspolne.limity where do_kiedy < now() - interval '1 day'`;
+    }
+    return k;
+  };
+  for (const k of p.konta) {
+    if (!znane.has(klucze.get(k))) { nieznane.push(k); continue; }
+    const r = await proba([[klucze.get(k)!.replace('|zn|', '|ur|'), na]], [k]);
+    if (r === 'limit') limit = true; else if (r) return await trafione(r);
+  }
+  if (nieznane.length) {
+    const pula = p.pula ?? nieznane[0].konto;
+    const r = await proba([[`${p.mod}|ip|${p.ip}`, na], [`${p.mod}|all|${pula}`, lacz]], nieznane);
+    if (r === 'limit') limit = true; else if (r) return await trafione(r);
+  }
+  return limit ? 'limit' : null;
+}
+export const ZA_DUZO = 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.';
+
+// Kody losowe (6 i więcej znaków): zliczamy tylko nietrafione, żeby cała klasa mogła wejść jednocześnie. Limit na adres i łączny.
+export async function kodLimit(sql: Sql, mod: string, ip: string, na = 30, lacz = 300): Promise<boolean> {
+  return await peek(sql, `${mod}|ip|${ip}`) >= na || await peek(sql, `${mod}|all`) >= lacz;
+}
+export async function kodZly(sql: Sql, mod: string, ip: string, na = 30) {
+  if (await bump(sql, `${mod}|ip|${ip}`, OKNO) <= na) await bump(sql, `${mod}|all`, OKNO);
+}
+
 export function safeEq(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i);

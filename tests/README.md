@@ -25,6 +25,7 @@ karty z raportu dla arkusza. Zmienna `QQ_DENO=1` pomija w testach to, czego serw
 nowego arkusza Google, PIN w karcie Sterowanie).
 
 ```
+bash tests/supabase/uruchom.sh limity          # limity prób PIN-ów i kodów we wszystkich modułach oraz panel w przeglądarce (około minuty)
 bash tests/supabase/uruchom.sh qquiz          # serwer tests/supabase/serwer_qquiz.ts na 8796: 8 testów e2e, e2e_security, obciazenie_qquiz.js, qquiz_arkusz_test.js
 QQ_TESTY="e2e_live e2e_admin" bash tests/supabase/uruchom.sh qquiz   # tylko wybrane testy e2e (i testy z bazą)
 bash tests/supabase/uruchom.sh qquiz serwer   # tylko baza i serwer: http://localhost:8796/v2/

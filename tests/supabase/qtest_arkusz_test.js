@@ -35,7 +35,7 @@ const cfg = async () => (await fetch(BASE + '/exec?action=config')).json();
   ok(rows('Próby').length === 2 && rows('Odpowiedzi').length === 16, 'arkusz przed przeniesieniem: 1 próba, 15 odpowiedzi');
 
   // przeniesienie do pustego testu w bazie
-  execSync('psql -h /tmp -p 54329 -U postgres -d quoz_test -q -c "delete from qtest.testy where skrot = \'test\'"');
+  execSync('psql -h /tmp -p 54329 -U postgres -d ' + (process.env.QUOZ_DB || 'quoz_test') + ' -q -c "delete from qtest.testy where skrot = \'test\'"');
   vm.runInContext(`props_().setProperty('QUOZ_URL', '${BASE}/exec'); props_().setProperty('QTEST_TOKEN', 'zly-token-0123456789abcdef0123456789')`, env);
   env.quozImport();
   ok(/nie przyjął tokenu/.test(alerts.pop()), 'przeniesienie ze złym tokenem odrzucone');
@@ -48,7 +48,7 @@ const cfg = async () => (await fetch(BASE + '/exec?action=config')).json();
   ok(rows('Próby').length === 2 && rows('Próby')[1][3] === 'Stara Próba' && rows('Odpowiedzi').length === 16, 'raport zachowuje próby sprzed przeniesienia');
   ok(String(ster('Sesja (nadaje panel prowadzącego)')).startsWith('s20'), 'nowy termin po przeniesieniu wpisany do Sterowania');
   ok((await post({ type: 'host', pin: PIN, cmd: 'state' })).ok === 1, 'PIN prowadzącego działa w bazie');
-  ok(!execSync('psql -h /tmp -p 54329 -U postgres -d quoz_test -At -c "select pin_hash from qtest.testy where skrot = \'test\'"').toString().includes(PIN), 'PIN w bazie tylko jako skrót');
+  ok(!execSync('psql -h /tmp -p 54329 -U postgres -d ' + (process.env.QUOZ_DB || 'quoz_test') + ' -At -c "select pin_hash from qtest.testy where skrot = \'test\'"').toString().includes(PIN), 'PIN w bazie tylko jako skrót');
 
   // zmiany w arkuszu publikują się same (quozTick)
   setSter('Nazwa testu', 'Kolokwium poprawkowe');

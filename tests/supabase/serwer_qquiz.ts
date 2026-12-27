@@ -61,7 +61,7 @@ Deno.serve({ port: PORT, onListen: () => console.log(`Q Quiz na Postgresie: http
       stats.answerPosts++;
       if (stats.failNext > 0) { stats.failNext--; return new Response('symulowana awaria', { status: 500 }); }
     }
-    const r = new Request(req.url, { method: req.method, headers: { 'x-forwarded-for': '127.0.0.1' }, body });
+    const r = new Request(req.url, { method: req.method, headers: { 'x-forwarded-for': req.headers.get('x-test-ip') || '127.0.0.1' }, body });
     return await handle(r, sql, (k) => env[k]);
   }
   if (u.pathname === '/__reset') return Response.json(await reset());

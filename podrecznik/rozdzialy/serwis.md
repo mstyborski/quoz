@@ -24,7 +24,7 @@ Przed każdym wdrożeniem uruchamia się testy modułu: serwery Supabase na loka
 
 **„Brak połączenia z serwerem”.** Najpierw odświeżyć stronę. Jeśli trwa dłużej, sprawdzić, czy ostatnie wdrożenie w zakładce Actions zakończyło się powodzeniem.
 
-**„Zbyt wiele błędnych PIN-ów”.** Odczekać 10 minut. Blokada dotyczy jednego modułu.
+**„Zbyt wiele błędnych PIN-ów”.** Odczekać 10 minut albo użyć urządzenia, na którym panel był już otwierany, lub innej sieci (np. danych komórkowych). Blokada dotyczy jednego modułu, a w Quizie i Q Teście jednego quizu lub testu.
 
 **Uczestnik nie może wejść do testu drugi raz.** To zasada jednej próby. W panelu: „Zezwól na ponowny start”.
 

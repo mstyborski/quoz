@@ -2,7 +2,7 @@
 // GET ?action=… (tablica, obraz slajdu), POST z JSON jako text/plain, odpowiedź { ok: 1, … } albo { ok: 0, error }.
 // Uczeń loguje się kodem i widzi tylko siebie. Tablica dostaje wyłącznie liczby, bez imion. Panel tylko dla właściciela
 // (PIN z wspolne.prowadzacy). Klucz odpowiedzi nigdy nie wychodzi poza panel, rozwiązanie dopiero po odsłonięciu.
-import { bump, checkPin, clean, gate, hashPin, json, log, peek, safeEq, type Sql, stamp, today } from '../_shared/wspolne.ts';
+import { bump, clean, gate, hashPin, ipOf, json, kodLimit, kodZly, log, probaPin, safeEq, type Sql, stamp, today, ZA_DUZO } from '../_shared/wspolne.ts';
 
 const M = 'qkolo';
 // deno-lint-ignore no-explicit-any
@@ -176,9 +176,9 @@ const UCOLS = `u.kod, u.imie, u.grupa, u.aktywny, u.pin_od, u.wygasa::text as wy
 async function auth(sql: Sql, d: O): Promise<O> {
   const key = ckey(d.code);
   if (key.length < 6) return { error: 'Wpisz swój kod (6 znaków, np. ABC-123).' };
-  if (await peek(sql, 'qk_kod_blad') >= 30) return { error: 'Zbyt wiele błędnych kodów. Spróbuj ponownie za 10 minut.' };
+  if (await kodLimit(sql, 'qk_kod', String(d._ip))) return { error: 'Zbyt wiele błędnych kodów. Spróbuj ponownie za 10 minut.' };
   const [u] = await sql.unsafe(`select ${UCOLS} from qkolo.uczniowie u join qkolo.grupy g on g.id = u.grupa where u.klucz = $1`, [key]);
-  if (!u) { await bump(sql, 'qk_kod_blad', 600); return { error: 'Nie znam tego kodu. Sprawdź go albo zapytaj prowadzącego.' }; }
+  if (!u) { await kodZly(sql, 'qk_kod', String(d._ip)); return { error: 'Nie znam tego kodu. Sprawdź go albo zapytaj prowadzącego.' }; }
   if (!u.aktywny) return { error: 'Twój dostęp jest wyłączony. Porozmawiaj z prowadzącym.' };
   if (u.koniec && u.koniec < today()) return { error: 'Program kółka się zakończył i konto wygasło. Dziękujemy za udział!' };
   return u;
@@ -199,10 +199,10 @@ export function labels(names: string[]): string[] {
   return out;
 }
 async function entryGroup(sql: Sql, d: O): Promise<O> {
-  if (await peek(sql, 'qk_wej_blad') >= 30) return { error: 'Zbyt wiele prób. Spróbuj ponownie za 10 minut.' };
+  if (await kodLimit(sql, 'qk_wej', String(d._ip))) return { error: 'Zbyt wiele prób. Spróbuj ponownie za 10 minut.' };
   const [g] = await sql`select id, wejscie, wygasa::text as wygasa from qkolo.grupy where id = ${ckey(d.grupa).slice(0, 8)}`;
   const w = ckey(d.wejscie);
-  if (!g || !g.wejscie || !w || !safeEq(w, g.wejscie)) { await bump(sql, 'qk_wej_blad', 600); return { error: 'Nie znam tego kodu grupy. Sprawdź go albo zapytaj prowadzącego.' }; }
+  if (!g || !g.wejscie || !w || !safeEq(w, g.wejscie)) { await kodZly(sql, 'qk_wej', String(d._ip)); return { error: 'Nie znam tego kodu grupy. Sprawdź go albo zapytaj prowadzącego.' }; }
   if (g.wygasa && g.wygasa < today()) return { error: 'Program kółka się zakończył. Dziękujemy za udział!' };
   return g;
 }
@@ -226,9 +226,9 @@ async function entry(sql: Sql, d: O): Promise<O> {
     await log(sql, M, '', 'ustawienie PIN-u ucznia', u.kod);
     return { ok: 1, code: u.kod, nowy: 1 };
   }
-  const lk = 'qk_upin_' + u.nr;
-  if (await peek(sql, lk) >= 5) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj za 10 minut albo poproś prowadzącego o nowy PIN.' };
-  if (!(await checkPin(pin, u.pin_hash))) { await bump(sql, lk, 600); return { ok: 0, error: 'Błędny PIN.' }; }
+  const pr = await probaPin(sql, { mod: 'qk_upin|' + u.nr, ip: String(d._ip), pin, na: 5, lacz: 10, konta: [{ konto: '', h: u.pin_hash }] });
+  if (pr === 'limit') return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj za 10 minut albo poproś prowadzącego o nowy PIN.' };
+  if (!pr) return { ok: 0, error: 'Błędny PIN.' };
   return { ok: 1, code: u.kod };
 }
 
@@ -447,11 +447,10 @@ async function board(sql: Sql, g: string): Promise<O> {
 
 // ---------- panel (właściciel) ----------
 async function owner(sql: Sql, d: O): Promise<string | null> {
-  if (await peek(sql, 'qk_pin_blad') >= 10) return 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.';
   const [t] = await sql`select pin_hash from wspolne.prowadzacy where login = '' and rola = 'owner'`;
   if (!t || !t.pin_hash) return 'Nie ustawiono PIN-u właściciela (panel Q Matury).';
-  if (await checkPin(String(d.pin ?? '').trim(), t.pin_hash)) return null;
-  await bump(sql, 'qk_pin_blad', 600); return 'pin';
+  const r = await probaPin(sql, { mod: 'qk_pin', ip: String(d._ip), dev: d.dev, pin: String(d.pin ?? '').trim(), konta: [{ konto: '', h: t.pin_hash }] });
+  return r === 'limit' ? ZA_DUZO : r ? null : 'pin';
 }
 
 async function adminLoad(sql: Sql): Promise<O> {
@@ -936,6 +935,7 @@ export async function handle(req: Request, sql: Sql, _env: Env): Promise<Respons
     if (body.length > 25e6) return json({ ok: 0, error: 'Żądanie jest zbyt duże.' });
     let d: O; try { d = JSON.parse(body); } catch { return json({ ok: 0, error: 'json' }); }
     if (!d || typeof d !== 'object') return json({ ok: 0, error: 'json' });
+    d._ip = ipOf(req);   // adres do limitów prób
     const big = d.type === 'admin' && (d.op === 'slajd' || d.op === 'wyklad');   // obraz slajdu i wykład z rysunkami mogą być większe niż zwykłe żądanie
     const g = await gate(sql, req, big ? '' : body, M); if (g) return json(g);
     if (d.type === 'admin') return json(await admin(sql, d));

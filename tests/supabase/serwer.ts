@@ -86,7 +86,7 @@ Deno.serve({ port: PORT, onListen: () => console.log(`Q Matura na Postgresie: ht
   const u = new URL(req.url);
   if (u.pathname === '/exec') {
     // jak Apps Script: ten sam adres dla GET i POST; nagłówek x-forwarded-for z lokalnego adresu
-    const r = new Request(req.url, { method: req.method, headers: { 'x-forwarded-for': '127.0.0.1' }, body: req.method === 'POST' ? await req.text() : undefined });
+    const r = new Request(req.url, { method: req.method, headers: { 'x-forwarded-for': req.headers.get('x-test-ip') || '127.0.0.1' }, body: req.method === 'POST' ? await req.text() : undefined });
     return await handle(r, sql, (k) => env[k]);
   }
   if (u.pathname.startsWith('/auth/v1/')) return await authMock(req, u);

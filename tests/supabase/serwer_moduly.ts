@@ -52,7 +52,7 @@ Deno.serve({ port: PORT, onListen: () => console.log(`Q ${MOD} na Postgresie: ht
   const u = new URL(req.url);
   if (u.pathname === '/exec') {
     const body = req.method === 'POST' ? await req.text() : undefined;
-    const r = new Request(req.url, { method: req.method, headers: { 'x-forwarded-for': '127.0.0.1' }, body });
+    const r = new Request(req.url, { method: req.method, headers: { 'x-forwarded-for': req.headers.get('x-test-ip') || '127.0.0.1' }, body });
     return await APP.handle(r, sql, (k) => TOKENS[k]);
   }
   if (u.pathname === '/__reset') return Response.json(await reset());

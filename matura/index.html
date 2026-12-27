@@ -536,7 +536,7 @@ function flush(){if(flushing||!SCRIPT_URL||!CODE)return;const q=queue();if(!q.le
  .catch(()=>sync(false)).then(()=>{flushing=false;if(queue().length&&navigator.onLine!==false)setTimeout(flush,4000)})}
 function sync(ok){const el=document.getElementById('sync');if(el)el.textContent=queue().length?'⟳ '+queue().length+' do wysłania':(ok?'✓ zapisane':'')}
 function syncSettings(){save();push({k:'settings',v:S.settings})}
-function postJ(o){if(SERWIS)return Promise.reject(new Error('serwis'));return fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+function postJ(o){if(SERWIS)return Promise.reject(new Error('serwis'));return fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(window.QUOZ_URZ?QUOZ_URZ(o):o)}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
 const dni=n=>n===1?'1 dzień':n+' dni';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
