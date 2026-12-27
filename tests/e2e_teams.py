@@ -52,15 +52,20 @@ with sync_playwright() as p:
     check("ranking drużyn: średnia Czerwonych", tr["Czerwoni"]["pts"] == round((rk["Ala"]["pts"] + rk["Bartek"]["pts"]) / 2) and tr["Czerwoni"]["n"] == 2)
     body = ala.inner_text("body")
     check("telefon: bonus i seria po odsłonięciu", "bonus za serię +200" in body and "Seria poprawnych odpowiedzi: 3" in body)
-    check("telefon: miejsce drużyny", "Drużyna Czerwoni: miejsce" in body)
-    host("ranking"); time.sleep(2.5)
+    # w trakcie gry telefon nie zdradza sumy punktów ani miejsca (gracza i drużyny), dopiero po jej zakończeniu
+    quiet = lambda t: not any(x in t for x in ("Razem", "iejsce", "Masz"))
+    check("telefon po odsłonięciu: bez sumy i miejsca", quiet(body) and "Za to pytanie: +" in body)
+    host("ranking"); time.sleep(2.5); body = ala.inner_text("body"); check("telefon przy rankingu: bez sumy i miejsca", quiet(body) and "Spójrz na ekran główny" in body)
     check("TV: drużyny także w domyślnym widoku", "Drużyny" in tv.inner_text("body") and "Czerwoni" in tv.inner_text("body"))
     post({"type": "admin", "op": "set", "pin": "1213", "changes": [{"label": "Ranking w trakcie gry", "value": "Lista"}]}); time.sleep(2.5)   # seria przy graczu jest na liście
     check("TV: ranking drużyn i seria 🔥 przy graczu", "Drużyny" in tv.inner_text("body") and "🔥 3" in tv.inner_text("body"))
     tv.screenshot(path="/tmp/teams_tv.png")
+    host("break"); time.sleep(2.5); body = ala.inner_text("body"); check("telefon w przerwie: bez sumy i miejsca", quiet(body) and "Nie zamykaj tej strony" in body)
     setv("Wynik drużyny", "Suma"); time.sleep(2.5)
     tr2 = {t["team"]: t for t in st()["trank"]}
     check("wynik drużyny jako suma", tr2["Czerwoni"]["pts"] == rk["Ala"]["pts"] + rk["Bartek"]["pts"])
+    post({"type": "admin", "op": "set", "pin": "1213", "changes": [{"label": "Wynik końcowy", "value": "Lista"}]}); host("final"); time.sleep(2.5); body = ala.inner_text("body")
+    check("telefon po grze: wynik, miejsce gracza i drużyny", "Twój wynik: " in body and "Miejsce " in body and "Drużyna Czerwoni: miejsce" in body)
     # tryb dowolny: bonus po stronie telefonu
     setv("Tryb gry", "Wyzwanie"); setv("Tryb dowolny: otwarty od", ""); setv("Tryb dowolny: otwarty do", ""); setv("Zmiana odpowiedzi w czasie pytania", "Nie")
     f = page(390, 800); f.goto(B + "/v2/"); f.fill("#nm", "Zuzia"); f.click("#go")
