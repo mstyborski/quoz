@@ -135,3 +135,31 @@ html[data-sk=hygge] .bar a.on{color:var(--ac);background:color-mix(in srgb,var(-
 @media(min-width:660px){.foto::before{inset:0 0 0 auto;width:640px;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}}
 @media(min-width:900px){html[data-sk=hygge] .gl{min-height:300px}.foto::before{width:760px}}
 @media(max-width:359px){.foto::before{background-position:right -38px bottom}}
+
+/* Plaża (wybór właściciela po pięciu makietach, 2026-12-27): późne popołudnie, gładkie morze i brzeg, który rozsypuje się w ozdobne kafelki (foto/plaza*.webp, narzedzia/plaza.py);
+   moduły bez ramek, na barwie piasku, rysunki ołówkiem (rys/). Na Starcie opisy modułów czyta tylko czytnik ekranu. */
+html[data-sk=plaza]{--bg:#fbf3e3;--card:#fffaf0;--tx:#23323a;--mu:#56646a;--ac:#1f6670;--bt:#f0903c;--btx:#2b1a0a;--bd:#e6d9c0;--ok:#1f7352;--er:#a8321f;--hero:#a9c8d3;--htx:#23323a;--hmu:#33464f;--bar:#fbf3e3;--s1:#2458a8;--s2:#e8702a;--s3:#1f8f86;--sw:#fffaf0;--sp:#23323a}
+html[data-sk=plaza] :is(h1,h2,h3,.wm,.live b){font-family:"Old Standard TT",Georgia,serif;font-weight:400;letter-spacing:0}
+html[data-sk=plaza] .hero{background:linear-gradient(#a9c8d3,#dfe3d3 55%,#fbe6bd 82%,var(--bg))}
+html[data-sk=plaza] .hero.gl{min-height:346px;background:none}
+html[data-sk=plaza] .av{background:none;border-color:transparent}
+html[data-sk=plaza] .wm{font-size:24px;letter-spacing:.05em}
+html[data-sk=plaza] .nx{align-items:flex-start}
+html[data-sk=plaza] .hero.uc p{max-width:420px;margin-top:8px}
+html[data-sk=plaza] .nx h3{font-size:29px}
+html[data-sk=plaza] :is(.go,.chips button,.lk a,.sf){border-radius:14px 17px 13px 18px}
+.plaza::before{content:"";position:absolute;inset:0;background:url(foto/plaza.webp?v=1) right top/auto 350px no-repeat}
+.plaza b{position:absolute;right:74px;top:87px;width:42px;height:42px;display:grid;place-items:center;font:800 18px "Red Hat Display",Arial,sans-serif;color:#23323a}
+html[data-sk=plaza] [data-w=start] :is(.live,.sec+.sec>.rows){display:grid;grid-template-columns:repeat(3,1fr);gap:8px 4px}
+html[data-sk=plaza] [data-w=start] :is(.live>*,.sec+.sec>.rows>a){background:none;border:0;min-height:106px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;text-align:center}
+html[data-sk=plaza] [data-w=start] :is(.live,.sec+.sec>.rows>a) .sy{width:80px;height:80px;margin:0}
+html[data-sk=plaza] [data-w=start] .sec+.sec>.rows>a .g{flex:none;width:100%}
+html[data-sk=plaza] [data-w=start] :is(.live,.sec+.sec>.rows>a) b{font:400 18px/1.15 "Old Standard TT",Georgia,serif;overflow-wrap:normal}
+html[data-sk=plaza] [data-w=start] .sec+.sec>.rows>a .chev{display:none}
+html[data-sk=plaza] [data-w=start] :is(.live>* span:not(.trwa),.sec+.sec>.rows>a) small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html[data-sk=plaza] [data-w=start] .sec>h3{font:400 15px/1.3 "Red Hat Text",Arial,sans-serif;color:var(--mu);margin-bottom:4px}
+html[data-sk=plaza] [data-w=start] .sec+.sec>.rows>button{grid-column:1/-1}
+html[data-sk=plaza] .bar a.on{box-shadow:inset 0 -3px 0 var(--bt);border-radius:0}
+@media(min-width:500px){.plaza::before{background-image:url(foto/plaza-szeroka.webp?v=1)}}
+@media(min-width:900px){html[data-sk=plaza] [data-w=start] :is(.live,.sec+.sec>.rows>a) .sy{width:104px;height:104px}html[data-sk=plaza] .bar a.on{box-shadow:inset 3px 0 0 var(--bt)}html[data-sk=plaza] .nx h3{font-size:36px}}
+@media(min-width:1700px){html[data-sk=plaza] .hero.gl{min-height:calc((100vw - 108px)*.2175)}.plaza::before{background-size:100% auto}.plaza b{right:calc((100vw - 108px)*.059375 - 21px);top:calc((100vw - 108px)*.0672 - 21px)}}

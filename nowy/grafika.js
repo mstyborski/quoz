@@ -30,7 +30,8 @@
       '<feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -6 4.9" result="z"/><feComposite in="d" in2="z" operator="in"/></filter></defs></svg>';
     document.body.appendChild(d);
   }
-  const sym = (id, c) => { defs(); return `<svg class="sy ${c || ''}" viewBox="0 0 64 64" aria-hidden="true">${SYM[id] || ''}</svg>`; };
+  const RYS = ['quiz', 'glos', 'pyt', 'test', 'impo', 'impr', 'mat', 'fisz', 'kolo'];   // skórka „Plaża”: rysunki ołówkiem (rys/, narzedzia/rysunki.py)
+  const sym = (id, c) => { if (document.documentElement.dataset.sk === 'plaza' && RYS.includes(id)) return `<img class="sy ${c || ''}" src="rys/${id}.webp?v=1" alt="" width="64" height="64">`; defs(); return `<svg class="sy ${c || ''}" viewBox="0 0 64 64" aria-hidden="true">${SYM[id] || ''}</svg>`; };
 
   // ---------- sceny ----------
   const licz = (x, y, t, c, s) => t ? `<text x="${x}" y="${y + (s || 26) * .35}" text-anchor="middle" fill="${c}" font-size="${s || 26}">${t}</text>` : '';
@@ -92,7 +93,7 @@
     return `<svg class="flagi" viewBox="0 0 300 42" aria-hidden="true">${s}</svg>`;
   })();
   // scena nagłówka i ozdoba pod nim; n – liczba osób albo pusty napis
-  const scena = (sk, n) => sk === 'hygge' ? `<div class="scena foto" aria-hidden="true">${n ? `<b>${n}</b>` : ''}</div>` : SC[sk] ? `<div class="scena" aria-hidden="true"><svg viewBox="0 0 420 210" preserveAspectRatio="xMaxYMax meet">${SC[sk](n || '')}</svg></div>${sk === 'misa' ? FLAGI : ''}` : '';
+  const scena = (sk, n) => sk === 'hygge' || sk === 'plaza' ? `<div class="scena ${sk === 'plaza' ? 'plaza' : 'foto'}" aria-hidden="true">${n ? `<b>${n}</b>` : ''}</div>` : SC[sk] ? `<div class="scena" aria-hidden="true"><svg viewBox="0 0 420 210" preserveAspectRatio="xMaxYMax meet">${SC[sk](n || '')}</svg></div>${sk === 'misa' ? FLAGI : ''}` : '';
   const JP = { quiz: 'クイズ', glos: '投票', pyt: '質問', test: '試験', impo: '偽者', impr: '宴', mat: '数学', fisz: '単語カード', kolo: '数学部' };
-  window.QGraf = { sym, scena, JP, ma: (sk) => sk === 'hygge' || !!SC[sk] };
+  window.QGraf = { sym, scena, JP, ma: (sk) => sk === 'hygge' || sk === 'plaza' || !!SC[sk] };
 })();
