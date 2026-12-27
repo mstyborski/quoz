@@ -169,6 +169,7 @@ html[data-sk=galeria-jasna]{--bg:#fff;--card:#eceef1;--tx:#101312;--mu:#4d5452;-
 html[data-sk^=galeria] body{--pas:92px;padding-left:0}html[data-sk^=galeria] body.ucz{--pas:0px}
 html[data-sk^=galeria] .sw:not(:checked){background:#7b8086}html[data-sk=galeria] .sw:checked{background:#1f8a43}
 html[data-sk^=galeria] .ilu{object-fit:cover;background:var(--card);display:block}
+html[data-sk^=galeria] picture{display:contents}html[data-sk^=galeria] source{display:none}
 html[data-sk^=galeria] .qi path{stroke:#ff6a4d}
 html[data-sk^=galeria] .av{background:var(--card);border-color:var(--tor)}
 html[data-sk^=galeria] .wm{font-size:29px;letter-spacing:-.01em}html[data-sk^=galeria] .top h2{font-size:29px}

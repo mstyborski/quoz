@@ -1,4 +1,4 @@
-// Ilustracje modułów (skórka „Galeria”), rysowane w SVG bez wzorów z zewnątrz. Użycie: node nowy/narzedzia/ilustracje.js -> nowy/ilu/<id>.webp (800 x 900)
+// Ilustracje modułów (skórka „Galeria”), rysowane w SVG bez wzorów z zewnątrz. Użycie: node nowy/narzedzia/ilustracje.js [początek nazwy] -> nowy/ilu/<id>.webp (800 x 900)
 const fs=require('fs'),{chromium}=require('playwright');
 let seed=7;const R=(a=1,b)=>{seed=(seed*16807)%2147483647;const u=seed/2147483647;return b===undefined?u*a:a+u*(b-a)};
 const P=a=>a[Math.floor(R(a.length))],n=v=>(+v).toFixed(1);
@@ -122,7 +122,15 @@ I.fiszki=()=>{let s=`<defs>${lin('f1','#ff9ac9','#ff5f8f')}${lin('f2','#1b2a8f',
 
 // Kółko: parkietaż {6,4} płaszczyzny hiperbolicznej w modelu Poincarégo. Kafelki przechodzą na siebie przez półobroty wokół środków boków,
 // a każdy bok jest krzywą symetryczną względem swojego środka, więc wszystkie kafelki są przystające i szczelnie do siebie pasują.
-I.kolo=()=>{const X=200,Y=250,S=168,p6=6,q4=4,PI=Math.PI;
+// Koło przechodzi na cały kafelek o zaokrąglonych rogach odwzorowaniem konforemnym (zachowuje kąty): f(z) = z·exp(Σ c_k z^k),
+// a współczynniki daje iteracja Theodorsena dla brzegu R(θ) zaokrąglonego prostokąta.
+const naKafelek=(W,H,ro)=>{const a=W/2,b=H/2,NN=1024,K=360,PI=Math.PI;
+ const R=th=>{const x=Math.abs(Math.cos(th)),y=Math.abs(Math.sin(th)),cx=a-ro,cy=b-ro;let q=Math.min(x>1e-9?a/x:1e9,y>1e-9?b/y:1e9);if(q*x>cx&&q*y>cy){const d=x*cx+y*cy;q=d+Math.sqrt(d*d-(cx*cx+cy*cy-ro*ro))}return q};
+ const cs=[...Array(NN).keys()].map(j=>Math.cos(2*PI*j/NN)),sn=[...Array(NN).keys()].map(j=>Math.sin(2*PI*j/NN));let th=cs.map((_,j)=>2*PI*j/NN),A=[],B=[];
+ for(let it=0;it<80;it++){const u=th.map(x=>Math.log(R(x)));A=[];B=[];for(let k=0;k<=K;k+=2){let p=0,q=0;for(let j=0;j<NN;j++){const i=j*k%NN;p+=u[j]*cs[i];q+=u[j]*sn[i]}A[k]=p*(k?2:1)/NN;B[k]=q*2/NN}
+  th=th.map((o,j)=>{let v=0;for(let k=2;k<=K;k+=2){const i=j*k%NN;v+=A[k]*sn[i]-B[k]*cs[i]}return o*.5+.5*(2*PI*j/NN+v)})}
+ return z=>{const z2=[z[0]*z[0]-z[1]*z[1],2*z[0]*z[1]];let x=0,y=0;for(let k=K;k>=0;k-=2){const nx=x*z2[0]-y*z2[1]+A[k],ny=x*z2[1]+y*z2[0]-(k?B[k]:0);x=nx;y=ny}const e=Math.exp(x),c0=e*Math.cos(y),s0=e*Math.sin(y);return[z[0]*c0-z[1]*s0,z[0]*s0+z[1]*c0]}};
+const kolo=(W,H,ro)=>{const X=W/2,Y=H/2,fk=naKafelek(W,H,ro),p6=6,q4=4,PI=Math.PI;
  const m=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],ad=(a,b)=>[a[0]+b[0],a[1]+b[1]],cj=a=>[a[0],-a[1]],dz=(a,b)=>{const d=b[0]**2+b[1]**2;return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},e=t=>[Math.cos(t),Math.sin(t)],sk=(a,k)=>[a[0]*k,a[1]*k];
  // izometria z -> (az+b)/(b*z+a*)
  const T=(M,z)=>dz(ad(m(M[0],z),M[1]),ad(m(cj(M[1]),z),cj(M[0]))),Z=(M,N)=>[ad(m(M[0],N[0]),m(M[1],cj(N[1]))),ad(m(M[0],N[1]),m(M[1],cj(N[0])))];
@@ -135,21 +143,23 @@ I.kolo=()=>{const X=200,Y=250,S=168,p6=6,q4=4,PI=Math.PI;
  const pl=(a,b)=>[...Array(p6).keys()].map(k=>[...pro(k,a),...bok(k,b),...pro((k+1)%p6,a).reverse()]),plat=pl(10,14),gladki=pl(40,70);
  const HUE=[['#ff5a36','#ffb199'],['#ffd23f','#fff0a8'],['#17c3b2','#a5efe6'],['#3d6bff','#b3c6ff'],['#ff5fa2','#ffc4dd'],['#8a4bff','#d5bfff'],['#ff9124','#ffd3a1'],['#6fce3c','#cdf2b2']];
  let kol=[{M:[[1,0],[0,0]],c:[0,0],w:0}],wsz=[...kol];const zn=z=>wsz.find(t=>Math.hypot(t.c[0]-z[0],t.c[1]-z[1])<.0025*(1-z[0]**2-z[1]**2)+1e-6);
- while(kol.length){const nx=[];for(const t of kol)for(let k=0;k<p6;k++){const M=Z(t.M,N(k)),n=1/Math.sqrt(M[0][0]**2+M[0][1]**2-M[1][0]**2-M[1][1]**2);M[0]=sk(M[0],n);M[1]=sk(M[1],n);const z=T(M,[0,0]);if(Math.hypot(...z)>.991||zn(z))continue;const o={M,c:z,w:t.w+1};wsz.push(o);nx.push(o)}kol=nx}
+ while(kol.length){const nx=[];for(const t of kol)for(let k=0;k<p6;k++){const M=Z(t.M,N(k)),n=1/Math.sqrt(M[0][0]**2+M[0][1]**2-M[1][0]**2-M[1][1]**2);M[0]=sk(M[0],n);M[1]=sk(M[1],n);const z=T(M,[0,0]);if(Math.hypot(...z)>.9935||zn(z))continue;const o={M,c:z,w:t.w+1};wsz.push(o);nx.push(o)}kol=nx}
  // barwy: inna niż u wszystkich kafelków ze wspólnym bokiem albo wierzchołkiem
  const hd=(a,b)=>{const u=prz(sk(a,-1),b);return Math.hypot(...u)};
  const prog=hd(T(wsz[0].M,[0,0]),T(Z(N(0),N(1)),[0,0]))*1.0001,li0=[0,0,0,0,0,0,0,0];
  for(const t of wsz){const z=wsz.filter(o=>o!==t&&o.b!==undefined&&hd(o.c,t.c)<Math.max(prog,.86)).map(o=>o.b),w=[...Array(8).keys()].filter(b=>!z.includes(b)).sort((x,y)=>li0[x]-li0[y]);t.b=w.length?w[0]:0;li0[t.b]++}
- const pk=z=>n(X+S*z[0])+' '+n(Y+S*z[1]);
- let s=`<defs>${lin('k1','#0fa36b','#06403c')}</defs>`+r(0,0,400,450,0,'url(#k1)')+c(X,Y,S+9,'#fff')+c(X,Y,S,'#101436');
- for(const t of wsz){const g0=S*(1-t.c[0]**2-t.c[1]**2);(g0>14?gladki:plat).forEach((q,k)=>{s+=p('M'+q.map(z=>pk(T(t.M,z))).join('L')+'Z',HUE[t.b][k%2],g0>14?`stroke="#101436" stroke-width="${n(Math.min(3,g0*.02))}" stroke-linejoin="round"`:'');
-   if(g0>26){const o=T(t.M,m(sk(e(F0+2*PI*(k+.5)/p6),.33),e(.42))),q=S*(1-o[0]**2-o[1]**2)*.027;s+=c(X+S*o[0],Y+S*o[1],q*1.5,'#fff')+c(X+S*o[0],Y+S*o[1],q*.8,'#101436')}})}
- return s+c(X,Y,S+4,'none','stroke="#fff" stroke-width="9"')+txt(200,59,29,'#fff','α + β + γ &lt; π','style="font-family:CMU Serif,serif;font-weight:700"')};
+ const na=z=>{const w=fk(z);return[X+w[0],Y+w[1]]},pk=z=>{const w=na(z);return n(w[0])+' '+n(w[1])},sc=z=>{const u=fk(z),v=fk([z[0]+1e-4,z[1]]);return Math.hypot(v[0]-u[0],v[1]-u[1])*1e4};
+ let s=r(0,0,W,H,0,'#101436');
+ for(const t of wsz){const g0=sc(t.c)*(1-t.c[0]**2-t.c[1]**2);(g0>14?gladki:plat).forEach((q,k)=>{s+=p('M'+q.map(z=>pk(T(t.M,z))).join('L')+'Z',HUE[t.b][k%2],g0>14?`stroke="#101436" stroke-width="${n(Math.min(3,g0*.02))}" stroke-linejoin="round"`:'');
+   if(g0>26){const o=T(t.M,m(sk(e(F0+2*PI*(k+.5)/p6),.33),e(.42))),q=sc(o)*(1-o[0]**2-o[1]**2)*.027,w=na(o);s+=c(w[0],w[1],q*1.5,'#fff')+c(w[0],w[1],q*.8,'#101436')}})}
+ return s};
+// dwa kształty: niemal kwadratowy na telefon i listy, wyższy na komputer
+I.kolo=()=>kolo(400,392,66);I['kolo-wys']=()=>kolo(400,450,62);
 
 (async()=>{const b=await chromium.launch(),pg=await b.newPage({viewport:{width:400,height:450},deviceScaleFactor:2});
- const f=x=>fs.readFileSync(x).toString('base64'),v=__dirname+'/../../vendor/fonts/quoz/',NAZ={quiz:'quiz',glosowanie:'glos',pytania:'pyt',test:'test',impostor:'impo',impreza:'impr',matura:'mat',fiszki:'fisz',kolo:'kolo'};
- for(const[id,fn]of Object.entries(I)){
-  await pg.setContent(`<style>@font-face{font-family:RH;src:url(data:font/woff2;base64,${f(v+'red-hat-display.woff2')});font-weight:300 900}body{margin:0}svg{display:block;position:absolute}</style><svg viewBox="0 0 400 450" width="400" height="450">${fn()}</svg><svg width="400" height="450" style="mix-blend-mode:soft-light;opacity:.38"><filter id="z"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="400" height="450" filter="url(#z)"/></svg>`);
+ const f=x=>fs.readFileSync(x).toString('base64'),v=__dirname+'/../../vendor/fonts/quoz/',NAZ={quiz:'quiz',glosowanie:'glos',pytania:'pyt',test:'test',impostor:'impo',impreza:'impr',matura:'mat',fiszki:'fisz',kolo:'kolo','kolo-wys':'kolo-wys'};
+ for(const[id,fn]of Object.entries(I)){if(process.argv[2]&&!id.startsWith(process.argv[2]))continue;const H=id==='kolo'?392:450;await pg.setViewportSize({width:400,height:H});
+  await pg.setContent(`<style>@font-face{font-family:RH;src:url(data:font/woff2;base64,${f(v+'red-hat-display.woff2')});font-weight:300 900}body{margin:0}svg{display:block;position:absolute}</style><svg viewBox="0 0 400 ${H}" width="400" height="${H}">${fn()}</svg><svg width="400" height="450" style="mix-blend-mode:soft-light;opacity:.38"><filter id="z"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="400" height="450" filter="url(#z)"/></svg>`);
   await pg.evaluate(()=>document.fonts.ready);
   const png=(await pg.screenshot()).toString('base64');
   const w=await pg.evaluate(async(b)=>{const i=new Image();i.src='data:image/png;base64,'+b;await i.decode();const k=document.createElement('canvas');k.width=i.width;k.height=i.height;k.getContext('2d').drawImage(i,0,0);return k.toDataURL('image/webp',.86)},png);
