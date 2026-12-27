@@ -24,7 +24,7 @@ Pod adresem `nowy/` powstaje nowa strona główna. Działa obok obecnej, na tych
 
 Dotknięcie modułu otwiera okno z ustawieniami z ostatniego razu. Sesję pytań, grę Impostor i start sprawdzianu uruchamia się od razu z tego okna, Quiz i Głosowanie otwierają na razie dotychczasowy panel. Zielona kropka oznacza moduł, który trwa: gra rozpoczęta w ostatnich 6 godzinach, otwarta sesja pytań z ostatniej doby, otwarty start sprawdzianu. Stan odświeża się co minutę i po powrocie na stronę. Sesje pytań widać po zalogowaniu do ich panelu, a grę Impostor na urządzeniu, na którym powstała.
 
-Uczestnik ma przycisk **Mam kod**: wpisuje kod z ekranu sali, a QUOZ otwiera właściwy moduł. Skórki nowej strony (także nowe: Dzienna, Notatki, Tablica) nie zmieniają jeszcze wyglądu modułów. Większość skórek ma w nagłówku Startu własny obraz, na przykład górę Fudżi z gałęzią wiśni albo misę na tle Himalajów; gdy coś trwa, liczba na obrazie to liczba osób, przy Pytaniach z sali liczba pytań, a przy Głosowaniu numer tematu.
+Uczestnik ma przycisk **Mam kod**: wpisuje kod z ekranu sali, a QUOZ otwiera właściwy moduł. Skórki nowej strony (także nowe: Dzienna, Hygge, Notatki, Tablica) nie zmieniają jeszcze wyglądu modułów. Większość skórek ma w nagłówku Startu własny obraz, na przykład górę Fudżi z gałęzią wiśni albo misę na tle Himalajów; gdy coś trwa, liczba na obrazie to liczba osób, przy Pytaniach z sali liczba pytań, a przy Głosowaniu numer tematu.
 
 ## Mój wygląd
 

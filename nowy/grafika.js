@@ -92,7 +92,7 @@
     return `<svg class="flagi" viewBox="0 0 300 42" aria-hidden="true">${s}</svg>`;
   })();
   // scena nagłówka i ozdoba pod nim; n – liczba osób albo pusty napis
-  const scena = (sk, n) => SC[sk] ? `<div class="scena" aria-hidden="true"><svg viewBox="0 0 420 210" preserveAspectRatio="xMaxYMax meet">${SC[sk](n || '')}</svg></div>${sk === 'misa' ? FLAGI : ''}` : '';
+  const scena = (sk, n) => sk === 'hygge' ? `<div class="scena foto" aria-hidden="true">${n ? `<b>${n}</b>` : ''}</div>` : SC[sk] ? `<div class="scena" aria-hidden="true"><svg viewBox="0 0 420 210" preserveAspectRatio="xMaxYMax meet">${SC[sk](n || '')}</svg></div>${sk === 'misa' ? FLAGI : ''}` : '';
   const JP = { quiz: 'クイズ', glos: '投票', pyt: '質問', test: '試験', impo: '偽者', impr: '宴', mat: '数学', fisz: '単語カード', kolo: '数学部' };
-  window.QGraf = { sym, scena, JP, ma: (sk) => !!SC[sk] };
+  window.QGraf = { sym, scena, JP, ma: (sk) => sk === 'hygge' || !!SC[sk] };
 })();
