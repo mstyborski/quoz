@@ -99,16 +99,28 @@ with sync_playwright() as p:
     tv.wait_for_timeout(900); KL = "new Promise(r=>{const w=document.getElementById('dzin').contentWindow,o=w.requestAnimationFrame;let n=0;w.requestAnimationFrame=f=>{n++;return o.call(w,f)};setTimeout(()=>{w.requestAnimationFrame=o;r(n)},500)})"
     check("po dżinglu strona wraca, a ukryta ramka nie rysuje", tv.is_visible(".qbig") and tv.evaluate(KL) == 0 and tv.evaluate(RUCH) > 0)
     check("migotanie wioski poza filtrem", tv.evaluate("document.querySelectorAll('.qx-vil [filter] *').length") == 0); shot(tv, "tv-swieta"); tv.evaluate("QSwieta.set(false);0")
+    # Kredka i Wycinanka: gra na ekranie dla sali, pytanie po ok. 4,5 s, potem ramka nie rysuje
+    for w, plik in [("Kredka", "kredka"), ("Wycinanka", "wycinanka")]:
+        setv(JING, w); host("reset"); tv.wait_for_selector('#dzin[src*="%s"]' % plik, state="attached"); tv.wait_for_timeout(1500)
+        tv.evaluate("document.getElementById('dzin').contentWindow.QuozDzingiel.gotowe.then(()=>1)")
+        tv.keyboard.press("Space"); t0 = time.time(); tv.wait_for_selector("#dzin.on"); tv.wait_for_timeout(900); shot(tv, "tv-%s-1" % plik)
+        kl = tv.evaluate("new Promise(r=>{const w=document.getElementById('dzin').contentWindow,t=w.performance.now();let n=0;const f=()=>{n++;w.performance.now()-t<800?w.requestAnimationFrame(f):r(n/.8)};f()})")
+        a = tv.evaluate("(()=>{const a=__au[__au.length-1];return{t:a.currentTime,p:a.paused,m:a.muted,s:a.src}})()"); shot(tv, "tv-%s-2" % plik)
+        check("%s gra (%s)" % (w, a), a["t"] > .4 and not a["p"] and not a["m"] and plik + ".mp3" in a["s"]); print("     klatek na sekundę: %.0f" % kl)
+        rysuje = "(()=>{const c=document.getElementById('dzin').contentDocument.getElementById('rysunek'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=400)if(d[i]>99)n++;return n/(d.length/400)})()"
+        check("%s: rysunek na ekranie" % w, tv.evaluate(rysuje) > .05)
+        tv.wait_for_selector(".timer", timeout=6000); d = time.time() - t0; check("%s: pytanie po ok. 4,5 s (%.1f s)" % (w, d), 4 < d < 6.5)
+        tv.wait_for_timeout(900); check("%s: ukryta ramka nie rysuje" % w, tv.evaluate(KL) == 0)
     setv(JING, "Nie"); host("reset"); host("start"); check("bez dżingla gra rusza od razu", state()["phase"] == "question")
     # podgląd dżingla w panelu na telefonie: wraca w trakcie i po zakończeniu, panel zostaje na miejscu
     host("reset"); mc = br.new_context(viewport={"width": 390, "height": 760}, has_touch=True, is_mobile=True); block_cdn(mc); mc.add_init_script("localStorage.setItem('pin','1213');window.__a2=[];const P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){__a2.push(this);return P.call(this)}")
     m = mc.new_page(); m.on("pageerror", lambda e: errs.append(str(e))); snd = "(()=>{const a=__a2[__a2.length-1];return{t:a.currentTime,p:a.paused,m:a.muted}})()"
-    for w, plik in [("Krótki", "krotki"), ("Sylwestrowy", "start")]:
+    for w, plik in [("Krótki", "krotki"), ("Kredka", "kredka"), ("Wycinanka", "wycinanka"), ("Sylwestrowy", "start")]:
         setv(JING, w); m.goto(B + "/v2/?r=" + plik + "#admin/prowadzenie"); m.wait_for_selector("#jgp"); m.tap("#jgp"); m.wait_for_selector(".dzp"); m.wait_for_timeout(1800); a = m.evaluate(snd)
         check("podgląd (%s) gra od razu: %s" % (w, a), a["t"] > .5 and not a["p"] and not a["m"]); shot(m, "podglad-" + plik)
         m.tap("#dzpx"); check("powrót w trakcie: panel, dźwięk cichnie", not m.query_selector(".dzp") and m.is_visible("#jgp") and m.evaluate(snd)["p"] and len(mc.pages) == 1)
         m.tap("#jgp"); m.wait_for_timeout(9500 if plik == "start" else 4000); m.tap("#dzpr"); m.wait_for_timeout(700); check("ponowne odtworzenie po zakończeniu", 0 < m.evaluate(snd)["t"] < 2); m.tap("#dzpx"); check("powrót po zakończeniu", m.is_visible("#jgp") and not m.query_selector(".dzp"))
-        m.evaluate("location.href='dzingiel/%s'" % ("krotki.html" if plik == "krotki" else "")); m.wait_for_selector("#wroc"); m.touchscreen.tap(200, 500); m.wait_for_timeout(1000); shot(m, "strona-" + plik); m.tap("#wroc"); m.wait_for_selector("#jgp"); check("osobna strona dżingla ma powrót", "/v2/?r=" in m.url)
+        m.evaluate("location.href='dzingiel/%s'" % ("" if plik == "start" else plik + ".html")); m.wait_for_selector("#wroc"); m.touchscreen.tap(200, 500); m.wait_for_timeout(1000); shot(m, "strona-" + plik); m.tap("#wroc"); m.wait_for_selector("#jgp"); check("osobna strona dżingla ma powrót", "/v2/?r=" in m.url)
     mc.close(); setv(JING, "Nie"); host("start"); time.sleep(.5)
     # długie pytanie mieści się na ekranie
     q = [x for x in adm(op="load")["questions"] if x["id"] == state()["q"]["id"]][0]; v = q["v"][:]; v[1] = "Bardzo długie pytanie, które zajmuje kilka wierszy na ekranie. " * 8

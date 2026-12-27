@@ -25,8 +25,9 @@ const FOTO_H = 24, FOTO_MAX = 60000, FOTO_PX = 640, FOTO_N = 300;
 // wtedy początek pierwszego pytania o INTRO_MS później, a do tego czasu stan gry pokazuje fazę 'intro' (bez treści pytania).
 export const JING_LABEL = 'Dżingiel przed pierwszym pytaniem';
 // Wartość „Tak” z pierwszej wersji ustawienia oznacza dżingiel sylwestrowy.
-const JING_OPTS = ['Nie', 'Krótki', 'Sylwestrowy'], JING_KIND: O = { 'Krótki': 'krotki', 'Sylwestrowy': 'start' };
-const INTRO_MS: O = { krotki: 4500, start: 9500 };
+const JING_OPTS = ['Nie', 'Krótki', 'Kredka', 'Wycinanka', 'Sylwestrowy'],
+  JING_KIND: O = { 'Krótki': 'krotki', 'Kredka': 'kredka', 'Wycinanka': 'wycinanka', 'Sylwestrowy': 'start' };
+const INTRO_MS: O = { krotki: 4500, kredka: 4500, wycinanka: 4500, start: 9500 };
 const inIntro = (st: O) => st.phase === 'question' && st.startedAt > Date.now();
 // Reakcje graczy (ikonka z pseudonimem leci przez ekran sali): domyślnie włączone, najwyżej jedna na 10 sekund od gracza.
 // Nazwy ikonek muszą być zgodne z v2/reakcje.js.
