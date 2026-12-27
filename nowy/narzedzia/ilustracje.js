@@ -1,4 +1,4 @@
-// Ilustracje modułów (skórka „Galeria”), rysowane w SVG bez wzorów z zewnątrz. Użycie: node nowy/narzedzia/ilustracje.js -> nowy/ilu/<id>.webp (800 x 900)
+// Ilustracje modułów (skórka „Galeria”), rysowane w SVG bez wzorów z zewnątrz. Użycie: node nowy/narzedzia/ilustracje.js -> nowy/ilu/<id>.webp i nowy/ilu/matowe/<id>.webp (800 x 900)
 const fs=require('fs'),{chromium}=require('playwright');
 let seed=7;const R=(a=1,b)=>{seed=(seed*16807)%2147483647;const u=seed/2147483647;return b===undefined?u*a:a+u*(b-a)};
 const P=a=>a[Math.floor(R(a.length))],n=v=>(+v).toFixed(1);
@@ -136,7 +136,12 @@ I.kolo=()=>{let s=`<defs>${lin('k1','#0b8f5b','#053b3a')}</defs>`+r(0,0,400,450,
  const f=x=>fs.readFileSync(x).toString('base64'),v=__dirname+'/../../vendor/fonts/quoz/',NAZ={quiz:'quiz',glosowanie:'glos',pytania:'pyt',test:'test',impostor:'impo',impreza:'impr',matura:'mat',fiszki:'fisz',kolo:'kolo'};
  for(const[id,fn]of Object.entries(I)){
   await pg.setContent(`<style>@font-face{font-family:RH;src:url(data:font/woff2;base64,${f(v+'red-hat-display.woff2')});font-weight:300 900}body{margin:0}svg{display:block;position:absolute}</style><svg viewBox="0 0 400 450" width="400" height="450">${fn()}</svg><svg width="400" height="450" style="mix-blend-mode:soft-light;opacity:.38"><filter id="z"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="400" height="450" filter="url(#z)"/></svg>`);
-  await pg.evaluate(()=>document.fonts.ready);const png=(await pg.screenshot()).toString('base64');
+  await pg.evaluate(()=>document.fonts.ready);
+  // druga wersja „matowa”: przygaszone barwy, jaśniejsza czerń, złamana biel i ziarno papieru
+  for(const mat of[0,1]){
+  if(mat)await pg.evaluate(()=>{const[o,z]=document.querySelectorAll('svg');o.style.filter='saturate(.88) contrast(.92) brightness(.98)';z.style.opacity=.5;z.querySelector('feTurbulence').setAttribute('baseFrequency','.55');
+   document.body.insertAdjacentHTML('beforeend','<div style="position:absolute;width:400px;height:450px;background:#f3e4c8;opacity:.05"></div>')});
+  const png=(await pg.screenshot()).toString('base64');
   const w=await pg.evaluate(async(b)=>{const i=new Image();i.src='data:image/png;base64,'+b;await i.decode();const k=document.createElement('canvas');k.width=i.width;k.height=i.height;k.getContext('2d').drawImage(i,0,0);return k.toDataURL('image/webp',.86)},png);
-  fs.writeFileSync(`${__dirname}/../ilu/${NAZ[id]}.webp`,Buffer.from(w.split(',')[1],'base64'))}
+  fs.writeFileSync(`${__dirname}/../ilu/${mat?'matowe/':''}${NAZ[id]}.webp`,Buffer.from(w.split(',')[1],'base64'))}}
  await b.close()})();

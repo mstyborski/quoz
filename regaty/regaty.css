@@ -2,7 +2,7 @@
 :root{--woda:color-mix(in srgb,var(--ac) 20%,var(--bg));--lad:var(--bg);--obok:color-mix(in srgb,var(--mu) 22%,var(--bg))}
 :root,html[data-sk=dzienna]{--woda:#cfe0ec;--lad:#f7f4ea;--obok:#e6e9e6}
 html[data-sk=notatki]{--woda:#c4d5f2;--lad:#fdf8e6;--obok:#efe6d4}
-html:is([data-sk=morska],[data-sk=nokturn],[data-sk=tablica],[data-sk=gatsby],[data-sk=galeria]){--woda:color-mix(in srgb,var(--hero) 82%,#000);--lad:var(--card);--obok:color-mix(in srgb,var(--card) 45%,var(--bg))}
+html:is([data-sk=morska],[data-sk=nokturn],[data-sk=tablica],[data-sk=gatsby],[data-sk=galeria],[data-sk=galeria-mat]){--woda:color-mix(in srgb,var(--hero) 82%,#000);--lad:var(--card);--obok:color-mix(in srgb,var(--card) 45%,var(--bg))}
 .ik{width:24px;height:24px;flex:none}
 .wst{width:44px;height:44px;display:grid;place-items:center;margin-left:-10px;flex:none;text-decoration:none}
 .top .wst.pr{margin:0 -10px 0 0}
