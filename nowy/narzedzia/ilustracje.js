@@ -88,23 +88,16 @@ I.impreza=()=>{let s=`<defs>${lin('m1','#2a0a5e','#f0217a')}<clipPath id="mk"><c
  s+=l('M-4 300C30 280 40 330 70 310S96 350 70 372','#25d0c3',9)+l('M404 306C372 290 360 336 336 322S310 360 334 380','#ffd84a',9);
  return s};
 
-I.matura=()=>{let s=`<defs>${lin('a1','#3a1078','#ff6a4d')}${lin('a2','#1d4ed8','#0a1550')}${lin('a3','#7b3ff2','#2a0f7a')}${lin('a4','#ffe14d','#ff7a2e')}</defs>`+r(0,0,400,450,0,'url(#a1)');
- for(let i=0;i<34;i++)s+=c(R(400),R(150),R(1,2.8),'#fff');
- s+=c(286,196,110,'#ff9d5c','opacity=".35"')+c(286,196,82,'url(#a4)');
- // góry o zarysie wykresu
- const f=(q,b)=>{let d='';for(let x=0;x<=400;x+=5)d+=(x?'L':'M')+x+' '+n(q(x));return b?d+'L400 450L0 450Z':d};
- const h0=x=>300-52*Math.exp(-(((x-330)/70)**2))-44*Math.exp(-(((x-40)/80)**2))+8*Math.sin(x/22);
- const h1=x=>366-236*Math.exp(-(((x-156)/74)**2))-96*Math.exp(-(((x-330)/52)**2));
- s+=p(f(h0,1),'url(#a3)')+p(f(h1,1),'url(#a2)');
- s+=p('M156 130C140 130 126 146 114 170L130 164L142 184L156 166L172 186L184 166L198 172C186 146 172 130 156 130Z','#fff');
- for(let i=1;i<9;i++)s+=l(`M0 ${i*50}H400M${i*50-6} 0V450`,'#ffffff',1.2,'opacity=".16"');
- s+=l(f(h1),'#ffe14d',8)+l('M20 392H384M372 382L386 392L372 402M44 428V60M34 74L44 58L54 74','#fff',5);
- // flaga w maksimum, styczna
- s+=l('M156 130V56','#fff',6)+p('M158 56L214 72L158 92Z','#ff3d5e')+l('M92 130H220','#25d0c3',5,'stroke-dasharray="2 12"')+c(156,130,10,'#fff','stroke="#ff3d5e" stroke-width="6"');
- s+=l('M156 146V392','#fff',3.5,'stroke-dasharray="3 11"')+c(330,h1(330),8,'#fff','stroke="#7b3ff2" stroke-width="5"')+c(262,h1(262),8,'#fff','stroke="#25d0c3" stroke-width="5"');
- // ścieżka i drzewa
- for(const[x,k]of[[62,1],[88,.7],[238,.8],[290,1.05],[374,.9]])s+=g(`translate(${x} 392) scale(${k})`,r(-3,-12,6,14,0,'#0a1550')+p('M0 -74L20 -34H10L26 -8H-26L-10 -34H-20Z','#13c08a'));
- return s+r(0,394,400,56,0,'#0a0f38')+l('M20 392H384','#fff',5)+[94,144,194,244,294,344].map(x=>l(`M${x} 386V398`,'#fff',4)).join('')};
+// pejzaż z sinusoid: amplituda maleje, częstość rośnie, pasy pod wykresami jak w sumach całkowych; słońce z okręgów współśrodkowych, flaga w maksimum
+I.matura=()=>{const N='#101436',B=[['#3d6bff','#7d9bff'],['#17c3b2','#6fe3d6'],['#6fce3c','#a6e680'],['#ffd23f','#ffe99a'],['#ff9124','#ffb869'],['#ff5a36','#ff8d72'],['#ff5fa2','#ff9cc6'],['#8a4bff','#b48cff'],['#3d6bff','#7d9bff']];
+ let s=r(0,0,400,450,0,'#1c1259');for(let i=0;i<16;i++)s+=c(R(120),R(24,120),R(1.2,2.8),'#fff');
+ [['#4a22b8',236],['#8a4bff',196],['#ff5fa2',158],['#ff5a36',122],['#ff9124',88],['#ffd23f',54]].forEach(([f,q])=>s+=c(268,146,q,f,`stroke="${N}" stroke-width="3"`));
+ B.forEach((b,k)=>{const y0=186+k*31,A=66-k*4.8,w=2*Math.PI*(1+k*.42)/400,f0=k*1.9+.4,F=x=>y0-A*Math.sin(w*x+f0),m=16+k*2,d=(a,z)=>{let q='';for(let i=0;i<=8;i++){const x=a+(z-a)*i/8;q+=(i?'L':'M')+n(x)+' '+n(F(x))}return q+`L${n(z)} 460L${n(a)} 460Z`};
+  if(!k){const x=(Math.PI/2-f0)/w;s+=l(`M${n(x)} ${n(F(x))}V${n(F(x)-66)}`,'#fff',6)+p(`M${n(x+2)} ${n(F(x)-67)}l56 17l-56 19Z`,'#ff3d5e',`stroke="${N}" stroke-width="2.5" stroke-linejoin="round"`)}
+  s+=p(`M-6 ${n(F(-6))}`+[...Array(104)].map((_,i)=>`L${i*4-6} ${n(F(i*4-6))}`).join('')+'L406 460L-6 460Z',b[0]);
+  for(let i=1;i<m;i+=2)s+=p(d(i*400/m,(i+1)*400/m),b[1]);
+  s+=l([...Array(104)].map((_,i)=>(i?'L':'M')+(i*4-6)+' '+n(F(i*4-6))).join(''),N,3.6)});
+ return s};
 
 I.fiszki=()=>{let s=`<defs>${lin('f1','#ff9ac9','#ff5f8f')}${lin('f2','#1b2a8f','#0d1350')}</defs>`+r(0,0,400,450,0,'url(#f1)');
  s+=c(196,206,190,'#ffc2dc','opacity=".55"');

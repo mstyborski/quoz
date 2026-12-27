@@ -32,7 +32,7 @@
   }
   const RYS = ['quiz', 'glos', 'pyt', 'test', 'impo', 'impr', 'mat', 'fisz', 'kolo'];   // skórka „Plaża”: rysunki ołówkiem (rys/, narzedzia/rysunki.py)
   const gal = (s) => /^galeria/.test(s);   // skórka „Galeria” (ciemna i jasna): ilustracje z ilu/ (narzedzia/ilustracje.js)
-  const sym = (id, c) => { if (gal(document.documentElement.dataset.sk) && RYS.includes(id)) { const i = `<img class="sy ilu ${c || ''}" src="ilu/${id}.webp?v=3" alt="" width="400" height="${id === 'kolo' ? 392 : 450}">`; return id === 'kolo' ? `<picture><source media="(min-width:900px)" srcset="ilu/kolo-wys.webp?v=3">${i}</picture>` : i; } if (document.documentElement.dataset.sk === 'plaza' && RYS.includes(id)) return `<img class="sy ${c || ''}" src="rys/${id}.webp?v=1" alt="" width="64" height="64">`; defs(); return `<svg class="sy ${c || ''}" viewBox="0 0 64 64" aria-hidden="true">${SYM[id] || ''}</svg>`; };
+  const sym = (id, c) => { if (gal(document.documentElement.dataset.sk) && RYS.includes(id)) { const i = `<img class="sy ilu ${c || ''}" src="ilu/${id}.webp?v=4" alt="" width="400" height="${id === 'kolo' ? 392 : 450}">`; return id === 'kolo' ? `<picture><source media="(min-width:900px)" srcset="ilu/kolo-wys.webp?v=4">${i}</picture>` : i; } if (document.documentElement.dataset.sk === 'plaza' && RYS.includes(id)) return `<img class="sy ${c || ''}" src="rys/${id}.webp?v=1" alt="" width="64" height="64">`; defs(); return `<svg class="sy ${c || ''}" viewBox="0 0 64 64" aria-hidden="true">${SYM[id] || ''}</svg>`; };
 
   // ---------- sceny ----------
   const licz = (x, y, t, c, s) => t ? `<text x="${x}" y="${y + (s || 26) * .35}" text-anchor="middle" fill="${c}" font-size="${s || 26}">${t}</text>` : '';
