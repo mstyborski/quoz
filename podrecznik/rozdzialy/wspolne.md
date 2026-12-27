@@ -18,6 +18,14 @@ Q Matura, Q Koło i Q Impreza korzystają z PIN-u właściciela; w Q Imprezie go
 
 Na komputerze menu otwiera okrągły przycisk w lewym dolnym rogu, na telefonie pasek na dole ekranu (u prowadzącego) albo dyskretny przycisk (w widoku uczestnika). Na ekranach uczestnika w trakcie gry, testu czy fiszek menu nie ma, żeby nie zasłaniało odpowiedzi. Q Matura ma własne menu z szufladą.
 
+## Nowy QUOZ (w budowie)
+
+Pod adresem `nowy/` powstaje nowa strona główna. Działa obok obecnej, na tych samych PIN-ach i danych. **Start** pokazuje wszystkie moduły na jednym ekranie: „Na żywo” (Quiz, Głosowanie, Pytania z sali, Sprawdzian, Impostor, Impreza) i „Nauka” (Matura, Fiszki, Kółko). Na górze jest to, co trwa, z powrotem do prowadzenia. Gdy nic nie trwa, widać najbliższy zaplanowany sprawdzian albo ostatnio używany moduł.
+
+Dotknięcie modułu otwiera okno z ustawieniami z ostatniego razu. Sesję pytań, grę Impostor i start sprawdzianu uruchamia się od razu z tego okna, Quiz i Głosowanie otwierają na razie dotychczasowy panel. Zielona kropka oznacza moduł, który trwa: gra rozpoczęta w ostatnich 6 godzinach, otwarta sesja pytań z ostatniej doby, otwarty start sprawdzianu. Stan odświeża się co minutę i po powrocie na stronę. Sesje pytań widać po zalogowaniu do ich panelu, a grę Impostor na urządzeniu, na którym powstała.
+
+Uczestnik ma przycisk **Mam kod**: wpisuje kod z ekranu sali, a QUOZ otwiera właściwy moduł. Skórki nowej strony (także nowe: Dzienna, Notatki, Tablica) nie zmieniają jeszcze wyglądu modułów.
+
 ## Mój wygląd
 
 Strona `profil/` pozwala uczestnikowi wybrać skórkę: domyślną Morską (pierwsze kolory QUOZ) albo jedną z tych samych co w Q Maturze (Bezpieczne dla daltonistów, Stokrotki, Maki, Japonia, Misa tybetańska, Alhambra, ciemny Nokturn), a także ciemną skórkę Gatsby (czerń, złoto, art déco; przygotowaną dla Q Imprezy, nieobecną w Q Maturze), czytelną czcionkę Atkinson Hyperlegible, wielkość tekstu (100, 115 lub 130%), spokojny tryb bez animacji, wyczuwalne kliknięcia (wibracja) i ozdoby świąteczne. Ustawienia zostają tylko w przeglądarce, bez konta. Skórka zawsze ma pierwszeństwo przed paletą z ustawień modułu, dlatego panele Quizu i Impo nie pokazują już pola „Paleta kolorów”. Q Matura ma te same skórki we własnych Ustawieniach. Kto miał zapisaną dawną skórkę Nocną, dostaje Nokturn, a pozostałe dawne skórki (Jasna, Morska, Brazylia, Wysoki kontrast) i dawne „Jak ustawił prowadzący” przechodzą do Morskiej.

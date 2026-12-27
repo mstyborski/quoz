@@ -1,0 +1,43 @@
+/* Skórki nowego QUOZ. Zmienne: tło, karta, tekst, tekst przygaszony, akcent, przycisk, obramowanie, stany, nagłówek, pasek.
+   „Notatki”: faktura kredki świecowej (wosk.webp) nałożona na pastele; „Tablica” i „Gatsby” mają rysunki w nagłówku. */
+html[data-sk=morska]{--bg:#0F2A43;--card:#17395A;--tx:#F4F1EA;--mu:#C9D6E2;--ac:#F09A5E;--bt:#E8742B;--btx:#0F2A43;--bd:#3a5b7b;--ok:#6FD08C;--er:#ffb3a6;--hero:#091d30;--htx:#F4F1EA;--hmu:#C9D6E2;--bar:#0b2238}
+html[data-sk=nokturn]{--bg:#151B26;--card:#1D2533;--tx:#E2E6ED;--mu:#A6B0C0;--ac:#8AB8E6;--bt:#8AB8E6;--btx:#101A28;--bd:#313C4F;--ok:#4CC5A0;--er:#F0A35E;--hero:#23324A;--htx:#E2E6ED;--hmu:#b4bfce;--bar:#1D2533}
+html[data-sk=daltonizm]{--bg:#F3F6F6;--card:#FFFFFF;--tx:#1C2526;--mu:#566466;--ac:#0072B2;--bt:#e69f00;--btx:#1C2526;--bd:#D6E2E4;--ok:#007A5A;--er:#a34200;--hero:#005a8d;--htx:#fff;--hmu:#d7e9f4;--bar:#fff}
+html[data-sk=stokrotki]{--bg:#F4EFE4;--card:#FFFDF8;--tx:#24304A;--mu:#5F6472;--ac:#24468F;--bt:#f2c230;--btx:#24304A;--bd:#E3DAC8;--ok:#4a7a22;--er:#b03a24;--hero:#24468F;--htx:#fff;--hmu:#dbe4f7;--bar:#FFFDF8}
+html[data-sk=maki]{--bg:#F4EFE4;--card:#FFFDF8;--tx:#3A2A24;--mu:#6A5A52;--ac:#A8321F;--bt:#f3b64a;--btx:#3A2A24;--bd:#E6D6C6;--ok:#4F7F35;--er:#A8321F;--hero:#A8321F;--htx:#fff;--hmu:#fbe0d9;--bar:#FFFDF8}
+html[data-sk=japonia]{--bg:#F8F2EC;--card:#FFFCF9;--tx:#3B3236;--mu:#6f6165;--ac:#A9485A;--bt:#B5525F;--btx:#fff;--bd:#ECDFD7;--ok:#4F7A4B;--er:#a33f4d;--hero:#F9E6EA;--htx:#3B3236;--hmu:#6f6165;--bar:#FFFCF9}
+html[data-sk=misa]{--bg:#F6F0E6;--card:#FFFBF4;--tx:#2F2A26;--mu:#6E645B;--ac:#8C3B33;--bt:#d9a441;--btx:#2F2A26;--bd:#E9DFD0;--ok:#3A7553;--er:#A8443B;--hero:#8C3B33;--htx:#FFFBF4;--hmu:#f3d9d2;--bar:#FFFBF4}
+html[data-sk=alhambra]{--bg:#F4EEE3;--card:#FFFAF1;--tx:#2B2A2E;--mu:#67615A;--ac:#2E6B65;--bt:#e0a94a;--btx:#2B2A2E;--bd:#E0D4BF;--ok:#3A7553;--er:#A8443B;--hero:#2E6B65;--htx:#FFFAF1;--hmu:#d5e5df;--bar:#FFFAF1}
+html[data-sk=gatsby]{--er:#f0a58c}html[data-sk=tablica]{--er:#ffb9a3}html[data-sk=notatki]{--er:#a8321f}
+html[data-sk=gatsby]{--bg:#0D0D0F;--card:#1d1b20;--tx:#F3E9D2;--mu:#BFB29A;--ac:#D9B654;--bt:#D4AF37;--btx:#111111;--bd:#4d4129;--ok:#7FC8A9;--hero:#0D0D0F;--htx:#F3E9D2;--hmu:#cbb98c;--bar:#131216}
+html[data-sk=tablica]{--bg:#1f3932;--card:#2a4a41;--tx:#f2efe4;--mu:#b9c9bf;--ac:#f2efe4;--bt:#f0cf7a;--btx:#1c2b22;--bd:#42645a;--ok:#9fdcae;--hero:#182f29;--htx:#f7f4ea;--hmu:#c3d1c8;--bar:#1a322c}
+html[data-sk=tablica] :is(h1,h2,h3,.wm,.code,svg text,.live b){font-family:'CMU Serif',Georgia,serif;font-weight:700;letter-spacing:0}
+html[data-sk=tablica] .hero{background:var(--hero) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 170' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M91.9 -21.1L233.2 133.7M91.9 -21.1L16.8 160.6M84.4 -3.0L225.7 127.0M106.0 -5.6L30.9 151.2M76.9 15.2L218.2 120.3M120.2 9.8L45.1 141.8M69.4 33.4L210.7 113.6M134.3 25.3L59.2 132.5M61.9 51.6L203.1 107.0M148.4 40.8L73.3 123.1M54.4 69.7L195.6 100.3M162.6 56.3L87.4 113.7M46.9 87.9L188.1 93.6M176.7 71.7L101.6 104.4M39.3 106.1L180.6 86.9M190.8 87.2L115.7 95.0M31.8 124.2L173.1 80.2M204.9 102.7L129.8 85.6M24.3 142.4L165.6 73.6M219.1 118.2L144.0 76.3M16.8 160.6L158.1 66.9M233.2 133.7L158.1 66.9' stroke='%23f7f4ea' stroke-opacity='.3' stroke-width='1'/%3E%3Cpath d='M91.9 -21.1L94.7 -7.5L97.4 5.2L100.2 17.1L102.9 28.1L105.7 38.2L108.5 47.5L111.2 55.9L114.0 63.4L116.7 70.1L119.5 75.9L122.2 80.9L125.0 85.0L127.8 88.2L130.5 90.6L133.3 92.1L136.0 92.8L138.8 92.6L141.5 91.5L144.3 89.5L147.1 86.7L149.8 83.1L152.6 78.5L155.3 73.1L158.1 66.9M233.2 133.7L224.2 124.9L215.2 116.9L206.1 109.9L197.1 103.6L188.1 98.3L179.1 93.8L170.1 90.2L161.1 87.4L152.0 85.5L143.0 84.5L134.0 84.3L125.0 85.0L116.0 86.6L107.0 89.0L98.0 92.2L88.9 96.4L79.9 101.4L70.9 107.3L61.9 114.0L52.9 121.6L43.9 130.0L34.8 139.4L25.8 149.5L16.8 160.6' stroke='%23f0cf7a' stroke-opacity='.75' stroke-width='1.8'/%3E%3C/svg%3E") right -30px top -8px/190px no-repeat}
+html[data-sk=gatsby] .hero{background:var(--hero) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%230d0d0f' stroke='%23d4af37' stroke-opacity='.16' stroke-width='1'%3E%3Cpath d='M-32 64a32 32 0 0 1 64 0zM32 64a32 32 0 0 1 64 0z'/%3E%3Cpath d='M-24 64a24 24 0 0 1 48 0M-16 64a16 16 0 0 1 32 0M40 64a24 24 0 0 1 48 0M48 64a16 16 0 0 1 32 0M0 64V32M0 64L22.6 41.4M0 64L32 64M64 64V32M64 64L41.4 41.4' fill='none'/%3E%3Cpath d='M0 32a32 32 0 0 1 64 0z'/%3E%3Cpath d='M8 32a24 24 0 0 1 48 0M16 32a16 16 0 0 1 32 0M32 32V0M32 32L9.4 9.4M32 32L54.6 9.4' fill='none'/%3E%3C/g%3E%3C/svg%3E");border-bottom:1px solid #d4af37;box-shadow:inset 0 -5px 0 #0d0d0f,inset 0 -6px 0 #d4af3780}
+html[data-sk=gatsby] :is(h1,h2,h3,.wm,.code,.live b){font-family:'Poiret One','Century Gothic',sans-serif;font-weight:400;letter-spacing:.04em;color:var(--ac);-webkit-text-stroke:.5px}
+html[data-sk=gatsby] .live b{color:var(--tx);font-family:inherit;font-weight:700;letter-spacing:0}
+html[data-sk=gatsby] :is(.go,.live>*,.chips button,.av,.sf){border-radius:3px}
+html[data-sk=gatsby] .live>*{box-shadow:inset 0 0 0 1px #d4af3780}
+html[data-sk=gatsby] .go{background:linear-gradient(#ecd07a,#c49a2c)}
+@media(min-width:660px){html[data-sk=tablica] .hero{background-size:300px;background-position:right 10px top -6px}}
+html[data-sk=tablica] .nx h3{font-size:18.5px}
+html[data-sk=notatki]{--bg:#fbf6ea;--card:#f1e9d8;--tx:#2b2440;--mu:#5b5064;--ac:#2f5fae;--bt:#f0a02c;--btx:#2b2440;--bd:#dfd3c0;--ok:#1f7a4d;--hero:#cbdaf3;--htx:#2b2440;--hmu:#4a4360;--bar:#f6efe0;--wosk:url(wosk.webp);font-family:Nunito,"Red Hat Text",Arial,sans-serif;font-weight:500}
+html[data-sk=notatki] :is(h1,h2,h3){font-family:Caveat,cursive;font-weight:700;letter-spacing:0;line-height:1.02}
+html[data-sk=notatki] h2{font-size:31px}
+html[data-sk=notatki] h3{font-size:27px}
+html[data-sk=notatki] .top h2{font-size:29px}
+html[data-sk=notatki] :is(.wm,.live b,svg text){font-family:Nunito,Arial,sans-serif;font-weight:800;letter-spacing:0}
+html[data-sk=notatki] .hero{background:url(wezel.webp) right -30px top -20px/172px no-repeat,var(--wosk) 0 0/190px,var(--hero);border-radius:0 0 26px 26px}
+@media(min-width:660px){html[data-sk=notatki] .hero{background:url(wezel.webp) right 4px top -26px/330px no-repeat,var(--wosk) 0 0/190px,var(--hero)}}
+html[data-sk=notatki] .live>*{border-radius:20px}
+html[data-sk=notatki] .live>*:nth-child(6n+1){background:var(--wosk) 0px 0px/190px,#c4d5f2}
+html[data-sk=notatki] .live>*:nth-child(6n+2){background:var(--wosk) 37px 61px/190px,#f6cabf}
+html[data-sk=notatki] .live>*:nth-child(6n+3){background:var(--wosk) 74px 122px/190px,#f8df9f}
+html[data-sk=notatki] .live>*:nth-child(6n+4){background:var(--wosk) 111px 183px/190px,#c5e3cb}
+html[data-sk=notatki] .live>*:nth-child(6n+5){background:var(--wosk) 148px 244px/190px,#f9d0a0}
+html[data-sk=notatki] .live>*:nth-child(6n+6){background:var(--wosk) 185px 305px/190px,#dccdec}
+html[data-sk=notatki] .live small{color:#4a4360}
+html[data-sk=notatki] .go{background:var(--wosk) 20px 50px/190px,var(--bt);border-radius:18px;font-weight:800}
+html[data-sk=notatki] :is(.sf,.chips button,.lk a,.st button){border-radius:16px}
+html[data-sk=notatki] b{font-weight:800}
+html[data-sk=notatki] dialog{border-radius:28px 28px 0 0}
