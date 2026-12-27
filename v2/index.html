@@ -23,6 +23,7 @@ h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0}
 /* treść pytania na ekranie dla sali; długie pytanie fit() najpierw zmniejsza do rozmiaru zwykłego nagłówka */
 .host .qbig{font-size:clamp(28px,5.8vh,76px)}
 #dzin{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:60;background:#050505;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}#dzin.on{opacity:1;visibility:visible}
+.dzp{position:fixed;inset:0;z-index:100000;background:#050505}.dzp iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}.dzpb{position:absolute;left:0;right:0;top:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 12px 12px}.dzpb .btn{font-size:16px;padding:12px 16px}
 .sub{color:var(--muted);font-size:18px;line-height:1.4;margin:12px 0 0}
 .host .sub{font-size:28px}
 button,input{font:inherit}
@@ -321,6 +322,8 @@ var KOD=((location.search.match(/[?&]q=([^&]*)/)||[])[1]||"").toLowerCase().slic
 function pollUrl(){return location.href.split("#")[0].split("?")[0]+"?glosowanie"+(KOD?"&q="+KOD:"")}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function show(h){app.innerHTML='<div class="wrap">'+(LOGO?'<img class="logo" src="'+esc(LOGO)+'" alt="">':'')+h+'</div>';fit();Array.prototype.forEach.call(app.querySelectorAll('img'),function(i){if(!i.complete)i.onload=fit});if(/\$|\\\(|\\\[/.test(h))tex(app)}
+/* kolory skórki dla krótkiego dżingla */
+function dzKol(){var c=getComputedStyle(document.body);function v(n){return c.getPropertyValue(n).trim()}return{tlo:v("--bg"),tekst:v("--text"),drugi:v("--muted"),akcent:v("--accent")}}
 /* Ekran z pytaniem ma się zmieścić bez przewijania: w razie potrzeby całość jest proporcjonalnie zmniejszana (do 55%). */
 function fit(){var w=app.querySelector('.wrap');if(!w||document.body.classList.contains('admin'))return;w.style.zoom='';if(!w.querySelector('.tiles,.btns,.qimg,.rk .pav'))return;var qb=w.querySelector('.qbig');if(qb){qb.style.fontSize='';var f=parseFloat(getComputedStyle(qb).fontSize),lo=Math.max(24,Math.min(44,window.innerHeight*.042));while(f>lo&&w.getBoundingClientRect().height>window.innerHeight+2){f=Math.max(lo,f-2);qb.style.fontSize=f+'px'}}var z=1;while(z>0.55&&w.getBoundingClientRect().height>window.innerHeight+2){z=Math.round((z-0.05)*100)/100;w.style.zoom=z}}
 window.addEventListener('resize',function(){fit()});
@@ -569,8 +572,7 @@ function tvPage(){
  function dzUnlock(){var a=DZ.a;if(!a||DZ.on||DZ.un)return;DZ.un=1;a.muted=true;a.play().then(function(){if(!DZ.on){a.pause();a.currentTime=0}a.muted=false}).catch(function(){a.muted=false;DZ.un=0})}
  function dzGest(){DZ.snd=true;dzUnlock();var e=document.getElementById("dzh");if(e)e.remove()}
  ["pointerdown","keydown"].forEach(function(e){document.addEventListener(e,dzGest,true)});
- function cssv(n){return getComputedStyle(document.body).getPropertyValue(n).trim()}
- function dzPlay(){DZ.a.muted=false;DZ.f.classList.add("on");try{DZ.f.contentWindow.QuozDzingiel.play("start",{podtytul:QT+(QS?" · "+QS:""),audio:DZ.a,kolory:{tlo:cssv("--bg"),tekst:cssv("--text"),drugi:cssv("--muted"),akcent:cssv("--accent")}})}catch(e){}}
+ function dzPlay(){DZ.a.muted=false;DZ.f.classList.add("on");try{DZ.f.contentWindow.QuozDzingiel.play("start",{podtytul:QT+(QS?" · "+QS:""),audio:DZ.a,kolory:dzKol()})}catch(e){}}
  function dzSync(){if(st.mode==="live"&&st.jingle&&!DZ.on)dzLoad(st.jingle==="krotki"?"krotki":"start");
   if(st.phase==="intro"){clearTimeout(DZ.t);DZ.t=setTimeout(tick,Math.max(50,st.startedAt-(Date.now()+off)+60));if(DZ.on===st.game)return;DZ.on=st.game;if(DZ.ready)dzPlay();else DZ.wait=true}
   else if(DZ.on){DZ.on="";DZ.wait=false;DZ.f.classList.remove("on");DZ.a.pause()}}
@@ -802,7 +804,7 @@ function adminPage(){
   else if(p==="final")h+='<button class="btn pmain" data-rc="'+S.reset.c+'">Nowa gra</button>';
   if(S.sec.length)h+='<div class="psec">'+S.sec.map(function(x){return'<button class="btn ghost" data-rc="'+x.c+'">'+esc(x.l)+'</button>'}).join("")+'</div>';
   if(!st._poll&&!D.random&&D.use.length===st.n&&st.i+1<st.n&&["question","discuss","reveal","ranking","break"].indexOf(p)>=0){var nx=qOfRow(D.use[st.i+1]);if(nx)h+='<div class="pnext">Następne pytanie: <b>'+esc(nx.q)+'</b></div>'}
-  if(p==="lobby"&&!st._poll&&setting(JINL)!=="")h+='<div class="pnext prow"><label for="jgs">Dżingiel przed pierwszym pytaniem</label><select id="jgs">'+[["Nie","bez dżingla"],["Krótki","krótki (3 s)"],["Sylwestrowy","sylwestrowy (8 s)"]].map(function(o){return'<option value="'+o[0]+'"'+(setting(JINL)===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select>'+(setting(JINL)==="Nie"?"":'<a class="btn ghost" href="dzingiel/'+(setting(JINL)==="Krótki"?"krotki.html":"")+'" target="_blank" rel="noopener">Podgląd ↗</a>')+'</div>';
+  if(p==="lobby"&&!st._poll&&setting(JINL)!=="")h+='<div class="pnext prow"><label for="jgs">Dżingiel przed pierwszym pytaniem</label><select id="jgs">'+[["Nie","bez dżingla"],["Krótki","krótki (3 s)"],["Sylwestrowy","sylwestrowy (8 s)"]].map(function(o){return'<option value="'+o[0]+'"'+(setting(JINL)===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select>'+(setting(JINL)==="Nie"?"":'<button class="btn ghost" id="jgp">Podgląd</button>')+'</div>';
   if(!st._poll&&st.reak!==undefined)h+='<div class="pnext prow" style="flex-wrap:nowrap"><label class="sw" style="flex:none"><input type="checkbox" id="rsw" aria-label="Reakcje graczy na ekranie sali"'+(st.reak?" checked":"")+'><span></span></label><span>Reakcje graczy na ekranie sali (ikonki z telefonów)</span></div>';
   if(p!=="lobby"&&(p!=="final"||st._poll||S.main))h+='<p class="pdanger"><button data-rc="'+S.reset.c+'">'+esc(S.reset.l)+'</button></p>';
   h+=links+'</div><div class="acard"><h3 class="asec">'+(st._poll?'Jak to działa':'Ranking')+'</h3>';
@@ -823,9 +825,21 @@ function adminPage(){
   return'<div class="pnext prow"><span>Aktywne pytania użyte już w grach: <b>'+n+'</b>. Nieużyte: <b>'+left+'</b>.</span><button class="btn ghost" id="usoff">Wyłącz użyte ('+n+')</button></div>'}
  function wireRun(){var rw=document.getElementById("rsw");if(rw)rw.onchange=function(){var k=dirty,on=rw.checked;rw.disabled=true;if(RS)RS.reak=on?1:0;run({op:"set",changes:[{label:REAL,value:on?"Włączone":"Wyłączone"}]},on?"Reakcje graczy włączone.":"Reakcje graczy wyłączone.").then(function(ok){if(ok){delete k[REAL];dirty=k}else{RSIG="";runTick()}})};
   var uo=document.getElementById("usoff");if(uo)uo.onclick=function(){usedSet(usedL(D.questions.filter(inPool),true),false)};
-  var jg=document.getElementById("jgs");if(jg)jg.onchange=function(){var w=jg.value,k=dirty;run({op:"set",changes:[{label:JINL,value:w}]},w==="Nie"?"Dżingiel wyłączony.":"Wybrano "+w.toLowerCase()+" dżingiel.").then(function(ok){if(ok){delete k[JINL];dirty=k}})};
+  var jp=document.getElementById("jgp");if(jp)jp.onclick=dzPodglad;var jg=document.getElementById("jgs");if(jg)jg.onchange=function(){var w=jg.value,k=dirty;run({op:"set",changes:[{label:JINL,value:w}]},w==="Nie"?"Dżingiel wyłączony.":"Wybrano "+w.toLowerCase()+" dżingiel.").then(function(ok){if(ok){delete k[JINL];dirty=k}})};
   Array.prototype.forEach.call(document.querySelectorAll("[data-rc]"),function(b){b.onclick=function(){rcmd(b.getAttribute("data-rc"))}});var v=document.getElementById("rvw");if(v)v.onclick=review;
   Array.prototype.forEach.call(document.querySelectorAll("[data-fdel]"),function(b){b.onclick=function(){var n=b.getAttribute("data-fdel");if(!confirm("Usunąć zdjęcie gracza "+n+"?"))return;b.disabled=true;postJ({type:"foto",pin:pin,usun:n}).then(function(r){if(!r.ok)toast(r.error||"Nie udało się usunąć zdjęcia.",1);RSIG="";runTick()}).catch(function(){b.disabled=false;toast("Brak połączenia z serwerem. Spróbuj ponownie.",1)})}})}
+ /* podgląd dżingla w oknie panelu: w aplikacji z ekranu początkowego telefonu nie ma przycisku „wstecz”, więc nie otwieramy osobnej strony */
+ function dzPodglad(){var kr=setting(JINL)==="Krótki",ov=document.createElement("div"),au=new Audio("dzingiel/"+(kr?"krotki":"start")+".mp3"),f;
+  ov.className="dzp";ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Podgląd dżingla");
+  ov.innerHTML='<iframe title="Dżingiel" tabindex="-1" src="dzingiel/'+(kr?"krotki.html":"")+'?czysto=1"></iframe><div class="dzpb"><button class="btn" id="dzpx">← Wróć do panelu</button><button class="btn ghost" id="dzpr">Odtwórz ponownie</button></div>';
+  function play(){try{f.contentWindow.QuozDzingiel.play("start",{podtytul:QT+(QS?" · "+QS:""),audio:au,kolory:dzKol()})}catch(e){}}
+  function key(e){if(e.key==="Escape")close()}
+  function close(){au.pause();ov.remove();document.removeEventListener("keydown",key)}
+  document.body.appendChild(ov);f=ov.querySelector("iframe");document.addEventListener("keydown",key);
+  /* telefon pozwala na dźwięk tylko elementowi uruchomionemu dotknięciem, a ramka wczytuje się chwilę później */
+  au.muted=true;var gest=au.play().then(function(){au.pause()}).catch(function(){}),ram=new Promise(function(r){f.onload=r});
+  Promise.all([gest,ram]).then(function(){au.muted=false;if(ov.isConnected)play()});
+  document.getElementById("dzpx").onclick=close;document.getElementById("dzpr").onclick=function(){au.muted=false;play()};document.getElementById("dzpx").focus()}
  /* próba quizu: pytania w kolejności i wyglądzie z gry, bez uruchamiania gry */
  function review(){var L=D.use.map(qOfRow).filter(function(x){return x}),i=0;if(!L.length){toast("Do gry nie trafia żadne pytanie. Sprawdź kategorię i aktywne pytania.",1);return}
   var ov=document.createElement("div");ov.className="aover";document.body.appendChild(ov);

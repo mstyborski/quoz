@@ -20,10 +20,13 @@
   #podtytul { font-size: min(2.8vw, 4.6vh); color: var(--drugi); margin-top: 1.6vh; }
   #pomoc { position: fixed; left: 0; right: 0; bottom: 4vh; text-align: center; font-size: 18px; color: var(--drugi); }
   body.czysto #pomoc { display: none; }
+  #wroc { position: fixed; left: 12px; top: calc(12px + env(safe-area-inset-top)); z-index: 5; padding: 12px 16px; border-radius: 12px; font: 600 16px/1.2 system-ui, sans-serif; text-decoration: none; color: var(--tekst); background: var(--tlo); border: 1px solid var(--drugi); }
+  body.czysto #wroc { display: none; }
 </style>
 </head>
 <body>
 <canvas id="tlo"></canvas>
+<a id="wroc" href="../../">← Wróć</a>
 <div id="scena">
   <svg id="logo" viewBox="0 0 1000 270" role="img" aria-label="QUOZ">
     <g><circle cx="120" cy="130" r="100"/><path d="M176 186 L236 246"/></g>
@@ -106,6 +109,8 @@
     t0 = null; rysuj(0); au.currentTime = 0; au.onplaying = ruszaj;
     return au.play().catch(() => { au.onplaying = null; ruszaj(); });   // dźwięk zablokowany: sama animacja
   }
+  // powrót: w aplikacji z ekranu początkowego telefonu nie ma przycisku „wstecz”
+  $("wroc").addEventListener("click", e => { e.stopPropagation(); if (history.length > 1 && document.referrer.startsWith(location.origin + "/")) { e.preventDefault(); history.back(); } });
   addEventListener("click", () => play());
   addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); play(); } });
   window.QuozDzingiel = { play, cues: CUES };

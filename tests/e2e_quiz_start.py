@@ -32,7 +32,7 @@ with sync_playwright() as p:
     adminp = ctx.new_page(); adminp.set_viewport_size({"width": 1200, "height": 900})
     adminp.goto(B + "/v2/#admin/prowadzenie"); adminp.wait_for_selector("#jgs")
     check("lobby: dżingiel wyłączony", adminp.input_value("#jgs") == "Nie")
-    adminp.select_option("#jgs", "Krótki"); adminp.wait_for_selector('#runbox a[href="dzingiel/krotki.html"]')
+    adminp.select_option("#jgs", "Krótki"); adminp.wait_for_selector("#jgp")
     shot(adminp, "panel-lobby")
     pc = br.new_context(viewport={"width": 390, "height": 800}, has_touch=True); block_cdn(pc)
     ph = pc.new_page(); ph.goto(B + "/v2/"); ph.fill("#nm", "Ala"); ph.click("#go")
@@ -43,7 +43,7 @@ with sync_playwright() as p:
     shot(tv, "tv-lobby")
     # zmiana dżingla w lobby: ekran podmienia ramkę i dźwięk bez ponownego kliknięcia
     check("ekran wczytał krótki dżingiel", "krotki.html" in tv.get_attribute("#dzin", "src"))
-    adminp.bring_to_front(); adminp.select_option("#jgs", "Sylwestrowy"); adminp.wait_for_selector('#runbox a[href="dzingiel/"]'); tv.bring_to_front()
+    adminp.bring_to_front(); adminp.select_option("#jgs", "Sylwestrowy"); tv.bring_to_front()
     tv.wait_for_function("!document.querySelector('#dzin').src.includes('krotki')"); tv.wait_for_timeout(1000)
     tv.evaluate("window.__au=[];const P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){__au.push(this);return P.call(this)};0")
     tv.keyboard.press("Space"); t0 = time.time()
@@ -93,6 +93,16 @@ with sync_playwright() as p:
     f = tv.frames[-1]; check("krótki dżingiel w kolorach ekranu", f.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--tlo').trim()") == tv.evaluate("getComputedStyle(document.body).getPropertyValue('--bg').trim()"))
     tv.wait_for_selector(".timer", timeout=6000); d = time.time() - t0; check("po krótkim pytanie po ok. 4,5 s (%.1f s)" % d, 4 < d < 6.5)
     setv(JING, "Nie"); host("reset"); host("start"); check("bez dżingla gra rusza od razu", state()["phase"] == "question")
+    # podgląd dżingla w panelu na telefonie: wraca w trakcie i po zakończeniu, panel zostaje na miejscu
+    host("reset"); mc = br.new_context(viewport={"width": 390, "height": 760}, has_touch=True, is_mobile=True); block_cdn(mc); mc.add_init_script("localStorage.setItem('pin','1213');window.__a2=[];const P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){__a2.push(this);return P.call(this)}")
+    m = mc.new_page(); m.on("pageerror", lambda e: errs.append(str(e))); snd = "(()=>{const a=__a2[__a2.length-1];return{t:a.currentTime,p:a.paused,m:a.muted}})()"
+    for w, plik in [("Krótki", "krotki"), ("Sylwestrowy", "start")]:
+        setv(JING, w); m.goto(B + "/v2/?r=" + plik + "#admin/prowadzenie"); m.wait_for_selector("#jgp"); m.tap("#jgp"); m.wait_for_selector(".dzp"); m.wait_for_timeout(1800); a = m.evaluate(snd)
+        check("podgląd (%s) gra od razu: %s" % (w, a), a["t"] > .5 and not a["p"] and not a["m"]); shot(m, "podglad-" + plik)
+        m.tap("#dzpx"); check("powrót w trakcie: panel, dźwięk cichnie", not m.query_selector(".dzp") and m.is_visible("#jgp") and m.evaluate(snd)["p"] and len(mc.pages) == 1)
+        m.tap("#jgp"); m.wait_for_timeout(9500 if plik == "start" else 4000); m.tap("#dzpr"); m.wait_for_timeout(700); check("ponowne odtworzenie po zakończeniu", 0 < m.evaluate(snd)["t"] < 2); m.tap("#dzpx"); check("powrót po zakończeniu", m.is_visible("#jgp") and not m.query_selector(".dzp"))
+        m.evaluate("location.href='dzingiel/%s'" % ("krotki.html" if plik == "krotki" else "")); m.wait_for_selector("#wroc"); m.touchscreen.tap(200, 500); m.wait_for_timeout(1000); shot(m, "strona-" + plik); m.tap("#wroc"); m.wait_for_selector("#jgp"); check("osobna strona dżingla ma powrót", "/v2/?r=" in m.url)
+    mc.close(); setv(JING, "Nie"); host("start"); time.sleep(.5)
     # długie pytanie mieści się na ekranie
     q = [x for x in adm(op="load")["questions"] if x["id"] == state()["q"]["id"]][0]; v = q["v"][:]; v[1] = "Bardzo długie pytanie, które zajmuje kilka wierszy na ekranie. " * 8
     adm(op="qsave", row=q["row"], orig=q["v"][1], v=v); tv.reload(); tv.wait_for_selector(".qbig"); time.sleep(1)

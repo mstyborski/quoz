@@ -25,10 +25,14 @@
   #pomoc b { color: #e9c86a; font-weight: 600; }
   body.czysto #pomoc { display: none; }
   body.ukryj-kursor { cursor: none; }
+  @media (pointer: fine) { body.ukryj-kursor #wroc:not(:hover):not(:focus-visible) { opacity: .35; } }
+  #wroc { position: fixed; left: 12px; top: calc(12px + env(safe-area-inset-top)); z-index: 5; padding: 12px 16px; border-radius: 12px; font: 600 16px/1.2 system-ui, sans-serif; text-decoration: none; color: #e9c86a; background: rgba(5,5,5,.7); border: 1px solid #8d7440; }
+  body.czysto #wroc { display: none; }
 </style>
 </head>
 <body>
 <canvas id="tlo"></canvas>
+<a id="wroc" href="../../">← Wróć</a>
 <div id="scena">
   <svg id="logo" viewBox="-20 -20 1040 300" aria-label="QUOZ">
     <defs>
@@ -396,6 +400,8 @@
     else if (k === "h") document.body.classList.toggle("czysto");
     else if (k === "l") $("plik").click();
   });
+  // powrót: w aplikacji z ekranu początkowego telefonu nie ma przycisku „wstecz”
+  $("wroc").addEventListener("click", e => { e.stopPropagation(); if (history.length > 1 && document.referrer.startsWith(location.origin + "/")) { e.preventDefault(); history.back(); } });
   addEventListener("click", () => play(tryb));
   $("plik").addEventListener("change", e => {
     const f = e.target.files[0]; if (!f) return;
