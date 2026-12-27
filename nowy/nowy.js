@@ -41,7 +41,7 @@
     ['fisz', 'Talie fiszek', 'Karty, części przedmiotów i dostęp grup', 'fiszki/#admin'], ['mat', 'Baza zadań maturalnych', 'Arkusze, animacje, opowieści', 'matura/#admin'],
     ['kolo', 'Materiały kółka', 'Slajdy, zadania i wykłady spotkań', 'kolo/#panel'], ['impr', 'Zaproszenia', 'Wydarzenie, zadania gości i pytania do quizu', 'impreza/#admin']];
   const SK = { dzienna: 'Dzienna', notatki: 'Notatki', tablica: 'Tablica', morska: 'Morska', nokturn: 'Nokturn', daltonizm: 'Bezpieczna dla daltonistów', stokrotki: 'Stokrotki', maki: 'Maki', japonia: 'Japonia', misa: 'Misa tybetańska', alhambra: 'Alhambra' };
-  const PODR = [['quiz', 'Quiz'], ['glosowanie', 'Głosowanie i opinie'], ['impo', 'Impostor'], ['pytania', 'Pytania z sali'], ['test', 'Sprawdzian'], ['fiszki', 'Fiszki'], ['matura', 'Matura'], ['kolo', 'Kółko olimpijskie'], ['impreza', 'Impreza'], ['metryki', 'Metryki'], ['scenariusze', 'Scenariusze zajęć'], ['serwis', 'Wdrożenia, kopie i kłopoty']];
+  const PODR = [['quiz', 'Quiz'], ['glosowanie', 'Głosowanie i opinie'], ['impo', 'Impostor'], ['pytania', 'Pytania z sali'], ['test', 'Sprawdzian'], ['fiszki', 'Fiszki'], ['matura', 'Matura'], ['kolo', 'Kółko olimpijskie'], ['impreza', 'Impreza'], ['regaty', 'Regaty'], ['metryki', 'Metryki'], ['scenariusze', 'Scenariusze zajęć'], ['serwis', 'Wdrożenia, kopie i kłopoty']];
 
   // ---------- urządzenie ----------
   // PIN-y paneli: ta sama lista co w quoz-nav.js (zgodność sprawdza tests/e2e_nowy.py)

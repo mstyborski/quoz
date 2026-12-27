@@ -9,7 +9,7 @@ function ok(c, m) { n++; if (!c) { fails++; console.log('  BŁĄD: ' + m); } }
 async function post(o, ip) { const r = await fetch(BASE + '/exec', { method: 'POST', headers: { 'Content-Type': 'text/plain', 'x-test-ip': ip }, body: JSON.stringify(o) }); return r.json(); }
 const OP = {
   qmatura: { type: 'admin', op: 'load' }, qquiz: { type: 'admin', op: 'load' }, qtest: { type: 'host', cmd: 'state' }, pytania: { type: 'host', cmd: 'check' },
-  impo: { type: 'host', cmd: 'check' }, fiszki: { type: 'admin', op: 'load' }, qkolo: { type: 'admin', op: 'load' }, qimpreza: { type: 'admin', op: 'wydarzenia' },
+  impo: { type: 'host', cmd: 'check' }, fiszki: { type: 'admin', op: 'load' }, qkolo: { type: 'admin', op: 'load' }, qimpreza: { type: 'admin', op: 'wydarzenia' }, qregaty: { type: 'admin', op: 'load' },
 }[M];
 const pin = (p, ip, dev) => post({ ...OP, pin: p, ...(dev ? { dev } : {}) }, ip);
 const zly = () => '9' + String(1000000 + seq++);

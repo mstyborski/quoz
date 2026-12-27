@@ -1,4 +1,4 @@
-# 12. Metryki w jednym miejscu
+# 13. Metryki w jednym miejscu
 
 Zestawienie wszystkich liczb, które pokazują panele. Szczegóły i przykłady są w rozdziałach modułów.
 
@@ -25,6 +25,15 @@ Zestawienie wszystkich liczb, które pokazują panele. Szczegóły i przykłady 
 | głosy na pytanie | liczba urządzeń, które zagłosowały „▲” |
 | podobieństwo pytań | ≥ 2 wspólne słowa (≥ 4 litery) i ≥ połowa słów krótszego pytania |
 | autorzy (Podsumowanie) | liczba różnych urządzeń, które zadały pytanie |
+
+## Q Regaty
+
+| Metryka | Definicja |
+| --- | --- |
+| dni do startu | pełne dni od dziś do pierwszego dnia najbliższych regat |
+| starty, zwycięstwa, razy na podium | zakończone starty rodzaju „Puchar Polski” i „Mistrzostwa Polski”; podium to miejsca 1–3 |
+| słupek na wykresie | (liczba załóg − miejsce + 1) / liczba załóg; pełna wysokość to zwycięstwo; bez startów, w których brakuje wyniku lub liczby załóg |
+| liczba startów osoby | starty, w których osoba była sternikiem albo w załodze, wszystkie rodzaje regat |
 
 ## Q Impreza
 

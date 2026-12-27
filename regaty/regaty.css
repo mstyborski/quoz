@@ -1,0 +1,66 @@
+/* Q Regaty: to, czego nie ma w nowy/nowy.css (układ) i nowy/skorki.css (kolory skórek). */
+:root{--woda:color-mix(in srgb,var(--ac) 20%,var(--bg));--lad:var(--bg);--obok:color-mix(in srgb,var(--mu) 22%,var(--bg))}
+:root,html[data-sk=dzienna]{--woda:#cfe0ec;--lad:#f7f4ea;--obok:#e6e9e6}
+html[data-sk=notatki]{--woda:#c4d5f2;--lad:#fdf8e6;--obok:#efe6d4}
+html:is([data-sk=morska],[data-sk=nokturn],[data-sk=tablica],[data-sk=gatsby]){--woda:color-mix(in srgb,var(--hero) 82%,#000);--lad:var(--card);--obok:color-mix(in srgb,var(--card) 45%,var(--bg))}
+.ik{width:24px;height:24px;flex:none}
+.wst{width:44px;height:44px;display:grid;place-items:center;margin-left:-10px;flex:none;text-decoration:none}
+.top .wst.pr{margin:0 -10px 0 0}
+.hero{position:relative}.hero small{color:var(--hmu);font-size:15px}
+.hero .top .qi{width:38px;height:38px;flex:none}
+.licz{display:flex;align-items:flex-end;gap:12px;margin:12px 0 2px}
+.licz strong{font:800 84px/.82 "Red Hat Display",Arial,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+html[data-sk=notatki] .licz strong{font-family:Nunito,Arial;font-weight:900}
+.licz span{font-weight:700;font-size:18px;line-height:1.2;padding-bottom:2px}
+.hero .naz{margin:14px 0 0;font-weight:700;font-size:18px;line-height:1.3;color:inherit;overflow-wrap:anywhere}
+.lodka{position:absolute;right:16px;top:60px;width:96px;pointer-events:none}.hero .naz,.hero .go{position:relative}
+/* łódka zamiast rysunków skórek w nagłówku: jedno pod drugim byłoby nieczytelne */
+html[data-sk=notatki] .hero{background:var(--wosk) 0 0/190px,var(--hero)}html[data-sk=tablica] .hero{background:var(--hero)}
+@media(max-width:339px){.lodka{width:78px}}
+html[data-sk] .go.dr{background:var(--card);color:var(--tx)}html[data-sk=notatki] .go.dr{background:var(--wosk) 20px 50px/190px,var(--card)}
+html[data-sk] .hero .go.dr{background:none;color:inherit;box-shadow:inset 0 0 0 2px var(--hmu)}
+.sec .go,.hero .go{width:100%;margin-top:14px;max-width:560px}
+.w{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 0;border-top:1px solid var(--bd);width:100%;text-decoration:none}
+.w.p{border-top:0}.w>.g{flex:1}.w b{display:block;line-height:1.3;overflow-wrap:anywhere}
+.mce{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;background:var(--card)}
+.mce.p1{background:var(--bt);color:var(--btx)}.mce.p3{box-shadow:inset 0 0 0 3px var(--bt);background:none}.mce.pl{background:none;box-shadow:inset 0 0 0 2px var(--mu)}
+.mce.d{width:84px;height:84px;font-size:34px}
+.ch{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;scrollbar-width:none}
+.ch button{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--bd)}
+.ch button[aria-pressed=true]{border-color:var(--ac);background:var(--card);font-weight:700;box-shadow:inset 0 0 0 1px var(--ac)}
+.map{display:block;width:100%;background:var(--woda);touch-action:manipulation}
+.map .pl{fill:var(--lad);stroke:var(--mu);stroke-width:1.2;vector-effect:non-scaling-stroke}.map .ob{fill:var(--obok)}
+.map g{cursor:pointer}.map g:focus-visible{outline:none}.map g:focus-visible circle:last-child{stroke:var(--tx);stroke-width:3}
+.map text{font-weight:700;fill:var(--tx);paint-order:stroke;stroke:var(--lad);stroke-linejoin:round}
+.mapw{position:relative}.zoom{position:absolute;right:12px;bottom:12px;background:var(--bg);border-radius:12px;min-height:44px;padding:0 14px;font-weight:700}
+dialog .mapw{margin-top:12px;border-radius:16px;overflow:hidden}
+.kk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:16px}.kk div{border-radius:16px;padding:10px 12px;background:var(--card)}
+.kk b{display:block;font:800 30px/1.1 "Red Hat Display",Arial}html[data-sk=notatki] .kk b{font-family:Nunito,Arial;font-weight:900}
+html[data-sk=notatki] .kk div{background:var(--wosk) 0 0/190px,#f8df9f}html[data-sk=notatki] .kk div:nth-child(2){background-color:#c5e3cb}html[data-sk=notatki] .kk div:nth-child(3){background-color:#f6cabf}
+html[data-sk=notatki] .kk small{color:var(--hmu)}
+.pas{display:flex;align-items:flex-end;gap:3px;height:112px;margin-top:16px}.pas i{flex:1;background:var(--mu);opacity:.5;border-radius:3px 3px 0 0;min-height:4px}.pas i.p1{background:var(--bt);opacity:1}
+.lata{display:flex;padding:4px 0 6px;font-size:13px;color:var(--mu);gap:3px}.lata span{overflow:hidden}
+.nt{display:block;width:100%;background:var(--card);border-radius:16px;padding:12px 14px;margin-top:8px;white-space:pre-line;overflow-wrap:anywhere}
+html[data-sk=notatki] .nt{background:var(--wosk) 0 0/190px,#f8df9f}html[data-sk=notatki] .nt small{color:var(--hmu)}
+.nt small{white-space:normal;margin-bottom:2px}
+.wys{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}.wys span{min-width:38px;height:38px;padding:0 6px;border-radius:10px;background:var(--card);display:grid;place-items:center;font-weight:700}
+.wys .p1{background:var(--bt);color:var(--btx)}.wys .od{background:none;box-shadow:inset 0 0 0 1.5px var(--bd);color:var(--mu);text-decoration:line-through}
+.info{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.info dt{color:var(--mu)}.info dd{margin:0;overflow-wrap:anywhere;font-weight:500}
+.sec p{margin:0 0 8px;max-width:62ch}
+.lista{display:flex;flex-wrap:wrap;gap:8px}.lista button{min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);font-weight:500}
+.f textarea{display:block;width:100%;min-height:52px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);padding:12px;margin-top:6px;font:inherit;font-size:16px;line-height:1.45;resize:vertical}
+.f.dwa{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.f.dwa>label,.f.col>label{display:block;font-weight:500}
+.f small{margin-top:4px;font-weight:400}
+details>summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;border-top:1px solid var(--bd)}
+.stopka{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));background:var(--bg);padding:4px 0 calc(14px + env(safe-area-inset-bottom));margin-bottom:calc(-20px - env(safe-area-inset-bottom));z-index:1}
+.stopka .go{width:100%}.gr{color:var(--er);font-weight:700;min-height:48px;width:100%;text-align:center;margin-top:6px}
+.menu>*{display:flex;align-items:center;min-height:52px;width:100%;border-top:1px solid var(--bd);font-weight:500;text-decoration:none}
+.siec{background:var(--card);padding:10px 18px;font-size:14.5px}
+.log{max-width:440px;margin:auto;width:100%}
+.log input{display:block;width:100%;min-height:56px;font-size:22px;letter-spacing:.12em;border:2px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);padding:0 14px;margin-top:8px}
+@media(min-width:900px){
+ .ch{padding-left:max(32px,calc((100% - 1040px)/2));padding-right:max(32px,calc((100% - 1040px)/2));flex-wrap:wrap}
+ .dwie{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;max-width:1104px;margin:auto;padding:0 32px;align-items:start}.dwie .sec{padding-left:0;padding-right:0}
+ .dwie .mapw{position:sticky;top:16px;border-radius:20px;overflow:hidden}
+ .lodka{right:max(40px,calc((100% - 1040px)/2));top:40px;width:150px}
+}

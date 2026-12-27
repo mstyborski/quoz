@@ -15,6 +15,7 @@ QUOZ to rodzina narzędzi do zajęć i nauki, które działają w przeglądarce 
 | Q Matura | `matura/` (kod ucznia) | `matura/#admin` | kurs maturalny z prognozą wyniku i raportem przed spotkaniem |
 | Q Koło | `kolo/` (kod grupy) | `kolo/#panel`, tablica `kolo/#tablica/SP` | kółko olimpijskie: slajdy, zadania, praca własna |
 | Q Impreza | `impreza/?w=KOD` (osobisty link) | `impreza/#admin`, ekran `impreza/#sala/KOD` | zaproszenie, odpowiedzi gości, kto co przynosi, pytania do Quizu |
+| Q Regaty | – (na razie tylko właściciel) | `regaty/` | pamiętnik startów w regatach, mapa, notatki |
 
 Moduły są od siebie niezależne. Każdy ma własny serwer, własny PIN panelu i własne dane, więc zmiana w jednym nie dotyka pozostałych.
 
@@ -28,6 +29,6 @@ O dostępie decyduje wyłącznie serwer. Panel bez właściwego PIN-u nic nie po
 
 ## Jak czytać ten podręcznik
 
-Rozdziały 2–11 opisują moduły: co widzi uczestnik, co robi prowadzący i jak liczone są liczby w panelu. Rozdział 12 zbiera wszystkie metryki w jednym miejscu, rozdział 13 podsuwa scenariusze zajęć, a rozdział 14 opisuje wdrożenia, kopie zapasowe i typowe kłopoty. Pole „Szukaj” u góry zawęża podręcznik do fragmentów z danym słowem. Przycisk „Drukuj” zapisuje całość jako PDF.
+Rozdziały 2–12 opisują moduły: co widzi uczestnik, co robi prowadzący i jak liczone są liczby w panelu. Rozdział 13 zbiera wszystkie metryki w jednym miejscu, rozdział 14 podsuwa scenariusze zajęć, a rozdział 15 opisuje wdrożenia, kopie zapasowe i typowe kłopoty. Pole „Szukaj” u góry zawęża podręcznik do fragmentów z danym słowem. Przycisk „Drukuj” zapisuje całość jako PDF.
 
 Metodologię Q Matury (model pomiaru, kalibracja, sygnały, bibliografia) opisuje szczegółowo osobny podręcznik metodologiczny w panelu Q Matury. Tu jest jego streszczenie.

@@ -40,6 +40,7 @@ kontraktem i wpisania jego adresu w `quoz-config.js`.
 | test | `config` | `start`, `resume`, `save`, `ping`, `host` | (polecenia jako `cmd` w `host`) |
 | kolo | `config`, `board`, `slajd` | `login`, `stan`, `odp`, `wsk`, `gotowe`, `pomoc`, `slajdy`, `admin` | `load`, `group`, `delGroup`, `settings`, `addStudents`, `setStudent`, `delStudent`, `exportStudent`, `meeting`, `delMeeting`, `task`, `delTask`, `moveTask`, `import`, `reveal`, `hide`, `live`, `postepy`, `prez`, `slajd`, `prezSet`, `delPrez`, `prezToken` |
 | impreza | `config`, `wydarzenie`, `sala`, `logo` | `gosc` (`op`: `ja`, `odpowiedz`, `wezZadanie`, `oddajZadanie`, `zapiszPytanie`, `usunPytanie`, `usunMojeDane`), `admin` | `wydarzenia`, `zestawienie`, `zapiszWydarzenie`, `zapiszLogo`, `dodajGoscia`, `edytujGoscia`, `usunGoscia`, `zapiszZadanie`, `usunZadanie`, `usunPrzydzial`, `kolejnosc`, `moderujPytanie`, `eksportCsv`, `eksportQuiz`, `trybSali`, `ogloszenie`, `usunWydarzenie` |
+| regaty | `config` | `admin` | `load`, `zapisz`, `usun`, `notatka`, `usunNotatke`, `miejsce`, `osoba`, `wczytaj` (z `proba: 1` tylko sprawdza plik) |
 | matura | `config` | `login`, `sync`, `admin`, `survey`, `meet`, `konta` | `load`, `student`, `add`, `set`, `defaults`, `discussed`, `delStudent`, `exportStudent`, `addTeacher`, `setTeacher`, `meetAdd`, `meetSet`, `stats`, `survey`, `logowanie`, `accounts` |
 
 \* `gpsubmit` i `claim` zapisują dane mimo metody GET (zgodność wsteczna). Na nowym serwerze warto przyjmować je
@@ -202,6 +203,14 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   `api.callmebot.com/whatsapp.php` na numery z `wydarzenia.whatsapp` (klucz CallMeBot zapisany przy wydarzeniu, nie wraca do przeglądarki).
   Ciekawostki i pytania gościa to osobne wpisy (dodanie w transakcji z blokadą wiersza gościa, poprawa i usunięcie po `id`),
   najwyżej tyle, ile osób w odpowiedzi (para co najmniej 2), więc kilka osób z jednego linku nie nadpisuje sobie wpisów.
+
+- **Q Regaty** (`supabase/functions/qregaty/`, schemat `qregaty`, adres `…/functions/v1/qregaty` w `QUOZ_API.regaty`, od 2026-12-27).
+  Bez arkusza Google. Etap 1: jedyną rolą jest właściciel (PIN z `wspolne.prowadzacy`), publicznych odczytów z danymi nie ma. Tabele:
+  `starty` (stały `klucz` RRRR-NN; ponowne wczytanie pliku trafia w ten sam wiersz), `notatki` (przy starcie albo samodzielne,
+  `poziom` dla przyszłych widoków załogi i sekcji), `miejsca` (położenie miejscowości spoza listy w `regaty/mapa.js`). Każde
+  polecenie oddaje cały pamiętnik, a strona trzyma jego kopię w `localStorage.qr_dane` do czytania bez zasięgu. Dane startów
+  i nazwiska nie trafiają do repozytorium: właściciel wczytuje je z pliku CSV w panelu. Imiona i nazwiska załogi można poprawić
+  albo usunąć we wszystkich startach jednym poleceniem (`osoba`). PESEL-i ani danych kontaktowych moduł nie przyjmuje.
   Podgląd współgospodarza (`type: podglad`): kod wydarzenia i 16-znakowy kod z `wydarzenia.podglad` (fragment adresu), ten sam
   limit błędnych prób co u gości; zwraca odpowiedzi, uwagi, jedzenie i zadania gości, bez ich kodów, pytań i ciekawostek.
 

@@ -133,3 +133,14 @@ bash tests/supabase/uruchom.sh qimpreza          # qimpreza_test.js (API: limit 
 IMPREZA_SHOTS=/tmp/zrzuty bash tests/supabase/uruchom.sh qimpreza   # to samo ze zrzutami ekranu
 bash tests/supabase/uruchom.sh qimpreza serwer   # tylko baza i serwer: http://localhost:8801/impreza/#admin
 ```
+
+## Q Regaty
+
+Serwer `supabase/functions/qregaty` na lokalnym Postgresie (port 8802, PIN właściciela 1213 i zmyślone osoby, tylko dane testowe):
+
+```
+bash tests/supabase/uruchom.sh qregaty           # qregaty_test.js (API: dostęp, starty, notatki, wczytanie pliku, osoby, miejsca),
+                                                 # e2e_regaty.py (telefon: pamiętnik, mapa, plik, praca bez sieci, skórki)
+REGATY_SHOTS=/tmp/zrzuty bash tests/supabase/uruchom.sh qregaty     # to samo ze zrzutami ekranu
+bash tests/supabase/uruchom.sh qregaty serwer    # tylko baza i serwer: http://localhost:8802/regaty/
+```

@@ -7,7 +7,8 @@
 #         bash tests/supabase/uruchom.sh qquiz      (Q Quiz: testy e2e Quizu i Głosowań, 65 graczy, arkusz; „qquiz serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh qkolo      (Q Koło: test API i e2e ucznia, tablicy i panelu; „qkolo serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh qimpreza   (Q Impreza: test API i e2e gościa, panelu i ekranu sali; „qimpreza serwer” – sam serwer)
-#         bash tests/supabase/uruchom.sh limity     (limity prób PIN-ów i kodów we wszystkich ośmiu modułach, około minuty)
+#         bash tests/supabase/uruchom.sh qregaty    (Q Regaty: test API i e2e pamiętnika, mapy i wczytywania pliku; „qregaty serwer” – sam serwer)
+#         bash tests/supabase/uruchom.sh limity     (limity prób PIN-ów i kodów we wszystkich dziewięciu modułach, około minuty)
 #         bash tests/supabase/uruchom.sh logowanie  (Q Matura: tylko logowanie przez Google, Apple i e-mail na atrapie Supabase Auth)
 #         bash tests/supabase/uruchom.sh serwer     (tylko baza i serwer na porcie 8794, do ręcznego oglądania)
 # Wymagania: Postgres 16 (initdb, pg_ctl), Deno (np. npm i -g deno), Python 3 z Playwright.
@@ -34,9 +35,9 @@ $P -d $DB -c "do \$\$ begin create role anon nologin; exception when duplicate_o
 for f in supabase/migrations/*.sql; do $P -d $DB -f "$f"; done
 
 export DATABASE_URL="postgres://postgres@localhost:$PORT_PG/$DB"
-if [[ "${1:-}" == limity ]]; then   # limity prób: wszystkie serwery na jednej bazie, porty 8811–8818
+if [[ "${1:-}" == limity ]]; then   # limity prób: wszystkie serwery na jednej bazie, porty 8811–8819
   PIDS=(); trap 'kill ${PIDS[*]} 2>/dev/null' EXIT; FAIL=0; p=8811; L=()
-  for m in "qmatura serwer.ts" "qquiz serwer_qquiz.ts" "qtest serwer_qtest.ts" "impo serwer_moduly.ts impo" "pytania serwer_moduly.ts pytania" "fiszki serwer_moduly.ts fiszki" "qkolo serwer_qkolo.ts" "qimpreza serwer_qimpreza.ts"; do
+  for m in "qmatura serwer.ts" "qquiz serwer_qquiz.ts" "qtest serwer_qtest.ts" "impo serwer_moduly.ts impo" "pytania serwer_moduly.ts pytania" "fiszki serwer_moduly.ts fiszki" "qkolo serwer_qkolo.ts" "qimpreza serwer_qimpreza.ts" "qregaty serwer_qregaty.ts"; do
     set -- $m; f=$2; n=$1; shift 2
     "$DENO" run --allow-net --allow-read --allow-env tests/supabase/$f "$@" $p > /tmp/quoz_limity_$n.log 2>&1 & PIDS+=($!); L+=("$n:$p"); p=$((p+1))
   done
@@ -116,6 +117,17 @@ if [[ "${1:-}" == qimpreza ]]; then   # Q Impreza: serwer na porcie 8801, test A
   # plik z eksportu pytań przechodzi przez tę samą walidację co wczytanie pliku w panelu Quizu (normQ)
   "$DENO" eval "import { normQ } from './supabase/functions/qquiz/app.ts'; const r = JSON.parse(Deno.readTextFileSync('/tmp/qimpreza_quiz.json')); const e = r.slice(1).map((x) => normQ(x).error).filter(Boolean); if (r.length < 2 || e.length) { console.log('Eksport do Quizu: ' + (e.join('; ') || 'brak pytań')); Deno.exit(1); } console.log('Eksport do Quizu: ' + (r.length - 1) + ' pytania przyjęte przez normQ Quizu.'); const k = JSON.parse(Deno.readTextFileSync('/tmp/qimpreza_kto.json')); const ek = k.slice(1).map((x) => normQ(x).error).filter(Boolean); if (k.length < 2 || ek.length) { console.log('Runda Kto to: ' + (ek.join('; ') || 'brak')); Deno.exit(1); } console.log('Runda Kto to: ' + (k.length - 1) + ' pytania przyjęte przez normQ Quizu.');" || FAIL=1
   python3 tests/e2e_impreza.py http://localhost:8801 ${IMPREZA_SHOTS:-} || FAIL=1
+  exit $FAIL
+fi
+if [[ "${1:-}" == qregaty ]]; then   # Q Regaty: serwer na porcie 8802, test API i test e2e
+  "$DENO" run --allow-net --allow-read --allow-env tests/supabase/serwer_qregaty.ts 8802 > /tmp/quoz_qregaty.log 2>&1 &
+  SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT
+  for i in $(seq 1 60); do curl -sf "http://localhost:8802/exec?action=config" >/dev/null && break; sleep 1; done
+  curl -sf "http://localhost:8802/exec?action=config" >/dev/null || { cat /tmp/quoz_qregaty.log; exit 1; }
+  if [[ "${2:-}" == serwer ]]; then echo "Serwer: http://localhost:8802/regaty/  (Ctrl+C kończy)"; wait $SRV; exit; fi
+  FAIL=0
+  node tests/supabase/qregaty_test.js http://localhost:8802 || FAIL=1
+  python3 tests/e2e_regaty.py http://localhost:8802 ${REGATY_SHOTS:-} || FAIL=1
   exit $FAIL
 fi
 if [[ "${1:-}" == qtest ]]; then   # Q Test: serwer na porcie 8795, e2e_test.py i symulacja 65 osób naraz

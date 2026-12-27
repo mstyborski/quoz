@@ -22,7 +22,7 @@ ol{padding-left:20px}
 </head>
 <body><div class="wrap">
 <h1>Nowy PIN właściciela QUOZ</h1>
-<p class="note">PIN właściciela otwiera panele Q Matury, Q Koła i Q Imprezy. Ta strona liczy jego skrót w przeglądarce (PBKDF2, ten sam zapis co serwer). Sam PIN nigdzie nie jest wysyłany ani zapisywany; do bazy trafia tylko skrót.</p>
+<p class="note">PIN właściciela otwiera panele Q Matury, Q Koła, Q Imprezy i Q Regat. Ta strona liczy jego skrót w przeglądarce (PBKDF2, ten sam zapis co serwer). Sam PIN nigdzie nie jest wysyłany ani zapisywany; do bazy trafia tylko skrót.</p>
 <div class="card">
 <h2>1. Wpisz nowy PIN</h2>
 <label for="p1">Nowy PIN (8–20 cyfr)</label><input id="p1" type="password" inputmode="numeric" autocomplete="new-password">
@@ -63,7 +63,7 @@ ol{padding-left:20px}
       $('sql').textContent =
         "insert into wspolne.prowadzacy (login, rola, imie, pin_hash) values ('', 'owner', 'właściciel', '" + h + "')\n" +
         "  on conflict (login) do update set pin_hash = excluded.pin_hash;\n" +
-        "delete from wspolne.limity where klucz like 'qi_pin%' or klucz like 'qm_pin%' or klucz like 'qk_pin%';\n" +
+        "delete from wspolne.limity where klucz like 'qi_pin%' or klucz like 'qm_pin%' or klucz like 'qk_pin%' or klucz like 'qr_pin%';\n" +
         "select kod as \"kod wydarzenia\", nazwa, termin from qimpreza.wydarzenia order by utworzono;";
       $('out').hidden = false; $('p1').value = ''; $('p2').value = '';
       $('out').scrollIntoView({ behavior: 'smooth' });
