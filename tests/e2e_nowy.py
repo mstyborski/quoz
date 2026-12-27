@@ -110,12 +110,12 @@ with sync_playwright() as p:
     ns.append(h.locator('.plaza b').count() == 1 and h.evaluate("Promise.all(['foto/plaza.webp','foto/plaza-szeroka.webp'].map(u=>fetch(u).then(r=>r.ok))).then(a=>a.every(Boolean))") and h.evaluate("[...document.querySelectorAll('img.sy')].length>=9&&[...document.querySelectorAll('img.sy')].every(i=>i.naturalWidth>0)") and h.evaluate("document.documentElement.scrollWidth<=innerWidth")); shot(h, 'trwa-plaza')
     gs = []   # postęp gry: stan Quizu podstawiony, bo w tym teście żadna gra nie trwa
     h.route('**/*full=1*', lambda r: r.fulfill(status=200, headers={'Access-Control-Allow-Origin': '*'}, content_type='application/json', body='{"mode":"live","phase":"question","i":3,"n":12,"joined":18,"startedAt":1000,"now":2000}'))
-    for k in ('galeria', 'galeria-mat', 'galeria-jasna'):
+    for k in ('galeria', 'galeria-jasna'):
         h.evaluate(f"localStorage.setItem('quoz_nowy_sk','{k}')"); h.reload(); h.wait_for_selector('.sec .trwa'); h.wait_for_function("[...document.querySelectorAll('img.ilu')].length>=10&&[...document.querySelectorAll('img.ilu')].every(i=>i.naturalWidth>0)")
-        gs.append(boki(h) and 'Pytanie 4 z 12, 18 graczy' in h.inner_text('.nx') and h.get_attribute('.nx .pas', 'style') == '--p:33%' and h.locator('.qi').count() == 0 and h.locator('.ilu[src*=matowe]').count() == (h.locator('.ilu').count() if k == 'galeria-mat' else 0)); shot(h, 'trwa-' + k)
+        gs.append(boki(h) and 'Pytanie 4 z 12, 18 graczy' in h.inner_text('.nx') and h.get_attribute('.nx .pas', 'style') == '--p:33%' and h.locator('.qi').count() == 0); shot(h, 'trwa-' + k)
         h.click('.live a[href="#okno/test"]'); h.wait_for_selector('#dlg[open] .hd .ilu'); h.wait_for_timeout(700); gs.append(h.locator('#dlg .go.wide').is_visible()); shot(h, 'okno-' + k)
         h.click('#dlg [data-a=zam]'); h.wait_for_selector('#dlg', state='hidden'); h.wait_for_timeout(600); gs.append(h.evaluate("!location.hash.includes('okno')&&![...document.querySelectorAll('.ilu')].some(e=>e.style.viewTransitionName)"))
-    h.unroute('**/*full=1*'); ok(all(gs), 'Galeria ciemna, matowa i jasna: ilustracje, postęp gry, okno otwiera się i zamyka ' + str(gs))
+    h.unroute('**/*full=1*'); ok(all(gs), 'Galeria ciemna i jasna: ilustracje, postęp gry, okno otwiera się i zamyka ' + str(gs))
     ok(all(ns), 'Misa, Japonia, Alhambra, Hygge, Plaża: scena z liczbą osób, tekst obok niej'); h.goto(BASE + '#okno/konto'); h.wait_for_selector('#dlg[open]')
     h.click('[data-a="skin:notatki"]'); h.reload(); ok(h.evaluate("document.documentElement.dataset.sk") == 'notatki', 'skórka zostaje po odświeżeniu')
     h.goto(BASE + '#okno/konto'); h.click('[data-a=uczestnik]'); h.wait_for_selector('text=Mam kod'); ok(not h.locator('#bar').is_visible(), 'widok uczestnika bez paska prowadzącego'); shot(h, 'uczestnik-notatki')

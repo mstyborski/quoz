@@ -1,4 +1,4 @@
-// Ilustracje modułów (skórka „Galeria”), rysowane w SVG bez wzorów z zewnątrz. Użycie: node nowy/narzedzia/ilustracje.js -> nowy/ilu/<id>.webp i nowy/ilu/matowe/<id>.webp (800 x 900)
+// Ilustracje modułów (skórka „Galeria”), rysowane w SVG bez wzorów z zewnątrz. Użycie: node nowy/narzedzia/ilustracje.js -> nowy/ilu/<id>.webp (800 x 900)
 const fs=require('fs'),{chromium}=require('playwright');
 let seed=7;const R=(a=1,b)=>{seed=(seed*16807)%2147483647;const u=seed/2147483647;return b===undefined?u*a:a+u*(b-a)};
 const P=a=>a[Math.floor(R(a.length))],n=v=>(+v).toFixed(1);
@@ -80,10 +80,11 @@ I.impreza=()=>{let s=`<defs>${lin('m1','#2a0a5e','#f0217a')}<clipPath id="mk"><c
  let k='';const cl=['#ff3d7f','#ffd84a','#25d0c3','#fff','#7b5cff','#ff8a2e','#c9b8ff','#3b1fae'];
  for(let j=-5;j<5;j++){const a0=j*Math.PI/10,a1=(j+1)*Math.PI/10,y0=164+98*Math.sin(a0),y1=164+98*Math.sin(a1),m=98*Math.cos((a0+a1)/2);for(let i=-6;i<6;i++){const x0=200+m*Math.sin(i*Math.PI/12),x1=200+m*Math.sin((i+1)*Math.PI/12);k+=r(n(x0+1.5),n(y0+1.5),n(Math.max(.5,x1-x0-3)),n(Math.max(.5,y1-y0-3)),2,P(cl))}}
  s+=`<g clip-path="url(#mk)">${k}<path d="M260 60C330 130 310 240 210 272H320V60Z" fill="#1a0540" opacity=".38"/></g>`+p('M150 96L158 116L178 124L158 132L150 152L142 132L122 124L142 116Z','#fff');
- // kieliszki
- const gl=(x,a,f)=>g(`translate(${x} 326) rotate(${a})`,l('M0 48V104','#fff',7)+l('M-26 106H26','#fff',8)+p('M-32 -62H32L25 26C22 56 -22 56 -25 26Z','#ffffff55')+p('M-29 -24H29L24 24C21 50 -21 50 -24 24Z',f)+c(-8,8,4,'#fff')+c(8,-6,3.5,'#fff')+c(4,24,3,'#fff')+l('M-19 -48L-16 0','#fff',5));
- s+=gl(152,13,'#ffd84a')+gl(250,-13,'#ff8a2e')+p('M201 236L207 254L225 260L207 266L201 284L195 266L177 260L195 254Z','#fff');
- for(let i=0;i<44;i++){const x=R(400),y=R(270,446);if(Math.abs(x-200)<92&&y<440)continue;s+=g(`translate(${n(x)} ${n(y)}) rotate(${n(R(180))})`,P([0,1])?r(-7,-3.5,14,7,2,P(cl.slice(0,6))):c(0,0,5,P(cl.slice(0,6))))}
+ // prezent
+ s+=g('translate(200 372) rotate(-3)',r(-74,-42,148,112,10,'#25d0c3')+r(-74,-42,148,20,0,'#0b7f77')+r(-15,-42,30,112,0,'#ffd84a')+r(-86,-70,172,38,9,'#4be0d4')+r(-17,-70,34,38,0,'#ffe680')
+  +p('M0 -70C-20 -126 -76 -122 -70 -90C-66 -72 -26 -68 0 -70Z','#ffd84a')+p('M0 -70C20 -126 76 -122 70 -90C66 -72 26 -68 0 -70Z','#ffd84a')+p('M-8 -72C-20 -102 -52 -106 -52 -90C-50 -78 -26 -74 -8 -72Z','#f0a81e')+p('M8 -72C20 -102 52 -106 52 -90C50 -78 26 -74 8 -72Z','#f0a81e')+r(-14,-84,28,24,9,'#ffe680')
+  +[[-46,-2],[44,6],[-42,44],[48,46]].map(([x,y])=>c(x,y,7,'#fff')).join(''));
+ for(let i=0;i<44;i++){const x=R(400),y=R(270,446);if(Math.abs(x-200)<98)continue;s+=g(`translate(${n(x)} ${n(y)}) rotate(${n(R(180))})`,P([0,1])?r(-7,-3.5,14,7,2,P(cl.slice(0,6))):c(0,0,5,P(cl.slice(0,6))))}
  s+=l('M-4 300C30 280 40 330 70 310S96 350 70 372','#25d0c3',9)+l('M404 306C372 290 360 336 336 322S310 360 334 380','#ffd84a',9);
  return s};
 
@@ -119,29 +120,38 @@ I.fiszki=()=>{let s=`<defs>${lin('f1','#ff9ac9','#ff5f8f')}${lin('f2','#1b2a8f',
  for(const[x,y,f]of[[346,214,'#ffe14d'],[36,266,'#fff'],[366,52,'#6b3fe0'],[30,48,'#25d0c3'],[350,400,'#fff']])s+=p(`M${x} ${y-15}L${x+5} ${y-5}L${x+15} ${y}L${x+5} ${y+5}L${x} ${y+15}L${x-5} ${y+5}L${x-15} ${y}L${x-5} ${y-5}Z`,f);
  return s};
 
-I.kolo=()=>{let s=`<defs>${lin('k1','#0b8f5b','#053b3a')}</defs>`+r(0,0,400,450,0,'url(#k1)');
- // siatka kół Apoloniusza (krzywizny całkowite, twierdzenie Kartezjusza)
- const X=196,Y=246,S=178,cl=['#ff5a36','#ffd84a','#25d0c3','#ff8cc6','#fff3cf','#4d8dff','#ff9d2e','#7b3ff2'];let out=[];
- const N=(a,b,d,e)=>{const k=2*(a.k+b.k+d.k)-e.k;return{k,x:(2*(a.k*a.x+b.k*b.x+d.k*d.x)-e.k*e.x)/k,y:(2*(a.k*a.y+b.k*b.y+d.k*d.y)-e.k*e.y)/k}};
- const rec=(a,b,d,e,t)=>{const m=N(a,b,d,e);if(S/m.k<2.4)return;out.push([m,t]);rec(a,b,m,d,t+1);rec(a,d,m,b,t+1);rec(b,d,m,a,t+1)};
- const O={k:-1,x:0,y:0},A={k:2,x:-.5,y:0},B={k:2,x:.5,y:0},C={k:3,x:0,y:2/3},D={k:3,x:0,y:-2/3};
- out.push([A,0],[B,1],[C,2],[D,3]);rec(O,A,C,B,4);rec(O,B,C,A,5);rec(A,B,C,O,6);rec(O,A,D,B,5);rec(O,B,D,A,4);rec(A,B,D,O,7);
- s+=c(X,Y,S+9,'#ffd84a')+c(X,Y,S,'#062a33');
- for(const[m,t]of out){const q=S/m.k,x=X+m.x*S,y=Y+m.y*S;s+=c(x,y,q-.6,cl[t%8]);if(q>16){s+=c(x,y,q*.72,cl[(t+3)%8])+c(x,y,q*.44,cl[(t+5)%8]);if(q>40)for(let i=0;i<12;i++)s+=g(`rotate(${i*30} ${n(x)} ${n(y)})`,c(x,y-q*.86,q*.055,'#062a33')+p(`M${n(x)} ${n(y-q*.7)}L${n(x+q*.09)} ${n(y-q*.5)}H${n(x-q*.09)}Z`,'#062a33'));s+=c(x,y,q*.16,'#062a33')}}
- // cyrkiel
- s+=l('M298 -6V34','#ffd84a',18)+l('M290 62L196 246','#0b0c16',19)+l('M289 62L200 236','#fff3cf',9)+l('M308 62L360 160','#0b0c16',19)+l('M308 62L356 152','#ff5a36',9)+l('M196 246L191 257','#fff',5)+l('M360 160L366 176','#ffd84a',10)+c(299,52,25,'#0b0c16')+c(299,52,15,'#ffd84a')+c(299,52,5,'#0b0c16');
- return s};
+// Kółko: parkietaż {6,4} płaszczyzny hiperbolicznej w modelu Poincarégo. Kafelki przechodzą na siebie przez półobroty wokół środków boków,
+// a każdy bok jest krzywą symetryczną względem swojego środka, więc wszystkie kafelki są przystające i szczelnie do siebie pasują.
+I.kolo=()=>{const X=200,Y=250,S=168,p6=6,q4=4,PI=Math.PI;
+ const m=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],ad=(a,b)=>[a[0]+b[0],a[1]+b[1]],cj=a=>[a[0],-a[1]],dz=(a,b)=>{const d=b[0]**2+b[1]**2;return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},e=t=>[Math.cos(t),Math.sin(t)],sk=(a,k)=>[a[0]*k,a[1]*k];
+ // izometria z -> (az+b)/(b*z+a*)
+ const T=(M,z)=>dz(ad(m(M[0],z),M[1]),ad(m(cj(M[1]),z),cj(M[0]))),Z=(M,N)=>[ad(m(M[0],N[0]),m(M[1],cj(N[1]))),ad(m(M[0],N[1]),m(M[1],cj(N[0])))];
+ const rv=Math.sqrt(Math.cos(PI/p6+PI/q4)/Math.cos(PI/p6-PI/q4)),F0=.2,V=k=>sk(e(F0+2*PI*k/p6),rv);
+ const c2=rv*Math.cos(PI/p6),h2=rv*Math.sin(PI/p6),D=(c2*c2+h2*h2+1)/(2*c2),ra=Math.sqrt(D*D-1),rm=D-ra;   // rm: odległość środka boku
+ const Sr=k=>sk(e(F0+2*PI*(k+.5)/p6),rm),prz=(o,z)=>dz(ad(z,o),ad([1,0],m(cj(o),z)));   // przesunięcie 0 -> o
+ const N=k=>{const o=Sr(k),n=1/(1-rm*rm),i=[0,1];return[m(i,[(1+rm*rm)*n,0]),m(i,sk(o,-2*n))]};   // półobrót wokół środka boku
+ const bok=(k,g=14)=>{const o=Sr(k),a=prz(sk(o,-1),V(k)),out=[];for(let j=0;j<=g;j++){const t=1-2*j/g,w=ad(sk(a,t),m(a,[0,.62*Math.sin(PI*t)*1]));out.push(prz(o,w))}return out};
+ const pro=(k,g=10)=>{const v=V(k),o=[];for(let j=0;j<=g;j++){const s=j/g;o.push(m(sk(v,s),e(.55*Math.sin(PI*s))))}return o};
+ const pl=(a,b)=>[...Array(p6).keys()].map(k=>[...pro(k,a),...bok(k,b),...pro((k+1)%p6,a).reverse()]),plat=pl(10,14),gladki=pl(40,70);
+ const HUE=[['#ff5a36','#ffb199'],['#ffd23f','#fff0a8'],['#17c3b2','#a5efe6'],['#3d6bff','#b3c6ff'],['#ff5fa2','#ffc4dd'],['#8a4bff','#d5bfff'],['#ff9124','#ffd3a1'],['#6fce3c','#cdf2b2']];
+ let kol=[{M:[[1,0],[0,0]],c:[0,0],w:0}],wsz=[...kol];const zn=z=>wsz.find(t=>Math.hypot(t.c[0]-z[0],t.c[1]-z[1])<.0025*(1-z[0]**2-z[1]**2)+1e-6);
+ while(kol.length){const nx=[];for(const t of kol)for(let k=0;k<p6;k++){const M=Z(t.M,N(k)),n=1/Math.sqrt(M[0][0]**2+M[0][1]**2-M[1][0]**2-M[1][1]**2);M[0]=sk(M[0],n);M[1]=sk(M[1],n);const z=T(M,[0,0]);if(Math.hypot(...z)>.991||zn(z))continue;const o={M,c:z,w:t.w+1};wsz.push(o);nx.push(o)}kol=nx}
+ // barwy: inna niż u wszystkich kafelków ze wspólnym bokiem albo wierzchołkiem
+ const hd=(a,b)=>{const u=prz(sk(a,-1),b);return Math.hypot(...u)};
+ const prog=hd(T(wsz[0].M,[0,0]),T(Z(N(0),N(1)),[0,0]))*1.0001,li0=[0,0,0,0,0,0,0,0];
+ for(const t of wsz){const z=wsz.filter(o=>o!==t&&o.b!==undefined&&hd(o.c,t.c)<Math.max(prog,.86)).map(o=>o.b),w=[...Array(8).keys()].filter(b=>!z.includes(b)).sort((x,y)=>li0[x]-li0[y]);t.b=w.length?w[0]:0;li0[t.b]++}
+ const pk=z=>n(X+S*z[0])+' '+n(Y+S*z[1]);
+ let s=`<defs>${lin('k1','#0fa36b','#06403c')}</defs>`+r(0,0,400,450,0,'url(#k1)')+c(X,Y,S+9,'#fff')+c(X,Y,S,'#101436');
+ for(const t of wsz){const g0=S*(1-t.c[0]**2-t.c[1]**2);(g0>14?gladki:plat).forEach((q,k)=>{s+=p('M'+q.map(z=>pk(T(t.M,z))).join('L')+'Z',HUE[t.b][k%2],g0>14?`stroke="#101436" stroke-width="${n(Math.min(3,g0*.02))}" stroke-linejoin="round"`:'');
+   if(g0>26){const o=T(t.M,m(sk(e(F0+2*PI*(k+.5)/p6),.33),e(.42))),q=S*(1-o[0]**2-o[1]**2)*.027;s+=c(X+S*o[0],Y+S*o[1],q*1.5,'#fff')+c(X+S*o[0],Y+S*o[1],q*.8,'#101436')}})}
+ return s+c(X,Y,S+4,'none','stroke="#fff" stroke-width="9"')+txt(200,59,29,'#fff','α + β + γ &lt; π','style="font-family:CMU Serif,serif;font-weight:700"')};
 
 (async()=>{const b=await chromium.launch(),pg=await b.newPage({viewport:{width:400,height:450},deviceScaleFactor:2});
  const f=x=>fs.readFileSync(x).toString('base64'),v=__dirname+'/../../vendor/fonts/quoz/',NAZ={quiz:'quiz',glosowanie:'glos',pytania:'pyt',test:'test',impostor:'impo',impreza:'impr',matura:'mat',fiszki:'fisz',kolo:'kolo'};
  for(const[id,fn]of Object.entries(I)){
   await pg.setContent(`<style>@font-face{font-family:RH;src:url(data:font/woff2;base64,${f(v+'red-hat-display.woff2')});font-weight:300 900}body{margin:0}svg{display:block;position:absolute}</style><svg viewBox="0 0 400 450" width="400" height="450">${fn()}</svg><svg width="400" height="450" style="mix-blend-mode:soft-light;opacity:.38"><filter id="z"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="400" height="450" filter="url(#z)"/></svg>`);
   await pg.evaluate(()=>document.fonts.ready);
-  // druga wersja „matowa”: przygaszone barwy, jaśniejsza czerń, złamana biel i ziarno papieru
-  for(const mat of[0,1]){
-  if(mat)await pg.evaluate(()=>{const[o,z]=document.querySelectorAll('svg');o.style.filter='saturate(.88) contrast(.92) brightness(.98)';z.style.opacity=.5;z.querySelector('feTurbulence').setAttribute('baseFrequency','.55');
-   document.body.insertAdjacentHTML('beforeend','<div style="position:absolute;width:400px;height:450px;background:#f3e4c8;opacity:.05"></div>')});
   const png=(await pg.screenshot()).toString('base64');
   const w=await pg.evaluate(async(b)=>{const i=new Image();i.src='data:image/png;base64,'+b;await i.decode();const k=document.createElement('canvas');k.width=i.width;k.height=i.height;k.getContext('2d').drawImage(i,0,0);return k.toDataURL('image/webp',.86)},png);
-  fs.writeFileSync(`${__dirname}/../ilu/${mat?'matowe/':''}${NAZ[id]}.webp`,Buffer.from(w.split(',')[1],'base64'))}}
+  fs.writeFileSync(`${__dirname}/../ilu/${NAZ[id]}.webp`,Buffer.from(w.split(',')[1],'base64'))}
  await b.close()})();
