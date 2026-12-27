@@ -27,7 +27,7 @@
     quiz: { n: 'Quiz', u: 'v2/', d: 'Gra na żywo i wyzwania', p: 'Pytania i ranking', pin: 'pin', m: [['Prowadzenie quizu', 'v2/#admin/prowadzenie', 'gra start pytania'], ['Ekran dla sali', 'v2/#tv', 'rzutnik telewizor'], ['Wyniki quizów', 'v2/#admin/wyniki', 'historia raport'], ['Grand Prix', 'v2/#gp', 'rundy klasyfikacja'], ['Quizy bliskich', 'v2/#admin/bliscy', 'rodzina znajomi osobny quiz']] },
     glos: { n: 'Głosowanie', u: 'v2/?glosowanie', d: 'Oddaj głos albo opinię', p: 'Głosy i opinie sali', pin: 'pin', m: [['Prowadzenie głosowania', 'v2/#admin/glosowanie', 'tematy ankieta opinie'], ['Ekran dla sali', 'v2/?glosowanie#tv', 'rzutnik telewizor'], ['Historia głosowań', 'v2/#historia', 'wyniki raport']] },
     pyt: { n: 'Pytania z sali', u: 'pytania/', d: 'Zapytaj bez podpisu', p: 'Pytania bez podpisu', pin: 'qp_pin', m: [['Wszystkie sesje', 'pytania/#host', 'pytania zajęcia wykład xlsx']] },
-    test: { n: 'Sprawdzian', u: 'test/', d: 'Kolokwium na telefonie', p: 'Test na telefonie', m: [] },
+    test: { n: 'Kolokwium', u: 'test/', d: 'Test na telefonie', p: 'Test na telefonie', m: [] },
     impo: { n: 'Impostor', u: 'impo/', d: 'Kto nie zna hasła?', p: 'Gra z hasłem', pin: 'impo_pin', m: [['Prowadzenie gry', 'impo/#host', 'impostor gra'], ['Gra na jednym telefonie', 'impo/#jeden', 'bez sieci podawanie'], ['Baza haseł', 'impo/#admin', 'słowa kategorie']] },
     impr: { n: 'Impreza', u: 'impreza/', d: 'Zaproszenie i odpowiedzi', p: 'Goście i zadania', pin: 'qi_pin', m: [['Panel gospodarza', 'impreza/#admin', 'goście zaproszenie wydarzenie jedzenie']] },
     mat: { n: 'Matura', u: 'matura/', d: 'Zadania z arkuszy CKE, krok po kroku', p: 'Uczniowie, spotkania, raporty', pin: 'qm_pin', m: [['Panel Matury', 'matura/#admin', 'uczniowie raport spotkania konta nauczyciele statystyki kalendarz']] },
@@ -37,13 +37,13 @@
   const LIVE = ['quiz', 'glos', 'pyt', 'test', 'impo', 'impr'], NAUKA = ['mat', 'fisz', 'kolo'];
   const TRESCI = [
     ['quiz', 'Pytania quizu', 'Pytania, ustawienia i wczytywanie z pliku', 'v2/#admin'], ['glos', 'Tematy głosowań', 'Pytania do sali i opinie', 'v2/#admin/glosowanie'],
-    ['test', 'Sprawdziany', 'Zadania redaguje się w arkuszu testu, podgląd jest w panelu', '#okno/test'], ['impo', 'Hasła Impostora', 'Kategorie i własne hasła', 'impo/#admin'],
+    ['test', 'Kolokwia', 'Zadania redaguje się w arkuszu testu, podgląd jest w panelu', '#okno/test'], ['impo', 'Hasła Impostora', 'Kategorie i własne hasła', 'impo/#admin'],
     ['fisz', 'Talie fiszek', 'Karty, części przedmiotów i dostęp grup', 'fiszki/#admin'], ['mat', 'Baza zadań maturalnych', 'Arkusze, animacje, opowieści', 'matura/#admin'],
     ['kolo', 'Materiały kółka', 'Slajdy, zadania i wykłady spotkań', 'kolo/#panel'], ['impr', 'Zaproszenia', 'Wydarzenie, zadania gości i pytania do quizu', 'impreza/#admin']];
   const SK = { dzienna: 'Dzienna', plaza: 'Plaża', galeria: 'Galeria', 'galeria-jasna': 'Galeria jasna', hygge: 'Hygge', notatki: 'Notatki', tablica: 'Tablica', morska: 'Morska', nokturn: 'Nokturn', daltonizm: 'Bezpieczna dla daltonistów', stokrotki: 'Stokrotki', maki: 'Maki', japonia: 'Japonia', misa: 'Misa tybetańska', alhambra: 'Alhambra' };
   // palety na próbę: główna, akcent i szczegóły (barwy w skorki.css); po wyborze właściciela zostaną wybrane, reszta zniknie
   const PAL = { szmaragd: 'Szmaragd i koral', sliwka: 'Śliwka i złoto', petrol: 'Morska zieleń i słonecznik', indygo: 'Indygo i łosoś', grafit: 'Grafit i limonka', kasztan: 'Kasztan i turkus' };
-  const PODR = [['quiz', 'Quiz'], ['glosowanie', 'Głosowanie i opinie'], ['impo', 'Impostor'], ['pytania', 'Pytania z sali'], ['test', 'Sprawdzian'], ['fiszki', 'Fiszki'], ['matura', 'Matura'], ['kolo', 'Kółko olimpijskie'], ['impreza', 'Impreza'], ['regaty', 'Regaty'], ['metryki', 'Metryki'], ['scenariusze', 'Scenariusze zajęć'], ['serwis', 'Wdrożenia, kopie i kłopoty']];
+  const PODR = [['quiz', 'Quiz'], ['glosowanie', 'Głosowanie i opinie'], ['impo', 'Impostor'], ['pytania', 'Pytania z sali'], ['test', 'Kolokwium'], ['fiszki', 'Fiszki'], ['matura', 'Matura'], ['kolo', 'Kółko olimpijskie'], ['impreza', 'Impreza'], ['regaty', 'Regaty'], ['metryki', 'Metryki'], ['scenariusze', 'Scenariusze zajęć'], ['serwis', 'Wdrożenia, kopie i kłopoty']];
 
   // ---------- urządzenie ----------
   // PIN-y paneli: ta sama lista co w quoz-nav.js (zgodność sprawdza tests/e2e_nowy.py)
@@ -134,7 +134,7 @@
       const b = bliski(), t = trwa[0], ost = M[ls('quoz_nowy_ost')] ? ls('quoz_nowy_ost') : '';
       let g;
       if (t) g = `<a class="nx" href="${esc(adr(t.h))}">${znak(t.n, '', t.k)}<span><h3>Trwa: ${M[t.k].n}</h3><p>${esc(t.t)}</p>${t.p ? `<i class="pas" style="--p:${Math.round(t.p * 100)}%"></i>` : ''}<span class="go">Wróć do prowadzenia</span></span></a>`;
-      else if (plan) g = `<a class="nx" href="${esc(adr('test/?t=' + plan.k + '#host'))}">${znak('✓', '', 'test')}<span><h3>Sprawdzian: ${dzien(plan.d)}</h3><p>${esc(TESTY[plan.k].n)}</p><span class="go">Przejdź do panelu</span></span></a>`;
+      else if (plan) g = `<a class="nx" href="${esc(adr('test/?t=' + plan.k + '#host'))}">${znak('✓', '', 'test')}<span><h3>Kolokwium: ${dzien(plan.d)}</h3><p>${esc(TESTY[plan.k].n)}</p><span class="go">Przejdź do panelu</span></span></a>`;
       else if (ost && !b) g = `<a class="nx" href="#okno/${ost}">${znak('', ost)}<span><h3>${M[ost].n}</h3><p>Ostatnio używany moduł</p><span class="go">Zacznij ponownie</span></span></a>`;
       else g = `<a class="nx" href="#okno/pomoc">${znak('', 'pomoc')}<span><h3>Od czego zacząć?</h3><p>Dobierz moduł do celu</p><span class="go">Pomóż mi wybrać</span></span></a>`;
       return `<div class="hero gl">${G.scena(sk(), t ? esc(t.n) : '')}${marka()}${g}</div><div class="two"><section class="sec">${trwa.length > 1 ? `<h3>Trwa także</h3><div class="rows">${trwa.slice(1).map((x) => wiersz(x.h, x.k, M[x.k].n, x.t, 'trwa')).join('')}</div><h3 style="margin-top:14px">Na żywo</h3>` : '<h3>Na żywo</h3>'}<div class="live">${(b ? ['quiz', 'glos'] : LIVE).map(kafel).join('')}</div></section>` +
@@ -143,11 +143,11 @@
     tresci() { const b = bliski(); return `<div class="hero">${top('Treści')}<p>Pytania, zadania, karty i hasła</p></div><section class="sec"><div class="rows">${TRESCI.filter((x) => !b || /^(quiz|glos)$/.test(x[0])).map((x) => wiersz(x[3], x[0], x[1], x[2])).join('')}</div></section>`; },
     wyniki() {
       const b = bliski(), r = [['v2/#admin/wyniki', 'quiz', 'Quizy', 'Gry, miejsca i trudność pytań'], ['v2/#historia', 'glos', 'Głosowania i opinie', 'Wyniki wcześniejszych tematów']];
-      if (!b) r.push(['#okno/test', 'test', 'Sprawdziany', 'Punkty, odpowiedzi i lista osób'], ['fiszki/#admin', 'fisz', 'Fiszki', 'Postępy i aktywność uczestników'], ['matura/#admin', 'mat', 'Matura', 'Raporty uczniów i prognozy'], ['kolo/#panel', 'kolo', 'Kółko olimpijskie', 'Rozwiązane zadania i obecność']);
+      if (!b) r.push(['#okno/test', 'test', 'Kolokwia', 'Punkty, odpowiedzi i lista osób'], ['fiszki/#admin', 'fisz', 'Fiszki', 'Postępy i aktywność uczestników'], ['matura/#admin', 'mat', 'Matura', 'Raporty uczniów i prognozy'], ['kolo/#panel', 'kolo', 'Kółko olimpijskie', 'Rozwiązane zadania i obecność']);
       return `<div class="hero">${top('Wyniki')}<p>Co było na zajęciach i jak poszło</p></div><div class="two"><section class="sec"><h3>Według modułu</h3><div class="rows">${r.map((x) => wiersz(...x)).join('')}</div></section>` +
         (b ? '' : `<section class="sec"><h3>Ostatnie pytania z sali</h3><div class="rows">${sesje.slice(0, 6).map((s) => wiersz('pytania/#host/' + s.code, 'pyt', s.name, new Date(s.created).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' }) + ', ' + ile(s.n, 'pytanie', 'pytania', 'pytań') + (s.n > s.a ? ', bez odpowiedzi: ' + (s.n - s.a) : ''))).join('') || wiersz('pytania/#host', 'pyt', 'Pytania z sali', ls('qp_pin') ? 'Nie ma jeszcze żadnej sesji' : 'Lista pojawi się po zalogowaniu do panelu')}</div></section>`) + '</div>';
     },
-    szukaj() { return `<div class="hero">${top('Szukaj')}<input class="sf" id="sf" type="search" placeholder="Moduł, sprawdzian, sesja, ustawienie" aria-label="Szukaj w QUOZ" autocomplete="off"></div><section class="sec"><div class="rows" id="sr">${wyszukaj('')}</div></section>`; },
+    szukaj() { return `<div class="hero">${top('Szukaj')}<input class="sf" id="sf" type="search" placeholder="Moduł, kolokwium, sesja, ustawienie" aria-label="Szukaj w QUOZ" autocomplete="off"></div><section class="sec"><div class="rows" id="sr">${wyszukaj('')}</div></section>`; },
     kod() { return `<div class="hero">${marka()}<h1 style="font-size:28px;margin-top:10px">Wpisz kod</h1><form id="fk"><input class="code" id="kodp" maxlength="8" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Kod z ekranu sali" aria-describedby="kerr"><p id="kerr" role="status">Kod widać na ekranie sali, ma zwykle cztery znaki.</p><button class="go wide" style="max-width:420px">Dołącz</button></form></div><section class="sec"><a href="#start">Wróć do listy modułów</a></section>`; }
   };
   function ucz() {
@@ -166,7 +166,7 @@
     });
     TRESCI.filter((x) => !b || /^(quiz|glos)$/.test(x[0])).forEach((x) => o.push([x[3], x[0], x[1], x[2], 'treści edycja']));
     if (!b) {
-      Object.keys(TESTY).forEach((k) => o.push(['test/?t=' + k + '#host', 'test', TESTY[k].n, 'Panel sprawdzianu', 'test kolokwium wyniki ' + k]));
+      Object.keys(TESTY).forEach((k) => o.push(['test/?t=' + k + '#host', 'test', TESTY[k].n, 'Panel kolokwium', 'test sprawdzian wyniki ' + k]));
       sesje.forEach((s) => o.push(['pytania/#host/' + s.code, 'pyt', s.name, 'Pytania z sali, kod ' + s.code, 'sesja']));
     }
     PODR.forEach((p) => o.push(['podrecznik/#' + p[0], '', p[1], 'Podręcznik', 'pomoc instrukcja jak']));
@@ -202,13 +202,13 @@
       const z = zap('test'); if (!TESTY[tw]) tw = TESTY[z.t] ? z.t : Object.keys(TESTY)[0]; if (!tmin) tmin = z.min || 15;
       const c = testy[tw], w = (c && c.win) || {}, otw = w.status === 'open';
       const stan = !c ? '' : w.practice ? 'Tryb ćwiczeń: start jest zawsze otwarty' : otw ? 'Start jest otwarty' + (w.to && czas(w.to) ? ' do ' + czas(w.to).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }) : '') : w.status === 'before' && czas(w.from) ? 'Zaplanowany: ' + dzien(czas(w.from)) : 'Start jest zamknięty';
-      return nagl('test', 'Sprawdzian') + `<form data-f="test"><div class="f col"><label for="otst">Test</label><select id="otst">${Object.keys(TESTY).map((k) => `<option value="${k}"${k === tw ? ' selected' : ''}>${esc(TESTY[k].n)}</option>`).join('')}</select><small style="margin-top:6px">${c ? ile(c.n, 'pytanie', 'pytania', 'pytań') + ', ' + Math.round(c.time / 60) + ' min. ' : ''}${stan}</small></div>` +
+      return nagl('test', 'Kolokwium') + `<form data-f="test"><div class="f col"><label for="otst">Test</label><select id="otst">${Object.keys(TESTY).map((k) => `<option value="${k}"${k === tw ? ' selected' : ''}>${esc(TESTY[k].n)}</option>`).join('')}</select><small style="margin-top:6px">${c ? ile(c.n, 'pytanie', 'pytania', 'pytań') + ', ' + Math.round(c.time / 60) + ' min. ' : ''}${stan}</small></div>` +
         (otw ? '' : `<div class="f"><span>Można zacząć przez</span><div class="st"><button type="button" data-a="min:-5" aria-label="Krócej">−</button><b>${tmin} min</b><button type="button" data-a="min:5" aria-label="Dłużej">+</button></div></div>${wl('okod', 'Wejście z kodem z ekranu', z.kod !== false)}${pin('qt_' + tw + '_pin')}`) + err() +
         (otw ? `<a class="go wide" data-ost="test" href="${adr('test/?t=' + tw + '#host')}">Przejdź do panelu</a>` : '<button class="go wide">Otwórz start</button>') + '</form>' + linki([['Panel i wyniki', 'test/?t=' + tw + '#host'], ['Strona uczestnika', 'test/?t=' + tw]]);
     },
     pomoc: () => nagl('', 'Co chcesz zrobić?') + `<div class="rows">${[
       ['#okno/quiz', 'quiz', 'Ożywić zajęcia grą', 'Quiz: pytania na czas i ranking'], ['#okno/pyt', 'pyt', 'Zebrać pytania od grupy', 'Pytania z sali: bez podpisu, z głosowaniem'],
-      ['#okno/glos', 'glos', 'Poznać zdanie grupy', 'Głosowanie i krótkie opinie na ekranie'], ['#okno/test', 'test', 'Sprawdzić wiedzę', 'Sprawdzian: każdy pisze na telefonie, punkty liczy serwer'],
+      ['#okno/glos', 'glos', 'Poznać zdanie grupy', 'Głosowanie i krótkie opinie na ekranie'], ['#okno/test', 'test', 'Sprawdzić wiedzę', 'Kolokwium: każdy pisze na telefonie, punkty liczy serwer'],
       ['fiszki/#admin', 'fisz', 'Dać materiał do powtórek', 'Fiszki: talie i postępy uczestników'], ['#okno/impo', 'impo', 'Zagrać towarzysko', 'Impostor: jedna osoba nie zna hasła']].filter((x) => !bliski() || /quiz|glos/.test(x[1])).map((x) => wiersz(...x)).join('')}</div><p style="margin:12px 0 0"><small>Za każdym razem jest tak samo: Ty uruchamiasz moduł, na ekranie sali pojawia się kod, a uczestnicy dołączają telefonem, bez zakładania konta. Wyjątkiem są Fiszki, w których każdy ma własny pseudonim i PIN.</small></p>`,
     konto: () => {
       const s = document.documentElement.dataset.sk;
@@ -256,7 +256,7 @@
     const t = (await Promise.all(Object.keys(TESTY).map((x) => pr(get(tUrl(x), 'action=config')).then((c) => c.ok && c.needCode && c.win && /^(open|before)$/.test(c.win.status) ? x : '')))).filter(Boolean);
     if (t.length === 1) { location.href = '../test/?t=' + t[0] + '&k=' + k; return; }
     if (t.length) {
-      pisz('Wybierz swój sprawdzian.'); $('scr').querySelector('.sec').innerHTML = `<h3>Który sprawdzian?</h3><div class="rows">${t.map((x) => wiersz('test/?t=' + x + '&k=' + k, 'test', TESTY[x].n, '')).join('')}</div>`; return;
+      pisz('Wybierz swoje kolokwium.'); $('scr').querySelector('.sec').innerHTML = `<h3>Które kolokwium?</h3><div class="rows">${t.map((x) => wiersz('test/?t=' + x + '&k=' + k, 'test', TESTY[x].n, '')).join('')}</div>`; return;
     }
     pisz(siec ? 'Brak połączenia z serwerem. Spróbuj jeszcze raz.' : 'Nie znaleziono trwającej gry ani sesji z tym kodem. Sprawdź znaki na ekranie sali.', 1);
   }

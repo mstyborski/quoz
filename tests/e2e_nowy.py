@@ -76,7 +76,7 @@ with sync_playwright() as p:
     # zakładki i szukanie
     h.click('.bar a:has-text("Treści")'); h.wait_for_selector('h2:has-text("Treści")'); shot(h, 'tresci')
     h.click('.bar a:has-text("Wyniki")'); h.wait_for_selector('text=Wykład próbny'); ok(True, 'Wyniki: lista sesji pytań z serwera'); shot(h, 'wyniki')
-    h.click('.bar a:has-text("Szukaj")'); h.fill('#sf', 'analiza rzecz'); ok('Panel sprawdzianu' in h.inner_text('#sr'), 'Szukaj: sprawdzian po nazwie przedmiotu')
+    h.click('.bar a:has-text("Szukaj")'); h.fill('#sf', 'analiza rzecz'); ok('Panel kolokwium' in h.inner_text('#sr'), 'Szukaj: sprawdzian po nazwie przedmiotu')
     h.fill('#sf', 'wyklad prob'); ok(kodp in h.inner_text('#sr'), 'Szukaj: sesja bez polskich znaków'); shot(h, 'szukaj'); h.fill('#sf', 'xqxq'); ok('Nic nie pasuje' in h.inner_text('#sr'), 'Szukaj: brak wyników')
     # wszystkie odnośniki prowadzą do istniejących plików
     adr = set()

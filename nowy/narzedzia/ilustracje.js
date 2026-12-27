@@ -88,18 +88,12 @@ I.impreza=()=>{let s=`<defs>${lin('m1','#2a0a5e','#f0217a')}<clipPath id="mk"><c
  s+=l('M-4 300C30 280 40 330 70 310S96 350 70 372','#25d0c3',9)+l('M404 306C372 290 360 336 336 322S310 360 334 380','#ffd84a',9);
  return s};
 
-// znak Q Matury (pierścień prognozy z kreską celu, matura/ikona.svg) w barwach Galerii; w środku pejzaż z sinusoid z pasami jak w sumach całkowych
-I.matura=()=>{const N='#101436',PI=Math.PI,X=200,Y=225,K=16,C=['#ff5a36','#ff9124','#ffd23f','#6fce3c','#17c3b2','#3d6bff','#8a4bff','#ff5fa2'],J=['#ff8d72','#ffb869','#ffe99a','#a6e680','#6fe3d6','#7d9bff','#b48cff','#ff9cc6'];
- const pt=(q,t)=>n(X+q*Math.sin(t))+' '+n(Y-q*Math.cos(t)),W=118,Z=184;
+// znak Q Matury (pierścień prognozy z kreską celu, matura/ikona.svg) w barwach Galerii; promienie tła przechodzą przez wnętrze pierścienia, żeby znak się odznaczał
+I.matura=()=>{const N='#101436',PI=Math.PI,X=200,Y=225,K=16,Z=184,W=112,C=['#ff5a36','#ff9124','#ffd23f','#6fce3c','#17c3b2','#3d6bff','#8a4bff','#ff5fa2'],pt=(q,t)=>n(X+q*Math.sin(t))+' '+n(Y-q*Math.cos(t));
  let s=r(0,0,400,450,0,'#2b46d8');for(let i=0;i<32;i+=2)s+=p(`M${X} ${Y}L${pt(420,PI*i/16)}L${pt(420,PI*(i+1)/16)}Z`,'#3d6bff');
- for(let i=0;i<K;i++){const a=2*PI*i/K,b=2*PI*(i+1)/K;s+=p(`M${pt(Z,a)}A${Z} ${Z} 0 0 1 ${pt(Z,b)}L${pt(W,b)}A${W} ${W} 0 0 0 ${pt(W,a)}Z`,i<K*.75?C[(i+1)%8]:'#c4dbff',`stroke="${N}" stroke-width="3.6" stroke-linejoin="round"`)}
- s+=`<clipPath id="mk"><circle cx="${X}" cy="${Y}" r="${W}"/></clipPath><g clip-path="url(#mk)">`+r(0,0,400,450,0,'#1c1259');
- [['#8a4bff',150],['#ff5fa2',120],['#ff5a36',92],['#ff9124',65],['#ffd23f',40]].forEach(([f,q])=>s+=c(234,187,q,f,`stroke="${N}" stroke-width="3"`));
- for(let i=0;i<6;i++){const F=x=>Y+W*(-.12+i*.21)-W*(.3-i*.03)*Math.sin((1+i*.4)*PI*(x-X)/W*.95+i*1.9+2.2),m=12+i*2,a=X-W-4,L=2*W+8,d=(u,v)=>[...Array(81)].map((_,j)=>(j?'L':'M')+n(u+(v-u)*j/80)+' '+n(F(u+(v-u)*j/80))).join('');
-  s+=p(d(a,a+L)+`L${a+L} 460L${a} 460Z`,C[5-i]);for(let q=1;q<m;q+=2){const u=a+L*q/m,v=a+L*(q+1)/m;s+=p(d(u,v)+`L${n(v)} 460L${n(u)} 460Z`,J[5-i])}
-  s+=l(d(a,a+L),N,3.6)}
- const t=2*PI*.875,k=`M${pt(198,t)}L${pt(110,t)}`;
- return s+'</g>'+c(X,Y,W,'none',`stroke="${N}" stroke-width="5"`)+l(k,N,30)+l(k,'#fff',18)};
+ for(let i=0;i<K;i++){const a=2*PI*i/K,b=2*PI*(i+1)/K;s+=p(`M${pt(Z,a)}A${Z} ${Z} 0 0 1 ${pt(Z,b)}L${pt(W,b)}A${W} ${W} 0 0 0 ${pt(W,a)}Z`,i<K*.75?C[(i+1)%8]:'#dbe7ff',`stroke="${N}" stroke-width="3.6" stroke-linejoin="round"`)}
+ const t=2*PI*.875,k=`M${pt(200,t)}L${pt(102,t)}`;
+ return s+l(k,N,32)+l(k,'#fff',19)};
 
 I.fiszki=()=>{let s=`<defs>${lin('f1','#ff9ac9','#ff5f8f')}${lin('f2','#1b2a8f','#0d1350')}</defs>`+r(0,0,400,450,0,'url(#f1)');
  s+=c(196,206,190,'#ffc2dc','opacity=".55"');

@@ -81,6 +81,29 @@ with sync_playwright() as p:
         check("powrót do listy graczy zachowuje imiona", pg.locator("#llist .ci").count() == 5)
     except Exception as e:
         shot(pg, "blad"); check("przebieg bez wyjątku: " + str(e)[:200], False)
+    # karty w stylu Galerii: tylko przy skórce Galeria z nowego QUOZ; obie odkryte karty mają to samo tło i ten sam układ
+    try:
+        check("bez Galerii karty są bez ilustracji", pg.evaluate("document.documentElement.getAttribute('data-karty')") is None)
+        c2 = br.new_context(viewport={"width": 390, "height": 800}, has_touch=True, device_scale_factor=2)
+        c2.route(re.compile(r"^https?://(?!localhost|127\.0\.0\.1)"), lambda r: r.abort())
+        c2.add_init_script("localStorage.setItem('quoz_nowy_sk','galeria')")
+        g = c2.new_page(); zle = []
+        g.on("response", lambda r: zle.append(r.url) if r.status >= 400 and "/karty/" in r.url else None)
+        g.goto(B + "/impo/#host"); g.fill("#apin", "1213"); g.click("#ago"); g.wait_for_selector("#one"); g.click("#one"); g.wait_for_selector("#lnm")
+        for nm in names: g.fill("#lnm", nm); g.press("#lnm", "Enter")
+        g.click("#lgo"); st = {}
+        for i in range(5):
+            g.wait_for_selector("#lshowc")
+            if i == 0: g.wait_for_timeout(400); shot(g, "6_galeria_zakryta")
+            g.click("#lshowc"); g.wait_for_selector("#lcard"); k = "imp" if g.query_selector("#lcard.imp") else "haslo"
+            st[k] = g.evaluate("(()=>{const a=document.querySelector('#lcard'),b=getComputedStyle(a),i=getComputedStyle(a.querySelector('.in')),w=getComputedStyle(a.querySelector('.word'));return{obraz:b.backgroundImage,wsp:[b.boxShadow,b.paddingTop,b.paddingBottom,i.backgroundColor,w.color].join('|')}})()")
+            g.wait_for_timeout(200); shot(g, "7_galeria_" + k); check("Galeria: karta mieści się na szerokość (" + str(i + 1) + ")", g.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+            g.click("#lhide")
+        check("Galeria: ławica na karcie z hasłem, przebrana ryba u impostora", "lawica" in st["haslo"]["obraz"] and "przebrany" in st["imp"]["obraz"])
+        check("Galeria: rola nie zmienia barw ani układu karty", st["haslo"]["wsp"] == st["imp"]["wsp"])
+        check("Galeria: rysunki kart się wczytują", not zle)
+    except Exception as e:
+        check("karty Galerii bez wyjątku: " + str(e)[:200], False)
     br.close()
 
 bad = [n for n, ok in results if not ok]
