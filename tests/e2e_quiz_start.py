@@ -90,8 +90,15 @@ with sync_playwright() as p:
     tv.keyboard.press("Space"); t0 = time.time(); tv.wait_for_selector("#dzin.on"); tv.wait_for_timeout(900); shot(tv, "tv-krotki-1")
     a = tv.evaluate("(()=>{const a=__au[__au.length-1];return{t:a.currentTime,p:a.paused,m:a.muted,s:a.src}})()"); tv.wait_for_timeout(1100); shot(tv, "tv-krotki-2")
     check("krótki dżingiel gra (" + str(a) + ")", a["t"] > .4 and not a["p"] and not a["m"] and "krotki.mp3" in a["s"])
+    # płynność: pod dżinglem nic się nie rusza, ramka rysuje tylko wtedy, gdy ją widać, a ruch świąteczny nie leży pod kosztownym filtrem
+    RUCH = "document.getAnimations().filter(a=>a.playState==='running'&&a.effect.target.id!=='dzin').length"
+    tv.evaluate("sessionStorage.x=1;QSwieta.set(true);0"); tv.wait_for_selector(".qx-vil img", state="attached"); tv.wait_for_timeout(600)
+    check("w czasie dżingla ozdoby stoją, a strona pod nim jest ukryta", tv.evaluate(RUCH) == 0 and tv.evaluate("getComputedStyle(document.getElementById('app')).visibility") == "hidden")
     f = tv.frames[-1]; check("krótki dżingiel w kolorach ekranu", f.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--tlo').trim()") == tv.evaluate("getComputedStyle(document.body).getPropertyValue('--bg').trim()"))
     tv.wait_for_selector(".timer", timeout=6000); d = time.time() - t0; check("po krótkim pytanie po ok. 4,5 s (%.1f s)" % d, 4 < d < 6.5)
+    tv.wait_for_timeout(900); KL = "new Promise(r=>{const w=document.getElementById('dzin').contentWindow,o=w.requestAnimationFrame;let n=0;w.requestAnimationFrame=f=>{n++;return o.call(w,f)};setTimeout(()=>{w.requestAnimationFrame=o;r(n)},500)})"
+    check("po dżinglu strona wraca, a ukryta ramka nie rysuje", tv.is_visible(".qbig") and tv.evaluate(KL) == 0 and tv.evaluate(RUCH) > 0)
+    check("migotanie wioski poza filtrem", tv.evaluate("document.querySelectorAll('.qx-vil [filter] *').length") == 0); shot(tv, "tv-swieta"); tv.evaluate("QSwieta.set(false);0")
     setv(JING, "Nie"); host("reset"); host("start"); check("bez dżingla gra rusza od razu", state()["phase"] == "question")
     # podgląd dżingla w panelu na telefonie: wraca w trakcie i po zakończeniu, panel zostaje na miejscu
     host("reset"); mc = br.new_context(viewport={"width": 390, "height": 760}, has_touch=True, is_mobile=True); block_cdn(mc); mc.add_init_script("localStorage.setItem('pin','1213');window.__a2=[];const P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){__a2.push(this);return P.call(this)}")

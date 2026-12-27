@@ -173,6 +173,16 @@
     s += '<path d="M14 30q-6 -2 -6 -9q4 2 8 9" fill="' + RED + '"/>';
     return s + '</g></svg>';
   }
+  // Kredkowa faktura (szum i zniekształcenie) jest kosztowna: ruch pod tym filtrem kazał przeglądarce liczyć cały pas domków
+  // od nowa w każdej klatce i zacinał inne animacje na stronie. Dlatego nieruchoma część to obraz, liczony raz, a migoczące
+  // gwiazdy, bombki, dym i machająca ręka leżą w osobnej warstwie bez filtru.
+  function img(svg) { return '<img alt="" src="data:image/svg+xml,' + encodeURIComponent(svg) + '">'; }
+  function villageHtml() {
+    var mv = '', st = village().replace(/<g class="qx-wave">[\s\S]*?<\/g>|<(?:path|circle) class="qx-(?:tw[12]|star|smoke)"[^>]*\/>/g, function (m) {
+      mv += m.indexOf('qx-wave') > 0 ? '<g stroke="' + OUT + '" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">' + m + '</g>' : m; return '';
+    });
+    return img(st) + '<svg viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">' + mv + '</svg>';
+  }
   function garlandUrl() {
     var g = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="46" viewBox="0 0 240 46"><defs>' + FILTER + '</defs><g filter="url(#qx-cr)" stroke="' + OUT + '" stroke-width="1.1" stroke-linejoin="round">' +
       '<path d="M-2 5Q120 34 242 5" fill="none" stroke="#3e6b4c" stroke-width="4.5" stroke-linecap="round"/><path d="M-2 5Q120 34 242 5" fill="none" stroke="' + GRN2 + '" stroke-width="1.6" stroke-dasharray="2 4" stroke-linecap="round"/>';
@@ -190,14 +200,14 @@
   // ---------- warstwa ozdób ----------
   var CSS = [
     '.qx-vil,.qx-top,.qx-snow,.qx-sleigh{position:fixed;pointer-events:none;z-index:-1}',
-    '.qx-vil{left:0;right:0;bottom:var(--qx-off,0px);height:clamp(78px,14.2vw,180px);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 38%);mask-image:linear-gradient(to bottom,transparent,#000 38%)}',
-    '.qx-vil svg{display:block;width:100%;height:100%}',
+    '.qx-vil{left:0;right:0;bottom:var(--qx-off,0px);height:clamp(78px,14.2vw,180px)}',
+    '.qx-vil img,.qx-vil svg{position:absolute;inset:0;display:block;width:100%;height:100%}.qx-vil img{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 38%);mask-image:linear-gradient(to bottom,transparent,#000 38%)}',
     '.qx-top{left:0;right:0;top:0;height:46px;background-repeat:repeat-x;background-size:240px 46px;background-position:center top;opacity:.92}',
     '.qx-snow{inset:0;overflow:hidden}',
     '.qx-snow i{position:absolute;top:-14px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#dbe4ef;box-shadow:0 0 0 1px rgba(110,130,165,.28);opacity:.85;animation:qxfall var(--d) linear var(--dl) infinite}',
     '@keyframes qxfall{0%{transform:translate(0,0)}50%{transform:translate(var(--w),52vh)}100%{transform:translate(0,104vh)}}',
     '.qx-sleigh{left:0;bottom:calc(var(--qx-off,0px) + clamp(78px,14.2vw,180px) * .5);width:clamp(120px,13vw,190px);transform:translateX(-120%);animation:qxride 75s linear 4s infinite}',
-    '.qx-sleigh svg{display:block;width:100%;animation:qxbob 2.6s ease-in-out infinite}',
+    '.qx-sleigh img{display:block;width:100%;animation:qxbob 2.6s ease-in-out infinite}',
     '@keyframes qxride{0%{transform:translate(-120%,22px)}16%{transform:translate(48vw,-14px)}32%{transform:translate(calc(100vw + 10px),4px)}100%{transform:translate(calc(100vw + 10px),4px)}}',
     '@keyframes qxbob{50%{transform:translateY(-5px) rotate(-1.5deg)}}',
     '.qx-vil .qx-tw1{animation:qxtw 3.2s ease-in-out infinite}.qx-vil .qx-tw2{animation:qxtw 4.4s ease-in-out 1.1s infinite}',
@@ -216,8 +226,8 @@
     if (els || !document.body) return;
     if (!document.getElementById('qx-css')) { var st = document.createElement('style'); st.id = 'qx-css'; st.textContent = CSS; document.head.appendChild(st); }
     var top = document.createElement('div'); top.className = 'qx-top'; top.style.backgroundImage = garlandUrl();
-    var vil = document.createElement('div'); vil.className = 'qx-vil'; vil.innerHTML = village();
-    var sl = document.createElement('div'); sl.className = 'qx-sleigh'; sl.innerHTML = sleigh();
+    var vil = document.createElement('div'); vil.className = 'qx-vil'; vil.innerHTML = villageHtml();
+    var sl = document.createElement('div'); sl.className = 'qx-sleigh'; sl.innerHTML = img(sleigh());
     var sn = document.createElement('div'); sn.className = 'qx-snow';
     var h = ''; for (var i = 0; i < 16; i++) {
       var sz = 3 + Math.random() * 5;

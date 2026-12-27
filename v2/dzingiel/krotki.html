@@ -68,7 +68,7 @@
   });
 
   let W = 0, H = 0;
-  function rozmiar() { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+  function rozmiar() { W = innerWidth; H = innerHeight; const d = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.3e6 / Math.max(1, W * H))); cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
   addEventListener("resize", () => { rozmiar(); rysuj(teraz()); });
 
   function rysuj(t) {
@@ -113,7 +113,8 @@
   $("wroc").addEventListener("click", e => { e.stopPropagation(); if (history.length > 1 && document.referrer.startsWith(location.origin + "/")) { e.preventDefault(); history.back(); } });
   addEventListener("click", () => play());
   addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); play(); } });
-  window.QuozDzingiel = { play, cues: CUES };
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  window.QuozDzingiel = { play, stop, cues: CUES };
   ustawKolory(); rozmiar();
   if (P.get("czysto") !== "1") rysuj(CUES.koniec + 2.5);
 })();

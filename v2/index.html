@@ -572,10 +572,13 @@ function tvPage(){
  function dzUnlock(){var a=DZ.a;if(!a||DZ.on||DZ.un)return;DZ.un=1;a.muted=true;a.play().then(function(){if(!DZ.on){a.pause();a.currentTime=0}a.muted=false}).catch(function(){a.muted=false;DZ.un=0})}
  function dzGest(){DZ.snd=true;dzUnlock();var e=document.getElementById("dzh");if(e)e.remove()}
  ["pointerdown","keydown"].forEach(function(e){document.addEventListener(e,dzGest,true)});
- function dzPlay(){DZ.a.muted=false;DZ.f.classList.add("on");try{DZ.f.contentWindow.QuozDzingiel.play("start",{podtytul:QT+(QS?" · "+QS:""),audio:DZ.a,kolory:dzKol()})}catch(e){}}
+ /* w czasie dżingla strona pod nim stoi i nie jest rysowana (śnieg, wioska, ekran gry), a po nim zatrzymuje się sama ramka */
+ function dzTlo(on){var e=document.getElementById("dzstop");if(!on){if(e)e.remove();return}if(e)return;e=document.createElement("style");e.id="dzstop";e.textContent="body>:not(#dzin),body>:not(#dzin) *{animation-play-state:paused!important}body>:not(#dzin){visibility:hidden!important;transition:visibility 0s .4s!important}";document.head.appendChild(e)}
+ function dzStop(){try{DZ.f.contentWindow.QuozDzingiel.stop()}catch(e){}}
+ function dzPlay(){clearTimeout(DZ.s);dzTlo(true);DZ.a.muted=false;DZ.f.classList.add("on");try{DZ.f.contentWindow.QuozDzingiel.play("start",{podtytul:QT+(QS?" · "+QS:""),audio:DZ.a,kolory:dzKol()})}catch(e){}}
  function dzSync(){if(st.mode==="live"&&st.jingle&&!DZ.on)dzLoad(st.jingle==="krotki"?"krotki":"start");
   if(st.phase==="intro"){clearTimeout(DZ.t);DZ.t=setTimeout(tick,Math.max(50,st.startedAt-(Date.now()+off)+60));if(DZ.on===st.game)return;DZ.on=st.game;if(DZ.ready)dzPlay();else DZ.wait=true}
-  else if(DZ.on){DZ.on="";DZ.wait=false;DZ.f.classList.remove("on");DZ.a.pause()}}
+  else if(DZ.on){DZ.on="";DZ.wait=false;DZ.f.classList.remove("on");DZ.a.pause();dzTlo(false);DZ.s=setTimeout(dzStop,500)}}
  /* ranking, przerwa i wynik końcowy w widoku wybranym w ustawieniach (wyniki.js); ta sama scena jest tylko poprawiana, bez powtarzania ruchu */
  function scene(v){stopAudio();document.body.classList.remove("withqr");var b=app.querySelector(".hostbar");if(b)b.remove();
   QWyn.show(app,v,{i:st.i,n:st.n,game:st.game,phase:st.phase,rank:st.rank,podium:st.podium,trank:st.trank,brk:BRK,logo:LOGO,img:function(n){return FOT&&Object.prototype.hasOwnProperty.call(FOT,n)&&FIMG[FOT[n]]||""},qr:function(e){qr(e,100)}});

@@ -15,7 +15,11 @@
   body { font-family: "Poiret One", "Josefin Sans", "Futura", "Century Gothic", "Avenir Next", "Trebuchet MS", sans-serif; color: #e9c86a; cursor: default; }
   #tlo { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
   #scena { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
-  #logo { width: min(62vw, 105vh); height: auto; overflow: visible; will-change: transform, opacity, filter; }
+  /* litery, ich blask i połysk to osobne nieruchome warstwy: w klatce zmienia się tylko przezroczystość i skala */
+  #logopole { width: min(62vw, 105vh); }
+  #logo { position: relative; will-change: transform, opacity; }
+  #logo svg { display: block; width: 100%; height: auto; overflow: visible; }
+  #logo #blask, #logo #polysk { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
   #ozdobnik { width: min(46vw, 78vh); height: auto; margin-top: 3.2vh; overflow: visible; }
   .napis { text-transform: uppercase; text-align: center; background: var(--zloto); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap; }
   #tytul { font-size: min(6.4vw, 10.5vh); letter-spacing: 0.22em; margin-top: 2.6vh; font-weight: 400; line-height: 1.1; filter: drop-shadow(0 0 0.35vh rgba(255, 214, 120, .35)); }
@@ -34,7 +38,8 @@
 <canvas id="tlo"></canvas>
 <a id="wroc" href="../../">← Wróć</a>
 <div id="scena">
-  <svg id="logo" viewBox="-20 -20 1040 300" aria-label="QUOZ">
+  <div id="logopole"><div id="logo">
+  <svg viewBox="-20 -20 1040 300" role="img" aria-label="QUOZ">
     <defs>
       <linearGradient id="g-zloto" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="250">
         <stop offset="0" stop-color="#fff6d0"/>
@@ -64,11 +69,17 @@
         <path d="M790 30 H970 L790 230 H970"/>
       </g>
     </defs>
-    <use href="#litery" stroke="#d8a840" stroke-width="34" filter="url(#poswiata)" id="logo-poswiata"/>
+    <use href="#litery" stroke="#d8a840" stroke-width="34" filter="url(#poswiata)"/>
     <use href="#litery" stroke="url(#g-zloto)" stroke-width="34"/>
     <use href="#litery" stroke="#0a0805" stroke-width="5"/>
-    <use href="#litery" stroke="url(#g-blysk)" stroke-width="34" style="mix-blend-mode:screen"/>
   </svg>
+  <svg id="blask" viewBox="-20 -20 1040 300" aria-hidden="true">
+    <use href="#litery" stroke="#ffd98a" stroke-width="40" filter="url(#poswiata)"/>
+    <use href="#litery" stroke="#fff3c8" stroke-width="34" stroke-opacity=".75"/>
+    <use href="#litery" stroke="#0a0805" stroke-width="5" stroke-opacity=".5"/>
+  </svg>
+  <svg id="polysk" viewBox="-20 -20 1040 300" aria-hidden="true"><use href="#litery" stroke="url(#g-blysk)" stroke-width="34"/></svg>
+  </div></div>
   <svg id="ozdobnik" viewBox="0 0 600 40" aria-hidden="true">
     <g stroke="url(#g-zloto)" fill="none" stroke-width="2.2">
       <path id="oz-l" d="M282 20 H20 M262 13 H70 M262 27 H70" pathLength="1"/>
@@ -132,7 +143,7 @@
 
   const $ = id => document.getElementById(id);
   const cv = $("tlo"), ctx = cv.getContext("2d");
-  const logo = $("logo"), blysk = $("g-blysk"), tytul = $("tytul"), podtytul = $("podtytul");
+  const logo = $("logo"), pole = $("logopole"), blask = $("blask"), polysk = $("polysk"), blysk = $("g-blysk"), tytul = $("tytul"), podtytul = $("podtytul");
   const ozL = $("oz-l"), ozP = $("oz-p"), romb = $("oz-romb"), ozdobnik = $("ozdobnik"), lokal = $("lokal");
 
   // ---------- narzędzia ----------
@@ -147,13 +158,13 @@
   // ---------- płótno ----------
   let W = 0, H = 0, DPR = 1;
   function resize() {
-    DPR = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
+    DPR = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.3e6 / Math.max(1, W * H)));   // na ekranie 4K rysujemy w rozdzielczości Full HD
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    obrazy();
   }
   addEventListener("resize", () => { resize(); draw(); });
-  resize();
 
   // sprite iskry (gwiazdka 4-ramienna z poświatą)
   const spark = document.createElement("canvas"); spark.width = spark.height = 64;
@@ -193,15 +204,14 @@
   }
 
   // ---------- rysowanie ----------
-  function ramka(p, alfa, puls) {
+  function ramkaNa(ctx, p, rozmycie) {
     // podwójna ramka art déco ze schodkowymi narożnikami, rysowana od środka krawędzi
     const m = Math.min(W, H) * .045, s = Math.min(W, H) * .035;
     ctx.save();
-    ctx.globalAlpha = alfa;
     const g = ctx.createLinearGradient(0, 0, W, H);
     g.addColorStop(0, "#f6dc8a"); g.addColorStop(.35, "#a8772a"); g.addColorStop(.5, "#fff0b8"); g.addColorStop(.65, "#a8772a"); g.addColorStop(1, "#f6dc8a");
     ctx.strokeStyle = g;
-    ctx.shadowColor = "rgba(255,210,110,.6)"; ctx.shadowBlur = 6 + 18 * puls;
+    ctx.shadowColor = "rgba(255,210,110,.6)"; ctx.shadowBlur = rozmycie;
     for (const [inset, lw] of [[m, 2.2], [m + s * .45, 1]]) {
       const x0 = inset, y0 = inset, x1 = W - inset, y1 = H - inset, k = s;
       ctx.lineWidth = lw;
@@ -234,24 +244,41 @@
     ctx.restore();
   }
 
-  function promienie(cx, cy, skala, alfa, obrot) {
-    if (alfa <= 0.001) return;
-    const R = Math.hypot(W, H) * .75 * skala, n = 36;
-    ctx.save();
-    ctx.translate(cx, cy); ctx.rotate(obrot);
-    const g = ctx.createRadialGradient(0, 0, R * .05, 0, 0, R);
-    g.addColorStop(0, `rgba(255,226,150,${.42 * alfa})`); g.addColorStop(.35, `rgba(214,168,72,${.2 * alfa})`); g.addColorStop(1, "rgba(160,110,30,0)");
-    ctx.fillStyle = g;
+  function ramka(p, alfa, puls) {
+    ctx.save(); ctx.globalAlpha = alfa;
+    if (p < 1) ramkaNa(ctx, p, 0);
+    else { ctx.drawImage(ramkaObraz, 0, 0, W, H); if (puls > .02) { ctx.globalAlpha = Math.min(1, puls) * .8; ctx.drawImage(ramkaBlask, 0, 0, W, H); } }
+    ctx.restore();
+  }
+
+  // promienie i łuki: jeden obraz rysowany po zmianie rozmiaru okna, w klatce tylko obracany i skalowany
+  function promienieNa(c, R) {
+    const n = 36, g = c.createRadialGradient(0, 0, R * .05, 0, 0, R);
+    g.addColorStop(0, "rgba(255,226,150,.42)"); g.addColorStop(.35, "rgba(214,168,72,.2)"); g.addColorStop(1, "rgba(160,110,30,0)");
+    c.fillStyle = g;
     for (let i = 0; i < n; i++) {
       const a = i / n * Math.PI * 2, w = (i % 2 ? .022 : .05);
-      ctx.beginPath(); ctx.moveTo(0, 0);
-      ctx.lineTo(Math.cos(a - w) * R, Math.sin(a - w) * R); ctx.lineTo(Math.cos(a + w) * R, Math.sin(a + w) * R);
-      ctx.closePath(); ctx.fill();
+      c.beginPath(); c.moveTo(0, 0);
+      c.lineTo(Math.cos(a - w) * R, Math.sin(a - w) * R); c.lineTo(Math.cos(a + w) * R, Math.sin(a + w) * R);
+      c.closePath(); c.fill();
     }
-    // koncentryczne łuki
-    ctx.strokeStyle = `rgba(230,190,100,${.28 * alfa})`; ctx.lineWidth = 1;
-    for (let i = 1; i <= 4; i++) { ctx.beginPath(); ctx.arc(0, 0, Math.min(W, H) * (.36 + i * .07) * skala, 0, Math.PI * 2); ctx.stroke(); }
+    c.strokeStyle = "rgba(230,190,100,.28)"; c.lineWidth = 1.4;
+    for (let i = 1; i <= 4; i++) { c.beginPath(); c.arc(0, 0, Math.min(W, H) * (.36 + i * .07), 0, Math.PI * 2); c.stroke(); }
+  }
+  function promienie(cx, cy, skala, alfa, obrot) {
+    if (alfa <= 0.001) return;
+    const R = Math.hypot(W, H) * .75 * skala;
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, alfa); ctx.translate(cx, cy); ctx.rotate(obrot);
+    ctx.drawImage(promienieObraz, -R, -R, 2 * R, 2 * R);
     ctx.restore();
+  }
+
+  let ramkaObraz, ramkaBlask, promienieObraz;
+  function obrazy() {   // gotowe obrazy: rozmycie i setki kresek liczymy raz, a nie w każdej klatce
+    const plotno = (w, h, sk, f) => { const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w * sk)); c.height = Math.max(1, Math.round(h * sk)); const x = c.getContext("2d"); x.scale(sk, sk); f(x); return c; };
+    ramkaObraz = plotno(W, H, DPR, c => ramkaNa(c, 1, 6)); ramkaBlask = plotno(W, H, DPR, c => ramkaNa(c, 1, 24));
+    const R = Math.hypot(W, H) * .75; promienieObraz = plotno(2 * R, 2 * R, Math.min(DPR, 1100 / R), c => { c.translate(R, R); promienieNa(c, R); });
   }
 
   function iskra(x, y, s, a) {
@@ -291,7 +318,7 @@
     const t = tStat >= 0 ? tStat : (t0 === null ? (aktywny ? 0 : -1) : (performance.now() - t0) / 1000);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = "#050505"; ctx.fillRect(0, 0, W, H);
-    const r = logo.getBoundingClientRect();
+    const r = pole.getBoundingClientRect();
     const cx = W / 2, cy = r.top + r.height * .46 || H * .4;
     if (t < 0) { // ekran oczekiwania
       ramka(1, .35, 0); ustawDOM({ logoA: .25, skala: 1, jasnosc: 1, tytA: 0, podA: 0, oz: 0, sh: -1 }); return;
@@ -350,19 +377,21 @@
     ctx.globalAlpha = 1;
   }
 
+  let ukladByl = "";
   function blyskFaza(t, a, d) { const x = (t - a) / d; return x >= 0 && x <= 1 ? x : -1; }
   function setBlysk(x) { // x 0..1 -> pasmo przesuwa się przez litery
+    polysk.style.opacity = x >= 0 ? 1 : 0; if (x < 0) return;
     const p = -450 + x * 1700;
     blysk.setAttribute("x1", p); blysk.setAttribute("x2", p + 300); blysk.setAttribute("y2", 120);
   }
   function ustawDOM(s) {
     logo.style.opacity = s.logoA;
     logo.style.transform = `scale(${s.skala})`;
-    logo.style.filter = `brightness(${s.jasnosc.toFixed(3)}) drop-shadow(0 0 ${(1 + (s.jasnosc - 1) * 2).toFixed(2)}vh rgba(255,205,110,.45))`;
+    blask.style.opacity = clamp((s.jasnosc - 1) * .7).toFixed(3);
     tytul.style.opacity = s.tytA; podtytul.style.opacity = s.podA;
-    if (s.tytLS !== undefined) tytul.style.letterSpacing = s.tytLS.toFixed(3) + "em";
+    const ls = s.tytLS === undefined ? tytul.style.letterSpacing : s.tytLS.toFixed(3) + "em", uklad = [ls, W, tytul.textContent, podtytul.textContent].join("|");
     // długie napisy: dopasowanie do 84% szerokości ekranu
-    for (const el of [tytul, podtytul]) { const w = el.offsetWidth; el.style.transform = w > W * .84 ? `scale(${(W * .84 / w).toFixed(4)})` : ""; }
+    if (uklad !== ukladByl) { ukladByl = uklad; tytul.style.letterSpacing = ls; for (const el of [tytul, podtytul]) { const w = el.offsetWidth; el.style.transform = w > W * .84 ? `scale(${(W * .84 / w).toFixed(4)})` : ""; } }
     ozdobnik.style.opacity = s.oz > 0 ? 1 : 0;
     ozL.style.strokeDasharray = `${s.oz} 1`; ozP.style.strokeDasharray = `${s.oz} 1`;
     romb.style.opacity = s.oz; romb.style.transformOrigin = "300px 20px"; romb.style.transform = `rotate(${(1 - s.oz) * 180}deg)`;
@@ -371,13 +400,16 @@
   }
 
   // ---------- pętla i sterowanie ----------
+  resize();
   let raf = 0;
+  const WRAMCE = parent !== window;
   function loop() { draw(); raf = requestAnimationFrame(loop); }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }   // Quiz zatrzymuje rysowanie, gdy ramki już nie widać
 
   function play(m, opcje) {
     if (m === "start" || m === "koniec") tryb = m;
     ustawTeksty(opcje || {});
-    aktywny = true; tStat = -1; t0 = null;
+    aktywny = true; tStat = -1; t0 = null; if (!raf) loop();
     $("pomoc").style.opacity = 0;
     document.body.classList.add("ukryj-kursor");
     const ruszaj = () => { if (t0 === null) t0 = performance.now(); };
@@ -419,12 +451,12 @@
   audio.addEventListener("ended", () => { try { parent !== window && parent.postMessage({ typ: "quoz-dzingiel-koniec", tryb }, "*"); } catch (_) {} });
 
   window.QuozDzingiel = {
-    play, cues: CUES,
+    play, stop, cues: CUES,
     renderAt(m, t, opcje) { tryb = m; ustawTeksty(opcje || {}); tStat = t; aktywny = true; $("pomoc").style.display = "none"; cancelAnimationFrame(raf); draw(); },
   };
 
   ustawTeksty();
-  loop();
+  if (WRAMCE) draw(); else loop();   // w Quizie ramka czeka ukryta, więc rysuje dopiero po play()
   if (P.get("auto") === "1") play(tryb);
 })();
 </script>
