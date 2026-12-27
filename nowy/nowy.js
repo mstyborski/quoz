@@ -18,7 +18,7 @@
   const Q = '<svg class="qi" viewBox="6 5 52 52" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="31" cy="30" r="19" stroke="currentColor" stroke-width="7"/><path d="M42.5 42.5l9.5 9.5" stroke="var(--bt)" stroke-width="8"/></svg>';
   const G = window.QGraf, sk = () => document.documentElement.dataset.sk;
   // skórki bez sceny: liczba w krążku albo rysunek modułu obok tekstu
-  const znak = (t, k) => G.ma(sk()) ? '' : k ? G.sym(k, 'q') : `<span class="q krag">${esc(t)}</span>`;
+  const znak = (t, k, m) => G.gal(sk()) ? G.sym(k || m, 'q') : G.ma(sk()) ? '' : k ? G.sym(k, 'q') : `<span class="q krag">${esc(t)}</span>`;
 
   // ---------- moduły ----------
   // u – strona uczestnika, d – podpis uczestnika, p – podpis prowadzącego, pin – klucz PIN-u panelu na urządzeniu,
@@ -40,7 +40,7 @@
     ['test', 'Sprawdziany', 'Zadania redaguje się w arkuszu testu, podgląd jest w panelu', '#okno/test'], ['impo', 'Hasła Impostora', 'Kategorie i własne hasła', 'impo/#admin'],
     ['fisz', 'Talie fiszek', 'Karty, części przedmiotów i dostęp grup', 'fiszki/#admin'], ['mat', 'Baza zadań maturalnych', 'Arkusze, animacje, opowieści', 'matura/#admin'],
     ['kolo', 'Materiały kółka', 'Slajdy, zadania i wykłady spotkań', 'kolo/#panel'], ['impr', 'Zaproszenia', 'Wydarzenie, zadania gości i pytania do quizu', 'impreza/#admin']];
-  const SK = { dzienna: 'Dzienna', plaza: 'Plaża', hygge: 'Hygge', notatki: 'Notatki', tablica: 'Tablica', morska: 'Morska', nokturn: 'Nokturn', daltonizm: 'Bezpieczna dla daltonistów', stokrotki: 'Stokrotki', maki: 'Maki', japonia: 'Japonia', misa: 'Misa tybetańska', alhambra: 'Alhambra' };
+  const SK = { dzienna: 'Dzienna', plaza: 'Plaża', galeria: 'Galeria', 'galeria-jasna': 'Galeria jasna', hygge: 'Hygge', notatki: 'Notatki', tablica: 'Tablica', morska: 'Morska', nokturn: 'Nokturn', daltonizm: 'Bezpieczna dla daltonistów', stokrotki: 'Stokrotki', maki: 'Maki', japonia: 'Japonia', misa: 'Misa tybetańska', alhambra: 'Alhambra' };
   // palety na próbę: główna, akcent i szczegóły (barwy w skorki.css); po wyborze właściciela zostaną wybrane, reszta zniknie
   const PAL = { szmaragd: 'Szmaragd i koral', sliwka: 'Śliwka i złoto', petrol: 'Morska zieleń i słonecznik', indygo: 'Indygo i łosoś', grafit: 'Grafit i limonka', kasztan: 'Kasztan i turkus' };
   const PODR = [['quiz', 'Quiz'], ['glosowanie', 'Głosowanie i opinie'], ['impo', 'Impostor'], ['pytania', 'Pytania z sali'], ['test', 'Sprawdzian'], ['fiszki', 'Fiszki'], ['matura', 'Matura'], ['kolo', 'Kółko olimpijskie'], ['impreza', 'Impreza'], ['regaty', 'Regaty'], ['metryki', 'Metryki'], ['scenariusze', 'Scenariusze zajęć'], ['serwis', 'Wdrożenia, kopie i kłopoty']];
@@ -86,11 +86,11 @@
       const s = await get(API.v2, 'action=state&full=1' + kod);
       if (s.mode === 'live') {
         const n = s.joined || 0, swiezy = s.startedAt && s.now - s.startedAt < 6 * H;
-        if (/^(intro|question|discuss|reveal|ranking)$/.test(s.phase) && swiezy) out.push({ k: 'quiz', t: 'Pytanie ' + (s.i + 1) + ' z ' + s.n + ', ' + ile(n, 'gracz', 'graczy', 'graczy'), n, h: 'v2/#admin/prowadzenie' });
+        if (/^(intro|question|discuss|reveal|ranking)$/.test(s.phase) && swiezy) out.push({ k: 'quiz', t: 'Pytanie ' + (s.i + 1) + ' z ' + s.n + ', ' + ile(n, 'gracz', 'graczy', 'graczy'), n, p: (s.i + 1) / s.n, h: 'v2/#admin/prowadzenie' });
         else if (s.phase === 'lobby' && n) out.push({ k: 'quiz', t: ile(n, 'gracz czeka', 'graczy czeka', 'graczy czeka') + ' na rozpoczęcie', n, h: 'v2/#admin/prowadzenie' });
       } else if (s.mode === 'poll') {
         const p = await get(API.v2, 'action=pstate' + kod);
-        if (p.phase === 'topic') out.push({ k: 'glos', t: 'Temat ' + (p.i + 1) + ' z ' + p.n + ' na ekranie', n: p.i + 1, h: 'v2/#admin/glosowanie' });
+        if (p.phase === 'topic') out.push({ k: 'glos', t: 'Temat ' + (p.i + 1) + ' z ' + p.n + ' na ekranie', n: p.i + 1, p: (p.i + 1) / p.n, h: 'v2/#admin/glosowanie' });
       }
     })];
     if (!b) {
@@ -120,7 +120,8 @@
   const wiersz = (h, k, b, s, c) => `<a href="${esc(adr(h))}" class="${c || ''}">${k ? G.sym(k) : ''}<span class="g">${k ? jp(k) : ''}<b>${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ''}</span>${ic('chev', 'chev')}</a>`;
   const konto = () => `<a class="av" href="#okno/konto" aria-label="${host() ? 'Konto, wygląd i widok uczestnika' : 'Wygląd'}">${ic('konto')}</a>`;
   const top = (t) => `<div class="top"><h2>${t}</h2>${konto()}</div>`;
-  const marka = () => `<div class="top"><span class="wm">${Q}QUOZ</span>${konto()}</div>`;
+  const witaj = () => { const g = new Date().getHours(); return g > 17 || g < 5 ? 'Dobry wieczór' : 'Dzień dobry'; };
+  const marka = () => `<div class="top"><span class="wm">${G.gal(sk()) && host() ? witaj() : Q + 'QUOZ'}</span>${konto()}</div>`;
   const kafel = (k) => {
     const m = M[k];
     if (!host()) return `<a href="${adr(m.u)}">${G.sym(k)}${jp(k)}<span><b>${m.n}</b><small>${m.d}</small></span></a>`;
@@ -132,8 +133,8 @@
       if (!host()) return ucz();
       const b = bliski(), t = trwa[0], ost = M[ls('quoz_nowy_ost')] ? ls('quoz_nowy_ost') : '';
       let g;
-      if (t) g = `<a class="nx" href="${esc(adr(t.h))}">${znak(t.n)}<span><h3>Trwa: ${M[t.k].n}</h3><p>${esc(t.t)}</p><span class="go">Wróć do prowadzenia</span></span></a>`;
-      else if (plan) g = `<a class="nx" href="${esc(adr('test/?t=' + plan.k + '#host'))}">${znak('✓')}<span><h3>Sprawdzian: ${dzien(plan.d)}</h3><p>${esc(TESTY[plan.k].n)}</p><span class="go">Przejdź do panelu</span></span></a>`;
+      if (t) g = `<a class="nx" href="${esc(adr(t.h))}">${znak(t.n, '', t.k)}<span><h3>Trwa: ${M[t.k].n}</h3><p>${esc(t.t)}</p>${t.p ? `<i class="pas" style="--p:${Math.round(t.p * 100)}%"></i>` : ''}<span class="go">Wróć do prowadzenia</span></span></a>`;
+      else if (plan) g = `<a class="nx" href="${esc(adr('test/?t=' + plan.k + '#host'))}">${znak('✓', '', 'test')}<span><h3>Sprawdzian: ${dzien(plan.d)}</h3><p>${esc(TESTY[plan.k].n)}</p><span class="go">Przejdź do panelu</span></span></a>`;
       else if (ost && !b) g = `<a class="nx" href="#okno/${ost}">${znak('', ost)}<span><h3>${M[ost].n}</h3><p>Ostatnio używany moduł</p><span class="go">Zacznij ponownie</span></span></a>`;
       else g = `<a class="nx" href="#okno/pomoc">${znak('', 'pomoc')}<span><h3>Od czego zacząć?</h3><p>Dobierz moduł do celu</p><span class="go">Pomóż mi wybrać</span></span></a>`;
       return `<div class="hero gl">${G.scena(sk(), t ? esc(t.n) : '')}${marka()}${g}</div><div class="two"><section class="sec">${trwa.length > 1 ? `<h3>Trwa także</h3><div class="rows">${trwa.slice(1).map((x) => wiersz(x.h, x.k, M[x.k].n, x.t, 'trwa')).join('')}</div><h3 style="margin-top:14px">Na żywo</h3>` : '<h3>Na żywo</h3>'}<div class="live">${(b ? ['quiz', 'glos'] : LIVE).map(kafel).join('')}</div></section>` +
@@ -278,10 +279,20 @@
     D.innerHTML = O[k](); if (!D.open) D.showModal();
   }
   let bylo = okno();
+  // Galeria: ilustracja z kafelka powiększa się w okno modułu i wraca na swoje miejsce
+  const spokoj = matchMedia('(prefers-reduced-motion:reduce)');
+  function plynnie(k, zmien) {
+    const kaf = () => document.querySelector(`.live a[href="#okno/${k}"] .ilu`), a = D.open ? D.querySelector('.hd .ilu') : kaf();
+    if (!G.gal(sk()) || !document.startViewTransition || spokoj.matches || !a) return zmien();
+    const nazwa = (e, n) => { if (e) e.style.viewTransitionName = n; };
+    nazwa(a, 'ilu');
+    const t = document.startViewTransition(() => { nazwa(a, ''); zmien(); nazwa(D.open ? D.querySelector('.hd .ilu') : kaf(), 'ilu'); });
+    t.finished.catch(() => {}).then(() => { nazwa(kaf(), ''); nazwa(D.querySelector('.hd .ilu'), ''); });
+  }
   function trasa() {
     const k = okno(), v = widok();
-    if (k) { if (!bylo) otw = 1; blad = ''; okna(); }
-    else { if (D.open) D.close(); otw = 0; if (v !== ost || !bylo) { ost = v; rysuj(); scrollTo(0, 0); } }
+    if (k) { if (!bylo) otw = 1; blad = ''; if (D.open) okna(); else plynnie(k, okna); }
+    else { if (D.open) plynnie(bylo, () => { if (!okno()) D.close(); }); otw = 0; if (v !== ost || !bylo) { ost = v; rysuj(); scrollTo(0, 0); } }
     bylo = k;
   }
   const zamknij = () => { if (otw) history.back(); else location.replace('#' + ost); };

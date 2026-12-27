@@ -31,7 +31,8 @@
     document.body.appendChild(d);
   }
   const RYS = ['quiz', 'glos', 'pyt', 'test', 'impo', 'impr', 'mat', 'fisz', 'kolo'];   // skórka „Plaża”: rysunki ołówkiem (rys/, narzedzia/rysunki.py)
-  const sym = (id, c) => { if (document.documentElement.dataset.sk === 'plaza' && RYS.includes(id)) return `<img class="sy ${c || ''}" src="rys/${id}.webp?v=1" alt="" width="64" height="64">`; defs(); return `<svg class="sy ${c || ''}" viewBox="0 0 64 64" aria-hidden="true">${SYM[id] || ''}</svg>`; };
+  const gal = (s) => /^galeria/.test(s);   // skórka „Galeria” (ciemna i jasna): ilustracje z ilu/ (narzedzia/ilustracje.js)
+  const sym = (id, c) => { if (gal(document.documentElement.dataset.sk) && RYS.includes(id)) return `<img class="sy ilu ${c || ''}" src="ilu/${id}.webp?v=1" alt="" width="400" height="450">`; if (document.documentElement.dataset.sk === 'plaza' && RYS.includes(id)) return `<img class="sy ${c || ''}" src="rys/${id}.webp?v=1" alt="" width="64" height="64">`; defs(); return `<svg class="sy ${c || ''}" viewBox="0 0 64 64" aria-hidden="true">${SYM[id] || ''}</svg>`; };
 
   // ---------- sceny ----------
   const licz = (x, y, t, c, s) => t ? `<text x="${x}" y="${y + (s || 26) * .35}" text-anchor="middle" fill="${c}" font-size="${s || 26}">${t}</text>` : '';
@@ -95,5 +96,5 @@
   // scena nagłówka i ozdoba pod nim; n – liczba osób albo pusty napis
   const scena = (sk, n) => sk === 'hygge' || sk === 'plaza' ? `<div class="scena ${sk === 'plaza' ? 'plaza' : 'foto'}" aria-hidden="true">${n ? `<b>${n}</b>` : ''}</div>` : SC[sk] ? `<div class="scena" aria-hidden="true"><svg viewBox="0 0 420 210" preserveAspectRatio="xMaxYMax meet">${SC[sk](n || '')}</svg></div>${sk === 'misa' ? FLAGI : ''}` : '';
   const JP = { quiz: 'クイズ', glos: '投票', pyt: '質問', test: '試験', impo: '偽者', impr: '宴', mat: '数学', fisz: '単語カード', kolo: '数学部' };
-  window.QGraf = { sym, scena, JP, ma: (sk) => sk === 'hygge' || sk === 'plaza' || !!SC[sk] };
+  window.QGraf = { sym, gal, scena, JP, ma: (sk) => sk === 'hygge' || sk === 'plaza' || !!SC[sk] };
 })();
