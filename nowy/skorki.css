@@ -130,7 +130,7 @@ html[data-sk=hygge] .rows{background:var(--card);border-radius:20px;padding:0 12
 html[data-sk=hygge] .rows>*{min-height:54px;padding:4px 0}
 html[data-sk=hygge] .go{border-radius:999px}
 html[data-sk=hygge] .bar a.on{color:var(--ac);background:color-mix(in srgb,var(--ac) 11%,transparent)}
-.foto::before{content:"";position:absolute;inset:0;background:url(foto/hygge.webp) right bottom/cover no-repeat}
+.foto::before{content:"";position:absolute;inset:0;background:url(foto/hygge.webp?v=2) right bottom/cover no-repeat}
 .foto b{position:absolute;right:14px;bottom:14px;min-width:46px;height:46px;padding:0 8px;border-radius:23px;background:#a9522f;color:#fff;display:grid;place-items:center;font:800 22px "Red Hat Display",Arial,sans-serif;box-shadow:0 2px 8px #0003}
 @media(min-width:660px){.foto::before{inset:0 0 0 auto;width:640px;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}}
 @media(min-width:900px){html[data-sk=hygge] .gl{min-height:300px}.foto::before{width:760px}}
