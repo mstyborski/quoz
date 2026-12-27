@@ -214,6 +214,15 @@ with sync_playwright() as p:
     pg.click('text=Wyloguj na tym urządzeniu')
     pg.wait_for_selector('#pin')
     ok(pg.evaluate("Object.keys(localStorage).filter(k => k.startsWith('qr_')).length") == 0, 'po wylogowaniu nic nie zostaje na urządzeniu')
+    # pamięć przeglądarki pełna albo zablokowana: logowanie i praca mimo to działają
+    p2 = br.new_context(viewport={'width': 390, 'height': 844}).new_page()
+    p2.add_init_script("Storage.prototype.setItem = () => { throw new DOMException('pełna', 'QuotaExceededError') }")
+    p2.goto(BASE + '/regaty/')
+    p2.fill('#pin', '1213')
+    p2.click('text=Otwórz pamiętnik')
+    p2.wait_for_selector('.licz', timeout=5000)
+    p2.click('#bar >> text=Pamiętnik')
+    p2.wait_for_selector('.kk')
     errs = [e for e in errs if 'Failed to load resource' not in e]
     ok(not errs, 'błędy strony: ' + str(errs))
     br.close()

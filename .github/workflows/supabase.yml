@@ -83,3 +83,5 @@ jobs:
         run: |
           sleep 5
           curl -sf "https://$SUPABASE_PROJECT_ID.supabase.co/functions/v1/qmatura?action=config" | tee /dev/stderr | grep -q '"ok":1'
+          # Q Regaty: pusty PIN musi zostać odrzucony przez sam serwer, co sprawdza też połączenie z bazą
+          curl -s -X POST -H 'Content-Type: text/plain' -H 'Origin: https://mstyborski.github.io' -d '{"type":"admin","op":"load","pin":""}' "https://$SUPABASE_PROJECT_ID.supabase.co/functions/v1/qregaty" | tee /dev/stderr | grep -q '"error":"pin"'

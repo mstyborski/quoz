@@ -6,6 +6,9 @@
   const nz = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return ''; };
   const ile = (n, a, b, c) => n + ' ' + odm(n, a, b, c), odm = (n, a, b, c) => n === 1 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c;
+  // PIN jest też w pamięci strony: gdy przeglądarka nie zapisuje danych (pełna pamięć witryny, blokada), logowanie i tak działa.
+  let pinS = ls('qr_pin');
+  const ustawPin = (p) => { pinS = p || ''; ls(PIN, p || null); };
   const PIN = 'qr_pin', KOPIA = 'qr_dane', SZKIC = 'qr_szkic';
 
   // ---------- daty ----------
@@ -40,14 +43,15 @@
   async function post(o) {
     let r;
     try {
-      const q = window.QUOZ_URZ ? QUOZ_URZ(Object.assign({ type: 'admin', pin: ls(PIN) }, o)) : o;
+      const q = window.QUOZ_URZ ? QUOZ_URZ(Object.assign({ type: 'admin', pin: pinS }, o)) : o;
       r = await (await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(q) })).json();
     } catch (e) { return { ok: 0, siec: 1, error: 'Brak połączenia z serwerem. Spróbuj ponownie, gdy wróci zasięg.' }; }
+    if (!r.ok && !r.error) r.error = 'Serwer Regat nie odpowiada prawidłowo' + (r.code ? ' (' + r.code + ')' : '') + '. Spróbuj ponownie za chwilę.';
     if (r.ok && r.starty) zapamietaj(r);
     if (!r.ok && r.error === 'pin') { wyczysc(); zamknij(true); rysuj('PIN jest błędny albo został zmieniony.'); }
     return r;
   }
-  function wyczysc() { [PIN, KOPIA, SZKIC].forEach((k) => ls(k, null)); S = []; N = []; wczytane = false; bezSieci = ''; }
+  function wyczysc() { pinS = ''; [PIN, KOPIA, SZKIC].forEach((k) => ls(k, null)); S = []; N = []; wczytane = false; bezSieci = ''; }
   async function odswiez() {
     const r = await post({ op: 'load' });
     if (r.ok) return rysuj();
@@ -326,8 +330,8 @@
   document.addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target, b = f.querySelector('.go'), v = Object.fromEntries(new FormData(f)), id = f.dataset.id;
     if (f.dataset.f === 'pin') {
-      if (!v.pin.trim()) return; b.disabled = true; ls(PIN, v.pin.trim());
-      const r = await post({ op: 'load' }); if (r.ok) return rysuj(); if (r.error !== 'pin') { ls(PIN, null); rysuj(r.error); }
+      if (!v.pin.trim()) return; b.disabled = true; ustawPin(v.pin.trim());
+      const r = await post({ op: 'load' }); if (r.ok) return rysuj(); if (r.error !== 'pin') { ustawPin(''); rysuj(r.error); }
     } else if (f.dataset.f === 'start') {
       const r = await wyslij(b, { op: 'zapisz', id: +id || 0, start: v }, 'Start zapisany.');
       if (r.ok) { if (!id) location.hash = '#start/' + r.id; if (v.miejscowosc.trim() && !MJ[v.miejscowosc.trim().replace(/\s+/g, ' ')]) toast('Start zapisany. Położenie miejscowości wskażesz na mapie.'); }
@@ -342,8 +346,8 @@
     const bar = $('bar');
     if (!wczytane) {
       bar.hidden = true; document.body.classList.add('ucz');
-      if (ls(PIN) && !b) { $('scr').innerHTML = `<header class="hero"><div class="top">${Q}<h2>Regaty</h2></div></header><section class="sec"><p>Wczytuję pamiętnik…</p></section>`; return; }
-      if (ls(PIN)) { $('scr').innerHTML = `<header class="hero"><div class="top">${Q}<h2>Regaty</h2></div></header><section class="sec"><p class="err">${esc(b)}</p><button class="go" id="pon">Spróbuj ponownie</button></section>`; $('pon').onclick = () => { rysuj(); odswiez(); }; return; }
+      if (pinS && !b) { $('scr').innerHTML = `<header class="hero"><div class="top">${Q}<h2>Regaty</h2></div></header><section class="sec"><p>Wczytuję pamiętnik…</p></section>`; return; }
+      if (pinS) { $('scr').innerHTML = `<header class="hero"><div class="top">${Q}<h2>Regaty</h2></div></header><section class="sec"><p class="err">${esc(b)}</p><button class="go" id="pon">Spróbuj ponownie</button></section>`; $('pon').onclick = () => { rysuj(); odswiez(); }; return; }
       $('scr').innerHTML = `<header class="hero" style="min-height:176px">${LODKA}<div class="top">${Q}<h2>Regaty</h2></div><p style="max-width:62%">Pamiętnik startów i mapa. Na razie tylko dla właściciela.</p></header><section class="sec log"><form data-f="pin"><label>PIN właściciela<input name="pin" id="pin" type="password" inputmode="numeric" autocomplete="off"></label><small style="margin-top:8px">Ten sam, którym właściciel otwiera panele Q Matury, Q Koła i Q Imprezy. PIN-y Quizu i pozostałych modułów są osobne. <a href="../podrecznik/nowy-pin.html">Ustaw nowy PIN</a></small><p class="err" ${b ? '' : 'hidden'} role="alert">${esc(b || '')}</p><button class="go">Otwórz pamiętnik</button></form></section>`;
       return;
     }
@@ -360,6 +364,6 @@
   window.addEventListener('hashchange', () => { zamknij(true); rysuj(); });
   window.addEventListener('online', () => { if (bezSieci) odswiez(); });
   window.addEventListener('beforeunload', (e) => { if (brudne) e.preventDefault(); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && wczytane && ls(PIN) && !$('dlg').open) odswiez(); });
-  barwa(); rysuj(); if (ls(PIN)) odswiez();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && wczytane && pinS && !$('dlg').open) odswiez(); });
+  barwa(); rysuj(); if (pinS) odswiez();
 })();
