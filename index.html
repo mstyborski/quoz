@@ -31,10 +31,6 @@ h1,h2{font-family:'Space Grotesk',Arial,sans-serif;margin:0}
 html.qn-prow .links{display:flex}
 .links a{color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:15px;text-decoration:none}
 .links a:hover{border-color:var(--accent)}
-.join{display:flex;gap:8px}
-.join input{flex:1 1 0;width:100%;min-width:0;padding:12px;border-radius:12px;border:2px solid var(--border);background:var(--bg);color:var(--text);font:700 22px 'Space Grotesk',Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;text-align:center}
-.join input:focus{outline:none;border-color:var(--accent)}
-.small{font-size:13px;color:var(--muted);margin:0}
 footer{margin-top:40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 footer a{color:var(--muted)}
 html.qn-prow #qn-door{display:none}
@@ -68,8 +64,7 @@ html.qn-prow #qn-door{display:none}
     <div><p class="eb">Q Impo</p><h2>Impostor</h2></div>
    </a>
    <p class="d">Wszyscy znają tajne hasło, z wyjątkiem impostora. Opisujecie je po kolei, a na koniec głosujecie w telefonach, kto udaje.</p>
-   <form class="join" id="join"><input id="gc" size="4" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="KOD" aria-label="Kod gry"><button class="btn" type="submit">Dołącz</button></form>
-   <p class="small">Kod gry widać na ekranie prowadzącego.</p>
+   <a class="btn" href="impo/">Dołącz do gry</a>
    <div class="links"><a href="impo/#host">Ekran gry</a><a href="impo/#admin">Baza haseł</a></div>
   </section>
   <section class="tile">
@@ -105,8 +100,7 @@ html.qn-prow #qn-door{display:none}
     <div><p class="eb">Q Pytania</p><h2>Pytania z sali</h2></div>
    </a>
    <p class="d">Anonimowe pytania w trakcie zajęć z głosowaniem: najczęściej wybierane trafiają na górę listy. Prowadzący wyróżnia omawiane pytanie na ekranie, a całość zostaje w arkuszu.</p>
-   <form class="join" id="joinq"><input id="qc" size="4" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="KOD" aria-label="Kod sesji"><button class="btn" type="submit">Dołącz</button></form>
-   <p class="small">Kod sesji widać na ekranie prowadzącego.</p>
+   <a class="btn" href="pytania/">Dołącz do sesji</a>
    <div class="links"><a href="pytania/#host">Panel</a></div>
   </section>
   <section class="tile">
@@ -130,10 +124,6 @@ html.qn-prow #qn-door{display:none}
  </div>
  <footer><span>QUOZ · bez logowania, z telefonu lub komputera<br>© 2026 QUOZ · MSt</span><a href="podrecznik/" id="qn-podr">Podręcznik QUOZ</a><a href="#" id="qn-door">Wejście dla prowadzących</a></footer>
 </div>
-<script>
-document.getElementById("join").onsubmit=function(e){e.preventDefault();var i=document.getElementById("gc"),c=i.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);location.href="impo/"+(c.length>=4?"?g="+c:"")};
-document.getElementById("joinq").onsubmit=function(e){e.preventDefault();var c=document.getElementById("qc").value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);location.href="pytania/"+(c.length>=4?"?s="+c:"")};
-</script>
 <script src="haptyka.js" defer></script>
 </body>
 </html>

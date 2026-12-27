@@ -6,6 +6,8 @@ Każde urządzenie jest w jednym z dwóch trybów. **Uczestnik** (domyślnie) ni
 
 „Wyloguj z paneli” w menu usuwa z urządzenia zapamiętane PIN-y wszystkich modułów i wraca do trybu uczestnika. Warto z tego korzystać na komputerze w sali.
 
+Na stronie głównej nie wpisuje się kodów. Kod gry Q Impo i kod sesji Q Pytań podaje się po wejściu do modułu przyciskiem na kafelku, a kod QR i link z kodem prowadzą od razu do gry lub sesji.
+
 ## PIN-y paneli
 
 Każdy panel ma własny PIN. Serwer przechowuje tylko jego skrót (PBKDF2 z losową solą), nigdy sam PIN. Po 10 błędnych PIN-ach w ciągu 10 minut serwer odrzuca dalsze próby z tego adresu internetowego do końca tych 10 minut; próby wysłane jednocześnie też się liczą. Urządzenie, na którym w ostatnich 90 dniach podano dobry PIN, ma własny licznik, więc błędne próby uczestników, także w tej samej sieci Wi-Fi, nie zamykają na nim panelu. Dlatego przed zajęciami i grą warto otworzyć panel na urządzeniu, z którego będzie się prowadzić. Panelu na nowym urządzeniu można w czasie blokady użyć przez inną sieć, np. dane komórkowe. „Wyloguj z paneli” i zmiana PIN-u kasują to rozpoznanie. Prawdziwy PIN ma co najmniej 8 cyfr. PIN 1213 występuje wyłącznie w danych testowych w repozytorium.
