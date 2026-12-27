@@ -14,14 +14,11 @@
     wyniki: '<path d="M4 20V11M12 20V4M20 20v-6"/>', szukaj: '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',
     chev: '<path d="M9 5l7 7-7 7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', konto: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-5.5 7.5-5.500s6.5 1.5 7.5 5.5"/>' };
   const ic = (k, c) => `<svg class="${c || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
-  const GL = {
-    glos: '<path d="M24 37V30M31 37V23M38 37V27" stroke-width="4.5"/>', pyt: '<path d="M27 26.5a4.2 4.2 0 1 1 6 3.700c-1.3.6-2 1.4-2 3" stroke-width="3.6"/><path d="M31 37.500v.1" stroke-width="4.5"/>',
-    test: '<path d="M23.5 30.5L29 36L39 24.5" stroke-width="4.6"/>', impo: '<path d="M20 27.500c4-2 7-1 11 1c4-2 7-3 11-1c0 5-4 7-7 6c-2-.6-3-2-4-2s-2 1.4-4 2c-3 1-7-1-7-6z" fill="currentColor" stroke="none"/>',
-    impr: '<path d="M24 38l4-12l8 8z" stroke-width="3.4"/><path d="M35 24l1-3M39 28l3-1" stroke-width="3.4"/>', mat: '<path d="M22.5 31.5L25.5 30L29 36.5L34 24H40" stroke-width="3.6"/>',
-    fisz: '<rect x="22" y="24" width="18" height="12" rx="2.5" fill="currentColor" stroke="none"/>', kolo: '<circle cx="31" cy="30" r="5" fill="currentColor" stroke="none"/>' };
-  // znak Q: pierścień, ogonek w kolorze przycisku, symbol modułu w środku
-  const qi = (k) => `<svg class="qi" viewBox="6 5 52 52" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="31" cy="30" r="19" stroke="currentColor" stroke-width="6"/><g stroke="currentColor">${GL[k] || ''}</g><path d="M43 43l9 9" stroke="var(--bt)" stroke-width="7.5"/></svg>`;
-  const qnum = (t) => `<svg class="q" viewBox="3 2 58 58" fill="none" aria-hidden="true"><circle cx="31" cy="30" r="22" stroke="var(--bt)" stroke-width="7"/><path d="M47.5 46.5l7.5 7.5" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><text x="31" y="37" text-anchor="middle" fill="currentColor" style="font-family:'Red Hat Display',Arial" font-weight="800" font-size="19">${esc(t)}</text></svg>`;
+  // znak Q tylko w nazwie serwisu; moduły mają własne rysunki (grafika.js)
+  const Q = '<svg class="qi" viewBox="6 5 52 52" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="31" cy="30" r="19" stroke="currentColor" stroke-width="7"/><path d="M42.5 42.5l9.5 9.5" stroke="var(--bt)" stroke-width="8"/></svg>';
+  const G = window.QGraf, sk = () => document.documentElement.dataset.sk;
+  // skórki bez sceny: liczba w krążku albo rysunek modułu obok tekstu
+  const znak = (t, k) => G.ma(sk()) ? '' : k ? G.sym(k, 'q') : `<span class="q krag">${esc(t)}</span>`;
 
   // ---------- moduły ----------
   // u – strona uczestnika, d – podpis uczestnika, p – podpis prowadzącego, pin – klucz PIN-u panelu na urządzeniu,
@@ -117,26 +114,27 @@
   }
 
   // ---------- widoki ----------
-  const wiersz = (h, k, b, s, c) => `<a href="${esc(adr(h))}" class="${c || ''}">${k ? qi(k) : ''}<span class="g"><b>${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ''}</span>${ic('chev', 'chev')}</a>`;
+  const jp = (k) => sk() === 'japonia' ? `<i class="jp" lang="ja" aria-hidden="true">${G.JP[k] || ''}</i>` : '';
+  const wiersz = (h, k, b, s, c) => `<a href="${esc(adr(h))}" class="${c || ''}">${k ? G.sym(k) : ''}<span class="g">${k ? jp(k) : ''}<b>${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ''}</span>${ic('chev', 'chev')}</a>`;
   const konto = () => `<a class="av" href="#okno/konto" aria-label="${host() ? 'Konto, wygląd i widok uczestnika' : 'Wygląd'}">${ic('konto')}</a>`;
   const top = (t) => `<div class="top"><h2>${t}</h2>${konto()}</div>`;
-  const marka = () => `<div class="top"><span class="wm">${qi('quiz')}QUOZ</span>${konto()}</div>`;
+  const marka = () => `<div class="top"><span class="wm">${Q}QUOZ</span>${konto()}</div>`;
   const kafel = (k) => {
     const m = M[k];
-    if (!host()) return `<a href="${adr(m.u)}">${qi(k)}<span><b>${m.n}</b><small>${m.d}</small></span></a>`;
+    if (!host()) return `<a href="${adr(m.u)}">${G.sym(k)}${jp(k)}<span><b>${m.n}</b><small>${m.d}</small></span></a>`;
     const t = trwa.find((x) => x.k === k);
-    return `<a href="${k === 'impr' ? adr(m.m[0][1]) : '#okno/' + k}">${qi(k)}<span class="${t ? 'trwa' : ''}"><b>${m.n}</b><small>${t ? 'Trwa teraz' : m.p}</small></span></a>`;
+    return `<a href="${k === 'impr' ? adr(m.m[0][1]) : '#okno/' + k}">${G.sym(k)}${jp(k)}<span class="${t ? 'trwa' : ''}"><b>${m.n}</b><small>${t ? 'Trwa teraz' : m.p}</small></span></a>`;
   };
   const V = {
     start() {
       if (!host()) return ucz();
       const b = bliski(), t = trwa[0], ost = M[ls('quoz_nowy_ost')] ? ls('quoz_nowy_ost') : '';
       let g;
-      if (t) g = `<a class="nx" href="${esc(adr(t.h))}">${qnum(t.n)}<span><h3>Trwa: ${M[t.k].n}</h3><p>${esc(t.t)}</p><span class="go">Wróć do prowadzenia</span></span></a>`;
-      else if (plan) g = `<a class="nx" href="${esc(adr('test/?t=' + plan.k + '#host'))}">${qnum('✓')}<span><h3>Sprawdzian: ${dzien(plan.d)}</h3><p>${esc(TESTY[plan.k].n)}</p><span class="go">Przejdź do panelu</span></span></a>`;
-      else if (ost && !b) g = `<a class="nx" href="#okno/${ost}">${qi(ost).replace('"qi"', '"q"')}<span><h3>${M[ost].n}</h3><p>Ostatnio używany moduł</p><span class="go">Zacznij ponownie</span></span></a>`;
-      else g = `<a class="nx" href="#okno/pomoc">${qnum('?')}<span><h3>Od czego zacząć?</h3><p>QUOZ podpowie właściwy moduł</p><span class="go">Pomóż mi wybrać</span></span></a>`;
-      return `<div class="hero">${marka()}${g}</div><div class="two"><section class="sec">${trwa.length > 1 ? `<h3>Trwa także</h3><div class="rows">${trwa.slice(1).map((x) => wiersz(x.h, x.k, M[x.k].n, x.t, 'trwa')).join('')}</div><h3 style="margin-top:14px">Na żywo</h3>` : '<h3>Na żywo</h3>'}<div class="live">${(b ? ['quiz', 'glos'] : LIVE).map(kafel).join('')}</div></section>` +
+      if (t) g = `<a class="nx" href="${esc(adr(t.h))}">${znak(t.n)}<span><h3>Trwa: ${M[t.k].n}</h3><p>${esc(t.t)}</p><span class="go">Wróć do prowadzenia</span></span></a>`;
+      else if (plan) g = `<a class="nx" href="${esc(adr('test/?t=' + plan.k + '#host'))}">${znak('✓')}<span><h3>Sprawdzian: ${dzien(plan.d)}</h3><p>${esc(TESTY[plan.k].n)}</p><span class="go">Przejdź do panelu</span></span></a>`;
+      else if (ost && !b) g = `<a class="nx" href="#okno/${ost}">${znak('', ost)}<span><h3>${M[ost].n}</h3><p>Ostatnio używany moduł</p><span class="go">Zacznij ponownie</span></span></a>`;
+      else g = `<a class="nx" href="#okno/pomoc">${znak('', 'pomoc')}<span><h3>Od czego zacząć?</h3><p>Dobierz moduł do celu</p><span class="go">Pomóż mi wybrać</span></span></a>`;
+      return `<div class="hero gl">${G.scena(sk(), t ? esc(t.n) : '')}${marka()}${g}</div><div class="two"><section class="sec">${trwa.length > 1 ? `<h3>Trwa także</h3><div class="rows">${trwa.slice(1).map((x) => wiersz(x.h, x.k, M[x.k].n, x.t, 'trwa')).join('')}</div><h3 style="margin-top:14px">Na żywo</h3>` : '<h3>Na żywo</h3>'}<div class="live">${(b ? ['quiz', 'glos'] : LIVE).map(kafel).join('')}</div></section>` +
         (b ? '' : `<section class="sec"><h3>Nauka</h3><div class="rows">${NAUKA.map((k) => wiersz(M[k].m[0][1], k, M[k].n, M[k].p)).join('')}</div></section>`) + '</div>';
     },
     tresci() { const b = bliski(); return `<div class="hero">${top('Treści')}<p>Pytania, zadania, karty i hasła</p></div><section class="sec"><div class="rows">${TRESCI.filter((x) => !b || /^(quiz|glos)$/.test(x[0])).map((x) => wiersz(x[3], x[0], x[1], x[2])).join('')}</div></section>`; },
@@ -150,7 +148,7 @@
     kod() { return `<div class="hero">${marka()}<h1 style="font-size:28px;margin-top:10px">Wpisz kod</h1><form id="fk"><input class="code" id="kodp" maxlength="8" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Kod z ekranu sali" aria-describedby="kerr"><p id="kerr" role="status">Kod widać na ekranie sali, ma zwykle cztery znaki.</p><button class="go wide" style="max-width:420px">Dołącz</button></form></div><section class="sec"><a href="#start">Wróć do listy modułów</a></section>`; }
   };
   function ucz() {
-    return `<div class="hero">${marka()}<a class="go wide" href="#kod" style="max-width:420px">Mam kod</a><p>Kod widać na ekranie sali. Możesz też zeskanować kod QR aparatem telefonu.</p></div>
+    return `<div class="hero gl uc">${G.scena(sk())}${marka()}<a class="go wide" href="#kod">Mam kod</a><p>Kod jest na ekranie sali. Kod QR zeskanuj aparatem telefonu.</p></div>
      <div class="two"><section class="sec"><h3>Na żywo</h3><div class="live">${LIVE.filter((k) => k !== 'impr').map(kafel).join('')}</div></section>
      <section class="sec"><h3>Nauka</h3><div class="rows">${NAUKA.map((k) => wiersz(M[k].u, k, M[k].n, M[k].d)).join('')}${widokUcz ? '' : `<button data-a="wejdz"><span class="g"><b>Wejście dla prowadzących</b></span>${ic('chev', 'chev')}</button>`}</div></section></div>` +
      (widokUcz ? '<section class="sec"><button class="go wide" data-a="powrot">Wróć do widoku prowadzącego</button></section>' : '');
@@ -182,7 +180,7 @@
 
   // ---------- okna ----------
   let blad = '';
-  const nagl = (k, t) => `<div class="hd">${k ? qi(k) : ''}<h2>${t}</h2><button class="x" data-a="zam" aria-label="Zamknij">${ic('x')}</button></div>`;
+  const nagl = (k, t) => `<div class="hd">${k ? G.sym(k) : ''}<h2>${t}</h2><button class="x" data-a="zam" aria-label="Zamknij">${ic('x')}</button></div>`;
   const pole = (id, t, w, a) => `<div class="f col"><label for="${id}">${t}</label><input id="${id}" value="${esc(w)}" ${a || ''}></div>`;
   const pin = (klucz) => ls(klucz) ? '' : pole('opin', 'PIN prowadzącego', '', 'type="password" inputmode="numeric" autocomplete="off" required');
   const wl = (id, t, on) => `<div class="f"><label class="sl" for="${id}">${t}</label><input type="checkbox" role="switch" class="sw" id="${id}"${on ? ' checked' : ''}></div>`;
@@ -287,7 +285,7 @@
   const zamknij = () => { if (otw) history.back(); else location.replace('#' + ost); };
   const A = {
     zam: zamknij,
-    skin(k) { document.documentElement.dataset.sk = k; ls('quoz_nowy_sk', k); okna(); kolor(); },
+    skin(k) { document.documentElement.dataset.sk = k; ls('quoz_nowy_sk', k); rysuj(); okna(); kolor(); },
     min(d) { tmin = Math.min(120, Math.max(5, tmin + Number(d))); const kod = $('okod').checked, p = $('opin') ? $('opin').value : ''; okna(); $('okod').checked = kod; if ($('opin')) $('opin').value = p; },
     wejdz() { ls('quoz_prow', '1'); rysuj(); scrollTo(0, 0); sprawdz(); },
     uczestnik() { widokUcz = true; ost = 'start'; location.replace('#start'); rysuj(); scrollTo(0, 0); },

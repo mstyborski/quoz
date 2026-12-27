@@ -26,7 +26,7 @@ html[data-sk=notatki] :is(h1,h2,h3){font-family:Caveat,cursive;font-weight:700;l
 html[data-sk=notatki] h2{font-size:31px}
 html[data-sk=notatki] h3{font-size:27px}
 html[data-sk=notatki] .top h2{font-size:29px}
-html[data-sk=notatki] :is(.wm,.live b,svg text){font-family:Nunito,Arial,sans-serif;font-weight:800;letter-spacing:0}
+html[data-sk=notatki] :is(.wm,.live b){font-family:Nunito,Arial,sans-serif;font-weight:800;letter-spacing:0}
 html[data-sk=notatki] .hero{background:url(wezel.webp) right -30px top -20px/172px no-repeat,var(--wosk) 0 0/190px,var(--hero);border-radius:0 0 26px 26px}
 @media(min-width:660px){html[data-sk=notatki] .hero{background:url(wezel.webp) right 4px top -26px/330px no-repeat,var(--wosk) 0 0/190px,var(--hero)}}
 html[data-sk=notatki] .live>*{border-radius:20px}
@@ -48,3 +48,60 @@ html[data-sk=notatki] [data-w=wyniki] .hero{background:url(szkice/gauss.webp) ri
 html[data-sk=notatki] footer{background:url(szkice/cauchy.webp) center 18px/auto 54px no-repeat;padding-top:84px}
 @media(max-width:359px){html[data-sk=notatki]{--szk:32px}}
 @media(min-width:900px){html[data-sk=notatki]{--szk:62px}html[data-sk=notatki] :is([data-w=tresci],[data-w=wyniki]) .hero{background-size:auto 78px,190px;background-position:right max(118px,calc((100% - 1040px)/2 + 88px)) top 10px,0 0}html[data-sk=notatki] footer{background-size:auto 80px;padding-top:112px}}
+/* ---------- Rysunki modułów i sceny (grafika.js) ---------- */
+html[data-sk=morska]{--s1:#4f8fc0;--s2:#e8742b;--s3:#a9cbe4;--sw:#fff;--sp:#0f2a43}
+html[data-sk=nokturn]{--s1:#5b8dc4;--s2:#e8b65a;--s3:#a8c6e8;--sw:#eef2f8;--sp:#0f1622}
+html[data-sk=daltonizm]{--s1:#0072b2;--s2:#e69f00;--s3:#56b4e9;--sw:#e2eef6;--sp:#1c2526}
+html[data-sk=stokrotki]{--s1:#24468f;--s2:#f2c230;--s3:#7f9f58;--sw:#eaf0fb;--sp:#24304a}
+html[data-sk=maki]{--s1:#c23a26;--s2:#f3b64a;--s3:#6f9350;--sw:#fbead2;--sp:#3a2a24;--hero:#f6dfc0;--htx:#3a2a24;--hmu:#61493d}
+html[data-sk=japonia]{--s1:#a9485a;--s2:#e2a08f;--s3:#6d7aa6;--sw:#fffdfb;--sp:#5b4a50}
+html[data-sk=misa]{--s1:#8c3b33;--s2:#c9973e;--s3:#2b7470;--sw:#fffaf0;--sp:#4a3f5c;--hero:#5a3d55;--hmu:#ecd9d6}
+html[data-sk=alhambra]{--s1:#2e6b65;--s2:#c9974a;--s3:#a85a3a;--sw:#fffaf1;--sp:#26354d;--hero:#28504f;--hmu:#dbe6df}
+html[data-sk=gatsby]{--s1:#d4af37;--s3:#a88a38;--sw:#f3e9d2;--sp:#5d4c1e;--s2:#7fa99a}
+html[data-sk=tablica]{--s1:#5d9c86;--s2:#f0cf7a;--s3:#a9d3c3;--sw:#fff;--sp:#1c2b22}
+html[data-sk=notatki]{--s1:#2f5fae;--s2:#ee8f2c;--s3:#d2574a;--sw:#fffdf6;--sp:#2b2440}
+html[data-sk=morska] .hero{background:linear-gradient(170deg,#0a2036,#173f63)}
+html[data-sk=dzienna] .hero{background:linear-gradient(170deg,#12304f 20%,#2d638f)}
+html[data-sk=nokturn] .hero{background:linear-gradient(170deg,#162033,#2b3f60)}
+html[data-sk=daltonizm] .hero{background:linear-gradient(165deg,#00466e,#005f95)}
+html[data-sk=stokrotki] .hero{background:linear-gradient(170deg,#24468f 30%,#3a62b3)}
+html[data-sk=maki] .hero{background:linear-gradient(170deg,#fae9cf,#f3cfa6)}
+html[data-sk=stokrotki] :is(.live>*,.rows>*){border-color:#e3dac8}
+/* Kartki skórek z papierowym cieniem */
+html:is([data-sk=misa],[data-sk=alhambra]) .pp{filter:url(#qg-pap)}
+html:is([data-sk=misa],[data-sk=alhambra],[data-sk=japonia],[data-sk=stokrotki],[data-sk=maki],[data-sk=daltonizm]) .live>*{box-shadow:0 3px 14px rgba(90,65,35,.1)}
+html:is([data-sk=misa],[data-sk=alhambra],[data-sk=japonia]) .rows>*{min-height:54px;padding:4px 0}
+html:is([data-sk=misa],[data-sk=alhambra],[data-sk=japonia]) .sy{padding:5px;background:center/contain no-repeat}
+html:is([data-sk=misa],[data-sk=alhambra],[data-sk=japonia]) .live .sy{width:46px;height:46px}
+@media(min-width:900px){html:is([data-sk=misa],[data-sk=alhambra],[data-sk=japonia]) .live .sy{width:68px;height:68px}}
+html:is([data-sk=misa],[data-sk=alhambra],[data-sk=japonia]) .rows{background:var(--card);border-radius:20px;padding:0 12px;box-shadow:0 3px 14px rgba(90,65,35,.09)}
+html:is([data-sk=misa],[data-sk=alhambra],[data-sk=japonia]) .go{border-radius:999px}
+html:is([data-sk=misa],[data-sk=alhambra],[data-sk=japonia]) .bar a.on{color:var(--ac);background:color-mix(in srgb,var(--ac) 11%,transparent)}
+/* Misa tybetańska: Himalaje o zmierzchu, misa z kręgami dźwięku, chorągiewki, papierowe makiety gór */
+html[data-sk=misa] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%238c3b33' stroke-opacity='.08'%3E%3Ccircle cx='60' cy='60' r='14'/%3E%3Ccircle cx='60' cy='60' r='28'/%3E%3Ccircle cx='60' cy='60' r='42'/%3E%3Ccircle cx='0' cy='0' r='14'/%3E%3Ccircle cx='120' cy='0' r='14'/%3E%3Ccircle cx='0' cy='120' r='14'/%3E%3Ccircle cx='120' cy='120' r='14'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px,var(--bg)}
+html[data-sk=misa] :is(h1,h2,h3,.live b,.wm){font-family:Alegreya,Georgia,serif;font-weight:700;letter-spacing:0}
+html[data-sk=misa] .hero{background:linear-gradient(160deg,#2f4560 0%,#5a3d55 55%,#8c4a3a 100%)}
+html[data-sk=misa] .live>*{border-radius:20px}
+html[data-sk=misa] .sy{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Crect width='64' height='64' rx='15'/%3E%3C/clipPath%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%23f1e4cd'/%3E%3Cg clip-path='url(%23c)'%3E%3Ccircle cx='47' cy='17' r='8' fill='%23f6cf86'/%3E%3Cpath d='M0 46C9 40 15 38 21 41C29 45 34 36 42 35C50 34 56 40 64 38V64H0Z' fill='%23cfc6dd'/%3E%3Cpath d='M0 55C12 50 20 51 30 54C40 57 50 50 64 52V64H0Z' fill='%23a89ec1'/%3E%3C/g%3E%3C/svg%3E")}
+/* Japonia: Fuji, pagoda i gałąź wiśni, płatki, fale seigaiha, rysunek w kręgu mon, pionowy podpis */
+html[data-sk=japonia] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cg fill='none' stroke='%23a9485a' stroke-opacity='.1' stroke-width='1.1'%3E%3Cpath d='M0 28a28 28 0 0 1 56 0M8 28a20 20 0 0 1 40 0M16 28a12 12 0 0 1 24 0M-28 14a28 28 0 0 1 56 0M-20 14a20 20 0 0 1 40 0M-12 14a12 12 0 0 1 24 0M28 14a28 28 0 0 1 56 0M36 14a20 20 0 0 1 40 0M44 14a12 12 0 0 1 24 0'/%3E%3C/g%3E%3C/svg%3E") 0 0/56px 28px,var(--bg)}
+html[data-sk=japonia] :is(h1,h2,h3,.live b,.wm){font-family:"Zen Maru Gothic","Red Hat Display",sans-serif;font-weight:700;letter-spacing:0}
+html[data-sk=japonia] .hero{background:linear-gradient(175deg,#fbeee9,#f7dcdc 60%,#efd3dc)}
+html[data-sk=japonia] .live>*{border-radius:18px}
+html[data-sk=japonia] .sy{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23f9e3e6'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23eebfc7' stroke-width='1.2'/%3E%3C/svg%3E");padding:8px}
+.jp{font:400 13px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;letter-spacing:.12em;color:#a9485a}
+.live .jp{position:absolute;right:13px;top:12px;width:1em;letter-spacing:0;line-height:1.25;word-break:break-all;text-align:center}
+.rows .jp{float:right;font-size:12px;line-height:20px;margin-left:8px}
+/* Alhambra: ostrołuk z kratą, mury o zachodzie, tafla wody, fryz pod nagłówkiem, rysunek na gwieździe ośmioramiennej */
+html[data-sk=alhambra] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28.0 0.0L36.2 8.2L47.8 8.2L47.8 19.8L56.0 28.0L47.8 36.2L47.8 47.8L36.2 47.8L28.0 56.0L19.8 47.8L8.2 47.8L8.2 36.2L0.0 28.0L8.2 19.8L8.2 8.2L19.8 8.2Z' fill='%23e6dac2' fill-opacity='.6'/%3E%3C/svg%3E") 0 0/56px,var(--bg)}
+html[data-sk=alhambra] :is(h1,h2,h3,.live b,.wm){font-family:Marcellus,Palatino,Georgia,serif;font-weight:400;letter-spacing:.01em}
+html[data-sk=alhambra] .hero{background:linear-gradient(165deg,#22344e 0%,#28504f 55%,#94643f 100%);margin-bottom:14px}
+html[data-sk=alhambra] .hero::after{content:"";position:absolute;inset:100% 0 auto;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Crect width='28' height='14' fill='%2326354d'/%3E%3Crect width='28' height='1.2' fill='%23c67a55'/%3E%3Crect y='12.8' width='28' height='1.2' fill='%23c67a55'/%3E%3Cpath d='M7.0 1.8L8.5 3.3L10.7 3.3L10.7 5.5L12.2 7.0L10.7 8.5L10.7 10.7L8.5 10.7L7.0 12.2L5.5 10.7L3.3 10.7L3.3 8.5L1.8 7.0L3.3 5.5L3.3 3.3L5.5 3.3Z' fill='%23d9b56a'/%3E%3Cpath d='M24.6 7L21 10.6L17.4 7L21 3.4Z' fill='%235fa89b'/%3E%3C/svg%3E") 0 0/28px 14px}
+html[data-sk=alhambra] .live>*{border-radius:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23c39a4f' stroke-width='1.4'%3E%3Cpath d='M6 60V34Q6 14 30 3Q54 14 54 34V60'/%3E%3Cpath d='M12 60V36Q12 19 30 10Q48 19 48 36V60' stroke-opacity='.55'/%3E%3C/svg%3E") right 10px top 8px/44px no-repeat,var(--card);box-shadow:inset 0 0 0 1px #e2cfa4,0 3px 14px rgba(60,40,20,.08)}
+html[data-sk=alhambra] .sy{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32.0 1.0L42.1 7.7L53.9 10.1L56.3 21.9L63.0 32.0L56.3 42.1L53.9 53.9L42.1 56.3L32.0 63.0L21.9 56.3L10.1 53.9L7.7 42.1L1.0 32.0L7.7 21.9L10.1 10.1L21.9 7.7Z' fill='%23f1e3c8' stroke='%23c39a4f' stroke-width='1.3'/%3E%3Cpath d='M32.0 5.0L40.8 10.8L51.1 12.9L53.2 23.2L59.0 32.0L53.2 40.8L51.1 51.1L40.8 53.2L32.0 59.0L23.2 53.2L12.9 51.1L10.8 40.8L5.0 32.0L10.8 23.2L12.9 12.9L23.2 10.8Z' fill='none' stroke='%23e0cfa6'/%3E%3C/svg%3E");padding:8px}
+html[data-sk=alhambra] .live .sy{width:48px;height:48px;margin:-4px 0 -2px -5px}
+/* Notatki: rysunki kredką */
+html[data-sk=notatki] .pp{filter:url(#qg-kre)}
+html[data-sk=notatki] .krag{font-family:Caveat,cursive;font-size:34px}
+html[data-sk=alhambra] .sec{padding-top:10px}
+@media(min-width:900px){html[data-sk=alhambra] .live .sy{width:72px;height:72px}}

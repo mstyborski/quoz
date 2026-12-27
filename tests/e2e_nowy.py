@@ -94,9 +94,17 @@ with sync_playwright() as p:
     h.goto(BASE + '#okno/konto'); h.wait_for_selector('#dlg[open]')
     for k in h.eval_on_selector_all('[data-a^="skin:"]', 'a=>a.map(x=>x.dataset.a.slice(5))'):
         h.click(f'[data-a="skin:{k}"]'); z = h.evaluate(kontr); ok(not z and boki(h), f'skórka {k}: kontrast co najmniej 4,5:1' + (' – ' + ', '.join(z) if z else ''))
-        if SHOTS and k in ('notatki', 'gatsby', 'tablica', 'japonia'):
+        if SHOTS and k in ('notatki', 'dzienna', 'misa', 'alhambra', 'japonia'):
             h.goto(BASE + '#start'); h.wait_for_selector('.sec .trwa'); shot(h, 'sk-' + k); h.goto(BASE + '#okno/konto'); h.wait_for_selector('#dlg[open]')
             if k == 'notatki': shot(h, 'konto')
+    # rysunki: znak Q tylko w nazwie, każdy moduł ma własny; scena skórki nie wchodzi pod tekst i podaje liczbę osób
+    h.goto(BASE + '#start'); h.wait_for_selector('.sec .trwa')
+    ok(h.locator('.qi').count() == 1 and h.evaluate("(a=>a.length>=9&&new Set(a).size>=9)([...document.querySelectorAll('.live .sy,.rows .sy')].map(e=>e.innerHTML))"), 'znak Q tylko w nazwie serwisu, dziewięć różnych rysunków modułów')
+    ns = []
+    for k in ('misa', 'japonia', 'alhambra'):
+        h.evaluate(f"localStorage.setItem('quoz_nowy_sk','{k}')"); h.reload(); h.wait_for_selector('.sec .trwa')
+        ns.append(h.locator('.scena svg').count() == 1 and h.locator('.scena text').count() == 1 and h.evaluate("[...document.querySelectorAll('.nx h3,.nx p')].every(e=>e.getBoundingClientRect().right<=innerWidth*.6)")); shot(h, 'trwa-' + k)
+    ok(all(ns), 'Misa, Japonia, Alhambra: scena z liczbą osób, tekst obok niej'); h.goto(BASE + '#okno/konto'); h.wait_for_selector('#dlg[open]')
     h.click('[data-a="skin:notatki"]'); h.reload(); ok(h.evaluate("document.documentElement.dataset.sk") == 'notatki', 'skórka zostaje po odświeżeniu')
     h.goto(BASE + '#okno/konto'); h.click('[data-a=uczestnik]'); h.wait_for_selector('text=Mam kod'); ok(not h.locator('#bar').is_visible(), 'widok uczestnika bez paska prowadzącego'); shot(h, 'uczestnik-notatki')
     h.click('[data-a=powrot]'); h.wait_for_selector('.bar a'); h.goto(BASE + '#okno/konto'); h.wait_for_selector('#dlg[open]'); h.click('[data-a=wyloguj]'); h.wait_for_selector('text=Mam kod')
