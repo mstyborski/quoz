@@ -208,3 +208,10 @@ html[data-sk^=galeria] .hd:has(.ilu) .x{position:absolute;top:12px;right:14px;ma
  html[data-sk^=galeria] [data-w=start] :is(.live,.two>.sec+.sec>.rows>a) .ilu{aspect-ratio:8/9;border-radius:24px}html[data-sk^=galeria] [data-w=start] :is(.live,.two>.sec+.sec>.rows>a) b{font-size:17px;margin-top:10px}
  html[data-sk^=galeria] [data-w=start] .two>.sec+.sec>.rows{gap:18px}html[data-sk^=galeria] [data-w=start] .two>.sec+.sec>.rows>a{display:grid;grid-template-columns:44% 1fr;gap:16px;align-items:center}html[data-sk^=galeria] [data-w=start] .two>.sec+.sec>.rows>a b{font-size:20px!important;margin:0}
  html[data-sk^=galeria] .hd .ilu{height:340px}html[data-sk^=galeria] dialog:has(form) .hd .ilu{height:200px}}
+/* duży monitor: Start zajmuje szerokość zależną od wysokości okna, żeby wszystko mieściło się bez przewijania */
+@media(min-width:1400px){html[data-sk^=galeria] [data-w=start]{--sz:clamp(1040px,144vh,min(1600px,100vw - 160px));--mar:calc((100% - var(--sz))/2)}
+ html[data-sk^=galeria] [data-w=start] :is(.hero,.sec){padding-left:var(--mar);padding-right:var(--mar)}html[data-sk^=galeria] [data-w=start] .two{max-width:var(--sz);padding:0}html[data-sk^=galeria] [data-w=start] .two .sec{padding-left:0;padding-right:0}
+ html[data-sk^=galeria] [data-w=start] :is(.live,.two>.sec+.sec>.rows){gap:26px}html[data-sk^=galeria] [data-w=start] :is(.live,.two>.sec+.sec>.rows>a) .ilu{border-radius:30px}
+ html[data-sk^=galeria] [data-w=start] .live b{font-size:20px}html[data-sk^=galeria] [data-w=start] .two>.sec+.sec>.rows>a b{font-size:24px!important}html[data-sk^=galeria] [data-w=start] small{font-size:15.5px}}
+/* mozaika Kółka kończy się na własnym łuku, więc jej zaokrąglenie rośnie razem z kafelkiem */
+html[data-sk^=galeria] [data-w=start] .two .rows>a .ilu[src*=kolo]{border-radius:17%!important}@media(min-width:900px){html[data-sk^=galeria] [data-w=start] .two .rows>a .ilu[src*=kolo]{border-radius:16%/14.2%!important}}
