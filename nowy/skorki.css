@@ -105,3 +105,16 @@ html[data-sk=notatki] .pp{filter:url(#qg-kre)}
 html[data-sk=notatki] .krag{font-family:Caveat,cursive;font-size:34px}
 html[data-sk=alhambra] .sec{padding-top:10px}
 @media(min-width:900px){html[data-sk=alhambra] .live .sy{width:72px;height:72px}}
+/* Palety na próbę (prośba właściciela, 2026-12-27): układ i scena Dziennej, trzy barwy: główna (--s1), akcent (--s2), szczegóły (--s3); resztę liczy się z głównej i szczegółów. */
+html[data-sk=szmaragd]{--bg:#fff;--card:#edf3f1;--tx:#0e312a;--mu:#435753;--ac:#14463c;--bt:#f2785c;--btx:#0b2621;--bd:#d5dedc;--hero:#14463c;--htx:#fff;--hmu:#c9e1d9;--s1:#14463c;--s2:#f2785c;--s3:#5fa88e;--sw:#dfeee8;--sp:#0d2e27;--w1:#3a7765;--w2:#245c4e;--w3:#2a6355;--w4:#1c5044}
+html[data-sk=szmaragd] .hero{background:linear-gradient(170deg,#14463c 20%,#2f695a)}
+html[data-sk=sliwka]{--bg:#fff;--card:#f2eff4;--tx:#2f1b37;--mu:#564b5b;--ac:#43264f;--bt:#f2b134;--btx:#25152b;--bd:#ddd8df;--hero:#43264f;--htx:#fff;--hmu:#e0d3eb;--s1:#43264f;--s2:#f2b134;--s3:#a37fc4;--sw:#ede5f3;--sp:#2c1933;--w1:#73528a;--w2:#583a69;--w3:#604172;--w4:#4d2f5b}
+html[data-sk=sliwka] .hero{background:linear-gradient(170deg,#43264f 20%,#664679)}
+html[data-sk=petrol]{--bg:#fff;--card:#edf3f4;--tx:#0a343d;--mu:#41595e;--ac:#0f4a57;--bt:#f5b82e;--btx:#082930;--bd:#d4dee1;--hero:#0f4a57;--htx:#fff;--hmu:#c7e3e5;--s1:#0f4a57;--s2:#f5b82e;--s3:#5aaeb3;--sw:#deeff0;--sp:#0a3039;--w1:#347c85;--w2:#20606b;--w3:#266873;--w4:#165460}
+html[data-sk=petrol] .hero{background:linear-gradient(170deg,#0f4a57 20%,#2a6e78)}
+html[data-sk=indygo]{--bg:#fff;--card:#f0f0f8;--tx:#1f2155;--mu:#4c4e6c;--ac:#2c2f7a;--bt:#ff8370;--btx:#181a43;--bd:#d9dae7;--hero:#2c2f7a;--htx:#fff;--hmu:#d4d7f4;--s1:#2c2f7a;--s2:#ff8370;--s3:#8089de;--sw:#e6e7f8;--sp:#1d1f4f;--w1:#565cac;--w2:#3e4390;--w3:#454a98;--w4:#343884}
+html[data-sk=indygo] .hero{background:linear-gradient(170deg,#2c2f7a 20%,#4a4f9e)}
+html[data-sk=grafit]{--bg:#fff;--card:#f0f1f2;--tx:#1e2229;--mu:#4c4e53;--ac:#2b303b;--bt:#b7d334;--btx:#181a20;--bd:#d9dadc;--hero:#2b303b;--htx:#fff;--hmu:#d6dbe2;--s1:#2b303b;--s2:#b7d334;--s3:#8594ab;--sw:#e7eaee;--sp:#1c1f26;--w1:#586273;--w2:#3f4654;--w3:#464e5d;--w4:#343a46}
+html[data-sk=grafit] .hero{background:linear-gradient(170deg,#2b303b 20%,#4b5463)}
+html[data-sk=kasztan]{--bg:#fff;--card:#f6f1ee;--tx:#4b2217;--mu:#674e48;--ac:#6b3021;--bt:#35b5aa;--btx:#3b1a12;--bd:#e4dad7;--hero:#6b3021;--htx:#fff;--hmu:#f0ddcd;--s1:#6b3021;--s2:#35b5aa;--s3:#d39a6c;--sw:#f6ebe2;--sp:#461f15;--w1:#9f6546;--w2:#824732;--w3:#8a5038;--w4:#753b28}
+html[data-sk=kasztan] .hero{background:linear-gradient(170deg,#6b3021 20%,#90563c)}
