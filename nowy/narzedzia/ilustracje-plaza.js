@@ -15,14 +15,14 @@ const pejzaz=(hz,br,sl,N=[[0,'#86b9d0'],[.55,'#d6e2d2'],[1,'#fbdf9f']])=>`<defs>
 const okruchy=(y0,y1,k,odst=13)=>mozaika([0,y0,400,y1-y0],odst,(x,y)=>R(0,1)<k(x,y)?traf([KB,TU,ZL,MA,RO,ZI,FI,KO]):null,3);
 const I={};
 
-// Quiz: cztery kabiny plażowe z literami odpowiedzi, jedna otwarta
-I.quiz=()=>{let s=pejzaz(150,190,[336,66,20]);
- const kab=(x,y,k,A,t,otw)=>{let z=cien(8,156,78,13);const W=64;z+=r(-W,-54,W*2,206,0,KO);for(let i=0;i<4;i++)z+=r(-W+i*32,-54,16,206,0,A);
-  z+=r(-W,-54,10,206,0,'#fff','opacity=".25"')+r(W-12,-54,12,206,0,GR,'opacity=".16"')+p(`M-${W} -54H${W}V-40H-${W}Z`,GR,'opacity=".18"')+p(`M-${W+13} -48L0 -112L${W+13} -48L${W+13} -60L0 -126L-${W+13} -60Z`,KO)+p(`M-${W} -53L0 -112L${W} -53Z`,A)+c(0,-74,8,KO);
-  z+=otw?r(-32,-8,64,160,3,'#3a2430')+r(-32,-8,64,160,3,'url(#sw)')+p('M32 -8L74 6V166L32 152Z',KO)+p('M32 -8L74 6V166L32 152Z',A,'opacity=".9"')+p('M40 2L67 11V74L40 66Z','none',`stroke="${KO}" stroke-width="3"`):r(-32,-8,64,160,3,KO)+r(-32,-8,64,160,3,'none',`stroke="${zmien(A,.82)}" stroke-width="3"`);
-  z+=txt(0,otw?90:86,86,otw?'#8c3417':zmien(A,.86),t);return g(`translate(${x} ${y}) scale(${k})`,z)};
- s+=`<defs><radialGradient id="sw" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#ffe7a4"/><stop offset="1" stop-color="#f3a04a"/></radialGradient></defs>`;
- s+=kab(116,124,.6,KB,'A')+kab(250,124,.6,RO,'B')+kab(104,306,.72,ZI,'C')+kab(262,306,.72,MA,'D',1);
+// Quiz: cztery latarnie morskie z literami odpowiedzi, jedna zapalona (wybór właściciela, 2026-12-28; wcześniej kabiny)
+I.quiz=()=>{let s=pejzaz(262,312,0,[[0,'#2f4f82'],[.45,'#8d86a3'],[.78,'#f0a878'],[1,'#ffd089']]);
+ const lat=(x,y,k,A,t,sw)=>{ // sw: 2 – same smugi światła (pod latarniami), 1 – zapalona lampa
+  const w=v=>32+(v+58)*.105,pas=(a,b,f)=>p(`M${n(-w(a))} ${a}H${n(w(a))}L${n(w(b))} ${b}H${n(-w(b))}Z`,f),z0=sw===2?`<defs>${gr('sp',[[0,'#ffe08a',.95],[1,'#ffe9a8',0]],1,0)}${gr('sl',[[0,'#ffe9a8',0],[1,'#ffe08a',.95]],1,0)}<radialGradient id="sh"><stop offset="0" stop-color="#ffe28a"/><stop offset="1" stop-color="#ffe28a" stop-opacity="0"/></radialGradient></defs>`+p('M0 -84L-420 -170V2Z','url(#sl)')+p('M0 -84L330 -150V-18Z','url(#sp)')+c(0,-84,74,'url(#sh)'):'';
+  if(sw===2)return g(`translate(${x} ${y}) scale(${k})`,z0);
+  return g(`translate(${x} ${y}) scale(${k})`,cien(6,154,76,11,.34)+pas(-58,152,KO)+pas(-58,-14,A)+pas(98,152,A)+p(`M${n(w(-58)-12)} -58H${n(w(-58))}L${n(w(152))} 152H${n(w(152)-17)}Z`,GR,'opacity=".15"')+p('M-9 152V128Q0 114 9 128V152Z',GR,'opacity=".85"')
+   +r(-20,-104,40,40,0,sw?'#fff3b8':'#a9c9cf')+l('M-20 -104V-64M0 -104V-64M20 -104V-64',GR,4)+(sw?c(0,-84,13,'#ffb52e')+c(0,-84,7,'#fffbe6'):'')+p('M-26 -102C-24 -120 -10 -126 0 -128C10 -126 24 -120 26 -102Z',A)+r(-42,-66,84,10,4,GR)+txt(0,70,80,zmien(A,.88),t))};
+ s+=lat(322,262,1.04,MA,'D',2)+lat(52,226,.76,KB,'A')+lat(226,214,.76,ZI,'C')+lat(138,276,.88,RO,'B')+lat(322,262,1.04,MA,'D',1);
  return s};
 
 // Głosowanie: flagi kodu sygnałowego. C (pasy) znaczy „tak”, N (szachownica) „nie”

@@ -32,7 +32,7 @@
   }
   const RYS = ['quiz', 'glos', 'pyt', 'test', 'impo', 'impr', 'mat', 'fisz', 'kolo'];   // skórka „Plaża”: rysunki ołówkiem (rys/, narzedzia/rysunki.py)
   const gal = (s) => /galeria/.test(s);   // skórki „Galeria” (ciemna, jasna i japońska): ilustracje z ilu/ (narzedzia/ilustracje.js)
-  const ILUV = { jp: 3, pl: 2 };
+  const ILUV = { jp: 3, pl: 3 };
   const sym = (id, c) => { if (gal(document.documentElement.dataset.sk) && RYS.includes(id)) { const wl = { 'japonia-galeria': 'jp', 'plaza-galeria': 'pl' }[document.documentElement.dataset.sk]; if (wl) return `<img class="sy ilu ${c || ''}" src="ilu/${wl}/${id}.webp?v=${ILUV[wl]}" alt="" width="400" height="450">`; const i = `<img class="sy ilu ${c || ''}" src="ilu/${id}.webp?v=7" alt="" width="400" height="${id === 'kolo' ? 392 : 450}">`; return id === 'kolo' ? `<picture><source media="(min-width:900px)" srcset="ilu/kolo-wys.webp?v=7">${i}</picture>` : i; } if (document.documentElement.dataset.sk === 'plaza' && RYS.includes(id)) return `<img class="sy ${c || ''}" src="rys/${id}.webp?v=1" alt="" width="64" height="64">`; defs(); return `<svg class="sy ${c || ''}" viewBox="0 0 64 64" aria-hidden="true">${SYM[id] || ''}</svg>`; };
 
   // ---------- sceny ----------
