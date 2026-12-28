@@ -142,10 +142,14 @@ const niebo=()=>{const B='#f4ebdd';let s=`<defs>${gr('t',[[0,'#d5dfdc'],[.45,'#f
  for(const[x,y,k]of[[1212,62,1],[1250,46,.8],[1282,68,.7]])s+=l(`M${x-14*k} ${y-5*k}Q${x-5*k} ${y-8*k} ${x} ${y}Q${x+5*k} ${y-8*k} ${x+14*k} ${y-5*k}`,'#5b6470',2.4,'opacity=".6"');
  return s+r(0,0,1600,520,0,'url(#ko)')+r(0,0,1600,520,0,'url(#le)')};
 const NAZ={quiz:'quiz',glosowanie:'glos',pytania:'pyt',test:'test',impostor:'impo',impreza:'impr',matura:'mat',fiszki:'fisz',kolo:'kolo'};
+// pieczęć z dwoma znakami, wybór właściciela z 2026-12-28: [znaki, x, y, skala]; nowy moduł musi dostać swoją
+const ZNAKI=require('./znaki-japonskie.js');
+const PIECZEC={quiz:['問答',200,226,.9],glosowanie:['投票',206,372,.8],pytania:['質問',318,340,.95],test:['試験',336,262,.72],impostor:['偽者',330,92,.95],impreza:['宴会',366,370,.6],matura:['合格',200,346,.7],fiszki:['暗記',200,377,.58],kolo:['数学',338,346,.74]};
+const pieczec=([t,x,y,k])=>g(`translate(${x} ${y}) scale(${k}) rotate(-2)`,r(-31,-58,62,116,9,'#b8301f')+r(-26,-53,52,106,5,'none',`stroke="${KO}" stroke-width="2" opacity=".85"`)+[...t].map((z,i)=>g(`translate(0 ${i?43:-6}) scale(.046)`,p(ZNAKI[z],KO))).join(''));
 // faktura papieru: drobne ziarno i dłuższe włókna, żeby barwy wyglądały na odbite, a nie wyświetlone
 const PAPIER=[['.75',.55],['.012 .22',.4,5]];
 module.exports={I,PAPIER,T,IN,IJ,CY,OC,ME,WI,PA,KO,kwiat,platek,gora,mgla};
-if(require.main===module)(async()=>{await rysuj(Object.entries(I).filter(([k])=>!process.argv[2]||k.startsWith(process.argv[2])).map(([k,f])=>[`${__dirname}/../ilu/jp/${NAZ[k]}.webp`,f]),PAPIER,{nasyc:1.45});
+if(require.main===module)(async()=>{await rysuj(Object.entries(I).filter(([k])=>!process.argv[2]||k.startsWith(process.argv[2])).map(([k,f])=>[`${__dirname}/../ilu/jp/${NAZ[k]}.webp`,()=>f()+pieczec(PIECZEC[k])]),PAPIER,{nasyc:1.45});
  if(!process.argv[2]||'niebo'.startsWith(process.argv[2])){const b=await chromium.launch(),pg=await b.newPage({viewport:{width:1600,height:520}});await pg.setContent(`<style>body{margin:0}</style><canvas id="k" width="1600" height="520"></canvas>`);
   const w=await pg.evaluate(async(s)=>{const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);await i.decode();const k=document.getElementById('k');k.getContext('2d').drawImage(i,0,0);return k.toDataURL('image/webp',.86)},`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520">${niebo()}</svg>`);
   fs.writeFileSync(`${__dirname}/../ilu/jp/niebo.webp`,Buffer.from(w.split(',')[1],'base64'));await b.close()}})();
