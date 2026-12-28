@@ -75,8 +75,19 @@ with sync_playwright() as p:
     # przerwana seria i brak sieci: ocena zostaje na urządzeniu, dawna strona ją zapisuje
     g.click('#bk'); g.click(f'[data-c="{AM} / W2"]'); g.wait_for_selector('#mi'); g.click('#mi'); g.wait_for_selector('#cf')
     g.context.set_offline(True); g.click('#cf [data-p="1"]'); g.click('[data-r=almost]'); g.wait_for_selector('#un'); g.go_back(); g.wait_for_selector('.k'); g.wait_for_timeout(300)
-    ok(g.evaluate('JSON.parse(localStorage.qf_pend).length') == 1, 'bez sieci odpowiedź czeka na urządzeniu'); g.context.set_offline(False)
-    g.goto(BASE + '/fiszki/'); g.wait_for_selector('.subj'); puste(g); ok(len(sheet('Postępy')) - 1 >= 4, 'dawne Fiszki: to samo konto bez logowania i ta sama kolejka zapisu')
+    cz = g.evaluate('JSON.parse(localStorage.qf_pend)'); przed = POST('ola')
+    ok(len(cz) == 1, 'bez sieci odpowiedź czeka na urządzeniu'); g.context.set_offline(False)
+    g.goto(BASE + '/fiszki/'); g.wait_for_selector('.subj'); puste(g)
+    # seria przeplatana jest losowa, więc karta mogła być już wcześniej oceniona: sprawdzamy tę właśnie odpowiedź, nie liczbę kart
+    po = POST('ola')[cz[0]['id']]; ok(po[8] == cz[0]['sid'] and po[5] == (przed[cz[0]['id']][5] if cz[0]['id'] in przed else 0) + 1, 'dawne Fiszki: to samo konto bez logowania, odpowiedź sprzed utraty sieci zapisana dokładnie raz')
+    g.goto(BASE + '/nowy/fiszki/'); g.wait_for_selector('.k')
+    # dwie otwarte karty przeglądarki bez sieci: żadna nie nadpisuje odpowiedzi drugiej
+    g2 = g.context.new_page(); g2.goto(BASE + '/nowy/fiszki/'); g2.wait_for_selector('.k'); g.context.set_offline(True)
+    for x, n in ((g, 0), (g2, 1)):
+        x.bring_to_front(); x.locator('.k').nth(n).click(); x.wait_for_selector('#cf'); x.click('#cf [data-p="1"]'); x.click('[data-r=almost]'); x.wait_for_selector('.pole3')
+    cz = g.evaluate('JSON.parse(localStorage.qf_pend)'); ok(len(cz) == 2 and len({c['sid'] for c in cz}) == 2, 'dwie karty przeglądarki: obie odpowiedzi czekają')
+    g.context.set_offline(False); g2.close(); g.bring_to_front(); g.reload(); g.wait_for_selector('.k'); puste(g); po = POST('ola')
+    ok(all(po[c['id']][8] == c['sid'] for c in cz), 'dwie karty przeglądarki: obie odpowiedzi zapisane na serwerze')
     g.goto(BASE + '/nowy/fiszki/'); g.wait_for_selector('.k')
     # ARiZ: grupy części, kroki z luką, pojęcie po błędzie, wyniki liczbowe
     g.click('.prz button >> nth=1'); g.wait_for_selector('[data-g]'); ok(g.locator('.gru h2').all_inner_texts() == ['Karty pracy', 'Wykłady'], 'części w grupach'); zrzut(g, 'ariz')

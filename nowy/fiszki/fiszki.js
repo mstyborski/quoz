@@ -13,19 +13,23 @@ let CFG={idLabel:'',newMax:20},D=null,P=[],cur=0,KS={},ses=null;
 const odp=r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
 const get=q=>fetch(URL_S+'?'+q+'&t='+Date.now()).then(odp);
 const post=o=>fetch(URL_S,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(odp);
-let pend=[],wysyla=null,hold=0;   // hold: ostatnia ocena czeka, dopóki można ją cofnąć
-try{pend=JSON.parse(ls('pend')||'[]')}catch(e){}
-const zapPend=()=>ls('pend',JSON.stringify(pend));
+// Kolejkę trzyma pamięć urządzenia: przed każdą zmianą czytamy ją od nowa, żeby druga otwarta karta (albo strona przywrócona
+// przyciskiem „Wstecz”) nie nadpisała cudzych odpowiedzi. Zmienna pend wystarcza, gdy przeglądarka nie pozwala zapisywać.
+let pend=[],wysyla=null,hold=null;   // hold: ostatnia ocena czeka, dopóki można ją cofnąć
+const ta=(a,b)=>!!a&&!!b&&a.id===b.id&&a.sid===b.sid;
+const odswPend=()=>{try{const x=JSON.parse(ls('pend')||'null');if(Array.isArray(x))pend=x}catch(e){}return pend};
+const zmienPend=f=>{pend=f(odswPend());ls('pend',JSON.stringify(pend))},doWyslania=()=>odswPend().filter(x=>!ta(x,hold));
+odswPend();
 function flush(){
- if(wysyla)return wysyla.then(()=>pend.length-hold>0&&!flush.blad?flush():undefined);
- const n=Math.min(100,pend.length-hold);if(n<=0||!ls('name'))return Promise.resolve();
- const b=pend.slice(0,n);flush.blad=false;
+ if(wysyla)return wysyla.then(()=>doWyslania().length&&!flush.blad?flush():undefined);
+ const b=doWyslania().slice(0,100);if(!b.length||!ls('name'))return Promise.resolve();
+ flush.blad=false;
  return wysyla=post({type:'sync',name:ls('name'),pin:ls('pin'),items:b}).then(d=>{wysyla=null;
-  if(d.ok){pend=pend.slice(b.length);zapPend();if(pend.length-hold>0)return flush()}
+  if(d.ok){zmienPend(p=>p.filter(x=>!b.some(y=>ta(x,y))));if(doWyslania().length)return flush()}
   else{flush.blad=true;if(d.relogin)wyloguj('Zaloguj się ponownie, żeby zapisać postępy.')}
  }).catch(()=>{wysyla=null;flush.blad=true});
 }
-setInterval(flush,20000);
+setInterval(()=>{if(document.visibilityState==='visible')flush()},20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
 addEventListener('online',flush);
 
@@ -193,22 +197,22 @@ function ocen(r){
  if(!byla){s.first[c.id]=r;const poza=pozaPlanem(c),nx=leitner(c,r,s.pv);
   it={id:c.id,r,sid:s.sid};if(poza)it.free=1;if(c._for)it.m='k';else if(s.tryb==='mix')it.m='m';else if(s.tryb==='again')it.m='r';
   if(c._n)it.v=c._v+1;if(s.pv!==null){it.p=s.pv;s.pc[c.id]=s.pv}if(s.wa.trim())it.w=1;if(G)it.g=G;
-  pend.push(it);zapPend();s.zm[c.id]=(POZ[nx.box]||0)>(POZ[c.o.box]||0);s.next=s.next||{};s.next[c.id]=nx.next;c.o.box=nx.box;c.o.next=nx.next;zamaluj(c)}
- s.undo.it=it;hold=it?1:0;if(pend.length-hold>=5)flush();
+  zmienPend(p=>p.concat(it));s.zm[c.id]=(POZ[nx.box]||0)>(POZ[c.o.box]||0);s.next=s.next||{};s.next[c.id]=nx.next;c.o.box=nx.box;c.o.next=nx.next;zamaluj(c)}
+ s.undo.it=it;hold=it||null;if(doWyslania().length>=5)flush();
  // Nieznana karta wraca jeszcze w tej sesji (do 3 razy, po 3–6 innych), na serwer trafia tylko pierwsza ocena
  if(r==='bad'&&(s.rep[c.id]||0)<3){s.rep[c.id]=(s.rep[c.id]||0)+1;s.q.splice(Math.min(s.i+3+Math.floor(Math.random()*4),s.q.length),0,c)}
  // Po błędzie: karta pojęcia, od którego ta karta zależy (najwyżej dwie, każda raz w sesji)
  if(!byla&&r!=='ok'&&B.meta.pojecia){let n=0;B.meta.pojecia.split(/[,;\s]+/).forEach(id=>{const o=s.pula[id];if(!o||s.karty[id]||n>=2)return;const k=s.kop(o);k._for=c.f;s.karty[id]=k;s.undo.dod.push(id);s.q.splice(s.i+1+n,0,k);n++;s.total++})}
  s.i++;Object.assign(s,{flip:false,hint:false,pv:null,wa:'',wn:[]});if(window.qHaptic)qHaptic('tap');karta()}
-function cofnij(){const s=ses,u=s.undo;if(!u)return;s.undo=null;hold=0;
- if(u.it){const k=pend.findIndex(x=>x===u.it||(x.id===u.it.id&&x.sid===u.it.sid));if(k>=0){pend.splice(k,1);zapPend()}u.c.o.box=u.box;u.c.o.next=u.next;zamaluj(u.c)}
+function cofnij(){const s=ses,u=s.undo;if(!u)return;s.undo=null;hold=null;
+ if(u.it){zmienPend(p=>p.filter(x=>!ta(x,u.it)));u.c.o.box=u.box;u.c.o.next=u.next;zamaluj(u.c)}
  if(!u.byla){delete s.first[u.c.id];delete s.pc[u.c.id];delete s.zm[u.c.id];if(s.next)delete s.next[u.c.id]}
  ls('gap|'+u.c.id,u.gl?String(u.gl):null);u.dod.forEach(id=>delete s.karty[id]);if(u.rep===undefined)delete s.rep[u.c.id];else s.rep[u.c.id]=u.rep;
  Object.assign(s,{total:u.total,q:u.q,i:u.i,flip:true,hint:false,pv:u.pv,wa:u.wa,wn:u.wn});karta()}
 const calN=(c,p)=>c&&c[p]?c[p][0]+c[p][1]+c[p][2]:0;
 const calHtml=c=>[2,1,0].map(p=>{const n=calN(c,p);return n?`<div class="cal"><span>${PWN[p]}</span><span class="cbar" role="img" aria-label="wiem ${c[p][2]}, prawie ${c[p][1]}, nie wiem ${c[p][0]}"><i class="b5" style="width:${100*c[p][2]/n}%"></i><i class="b3" style="width:${100*c[p][1]/n}%"></i><i class="b1" style="width:${100*c[p][0]/n}%"></i></span><span class="cn">wiem ${Math.round(100*c[p][2]/n)}%</span></div>`:''}).join('');
 const lista=(L,f)=>`<ul class="lista">${L.slice(0,8).map(c=>`<li><i class="${f[c.id]==='bad'?'b1':'b3'}"></i><span>${esc(c.f)}</span></li>`).join('')}</ul>${L.length>8?`<p class="drob">i ${L.length-8} więcej</p>`:''}`;
-function zamknij(){hold=0;const s=ses;ses=null;przesun.n=(przesun.n||0)+1;flush();return s}
+function zamknij(){hold=null;const s=ses;ses=null;przesun.n=(przesun.n||0)+1;flush();return s}
 function koniec(){
  const s=zamknij();if(!s)return;const ids=Object.keys(s.first),n=ids.length;if(!n){location.hash='karty';return}
  history.replaceState(null,'','#karty');
@@ -236,7 +240,7 @@ function vPostepy(){
  <div>${ma?`<h2>Pewność a wynik w ostatnich 30 dniach</h2>${calHtml(c)}<p class="drob">Pasek pokazuje, jak wypadły odpowiedzi przy danej pewności: wiem, prawie, nie wiem.</p>`:''}
  <h2>Sposób nauki</h2><label class="opt"><input type="checkbox" id="pwo"${CONF()?' checked':''}><span>Przed odsłonięciem odpowiedzi oceniam, jak dobrze ją znam.</span></label>
  <label class="opt"><input type="checkbox" id="wpo"${WRITE()?' checked':''}><span>Przy kartach rachunkowych wpisuję wynik przed odsłonięciem.</span></label>
- <h2>Konto</h2><p>${esc(D.name)}</p>${pend.length?`<p class="drob">Odpowiedzi czekające na zapis: ${pend.length}</p>`:''}<button class="go d" id="lo">Wyloguj</button></div></div>`,'postepy');
+ <h2>Konto</h2><p>${esc(D.name)}</p>${odswPend().length?`<p class="drob">Odpowiedzi czekające na zapis: ${pend.length}</p>`:''}<button class="go d" id="lo">Wyloguj</button></div></div>`,'postepy');
  $('pwo').onchange=e=>ls('pw',e.target.checked?null:'0');$('wpo').onchange=e=>ls('wp',e.target.checked?null:'0');
  $('lo').onclick=()=>{$('lo').disabled=true;flush().then(()=>wyloguj())}}
 
