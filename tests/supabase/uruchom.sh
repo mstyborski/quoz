@@ -33,6 +33,7 @@ $P -c "drop database if exists $DB" -c "create database $DB"
 $P -d $DB -c "do \$\$ begin create role anon nologin; exception when duplicate_object then null; end \$\$;" \
   -c "do \$\$ begin create role authenticated nologin; exception when duplicate_object then null; end \$\$;"
 for f in supabase/migrations/*.sql; do $P -d $DB -f "$f"; done
+python3 matura/narzedzia/wgraj.py | $P -d $DB   # treści arkuszy Q Matury, jak we wdrożeniu
 
 export DATABASE_URL="postgres://postgres@localhost:$PORT_PG/$DB"
 if [[ "${1:-}" == limity ]]; then   # limity prób: wszystkie serwery na jednej bazie, porty 8811–8819
@@ -166,6 +167,7 @@ python3 tests/e2e_matura_odswiez.py http://localhost:$PORT
 python3 tests/e2e_matura_oddech.py http://localhost:$PORT
 python3 tests/e2e_matura_ekran.py http://localhost:$PORT
 python3 tests/e2e_matura_dostep.py http://localhost:$PORT
+python3 tests/e2e_matura_ochrona.py http://localhost:$PORT
 python3 tests/e2e_matura_nauczyciele.py http://localhost:$PORT
 python3 tests/e2e_matura_opinie.py http://localhost:$PORT
 python3 tests/e2e_matura_nabor.py http://localhost:$PORT

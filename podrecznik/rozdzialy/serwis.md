@@ -4,7 +4,7 @@
 
 **Strony** (HTML, JavaScript, dane zadań) publikuje GitHub Pages po każdym zapisie na gałęzi `main`, zwykle w ciągu jednej do dwóch minut. Telefony mogą pokazywać starszą wersję do odświeżenia strony.
 
-**Serwery** (katalog `supabase/`) wdraża GitHub Actions po każdym zapisie zmieniającym ten katalog: najpierw sprawdza migracje na czystej bazie i typy serwerów, potem wysyła migracje i funkcje do projektu Supabase. Klucze leżą w sekretach repozytorium, nigdy w kodzie ani w rozmowie. Wynik wdrożenia widać w zakładce Actions repozytorium. Raz wdrożonej migracji się nie zmienia; zmiana bazy to zawsze nowy plik migracji.
+**Serwery** (katalog `supabase/`) wdraża GitHub Actions po każdym zapisie zmieniającym ten katalog: najpierw sprawdza migracje na czystej bazie i typy serwerów, potem wysyła migracje i funkcje do projektu Supabase. Klucze leżą w sekretach repozytorium, nigdy w kodzie ani w rozmowie. Ten sam mechanizm wgrywa do bazy arkusze Q Matury po każdej ich zmianie; serwer wydaje je tylko uczniom z czynnym dostępem i prowadzącym. Wynik wdrożenia widać w zakładce Actions repozytorium. Raz wdrożonej migracji się nie zmienia; zmiana bazy to zawsze nowy plik migracji.
 
 **Arkusze Google** mają własny kod Apps Script (`*/apps_script.gs`), który wdraża się ręcznie: w edytorze skryptu wkleić nowy kod i zapisać. Wersje opisuje się w postaci `vX.Y · RRRR-MM-DD · opis · skrót commita`; każdy moduł ma własną numerację. Większość zmian w aplikacjach nie wymaga nowej wersji Apps Script, bo arkusze są już tylko raportem.
 

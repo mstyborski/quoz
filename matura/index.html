@@ -525,7 +525,7 @@ const PREVIEW=location.hash==='#podglad';   // podgląd ucznia z panelu prowadz�
 if(PREVIEW)CODE='';
 function fromServer(st){const set=Object.assign({},SDEF,st.settings||{});let loc={};try{loc=JSON.parse(ls('set')||'{}')}catch(e){}
  return {name:st.name,code:st.code,last:st.last,level:st.level,mode:st.mode,attempts:st.attempts||{},feel:st.feel||{},skips:st.skips||[],early:st.early||0,met:st.met||[],days:st.days||[],
-  lesson:st.lesson||nextLessonDefault(),poolN:st.poolN||8,pool:st.pool,mv:!!st.mv,meet:st.meet||[],until:st.until||'',del:st.del||'',opn:st.opn||0,settings:Object.assign(set,loc),get inter(){return this.settings.ni||0},set inter(v){this.settings.ni=v}}}
+  lesson:st.lesson||nextLessonDefault(),poolN:st.poolN||8,pool:st.pool,mv:!!st.mv,meet:st.meet||[],until:st.until||'',del:st.del||'',pak:st.pak||'',opn:st.opn||0,settings:Object.assign(set,loc),get inter(){return this.settings.ni||0},set inter(v){this.settings.ni=v}}}
 function save(){if(!S||ADMIN||PREVIEW)return;try{ls('cache_'+(CODE||S.code),JSON.stringify(S));if(CODE&&S.code&&S.code!==CODE)ls('cache_'+S.code,null);ls('set',JSON.stringify(S.settings))}catch(e){}}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function queue(){try{return JSON.parse(ls('q_'+CODE)||'[]')}catch(e){return []}}
@@ -1293,7 +1293,7 @@ function pzSheet(){const L=pzMine(),d=document.createElement('div');d.className=
 function vCwicz(){const prOK=LVL()==='PR',cw=CWL(),ark=ARKS.filter(a=>(a.poziom==='PP'||prOK)&&(!cw||a.poziom===cw));
  let h=`<div class="card"><h2>Ćwicz</h2>${cwHTML()}<div class="row"><button class="btn" id="w">Dobrane dla Ciebie · 5 zadań</button></div><p class="mut" style="margin:6px 0 0">Z działów, które sprawiają Ci najwięcej trudności.</p></div>${metCard()}${zbCard()}${ark.length?pathCard()+`<div class="card" id="arkc"><h2>Arkusze maturalne</h2><p class="mut" style="margin-top:0">Dotknij arkusza, aby rozwiązać go w całości jako próbę generalną albo wybrać pojedyncze zadania.</p>${arkTL(ark)}</div>`:''}${autCard(cw)}${pzCard()}
  <div class="card"><h2>Czego chcesz poćwiczyć?</h2><input id="tq" placeholder="np. twierdzenie sinusów, logarytmy, ciąg geometryczny, okrąg…" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--ink)"><div id="tl" class="chips"></div><div id="tw" class="mut" style="margin-top:8px"></div></div>`;
- if(!prOK)h+=`<div class="card"><h2>Zmierz się z poziomem rozszerzonym</h2><p class="mut">Dla chętnych: zadanie z matury rozszerzonej. Nie wpływa na Twoją prognozę z poziomu podstawowego.</p><button class="btn sec" id="prc">Jedno zadanie z poziomu rozszerzonego</button></div>`;
+ if(!prOK&&S.pak!=='PP')h+=`<div class="card"><h2>Zmierz się z poziomem rozszerzonym</h2><p class="mut">Dla chętnych: zadanie z matury rozszerzonej. Nie wpływa na Twoją prognozę z poziomu podstawowego.</p><button class="btn sec" id="prc">Jedno zadanie z poziomu rozszerzonego</button></div>`;
  h+=`<div class="card"><h2>Wybierz dział</h2><div class="map">`;
  Object.entries(DZ).forEach(([k,v])=>{const ts=MYC().filter(t=>t.wym_szczegolowe.some(c=>dzOf(c).includes(k)));if(ts.length)h+=`<button class="tile" data-dz="${k}" style="cursor:pointer;text-align:left;font:inherit;color:inherit"><b>${v}</b><span class="mut">${ts.length} zad.</span></button>`});
  M.innerHTML=h+'</div></div>';document.getElementById('w').onclick=()=>session(CWL()?pick(5,{ids:MYC().map(t=>t.id)}):pick(5),'Dobrane dla Ciebie');document.getElementById('rmgo').onclick=rmStart;document.getElementById('zbgo').onclick=zbStart;{const b=document.getElementById('pzgo');if(b)b.onclick=pzSheet}M.querySelectorAll('[data-ark]').forEach(b=>b.onclick=()=>arkSheet(b.dataset.ark));bindPath(M);
@@ -2149,7 +2149,7 @@ function opBind(w){w.querySelectorAll('[data-ck]').forEach(c=>c.onchange=()=>opM
   b.innerHTML=`<div class="mut" style="margin:6px 0">Treść zadania</div>${t.wstep?md(t.wstep):''}${t.rysunek||''}${md(t.tresc)}${t.opcje?'<ol type="A">'+Object.keys(t.opcje).map(k=>`<li>${mdi(t.opcje[k])}${k===t.poprawna?' ✓':''}</li>`).join('')+'</ol>':''}${t.stwierdzenia?'<ol>'+t.stwierdzenia.map((z,i)=>`<li>${mdi(z)} <b>${(t.poprawna||'')[i]||''}</b></li>`).join('')+'</ol>':''}${t.luki?'<ol>'+t.luki.map(l=>`<li>${mdi(l.etykieta.replace(/^\d+\.\s*/,''))} <b>${esc(l.odpowiedz)}</b></li>`).join('')+'</ol>':''}<div class="mut" style="margin:10px 0 6px">Rozwiązanie</div>${solHTML(t)}`+'<div class="opft"></div>';rend(b);if(d.isConnected)opFoot(id)}).catch(()=>{d.querySelector('.opb').textContent='Nie udało się wczytać zadania.'})}))}
 function vBaza(){S=null;setTheme(adminTheme());nav();M.innerHTML=baseCard()+topicLinks();rend(M)}
 function topicLinks(){const base=location.href.split('#')[0].split('?')[0];return `<div class="card"><details><summary><b>Linki do tematów</b> – wyślij uczniowi, by ćwiczył konkretny rodzaj zadań</summary><p class="mut">Link otwiera zestaw do 8 zadań z danego tematu (uczeń musi być zalogowany na urządzeniu; kod wpisuje raz).</p>${TOPICS.map(tp=>{const n=TASKS.filter(t=>t.wym_szczegolowe.some(c=>tp.c.includes(c))).length;return n?`<div class="tlink"><span class="tl1">${tp.n} <span class="mut">(${n})</span></span><code title="${base}#temat=${tp.id}">${base}#temat=${tp.id}</code><button class="cpy" data-cpy="${base}#temat=${tp.id}" aria-label="Kopiuj link">${CPY}</button></div>`:''}).join('')}</details></div>`}
-function adminOut(){OREV=null;ls('pin',null);ls('login',null);ADMIN=null;ALOGIN='';ME=null;ROSTER=null;S=null;adminLogin()}
+function adminOut(){arkZapomnij();OREV=null;ls('pin',null);ls('login',null);ADMIN=null;ALOGIN='';ME=null;ROSTER=null;S=null;adminLogin()}
 // ---------- uczeń: najbliższe spotkania (gdy prowadzący włączy widoczność) ----------
 // Uczeń potwierdza termin, wybiera jeden z kilku, pisze, że nie pasuje (z propozycjami), albo prosi o spotkanie. Bez płatności i notatek prowadzącego.
 let SMF=null; // otwarty formularz: {id} dla „nie pasuje”, {ask:1} dla prośby
@@ -2467,7 +2467,7 @@ function qkSettings(){const box=document.getElementById('qkset');if(!box||PREVIE
     postJ({type:'konta',op:'unlink',code:CODE,id:b.dataset.unl}).then(x=>{if(x.ok){L.splice(0,L.length,...x.accounts);draw()}else draw(esc(x.error))}).catch(()=>draw('Brak połączenia z serwerem.'))});
    const qb=document.getElementById('qkb');if(qb)qkButtons(qb,'link',m=>draw(m))};
   draw()}).catch(()=>box.remove())}
-function logout(msg){ls('code',null);CODE='';S=null;login(msg)}
+function logout(msg){arkZapomnij();ls('code',null);CODE='';S=null;login(msg)}
 function start(st){const pend=queue();S=fromServer(st);
  // zdarzenia jeszcze niewysłane (np. bez zasięgu) dokładamy do stanu z serwera
  pend.forEach(it=>{if(it.k==='attempt')(S.attempts[it.id]=S.attempts[it.id]||[]).push({p:it.p,d:it.d,ts:it.ts,dt:it.dt,h:it.h,diag:it.diag,tr:it.tr,...(it.rv?{rv:it.rv}:{}),...(it.wg?{wg:it.wg,wo:it.wo}:{})});else if(it.k==='feel')S.feel[it.id]=it;else if(it.k==='skip')S.skips.push(it);else if(it.k==='early')S.early++;else if(it.k==='metoda')S.met.push({id:it.id,p:it.p,ok:it.ok,w:it.w,d:it.d});else if(it.k==='pool')S.pool={ids:it.ids,lesson:it.lesson,since:it.d}});
@@ -2475,17 +2475,28 @@ function start(st){const pend=queue();S=fromServer(st);
  save();applySettings();const tm=(location.hash.match(/^#temat=(.+)$/)||[])[1];if(tm){history.replaceState(null,'',location.pathname);go('cwicz');startTopic(decodeURIComponent(tm))}else{go(AFTER||'start');AFTER=''}flush()}
 // ---------- baza zadań: katalog (metadane wszystkich zadań) + arkusze pobierane na żądanie ----------
 // data/katalog.json jest mały i zawsze aktualny (no-cache); pełne treści zadań leżą w data/arkusze/<ID>.json
-// i są pobierane dopiero przy rozwiązywaniu (z kontrolą wersji po skrócie pliku). Budowa: matura/narzedzia/buduj.py.
-let KAT=null;const SHEETS={};
+// i trafiają do bazy, a strona pobiera je z serwera dopiero przy rozwiązywaniu (z kontrolą wersji po skrócie pliku). Budowa: matura/narzedzia/buduj.py.
+let KAT=null,ARKERR='';const SHEETS={};
 function loadCatalog(){return fetch('data/katalog.json',{cache:'no-cache'}).then(r=>r.json()).then(k=>{KAT=k;
   TASKS=k.zadania.map(r=>{const t={};k.kol.forEach((c,i)=>{if(r[i]!==null&&r[i]!==undefined)t[c]=r[i]});t.wym_ogolne=t.wym_ogolne||[];t.tp=t.tp||[];return t});
   return fetch('data/content.json?v='+k.rdzen).then(r=>r.json())})}
-function loadSheet(a){if(!SHEETS[a])SHEETS[a]=fetch('data/arkusze/'+a+'.json?v='+((KAT&&KAT.pliki[a])||'1')).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()})
-  .then(j=>{j.tasks.forEach(x=>{const t=byId[x.id];if(t)Object.assign(t,x,{_full:1})})}).catch(e=>{delete SHEETS[a];throw e});return SHEETS[a]}
+// Treść arkusza wydaje serwer (kod ucznia albo PIN prowadzącego), a urządzenie zapamiętuje ją do pracy bez połączenia (Cache API; kasuje ją wylogowanie).
+// Plik data/arkusze/<ID>.json jest zapasem na czas przenosin; po usunięciu plików z publicznych adresów zostaje sam serwer.
+const ARKC='qm-arkusze',arkKey=(a,h)=>location.origin+'/_arkusz/'+a+'?h='+h,arkCache=f=>window.caches?caches.open(ARKC).then(f).catch(()=>null):Promise.resolve(null);
+const arkZapisz=(a,h,j)=>arkCache(c=>c.keys(arkKey(a,''),{ignoreSearch:true}).then(K=>Promise.all(K.map(k=>c.delete(k)))).then(()=>c.put(arkKey(a,h),new Response(JSON.stringify(j)))));
+function arkZapomnij(){Object.keys(SHEETS).forEach(k=>delete SHEETS[k]);if(window.caches)caches.delete(ARKC).catch(()=>{})}
+function arkSerwer(a){const p=ADMIN||PREVIEW&&ls('pin');return postJ(p?{type:'admin',op:'arkusz',id:a,pin:p,login:ls('login')}:{type:'arkusz',id:a,code:CODE})
+  .then(d=>{if(d&&d.ok&&d.ark){arkZapisz(a,d.h,d.ark);return d.ark}const e=new Error((d&&d.error)||'serwer');e.odm=!!(d&&d.odm);throw e})}
+function arkPobierz(a){const h=(KAT&&KAT.pliki[a])||'1',J=r=>r?r.json():null;
+ return arkCache(c=>c.match(arkKey(a,h)).then(J)).then(j=>j||arkSerwer(a).catch(e=>{if(e.odm)throw e;
+  return fetch('data/arkusze/'+a+'.json?v='+h).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()})
+   .catch(()=>arkCache(c=>c.match(arkKey(a,''),{ignoreSearch:true}).then(J)).then(s=>{if(s)return s;throw e}))}))}   // starsza zapamiętana wersja jest lepsza niż brak zadań
+function loadSheet(a){if(!SHEETS[a])SHEETS[a]=arkPobierz(a)
+  .then(j=>{j.tasks.forEach(x=>{const t=byId[x.id];if(t)Object.assign(t,x,{_full:1})})}).catch(e=>{delete SHEETS[a];if(e.odm)ARKERR=e.message;throw e});return SHEETS[a]}
 // need(ids): wczytuje arkusze potrzebne do pokazania tych zadań (raz; potem z pamięci)
 function need(ids){const a=[...new Set(ids.map(id=>byId[id]&&!byId[id]._full?byId[id].arkusz:null).filter(Boolean))];return Promise.all(a.map(loadSheet))}
 function loadingCard(txt){M.innerHTML='<div class="card"><p class="mut">'+(txt||'Wczytywanie zadań…')+'</p></div>'}
-function loadErr(retry){M.innerHTML='<div class="card"><h2>Nie udało się wczytać zadań</h2><p class="mut">Sprawdź połączenie z internetem.</p><button class="btn" id="rt">Spróbuj ponownie</button></div>';document.getElementById('rt').onclick=retry}
+function loadErr(retry){const e=ARKERR;ARKERR='';M.innerHTML='<div class="card"><h2>Nie udało się wczytać zadań</h2><p class="mut">'+esc(e||'Sprawdź połączenie z internetem.')+'</p><button class="btn" id="rt">Spróbuj ponownie</button></div>';document.getElementById('rt').onclick=retry}
 function boot(){let loc={};try{loc=JSON.parse(ls('set')||'{}')}catch(e){}S={settings:Object.assign({},SDEF,loc)};applySettings();S=null;
  fetch('data/wzory.json?v=1').then(r=>r.json()).then(w=>{WZ=w;if(view==='wzory')vWzory()}).catch(()=>{});
  fetch('data/podstawy.json?v=2026-12-11a').then(r=>r.json()).then(p=>{p.symbole.forEach(x=>{if(x.re!=='BRK')x.R=new RegExp(x.re)});PD=p;if(view==='wzory')vWzory()}).catch(()=>{});

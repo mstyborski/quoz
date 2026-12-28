@@ -1,4 +1,5 @@
-# QUOZ: wdrożenie bazy i serwerów na Supabase po każdym pushu na main, który zmienia katalog supabase/.
+# QUOZ: wdrożenie bazy i serwerów na Supabase po każdym pushu na main, który zmienia katalog supabase/ albo arkusze Q Matury
+# (matura/data/arkusze/): ich treści trafiają do bazy, skąd serwer wydaje je tylko uprawnionym.
 # Sekrety repozytorium (Settings → Secrets and variables → Actions): SUPABASE_ACCESS_TOKEN, SUPABASE_DB_PASSWORD;
 # zmienna repozytorium: SUPABASE_PROJECT_ID. Bez nich zadanie kończy się od razu z komunikatem i niczego nie zmienia.
 # Repozytorium jest publiczne: zadanie nie uruchamia się dla pull requestów (z forków sekrety i tak nie są dostępne).
@@ -7,7 +8,7 @@ name: Supabase – wdrożenie
 on:
   push:
     branches: [main]
-    paths: ['supabase/**', '.github/workflows/supabase.yml']
+    paths: ['supabase/**', 'matura/data/arkusze/**', 'matura/narzedzia/wgraj.py', '.github/workflows/supabase.yml']
   workflow_dispatch:
 
 concurrency:
@@ -36,6 +37,11 @@ jobs:
         run: |
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c "create role anon nologin; create role authenticated nologin;"
           for f in supabase/migrations/*.sql; do psql -h localhost -U postgres -v ON_ERROR_STOP=1 -q -f "$f"; done
+      - name: Arkusze Q Matury na czystej bazie
+        env: { PGPASSWORD: postgres }
+        run: |
+          set -o pipefail
+          python3 matura/narzedzia/wgraj.py | psql -h localhost -U postgres -v ON_ERROR_STOP=1 -q
       - name: Sprawdzenie typów serwerów
         run: deno check supabase/functions/*/index.ts
 
@@ -75,6 +81,16 @@ jobs:
             supabase db push --db-url "postgresql://postgres.$SUPABASE_PROJECT_ID:$PW@$h.pooler.supabase.com:5432/postgres" --yes && exit 0
           done
           exit 1
+      - name: Arkusze Q Matury do bazy
+        if: steps.cfg.outputs.ok == '1'
+        run: |
+          python3 matura/narzedzia/wgraj.py > "$RUNNER_TEMP/arkusze.sql"
+          export PGPASSWORD="$SUPABASE_DB_PASSWORD" PGSSLMODE=require PGCONNECT_TIMEOUT=15
+          for h in aws-0-eu-central-1 aws-1-eu-central-1; do
+            echo "Próba przez pooler $h"
+            psql -h "$h.pooler.supabase.com" -p 5432 -U "postgres.$SUPABASE_PROJECT_ID" -d postgres -v ON_ERROR_STOP=1 -q -f "$RUNNER_TEMP/arkusze.sql" && exit 0
+          done
+          exit 1
       - name: Serwery modułów (Edge Functions)
         if: steps.cfg.outputs.ok == '1'
         run: supabase functions deploy --project-ref "$SUPABASE_PROJECT_ID" --use-api --yes
@@ -83,5 +99,7 @@ jobs:
         run: |
           sleep 5
           curl -sf "https://$SUPABASE_PROJECT_ID.supabase.co/functions/v1/qmatura?action=config" | tee /dev/stderr | grep -q '"ok":1'
+          # Q Matura: bez kodu ucznia arkusza nie wolno wydać
+          curl -s -X POST -H 'Content-Type: text/plain' -d '{"type":"arkusz","id":"PP-2026-05"}' "https://$SUPABASE_PROJECT_ID.supabase.co/functions/v1/qmatura" | tee /dev/stderr | grep -q '"odm":1'
           # Q Regaty: pusty PIN musi zostać odrzucony przez sam serwer, co sprawdza też połączenie z bazą
           curl -s -X POST -H 'Content-Type: text/plain' -H 'Origin: https://mstyborski.github.io' -d '{"type":"admin","op":"load","pin":""}' "https://$SUPABASE_PROJECT_ID.supabase.co/functions/v1/qregaty" | tee /dev/stderr | grep -q '"error":"pin"'

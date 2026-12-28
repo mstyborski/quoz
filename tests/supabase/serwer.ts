@@ -111,9 +111,14 @@ Deno.serve({ port: PORT, onListen: () => console.log(`Q Matura na Postgresie: ht
     const n = Number(u.searchParams.get('n')) || 0;
     await sql`update qmatura.nabor set utworzono = utworzono - make_interval(days => ${n}), rozpatrzono = rozpatrzono - make_interval(days => ${n})`; return Response.json({ ok: 1 });
   }
+  if (u.pathname === '/__pakiet') {   // wykupiony pakiet ucznia (?kod=ABC-234&p=PP; puste p = bez ograniczeń)
+    await sql`update qmatura.uczniowie set pakiet = ${u.searchParams.get('p') || null} where kod = ${u.searchParams.get('kod')}`; return Response.json({ ok: 1 });
+  }
   if (u.pathname === '/__sheet') return Response.json((await exportSheets(sql))[u.searchParams.get('n') || ''] ?? null);
   let f = u.pathname === '/' ? '/matura/index.html' : decodeURIComponent(u.pathname);
   if (f.endsWith('/')) f += 'index.html';
+  // treści arkuszy wydaje tylko serwer; w testach publicznych plików nie ma, jak po ich usunięciu ze stron
+  if (f.startsWith('/matura/data/arkusze/')) return new Response(null, { status: 404 });
   const fp = ROOT + f.replace(/^\/+/, '');
   if (f.includes('..')) return new Response(null, { status: 404 });
   try {

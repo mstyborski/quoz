@@ -162,6 +162,7 @@ body.sama-kartka canvas#kartka{box-shadow:none;border-radius:0}
 <div id="miara" aria-hidden="true"></div>
 <div class="odliczanie" id="odliczanie" hidden><span id="odlNr">3</span><small>Esc przerywa</small></div>
 
+<script src="../../quoz-config.js"></script>
 <script src="../../vendor/katex/katex.min.js"></script>
 <script>
 'use strict';
@@ -756,7 +757,13 @@ $('wczytaj').onclick = async () => {
     const wiersz = kat.zadania.find(r => String(r[0]).toUpperCase() === id);
     if (!wiersz) { komunikat('Nie ma zadania o numerze ' + id + '.'); return; }
     const ark = wiersz[kat.kol.indexOf('arkusz')];
-    const dane = await (await fetch('../data/arkusze/' + ark + '.json?v=' + (kat.pliki[ark] || '1'))).json();
+    // treść wydaje serwer Q Matury na PIN panelu zapamiętany na tym urządzeniu
+    const pin = localStorage.getItem('qm_pin');
+    if (!pin) { komunikat('Zaloguj się najpierw do panelu Q Matury w tej przeglądarce.'); return; }
+    const odp = await (await fetch(QUOZ_API.matura, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(QUOZ_URZ({ type: 'admin', op: 'arkusz', id: ark, pin, login: localStorage.getItem('qm_login') || '' })) })).json();
+    if (!odp.ok) { komunikat(odp.error === 'pin' ? 'Zaloguj się ponownie do panelu Q Matury.' : odp.error); return; }
+    const dane = odp.ark;
     const z = dane.tasks.find(t => t.id.toUpperCase() === id);
     if (!z) { komunikat('Nie udało się odczytać zadania ' + id + '.'); return; }
     if ($('skrypt').value.trim() && $('skrypt').value !== PRZYKLAD && !confirm('Zastąpić obecny tekst rozwiązaniem zadania ' + id + '?')) return;

@@ -261,6 +261,19 @@ add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsaf
 `'unsafe-inline'` jest potrzebne, dopóki skrypty stron są w plikach HTML. Docelowo warto je wydzielić do plików `.js`
 i usunąć tę zgodę. Czcionki Google można też przenieść do `vendor/`, wtedy z CSP znikają domeny Google.
 
+## 5a. Ochrona treści Q Matury (od 2026-12-28)
+
+Zadania z rozwiązaniami i opowieściami leżą w bazie (`qmatura.arkusze`, jeden wiersz na arkusz) i wydaje je serwer: `POST {type: 'arkusz', id, code}`
+uczniowi z czynnym dostępem albo `{type: 'admin', op: 'arkusz', id, pin, login}` prowadzącemu. Odpowiedź: `{ok: 1, h, ark}`, gdzie `h` to skrót pliku
+z `katalog.json`. Odmowa ma `odm: 1`, brak arkusza w bazie `brak: 1`. Kolumna `uczniowie.pakiet`: `null` – bez ograniczeń (wszyscy dotychczasowi uczniowie
+i konta zakładane przez prowadzących), `PP` – tylko poziom podstawowy, `PR` – oba. Limit: 300 pobrań na ucznia dziennie (sam licznik, bez zapisu,
+co pobrano). Publiczne zostają `katalog.json` (metadane), `content.json`, wzory, podstawy, ciekawostki, „Znajdź błąd” i „Rozpoznaj metodę”.
+
+Źródłem treści są pliki `matura/data/arkusze/*.json`; po pushu na `main` wgrywa je do bazy krok „Arkusze Q Matury do bazy” w `supabase.yml`
+(`matura/narzedzia/wgraj.py`). Strona (`loadSheet` w `matura/index.html`) pamięta pobrane arkusze w Cache API, żeby działały bez połączenia;
+kasuje je wylogowanie. Dopóki pliki są publiczne, strona sięga po nie, gdy serwer nie odpowie. Pełna ochrona wymaga jeszcze ich usunięcia
+ze stron (GitHub Pages, `dist/aplikacja`) i ukrycia repozytorium razem z historią. Test: `tests/e2e_matura_ochrona.py`.
+
 ## 6a. Q Matura pod qmatura.pl (w przygotowaniu, od 2026-12-23)
 
 Domena `qmatura.pl` (OVHcloud, DNS w Cloudflare): `qmatura.pl` – strona sprzedażowa, `app.qmatura.pl` – aplikacja, formularz i panel. Oba adresy obsługuje

@@ -1,5 +1,5 @@
 // Q Matura na Supabase: ten sam kontrakt API co matura/apps_script.gs (login, sync, admin, survey, meet, GET config),
-// dane w Postgresie (schemat qmatura). Treść zadań zostaje w repozytorium; serwer przechowuje wyłącznie dane uczniów.
+// dane w Postgresie (schemat qmatura). Treści arkuszy (qmatura.arkusze) wydaje tylko uczniom z czynnym dostępem i prowadzącym.
 // Uprawnienia sprawdza serwer: uczeń widzi tylko siebie, nauczyciel swoich uczniów, właściciel wszystkich.
 // Dodatkowo: import z arkusza Google (jednorazowe przeniesienie) i eksport do arkusza (raporty właściciela), oba na token.
 import { bump, clean, day, gate, hashPin, hhmm, ipOf, json, kodLimit, kodZly, log, peek, probaPin, safeEq, type Sql, stamp, today, ZA_DUZO } from '../_shared/wspolne.ts';
@@ -78,7 +78,7 @@ async function tcfg(sql: Sql, login: string | null, c: Cfg): Promise<Cfg> {
 }
 
 // ---------- uczniowie ----------
-const UCOLS = 'kod, klucz, imie, poziom, tryb, aktywny, email, utworzono, ostatnio, data_lekcji::text as data_lekcji, pula, pula_od::text as pula_od, ustawienia, uwagi, nauczyciel, widzi_spotkania, etykieta, dostep_do::text as dostep_do';
+const UCOLS = 'kod, klucz, imie, poziom, tryb, aktywny, email, utworzono, ostatnio, data_lekcji::text as data_lekcji, pula, pula_od::text as pula_od, ustawienia, uwagi, nauczyciel, widzi_spotkania, etykieta, dostep_do::text as dostep_do, pakiet';
 async function userByKey(sql: Sql, key: string): Promise<O | undefined> {
   const [u] = await sql.unsafe(`select ${UCOLS} from qmatura.uczniowie where klucz = $1`, [key]);
   return u;
@@ -163,7 +163,7 @@ async function state(sql: Sql, u: O, c0: Cfg): Promise<O> {
   return {
     name: u.imie, code: u.kod, level: u.poziom, mode: u.tryb, attempts, feel, skips, early, met: met.slice(-1000), days: Object.keys(days).filter(String),
     lesson, poolN: c.poolN, pool: u.pula.length ? { ids: u.pula, since: u.pula_od || '', lesson } : null, settings: u.ustawienia || {},
-    last: stamp(u.ostatnio), mv: u.widzi_spotkania, ...(u.dostep_do ? { until: u.dostep_do, del: delDay(u.dostep_do) } : {}), meet: u.widzi_spotkania ? await smeets(sql, u) : [],
+    last: stamp(u.ostatnio), mv: u.widzi_spotkania, ...(u.dostep_do ? { until: u.dostep_do, del: delDay(u.dostep_do) } : {}), ...(u.pakiet ? { pak: u.pakiet } : {}), meet: u.widzi_spotkania ? await smeets(sql, u) : [],
   };
 }
 
@@ -176,6 +176,24 @@ async function login(sql: Sql, d: O, c: Cfg, env: Env) {
 async function loginCode(sql: Sql, d: O, c: Cfg) {
   const u = await auth(sql, d); if (u.error) return { ok: 0, error: u.error };
   return { ok: 1, today: today(), state: await state(sql, u, c) };
+}
+
+// ---------- treści arkuszy ----------
+// Zadania, rozwiązania i opowieści wydajemy uczniowi z czynnym dostępem, a prowadzącemu przez op „arkusz” (admin).
+// pakiet: null – bez ograniczeń, PP – tylko poziom podstawowy, PR – oba poziomy.
+// odm: 1 – odmowa, której strona nie obchodzi innym źródłem; brak: 1 – arkusza nie ma w bazie.
+const ARK_DZIEN = 300;   // pobrań na ucznia dziennie; strona pamięta arkusze, więc zwykłej pracy limit nie dotyka
+async function dajArkusz(sql: Sql, d: O, pakiet: string | null): Promise<O> {
+  const id = /^P[PR]-[0-9A-Z-]{4,12}$/.test(String(d.id)) ? String(d.id) : '';
+  const [a] = id ? await sql`select poziom, skrot, dane from qmatura.arkusze where id = ${id}` : [];
+  if (!a) return { ok: 0, brak: 1, error: 'Nie ma takiego arkusza.' };
+  if (pakiet === 'PP' && a.poziom === 'PR') return { ok: 0, odm: 1, error: 'Ten arkusz należy do pakietu z poziomem rozszerzonym.' };
+  return { ok: 1, h: a.skrot, ark: a.dane };
+}
+async function arkuszUcznia(sql: Sql, d: O): Promise<O> {
+  const u = await auth(sql, d); if (u.error) return { ok: 0, odm: 1, error: u.error };
+  if (await bump(sql, 'qm_ark|' + await hsh('ark|' + u.klucz), 86400) > ARK_DZIEN) return { ok: 0, odm: 1, error: 'Pobrano dziś bardzo dużo arkuszy. Spróbuj ponownie jutro.' };
+  return await dajArkusz(sql, d, u.pakiet);
 }
 
 // ---------- opinie osób z dostępem próbnym ----------
@@ -757,6 +775,7 @@ async function admin(sql: Sql, d: O, c: Cfg, env: Env) {
     const o = await opinie(sql); await sql`update qmatura.opinie set nowa = false where nowa and id::text = any(${o.list.map((x: O) => x.id)})`;
     return { ok: 1, ...o };
   }
+  if (op === 'arkusz') return await dajArkusz(sql, d, null);
   if (op === 'kalendarz') return owner ? await kalendarz(sql, d, me.login) : { ok: 0, error: 'Kalendarz widzi tylko właściciel.' };
   if (op === 'nabor') return owner ? await nabAdmin(sql, d, c, me) : { ok: 0, error: 'Prośby o dostęp rozpatruje tylko właściciel.' };
   // Logowanie przez konta zewnętrzne: które sposoby widzą uczniowie (włącza właściciel po skonfigurowaniu dostawców w Supabase).
@@ -1165,6 +1184,7 @@ export async function handle(req: Request, sql: Sql, env: (k: string) => string 
     if (d.type === 'konta') return json(await konta(sql, d, c, env));
     if (d.type === 'sync') return json(await sync(sql, d));
     if (d.type === 'admin') return json(await admin(sql, d, c, env));
+    if (d.type === 'arkusz') return json(await arkuszUcznia(sql, d));
     if (d.type === 'survey') return json(await survey(sql, d));
     if (d.type === 'opinia') { const u = await auth(sql, d); return json(u.error ? { ok: 0, error: u.error } : await opiniaUcznia(sql, u.kod, d)); }
     if (d.type === 'nabor') return json(await nabor(sql, d, req));
