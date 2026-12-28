@@ -48,7 +48,7 @@
     // (biały z kolorowym „G”, czarny z jabłkiem; w trybie nocnym Apple biały).
     buttons: function (mode) {
       var T = mode === 'link' ? { google: 'Połącz z kontem Google', apple: 'Połącz z kontem Apple', email: 'Połącz z adresem e-mail' }
-        : { google: 'Zaloguj się przez Google', apple: 'Zaloguj się przez Apple', email: 'Wyślij mi link na e-mail' };
+        : { google: 'Zaloguj się przez Google', apple: 'Zaloguj się przez Apple', email: 'Zaloguj się przez e-mail' };
       return this.providers().map(function (p) {
         return '<button type="button" class="qk-btn qk-' + p + '" data-qk="' + p + '">' + ICON[p] + '<span>' + T[p] + '</span></button>';
       }).join('');
