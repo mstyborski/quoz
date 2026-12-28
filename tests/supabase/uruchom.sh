@@ -168,6 +168,7 @@ python3 tests/e2e_matura_oddech.py http://localhost:$PORT
 python3 tests/e2e_matura_ekran.py http://localhost:$PORT
 python3 tests/e2e_matura_dostep.py http://localhost:$PORT
 python3 tests/e2e_matura_ochrona.py http://localhost:$PORT
+python3 tests/e2e_matura_opcje.py http://localhost:$PORT
 python3 tests/e2e_matura_nauczyciele.py http://localhost:$PORT
 python3 tests/e2e_matura_opinie.py http://localhost:$PORT
 python3 tests/e2e_matura_nabor.py http://localhost:$PORT
