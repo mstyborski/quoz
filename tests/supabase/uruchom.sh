@@ -88,6 +88,7 @@ if [[ "${1:-}" == moduly ]]; then   # Q Impo, Q Pytania, Q Fiszki: serwery na po
   echo "== e2e_impo_jeden"; python3 tests/e2e_impo_jeden.py http://localhost:8797 || FAIL=1
   echo "== e2e_pytania"; XLSXJS=vendor/xlsx.full.min.js python3 tests/e2e_pytania.py http://localhost:8798 || FAIL=1
   echo "== e2e_fiszki"; KATEX=vendor/katex python3 tests/e2e_fiszki.py http://localhost:8799 ${FISZKI_SHOTS:-} || FAIL=1
+  echo "== e2e_fiszki_nowe"; python3 tests/czworki_test.py && python3 tests/e2e_fiszki_nowe.py http://localhost:8799 ${FISZKI_SHOTS:-} || FAIL=1
   "$DENO" run --allow-env --allow-read --allow-net tests/supabase/qfiszki_terminy_test.ts || FAIL=1
   node tests/supabase/moduly_arkusz_test.js || FAIL=1
   node tests/supabase/obciazenie_moduly.js || FAIL=1

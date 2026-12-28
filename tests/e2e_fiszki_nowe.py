@@ -1,0 +1,112 @@
+# Nowe Fiszki (nowy/fiszki/): logowanie, mozaika, nauka, zapis na tym samym serwerze co dawna strona, cofanie, luki, wyniki, terminy, Czwórki.
+# Tylko serwer Supabase: bash tests/supabase/uruchom.sh moduly (albo „moduly serwer” i ten plik osobno).
+# Użycie: python3 tests/e2e_fiszki_nowe.py [http://localhost:8799] [katalog_na_zrzuty]
+import json, re, sys, urllib.parse, urllib.request
+from datetime import date, timedelta
+from playwright.sync_api import sync_playwright
+
+BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8799'
+SHOTS = sys.argv[2] if len(sys.argv) > 2 else None
+def api(o):
+    r = urllib.request.Request(BASE + '/exec', data=json.dumps(o).encode(), method='POST')
+    return json.loads(urllib.request.urlopen(r).read())
+def adm(**o): return api({'type': 'admin', 'pin': '1213', **o})
+def sheet(n): return json.loads(urllib.request.urlopen(BASE + '/__sheet?n=' + urllib.parse.quote(n)).read())
+def ok(cond, msg):
+    if not cond: raise AssertionError(msg)
+    print('ok  ', msg)
+urllib.request.urlopen(BASE + '/__reset').read()
+today = date.today()
+AM, AR = 'Analiza matematyczna 3', 'Analiza rzeczywista i zespolona'
+for w in (2, 1, 10):
+    for i in range(3): adm(op='csave', deck=f'{AM} / W{w}', f=f'Pytanie {w}.{i} o $x^{i}$?', b=f'Odpowiedź {w}.{i}', h='Wskazówka')
+adm(op='csave', deck=f'{AR} / W1', f='Pojęcie: szereg geometryczny', b='Suma')
+pid = [r[5] for r in sheet('Karty')[1:] if r[1].startswith('Pojęcie')][0]
+adm(op='csave', deck=f'{AR} / KP5', f='Oblicz $2+3$\n===\nOblicz $4+5$', b='Wynik $5$\n---\nKrok A1\n---\nKrok A2\n===\nWynik $9$\n---\nKrok B1\n---\nKrok B2\n@pojecia: ' + pid)
+adm(op='csave', deck=f'{AR} / KP6', f='Oblicz (a) $1+1$, (b) $\\pi/2$', b='Wyniki\n@liczby: 2; π/2')
+adm(op='gset', name='Studenci', decks=[AM + ' / *', AR + ' / *'])
+adm(op='tset', terms=[{'name': 'Kolokwium 3', 'date': str(today + timedelta(5)), 'decks': [AM + ' / W10']}])
+POST = lambda n: {r[1]: r for r in sheet('Postępy')[1:] if r[0] == n}
+ID = {r[1]: r[5] for r in sheet('Karty')[1:]}
+
+with sync_playwright() as p:
+    b = p.chromium.launch(); er = []
+    def strona(w=390, h=844, kod=''):
+        c = b.new_context(viewport={'width': w, 'height': h}, locale='pl-PL'); g = c.new_page()
+        g.on('pageerror', lambda e: er.append(str(e))); g.on('console', lambda m: er.append(m.text) if m.type == 'error' and 'ERR_' not in m.text else None)
+        g.goto(BASE + '/nowy/fiszki/' + kod); return g
+    def zrzut(g, n):
+        ok(g.evaluate('document.documentElement.scrollWidth<=innerWidth'), n + ': bez przewijania w poziomie')
+        if SHOTS: g.wait_for_timeout(300); g.screenshot(path=f'{SHOTS}/{n}.png', full_page=True)
+    puste = lambda g: g.wait_for_function('JSON.parse(localStorage.getItem("qf_pend")||"[]").length===0')
+    g = strona(kod='?k=abc234'); g.wait_for_selector('#lf'); zrzut(g, 'logowanie')
+    ok(g.input_value('#kc') == 'ABC234', 'kod z linku zaproszenia w formularzu')
+    g.fill('#nm', 'Ola'); g.fill('#pn', '1234'); g.fill('#pn2', '1235'); g.click('#lb'); ok('różnią' in g.inner_text('#le'), 'dwa różne PIN-y zatrzymane')
+    g.fill('#pn2', '1234'); g.click('#lb'); g.wait_for_selector('.k')
+    ok(g.locator('.k').count() == 9 and g.locator('.prz button').count() == 2, 'mozaika: kafelek na każdą kartę przedmiotu, dwa przedmioty')
+    ok(g.locator('.wyk b').all_inner_texts() == ['W1', 'W2', 'W10'], 'części w kolejności W1, W2, W10')
+    ok('Kolokwium 3' in g.inner_text('.term') and 'W10' in g.inner_text('.term'), 'termin kolokwium z zakresem')
+    ok('3 karty' in g.inner_text('#uc'), 'limit nowych kart w serii'); zrzut(g, 'mozaika')
+    g.click(f'[data-c="{AM} / W2"]'); ok(g.locator('.k.cicho').count() == 6, 'wybór W2: pozostałe kafelki przygaszone')
+    ok(json.loads(g.evaluate(f'localStorage.getItem("qf_off|{AM}")')) == ['W1', 'W10'], 'wybór części zapisany tak jak w dawnych Fiszkach')
+    # nauka z W2: wiem, zgaduję i wiem, nie wiem
+    g.click('#uc'); g.wait_for_selector('#cf'); ok(g.inner_text('#czk') == 'W2' and g.inner_text('#lic') == '1 z 3', 'seria z wybranej części'); zrzut(g, 'pytanie')
+    pyt = lambda: re.search(r'Pytanie \d+\.\d', g.inner_text('.fc .face >> nth=0')).group()
+    q1 = pyt(); g.click('#hb'); ok('Wskazówka' in g.inner_text('.hint'), 'podpowiedź'); g.click('#cf [data-p="2"]'); g.wait_for_selector('[data-r]'); zrzut(g, 'odpowiedz')
+    ok('za 2 dni' in g.inner_text('[data-r=ok]'), 'termin powrotu przy ocenie „Wiem”')
+    g.click('[data-r=ok]'); g.wait_for_selector('#un')
+    ok(g.evaluate('JSON.parse(localStorage.qf_pend).length') == 1, 'ocena czeka w kolejce, dopóki można ją cofnąć')
+    g.click('#un'); g.wait_for_selector('[data-r]'); ok(pyt() == q1 and g.evaluate('JSON.parse(localStorage.qf_pend).length') == 0, 'cofnięcie oceny')
+    g.click('[data-r=ok]'); g.wait_for_selector('#cf'); q2 = pyt(); g.click('#cf [data-p="0"]'); ok('jutro' in g.inner_text('[data-r=ok]'), '„Zgaduję” i „Wiem”: karta wróci jutro')
+    g.click('[data-r=ok]'); g.wait_for_selector('#cf'); q3 = pyt(); g.keyboard.press('3'); g.wait_for_selector('[data-r]'); g.keyboard.press('1')
+    g.wait_for_selector('#od'); ok('jeszcze raz' in g.inner_text('.tag'), 'nieznana karta wraca w tej samej serii'); g.click('#od'); g.click('[data-r=ok]')
+    g.wait_for_selector('.pole3'); ok(g.locator('.pole3 b').all_inner_texts() == ['2', '0', '1'], 'podsumowanie: 2 wiem, 0 prawie, 1 nie wiem')
+    ok('Do powtórzenia' in g.inner_text('main') and 'pewność była większa' in g.inner_text('main'), 'karty do powtórzenia i pewność bez pokrycia'); zrzut(g, 'koniec')
+    puste(g); P = POST('ola'); full = {k.split(' o ')[0]: v for k, v in ID.items()}
+    ok(P[full[q1]][3] == 2 and P[full[q1]][4] == str(today + timedelta(2)), 'serwer: „Wiem” daje pudełko 2 i powtórkę za 2 dni')
+    ok(P[full[q2]][3] == 1 and P[full[q2]][4] == str(today + timedelta(1)) and P[full[q3]][6] == 1, 'serwer: zgadnięte wraca jutro, pomyłka policzona')
+    lok = g.evaluate('document.querySelector("#bk").click(),[...document.querySelectorAll(".k:not(.cicho)")].map(x=>x.getAttribute("fill"))'); g.reload(); g.wait_for_selector('.k')
+    ok(lok == g.evaluate('[...document.querySelectorAll(".k:not(.cicho)")].map(x=>x.getAttribute("fill"))') and len(set(lok)) >= 2, 'barwy kafelków po serii takie same jak po wczytaniu z serwera')
+    ok('Na dziś zrobione' in g.inner_text('#uc') and g.is_disabled('#uc'), 'po serii nic nie zostało na dziś')
+    # pojedynczy kafelek poza planem: „Wiem” nie zmienia terminu
+    k = g.evaluate('[...document.querySelectorAll(".k:not(.cicho)")][0].dataset.k'); g.click(f'.k[data-k="{k}"]'); g.wait_for_selector('#cf'); g.click('#cf [data-p="2"]')
+    ok('bez zmian' in g.inner_text('[data-r=ok]'), 'karta otwarta z kafelka przed terminem: plan bez zmian'); g.click('[data-r=ok]'); g.wait_for_selector('.pole3'); puste(g)
+    ok({k: v[4] for k, v in POST('ola').items()} == {k: v[4] for k, v in P.items()}, 'serwer: terminy bez zmian')
+    # przerwana seria i brak sieci: ocena zostaje na urządzeniu, dawna strona ją zapisuje
+    g.click('#bk'); g.click(f'[data-c="{AM} / W2"]'); g.wait_for_selector('#mi'); g.click('#mi'); g.wait_for_selector('#cf')
+    g.context.set_offline(True); g.click('#cf [data-p="1"]'); g.click('[data-r=almost]'); g.wait_for_selector('#un'); g.go_back(); g.wait_for_selector('.k'); g.wait_for_timeout(300)
+    ok(g.evaluate('JSON.parse(localStorage.qf_pend).length') == 1, 'bez sieci odpowiedź czeka na urządzeniu'); g.context.set_offline(False)
+    g.goto(BASE + '/fiszki/'); g.wait_for_selector('.subj'); puste(g); ok(len(sheet('Postępy')) - 1 >= 4, 'dawne Fiszki: to samo konto bez logowania i ta sama kolejka zapisu')
+    g.goto(BASE + '/nowy/fiszki/'); g.wait_for_selector('.k')
+    # ARiZ: grupy części, kroki z luką, pojęcie po błędzie, wyniki liczbowe
+    g.click('.prz button >> nth=1'); g.wait_for_selector('[data-g]'); ok(g.locator('.gru h2').all_inner_texts() == ['Karty pracy', 'Wykłady'], 'części w grupach'); zrzut(g, 'ariz')
+    g.click('[data-g="Karty pracy"]'); ok(g.locator('.wyk [aria-pressed=true]').count() == 2, '„tylko te” zaznacza karty pracy')
+    g.click(f'[data-c="{AR} / KP6"]'); g.click('#uc'); g.wait_for_selector('#wa'); ok('wariant' in g.inner_text('.tag'), 'karta z wariantami i polem na wynik')
+    g.fill('#wa', '5'); g.click('#cf [data-p="1"]'); ok('Twój wynik' in g.inner_text('.fc') and 'Krok' in g.inner_text('.fc'), 'wynik obok odpowiedzi i kroki'); g.click('[data-r=bad]')
+    ok('Pojęcie' in g.inner_text('.tag'), 'po błędzie karta pojęcia'); g.click('#cf [data-p="1"]'); g.click('[data-r=ok]')
+    ok('samodzielnie' in g.inner_text('.hole'), 'karta wraca z luką'); g.click('#od'); g.click('[data-r=ok]'); g.wait_for_selector('.pole3'); g.click('#bk')
+    g.click(f'[data-c="{AR} / KP5"]'); g.click(f'[data-c="{AR} / KP6"]'); g.click('#uc'); g.wait_for_selector('[data-wn]'); g.click('#cf [data-p="2"]')
+    ok('Wpisz liczbę' in g.inner_text('#wnm') and g.locator('[data-r]').count() == 0, 'bez wyników kroków odpowiedź się nie odsłania')
+    g.fill('[data-wn="0"]', '2'); g.fill('[data-wn="1"]', '3π/2'); zrzut(g, 'wyniki'); g.click('#cf [data-p="2"]'); ok(g.locator('.nck.y').count() == 1 and g.locator('.nck.n').count() == 1, 'sprawdzenie wyników kroków'); g.click('#ex')
+    # Czwórki
+    g.goto(BASE + '/nowy/fiszki/#czworki'); g.reload(); g.wait_for_selector('.gra'); ok(g.locator('.gra').count() == 6, 'zagadki do przedmiotów uczestnika'); zrzut(g, 'czworki')
+    for z in g.evaluate('ZAG.map(z=>z.id)'):
+        g.evaluate(f'location.hash="czworki-{z}"'); g.wait_for_selector('[data-t]'); g.wait_for_timeout(120)
+        zle = g.evaluate('[...document.querySelectorAll(".cz button")].filter(b=>{const s=b.firstElementChild.getBoundingClientRect(),r=b.getBoundingClientRect();return s.left<r.left||s.right>r.right||s.top<r.top||s.bottom>r.bottom}).length')
+        ok(g.locator('[data-t]').count() == 16 and zle == 0 and g.locator('.katex-error').count() == 0, f'Czwórki „{z}”: 16 kafelków, treść się mieści'); zrzut(g, 'czworki-' + z)
+    for j in (0, 1, 2, 4): g.click(f'[data-t="{j}"]')
+    g.click('#sp'); ok('Trzy z tych' in g.inner_text('#ko'), 'trzy z czterech: podpowiedź bez kary')
+    g.click('[data-t="4"]'); g.click('[data-t="3"]'); g.click('#sp'); g.wait_for_selector('.rz'); ok(g.locator('[data-t]').count() == 12, 'grupa znaleziona')
+    for k in (1, 2, 3):
+        for j in range(4): g.click(f'[data-t="{4*k+j}"]')
+        g.click('#sp')
+    ok('Wszystkie cztery' in g.inner_text('#ko'), 'zagadka rozwiązana'); zrzut(g, 'czworki-koniec'); g.click('text=Inne zagadki'); g.wait_for_selector('.gra em')
+    ok(g.locator('.gra em').count() == 1, 'rozwiązana zagadka oznaczona na liście')
+    # Postępy, wylogowanie, tło
+    g.click('#n a >> nth=2'); g.wait_for_selector('#pwo'); zrzut(g, 'postepy'); g.uncheck('#pwo'); g.click('#tlo'); ok(g.evaluate('document.documentElement.dataset.tlo') == 'jasne', 'jasne tło')
+    g.click('#n a >> nth=0'); g.wait_for_selector('.k'); zrzut(g, 'mozaika-jasna'); g.click('#ws'); g.wait_for_selector('#od'); ok(g.locator('#cf').count() == 0, 'bez oceny pewności, gdy jest wyłączona'); g.click('#ex')
+    g.click('#n a >> nth=2'); g.click('#lo'); g.wait_for_selector('#lf'); ok(g.evaluate('!localStorage.qf_pin'), 'wylogowanie usuwa PIN z urządzenia')
+    g.fill('#nm', 'Ola'); g.fill('#pn', '9999'); g.click('#lb'); g.wait_for_function("document.getElementById('le').textContent.length>0"); ok('PIN jest błędny' in g.inner_text('#le'), 'zły PIN odrzucony')
+    d = strona(1280, 860); d.fill('#nm', 'Ola'); d.fill('#pn', '1234'); d.click('#lb'); d.wait_for_selector('.k'); zrzut(d, 'komputer')
+    ok(not er, 'bez błędów w konsoli: ' + '; '.join(er)); b.close()
+print('Nowe Fiszki: wszystkie sprawdzenia przeszły.')

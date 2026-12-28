@@ -49,6 +49,14 @@ Wzory w LaTeX-u działają na obu stronach karty i w podpowiedzi.
 
 **Wygląd karty.** Tekst karty i podpowiedzi jest złożony krojem CMU Serif, czyli tym samym rysunkiem Computer Modern co wzory, więc tekst i wzory tworzą jedną całość jak w wykładzie z LaTeX-a. Tekst dłuższy niż jeden wiersz jest justowany, a przeglądarka przenosi wyrazy według polskich reguł (jeśli zna je dany telefon). Krótki wzór w tekście nie łamie się nigdy, a dłuższy tylko po znaku relacji ($=$, $<$, $\le$, $\in$), nigdy po plusie czy minusie. Przecinek albo kropka po wzorze i nawias przed nim nie odrywają się od wzoru, a jednoliterowe spójniki i przyimki („i”, „w”, „z”, „o”) nie zostają na końcu wiersza. Wzór wyświetlany (`$$…$$`) stoi na środku, a gdy jest szerszy niż karta, zmniejsza się do jej szerokości. Osoba, która w profilu wybrała krój ułatwiający czytanie, widzi tekst w tym kroju.
 
+## Nowy wygląd (na próbę)
+
+Pod adresem `nowy/fiszki/` działa nowa wersja strony uczestnika: te same konta, karty, postępy i plan powtórek. Można używać obu stron na zmianę. Panel zostaje pod dawnym adresem.
+
+**Mozaika.** Każda karta przedmiotu to jeden kafelek. Barwa kafelka staje się wyraźniejsza z każdym pudełkiem, a pełna jest w pudełkach 4 i 5. Kropka oznacza powtórkę na dziś. Dotknięcie kafelka otwiera jego kartę. Kafelki, których jest więcej niż kart, świecą zawsze i dopełniają wzór. Uczestnik widzi tylko własną mozaikę, rankingu nie ma.
+
+**Czwórki.** Szesnaście kafelków trzeba podzielić na cztery grupy po cztery, na przykład według wartości całki albo promienia zbieżności. Liczba prób jest dowolna, a po znalezieniu grupy pojawia się krótkie wyjaśnienie. Zagadki nie zmieniają planu powtórek i nie trafiają do panelu. Jest ich sześć: po trzy do AM3 i do ARiZ; widzi je osoba, która ma dostęp do kart przedmiotu.
+
 ## Panel
 
 `fiszki/#admin` (PIN) ma zakładki:
