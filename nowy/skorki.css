@@ -228,3 +228,18 @@ html[data-sk=japonia-galeria] .bar{box-shadow:0 8px 26px #5a3a1a33}
 html[data-sk=japonia-galeria] dialog::backdrop{background:#2b2f3d8c}
 @media(min-width:900px){html[data-sk=japonia-galeria] body{background-size:auto 460px,auto}}
 @media(min-width:1416px){html[data-sk=japonia-galeria] body{background-size:100% auto,auto}}
+/* Galeria – plaża (właściciel, 2026-12-28: „Na podstawie wypracowanych szczegółów zrób jeszcze plaża x galeria”): układ Galerii, niebo, morze i mozaika Plaży w nagłówku Startu, ilustracje znad morza (ilu/pl/, narzedzia/ilustracje-plaza.js). */
+html[data-sk=plaza-galeria]{--bg:#fbf3e3;--card:#fffaf0;--tx:#23323a;--mu:#4c5b62;--ac:#1a5c68;--bt:#f0903c;--btx:#2b1a0a;--bd:#e6d9c0;--ok:#1f6b4c;--er:#a8321f;--hero:#a9c8d3;--htx:#23323a;--hmu:#33464f;--s1:#1f56a8;--s2:#e8702a;--s3:#1f8f86;--sw:#fffaf0;--sp:#23323a;--bar:#fffaf0;--szk:#fffaf0db;--ram:#8a6a4833;--akp:#1b8f9c24;--tor:#d8c8a8}
+html[data-sk=plaza-galeria] .hero{background:linear-gradient(#a9c8d3,#dfe3d3 58%,#fbecc8 84%,var(--bg))}
+html[data-sk=plaza-galeria] .hero.gl{background:none;padding-bottom:56px}html[data-sk=plaza-galeria] .hero.gl.uc{padding-bottom:104px}html[data-sk=plaza-galeria] .hero.gl p{color:var(--tx)}html[data-sk=plaza-galeria] :is(.wm,.top h2){padding-top:5px}
+html[data-sk=plaza-galeria] .hero.gl::before{content:"";position:absolute;inset:0;background:url(foto/plaza-galeria.webp?v=1) 50% 100%/cover no-repeat}
+html[data-sk=plaza-galeria] .hero.gl+.two .sec:first-child{padding-top:0}
+html[data-sk=plaza-galeria] :is(h1,h2,h3,.wm,.live b,.rows b){font-family:"Old Standard TT",Georgia,serif!important;font-weight:700!important;letter-spacing:0!important}
+html[data-sk=plaza-galeria] :is(.live b,.rows b){font-size:17px!important}html[data-sk=plaza-galeria] .hd [src*=impo]{object-position:50% 66%!important}
+@media(max-width:899px){html[data-sk=plaza-galeria] [data-w=start] .two>.sec+.sec>.rows>a b{font-size:16px!important;white-space:nowrap}}
+html[data-sk=plaza-galeria] .av{background:#fffaf0b8;border-color:#23323a40}
+html[data-sk=plaza-galeria] .hero:not(.uc) .nx{background:none}html[data-sk=plaza-galeria] .hero:not(.uc) .nx:has(.pas){background:#fffaf0e0}
+html[data-sk=plaza-galeria] .ilu{box-shadow:0 2px 9px #5a3a1a2b}html[data-sk=plaza-galeria] .hd .ilu{box-shadow:none}
+html[data-sk=plaza-galeria] .bar{box-shadow:0 8px 26px #5a3a1a33}
+html[data-sk=plaza-galeria] dialog::backdrop{background:#1c3a4a8c}
+@media(min-width:900px){html[data-sk=plaza-galeria] .hero.gl{padding-bottom:88px}html[data-sk=plaza-galeria] .hero.gl::before{background-image:url(foto/plaza-galeria-szeroka.webp?v=1)}html[data-sk=plaza-galeria] .hero:not(.uc) .nx{background:#fffaf0c2}html[data-sk=plaza-galeria] .live b{font-size:20px!important}html[data-sk=plaza-galeria] .two .rows b{font-size:24px!important}}

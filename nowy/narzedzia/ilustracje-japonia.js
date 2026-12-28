@@ -1,19 +1,9 @@
 // Ilustracje modułów dla skórki „Japonia i Galeria”: ten sam układ co Galeria, rysunek w duchu drzeworytu (cieniowane tła, przygaszone barwy
 // roślinne, cienka linia tuszu, faktura papieru). Rysowane w SVG, bez AI i bez cudzych wzorów.
 // Użycie: node nowy/narzedzia/ilustracje-japonia.js [początek nazwy] -> nowy/ilu/jp/<id>.webp (800 x 900). Na telefonie widać środek 400 x 392.
-const fs=require('fs'),{chromium}=require('playwright');
-let seed=11;const R=(a,b)=>{seed=(seed*16807)%2147483647;return a+(b-a)*seed/2147483647};
-const n=v=>(+v).toFixed(1),PI=Math.PI;
-const c=(x,y,q,f,e='')=>`<circle cx="${n(x)}" cy="${n(y)}" r="${n(q)}" fill="${f}" ${e}/>`;
-const p=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
-const l=(d,s,w,e='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
-const r=(x,y,w,h,q,f,e='')=>`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${q}" fill="${f}" ${e}/>`;
-const g=(t,s,e='')=>`<g transform="${t}" ${e}>${s}</g>`;
-const gr=(id,L,x2=0,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${L.map(([o,f,a])=>`<stop offset="${o}" stop-color="${f}"${a===undefined?'':` stop-opacity="${a}"`}/>`).join('')}</linearGradient>`;
-const txt=(x,y,s,f,t,e='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" style="font-family:CMU" ${e}>${t}</text>`;
+const{R,n,PI,c,p,l,r,g,gr,txt,tlo,rysuj,chromium,fs}=require('./rysowanie.js');
 // barwy: tusz, indygo, cynober, ochra, mech, wiśnia, papier
 const T='#2b2f3d',IN='#2f4a69',IJ='#6f8fa3',CY='#c04a35',OC='#d2a24c',ME='#6f8662',WI='#e6b3ae',PA='#f5ecdc',KO='#fbf6ea';
-const tlo=(L,id='t')=>`<defs>${gr(id,L)}</defs>`+r(0,0,400,450,0,`url(#${id})`);
 const kwiat=(x,y,q,o,f='#f6d5d0')=>g(`translate(${n(x)} ${n(y)}) rotate(${n(o)}) scale(${n(q/10)})`,[0,72,144,216,288].map(a=>g(`rotate(${a})`,p('M0 0C-6.5 -3 -6.6 -10 -2 -10.6L0 -8.8L2 -10.6C6.6 -10 6.5 -3 0 0Z',f))).join('')+[0,72,144,216,288].map(a=>g(`rotate(${a+36})`,l('M0 0V-3.6',CY,.7))).join('')+c(0,0,1.5,CY));
 const platek=(x,y,q,o,f='#f3cfca')=>g(`translate(${n(x)} ${n(y)}) rotate(${n(o)}) scale(${n(q/10)})`,p('M0 0C-6.5 -3 -6.6 -10 -2 -10.6L0 -8.8L2 -10.6C6.6 -10 6.5 -3 0 0Z',f));
 const gora=(y,a,f,e='',s=1)=>{let d=`M-5 460V${y}`;for(let x=-5;x<=405;x+=6)d+=`L${x} ${n(y-a*(.55*Math.sin(x/61+s)+.3*Math.sin(x/27+s*2.3)+.15*Math.sin(x/11+s*5)))}`;return p(d+'V460Z',f,e)};
@@ -161,16 +151,11 @@ const niebo=()=>{const B='#f4ebdd';let s=`<defs>${gr('t',[[0,'#d5dfdc'],[.45,'#f
  s+=m(250,58,'#a9bcc0',.55,.6)+m(310,46,'#93aaae',.5,2.4)+m(372,34,'#8aa39c',.42,4.4)+m(424,26,'#9fb09c',.4,1.1);
  for(const[x,y,k]of[[1212,62,1],[1250,46,.8],[1282,68,.7]])s+=l(`M${x-14*k} ${y-5*k}Q${x-5*k} ${y-8*k} ${x} ${y}Q${x+5*k} ${y-8*k} ${x+14*k} ${y-5*k}`,'#5b6470',2.4,'opacity=".6"');
  return s+r(0,0,1600,520,0,'url(#ko)')+r(0,0,1600,520,0,'url(#le)')};
-(async()=>{const b=await chromium.launch(),pg=await b.newPage({viewport:{width:400,height:450},deviceScaleFactor:2});
- const f=fs.readFileSync(__dirname+'/../../vendor/fonts/cmu-serif/cmu-serif-700-roman.woff2').toString('base64'),NAZ={quiz:'quiz',glosowanie:'glos',pytania:'pyt',test:'test',impostor:'impo',impreza:'impr',matura:'mat',fiszki:'fisz',kolo:'kolo'};
- for(const[id,fn]of Object.entries(I)){if(process.argv[2]&&!id.startsWith(process.argv[2]))continue;seed=11;
-  // faktura papieru: drobne ziarno i dłuższe włókna, na całym obrazie, żeby barwy wyglądały na odbite, a nie wyświetlone
-  await pg.setContent(`<style>@font-face{font-family:CMU;src:url(data:font/woff2;base64,${f})}body{margin:0}svg{display:block;position:absolute}</style><svg viewBox="0 0 400 450" width="400" height="450">${fn()}</svg><svg width="400" height="450" style="mix-blend-mode:soft-light;opacity:.55"><filter id="z"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="400" height="450" filter="url(#z)"/></svg><svg width="400" height="450" style="mix-blend-mode:soft-light;opacity:.4"><filter id="w"><feTurbulence type="fractalNoise" baseFrequency=".012 .22" numOctaves="3" seed="5"/><feColorMatrix type="saturate" values="0"/></filter><rect width="400" height="450" filter="url(#w)"/></svg>`);
-  await pg.evaluate(()=>document.fonts.ready);
-  const png=(await pg.screenshot()).toString('base64');
-  const w=await pg.evaluate(async(b)=>{const i=new Image();i.src='data:image/png;base64,'+b;await i.decode();const k=document.createElement('canvas');k.width=i.width;k.height=i.height;k.getContext('2d').drawImage(i,0,0);return k.toDataURL('image/webp',.84)},png);
-  fs.writeFileSync(`${__dirname}/../ilu/jp/${NAZ[id]}.webp`,Buffer.from(w.split(',')[1],'base64'))}
- if(!process.argv[2]||'niebo'.startsWith(process.argv[2])){await pg.setViewportSize({width:1600,height:520});await pg.setContent(`<style>body{margin:0}</style><canvas id="k" width="1600" height="520"></canvas>`);
+const NAZ={quiz:'quiz',glosowanie:'glos',pytania:'pyt',test:'test',impostor:'impo',impreza:'impr',matura:'mat',fiszki:'fisz',kolo:'kolo'};
+// faktura papieru: drobne ziarno i dłuższe włókna, żeby barwy wyglądały na odbite, a nie wyświetlone
+const PAPIER=[['.75',.55],['.012 .22',.4,5]];
+module.exports={I,PAPIER,T,IN,IJ,CY,OC,ME,WI,PA,KO,kwiat,platek,gora,mgla};
+if(require.main===module)(async()=>{await rysuj(Object.entries(I).filter(([k])=>!process.argv[2]||k.startsWith(process.argv[2])).map(([k,f])=>[`${__dirname}/../ilu/jp/${NAZ[k]}.webp`,f]),PAPIER);
+ if(!process.argv[2]||'niebo'.startsWith(process.argv[2])){const b=await chromium.launch(),pg=await b.newPage({viewport:{width:1600,height:520}});await pg.setContent(`<style>body{margin:0}</style><canvas id="k" width="1600" height="520"></canvas>`);
   const w=await pg.evaluate(async(s)=>{const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);await i.decode();const k=document.getElementById('k');k.getContext('2d').drawImage(i,0,0);return k.toDataURL('image/webp',.86)},`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520">${niebo()}</svg>`);
-  fs.writeFileSync(`${__dirname}/../ilu/jp/niebo.webp`,Buffer.from(w.split(',')[1],'base64'))}
- await b.close()})();
+  fs.writeFileSync(`${__dirname}/../ilu/jp/niebo.webp`,Buffer.from(w.split(',')[1],'base64'));await b.close()}})();

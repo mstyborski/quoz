@@ -29,10 +29,10 @@ def maska(w, h, rys, roz=0):
     return np.asarray(m.filter(ImageFilter.GaussianBlur(roz)) if roz else m, float)[..., None] / 255
 
 nal = lambda im, m, k: im * (1 - m) + np.asarray(k, float) * m
-def plaza(W, H=620):
+def plaza(W, H=620, sl=None, hz=372, br=462):
     Y, X = np.mgrid[0:H, 0:W].astype(float); X0 = X - (W - 780)
-    niebo = [(0, '9fbdcb'), (.35, 'd3dcd4'), (.62, 'fbe6bd'), (1, 'fbe6bd')]; sl = (W - 190, 215)   # słońce 95 px (CSS) od prawej, tam stoi liczba osób
-    hz = 372; im = pion(H, W, niebo)
+    niebo = [(0, '9fbdcb'), (.35, 'd3dcd4'), (.62, 'fbe6bd'), (1, 'fbe6bd')]; sl = sl or (W - 190, 215)   # słońce 95 px (CSS) od prawej, tam stoi liczba osób
+    im = pion(H, W, niebo)
     ch = np.clip((szum(W, H, 330) * .3 + np.asarray(Image.fromarray((szum(W // 5, H, 70) * 255).astype('uint8')).resize((W, H), Image.BICUBIC), float) / 255 * .7 - .53) * 5, 0, 1)
     im = nal(im, ch[..., None] * .5, hexa('fffaf0'))
     r = np.hypot(X - sl[0], Y - sl[1]); im = nal(im, (np.exp(-(r / 190) ** 1.3) * .8)[..., None], hexa('fff6da'))
@@ -57,7 +57,7 @@ def plaza(W, H=620):
         l = linia(W, y, a, 640, .5) + np.clip((X0[0] - (260 if a == 13 else 170)) * .18, 0, 80)
         im = nal(im, (np.clip(Y - l[None], 0, 1) * (Y < hz + 1))[..., None], hexa(k))
     # brzeg: mokry piasek, piana, wydma
-    b = linia(W, 462, 4, 1500, 0) + -14 * np.tanh((X0[0] - 390) / 400); pi = szum(W, H, 90) * .5 + .25
+    b = linia(W, br, 4, 1500, 0) + -14 * np.tanh((X0[0] - 390) / 400); pi = szum(W, H, 90) * .5 + .25
     im = nal(im, np.clip((Y - b + 9 + pi * 10) / 3, 0, 1)[..., None], hexa('fffdf5'))
     pk = pion(H, W, [(0, 'dcc7a0'), (.74, 'dcc7a0'), (1, 'f0dfba')])
     im = nal(im, np.clip((Y - b + 1 - pi * 7) / 5, 0, 1)[..., None], pk + (szum(W, H, 26) - .5)[..., None] * 16)
@@ -68,14 +68,14 @@ def ziarno(im, s=5): return np.clip(im + (rng.random(im.shape[:2]) - .5)[..., No
 PIASEK = 'fbf3e3'
 PANEL = [('1f4fa3', 'f6f1e4', '6fb1d6'), ('f0a52c', 'fbf0d2', 'd9541e'), ('1d8a78', 'eef3df', '9ccf6a'), ('b4406a', 'fae6dc', 'f2a03d'), ('1a86b0', 'fdf6e6', 'f3c23c'), ('5c4aa0', 'f3e6f0', 'e98ab0'), ('e8702a', 'fff3da', '2a63b0')]
 
-def rozsyp(tlo, y0=470, y1=668, amp=16, q=2):
+def rozsyp(tlo, y0=470, y1=668, amp=16, q=2, wlk=1):
     """obraz przechodzi w odłamki, odłamki w pojedyncze szkiełka na piasku; nigdzie nie ma linii granicznej"""
     h, w = tlo.shape[:2]; pr = np.asarray(Image.fromarray(np.clip(tlo, 0, 255).astype('uint8')).filter(ImageFilter.GaussianBlur(9)), float)
     fala = lambda x: amp * np.sin((x - w) / 780 * 6.2832 * 1.05 + 2.5)
     T = lambda x, y: (y - fala(x) - y0) / (y1 - y0)
     P = []; brak = 0
     while brak < 700 * w / 780:
-        p = np.array([rng.uniform(-20, w + 20), rng.uniform(y0 - 130, 800)]); t = np.clip(T(*p), 0, 1); odl = (20 - 7 * t) * (.72 + .6 * (np.sin(p[0] * .033 + 1) * np.sin(p[1] * .045) * .5 + .5))
+        p = np.array([rng.uniform(-20, w + 20), rng.uniform(y0 - 130, 800)]); t = np.clip(T(*p), 0, 1); odl = wlk * (20 - 7 * t) * (.72 + .6 * (np.sin(p[0] * .033 + 1) * np.sin(p[1] * .045) * .5 + .5))
         if not P or np.min(np.hypot(*(np.array(P) - p).T)) > odl: P.append(p); brak = 0
         else: brak += 1
     P = np.array(P, 'float32'); N = len(P); t = T(P[:, 0], P[:, 1])
@@ -113,6 +113,15 @@ def zapisz(w, n, q, skala, jak):
     im = np.asarray(im, float); y = np.clip((np.arange(700) - 660) / 38, 0, 1)[:, None, None]; im = im * (1 - y) + hexa(PIASEK) * y   # dół dokładnie w barwie tła strony
     Image.fromarray(im.round().astype('uint8')).resize((round(w * skala), round(700 * skala)), Image.LANCZOS).save(f'../foto/{n}.webp', quality=jak, method=6)
 
+def galeria():
+    """niższy nagłówek skórki „Galeria – plaża”, zakotwiczony pośrodku: słońce między nazwą a ikoną konta, morze i mozaika pod kartą „Od czego zacząć?”"""
+    w, h = 4200, 600; p = plaza(w, 560, (w // 2 + 110, 118), 366, 416); p = np.concatenate([p, np.repeat(p[-1:], 140, 0)])
+    im = ImageEnhance.Color(rozsyp(ziarno(p, 3).astype(float), 432, 588, 10, 1, 1.5)).enhance(1.3).crop((0, 0, w, h))
+    im = np.asarray(im, float); y = np.clip((np.arange(h) - 562) / 36, 0, 1)[:, None, None]; im = im * (1 - y) + hexa(PIASEK) * y
+    im = Image.fromarray(im.round().astype('uint8')); im.save('../foto/plaza-galeria-szeroka.webp', quality=78, method=6)
+    im.crop((w // 2 - 750, 0, w // 2 + 750, h)).save('../foto/plaza-galeria.webp', quality=84, method=6)
+
 if __name__ == '__main__':
     zapisz(1000, 'plaza', 2, 1, 86)
     zapisz(3200, 'plaza-szeroka', 1, .75, 82)
+    galeria()
