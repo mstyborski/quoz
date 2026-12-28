@@ -20,9 +20,9 @@ const mozaika=([x0,y0,w,h],odst,barwa,fuga=2.2,odl=v=>v)=>{const P=[];let brak=0
  return s};
 
 // zapis: faktury to nakładki mieszane z rysunkiem [baseFrequency, siła, ziarno]
-const rysuj=async(zad,faktury,{jak=.84}={})=>{const b=await chromium.launch(),pg=await b.newPage({viewport:{width:400,height:450},deviceScaleFactor:2});
+const rysuj=async(zad,faktury,{jak=.84,nasyc=1}={})=>{const b=await chromium.launch(),pg=await b.newPage({viewport:{width:400,height:450},deviceScaleFactor:2});
  const f=fs.readFileSync(path.join(__dirname,'../../vendor/fonts/cmu-serif/cmu-serif-700-roman.woff2')).toString('base64');
- for(const[plik,fn]of zad){ziarno(11);await pg.setContent(`<style>@font-face{font-family:CMU;src:url(data:font/woff2;base64,${f})}body{margin:0}svg{display:block;position:absolute}</style><svg viewBox="0 0 400 450" width="400" height="450">${fn()}</svg>`+faktury.map(([q,o,k],i)=>`<svg width="400" height="450" style="mix-blend-mode:soft-light;opacity:${o}"><filter id="z${i}"><feTurbulence type="fractalNoise" baseFrequency="${q}" numOctaves="3"${k?` seed="${k}"`:''}/><feColorMatrix type="saturate" values="0"/></filter><rect width="400" height="450" filter="url(#z${i})"/></svg>`).join(''));
+ for(const[plik,fn]of zad){ziarno(11);await pg.setContent(`<style>@font-face{font-family:CMU;src:url(data:font/woff2;base64,${f})}body{margin:0;filter:saturate(${nasyc})}svg{display:block;position:absolute}</style><svg viewBox="0 0 400 450" width="400" height="450">${fn()}</svg>`+faktury.map(([q,o,k],i)=>`<svg width="400" height="450" style="mix-blend-mode:soft-light;opacity:${o}"><filter id="z${i}"><feTurbulence type="fractalNoise" baseFrequency="${q}" numOctaves="3"${k?` seed="${k}"`:''}/><feColorMatrix type="saturate" values="0"/></filter><rect width="400" height="450" filter="url(#z${i})"/></svg>`).join(''));
   await pg.evaluate(()=>document.fonts.ready);const png=(await pg.screenshot()).toString('base64');
   const w=await pg.evaluate(async([b,q])=>{const i=new Image();i.src='data:image/png;base64,'+b;await i.decode();const k=document.createElement('canvas');k.width=i.width;k.height=i.height;k.getContext('2d').drawImage(i,0,0);return k.toDataURL('image/webp',q)},[png,jak]);
   fs.writeFileSync(plik,Buffer.from(w.split(',')[1],'base64'))}

@@ -63,25 +63,15 @@ I.test=()=>{let s=tlo([[0,'#d9bd84'],[1,'#c39a5c']]);
  s+=l('M362 132V60',CY,3.6)+c(362,60,3.4,'#ffcf7a')+r(346,130,32,16,6,IN)+l('M362 54C350 40 374 30 362 14S350 -6 360 -14','#fbf6ea',4,'opacity=".6"');
  return s};
 
-// Impostor: maska lisa, który w opowieściach przybiera ludzką postać
-I.impostor=()=>{let s=tlo([[0,'#20344f'],[1,'#3f6076']]);
- s+=`<defs>${gr('i0',[[0,'#fff',0],[.45,'#fff',0],[.8,'#fff',1]])}<mask id="i1"><rect width="400" height="450" fill="url(#i0)"/></mask></defs><g mask="url(#i1)">`;
- for(let j=0;j<17;j++)for(let i=-1;i<9;i++){const x=i*52+(j%2?26:0),y=200+j*17;s+=[26,19,12,5].map((q,k)=>c(x,y,q,k%2?'#36536c':'#2b4560')).join('')}s+='</g>'
- s+=c(200,190,150,'#e9c98c','opacity=".95"')+c(200,190,150,'none',`stroke="${KO}" stroke-width="1.6" opacity=".6"`);
- const L=(k)=>g(`translate(200 0) scale(${k} 1)`,
-  p('M0 128C-22 120 -44 116 -62 118C-78 92 -98 62 -118 46C-126 92 -122 132 -112 162C-116 206 -98 250 -64 282C-42 304 -22 332 0 352Z','#f8f1e2')
-  +p('M-104 78C-108 104 -106 126 -100 146C-92 134 -82 126 -72 122C-82 104 -92 90 -104 78Z',CY)
-  +p('M-86 188C-66 176 -44 184 -30 206C-50 210 -72 206 -86 188Z',T)+p('M-74 190C-62 184 -48 190 -40 202C-54 204 -66 200 -74 190Z','#e2ae4b')+p('M-58 186C-52 192 -51 199 -55 203C-60 199 -61 191 -58 186Z',T)
-  +p('M-94 178C-72 160 -44 166 -22 200C-46 178 -70 174 -94 178Z',CY)
-  +p('M-108 214C-90 220 -72 222 -56 218C-72 230 -92 232 -106 224Z',CY)+p('M-100 236C-84 242 -68 242 -54 236C-68 250 -84 252 -96 246Z',CY)+p('M-84 262C-72 264 -62 262 -52 256C-60 268 -68 274 -78 272Z',CY)
-  +p('M0 134C-10 142 -13 156 0 178Z',CY)+p('M-22 142C-26 154 -22 164 -14 172C-14 160 -16 150 -22 142Z',CY)
-  +l('M0 316C-14 322 -26 314 -36 298',T,3)+l('M-14 296L-44 288M-14 302L-42 302',T,1.6,'opacity=".7"'));
- s+=p('M84 120C40 150 20 230 44 300M316 120C360 150 380 230 356 300','none',`stroke="${CY}" stroke-width="6" stroke-linecap="round"`);
- s+=g('translate(5 9)',p('M200 128C156 116 124 100 82 46C74 92 78 132 88 162C84 206 102 250 136 282C158 304 178 332 200 352C222 332 242 304 264 282C298 250 316 206 312 162C322 132 326 92 318 46C276 100 244 116 200 128Z','#182638','opacity=".35"'));
- s+=L(1)+L(-1)+p('M184 288C190 280 210 280 216 288C214 300 206 306 200 308C194 306 186 300 184 288Z',T);
- for(const[x,y]of[[44,304],[356,304]])s+=g(`translate(${x} ${y})`,c(0,0,9,OC)+l('M0 8V40M-5 10L-7 38M5 10L7 38',CY,3));
- const kl=(x,y,q,o,f)=>g(`translate(${x} ${y}) rotate(${o}) scale(${q})`,p('M0 20L-2 8L-14 12L-10 5L-22 -2L-13 -4L-14 -14L-5 -8L0 -24L5 -8L14 -14L13 -4L22 -2L10 5L14 12L2 8Z',f));
- return s+kl(52,60,1.1,-20,'#c9643f')+kl(352,392,1.25,30,'#c9643f')+kl(62,398,.95,12,'#d98d4a')+kl(346,44,.8,40,'#d98d4a')+kl(150,412,.7,-40,'#b04632')};
+// Impostor: cienie gości za papierowym parawanem, jeden z ogonem lisa, który w opowieściach przybiera ludzką postać
+I.impostor=()=>{let s=tlo([[0,'#33211a'],[1,'#4a3024']]);
+ s+=`<defs><radialGradient id="sw" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#fff0c4"/><stop offset=".55" stop-color="#f3cf8d"/><stop offset="1" stop-color="#d99a5a"/></radialGradient></defs>`+r(0,22,400,392,0,'url(#sw)');
+ const F='#43304a',os=(x,k,kok)=>g(`translate(${x} 404) scale(${k})`,p('M-52 10C-58 -30 -52 -70 -38 -92C-28 -106 -12 -108 -8 -118H8C12 -108 28 -106 38 -92C52 -70 58 -30 52 10Z',F)+`<ellipse cx="0" cy="-140" rx="20" ry="25" fill="${F}"/>`+p('M-24 -142C-28 -172 28 -172 24 -142C14 -154 -14 -154 -24 -142Z',F)+kok);
+ const k1=c(0,-176,13,F)+l('M-24 -188L24 -166',F,3.4),k2=`<ellipse cx="0" cy="-176" rx="21" ry="15" fill="${F}"/>`+l('M12 -190L30 -206',F,3.4)+c(31,-207,5,F);
+ s+=g('',p('M262 404C340 408 398 352 389 278C384 234 364 204 334 192C346 224 338 250 320 276C304 300 288 350 262 404Z',F)+os(66,1.12,k1)+os(172,1.32,k2)+os(268,1.12,k1),'opacity=".92"')+p('M389 278C384 234 364 204 334 192C343 216 341 236 332 256L345 249L349 268L361 256L369 275L379 262Z','#c08d72');
+ for(const x of[0,133,266,399])s+=r(x-5,14,10,420,0,'#2a1a14');for(const y of[14,112,212,312])s+=r(0,y-3,400,6,0,'#2a1a14');for(const x of[66,200,333])s+=r(x-2,14,4,398,0,'#2a1a14');
+ s+=r(0,404,400,46,0,'#33211a')+r(0,404,400,5,0,'#7a5238')+r(0,0,400,20,0,'#33211a');
+ return s};
 
 // Impreza: fajerwerki nad rzeką i łodzie z lampionami
 I.impreza=()=>{let s=tlo([[0,'#17263f'],[.6,'#3f5a7a'],[.68,'#8c8fa3']]);
@@ -155,7 +145,7 @@ const NAZ={quiz:'quiz',glosowanie:'glos',pytania:'pyt',test:'test',impostor:'imp
 // faktura papieru: drobne ziarno i dłuższe włókna, żeby barwy wyglądały na odbite, a nie wyświetlone
 const PAPIER=[['.75',.55],['.012 .22',.4,5]];
 module.exports={I,PAPIER,T,IN,IJ,CY,OC,ME,WI,PA,KO,kwiat,platek,gora,mgla};
-if(require.main===module)(async()=>{await rysuj(Object.entries(I).filter(([k])=>!process.argv[2]||k.startsWith(process.argv[2])).map(([k,f])=>[`${__dirname}/../ilu/jp/${NAZ[k]}.webp`,f]),PAPIER);
+if(require.main===module)(async()=>{await rysuj(Object.entries(I).filter(([k])=>!process.argv[2]||k.startsWith(process.argv[2])).map(([k,f])=>[`${__dirname}/../ilu/jp/${NAZ[k]}.webp`,f]),PAPIER,{nasyc:1.45});
  if(!process.argv[2]||'niebo'.startsWith(process.argv[2])){const b=await chromium.launch(),pg=await b.newPage({viewport:{width:1600,height:520}});await pg.setContent(`<style>body{margin:0}</style><canvas id="k" width="1600" height="520"></canvas>`);
   const w=await pg.evaluate(async(s)=>{const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);await i.decode();const k=document.getElementById('k');k.getContext('2d').drawImage(i,0,0);return k.toDataURL('image/webp',.86)},`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520">${niebo()}</svg>`);
   fs.writeFileSync(`${__dirname}/../ilu/jp/niebo.webp`,Buffer.from(w.split(',')[1],'base64'));await b.close()}})();

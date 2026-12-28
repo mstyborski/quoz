@@ -57,17 +57,12 @@ I.test=()=>{let s=`<defs>${gr('pk',[[0,'#f1dcb2'],[1,'#e2c28c']])}</defs>`+r(0,0
   +[-1,1].map(k=>r(-62,k*122-11,124,22,8,'#8f4a24')+r(-62,k*122-11,124,8,4,'#c67c45')).join('')+[-55,55].map(x=>r(x-4,-112,8,224,3,'#a55c2e')).join(''));
  return s};
 
-// Impostor: muszle na piasku, w jednej z nich ktoś mieszka
-const muszla=(A,B)=>{let z='';const K=9;for(let i=0;i<K;i++){const a=(-78+156*i/K)*PI/180,b=(-78+156*(i+1)/K)*PI/180,m=(a+b)/2;z+=p(`M0 34L${n(66*Math.sin(a))} ${n(30-66*Math.cos(a))}Q${n(80*Math.sin(m))} ${n(30-80*Math.cos(m))} ${n(66*Math.sin(b))} ${n(30-66*Math.cos(b))}Z`,i%2?A:B)}
- for(const q of[.45,.7])z+=l(Array.from({length:21},(_,i)=>{const a=(-76+152*i/20)*PI/180;return(i?'L':'M')+n(68*q*Math.sin(a))+' '+n(32-68*q*Math.cos(a))}).join(''),KO,2.6,'opacity=".6"');
- return z+p('M-22 26H22L15 45H-15Z',zmien(A,.86))+p('M-46 -2C-34 -22 -18 -32 0 -35C-16 -26 -30 -10 -36 6Z','#fff','opacity=".25"')};
-I.impostor=()=>{let s=`<defs>${gr('pk',[[0,'#bfd9cf'],[.16,'#f0dcb3'],[1,'#e4c48d']])}</defs>`+r(0,0,400,450,0,'url(#pk)')+p('M0 0H400V22C330 44 280 16 200 30S70 50 0 30Z','#5fb2b4')+l('M0 32C70 52 130 44 200 32S330 46 400 24','#fffdf4',9);
- for(let i=0;i<90;i++)s+=c(R(0,400),R(60,450),R(.8,2),'#b98c4e','opacity=".45"');
- const M=[[74,126,-12,KB],[200,112,6,KB],[326,128,14,KB],[70,250,8,KB],[330,252,-10,KB],[78,376,-6,KB],[202,390,10,KB],[326,376,-14,KB]];
- for(const[x,y,o]of M)s+=cien(x+7,y+31,52,17,.27)+g(`translate(${x} ${y}) rotate(${o}) scale(.8)`,muszla('#2a6fb8','#6fb0d8'));
- const no=(k)=>l(`M${k*20} 40Q${k*62} 30 ${k*78} 62M${k*18} 46Q${k*50} 48 ${k*58} 78M${k*12} 50Q${k*32} 60 ${k*32} 86`,CE,9);
- s+=cien(210,300,84,20,.3)+g('translate(200 244) scale(1.02)',no(1)+no(-1)+l('M-14 40L-22 66M14 40L22 66',CE,5)+p('M-44 46C-66 50 -74 66 -62 80C-60 68 -52 66 -46 70C-34 66 -34 52 -44 46Z',MA)+p('M44 46C66 50 74 66 62 80C60 68 52 66 46 70C34 66 34 52 44 46Z',MA)+`<ellipse cx="0" cy="56" rx="38" ry="19" fill="${CE}"/>`+c(-22,68,7.5,GR)+c(22,68,7.5,GR)+c(-19.500,65.500,2.4,KO)+c(24.500,65.500,2.4,KO)+muszla('#2a6fb8','#6fb0d8'));
- return s};
+// Impostor: ławica z odłamków mozaiki, w której jedna ryba płynie w drugą stronę
+I.impostor=()=>{let s=tlo([[0,'#2fa0a8'],[1,'#12567a']]);
+ for(let i=0;i<6;i++)s+=p(`M${-40+i*90} -10L${20+i*90} -10L${-60+i*90} 460L${-190+i*90} 460Z`,'#e8fbe8','opacity=".07"');
+ const ry=(x,y,k,F)=>g(`translate(${x} ${y}) scale(${k})`,`<clipPath id="r${x}_${y}"><path d="M-50 0C-32 -30 12 -30 34 -4L62 -26C56 -8 56 8 62 26L34 4C12 30 -32 30 -50 0Z"/></clipPath><g clip-path="url(#r${x}_${y})">${r(-60,-40,130,80,0,'#fff9ec')}${mozaika([-52,-30,116,60],12,()=>F[Math.floor(R(0,F.length))],2.4)}</g>`+c(-32,-5,5.5,'#fff9ec')+c(-33,-5,2.8,'#1c3a4a'));
+ for(let j=0;j<6;j++)for(let i=0;i<4;i++){const x=62+i*100+(j%2?34:-14),y=48+j*72;if(j===3&&i===1)continue;s+=ry(Math.round(x-(j===3&&!i?22:0)),y+Math.round(R(-8,8)),.78,['#f5b93c','#f8cf62','#f0a03a','#fbe0a0'])}
+ return s+g('translate(198 262) scale(-1 1)',ry(0,0,1,['#c93f6b','#d9482b','#5f49a4','#f0a0b4']))};
 
 // Impreza: stół nad morzem o zachodzie, pomarańcze i sznury lampek
 I.impreza=()=>{let s=pejzaz(262,318,[206,236,30],[[0,'#3f5f92'],[.42,'#c98aa0'],[.74,'#f6a764'],[1,'#fdd98c']]);
@@ -118,4 +113,4 @@ I.kolo=()=>{let s=`<defs>${gr('tk',[[0,'#134a6b'],[1,'#1b7f8d']])}</defs>`+r(0,0
 
 const NAZ={quiz:'quiz',glosowanie:'glos',pytania:'pyt',test:'test',impostor:'impo',impreza:'impr',matura:'mat',fiszki:'fisz',kolo:'kolo'};
 if(require.main===module)rysuj(Object.entries(I).filter(([k])=>!process.argv[2]||k.startsWith(process.argv[2])).map(([k,f])=>[`${__dirname}/../ilu/pl/${NAZ[k]}.webp`,f]),[['.8',.4]]);
-module.exports={I,muszla,pejzaz};
+module.exports={I};

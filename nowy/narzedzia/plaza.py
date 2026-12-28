@@ -68,14 +68,14 @@ def ziarno(im, s=5): return np.clip(im + (rng.random(im.shape[:2]) - .5)[..., No
 PIASEK = 'fbf3e3'
 PANEL = [('1f4fa3', 'f6f1e4', '6fb1d6'), ('f0a52c', 'fbf0d2', 'd9541e'), ('1d8a78', 'eef3df', '9ccf6a'), ('b4406a', 'fae6dc', 'f2a03d'), ('1a86b0', 'fdf6e6', 'f3c23c'), ('5c4aa0', 'f3e6f0', 'e98ab0'), ('e8702a', 'fff3da', '2a63b0')]
 
-def rozsyp(tlo, y0=470, y1=668, amp=16, q=2, wlk=1):
+def rozsyp(tlo, y0=470, y1=668, amp=16, q=2):
     """obraz przechodzi w odłamki, odłamki w pojedyncze szkiełka na piasku; nigdzie nie ma linii granicznej"""
     h, w = tlo.shape[:2]; pr = np.asarray(Image.fromarray(np.clip(tlo, 0, 255).astype('uint8')).filter(ImageFilter.GaussianBlur(9)), float)
     fala = lambda x: amp * np.sin((x - w) / 780 * 6.2832 * 1.05 + 2.5)
     T = lambda x, y: (y - fala(x) - y0) / (y1 - y0)
     P = []; brak = 0
     while brak < 700 * w / 780:
-        p = np.array([rng.uniform(-20, w + 20), rng.uniform(y0 - 130, 800)]); t = np.clip(T(*p), 0, 1); odl = wlk * (20 - 7 * t) * (.72 + .6 * (np.sin(p[0] * .033 + 1) * np.sin(p[1] * .045) * .5 + .5))
+        p = np.array([rng.uniform(-20, w + 20), rng.uniform(y0 - 130, 800)]); t = np.clip(T(*p), 0, 1); odl = (20 - 7 * t) * (.72 + .6 * (np.sin(p[0] * .033 + 1) * np.sin(p[1] * .045) * .5 + .5))
         if not P or np.min(np.hypot(*(np.array(P) - p).T)) > odl: P.append(p); brak = 0
         else: brak += 1
     P = np.array(P, 'float32'); N = len(P); t = T(P[:, 0], P[:, 1])
@@ -114,12 +114,11 @@ def zapisz(w, n, q, skala, jak):
     Image.fromarray(im.round().astype('uint8')).resize((round(w * skala), round(700 * skala)), Image.LANCZOS).save(f'../foto/{n}.webp', quality=jak, method=6)
 
 def galeria():
-    """niższy nagłówek skórki „Galeria – plaża”, zakotwiczony pośrodku: słońce między nazwą a ikoną konta, morze i mozaika pod kartą „Od czego zacząć?”"""
-    w, h = 4200, 600; p = plaza(w, 560, (w // 2 + 110, 118), 366, 416); p = np.concatenate([p, np.repeat(p[-1:], 140, 0)])
-    im = ImageEnhance.Color(rozsyp(ziarno(p, 3).astype(float), 432, 588, 10, 1, 1.5)).enhance(1.3).crop((0, 0, w, h))
-    im = np.asarray(im, float); y = np.clip((np.arange(h) - 562) / 36, 0, 1)[:, None, None]; im = im * (1 - y) + hexa(PIASEK) * y
-    im = Image.fromarray(im.round().astype('uint8')); im.save('../foto/plaza-galeria-szeroka.webp', quality=78, method=6)
-    im.crop((w // 2 - 750, 0, w // 2 + 750, h)).save('../foto/plaza-galeria.webp', quality=84, method=6)
+    """niższy nagłówek skórki „Galeria – plaża”, zakotwiczony pośrodku: słońce między nazwą a ikoną konta, morze pod kartą „Od czego zacząć?”, piasek przechodzi w tło strony"""
+    w, h = 4200, 600; im = np.asarray(ImageEnhance.Color(Image.fromarray(ziarno(plaza(w, h, (w // 2 + 110, 118), 366, 470), 3))).enhance(1.3), float)
+    y = np.clip((np.arange(h) - 480) / 100, 0, 1)[:, None, None]; y = y * y * (3 - 2 * y); im = im * (1 - y) + hexa(PIASEK) * y
+    im = Image.fromarray(im.round().astype('uint8')); im.save('../foto/plaza-galeria-szeroka.webp', quality=80, method=6)
+    im.crop((w // 2 - 750, 0, w // 2 + 750, h)).save('../foto/plaza-galeria.webp', quality=86, method=6)
 
 if __name__ == '__main__':
     zapisz(1000, 'plaza', 2, 1, 86)
