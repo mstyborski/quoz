@@ -274,6 +274,19 @@ co pobrano). Publiczne zostają `katalog.json` (metadane), `content.json`, wzory
 kasuje je wylogowanie. Dopóki pliki są publiczne, strona sięga po nie, gdy serwer nie odpowie. Pełna ochrona wymaga jeszcze ich usunięcia
 ze stron (GitHub Pages, `dist/aplikacja`) i ukrycia repozytorium razem z historią. Test: `tests/e2e_matura_ochrona.py`.
 
+**Publikacja stron bez płatnych treści (przygotowana, niewłączona).** `.github/zestaw.mjs` składa `dist/pages` w tym samym układzie katalogów, więc adresy
+pod `/quoz/` się nie zmieniają. Pomija arkusze i opowieści, serwery, testy, dokumentację, narzędzia, skrypty Apps Script i pliki README. Budowanie kończy się
+błędem, gdy publikowany plik zawiera rozwiązanie albo opowieść z arkuszy (wyjątek: jedno zadanie w prototypie `matura/mowione/`), gdy strona odsyła do pliku
+spoza zestawu albo gdy w repozytorium pojawi się nowy katalog główny lub nieznany rodzaj pliku; wtedy trzeba zdecydować, czy ma być publiczny.
+Workflow `pages.yml` uruchamia się tylko ręcznie i bez pola „publikuj” jedynie buduje zestaw. Kolejność włączania:
+
+1. Próba na prawdziwym kodzie ucznia: arkusz przychodzi z serwera, a nie z pliku zapasowego. Po przełączeniu zapasu już nie ma.
+2. Settings → Pages → Source: „GitHub Actions” (właściciel), uruchomienie `pages.yml` z polem „publikuj”, kontrola modułów, potem wyzwalacz po pushu na `main`.
+3. `matura/narzedzia/domena/buduj.mjs`: do `POMIN` dopisać `join('data', 'arkusze')` i `join('data', 'opowiesci')`.
+4. GitHub Pro, dopiero potem zmiana repozytorium na prywatne; sprawdzić, czy Pages działa, a Cloudflare i środowisko „produkcja” mają dostęp.
+
+Powrót: źródło „Deploy from a branch”, `main`. Przed ukryciem repozytorium działa od razu.
+
 ## 6a. Q Matura pod qmatura.pl (w przygotowaniu, od 2026-12-23)
 
 Domena `qmatura.pl` (OVHcloud, DNS w Cloudflare): `qmatura.pl` – strona sprzedażowa, `app.qmatura.pl` – aplikacja, formularz i panel. Oba adresy obsługuje
