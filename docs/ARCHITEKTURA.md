@@ -280,7 +280,8 @@ błędem, gdy publikowany plik zawiera rozwiązanie albo opowieść z arkuszy (w
 spoza zestawu albo gdy w repozytorium pojawi się nowy katalog główny lub nieznany rodzaj pliku; wtedy trzeba zdecydować, czy ma być publiczny.
 Workflow `pages.yml` uruchamia się tylko ręcznie i bez pola „publikuj” jedynie buduje zestaw. Kolejność włączania:
 
-1. Próba na prawdziwym kodzie ucznia: arkusz przychodzi z serwera, a nie z pliku zapasowego. Po przełączeniu zapasu już nie ma.
+1. Próba na prawdziwym kodzie ucznia pod adresem aplikacji z dopiskiem `?serwer`, który wyłącza plik zapasowy i pamięć urządzenia: zadanie ma się
+   otworzyć. Po przełączeniu zapasu już nie ma, więc próba musi być wcześniej.
 2. Settings → Pages → Source: „GitHub Actions” (właściciel), uruchomienie `pages.yml` z polem „publikuj”, kontrola modułów, potem wyzwalacz po pushu na `main`.
 3. `matura/narzedzia/domena/buduj.mjs`: do `POMIN` dopisać `join('data', 'arkusze')` i `join('data', 'opowiesci')`.
 4. GitHub Pro, dopiero potem zmiana repozytorium na prywatne; sprawdzić, czy Pages działa, a Cloudflare i środowisko „produkcja” mają dostęp.

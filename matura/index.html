@@ -2488,7 +2488,9 @@ const arkZapisz=(a,h,j)=>arkCache(c=>c.keys(arkKey(a,''),{ignoreSearch:true}).th
 function arkZapomnij(){Object.keys(SHEETS).forEach(k=>delete SHEETS[k]);if(window.caches)caches.delete(ARKC).catch(()=>{})}
 function arkSerwer(a){const p=ADMIN||PREVIEW&&ls('pin');return postJ(p?{type:'admin',op:'arkusz',id:a,pin:p,login:ls('login')}:{type:'arkusz',id:a,code:CODE})
   .then(d=>{if(d&&d.ok&&d.ark){arkZapisz(a,d.h,d.ark);return d.ark}const e=new Error((d&&d.error)||'serwer');e.odm=!!(d&&d.odm);throw e})}
-function arkPobierz(a){const h=(KAT&&KAT.pliki[a])||'1',J=r=>r?r.json():null;
+// Adres z „?serwer” (próba przed usunięciem publicznych plików): tylko serwer, bez zapasu i bez pamięci urządzenia.
+const TYLKOSERWER=/[?&]serwer\b/.test(location.search);
+function arkPobierz(a){if(TYLKOSERWER)return arkSerwer(a);const h=(KAT&&KAT.pliki[a])||'1',J=r=>r?r.json():null;
  return arkCache(c=>c.match(arkKey(a,h)).then(J)).then(j=>j||arkSerwer(a).catch(e=>{if(e.odm)throw e;
   return fetch('data/arkusze/'+a+'.json?v='+h).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()})
    .catch(()=>arkCache(c=>c.match(arkKey(a,''),{ignoreSearch:true}).then(J)).then(s=>{if(s)return s;throw e}))}))}   // starsza zapamiętana wersja jest lepsza niż brak zadań

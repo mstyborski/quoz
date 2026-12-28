@@ -87,7 +87,11 @@ with sync_playwright() as p:
     pg.route('**/exec', stary); pg.route('**/data/arkusze/*.json*', lambda rt: rt.fulfill(json=plik(rt.request.url.split('/')[-1].split('.json')[0])))
     loguj(pr); pg.evaluate(zad); pg.wait_for_selector('#tc')
     ok(True, 'okres przejściowy: starszy serwer i publiczny plik')
-    pg.unroute('**/exec'); pg.unroute('**/data/arkusze/*.json*')
+    # próba przed przełączeniem: „?serwer” omija plik i pamięć urządzenia
+    pg.goto(BASE + '/matura/?serwer'); pg.wait_for_selector('[data-q="1"]'); pg.evaluate(zad); pg.wait_for_selector('text=Nie udało się wczytać zadań')
+    ok(True, 'adres z „?serwer”: bez serwera widać błąd mimo publicznego pliku')
+    pg.unroute('**/exec'); n = len(prosby); pg.click('#rt'); pg.wait_for_selector('#tc'); ok(len(prosby) == n + 1, 'adres z „?serwer”: zadanie z serwera')
+    pg.unroute('**/data/arkusze/*.json*'); pg.evaluate('logout()'); pg.wait_for_function(ile + '.then(n=>n===0)')
     # podgląd ucznia: z PIN-em panelu działa, bez niego nie
     pg.evaluate("localStorage.clear()"); pg.goto('about:blank'); pg.goto(BASE + '/matura/#podglad'); pg.wait_for_selector('#pvbar'); pg.evaluate(zad)
     pg.wait_for_selector('text=Nie udało się wczytać zadań'); ok(True, 'podgląd bez PIN-u nie pokazuje zadań')
