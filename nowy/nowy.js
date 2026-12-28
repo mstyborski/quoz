@@ -119,9 +119,8 @@
   const jp = (k) => sk() === 'japonia' ? `<i class="jp" lang="ja" aria-hidden="true">${G.JP[k] || ''}</i>` : '';
   const wiersz = (h, k, b, s, c) => `<a href="${esc(adr(h))}" class="${c || ''}">${k ? G.sym(k) : ''}<span class="g">${k ? jp(k) : ''}<b>${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ''}</span>${ic('chev', 'chev')}</a>`;
   const konto = () => `<a class="av" href="#okno/konto" aria-label="${host() ? 'Konto, wygląd i widok uczestnika' : 'Wygląd'}">${ic('konto')}</a>`;
-  const top = (t) => `<div class="top"><h2>${t}</h2>${konto()}</div>`;
-  const witaj = () => { const g = new Date().getHours(); return g > 17 || g < 5 ? 'Dobry wieczór' : 'Dzień dobry'; };
-  const marka = () => `<div class="top"><span class="wm">${G.gal(sk()) && host() ? witaj() : Q + 'QUOZ'}</span>${konto()}</div>`;
+  const top = (t) => `<div class="top"><a class="mk" href="#start" aria-label="QUOZ, Start">${Q}</a><h2>${t}</h2>${konto()}</div>`;
+  const marka = () => `<div class="top"><span class="wm">${Q}QUOZ</span>${konto()}</div>`;
   const kafel = (k) => {
     const m = M[k];
     if (!host()) return `<a href="${adr(m.u)}">${G.sym(k)}${jp(k)}<span><b>${m.n}</b><small>${m.d}</small></span></a>`;

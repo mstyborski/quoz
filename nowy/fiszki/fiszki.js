@@ -37,7 +37,8 @@ function ustawWyg(x){const r=document.documentElement;if(x==='ciemne')delete r.d
  document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===x));document.querySelectorAll('.k[data-b]').forEach(e=>e.setAttribute('fill',odcien(e.dataset.f,+e.dataset.b)))}
 document.addEventListener('click',e=>{if(!e.target.closest('#wyg,#tlo'))pokazWyg(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')pokazWyg(false)});
-const gora=(t,w)=>`<div class="top">${w?`<a class="kolko" href="#${w}" aria-label="Wróć">${ic('wroc')}</a>`:''}<h1>${t}</h1><button class="kolko" id="tlo" aria-label="Wygląd" aria-expanded="false" aria-controls="wyg">${ic('tlo')}</button><div class="wyg" id="wyg" role="group" aria-label="Wygląd" hidden>${Object.keys(WYG).map(x=>`<button data-w="${x}" aria-pressed="${x===wyglad()}"><i class="w-${x}"><i></i><i></i><i></i></i>${WYG[x][0]}</button>`).join('')}</div></div>`;
+const MARKA='<span class="marka"><svg viewBox="6 5 52 52" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="31" cy="30" r="19" stroke="currentColor" stroke-width="7"/><path d="M42.5 42.5l9.5 9.5" stroke-width="8"/></svg>QUOZ</span>';
+const gora=(t,w)=>`<div class="top">${w?`<a class="kolko" href="#${w}" aria-label="Wróć">${ic('wroc')}</a>`:''}<div class="tyt">${w?'':MARKA}<h1>${t}</h1></div><button class="kolko" id="tlo" aria-label="Wygląd" aria-expanded="false" aria-controls="wyg">${ic('tlo')}</button><div class="wyg" id="wyg" role="group" aria-label="Wygląd" hidden>${Object.keys(WYG).map(x=>`<button data-w="${x}" aria-pressed="${x===wyglad()}"><i class="w-${x}"><i></i><i></i><i></i></i>${WYG[x][0]}</button>`).join('')}</div></div>`;
 function ekran(h,nav){$('m').innerHTML=h;$('n').hidden=!nav;
  if(nav)$('n').innerHTML=Object.keys(NAW).map(x=>`<a href="#${x}"${x===nav?' aria-current="page"':''}>${ic(x)}${NAW[x]}</a>`).join('');
  math($('m'));
@@ -67,7 +68,7 @@ function wyloguj(info){ls('name',null);ls('pin',null);D=null;KS={};ses=null;logo
 function logowanie(info,tryb){
  const m=location.search.match(/[?&]k=([^&#]+)/);if(m)ls('code',decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9]/g,''));
  const kod=ls('code'),nowe=(tryb||(m?'new':ls('last')||!kod?'in':'new'))==='new',F=penrose(150);
- ekran(`<div class="log"><div class="obraz"><svg viewBox="-150 -72 300 144" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${F.map(x=>`<path d="${x.p}" fill="${x.k}" stroke="#101436" stroke-width="2"/>`).join('')}</svg></div><h1>Fiszki</h1>
+ ekran(`<div class="log"><div class="obraz"><svg viewBox="-150 -72 300 144" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${F.map(x=>`<path d="${x.p}" fill="${x.k}" stroke="#101436" stroke-width="2"/>`).join('')}</svg></div>${MARKA}<h1>Fiszki</h1>
  <div class="prz"><button data-lm="in" aria-pressed="${!nowe}">Mam konto</button><button data-lm="new" aria-pressed="${nowe}">Pierwsze wejście</button></div>
  <p class="mut">${nowe?'Wybierz pseudonim i PIN (od 4 do 8 cyfr). Studenci wpisują jako pseudonim swój numer albumu.':'Pseudonim i PIN są takie same jak w dotychczasowych Fiszkach.'}</p>
  <form id="lf"><label for="nm">Pseudonim lub numer albumu</label><input class="in" id="nm" maxlength="24" autocomplete="username" autocapitalize="off" value="${esc(nowe?'':ls('last'))}">
