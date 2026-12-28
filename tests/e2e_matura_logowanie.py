@@ -74,6 +74,18 @@ with sync_playwright() as p:
         pg.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('qm_')).forEach(k=>localStorage.removeItem(k))")
         pg.goto(BASE + '/matura/'); pg.locator('#code').wait_for()
 
+    # 0) Uczeń zalogowany kodem przed włączeniem nowych sposobów: włączenie i wyłączenie niczego mu nie zmienia
+    adm(op='logowanie', providers=[])
+    ctx0 = br.new_context(viewport={'width': 390, 'height': 844}); pg0 = ctx0.new_page()
+    pg0.goto(BASE + '/matura/'); pg0.locator('#code').wait_for()
+    ok(pg0.locator('.qk-btn').count() == 0, 'przed włączeniem: samo logowanie kodem')
+    pg0.fill('#code', 'ABC-234'); pg0.click('#go'); pg0.locator('#tabbar button').first.wait_for()
+    for prov in (['google', 'apple', 'email'], [], ['google', 'apple', 'email']):
+        adm(op='logowanie', providers=prov); pg0.reload(); pg0.locator('#tabbar button').first.wait_for()
+        ok(pg0.evaluate("localStorage.getItem('qm_code')") == 'ABC234' and not pg0.locator('#code').count(),
+           'uczeń zalogowany wcześniej kodem pozostaje zalogowany (sposoby: ' + (', '.join(prov) or 'żadne') + ')')
+    ctx0.close()
+
     pg.goto(BASE + '/matura/'); pg.locator('#code').wait_for()
     pg.locator('.qk-btn').first.wait_for()
     ok(pg.locator('.qk-btn').count() == 3, 'ekran logowania: trzy przyciski (Google, Apple, e-mail)')

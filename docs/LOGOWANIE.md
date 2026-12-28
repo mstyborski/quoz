@@ -16,14 +16,20 @@ Strona korzysta z Supabase Auth w przepływie PKCE, bez zewnętrznych bibliotek 
 
 Wiadomość e-mail zawiera link i sześciocyfrowy kod. Kod przydaje się, gdy link otwiera się w innej przeglądarce niż aplikacja, na przykład gdy uczeń zainstalował Q Maturę na ekranie początkowym iPhone'a, a link z poczty otwiera Safari.
 
+Obecni użytkownicy: włączenie i wyłączenie tych sposobów niczego im nie zmienia. Zalogowani pozostają zalogowani, kody, terminy dostępu i wyniki się nie zmieniają, a połączenie konta jest dobrowolne. Nauczyciele logują się nadal loginem i PIN-em. Konto Google samo nie daje dostępu: osoba bez kodu dojdzie tylko do ekranu z prośbą o kod.
+
+Kolejność uruchamiania: (1) adresy powrotu, (2) Google w trybie testowym i próba na własnym koncie, (3) publikacja w Google, gdy jest publiczna polityka prywatności, (4) poczta i logowanie e-mailem, (5) Apple później.
+
 Dane osobowe: serwer zapisuje identyfikator konta, nazwę dostawcy (Google, Apple, e-mail) i adres e-mail, żeby uczeń i prowadzący widzieli, które konto jest połączone. Imienia ani zdjęcia z konta Google lub Apple nie zapisujemy. Dane znikają po odłączeniu konta albo po usunięciu ucznia; eksport danych ucznia obejmuje połączone konta.
 
 ## 2. Supabase: adresy powrotu
 
 Panel Supabase → projekt `quoz` → Authentication → URL Configuration.
 
-1. **Site URL:** `https://mstyborski.github.io/quoz/matura/`
-2. **Redirect URLs:** dodaj `https://mstyborski.github.io/quoz/**`
+1. **Site URL:** `https://app.qmatura.pl/`
+2. **Redirect URLs:** dodaj oba adresy (wcześniejszych wpisów nie trzeba usuwać):
+   - `https://app.qmatura.pl/**`
+   - `https://mstyborski.github.io/quoz/matura/**` (stary adres; zostaje także po przekierowaniu z 2 stycznia 2027, bo aplikacja otwarta z dawnej ikony nadal pod nim działa)
 3. Zapisz.
 
 ## 3. Google
@@ -32,12 +38,12 @@ Konsola Google Cloud: https://console.cloud.google.com/
 
 1. U góry wybierz projekt albo utwórz nowy, np. „QUOZ”.
 2. Menu → **Google Auth Platform** (dawniej „Ekran zgody OAuth”). Przy pierwszym wejściu kliknij „Rozpocznij” i podaj nazwę aplikacji („Q Matura”), adres e-mail pomocy i adres kontaktowy.
-3. **Odbiorcy (Audience):** wybierz „Zewnętrzni” i kliknij „Opublikuj aplikację”, aby stan zmienił się z „Testowanie” na „W wersji produkcyjnej”. W trybie testowym zalogować się mogą tylko osoby wpisane na listę testerów. Przy zakresach email, profile i openid Google nie wymaga weryfikacji.
+3. **Odbiorcy (Audience):** wybierz „Zewnętrzni” i kliknij „Opublikuj aplikację”, aby stan zmienił się z „Testowanie” na „W wersji produkcyjnej”. W trybie testowym zalogować się mogą tylko osoby wpisane na listę testerów (Test users), dlatego od niego zaczynamy. Przycisk publikacji bywa nieaktywny, dopóki w „Marce” brakuje adresu polityki prywatności; ma to być prawdziwa, publiczna strona, a nie projekt z pustymi polami.
 4. **Dostęp do danych (Data Access):** „Dodaj lub usuń zakresy” → zaznacz `openid`, `.../auth/userinfo.email`, `.../auth/userinfo.profile` → Zapisz.
-5. **Marka (Branding):** nazwa „Q Matura”, logo (np. `matura/icon-512.png`), strona główna `https://mstyborski.github.io/quoz/`. Weryfikacja marki jest nieobowiązkowa i trwa kilka dni; bez niej ekran zgody pokazuje adres `gdpleiaywthxlvdpnhml.supabase.co`.
+5. **Marka (Branding):** nazwa „Q Matura”, logo (np. `matura/icon-512.png`), strona główna `https://qmatura.pl/`, polityka prywatności `https://qmatura.pl/prywatnosc.html` (dopiero po uzupełnieniu), autoryzowana domena `qmatura.pl`. Logo dodaj dopiero przy weryfikacji marki, bo jego przesłanie ją uruchamia. Weryfikacja marki jest nieobowiązkowa i trwa kilka dni; bez niej ekran zgody pokazuje adres `gdpleiaywthxlvdpnhml.supabase.co`.
 6. **Klienci (Clients)** → „Utwórz klienta”:
    - typ aplikacji: **Aplikacja internetowa**, nazwa: „Q Matura – Supabase”,
-   - **Autoryzowane źródła JavaScriptu:** `https://mstyborski.github.io`
+   - **Autoryzowane źródła JavaScriptu:** `https://app.qmatura.pl` i `https://mstyborski.github.io`
    - **Autoryzowane identyfikatory URI przekierowania:** `https://gdpleiaywthxlvdpnhml.supabase.co/auth/v1/callback`
    - Utwórz. Skopiuj **identyfikator klienta** i **tajny klucz klienta** (nie wklejaj ich do czatu).
 7. Panel Supabase → Authentication → Sign In / Providers → **Google**: włącz, wklej identyfikator klienta i tajny klucz, zapisz.
@@ -67,10 +73,13 @@ Uwagi: Apple pozwala uczniowi ukryć adres e-mail; serwer zobaczy wtedy adres w 
 
 Wbudowana poczta Supabase wysyła tylko na adresy członków zespołu w organizacji i najwyżej 2 wiadomości na godzinę, więc uczniom trzeba wysyłać pocztę przez własny serwer SMTP.
 
-- Na start (bez własnej domeny): osobne konto Gmail przeznaczone wyłącznie dla Q Matury, z włączoną weryfikacją dwuetapową i **hasłem do aplikacji** (Konto Google → Bezpieczeństwo → Hasła do aplikacji). Ustawienia: host `smtp.gmail.com`, port `587`, użytkownik = adres tego konta, hasło = hasło do aplikacji. Gmail pozwala wysłać około 500 wiadomości dziennie.
-- Docelowo, po zakupie domeny: Resend, Brevo albo Postmark z nadawcą w rodzaju `logowanie@<domena>` i rekordami SPF, DKIM i DMARC. Wiadomości rzadziej trafiają wtedy do spamu.
+Wybrany sposób: Resend z domeną `qmatura.pl` (plan darmowy: 100 wiadomości dziennie, 3000 miesięcznie, stan z grudnia 2026).
 
-Panel Supabase → Authentication → Emails → **SMTP Settings**: włącz „Enable custom SMTP”, wpisz nadawcę (adres i nazwę „Q Matura”), host, port, użytkownika i hasło, zapisz. W Authentication → Rate Limits ustaw limit wiadomości na godzinę, np. 60.
+1. https://resend.com → Domains → Add Domain → `qmatura.pl`, region w UE (Irlandia). Rekordy DNS (SPF, DKIM) dodaj w Cloudflare; Resend potrafi zrobić to sam po zalogowaniu do Cloudflare. Adres powrotny leży w subdomenie `send`, więc nie koliduje z odbieraniem poczty w domenie. Dodaj też rekord TXT `_dmarc` o wartości `v=DMARC1; p=none;`.
+2. API Keys → Create API Key, uprawnienie „Sending access”, tylko domena `qmatura.pl`. Klucz wklej wyłącznie w Supabase.
+3. Dane SMTP: host `smtp.resend.com`, port `465`, użytkownik `resend`, hasło = klucz API, nadawca `logowanie@qmatura.pl`.
+
+Panel Supabase → Authentication → Emails → **SMTP Settings**: włącz „Enable custom SMTP”, wpisz nadawcę (adres i nazwę „Q Matura”), host, port, użytkownika i hasło, zapisz. W Authentication → Rate Limits ustaw limit wiadomości na godzinę, np. 60 (po włączeniu własnego SMTP jest 30).
 
 ### 5.2. Szablony wiadomości
 
@@ -88,7 +97,7 @@ Treść:
 <p style="font-size:24px;letter-spacing:4px"><b>{{ .Token }}</b></p>
 <p>Link i kod są ważne przez godzinę i działają tylko raz.</p>
 <p>Jeśli ta wiadomość trafiła do Ciebie przez pomyłkę, po prostu ją zignoruj.</p>
-<p style="color:#888">Q Matura · QUOZ</p>
+<p style="color:#888">Q Matura · qmatura.pl</p>
 ```
 
 ### 5.3. Dostawca e-mail
@@ -97,7 +106,7 @@ Authentication → Sign In / Providers → **Email**: włączone, „Confirm ema
 
 ## 6. Włączenie w Q Maturze
 
-1. Wejdź do panelu Q Matury jako właściciel (`…/quoz/matura/#admin`) → **Konta** → karta „Logowanie uczniów”.
+1. Wejdź do panelu Q Matury jako właściciel (https://app.qmatura.pl/panel) → **Konta** → karta „Logowanie uczniów”.
 2. Zaznacz sposoby, które skonfigurowano w Supabase. Przyciski pojawią się uczniom od razu na ekranie logowania i w Ustawieniach. Odznaczenie ukrywa przycisk i wstrzymuje logowanie tym sposobem; połączone konta zostają.
 3. Sprawdź na telefonie: wyloguj się, wybierz „Zaloguj się przez Google”, wpisz swój testowy kod ucznia, wyloguj się i zaloguj ponownie tym samym przyciskiem.
 
