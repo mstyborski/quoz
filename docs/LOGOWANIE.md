@@ -20,7 +20,7 @@ Obecni użytkownicy: włączenie i wyłączenie tych sposobów niczego im nie zm
 
 Kolejność uruchamiania: (1) adresy powrotu, (2) Google w trybie testowym i próba na własnym koncie, (3) publikacja w Google, gdy jest publiczna polityka prywatności, (4) poczta i logowanie e-mailem, (5) Apple później.
 
-Dane osobowe: serwer zapisuje identyfikator konta, nazwę dostawcy (Google, Apple, e-mail) i adres e-mail, żeby uczeń i prowadzący widzieli, które konto jest połączone. Imienia ani zdjęcia z konta Google lub Apple nie zapisujemy. Dane znikają po odłączeniu konta albo po usunięciu ucznia; eksport danych ucznia obejmuje połączone konta.
+Dane osobowe: serwer zapisuje identyfikator konta, nazwę dostawcy (Google, Apple, e-mail) i adres e-mail, żeby uczeń i prowadzący widzieli, które konto jest połączone. Baza Q Matury nie zawiera imienia ani zdjęcia z konta Google, ale Supabase Auth trzyma je we własnym zapisie użytkownika (`user_metadata`); Q Matura z nich nie korzysta. Dane znikają po odłączeniu konta albo po usunięciu ucznia; eksport danych ucznia obejmuje połączone konta.
 
 ## 2. Supabase: adresy powrotu
 
@@ -117,4 +117,4 @@ Adres i klucz publiczny Supabase Auth serwer Q Matury odczytuje sam ze zmiennych
 - Google nie pozwala logować się w przeglądarkach wbudowanych w aplikacje (Messenger, Instagram, TikTok). Uczeń, który otworzy link do Q Matury z takiej aplikacji, powinien otworzyć stronę w Safari lub Chrome albo użyć kodu lub wiadomości e-mail.
 - Aplikacja zainstalowana na ekranie początkowym iPhone'a może otworzyć logowanie Google lub Apple w osobnym oknie Safari. Jeśli po powrocie uczeń nie jest zalogowany, najprostsza droga to wiadomość e-mail i wpisanie kodu w aplikacji.
 - Ekran zgody Google pokazuje adres `gdpleiaywthxlvdpnhml.supabase.co`, dopóki projekt Supabase nie ma własnej domeny (dodatek „Custom Domain”, około 10 USD miesięcznie) albo marka nie przejdzie weryfikacji Google.
-- Konta w Supabase Auth, których nikt nie połączył z uczniem (np. ktoś spoza kursu wpisał swój adres), nie dają dostępu do żadnych danych. Można je co jakiś czas usuwać w panelu Supabase (Authentication → Users).
+- Konta w Supabase Auth, których nikt nie połączył z uczniem (np. ktoś spoza kursu wpisał swój adres), nie dają dostępu do żadnych danych. Serwer usuwa je sam 30 dni po ostatnim logowaniu (`dropOrphans`, raz na dobę, gdy ktoś korzysta z aplikacji).

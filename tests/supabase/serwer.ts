@@ -20,14 +20,14 @@ const env: Record<string, string> = { QUOZ_IMPORT_TOKEN: 'test-import-token-0123
 // /__auth?email=…&prov=google  ustala, kim „jest” uczeń w Google lub Apple przy następnym logowaniu
 // /__auth/mail?email=…         ostatnia „wysłana” wiadomość: {otp, link}
 // /__auth/deleted              identyfikatory kont usuniętych przez serwer Q Matury
-type AUser = { id: string; email: string; prov: string };
+type AUser = { id: string; email: string; prov: string; at?: string };
 const A = { next: { email: 'ola.google@example.com', prov: 'google' }, users: new Map<string, AUser>(), codes: new Map<string, { ch: string; u: AUser; to: string }>(),
   tokens: new Map<string, AUser>(), mail: new Map<string, { otp: string; link: string; ch: string }>(), deleted: [] as string[] };
 const b64u = (b: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const sha = async (v: string) => b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)));
 function auser(email: string, prov: string): AUser {
   const k = prov + ':' + email; let u = A.users.get(k);
-  if (!u) { u = { id: crypto.randomUUID(), email, prov }; A.users.set(k, u); }
+  if (!u) { u = { id: crypto.randomUUID(), email, prov, at: new Date().toISOString() }; A.users.set(k, u); }
   return u;
 }
 function session(u: AUser) { const t = 'tok-' + crypto.randomUUID() + '-' + 'x'.repeat(20); A.tokens.set(t, u); return { access_token: t, token_type: 'bearer', expires_in: 3600, refresh_token: 'r', user: { id: u.id } }; }
@@ -67,7 +67,12 @@ async function authMock(req: Request, u: URL): Promise<Response> {
     return J({ id: x.id, email: x.email, email_confirmed_at: '2026-12-10T10:00:00Z', app_metadata: { provider: x.prov }, identities: [{ provider: x.prov }] });
   }
   if (p.startsWith('logout')) { A.tokens.delete((req.headers.get('authorization') || '').replace(/^Bearer /, '')); return new Response(null, { status: 204, headers: cors }); }
-  if (p.startsWith('admin/users/') && req.method === 'DELETE') { A.deleted.push(p.slice('admin/users/'.length)); return J({}); }
+  if (p === 'admin/users' && req.method === 'GET') {
+    if (req.headers.get('apikey') !== env.SUPABASE_SERVICE_ROLE_KEY) return J({ msg: 'User not allowed' }, 403);
+    const n = Number(u.searchParams.get('per_page')) || 50, i = (Number(u.searchParams.get('page')) || 1) - 1;
+    return J({ users: [...A.users.values()].slice(i * n, i * n + n).map((x) => ({ id: x.id, email: x.email, created_at: x.at, last_sign_in_at: x.at, app_metadata: { provider: x.prov } })) });
+  }
+  if (p.startsWith('admin/users/') && req.method === 'DELETE') { for (const [k, x] of A.users) if (x.id === p.slice('admin/users/'.length)) A.users.delete(k); A.deleted.push(p.slice('admin/users/'.length)); return J({}); }
   return J({ error: 'not found' }, 404);
 }
 
@@ -93,6 +98,7 @@ Deno.serve({ port: PORT, onListen: () => console.log(`Q Matura na Postgresie: ht
   if (u.pathname === '/__auth') { A.next = { email: u.searchParams.get('email') || '', prov: u.searchParams.get('prov') || 'google' }; return Response.json(A.next); }
   if (u.pathname === '/__auth/mail') return Response.json(A.mail.get(u.searchParams.get('email') || '') ?? null);
   if (u.pathname === '/__auth/deleted') return Response.json(A.deleted);
+  if (u.pathname === '/__auth/cofnij') { const x = auser(u.searchParams.get('email') || '', u.searchParams.get('prov') || 'google'); x.at = new Date(Date.now() - (Number(u.searchParams.get('dni')) || 0) * 864e5).toISOString(); return Response.json(x); }   // ostatnie logowanie n dni temu
   if (u.pathname === '/__auth/token') { const x = auser(u.searchParams.get('email') || '', u.searchParams.get('prov') || 'google'); return Response.json(session(x)); }
   if (u.pathname === '/__reset') { A.users.clear(); A.tokens.clear(); A.deleted.length = 0; return Response.json(await reset()); }
   if (u.pathname === '/__cleanup') return Response.json({ ok: 1, n: await cleanup(sql, (k) => env[k], true) });

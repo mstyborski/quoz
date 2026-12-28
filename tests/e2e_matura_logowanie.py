@@ -190,6 +190,15 @@ with sync_playwright() as p:
     ok(not errs, 'bez błędów JavaScript: ' + '; '.join(errs))
     br.close()
 
+# --- konta, których nikt nie połączył z uczniem ---
+def cofnij(email, dni, prov='google'): return get('/__auth/cofnij?' + urllib.parse.urlencode({'email': email, 'prov': prov, 'dni': dni}))['id']
+stare, swieze = cofnij('dawno@example.com', 31), cofnij('niedawno@example.com', 29)
+inne, polaczone = cofnij('inne@example.com', 90, 'phone'), cofnij('kasia@example.com', 90, 'apple')
+get('/__cleanup'); usun = get('/__auth/deleted')
+ok(stare in usun, 'konto bez ucznia znika 30 dni po ostatnim logowaniu')
+ok(swieze not in usun and inne not in usun, 'młodsze konto i konto innego pochodzenia zostają')
+ok(polaczone not in usun and api({'type': 'login', 'auth': tok('kasia@example.com', 'apple')})['ok'] == 1, 'konto połączone z uczniem zostaje, także po 90 dniach bez logowania')
+
 # --- eksport i usunięcie ucznia ---
 r = adm(op='exportStudent', code=b)
 ok(len(r['accounts']) == 1 and r['student']['email'] == 'bartek@example.com', 'eksport danych ucznia obejmuje połączone konta i adres')

@@ -117,6 +117,7 @@ export async function cleanup(sql: Sql, env: Env, force = false): Promise<number
   }
   // prośby o dostęp, które nie zakończyły się założeniem konta; przyjęte znikają razem z uczniem
   await sql`delete from qmatura.nabor where stan <> 'przyjeta' and coalesce(rozpatrzono, utworzono) < now() - make_interval(days => ${KEEP})`;
+  await dropOrphans(sql, env, force);
   if (!old.length) return tch.length;
   const kody = old.map((r: O) => r.kod);
   const acc = (await sql`select auth_id::text as id from qmatura.konta where kod = any(${kody})`).map((r: O) => r.id);
@@ -448,6 +449,33 @@ async function dropAuth(env: Env, ids: string[]) {
     try { await fetch(base + '/auth/v1/admin/users/' + id, { method: 'DELETE', headers: { apikey: key, Authorization: 'Bearer ' + key } }); }
     catch (e) { console.error('auth delete', e); }
   }
+}
+// Konta w Supabase Auth, których nikt nie połączył z uczniem (osoba nie podała kodu albo nie potwierdziła adresu), znikają
+// KEEP dni po ostatnim logowaniu. Raz na dobę. Supabase Auth w tym projekcie służy tylko Q Maturze; konta o innym
+// pochodzeniu niż Google, Apple i e-mail oraz konta połączone zostają nietknięte.
+async function dropOrphans(sql: Sql, env: Env, force = false) {
+  const base = authBase(env), key = adminKey(env); if (!base || !key) return;
+  try {
+    const run = await sql`insert into wspolne.ustawienia (modul, klucz, wartosc) values (${M}, 'kontaPorzadki', ${sql.json(today())})
+      on conflict (modul, klucz) do update set wartosc = excluded.wartosc where wspolne.ustawienia.wartosc is distinct from excluded.wartosc returning klucz`;
+    if (!run.length && !force) return;
+    const edge = Date.now() - KEEP * 864e5, old: string[] = [];
+    for (let p = 1; p <= 20; p++) {
+      const r = await fetch(`${base}/auth/v1/admin/users?page=${p}&per_page=100`, { headers: { apikey: key, Authorization: 'Bearer ' + key }, signal: AbortSignal.timeout(5000) });
+      if (!r.ok) { console.error('auth list', r.status); return; }
+      const L: O[] = (await r.json()).users || [];
+      for (const u of L) {
+        const t = Date.parse(u.last_sign_in_at || u.created_at || '');
+        if (t < edge && PROV.includes(String(u.app_metadata?.provider)) && /^[0-9a-f-]{36}$/i.test(String(u.id))) old.push(String(u.id).toLowerCase());
+      }
+      if (L.length < 100) break;
+    }
+    if (!old.length) return;
+    const has = new Set((await sql`select auth_id::text as id from qmatura.konta where auth_id::text = any(${old})`).map((r: O) => r.id));
+    const del = old.filter((id) => !has.has(id)).slice(0, 50); if (!del.length) return;
+    await dropAuth(env, del);
+    await log(sql, M, 'system', 'usunięcie niepołączonych kont logowania', String(del.length));
+  } catch (e) { console.error('auth orphans', e); }
 }
 async function linkAcc(sql: Sql, u: O, a: AU, actor = 'uczeń'): Promise<string> {
   const [n] = await sql`select count(*)::int as n from qmatura.konta where kod = ${u.kod}`;
