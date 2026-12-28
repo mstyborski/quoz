@@ -36,6 +36,7 @@ with sync_playwright() as p:
 
     # uczestnik
     u = kontekst(); u.goto(BASE); u.wait_for_selector('.live')
+    ok(u.evaluate("document.documentElement.dataset.sk") == 'galeria' and u.locator('img.ilu').count() >= 2, 'domyślna skórka: Galeria')
     ok(u.evaluate('document.activeElement===document.body') and u.locator('input').count() == 0, 'Start uczestnika: bez pola tekstowego i bez kursora')
     ok(not u.locator('#bar').is_visible() and u.locator('a[href*="#admin"],a[href*="#host"],a[href*="#panel"]').count() == 0, 'Start uczestnika: bez odnośników do paneli')
     shot(u, 'uczestnik')
