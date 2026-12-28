@@ -6,11 +6,11 @@
 <link rel="icon" href="../../fiszki/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0e110f">
 <title>Fiszki</title>
-<script>try{var t=localStorage.getItem('qf_tlo')||(localStorage.getItem('quoz_nowy_sk')==='galeria-jasna'?'jasne':'');if(t==='jasne')document.documentElement.dataset.tlo=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('qf_tlo')||{'galeria-jasna':'jasne',morska:'morska'}[localStorage.getItem('quoz_nowy_sk')];if(t==='jasne'||t==='morska')document.documentElement.dataset.tlo=t;if(t)document.querySelector('meta[name=theme-color]').content={jasne:'#ffffff',morska:'#0f2a43'}[t]||'#0e110f'}catch(e){}</script>
 <link rel="stylesheet" href="../../vendor/fonts/quoz/quoz.css?v=2">
 <link rel="stylesheet" href="../../vendor/fonts/cmu-serif/cmu-serif.css">
 <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
-<link rel="stylesheet" href="fiszki.css?v=1">
+<link rel="stylesheet" href="fiszki.css?v=2">
 </head>
 <body>
 <main id="m"></main>
@@ -20,8 +20,8 @@
 <script src="../../vendor/katex/contrib/auto-render.min.js"></script>
 <script src="zasady.js?v=1"></script>
 <script src="motywy.js?v=1"></script>
-<script src="czworki.js?v=1"></script>
-<script src="fiszki.js?v=1"></script>
+<script src="czworki.js?v=2"></script>
+<script src="fiszki.js?v=2"></script>
 <script src="../../haptyka.js" defer></script>
 </body>
 </html>

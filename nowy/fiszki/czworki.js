@@ -32,7 +32,7 @@ const ZAG=[
  ['II kategorii, ale nie rezydualne',['$[0,1]$','$(0,\\infty)$','$[0,1]\\setminus\\mathbb Q$','$(0,1)\\cup\\mathbb Q$'],'Dopełnienie każdego z tych zbiorów jest II kategorii.'],
  ['Rezydualne',['$\\mathbb R$','$\\mathbb R\\setminus\\mathbb Q$','$\\mathbb R\\setminus\\mathbb Z$','liczby przestępne'],'Dopełnienie każdego z tych zbiorów jest I kategorii.']]}
 ];
-const JB=['#ffd23f','#5fd9cb','#ffa14a','#ff8fbd','#9be070','#9db6ff','#c9a8ff','#ff9a82'];
+const JB=[0,1,2,3,4,5,6,7].map(i=>`var(--j${i})`);   // barwy skórki z fiszki.css
 const Czworki=(()=>{
  const st={},E=i=>document.getElementById(i);
  const nowa=Z=>{const T=shuffle(Z.g.flatMap((g,i)=>g[1].map((t,j)=>({t,g:i,id:i*4+j}))));T.forEach((x,i)=>x.k=JB[(i*3+(i>>2)*2)%8]);return st[Z.id]={T,W:[],R:[],kom:''}};

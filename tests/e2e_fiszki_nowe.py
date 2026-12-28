@@ -103,7 +103,12 @@ with sync_playwright() as p:
     ok('Wszystkie cztery' in g.inner_text('#ko'), 'zagadka rozwiązana'); zrzut(g, 'czworki-koniec'); g.click('text=Inne zagadki'); g.wait_for_selector('.gra em')
     ok(g.locator('.gra em').count() == 1, 'rozwiązana zagadka oznaczona na liście')
     # Postępy, wylogowanie, tło
-    g.click('#n a >> nth=2'); g.wait_for_selector('#pwo'); zrzut(g, 'postepy'); g.uncheck('#pwo'); g.click('#tlo'); ok(g.evaluate('document.documentElement.dataset.tlo') == 'jasne', 'jasne tło')
+    g.click('#n a >> nth=2'); g.wait_for_selector('#pwo'); zrzut(g, 'postepy'); g.uncheck('#pwo'); g.click('#tlo'); ok(g.locator('#wyg [aria-pressed=true]').inner_text() == 'Galeria', 'Galeria jest skórką domyślną')
+    g.click('[data-w=morska]'); zrzut(g, 'wyglad'); g.click('h1'); ok(not g.is_visible('#wyg'), 'wybór wyglądu zamyka się po dotknięciu obok')
+    g.click('#n a >> nth=0'); g.wait_for_selector('.k'); a = g.get_attribute('.k', 'fill'); zrzut(g, 'morska-mozaika'); g.click('#ws'); g.wait_for_selector('#od'); zrzut(g, 'morska-pytanie'); g.click('#od'); zrzut(g, 'morska-odpowiedz'); g.click('#ex')
+    g.goto(BASE + '/nowy/fiszki/#czworki-wymiar'); g.reload(); g.wait_for_selector('[data-t]'); ok(g.evaluate('document.documentElement.dataset.tlo') == 'morska', 'Morska zapamiętana na urządzeniu'); zrzut(g, 'morska-czworki')
+    g.click('.kolko'); g.wait_for_selector('.gra'); zrzut(g, 'morska-lista'); g.click('#n a >> nth=0'); g.wait_for_selector('.k'); g.click('#tlo'); g.click('[data-w=jasne]')
+    ok(g.get_attribute('.k', 'fill') != a and g.evaluate('document.documentElement.dataset.tlo') == 'jasne', 'Galeria jasna: kafelki od razu w nowych barwach'); g.click('h1'); g.click('#n a >> nth=2'); g.wait_for_selector('#pwo')
     g.click('#n a >> nth=0'); g.wait_for_selector('.k'); zrzut(g, 'mozaika-jasna'); g.click('#ws'); g.wait_for_selector('#od'); ok(g.locator('#cf').count() == 0, 'bez oceny pewności, gdy jest wyłączona'); g.click('#ex')
     g.click('#n a >> nth=2'); g.click('#lo'); g.wait_for_selector('#lf'); ok(g.evaluate('!localStorage.qf_pin'), 'wylogowanie usuwa PIN z urządzenia')
     g.fill('#nm', 'Ola'); g.fill('#pn', '9999'); g.click('#lb'); g.wait_for_function("document.getElementById('le').textContent.length>0"); ok('PIN jest błędny' in g.inner_text('#le'), 'zły PIN odrzucony')

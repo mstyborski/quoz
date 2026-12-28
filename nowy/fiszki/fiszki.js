@@ -31,16 +31,25 @@ addEventListener('online',flush);
 
 /* ---------- Wspólne części ekranów ---------- */
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
-const gora=(t,w)=>`<div class="top">${w?`<a class="kolko" href="#${w}" aria-label="Wróć">${ic('wroc')}</a>`:''}<h1>${t}</h1><button class="kolko" id="tlo" aria-label="Zmień tło na ciemne albo jasne">${ic('tlo')}</button></div>`;
+const WYG={ciemne:['Galeria','#0e110f'],jasne:['Galeria jasna','#ffffff'],morska:['Morska','#0f2a43']},wyglad=()=>document.documentElement.dataset.tlo||'ciemne';
+const pokazWyg=j=>{const w=$('wyg');if(w){w.hidden=!j;$('tlo').setAttribute('aria-expanded',j)}};
+function ustawWyg(x){const r=document.documentElement;if(x==='ciemne')delete r.dataset.tlo;else r.dataset.tlo=x;ls('tlo',x);document.querySelector('meta[name=theme-color]').content=WYG[x][1];
+ document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===x));document.querySelectorAll('.k[data-b]').forEach(e=>e.setAttribute('fill',odcien(e.dataset.f,+e.dataset.b)))}
+document.addEventListener('click',e=>{if(!e.target.closest('#wyg,#tlo'))pokazWyg(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')pokazWyg(false)});
+const gora=(t,w)=>`<div class="top">${w?`<a class="kolko" href="#${w}" aria-label="Wróć">${ic('wroc')}</a>`:''}<h1>${t}</h1><button class="kolko" id="tlo" aria-label="Wygląd" aria-expanded="false" aria-controls="wyg">${ic('tlo')}</button><div class="wyg" id="wyg" role="group" aria-label="Wygląd" hidden>${Object.keys(WYG).map(x=>`<button data-w="${x}" aria-pressed="${x===wyglad()}"><i class="w-${x}"><i></i><i></i><i></i></i>${WYG[x][0]}</button>`).join('')}</div></div>`;
 function ekran(h,nav){$('m').innerHTML=h;$('n').hidden=!nav;
  if(nav)$('n').innerHTML=Object.keys(NAW).map(x=>`<a href="#${x}"${x===nav?' aria-current="page"':''}>${ic(x)}${NAW[x]}</a>`).join('');
  math($('m'));
- if($('tlo'))$('tlo').onclick=()=>{const r=document.documentElement,j=r.dataset.tlo!=='jasne';if(j)r.dataset.tlo='jasne';else delete r.dataset.tlo;ls('tlo',j?'jasne':'ciemne');document.querySelector('meta[name=theme-color]').content=j?'#ffffff':'#0e110f'}}
+ if($('tlo')){$('tlo').onclick=()=>pokazWyg($('wyg').hidden);document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ustawWyg(b.dataset.w))}}
 
 /* ---------- Mozaika ---------- */
-const PUSTE='#1d2350',POZ=[0,.3,.48,.68,1,1];
+const POZ=[0,.3,.48,.68,1,1];
 const miesz=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
-const barwa=c=>miesz(PUSTE,c.g.k,POZ[c.box]||0);
+// w skórce Morskiej rysunki przemalowuje CSS (fiszki.css), a kafelki mozaiki ta lista: te same osiem barw w odcieniach morza
+const MORZE={'#ff5a36':'#e8742b','#ffd23f':'#f2c94c','#17c3b2':'#4fb3bf','#3d6bff':'#2f78b7','#ff5fa2':'#f4f1ea','#8a4bff':'#6f9fd0','#ff9124':'#f0a56e','#6fce3c':'#8fd0c8'};
+const odcien=(k,box)=>wyglad()==='morska'?miesz('#17395a',MORZE[k]||k,POZ[box]||0):miesz('#1d2350',k,POZ[box]||0);
+const barwa=c=>odcien(c.g.k,c.box);
 const naDzis=c=>c.box>0&&(!c.next||c.next<=D.today);
 function ulozenie(S,karty){   // kafelki od środka: kolejność części przedmiotu, w części kolejność kart z serwera
  const poz={};S.czesci.forEach((x,i)=>poz[x.k.name]=i);karty.sort((a,b)=>poz[a.deck]-poz[b.deck]);
@@ -49,7 +58,7 @@ function ulozenie(S,karty){   // kafelki od środka: kolejność części przedm
  return{F,nad,w:w+7,obraz:sl?'Słonecznik i złoty kąt':'Parkietaż Penrose’a'}}
 function figury(K,wyb,klik){const w=c=>!wyb||wyb.has(c.deck);
  return K.F.slice(0,K.nad).map(x=>`<path d="${x.p}" fill="${x.k}" stroke="#101436" stroke-width="2"/>`).join('')+
- K.cards.map((c,i)=>`<path class="k${w(c)?'':' cicho'}" data-k="${i}"${klik&&w(c)?` tabindex="0" role="button" aria-label="Karta ${i+1}, ${esc(c.cz)}, ${c.box?'pudełko '+c.box+' z 5':'nowa'}"`:''} d="${c.g.p}" fill="${barwa(c)}" stroke="#101436" stroke-width="2" stroke-linejoin="round"/>`).join('')+
+ K.cards.map((c,i)=>`<path class="k${w(c)?'':' cicho'}" data-k="${i}"${klik&&w(c)?` tabindex="0" role="button" aria-label="Karta ${i+1}, ${esc(c.cz)}, ${c.box?'pudełko '+c.box+' z 5':'nowa'}"`:''} d="${c.g.p}" data-f="${c.g.k}" data-b="${c.box||0}" fill="${barwa(c)}" stroke="#101436" stroke-width="2" stroke-linejoin="round"/>`).join('')+
  (klik?K.cards.filter(c=>naDzis(c)&&w(c)).map(c=>`<circle cx="${f1(c.g.c[0])}" cy="${f1(c.g.c[1])}" r="3.3" fill="#fff" pointer-events="none"/>`).join(''):'')}
 const plotno=(K,h,l)=>`<div class="obraz"><svg viewBox="${-K.w} ${-K.w} ${2*K.w} ${2*K.w}" role="group" aria-label="${l}">${h}</svg></div>`;
 
