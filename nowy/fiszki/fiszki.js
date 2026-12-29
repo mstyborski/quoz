@@ -7,7 +7,7 @@ const IK={karty:'<path d="M12 3l8 5v8l-8 5-8-5V8z"/><path d="M4 8l8 5 8-5M12 13v
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IK[k]}</svg>`;
 const NAW={karty:'Karty',czworki:'Czwórki',postepy:'Postępy'},PWN=['Zgaduję','Chyba wiem','Wiem na pewno'];
 const kart=n=>n+' '+plK(n),odm=(n,a,b,c)=>n===1?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
-let CFG={idLabel:'',newMax:20},D=null,P=[],cur=0,KS={},ses=null;
+let CFG={idLabel:'',newMax:20},D=null,P=[],cur=0,KS={},ses=null,PG=null;   // PG: karty w podglądzie prowadzącego (wejście samym PIN-em panelu)
 
 /* ---------- Serwer i kolejka zapisu (wspólna z dawną stroną, przetrwa zamknięcie karty i brak zasięgu) ---------- */
 const odp=r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
@@ -21,6 +21,7 @@ const odswPend=()=>{try{const x=JSON.parse(ls('pend')||'null');if(Array.isArray(
 const zmienPend=f=>{pend=f(odswPend());ls('pend',JSON.stringify(pend))},doWyslania=()=>odswPend().filter(x=>!ta(x,hold));
 odswPend();
 function flush(){
+ if(PG)return Promise.resolve();
  if(wysyla)return wysyla.then(()=>doWyslania().length&&!flush.blad?flush():undefined);
  const b=doWyslania().slice(0,100);if(!b.length||!ls('name'))return Promise.resolve();
  flush.blad=false;
@@ -42,7 +43,7 @@ function ustawWyg(x){const r=document.documentElement;if(x==='ciemne')delete r.d
 document.addEventListener('click',e=>{if(!e.target.closest('#wyg,#tlo'))pokazWyg(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')pokazWyg(false)});
 const MARKA='<a class="marka" href="../" aria-label="QUOZ, strona główna"><svg class="wr" viewBox="6 3 11 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="6 5 52 52" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="31" cy="30" r="19" stroke="currentColor" stroke-width="7"/><path d="M42.5 42.5l9.5 9.5" stroke-width="8"/></svg>QUOZ</a>';
-const gora=(t,w)=>`<div class="top">${w?`<a class="kolko" href="#${w}" aria-label="Wróć">${ic('wroc')}</a>`:''}<div class="tyt">${w?'':MARKA}<h1>${t}</h1></div><button class="kolko" id="tlo" aria-label="Wygląd" aria-expanded="false" aria-controls="wyg">${ic('tlo')}</button><div class="wyg" id="wyg" role="group" aria-label="Wygląd" hidden>${Object.keys(WYG).map(x=>`<button data-w="${x}" aria-pressed="${x===wyglad()}"><i class="w-${x}"><i></i><i></i><i></i></i>${WYG[x][0]}</button>`).join('')}</div></div>`;
+const gora=(t,w)=>`<div class="top">${w?`<a class="kolko" href="#${w}" aria-label="Wróć">${ic('wroc')}</a>`:''}<div class="tyt">${w?'':MARKA}<h1>${t}</h1>${PG&&!w?'<small class="mut">Podgląd prowadzącego, bez zapisu odpowiedzi</small>':''}</div><button class="kolko" id="tlo" aria-label="Wygląd" aria-expanded="false" aria-controls="wyg">${ic('tlo')}</button><div class="wyg" id="wyg" role="group" aria-label="Wygląd" hidden>${Object.keys(WYG).map(x=>`<button data-w="${x}" aria-pressed="${x===wyglad()}"><i class="w-${x}"><i></i><i></i><i></i></i>${WYG[x][0]}</button>`).join('')}</div></div>`;
 function ekran(h,nav){$('m').innerHTML=h;$('n').hidden=!nav;
  if(nav)$('n').innerHTML=Object.keys(NAW).map(x=>`<a href="#${x}"${x===nav?' aria-current="page"':''}>${ic(x)}${NAW[x]}</a>`).join('');
  math($('m'));
@@ -69,17 +70,37 @@ const plotno=(K,h,l)=>`<div class="obraz"><svg viewBox="${-K.w} ${-K.w} ${2*K.w}
 
 /* ---------- Konto ---------- */
 function wyloguj(info){ls('name',null);ls('pin',null);D=null;KS={};ses=null;logowanie(info||'')}
+// Prowadzący nie ma pseudonimu. Na jego urządzeniu (tak samo rozpoznaje je nowy/nowy.js) wystarcza PIN panelu: serwer oddaje karty
+// tą samą operacją co panelowi, a odpowiedzi nie trafiają ani na serwer, ani do kolejki zapisu.
+const PINY=/^(pin|qt_pin|qt_.+_pin|qp_pin|qf_apin|impo_pin|qm_pin|qk_pin|qi_pin)$/;
+const prow=()=>{try{return!!localStorage.getItem('quoz_prow')||Object.keys(localStorage).some(k=>PINY.test(k)&&localStorage.getItem(k))}catch(e){return false}};
+const obrazLog=()=>`<div class="obraz"><svg viewBox="-150 -72 300 144" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${penrose(150).map(x=>`<path d="${x.p}" fill="${x.k}" stroke="#101436" stroke-width="2"/>`).join('')}</svg></div>`;
+function podglad(){const p=ls('apin');if(!p)return pinProw('');ekran(gora('Fiszki')+'<p class="mut">Wczytywanie kart…</p>');wejdzPin(p).then(b=>b&&pinProw(b)).catch(awaria)}
+function pinProw(info){
+ ekran(`<div class="log">${obrazLog()}${MARKA}<h1>Fiszki</h1><p class="mut" style="margin-top:8px">Wpisz PIN prowadzącego, ten sam co w panelu Fiszek. Obejrzysz i wypróbujesz wszystkie karty, a odpowiedzi nie będą zapisywane.</p>
+ <form id="pf"><label for="ap">PIN prowadzącego</label><input class="in" id="ap" inputmode="numeric" maxlength="40" type="password" autocomplete="off"><button class="go" id="pb">Wejdź</button><p class="err" id="pe" role="alert">${esc(info)}</p></form>
+ <button class="lnk" id="ju">Mam konto uczestnika</button></div>`);
+ $('ju').onclick=()=>logowanie('','in');
+ $('pf').onsubmit=e=>{e.preventDefault();const p=$('ap').value.trim(),bl=t=>{if($('pb')){$('pb').disabled=false;$('pe').textContent=t}};if(!p)return bl('Wpisz PIN.');
+  $('pb').disabled=true;wejdzPin(p).then(b=>b&&bl(b)).catch(()=>bl('Brak połączenia z serwerem. Spróbuj ponownie.'))}}
+// Oddaje komunikat o odmowie; odrzuconego PIN-u nie pamiętamy i nie próbujemy ponownie
+function wejdzPin(pin){return post(QUOZ_URZ({type:'admin',op:'cards',pin})).then(d=>{
+ if(!d.ok){if(d.error==='pin')ls('apin',null);return d.error==='pin'?'Błędny PIN.':d.error||'Nie udało się wejść.'}
+ ls('apin',pin);ls.mem={};pend=[];hold=null;PG=d.cards.filter(c=>c.on).map(c=>({id:c.id,deck:c.deck,f:c.f,b:c.b,h:c.h,box:0,next:'',bad:0}));const T={};PG.forEach(c=>T[c.deck]=(T[c.deck]||0)+1);
+ przyjmij({name:'',today:new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Warsaw'}),cal:null,terms:[],decks:Object.keys(T).map(n=>({name:n,n:T[n],known:0}))});trasa()})}
+function zPodgladu(){PG=null;ls.mem=null;pend=[];odswPend();D=null;KS={};ses=null;history.replaceState(null,'','#karty');logowanie('','in')}
 function logowanie(info,tryb){
  const m=location.search.match(/[?&]k=([^&#]+)/);if(m)ls('code',decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9]/g,''));
- const kod=ls('code'),nowe=(tryb||(m?'new':ls('last')||!kod?'in':'new'))==='new',F=penrose(150);
- ekran(`<div class="log"><div class="obraz"><svg viewBox="-150 -72 300 144" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${F.map(x=>`<path d="${x.p}" fill="${x.k}" stroke="#101436" stroke-width="2"/>`).join('')}</svg></div>${MARKA}<h1>Fiszki</h1>
+ const kod=ls('code'),nowe=(tryb||(m?'new':ls('last')||!kod?'in':'new'))==='new';
+ ekran(`<div class="log">${obrazLog()}${MARKA}<h1>Fiszki</h1>
  <div class="prz"><button data-lm="in" aria-pressed="${!nowe}">Mam konto</button><button data-lm="new" aria-pressed="${nowe}">Pierwsze wejście</button></div>
  <p class="mut">${nowe?'Wybierz pseudonim i PIN (od 4 do 8 cyfr). Studenci wpisują jako pseudonim swój numer albumu.':'Pseudonim i PIN są takie same jak w dotychczasowych Fiszkach.'}</p>
  <form id="lf"><label for="nm">Pseudonim lub numer albumu</label><input class="in" id="nm" maxlength="24" autocomplete="username" autocapitalize="off" value="${esc(nowe?'':ls('last'))}">
  <label for="pn">PIN</label><input class="in" id="pn" inputmode="numeric" pattern="[0-9]*" maxlength="8" type="password" autocomplete="${nowe?'new-password':'current-password'}">
  ${nowe?`<label for="pn2">Powtórz PIN</label><input class="in" id="pn2" inputmode="numeric" pattern="[0-9]*" maxlength="8" type="password" autocomplete="new-password">${CFG.idLabel?`<div id="udw"><label for="ud">${esc(CFG.idLabel)} (nieobowiązkowo, widzi tylko prowadzący)</label><input class="in" id="ud" maxlength="80"></div>`:''}
  <label for="kc">Kod zaproszenia</label><input class="in" id="kc" maxlength="12" autocomplete="off" autocapitalize="characters" value="${esc(kod)}"><p class="drob">Kod przekazuje prowadzący. Student, którego numer albumu jest na liście przedmiotu, może zostawić to pole puste.</p>`:''}
- <button class="go" id="lb">${nowe?'Załóż konto':'Wejdź'}</button><p class="err" id="le" role="alert">${esc(info||'')}</p></form></div>`);
+ <button class="go" id="lb">${nowe?'Załóż konto':'Wejdź'}</button><p class="err" id="le" role="alert">${esc(info||'')}</p></form>${prow()?'<button class="lnk" id="jp">Wejdź PIN-em prowadzącego</button>':''}</div>`);
+ if($('jp'))$('jp').onclick=()=>podglad();
  qa('[data-lm]',b=>b.onclick=()=>logowanie('',b.dataset.lm));
  if($('udw'))$('nm').oninput=()=>$('udw').hidden=/^[\d\s-]{3,}$/.test($('nm').value.trim());
  $('lf').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim(),p=$('pn').value.trim(),bl=t=>{$('lb').disabled=false;$('le').textContent=t};
@@ -101,7 +122,7 @@ const grupa=c=>{const m=String(c).match(/^(.+?)\s+\/\s+/);return m?m[1]:/^KP\s*\
 function wybrane(S){let off=[];try{off=JSON.parse(ls('off|'+S.n)||'[]')}catch(e){}
  const w=S.czesci.filter(x=>!off.includes(x.cz));return w.length&&w.length<S.czesci.length?new Set(w.map(x=>x.k.name)):null}
 const ustaw=(S,w)=>{const n=w?w.size:0;ls('off|'+S.n,JSON.stringify(n&&n<S.czesci.length?S.czesci.filter(x=>!w.has(x.k.name)).map(x=>x.cz):[]))};
-function wczytaj(S){return KS[S.n]?Promise.resolve(KS[S.n]):post({type:'load',name:ls('name'),pin:ls('pin'),deck:S.czesci[0].k.name,decks:S.czesci.map(x=>x.k.name)}).then(d=>{
+function wczytaj(S){return KS[S.n]?Promise.resolve(KS[S.n]):(PG?Promise.resolve({ok:1,cards:PG.filter(c=>S.czesci.some(x=>x.k.name===c.deck)),extra:PG,ivals:CFG.ivals,newMax:CFG.newMax}):post({type:'load',name:ls('name'),pin:ls('pin'),deck:S.czesci[0].k.name,decks:S.czesci.map(x=>x.k.name)})).then(d=>{
  if(!d.ok){if(d.relogin)wyloguj(d.error);throw new Error(d.error||'Błąd')}
  const cz={};S.czesci.forEach(x=>cz[x.k.name]=x.cz);d.cards.forEach(c=>c.cz=cz[c.deck]);
  return KS[S.n]=Object.assign({cards:d.cards,extra:d.extra||[],ivals:d.ivals||[1,2,4,8,16],newMax:d.newMax||20},ulozenie(S,d.cards))})}
@@ -240,15 +261,16 @@ function vPostepy(){
  <div>${ma?`<h2>Pewność a wynik w ostatnich 30 dniach</h2>${calHtml(c)}<p class="drob">Pasek pokazuje, jak wypadły odpowiedzi przy danej pewności: wiem, prawie, nie wiem.</p>`:''}
  <h2>Sposób nauki</h2><label class="opt"><input type="checkbox" id="pwo"${CONF()?' checked':''}><span>Przed odsłonięciem odpowiedzi oceniam, jak dobrze ją znam.</span></label>
  <label class="opt"><input type="checkbox" id="wpo"${WRITE()?' checked':''}><span>Przy kartach rachunkowych wpisuję wynik przed odsłonięciem.</span></label>
- <h2>Konto</h2><p>${esc(D.name)}</p>${odswPend().length?`<p class="drob">Odpowiedzi czekające na zapis: ${pend.length}</p>`:''}<button class="go d" id="lo">Wyloguj</button></div></div>`,'postepy');
+ ${PG?'<h2>Podgląd prowadzącego</h2><p>Barwy i liczby w tym podglądzie znikną po odświeżeniu strony.</p><a class="go d" href="../../fiszki/#admin">Panel Fiszek</a><button class="go d" id="ku">Zaloguj na konto uczestnika</button></div></div>':`<h2>Konto</h2><p>${esc(D.name)}</p>${odswPend().length?`<p class="drob">Odpowiedzi czekające na zapis: ${pend.length}</p>`:''}<button class="go d" id="lo">Wyloguj</button></div></div>`}`,'postepy');
  $('pwo').onchange=e=>ls('pw',e.target.checked?null:'0');$('wpo').onchange=e=>ls('wp',e.target.checked?null:'0');
+ if(PG){$('ku').onclick=zPodgladu;return}
  $('lo').onclick=()=>{$('lo').disabled=true;flush().then(()=>wyloguj())}}
 
 /* ---------- Trasa ---------- */
 const trasaKarty=()=>!/^#(czworki|postepy|nauka)/.test(location.hash);
 function trasa(){const h=location.hash.slice(1);
  if(h==='admin'){location.replace('../../fiszki/#admin');return}
- if(!ls('name')){logowanie('');return}
+ if(PG?!D:!ls('name')){prow()&&!/[?&]k=/.test(location.search)?podglad():logowanie('');return}
  if(ses&&h!=='nauka')zamknij();
  if(!D){start();return}
  scrollTo(0,0);if(h==='nauka')vNauka();else if(/^czworki/.test(h))vCzworki(h.slice(8));else if(h==='postepy')vPostepy();else vKarty()}

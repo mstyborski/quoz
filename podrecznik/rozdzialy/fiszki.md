@@ -53,6 +53,8 @@ Wzory w LaTeX-u działają na obu stronach karty i w podpowiedzi.
 
 Pod adresem `nowy/fiszki/` działa nowa wersja strony uczestnika: te same konta, karty, postępy i plan powtórek. Można używać obu stron na zmianę. Do nowej wersji prowadzi kafelek Fiszki na nowej stronie startowej (`nowy/`), a znak QUOZ u góry wraca na tę stronę. Panel zostaje pod dawnym adresem; na nowej stronie otwiera się go z zakładek Treści i Wyniki.
 
+**Podgląd prowadzącego.** Na urządzeniu w trybie prowadzącego nowe Fiszki proszą tylko o PIN panelu, bez pseudonimu. Prowadzący widzi wszystkie włączone karty i może wypróbować naukę. Odpowiedzi nie są zapisywane, więc podgląd nie zmienia postępów ani statystyk, a po odświeżeniu strony zaczyna się od nowa. Uczestnicy tego wejścia nie widzą.
+
 **Mozaika.** Każda karta przedmiotu to jeden kafelek. Barwa kafelka staje się wyraźniejsza z każdym pudełkiem, a pełna jest w pudełkach 4 i 5. Kropka oznacza powtórkę na dziś. Dotknięcie kafelka otwiera jego kartę. Kafelki, których jest więcej niż kart, świecą zawsze i dopełniają wzór. Uczestnik widzi tylko własną mozaikę, rankingu nie ma.
 
 **Wygląd.** Okrągły przycisk w prawym górnym rogu otwiera wybór: Galeria (domyślna), Galeria jasna i Morska. Wybór zostaje na urządzeniu.

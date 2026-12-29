@@ -2,7 +2,9 @@
 // przykłady z luką, przeplatanie, kolejka zapisu). Obie strony mają te same klucze w pamięci urządzenia (qf_…) i ten sam serwer,
 // dlatego zmianę zasady trzeba wprowadzić w obu plikach, dopóki nowa strona nie zastąpi dawnej.
 function esc(s){return String(s===undefined||s===null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function ls(k,v){try{if(v===undefined)return localStorage.getItem("qf_"+k)||"";if(v===null)localStorage.removeItem("qf_"+k);else localStorage.setItem("qf_"+k,v)}catch(e){return ""}}
+// ls.mem: podgląd prowadzącego trzyma postęp tylko w pamięci strony (nowy/fiszki/fiszki.js)
+function ls(k,v){if(ls.mem&&/^(pend$|gap\||var\||czw\|)/.test(k)){if(v===undefined)return ls.mem[k]||"";if(v===null)delete ls.mem[k];else ls.mem[k]=v;return}
+ try{if(v===undefined)return localStorage.getItem("qf_"+k)||"";if(v===null)localStorage.removeItem("qf_"+k);else localStorage.setItem("qf_"+k,v)}catch(e){return ""}}
 function math(el){if(window.renderMathInElement)try{renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){};typo(el);fitMath(el)}
 // Skład tekstu karty: jednoliterowe spójniki i przyimki łączymy twardą spacją z następnym słowem, wzór w tekście sklejamy
 // z przylegającym nawiasem i znakiem interpunkcyjnym, dłuższy tekst justujemy. Krótki wzór się nie łamie; dłuższy (ponad 40% wiersza)
