@@ -12,7 +12,7 @@ h1{font-size:30px;font-weight:800;line-height:1.1;margin:0;letter-spacing:-.01em
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:inherit;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--ac);outline-offset:3px}
 .top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;margin-bottom:12px}.tyt{flex:1;min-width:0}
-.marka{display:flex;align-items:center;gap:6px;font:800 16px/1.2 "Red Hat Display",system-ui,sans-serif;letter-spacing:.02em;margin-bottom:3px}.marka svg{width:22px;height:22px}.marka path{stroke:#ff6a4d}
+.marka{display:flex;width:max-content;align-items:center;gap:6px;color:inherit;text-decoration:none;padding:12px 14px 10px 0;margin-top:-12px;font:800 16px/1.2 "Red Hat Display",system-ui,sans-serif;letter-spacing:.02em;margin-bottom:-7px}.marka .wr{width:10px;height:16px}.marka svg{width:22px;height:22px}.marka svg:not(.wr) path{stroke:#ff6a4d}
 .kolko{width:46px;height:46px;border-radius:50%;border:2px solid var(--pl2);background:var(--pl);display:grid;place-items:center;flex:none}
 /* Wybór wyglądu */
 .wyg{position:absolute;z-index:6;right:0;top:calc(100% + 8px);width:min(270px,100%);padding:8px;border-radius:26px;background:var(--bg);border:2px solid var(--pl2);box-shadow:0 12px 34px rgba(0,0,0,.4)}

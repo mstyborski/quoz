@@ -82,7 +82,10 @@ with sync_playwright() as p:
     # wszystkie odnośniki prowadzą do istniejących plików
     adr = set()
     for v in ('start', 'tresci', 'wyniki'): h.goto(BASE + '#' + v); h.wait_for_timeout(150); adr |= set(h.eval_on_selector_all('#scr a', 'a=>a.map(x=>x.href)'))
-    adr = {x.split('#')[0].split('?')[0] for x in adr if '/nowy/' not in x}
+    h.goto(BASE + '#start'); h.wait_for_selector('.rows'); u.goto(BASE + '#start'); u.wait_for_selector('.rows')
+    ok(all(g.locator('.rows a[href="../nowy/fiszki/"]').count() == 1 and g.locator('.rows a[href="../fiszki/"],.rows a[href^="../fiszki/#"]').count() == 0 for g in (h, u)), 'Fiszki na Starcie prowadzą do nowych Fiszek, u prowadzącego i u uczestnika')
+    h.click('.rows a[href="../nowy/fiszki/"]'); h.wait_for_selector('.marka'); h.click('.marka'); h.wait_for_selector('.live'); ok('/fiszki' not in h.url, 'znak QUOZ w nowych Fiszkach wraca na nowy Start')
+    adr = {x.split('#')[0].split('?')[0] for x in adr if '/nowy/#' not in x and not x.endswith('/nowy/')}
     ok(len(adr) >= 8 and all(urllib.request.urlopen(x).status == 200 for x in adr), f'odnośniki do {len(adr)} modułów działają')
 
     # „Mam kod” rozpoznaje moduł

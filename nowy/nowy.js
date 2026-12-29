@@ -31,7 +31,7 @@
     impo: { n: 'Impostor', u: 'impo/', d: 'Kto nie zna hasła?', p: 'Gra z hasłem', pin: 'impo_pin', m: [['Prowadzenie gry', 'impo/#host', 'impostor gra'], ['Gra na jednym telefonie', 'impo/#jeden', 'bez sieci podawanie'], ['Baza haseł', 'impo/#admin', 'słowa kategorie']] },
     impr: { n: 'Impreza', u: 'impreza/', d: 'Zaproszenie i odpowiedzi', p: 'Goście i zadania', pin: 'qi_pin', m: [['Panel gospodarza', 'impreza/#admin', 'goście zaproszenie wydarzenie jedzenie']] },
     mat: { n: 'Matura', u: 'matura/', d: 'Zadania z arkuszy CKE, krok po kroku', p: 'Uczniowie, spotkania, raporty', pin: 'qm_pin', m: [['Panel Matury', 'matura/#admin', 'uczniowie raport spotkania konta nauczyciele statystyki kalendarz']] },
-    fisz: { n: 'Fiszki', u: 'fiszki/', d: 'Powtórki rozłożone w czasie', p: 'Postępy, talie i dostęp', pin: 'qf_apin', m: [['Panel Fiszek', 'fiszki/#admin', 'talie karty postępy aktywność dostęp grupy albumy']] },
+    fisz: { n: 'Fiszki', u: 'nowy/fiszki/', d: 'Powtórki rozłożone w czasie', p: 'Mozaika kart, powtórki i Czwórki', pin: 'qf_apin', m: [['Panel Fiszek', 'fiszki/#admin', 'talie karty postępy aktywność dostęp grupy albumy']] },
     kolo: { n: 'Kółko olimpijskie', u: 'kolo/', d: 'Slajdy i zadania spotkań', p: 'Spotkania, zadania, obecność', pin: 'qk_pin', m: [['Panel kółka', 'kolo/#panel', 'spotkania zadania obecność ogłoszenia frekwencja'], ['Tablica SP', 'kolo/#tablica/SP', 'rzutnik'], ['Tablica SPP', 'kolo/#tablica/SPP', 'rzutnik']] }
   };
   const LIVE = ['quiz', 'glos', 'pyt', 'test', 'impo', 'impr'], NAUKA = ['mat', 'fisz', 'kolo'];
@@ -137,7 +137,7 @@
       else if (ost && !b) g = `<a class="nx" href="#okno/${ost}">${znak('', ost)}<span><h3>${M[ost].n}</h3><p>Ostatnio używany moduł</p><span class="go">Zacznij ponownie</span></span></a>`;
       else g = `<a class="nx" href="#okno/pomoc">${znak('', 'pomoc')}<span><h3>Od czego zacząć?</h3><p>Dobierz moduł do celu</p><span class="go">Pomóż mi wybrać</span></span></a>`;
       return `<div class="hero gl">${G.scena(sk(), t ? esc(t.n) : '')}${marka()}${g}</div><div class="two"><section class="sec">${trwa.length > 1 ? `<h3>Trwa także</h3><div class="rows">${trwa.slice(1).map((x) => wiersz(x.h, x.k, M[x.k].n, x.t, 'trwa')).join('')}</div><h3 style="margin-top:14px">Na żywo</h3>` : '<h3>Na żywo</h3>'}<div class="live">${(b ? ['quiz', 'glos'] : LIVE).map(kafel).join('')}</div></section>` +
-        (b ? '' : `<section class="sec"><h3>Nauka</h3><div class="rows">${NAUKA.map((k) => wiersz(M[k].m[0][1], k, M[k].n, M[k].p)).join('')}</div></section>`) + '</div>';
+        (b ? '' : `<section class="sec"><h3>Nauka</h3><div class="rows">${NAUKA.map((k) => wiersz(k === 'fisz' ? M[k].u : M[k].m[0][1], k, M[k].n, M[k].p)).join('')}</div></section>`) + '</div>';
     },
     tresci() { const b = bliski(); return `<div class="hero">${top('Treści')}<p>Pytania, zadania, karty i hasła</p></div><section class="sec"><div class="rows">${TRESCI.filter((x) => !b || /^(quiz|glos)$/.test(x[0])).map((x) => wiersz(x[3], x[0], x[1], x[2])).join('')}</div></section>`; },
     wyniki() {
@@ -161,6 +161,7 @@
     const b = bliski(), o = [];
     Object.keys(M).filter((k) => !b || k === 'quiz' || k === 'glos').forEach((k) => {
       if (LIVE.includes(k) && k !== 'impr') o.push(['#okno/' + k, k, M[k].n, M[k].p, 'uruchom zacznij']);
+      if (k === 'fisz') o.push([M[k].u, k, M[k].n, M[k].p, 'nauka karty']);
       M[k].m.filter((x) => !b || !x[1].includes('bliscy')).forEach((x) => o.push([x[1], k, x[0], M[k].n, x[2]]));
     });
     TRESCI.filter((x) => !b || /^(quiz|glos)$/.test(x[0])).forEach((x) => o.push([x[3], x[0], x[1], x[2], 'treści edycja']));
