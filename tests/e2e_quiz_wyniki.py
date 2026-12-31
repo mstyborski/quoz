@@ -64,6 +64,13 @@ with sync_playwright() as p:
     want = lambda: {r["name"]: k + 1 for k, r in enumerate(state()["rank"])}
     num = lambda q: tv.evaluate("q=>[...document.querySelectorAll('.qw [data-p]')].map(e=>[e.dataset.p,+e.querySelector(q).textContent.replace(/\\D/g,'')])", q)
     ptsok = lambda: dict(map(tuple, num(".pt"))) == {r["name"]: r["pts"] for r in state()["rank"]}
+    # pasek prowadzenia (także widoczny) nie zasłania sceny: niskie i zwykłe okno
+    NAD = "()=>{const b=document.querySelector('.hostbar').offsetTop,s=document.querySelector('.qw .st').getBoundingClientRect();return s.bottom<=b+1&&s.top>=-1&&[...document.querySelectorAll('.qw .nm')].filter(e=>!e.closest('.off,.stg')).every(e=>e.getBoundingClientRect().bottom<=b+1)}"
+    def nad(v):
+        o = []
+        for w, h in ((1540, 784), (1366, 620), (1920, 1080)):
+            tv.set_viewport_size({"width": w, "height": h}); time.sleep(.3); tv.mouse.move(300 + h % 7, 300); time.sleep(.4); o.append(tv.evaluate(NAD)); w == 1540 and shot("pasek-" + v)
+        check(v + ": pasek prowadzenia nie zasłania sceny " + str(o), all(o))
     def shot(n):
         if SH: tv.screenshot(path=SH + "/" + n + ".png")
     check("Wieżowce: 20 graczy", view("wiezowce") and tv.locator(".qw [data-p]").count() == 20); time.sleep(2.2)
@@ -71,14 +78,14 @@ with sync_playwright() as p:
     check("Wieżowce: okna świecą po dobrej odpowiedzi", tv.locator(".qw .lit").count() == sum(r["ok"] for r in state()["rank"]))
     check("Wieżowce: zdjęcia i inicjały", tv.locator(".qw .av img").count() >= 10 and tv.locator(".qw .av span", has_text="WS").count() + tv.locator(".qw .av span", has_text="KU").count() + tv.locator(".qw .av span").count() >= 5)
     check("Wieżowce: treść się mieści " + str(tv.evaluate(FIT)), not tv.evaluate(FIT)); check("pseudonim nie wstawia HTML", tv.locator(".qw .nm b").count() == 0)
-    check("kod QR do dołączania w rogu", tv.locator(".qw .qrb canvas, .qw .qrb img").count() >= 1); shot("wiezowce")
+    check("kod QR do dołączania w rogu", tv.locator(".qw .qrb canvas, .qw .qrb img").count() >= 1); shot("wiezowce"); nad("Wieżowce")
     a0 = tv.evaluate("(window._q=document.querySelector('.qw'),1)"); post({"type": "foto", "pin": "1213", "usun": [r["name"] for r in state()["rank"] if r["name"] in state()["fot"]][0]}); n0 = tv.locator(".qw .av img").count()
     check("usunięte zdjęcie znika bez przerysowania sceny", until(lambda: tv.locator(".qw .av img").count() == n0 - 1) and tv.evaluate("window._q===document.querySelector('.qw')"))
     sets(r="Piramida szampana"); check("zmiana widoku w trakcie gry: Piramida", view("piramida")); time.sleep(2.4)
     check("Piramida: miejsca i punkty", places() == want() and ptsok()); check("Piramida: treść się mieści " + str(tv.evaluate(FIT)), not tv.evaluate(FIT)); shot("piramida")
     host("break"); check("Przerwa: Reflektory z tekstem planszy", view("reflektory") and "Za chwilę wracamy" in tv.inner_text(".qw h1")); 
     check("Reflektory: prowadzący gracz", until(lambda: tv.locator(".spot:not(.off)").count() >= 2 and state()["rank"][0]["name"] in tv.locator(".spot:not(.off)").last.inner_text())); time.sleep(1); shot("reflektory")
-    check("Reflektory: treść się mieści", not tv.evaluate(FIT))
+    check("Reflektory: treść się mieści", not tv.evaluate(FIT)); nad("Reflektory")
     host("next"); check("pytanie: zwykły ekran", until(lambda: tv.locator(".qw").count() == 0 and tv.locator("#tm").count() == 1))
     play(2, 4); sets(r="Wyścig"); host("ranking"); check("Wyścig", view("wyscig")); time.sleep(2.4)
     check("Wyścig: punkty i kolejność torów", ptsok() and tv.evaluate("[...document.querySelectorAll('.qw [data-p]')].map(e=>[new DOMMatrix(getComputedStyle(e).transform).f,e.dataset.p]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1])") == [r["name"] for r in state()["rank"][:10]])
@@ -96,7 +103,7 @@ with sync_playwright() as p:
     pa.click(".pmain"); check("trzecie miejsce odsłonięte z panelu", until(lambda: tv.locator(".stg .av").count() == 1) and tv.locator(".stg .av").get_attribute("data-av") == top[2])
     tv.keyboard.press("Space"); check("drugie miejsce spacją", until(lambda: tv.locator(".stg .av").count() == 2)); time.sleep(1.2)
     tv.keyboard.press("Space"); check("pierwsze miejsce i konfetti", until(lambda: tv.locator(".stg .av").count() == 3 and tv.locator(".cf").count() > 0)); time.sleep(2.5)
-    check("Podium: treść się mieści " + str(tv.evaluate(FIT)), not tv.evaluate(FIT)); shot("podium")
+    check("Podium: treść się mieści " + str(tv.evaluate(FIT)), not tv.evaluate(FIT)); shot("podium"); nad("Podium")
     check("telefon pokazuje wynik po odsłonięciu", until(lambda: "Twój wynik" in ph.inner_text("body"))); check("panel: Nowa gra po podium", until(lambda: "Nowa gra" in pa.inner_text(".pmain")))
     tv.reload(); check("po odświeżeniu podium jest odsłonięte", view("podium") and tv.locator(".stg .av").count() == 3)
     if SH:   # skórki i ustawienia w panelu

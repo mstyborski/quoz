@@ -301,7 +301,7 @@ details.acard>summary small{color:var(--muted);font-size:13px}details.acard>summ
 <body>
 <div id="app"></div>
 <script src="../vendor/qrcode.min.js"></script>
-<script src="wyniki.js?v=1"></script>
+<script src="wyniki.js?v=2"></script>
 <script src="reakcje.js?v=1"></script>
 <script>
 var SCRIPT_URL="https://script.google.com/macros/s/AKfycbz4e9oBETSZ1E2W5HgDCMPa7KP2Uzk7VcQupOLNoCw4yFNaVEXits1yqmRA9E-XT5jb/exec";if(window.QUOZ_API&&QUOZ_API.v2)SCRIPT_URL=QUOZ_API.v2;
@@ -594,7 +594,7 @@ function tvPage(){
  /* ranking, przerwa i wynik końcowy w widoku wybranym w ustawieniach (wyniki.js); ta sama scena jest tylko poprawiana, bez powtarzania ruchu */
  function scene(v){stopAudio();document.body.classList.remove("withqr");var b=app.querySelector(".hostbar");if(b)b.remove();
   QWyn.show(app,v,{i:st.i,n:st.n,game:st.game,phase:st.phase,rank:st.rank,podium:st.podium,trank:st.trank,brk:BRK,logo:LOGO,img:function(n){return FOT&&Object.prototype.hasOwnProperty.call(FOT,n)&&FIMG[FOT[n]]||""},qr:function(e){qr(e,100)}});
-  app.insertAdjacentHTML("beforeend",hostBarHtml(st,false,""));wireHostBar(st,false,HB.run)}
+  app.insertAdjacentHTML("beforeend",hostBarHtml(st,false,""));QWyn.fit();wireHostBar(st,false,HB.run)}
  addEventListener("resize",function(){if(st&&st.widok)draw()});
  function draw(){
   if(!st){show('<p class="sub">Łączenie…</p>');return}
