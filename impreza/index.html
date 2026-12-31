@@ -121,6 +121,7 @@ html[data-qskin=gatsby] .lead{text-align:center;font-size:20px;color:var(--text)
 html.sala :is(.qn-fab,.qn-bar){display:none!important}
 .sala .wrap{max-width:none;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4vh 4vw}
 .sala .slogo{max-height:22vh;max-width:40vw;object-fit:contain;margin-bottom:3vh}
+.sala .slogo.duze{max-height:38vh;max-width:64vw;margin-bottom:2vh}
 .sala h1{font-size:clamp(36px,7vh,96px)}
 .sala .qrbox{background:#fff;padding:2vh;border-radius:2vh;line-height:0;margin-top:4vh;display:inline-block}
 .sala .hint{font-size:clamp(18px,2.6vh,32px);color:var(--muted);margin-top:2.4vh}
@@ -782,7 +783,7 @@ function salaDraw() {
     if (window.QRCode) new QRCode($('qr'), { text: pageUrl(s.kod), width: Math.round(Math.min(innerHeight * 0.36, innerWidth * 0.5)), height: Math.round(Math.min(innerHeight * 0.36, innerWidth * 0.5)), correctLevel: QRCode.CorrectLevel.M });
     return;
   }
-  $('app').innerHTML = (s.logo ? logoTag(s, 'slogo') : '') + '<h1 id="sn">' + esc(s.nazwa) + '</h1><div id="cd"></div>';
+  $('app').innerHTML = (s.logo ? logoTag(s, 'slogo duze') : '') + '<h1 id="sn">' + esc(s.nazwa) + '</h1><div id="cd"></div>';
   var done = false;
   var tick = function () {
     var ms = Date.parse(s.cel) - (Date.now() + S.off);
