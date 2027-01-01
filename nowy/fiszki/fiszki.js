@@ -36,13 +36,16 @@ addEventListener('online',flush);
 
 /* ---------- Wspólne części ekranów ---------- */
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
-const WYG={ciemne:['Galeria','#0e110f'],jasne:['Galeria jasna','#ffffff'],morska:['Morska','#0f2a43']},wyglad=()=>document.documentElement.dataset.tlo||'ciemne';
+const WYG={smart:['Smart','#0e110f'],'smart-jasna':['Smart jasna','#fffaf0'],ciemne:['Galeria','#0e110f'],jasne:['Galeria jasna','#ffffff'],morska:['Morska','#0f2a43']},wyglad=()=>document.documentElement.dataset.tlo||'ciemne',SM=()=>wyglad().startsWith('smart');
+// Smart ma własne rysunki (smart.js), pozostałe skórki wspólne (motywy.js)
+const rys=k=>((SM()&&SMART[k])||MOT[k]||MOT.kolo)(),mot=(k,g)=>{const x=SM()&&g!==undefined?SMART_OG[g%SMART_OG.length]:k;return`<svg class="mot" viewBox="0 0 100 100" aria-hidden="true" data-m="${k}"${g===undefined?'':` data-g="${g}"`}>${SM()&&g!==undefined?SMART[x]():rys(k)}</svg>`};
 const pokazWyg=j=>{const w=$('wyg');if(w){w.hidden=!j;$('tlo').setAttribute('aria-expanded',j)}};
 function ustawWyg(x){const r=document.documentElement;if(x==='ciemne')delete r.dataset.tlo;else r.dataset.tlo=x;ls('tlo',x);document.querySelector('meta[name=theme-color]').content=WYG[x][1];
- document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===x));document.querySelectorAll('.k[data-b]').forEach(e=>e.setAttribute('fill',odcien(e.dataset.f,+e.dataset.b)))}
+ document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===x));document.querySelectorAll('.k[data-b]').forEach(e=>e.setAttribute('fill',odcien(e.dataset.f,+e.dataset.b)));document.querySelectorAll('.nad').forEach(e=>e.setAttribute('fill',odcien(e.dataset.f,5)));
+ document.querySelectorAll('.mot[data-m]').forEach(e=>e.outerHTML=mot(e.dataset.m,e.dataset.g===undefined?undefined:+e.dataset.g))}
 document.addEventListener('click',e=>{if(!e.target.closest('#wyg,#tlo'))pokazWyg(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')pokazWyg(false)});
-const MARKA='<a class="marka" href="../" aria-label="QUOZ, strona główna"><svg class="wr" viewBox="6 3 11 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="6 5 52 52" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="31" cy="30" r="19" stroke="currentColor" stroke-width="7"/><path d="M42.5 42.5l9.5 9.5" stroke-width="8"/></svg>QUOZ</a>';
+const MARKA='<a class="marka" href="../" aria-label="QUOZ, strona główna"><svg class="wr" viewBox="6 3 11 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="6 5 52 52" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="31" cy="30" r="19" stroke="currentColor" stroke-width="7"/><path d="M42.5 42.5l9.5 9.5" stroke-width="8"/></svg><span><i>Q</i>UOZ</span></a>';
 const gora=(t,w)=>`<div class="top">${w?`<a class="kolko" href="#${w}" aria-label="Wróć">${ic('wroc')}</a>`:''}<div class="tyt">${w?'':MARKA}<h1>${t}</h1>${PG&&!w?'<small class="mut">Podgląd prowadzącego, bez zapisu odpowiedzi</small>':''}</div><button class="kolko" id="tlo" aria-label="Wygląd" aria-expanded="false" aria-controls="wyg">${ic('tlo')}</button><div class="wyg" id="wyg" role="group" aria-label="Wygląd" hidden>${Object.keys(WYG).map(x=>`<button data-w="${x}" aria-pressed="${x===wyglad()}"><i class="w-${x}"><i></i><i></i><i></i></i>${WYG[x][0]}</button>`).join('')}</div></div>`;
 function ekran(h,nav){$('m').innerHTML=h;$('n').hidden=!nav;
  if(nav)$('n').innerHTML=Object.keys(NAW).map(x=>`<a href="#${x}"${x===nav?' aria-current="page"':''}>${ic(x)}${NAW[x]}</a>`).join('');
@@ -54,7 +57,7 @@ const POZ=[0,.3,.48,.68,1,1];
 const miesz=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 // w skórce Morskiej rysunki przemalowuje CSS (fiszki.css), a kafelki mozaiki ta lista: te same osiem barw w odcieniach morza
 const MORZE={'#ff5a36':'#e8742b','#ffd23f':'#f2c94c','#17c3b2':'#4fb3bf','#3d6bff':'#2f78b7','#ff5fa2':'#f4f1ea','#8a4bff':'#6f9fd0','#ff9124':'#f0a56e','#6fce3c':'#8fd0c8'};
-const odcien=(k,box)=>wyglad()==='morska'?miesz('#17395a',MORZE[k]||k,POZ[box]||0):miesz('#1d2350',k,POZ[box]||0);
+const odcien=(k,box)=>SM()?miesz('#262a55',SMART_K[k][0],POZ[box]||0):wyglad()==='morska'?miesz('#17395a',MORZE[k]||k,POZ[box]||0):miesz('#1d2350',k,POZ[box]||0);
 const barwa=c=>odcien(c.g.k,c.box);
 const naDzis=c=>c.box>0&&(!c.next||c.next<=D.today);
 function ulozenie(S,karty){   // kafelki od środka: kolejność części przedmiotu, w części kolejność kart z serwera
@@ -62,9 +65,11 @@ function ulozenie(S,karty){   // kafelki od środka: kolejność części przedm
  const n=karty.length,sl=n>350||/zespolona/i.test(S.n),F=sl?slonecznik(n):penrose(n),nad=F.length-n;
  karty.forEach((c,i)=>c.g=F[i+nad]);let w=0;F.forEach(x=>x.p.match(/-?[\d.]+/g).forEach(v=>w=Math.max(w,Math.abs(v))));
  return{F,nad,w:w+7,obraz:sl?'Słonecznik i złoty kąt':'Parkietaż Penrose’a'}}
+// Mniejsza figura w środku kafelka w pełnej barwie; widać ją tylko w skórce Smart (fiszki.css)
+const wnetrze=(g,b=5)=>{const t=(1-.46)*g.c[0],u=(1-.46)*g.c[1];return`<path class="wn" data-b="${b}" d="${g.p}" transform="translate(${f1(t)} ${f1(u)}) scale(.46)" fill="${SMART_K[g.k][1]}"/>`};
 function figury(K,wyb,klik){const w=c=>!wyb||wyb.has(c.deck);
- return K.F.slice(0,K.nad).map(x=>`<path d="${x.p}" fill="${x.k}" stroke="#101436" stroke-width="2"/>`).join('')+
- K.cards.map((c,i)=>`<path class="k${w(c)?'':' cicho'}" data-k="${i}"${klik&&w(c)?` tabindex="0" role="button" aria-label="Karta ${i+1}, ${esc(c.cz)}, ${c.box?'pudełko '+c.box+' z 5':'nowa'}"`:''} d="${c.g.p}" data-f="${c.g.k}" data-b="${c.box||0}" fill="${barwa(c)}" stroke="#101436" stroke-width="2" stroke-linejoin="round"/>`).join('')+
+ return K.F.slice(0,K.nad).map(x=>`<path class="nad" d="${x.p}" data-f="${x.k}" fill="${odcien(x.k,5)}" stroke="#101436" stroke-width="2"/>`+wnetrze(x)).join('')+
+ K.cards.map((c,i)=>`<path class="k${w(c)?'':' cicho'}" data-k="${i}"${klik&&w(c)?` tabindex="0" role="button" aria-label="Karta ${i+1}, ${esc(c.cz)}, ${c.box?'pudełko '+c.box+' z 5':'nowa'}"`:''} d="${c.g.p}" data-f="${c.g.k}" data-b="${c.box||0}" fill="${barwa(c)}" stroke="#101436" stroke-width="2" stroke-linejoin="round"/>`+wnetrze(c.g,w(c)?c.box||0:0)).join('')+
  (klik?K.cards.filter(c=>naDzis(c)&&w(c)).map(c=>`<circle cx="${f1(c.g.c[0])}" cy="${f1(c.g.c[1])}" r="3.3" fill="#fff" pointer-events="none"/>`).join(''):'')}
 const plotno=(K,h,l)=>`<div class="obraz"><svg viewBox="${-K.w} ${-K.w} ${2*K.w} ${2*K.w}" role="group" aria-label="${l}">${h}</svg></div>`;
 
@@ -74,7 +79,7 @@ function wyloguj(info){ls('name',null);ls('pin',null);D=null;KS={};ses=null;logo
 // tą samą operacją co panelowi, a odpowiedzi nie trafiają ani na serwer, ani do kolejki zapisu.
 const PINY=/^(pin|qt_pin|qt_.+_pin|qp_pin|qf_apin|impo_pin|qm_pin|qk_pin|qi_pin)$/;
 const prow=()=>{try{return!!localStorage.getItem('quoz_prow')||Object.keys(localStorage).some(k=>PINY.test(k)&&localStorage.getItem(k))}catch(e){return false}};
-const obrazLog=()=>`<div class="obraz"><svg viewBox="-150 -72 300 144" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${penrose(150).map(x=>`<path d="${x.p}" fill="${x.k}" stroke="#101436" stroke-width="2"/>`).join('')}</svg></div>`;
+const obrazLog=()=>`<div class="obraz"><svg viewBox="-150 -72 300 144" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${penrose(150).map(x=>`<path class="nad" d="${x.p}" data-f="${x.k}" fill="${odcien(x.k,5)}" stroke="#101436" stroke-width="2"/>`+wnetrze(x)).join('')}</svg></div>`;
 function podglad(){const p=ls('apin');if(!p)return pinProw('');ekran(gora('Fiszki')+'<p class="mut">Wczytywanie kart…</p>');wejdzPin(p).then(b=>b&&pinProw(b)).catch(awaria)}
 function pinProw(info){
  ekran(`<div class="log">${obrazLog()}${MARKA}<h1>Fiszki</h1><p class="mut" style="margin-top:8px">Wpisz PIN prowadzącego, ten sam co w panelu Fiszek. Obejrzysz i wypróbujesz wszystkie karty, a odpowiedzi nie będą zapisywane.</p>
@@ -141,13 +146,14 @@ function vKarty(){
   <button class="go" id="uc"${n?'':' disabled'}>${n?`Ucz się: ${kart(n)}`:'Na dziś zrobione'}</button>
   <p class="stan">${n?[q?`${q} do powtórki`:'',nw?`${nw} ${odm(nw,'nowa','nowe','nowych')}`:''].filter(Boolean).join(', '):nast?`Następna powtórka ${fmtDay(nast)}.`:''}</p>
   <div class="dwa">${(w?w.size:S.czesci.length)>1?'<button class="go d" id="mi">Przeplatane</button>':''}<button class="go d" id="ws">Wszystkie karty</button></div>${terminy(S)}
-  <p class="stan">Kropka oznacza powtórkę na dziś. Dotknij kafelka, a zobaczysz jego kartę.</p></div>
-  <div>${GR.map(g=>{const X=S.czesci.filter(x=>grupa(x.cz)===g),cala=w&&w.size===X.length&&X.every(x=>w.has(x.k.name));
-   return`<div class="gru"><h2>${esc(g||(GR.length>1?'Pozostałe':S.n))}</h2>${GR.length>1?`<button class="lnk" data-g="${esc(g)}">${cala?'wszystkie części':'tylko te'}</button>`:''}</div><div class="wyk">${X.map((x,i)=>{const[m,t]=czesc(S.n,x.cz,i),k=K.cards.filter(c=>c.deck===x.k.name&&naDzis(c)).length;
-    return`<button data-c="${esc(x.k.name)}" aria-pressed="${!!(w&&w.has(x.k.name))}">${mot(m)}<b>${esc(x.cz.replace(/^.+?\s+\/\s+/,''))}</b><small>${t}${t&&k?', ':''}${k?k+' na dziś':''}</small></button>`}).join('')}</div>`}).join('')}</div></div>`,'karty');
+  <p class="stan">Kropka oznacza powtórkę na dziś. Dotknij kafelka, a zobaczysz jego kartę.</p></div>
+  <div class="czesci${w?' wybor':''}"><div class="wybr" role="status"><span>${w?`<b>Wybrane${w.size>3?' '+w.size:''}:</b> ${esc(S.czesci.filter(x=>w.has(x.k.name)).map(x=>x.cz.replace(/^.+?\s+\/\s+/,'')).join(', '))}`:'<b>Cały przedmiot.</b> Dotknij części, żeby ją wybrać.'}</span>${w?'<button id="caly">Cały przedmiot</button>':''}</div>${GR.map(g=>{const X=S.czesci.filter(x=>grupa(x.cz)===g),cala=w&&w.size===X.length&&X.every(x=>w.has(x.k.name));
+   return`<div class="gru"><h2>${esc(g||(GR.length>1?'Pozostałe':S.n))}</h2>${GR.length>1?`<button class="lnk" data-g="${esc(g)}">${cala?'wszystkie części':'tylko te'}</button>`:''}</div><div class="wyk">${X.map((x,i)=>{const[m,t]=czesc(S.n,x.cz,i),og=t?undefined:i,k=K.cards.filter(c=>c.deck===x.k.name&&naDzis(c)).length;
+    return`<button data-c="${esc(x.k.name)}" aria-pressed="${!!(w&&w.has(x.k.name))}"><span class="ob">${mot(m,og)}</span><b>${esc(x.cz.replace(/^.+?\s+\/\s+/,''))}</b><small>${t}${t&&k?', ':''}${k?`<span>${k} na dziś</span>`:''}</small></button>`}).join('')}</div>`}).join('')}</div></div>`,'karty');
  podlP();
  qa('[data-c]',b=>b.onclick=()=>{const s=new Set(w||[]);s.has(b.dataset.c)?s.delete(b.dataset.c):s.add(b.dataset.c);ustaw(S,s);vKarty()});
- qa('[data-g]',b=>b.onclick=()=>{const X=S.czesci.filter(x=>grupa(x.cz)===b.dataset.g),cala=w&&w.size===X.length&&X.every(x=>w.has(x.k.name));ustaw(S,cala?null:new Set(X.map(x=>x.k.name)));vKarty()});
+ if($('caly'))$('caly').onclick=()=>{ustaw(S,null);vKarty()};
+ qa('button[data-g]',b=>b.onclick=()=>{const X=S.czesci.filter(x=>grupa(x.cz)===b.dataset.g),cala=w&&w.size===X.length&&X.every(x=>w.has(x.k.name));ustaw(S,cala?null:new Set(X.map(x=>x.k.name)));vKarty()});
  qa('.k:not(.cicho)',p=>{p.onclick=()=>zacznij(S,'one',[K.cards[+p.dataset.k]]);p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();p.onclick()}}});
  $('uc').onclick=()=>zacznij(S,'due',shuffle(L.filter(naDzis).concat(shuffle(L.filter(c=>!c.box)).slice(0,K.newMax))));
  $('ws').onclick=()=>zacznij(S,'free',shuffle(L));
@@ -211,7 +217,7 @@ function karta(od){
  qa('#tr [data-p]',b=>b.onclick=()=>pokaz(+b.dataset.p));if($('od'))$('od').onclick=()=>pokaz(null);
  qa('[data-r]',b=>b.onclick=()=>ocen(b.dataset.r));
  if($('hb'))$('hb').onclick=()=>{s.hint=true;karta()};if($('un'))$('un').onclick=cofnij}
-const zamaluj=c=>{const k=ses.K.cards.indexOf(c.o),p=k>=0&&document.querySelector(`#ok [data-k="${k}"]`);if(p)p.style.fill=barwa(c.o)};
+const zamaluj=c=>{const k=ses.K.cards.indexOf(c.o),p=k>=0&&document.querySelector(`#ok [data-k="${k}"]`);if(p){p.style.fill=barwa(c.o);const q=p.nextElementSibling;if(q&&q.classList.contains('wn'))q.dataset.b=c.o.box}};
 function ocen(r){
  const s=ses,c=s.q[s.i],byla=!!s.first[c.id],B=backOf(c.b),G=lukaKarty(c,B),gl=gapLvl(c.id);let it=null;
  if(B.segs.length>=3){if(G)ls('gap|'+c.id,r==='ok'?(G+1>=Math.min(3,B.segs.length-1)?null:String(G+1)):String(G));else if(r!=='ok')ls('gap|'+c.id,'1')}
@@ -258,7 +264,7 @@ function vCzworki(id){const Z=id&&Czworki.daj(id);
  ekran(gora('Czwórki')+(L.length?`<p class="mut" style="margin:-4px 0 18px">Szesnaście kafelków, cztery ukryte grupy po cztery. Gra nie zmienia planu powtórek.</p><div class="gry">${L.map(z=>`<a class="gra" href="#czworki-${z.id}">${mot(z.mot)}<span><b>${z.n}</b><small>${z.o}</small>${ls('czw|'+z.id)?'<em>Rozwiązana</em>':''}</span></a>`).join('')}</div>`:'<p class="mut">Do Twoich przedmiotów nie ma jeszcze zagadek.</p>'),'czworki')}
 function vPostepy(){
  const c=D.cal,ma=c&&calN(c,0)+calN(c,1)+calN(c,2)>=10,poz=(k,S)=>{const K=KS[S.n];return K?K.cards.filter(x=>x.deck===k.name&&x.box>3).length:k.known};
- ekran(gora('Postępy')+`<div class="kol"><div>${P.map(S=>`<h2>${esc(S.n)}</h2>${S.czesci.map((x,i)=>{const[m,t]=czesc(S.n,x.cz,i),z=poz(x.k,S);return`<div class="wrs">${mot(m)}<span><b>${esc(x.cz)}${t?', '+t.charAt(0).toLowerCase()+t.slice(1):''}</b><small class="mut">${z} z ${x.k.n} w pełnej barwie</small><span class="pasek"><i style="width:${100*z/x.k.n}%"></i></span></span></div>`}).join('')}`).join('')}</div>
+ ekran(gora('Postępy')+`<div class="kol"><div>${P.map(S=>`<h2>${esc(S.n)}</h2>${S.czesci.map((x,i)=>{const[m,t]=czesc(S.n,x.cz,i),z=poz(x.k,S);return`<div class="wrs">${mot(m,t?undefined:i)}<span><b>${esc(x.cz)}${t?', '+t.charAt(0).toLowerCase()+t.slice(1):''}</b><small class="mut">${z} z ${x.k.n} w pełnej barwie</small><span class="pasek"><i style="width:${100*z/x.k.n}%"></i></span></span></div>`}).join('')}`).join('')}</div>
  <div>${ma?`<h2>Pewność a wynik w ostatnich 30 dniach</h2>${calHtml(c)}<p class="drob">Pasek pokazuje, jak wypadły odpowiedzi przy danej pewności: wiem, prawie, nie wiem.</p>`:''}
  <h2>Sposób nauki</h2><label class="opt"><input type="checkbox" id="pwo"${CONF()?' checked':''}><span>Przed odsłonięciem odpowiedzi oceniam, jak dobrze ją znam.</span></label>
  <label class="opt"><input type="checkbox" id="wpo"${WRITE()?' checked':''}><span>Przy kartach rachunkowych wpisuję wynik przed odsłonięciem.</span></label>

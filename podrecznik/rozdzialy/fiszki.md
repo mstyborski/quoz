@@ -59,7 +59,9 @@ Pod adresem `nowy/fiszki/` działa nowa wersja strony uczestnika: te same konta,
 
 **Mozaika.** Każda karta przedmiotu to jeden kafelek. Barwa kafelka staje się wyraźniejsza z każdym pudełkiem, a pełna jest w pudełkach 4 i 5. Kropka oznacza powtórkę na dziś. Dotknięcie kafelka otwiera jego kartę. Kafelki, których jest więcej niż kart, świecą zawsze i dopełniają wzór. Uczestnik widzi tylko własną mozaikę, rankingu nie ma.
 
-**Wygląd.** Okrągły przycisk w prawym górnym rogu otwiera wybór: Galeria (domyślna), Galeria jasna i Morska. Wybór zostaje na urządzeniu.
+**Wygląd.** Okrągły przycisk w prawym górnym rogu otwiera wybór: Smart (domyślna), Smart jasna, Galeria, Galeria jasna i Morska. Wybór zostaje na urządzeniu. W skórce Smart kafelek w pełnej barwie (pudełko 4–5) ma w środku mniejszą figurę.
+
+**Wybór części.** Wybrane części mają grubą ramkę i znak ✓, pozostałe są przygaszone. Pasek nad częściami wymienia wybrane, a przycisk „Cały przedmiot” usuwa wybór.
 
 **Czwórki.** Szesnaście kafelków trzeba podzielić na cztery grupy po cztery, na przykład według wartości całki albo promienia zbieżności. Liczba prób jest dowolna, a po znalezieniu grupy pojawia się krótkie wyjaśnienie. Zagadki nie zmieniają planu powtórek i nie trafiają do panelu. Jest ich sześć: po trzy do AM3 i do ARiZ; widzi je osoba, która ma dostęp do kart przedmiotu.
 

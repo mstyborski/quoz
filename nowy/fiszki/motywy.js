@@ -30,7 +30,6 @@ const CZE={'analiza matematyczna 3':{W1:['odwracanie','Lokalne odwracanie'],W2:[
 [['jednostajna','Zbieżność jednostajna'],['szereg','Szeregi funkcyjne'],['garby','Granica i całka'],['holomorficzna','Pochodna i holomorficzność'],['kolo','Szeregi potęgowe'],['cantor','Kategorie Baire’a'],['bernstein','Aproksymacja'],['kolce','Funkcje bez pochodnej']].forEach((m,i)=>{CZE['analiza rzeczywista i zespolona']['KP'+(i+1)]=m;CZE['analiza rzeczywista i zespolona']['W'+(i+1)]=m});
 const OGOLNE=['biegunowe','fubini','zwezanie','holomorficzna','szereg','cavalieri','uwiklana','kolo'];
 const czesc=(przedmiot,cz,i)=>(CZE[String(przedmiot).trim().toLowerCase()]||{})[cz]||[OGOLNE[i%OGOLNE.length],''];
-const mot=k=>`<svg class="mot" viewBox="0 0 100 100" aria-hidden="true">${MOT[k]()}</svg>`;
 // Kafelki mozaiki od środka na zewnątrz. Parkietaż bierze pełne warstwy, więc figur może być trochę więcej niż kart:
 // nadmiar to gwiazda w środku, barwna od początku.
 const penrose=n=>{const f=(1+Math.sqrt(5))/2,P=(r,t)=>[r*Math.cos(t),r*Math.sin(t)],mx=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];let T=[];

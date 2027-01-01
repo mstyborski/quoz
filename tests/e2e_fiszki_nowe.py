@@ -2,7 +2,8 @@
 # Tylko serwer Supabase: bash tests/supabase/uruchom.sh moduly (albo „moduly serwer” i ten plik osobno).
 # Użycie: python3 tests/e2e_fiszki_nowe.py [http://localhost:8799] [katalog_na_zrzuty]
 import json, re, sys, urllib.parse, urllib.request
-from datetime import date, timedelta
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8799'
@@ -16,7 +17,7 @@ def ok(cond, msg):
     if not cond: raise AssertionError(msg)
     print('ok  ', msg)
 urllib.request.urlopen(BASE + '/__reset').read()
-today = date.today()
+today = datetime.now(ZoneInfo('Europe/Warsaw')).date()   # serwer liczy dni według czasu polskiego
 AM, AR = 'Analiza matematyczna 3', 'Analiza rzeczywista i zespolona'
 for w in (2, 1, 10):
     for i in range(3): adm(op='csave', deck=f'{AM} / W{w}', f=f'Pytanie {w}.{i} o $x^{i}$?', b=f'Odpowiedź {w}.{i}', h='Wskazówka')
@@ -48,7 +49,8 @@ with sync_playwright() as p:
     ok(g.locator('.wyk b').all_inner_texts() == ['W1', 'W2', 'W10'], 'części w kolejności W1, W2, W10')
     ok('Kolokwium 3' in g.inner_text('.term') and 'W10' in g.inner_text('.term'), 'termin kolokwium z zakresem')
     ok('3 karty' in g.inner_text('#uc'), 'limit nowych kart w serii'); zrzut(g, 'mozaika')
-    g.click(f'[data-c="{AM} / W2"]'); ok(g.locator('.k.cicho').count() == 6, 'wybór W2: pozostałe kafelki przygaszone')
+    g.click(f'[data-c="{AM} / W2"]'); ok(g.locator('.k.cicho').count() == 6, 'wybór W2: pozostałe kafelki przygaszone'); ok('Wybrane: W2' in g.inner_text('.wybr') and g.locator('.wybor [aria-pressed=false]').count() == 2, 'wybrana część nazwana na pasku, pozostałe przygaszone')
+    g.click('#caly'); ok(g.locator('.k.cicho').count() == 0 and g.locator('#caly').count() == 0, '„Cały przedmiot” usuwa wybór'); g.click(f'[data-c="{AM} / W2"]')
     ok(json.loads(g.evaluate(f'localStorage.getItem("qf_off|{AM}")')) == ['W1', 'W10'], 'wybór części zapisany tak jak w dawnych Fiszkach')
     # nauka z W2: wiem, zgaduję i wiem, nie wiem
     g.click('#uc'); g.wait_for_selector('#cf'); ok(g.inner_text('#czk') == 'W2' and g.inner_text('#lic') == '1 z 3', 'seria z wybranej części'); zrzut(g, 'pytanie')
@@ -114,8 +116,11 @@ with sync_playwright() as p:
         g.click('#sp')
     ok('Wszystkie cztery' in g.inner_text('#ko'), 'zagadka rozwiązana'); zrzut(g, 'czworki-koniec'); g.click('text=Inne zagadki'); g.wait_for_selector('.gra em')
     ok(g.locator('.gra em').count() == 1, 'rozwiązana zagadka oznaczona na liście')
-    # Postępy, wylogowanie, tło
-    g.click('#n a >> nth=2'); g.wait_for_selector('#pwo'); zrzut(g, 'postepy'); g.uncheck('#pwo'); g.click('#tlo'); ok(g.locator('#wyg [aria-pressed=true]').inner_text() == 'Galeria', 'Galeria jest skórką domyślną')
+    # Postępy, wylogowanie, wygląd
+    rysunek = lambda z: g.evaluate(f'(()=>{{const e=document.querySelector(".mot"),d=document.createElement("div");d.innerHTML=`<svg>${{{z}[e.dataset.m]()}}</svg>`;return d.firstChild.innerHTML===e.innerHTML}})()')
+    g.click('#n a >> nth=2'); g.wait_for_selector('#pwo'); zrzut(g, 'postepy'); g.uncheck('#pwo'); g.click('#tlo'); ok(g.locator('#wyg [aria-pressed=true]').inner_text() == 'Smart', 'Smart jest skórką domyślną')
+    g.click('[data-w=ciemne]'); ok(rysunek('MOT') and g.evaluate('localStorage.qf_tlo') == 'ciemne', 'Galeria do wyboru, z własnymi rysunkami'); g.click('[data-w=smart]')
+    ok(rysunek('SMART'), 'Smart: rysunki zmieniają się od razu'); ok(g.evaluate('Object.keys(MOT).every(k=>SMART[k])&&SMART_OG.every(k=>SMART[k])'), 'Smart: rysunek każdego motywu')
     g.click('[data-w=morska]'); zrzut(g, 'wyglad'); g.click('h1'); ok(not g.is_visible('#wyg'), 'wybór wyglądu zamyka się po dotknięciu obok')
     g.click('#n a >> nth=0'); g.wait_for_selector('.k'); a = g.get_attribute('.k', 'fill'); zrzut(g, 'morska-mozaika'); g.click('#ws'); g.wait_for_selector('#od'); zrzut(g, 'morska-pytanie'); g.click('#od'); zrzut(g, 'morska-odpowiedz'); g.click('#ex')
     g.goto(BASE + '/nowy/fiszki/#czworki-wymiar'); g.reload(); g.wait_for_selector('[data-t]'); ok(g.evaluate('document.documentElement.dataset.tlo') == 'morska', 'Morska zapamiętana na urządzeniu'); zrzut(g, 'morska-czworki')
