@@ -271,22 +271,19 @@ co pobrano). Publiczne zostają `katalog.json` (metadane), `content.json`, wzory
 
 Źródłem treści są pliki `matura/data/arkusze/*.json`; po pushu na `main` wgrywa je do bazy krok „Arkusze Q Matury do bazy” w `supabase.yml`
 (`matura/narzedzia/wgraj.py`). Strona (`loadSheet` w `matura/index.html`) pamięta pobrane arkusze w Cache API, żeby działały bez połączenia;
-kasuje je wylogowanie. Dopóki pliki są publiczne, strona sięga po nie, gdy serwer nie odpowie. Pełna ochrona wymaga jeszcze ich usunięcia
-ze stron (GitHub Pages, `dist/aplikacja`) i ukrycia repozytorium razem z historią. Test: `tests/e2e_matura_ochrona.py`.
+kasuje je wylogowanie. Od 2027-01-01 tych plików nie ma na publikowanych stronach, są jeszcze
+w publicznym repozytorium i jego historii; pełna ochrona wymaga jego ukrycia. Test: `tests/e2e_matura_ochrona.py`.
 
-**Publikacja stron bez płatnych treści (przygotowana, niewłączona).** `.github/zestaw.mjs` składa `dist/pages` w tym samym układzie katalogów, więc adresy
+**Publikacja stron bez płatnych treści (od 2027-01-01).** `.github/zestaw.mjs` składa `dist/pages` w tym samym układzie katalogów, więc adresy
 pod `/quoz/` się nie zmieniają. Pomija arkusze i opowieści, serwery, testy, dokumentację, narzędzia, skrypty Apps Script i pliki README. Budowanie kończy się
 błędem, gdy publikowany plik zawiera rozwiązanie albo opowieść z arkuszy (wyjątek: jedno zadanie w prototypie `matura/mowione/`), gdy strona odsyła do pliku
 spoza zestawu albo gdy w repozytorium pojawi się nowy katalog główny lub nieznany rodzaj pliku; wtedy trzeba zdecydować, czy ma być publiczny.
-Workflow `pages.yml` uruchamia się tylko ręcznie i bez pola „publikuj” jedynie buduje zestaw. Kolejność włączania:
+Workflow `pages.yml` publikuje zestaw po każdym pushu na `main`; gdy kontrola się nie powiedzie, zostaje poprzednia wersja stron.
+`matura/narzedzia/domena/buduj.mjs` pomija te same dwa katalogi w `app.qmatura.pl`. Adres aplikacji z dopiskiem `?serwer` wyłącza pamięć urządzenia
+i plik zapasowy, więc pokazuje, czy serwer wydaje zadania.
 
-1. Próba na prawdziwym kodzie ucznia pod adresem aplikacji z dopiskiem `?serwer`, który wyłącza plik zapasowy i pamięć urządzenia: zadanie ma się
-   otworzyć. Po przełączeniu zapasu już nie ma, więc próba musi być wcześniej.
-2. Settings → Pages → Source: „GitHub Actions” (właściciel), uruchomienie `pages.yml` z polem „publikuj”, kontrola modułów, potem wyzwalacz po pushu na `main`.
-3. `matura/narzedzia/domena/buduj.mjs`: do `POMIN` dopisać `join('data', 'arkusze')` i `join('data', 'opowiesci')`.
-4. GitHub Pro, dopiero potem zmiana repozytorium na prywatne; sprawdzić, czy Pages działa, a Cloudflare i środowisko „produkcja” mają dostęp.
-
-Powrót: źródło „Deploy from a branch”, `main`. Przed ukryciem repozytorium działa od razu.
+Zostało ukrycie repozytorium: GitHub Pro, potem zmiana na prywatne (robi to właściciel), a po niej sprawdzenie, czy działa Pages i czy Cloudflare
+oraz środowisko „produkcja” mają dostęp.
 
 ## 6a. Q Matura pod qmatura.pl (w przygotowaniu, od 2026-12-23)
 
