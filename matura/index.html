@@ -449,6 +449,11 @@ h3.pcat{font-size:1em;margin:0 0 10px}
 /* rysunki w zadaniach: białe tła przezroczyste, czarne kreski i napisy w kolorze tekstu, siatka przygaszona */
 :is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg rect:is([fill="white"],[fill="#fff"],[fill="#ffffff"]){fill:transparent}
 :is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg text{fill:var(--ink)}
+/* szare pola: im ciemniejsze w druku, tym jaśniejsze tutaj, zawsze z kontrastem jasnego napisu co najmniej 4,5:1 */
+:is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg :is([fill="#e6e6e6"],[fill="#ececec"],[fill="#eee"],[fill="#e3ebf7"]){fill:color-mix(in srgb,var(--ink) 9%,var(--card))}
+:is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg :is([fill="#d9d9d9"],[fill="#d2d2d2"]){fill:color-mix(in srgb,var(--ink) 16%,var(--card))}
+:is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg :is([fill="#bdbdbd"],[fill="#b4b4b4"]){fill:color-mix(in srgb,var(--ink) 22%,var(--card))}
+:is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg :is([fill="#808080"],[fill="#969696"]){fill:color-mix(in srgb,var(--ink) 28%,var(--card))}
 /* puste kropki i białe pola: w kolorze karty, bo biel zlewa się z jasnym tuszem i pusta kropka wygląda jak zamalowana */
 :is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg :is(circle,ellipse,polygon,path):is([fill="white"],[fill="#fff"],[fill="#ffffff"]){fill:var(--card)}
 :is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg :is([stroke="#bbb"],[stroke="#999"],[stroke="#ccc"],[stroke="#ddd"],[stroke="#eee"]){stroke:#46546b}

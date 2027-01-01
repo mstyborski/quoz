@@ -61,6 +61,13 @@ with sync_playwright() as p:
         puste = {k for a, k in f if a == 'white'}; pelne = {k for a, k in f if a != 'white'}
         ok(len(f) == 6 and puste == {tlo} and tlo not in pelne, '%s: puste kropki wykresu w kolorze karty, zamalowane w kolorze tuszu' % sk)
         zrzut(pg, 'wykres_' + sk)
+        zadanie(pg, "[TASKS.find(t=>t.id==='PP-2026-03-31-B')]")
+        k = pg.evaluate("""()=>{const x=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),
+          L=c=>{x.fillStyle=c;x.fillRect(0,0,1,1);const v=[...x.getImageData(0,0,1,1).data].slice(0,3).map(a=>(a/=255)<=.03928?a/12.92:((a+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]},
+          F=s=>[...document.querySelectorAll('#tc .fig svg '+s)].map(e=>getComputedStyle(e).fill),t=L(F('text')[0]);
+          return F('path').map(c=>(t+.05)/(L(c)+.05))}""")
+        ok(len(k) == 5 and min(k) >= 4.5 and len({round(x, 1) for x in k}) == 5, '%s: napisy na szarych polach diagramu czytelne, pięć różnych odcieni (kontrast od %.1f)' % (sk, min(k)))
+        zrzut(pg, 'diagram_' + sk)
 
     # --- telefon: panel od dołu ---
     ph = strona(360, 740); zadanie(ph, OTW)
