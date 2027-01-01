@@ -53,6 +53,15 @@ with sync_playwright() as p:
     ok(pg.evaluate("EV.find(e=>e.k==='attempt').h") == 2, 'próba z liczbą podpowiedzi')
     ok(not pg.evaluate("document.body.classList.contains('hasPm')"), 'koniec serii: zwykła szerokość strony')
 
+    # --- ciemne skórki: pusta kropka na wykresie nie może wyglądać jak zamalowana ---
+    for sk in ('morska', 'nokturn'):
+        pg.evaluate("s=>{S.settings.theme=s;document.documentElement.dataset.theme=s}", sk); zadanie(pg, "[TASKS.find(t=>t.id==='PP-2023-05-12.1')]")
+        f = pg.evaluate("[...document.querySelectorAll('#tc .fig circle')].map(c=>[c.getAttribute('fill'),getComputedStyle(c).fill])")
+        tlo = pg.evaluate("getComputedStyle(document.querySelector('#tc')).backgroundColor")
+        puste = {k for a, k in f if a == 'white'}; pelne = {k for a, k in f if a != 'white'}
+        ok(len(f) == 6 and puste == {tlo} and tlo not in pelne, '%s: puste kropki wykresu w kolorze karty, zamalowane w kolorze tuszu' % sk)
+        zrzut(pg, 'wykres_' + sk)
+
     # --- telefon: panel od dołu ---
     ph = strona(360, 740); zadanie(ph, OTW)
     ok(ph.locator('.pmb').is_hidden() and ph.locator('#tabbar').is_hidden() and ph.locator('#wzb').is_visible(), 'telefon: trzy zakładki w miejscu dolnego paska, panel zamknięty')

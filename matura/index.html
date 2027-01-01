@@ -449,6 +449,8 @@ h3.pcat{font-size:1em;margin:0 0 10px}
 /* rysunki w zadaniach: białe tła przezroczyste, czarne kreski i napisy w kolorze tekstu, siatka przygaszona */
 :is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg rect:is([fill="white"],[fill="#fff"],[fill="#ffffff"]){fill:transparent}
 :is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg text{fill:var(--ink)}
+/* puste kropki i białe pola: w kolorze karty, bo biel zlewa się z jasnym tuszem i pusta kropka wygląda jak zamalowana */
+:is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg :is(circle,ellipse,polygon,path):is([fill="white"],[fill="#fff"],[fill="#ffffff"]){fill:var(--card)}
 :is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg :is([stroke="#bbb"],[stroke="#999"],[stroke="#ccc"],[stroke="#ddd"],[stroke="#eee"]){stroke:#46546b}
 :is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg :is([stroke="#222"],[stroke="#000"],[stroke="black"],[stroke="#333"]){stroke:var(--ink)}
 :is([data-theme=nokturn],[data-theme=morska]) :is(.fig,.o) svg :is([fill="#222"],[fill="#000"],[fill="black"],[fill="#333"]){fill:var(--ink)}
