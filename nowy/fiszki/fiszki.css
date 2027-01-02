@@ -104,17 +104,13 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .cz button>span{font-size:21px}.cz button.tx>span{font-size:16px}.okno{height:170px}.fc{padding:28px 34px}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
 
-/* Budynek QUOZ (budynek.js): kamienica z oknami; barwy ścian zależą od skórki, rysunki w oknach od modułu */
-:root{--b-ni:var(--bg);--b-mu:#2b2e33;--b-da:#4b4e55;--b-ra:#0e110f;--b-tx:#fff;--b-dt:#fff;--b-ok:#0e110f}
-:root[data-tlo=jasne]{--b-mu:#eceef1;--b-da:#c5cad1;--b-ra:#fff;--b-tx:#101312;--b-dt:#101312;--b-ok:#4d5452}
-:root[data-tlo=morska]{--b-mu:#1b4066;--b-da:#f08a45;--b-ra:#f4f1ea;--b-tx:#f4f1ea;--b-dt:#0b2238;--b-ok:#091d30}
-:root[data-tlo^=smart]{--b-ni:#a9c3f7;--b-mu:#f9ab5c;--b-da:#c23520;--b-ra:#fbefd5;--b-tx:#12132e;--b-dt:#fff;--b-ok:#12132e}
-.dobud{display:flex;align-items:center;gap:14px;min-height:60px;margin-top:14px;padding:8px 18px 8px 12px;border-radius:22px;background:var(--pl)}.dobud svg{flex:none}.dobud b{display:block;line-height:1.2}.dobud small{display:block;font-size:14px;color:var(--mut)}
-.bud{position:fixed;inset:0;z-index:7;overflow:auto;background:var(--b-ni);color:var(--b-tx);display:flex}.bud.ruch{overflow:hidden}.bud.ruch .kam{will-change:transform}
-.kam{transform-origin:0 0;width:min(100%,max(390px,56vh));min-height:min(100%,900px);margin:auto auto 0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
-.dach{height:96px;flex:none;display:grid;place-items:end center;padding-bottom:10px;background:var(--b-da);color:var(--b-dt);font-size:30px;letter-spacing:.05em;clip-path:polygon(13% 26%,87% 26%,100% 100%,0 100%)}
-.okna{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:space-evenly;gap:16px 20px;padding:22px 24px 14px;background:var(--b-mu)}
-.okn{display:flex;flex-direction:column;align-items:center;gap:13px;font-weight:700;font-size:15px;line-height:1.2;text-align:center}.okn i{display:block;width:100%;aspect-ratio:.86;border-radius:90px 90px 8px 8px;overflow:hidden;background:var(--nav);box-shadow:0 0 0 5px var(--b-ra)}
-.okn i>*{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}.okn.tu i{border-radius:10px;box-shadow:0 0 0 5px var(--b-ra),0 0 0 10px var(--ac)}:root[data-tlo^=smart] .okn.tu i{box-shadow:0 0 0 5px var(--b-ra),0 0 0 10px #2d4fd0}
-.stopa{background:var(--b-mu);padding:6px 24px calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:15px}.stopa .go{margin-top:12px}:root[data-tlo^=smart] .stopa .go{background:#12132e;color:#fff}
-.bud :focus-visible{outline-color:currentColor}.duch{z-index:8;pointer-events:none;overflow:hidden}
+/* Budynek QUOZ (budynek.js): gmach z witrażem, który przenika w stronę z pokojami; tło obrazu zanika w samym pliku (narzedzia/gmach.py) */
+.dobud{display:flex;align-items:center;gap:14px;min-height:60px;margin-top:18px;padding:8px 18px 8px 12px;border-radius:22px;background:var(--pl)}.dobud svg{flex:none}.dobud b{display:block;line-height:1.2}.dobud small{display:block;font-size:14px;color:var(--mut)}
+.bud{--h:min(50vh,560px);position:fixed;inset:0;z-index:7;overflow:hidden auto;background:var(--bg)}@supports(height:1svh){.bud{--h:min(50svh,560px)}}.bud.jedzie{overflow:hidden}
+.sce{position:relative;height:var(--h)}.gma{position:absolute;left:50%;top:0;height:var(--h);width:calc(2*var(--h));margin-left:calc(-1*var(--h));transform-origin:0 0}.gma img{display:block;width:100%;height:100%}.jedzie .gma{will-change:transform}
+/* witraż: środek (1000,600) i promień 92 na rysunku 2000 × 1000 */
+.wit{position:absolute;left:45.4%;top:50.8%;width:9.2%;height:18.4%;border-radius:50%;overflow:hidden;background:var(--nav)}.wit svg{display:block;width:100%;height:100%;pointer-events:none}.wit::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 5px 1px rgba(10,8,24,.55);pointer-events:none}
+.hol{position:relative;max-width:620px;margin:auto;padding:2px 16px 14px;text-align:center}.hol h1{font-size:34px;letter-spacing:.05em}.hol p{margin-top:4px;color:var(--mut)}.hol .drob{margin-top:14px}
+.pok{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px;margin-top:16px}.pok a{font-size:13px;font-weight:700;line-height:1.2}.pok i{display:block;aspect-ratio:1;border-radius:20px;overflow:hidden;margin-bottom:6px}.pok i>*{display:block;width:100%;height:100%;object-fit:cover}@media(min-width:600px){.pok{gap:18px}.pok a{font-size:15px}}@media(min-width:900px){.hol{max-width:1040px}.pok{grid-template-columns:repeat(8,minmax(0,1fr))}.pok a{font-size:14px}}
+.wro{position:sticky;bottom:0;max-width:420px;margin:auto;padding:10px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}.wro .go{margin:0}
+.duch{z-index:8;pointer-events:none;overflow:hidden}
