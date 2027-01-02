@@ -1,5 +1,5 @@
 // Q Matura: przeprowadzka ze starego adresu (mstyborski.github.io/quoz/matura/) na app.qmatura.pl.
-// NOWY pusty = nic się nie dzieje. Wpisanie adresu włącza przekierowanie (decyzja właściciela z 2026-12-23: 2 stycznia 2027).
+// Włączone 2 stycznia 2027 (decyzja właściciela z 2026-12-23). NOWY pusty = przekierowanie wyłączone.
 // Stary adres: czeka, aż wyniki ucznia trafią na serwer, sprawdza, czy nowy adres odpowiada, i dopiero wtedy przenosi.
 //   Pamięć przeglądarki jest osobna dla każdego adresu, więc kod ucznia, ustawienia i zakreślenia jadą we fragmencie adresu
 //   (po znaku #, nie trafia do serwera ani do dziennika). PIN-ów i loginów prowadzących nie przenosimy.
@@ -7,7 +7,7 @@
 // Nowy adres: przyjmuje dane tylko od starej strony i nie nadpisuje tego, co już zapisano; bez pewności nadawcy wstawia jedynie kod do pola logowania.
 (function () {
   'use strict';
-  var NOWY = '';
+  var NOWY = 'https://app.qmatura.pl/';
   var KLUCZE = /^(qm_(code|set|polecRef|polecTs|rm_seen|t_def|ank_[A-Z0-9]+|rd_[A-Z0-9]+|hl_[\w-]+)|quoz_haptyka)$/;
   var get = function (k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
   var KOD = /^[A-Z0-9]{6,12}$/;
