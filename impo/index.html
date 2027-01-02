@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#0F2A43">
 <title>Q Impo</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="../vendor/fonts/quoz/quoz.css?v=2">
 <style>
 :root{--bg:#0F2A43;--card:#17395A;--text:#F4F1EA;--muted:#C9D6E2;--accent:#F09A5E;--btn:#E8742B;--btntext:#0F2A43;--border:#4A6A8A;--bar:#2C5C8A;--hostbar:#0b1e31;--ok:#6FD08C;--bad:#FF9A8A;--pick:#FFFFFF}
 *{box-sizing:border-box}
@@ -67,6 +68,21 @@ html[data-karty=galeria] .card.cover{padding-bottom:30px}
 html[data-karty=galeria] .card .tap{background:#101436;color:#fff}
 html[data-karty=galeria] .card.short{padding-top:min(38%,168px);padding-bottom:min(16%,72px)}html[data-karty=galeria] .card.short .in{min-height:120px}
 html[data-karty=galeria] .card.short.cover{padding-bottom:22px}
+/* Karty w stylu Smart (wybór właściciela, 2027-01-02), domyślne: wspólny rewers, oba awersy w tym samym układzie i barwach, różni je położenie maski. Rysunki: narzedzia/karty-smart.js */
+html[data-karty=smart] .card{--text:#12132e;--muted:#12132e;container-type:inline-size;display:flex;flex-direction:column;width:min(100%,max(276px,min(380px,calc((100svh - 250px)*.631))));min-height:auto;aspect-ratio:820/1300;margin:18px auto 0;padding:0;overflow:clip;color:var(--text);background:#fbefd5;border:13px solid #fbefd5;border-radius:26px;box-shadow:0 10px 30px #0005;font-family:"Red Hat Text",Inter,Arial,sans-serif}
+html[data-karty=smart] .card::before{content:"";position:absolute;inset:0;z-index:1;border:3px solid #12132e;border-radius:14px;pointer-events:none}
+html[data-karty=smart] .card::after{content:"";flex:none;width:100%;aspect-ratio:760/686;border-radius:0 0 14px 14px;background:url(karty/smart-tlum-haslo.webp?v=1) top/100% auto no-repeat}
+html[data-karty=smart] .card.imp::after{background-image:url(karty/smart-tlum-impostor.webp?v=1)}
+html[data-karty=smart] .card .in{flex:1 0 auto;min-height:0;padding:20px 14px 8px;gap:1.5cqw}
+html[data-karty=smart] .card .lbl,html[data-karty=smart] .card .hint{font-size:max(15px,5cqw);line-height:1.3;letter-spacing:0;text-transform:none;font-weight:600}
+html[data-karty=smart] .card .word{font:800 13cqw/1.05 "Red Hat Display",Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+html[data-karty=smart] .card.imp .word{color:var(--text)}
+html[data-karty=smart] .card.short{width:min(100%,380px);aspect-ratio:820/780}html[data-karty=smart] .card.short::after{aspect-ratio:760/280}html[data-karty=smart] .card.short .word{font-size:11.5cqw}
+html[data-karty=smart] .card.cover{justify-content:flex-end;border:0;background:#fbefd5 url(karty/smart-rewers.webp?v=1) center/100% 100%}html[data-karty=smart] .card.cover.short{background-image:url(karty/smart-rewers-krotki.webp?v=1)}
+html[data-karty=smart] .card.cover::before,html[data-karty=smart] .card.cover::after{content:none}
+html[data-karty=smart] .card.cover .in{flex:none;align-self:center;max-width:82%;margin-bottom:9cqw;padding:12px 16px;gap:6px;background:#fbefd5;border:3px solid #12132e;border-radius:18px}
+html[data-karty=smart] .card.cover .word{font-size:min(9cqw,34px)!important}html[data-karty=smart] .card .tap{background:#12132e;color:#fff;font-size:18px;padding:11px 16px}
+html[data-karty=smart] .card.obr{animation:obr .32s ease-out}@keyframes obr{from{transform:perspective(1200px) rotateY(88deg)}}@media(prefers-reduced-motion:reduce){html[data-karty=smart] .card.obr{animation:none}}
 .panel{background:var(--card);border-radius:18px;padding:20px}
 .panel h2{font-size:20px;margin:0 0 6px}
 .qr{background:#fff;padding:14px;border-radius:14px;display:inline-block;line-height:0}
@@ -198,7 +214,11 @@ details.more summary{cursor:pointer;color:var(--muted);font-weight:600;font-size
 /* Adres wdrożenia Apps Script z pliku impo/apps_script.gs (osobny projekt, nie quizowy). */
 var SCRIPT_URL="https://script.google.com/macros/s/AKfycbxJpp8w3nckHj2cUSNf1yxFiKJ0Dsj_fRCW1187IqhQ3i7Ru1gTej-C1d-78QQwNddVTQ/exec";if(window.QUOZ_API&&QUOZ_API.impo)SCRIPT_URL=QUOZ_API.impo;
 var BRAND="Q Impo",QT=BRAND;
-try{if(/^galeria/.test(localStorage.getItem("quoz_nowy_sk")||""))document.documentElement.setAttribute("data-karty","galeria")}catch(e){}
+// karty: Smart domyślnie; ryby zostają na urządzeniu, na którym wybrano Galerię w nowy/ i nie wybrano stylu na nowej stronie głównej
+var KARTY="smart";try{if(!localStorage.getItem("quoz_styl")&&/^galeria/.test(localStorage.getItem("quoz_nowy_sk")||""))KARTY="galeria"}catch(e){}
+document.documentElement.setAttribute("data-karty",KARTY);
+if(KARTY==="smart")["rewers","rewers-krotki","tlum-haslo","tlum-impostor"].forEach(function(n){(new Image()).src="karty/smart-"+n+".webp?v=1"}); // wszystkie od razu: bez mignięcia przy odkryciu i bez internetu w grze na jednym telefonie
+function obroc(id){var k=document.getElementById(id);if(k)k.classList.add("obr")}
 var PAL={"Morska":{},"Jasna":{bg:"#F6F4EF",card:"#FFFFFF",text:"#1B2A3A",muted:"#4A5B6C",accent:"#C2571A",btn:"#C2571A",btntext:"#FFFFFF",border:"#B8C2CC",bar:"#BFD4E8",hostbar:"#E4E0D6",ok:"#1E7B46",bad:"#B3261E",pick:"#111111"},
 "Grafit i limonka":{bg:"#1C1F22",card:"#2A2E33",text:"#F2F4F5",muted:"#B9C0C6",accent:"#C6F135",btn:"#C6F135",btntext:"#1C1F22",border:"#555C63",bar:"#4A5A2A",hostbar:"#111315",ok:"#7BE08F",bad:"#FF9A8A"},
 "Bordo i złoto":{bg:"#3A0F1E",card:"#541A2D",text:"#F8EFE0",muted:"#E3CFC0",accent:"#E7B84B",btn:"#E7B84B",btntext:"#3A0F1E",border:"#8A4A5E",bar:"#7A2A45",hostbar:"#260A14",ok:"#8EDC9E",bad:"#FFA79A"},
@@ -297,7 +317,7 @@ function player(code){
     else if(mine)tb='<div class="tbox mine"><b>Twoja kolej!</b>'+lap+(d.turns==="online"?'<div class="row"><input class="name" id="cw" maxlength="30" autocomplete="off" placeholder="Twoje słowo" value="'+esc(draft)+'"'+(sending?' disabled':'')+'><button class="btn" id="cws"'+(sending?' disabled':'')+'>Wyślij</button></div>':'<p class="sub" style="margin:6px 0 0;font-size:16px">Powiedz swoje słowo na głos.</p><div class="row"><button class="btn wide" id="cwn"'+(sending?' disabled':'')+'>Gotowe, następna osoba</button></div>')+'</div>';
     else tb='<div class="tbox">Teraz: <b>'+esc(cur)+'</b>'+lap+(nxt?'<br><span style="color:var(--muted);font-size:16px">Następnie: '+esc(nxt)+(nxt===m.name?' (ty)':'')+'</span>':'')+'</div>'}
    show(head+'<div class="row" style="justify-content:space-between"><div><p class="sub" style="margin:0">'+(ord?'Kolejność od: ':'Zaczyna: ')+'<b>'+esc(d.start)+'</b></p></div>'+(d.time?'<div class="timer" id="tm"></div>':'')+'</div>'+(tb.indexOf("tbox mine")>=0?tb:'')+'<button class="card'+(ord?' short':'')+(open?(imp?' imp':''):' cover')+'" id="card"><span class="in">'+inner+'</span></button>'+(tb.indexOf("tbox mine")<0?tb:'')+(m.canGuess&&open?'<p style="margin-top:12px"><button class="btn ghost wide" id="gst">🎭 Odgaduję hasło</button></p>':'')+(ord?cluesHtml(d,m.name):'<p class="sub" style="font-size:15px">Opisujcie hasło po kolei jednym słowem, tak żeby impostor się nie domyślił. Potem zagłosujecie na telefonach, kto nim jest.</p>'));
-   $("card").onclick=function(){shown[d.round]=!shown[d.round];draw()};
+   $("card").onclick=function(){shown[d.round]=!shown[d.round];draw();obroc("card")};
    var cw=$("cw");if(cw){cw.oninput=function(){draft=cw.value};var sw=function(){var v=cw.value.replace(/\s+/g," ").trim();if(!v){cw.focus();return}say("clue",v)};$("cws").onclick=sw;cw.onkeydown=function(e){if(e.key==="Enter")sw()};if(!sending)cw.focus()}
    var cn=$("cwn");if(cn)cn.onclick=function(){say("next")};
    var gb=$("gst");if(gb)gb.onclick=guessStart;
@@ -543,7 +563,7 @@ function localPage(){
   var n=L.names.length,head='<p class="eyebrow">Runda '+r.n+(r.ph==="pass"||r.ph==="card"?' · karta '+(r.i+1)+' z '+n:'')+'</p>',nm=L.names[r.i];
   if(r.ph==="pass"){
    show(brand("Gra na jednym telefonie")+head+'<h1 class="big">Podaj telefon: '+esc(nm)+'</h1><p class="sub">Tylko '+esc(nm)+' patrzy teraz na ekran.</p><button class="card cover" id="lshowc"><span class="in"><span class="lbl">Karta dla</span><span class="word" style="font-size:clamp(30px,9vw,48px)">'+esc(nm)+'</span><span class="tap">Dotknij, aby zobaczyć</span></span></button><p style="margin-top:26px;text-align:center"><button class="linkbtn" id="lstop">Przerwij rundę</button></p>');
-   $("lshowc").onclick=function(){r.ph="card";draw()};$("lstop").onclick=stop;return}
+   $("lshowc").onclick=function(){r.ph="card";draw();obroc("lcard")};$("lstop").onclick=stop;return}
   if(r.ph==="card"){var imp=r.imps.indexOf(r.i)>=0,inner;
    if(imp&&r.clue!=="under")inner='<span class="lbl">'+esc(nm)+', twoja rola</span><span class="word">Jesteś impostorem</span>'+(r.showCat?'<span class="hint">Kategoria: <b>'+esc(r.c)+'</b></span>':'<span class="hint">Nie znasz kategorii.</span>')+(r.clue==="hint"&&r.h?'<span class="hint">Podpowiedź: <b>'+esc(r.h)+'</b></span>':'')+(r.imps.length>1?'<span class="hint">W tej rundzie jest więcej niż jeden impostor.</span>':'');
    else inner='<span class="lbl">'+esc(nm)+', twoje hasło</span><span class="word">'+esc(imp?r.h:r.w)+'</span><span class="hint">Kategoria: <b>'+esc(r.c)+'</b></span>';
