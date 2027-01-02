@@ -83,8 +83,9 @@
   let proba = 0;
   async function dolacz() {
     const k = $('#kodp').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), nr = ++proba, akt = () => dk.open && nr === proba, pisz = (t, z) => { const e = $('#kerr'); if (akt() && e) { e.textContent = t; e.className = z ? 'err' : ''; } }, idzDo = (a) => { if (akt()) location.href = M + a; };
-    if (![4, 5, 8].includes(k.length)) return pisz('Kod ma cztery znaki, kod czyjegoś quizu pięć, a zaproszenia osiem.', 1);
+    if (![4, 5, 6, 8].includes(k.length)) return pisz('Kod ma cztery, pięć, sześć albo osiem znaków. Sprawdź, czy jest cały.', 1);
     if (k.length === 5) return idzDo('v2/?q=' + k.toLowerCase());
+    if (k.length === 6) return idzDo('nowy/gra/?g=' + k);   // gra dla bliskich
     if (k.length === 8) return idzDo('impreza/?w=' + k);
     pisz('Szukam…');
     let siec = 0; const pr = (p) => p.catch(() => { siec++; return {}; });

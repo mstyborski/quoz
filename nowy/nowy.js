@@ -244,8 +244,9 @@
   // 4 znaki: gra Impostora, sesja pytań albo sprawdzian z kodem; 5: quiz prowadzony przez kogoś bliskiego; 8: zaproszenie
   async function dolacz() {
     const k = $('kodp').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), e = $('kerr'), pisz = (t, z) => { if (!$('kerr')) return; e.textContent = t; e.className = z ? 'err' : ''; };
-    if (![4, 5, 8].includes(k.length)) return pisz('Kod ma cztery znaki, kod czyjegoś quizu pięć, a zaproszenia osiem.', 1);
+    if (![4, 5, 6, 8].includes(k.length)) return pisz('Kod ma cztery, pięć, sześć albo osiem znaków. Sprawdź, czy jest cały.', 1);
     if (k.length === 5) { location.href = '../v2/?q=' + k.toLowerCase(); return; }
+    if (k.length === 6) { location.href = 'gra/?g=' + k; return; }   // gra dla bliskich
     if (k.length === 8) { location.href = '../impreza/?w=' + k; return; }
     pisz('Szukam…');
     let siec = 0; const pr = (p) => p.catch(() => { siec++; return {}; });

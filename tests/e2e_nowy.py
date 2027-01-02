@@ -44,7 +44,7 @@ with sync_playwright() as p:
     ok(not u.locator('#dlg').is_visible(), 'uczestnik nie otworzy okna uruchomienia z adresu')
     u.goto(BASE + '#kod'); u.wait_for_selector('#kodp')
     ok(u.evaluate("document.activeElement.id") == 'kodp', '„Mam kod”: kursor dopiero po dotknięciu')
-    u.fill('#kodp', 'zz'); u.click('#fk button'); ok('cztery znaki' in u.inner_text('#kerr'), 'kod za krótki: wyjaśnienie')
+    u.fill('#kodp', 'zz'); u.click('#fk button'); ok('cztery, pięć, sześć albo osiem' in u.inner_text('#kerr'), 'kod za krótki: wyjaśnienie')
     u.fill('#kodp', 'ZZZZ'); u.click('#fk button'); u.wait_for_function("document.querySelector('#kerr').textContent.includes('Nie znaleziono')"); ok(True, 'nieznany kod: wyjaśnienie')
 
     # prowadzący: pierwsze wejście
