@@ -32,8 +32,8 @@ ID = {r[1]: r[5] for r in sheet('Karty')[1:]}
 
 with sync_playwright() as p:
     b = p.chromium.launch(); er = []
-    def strona(w=390, h=844, kod=''):
-        c = b.new_context(viewport={'width': w, 'height': h}, locale='pl-PL'); g = c.new_page()
+    def strona(w=390, h=844, kod='', gmach=False):
+        c = b.new_context(viewport={'width': w, 'height': h}, locale='pl-PL'); gmach and c.add_init_script('window.QUOZ_GMACH=1'); g = c.new_page()
         g.on('pageerror', lambda e: er.append(str(e))); g.on('console', lambda m: er.append(m.text) if m.type == 'error' and 'ERR_' not in m.text else None)
         g.goto(BASE + '/nowy/fiszki/' + kod); return g
     def zrzut(g, n):
@@ -128,7 +128,10 @@ with sync_playwright() as p:
     g.click('#n a >> nth=2'); g.check('#lpo'); g.click('#n a >> nth=0'); g.wait_for_selector('.lin')
     # Przejście do QUOZ: mozaika jako witraż w gmachu, powrót w to samo miejsce
     cisza = lambda q: q.wait_for_function('!document.querySelector("#bud.jedzie,.duch")')
-    ok(g.get_attribute('.marka', 'href') == '#budynek', 'znak QUOZ uczestnika pokazuje budynek'); g.evaluate('scrollTo(0,document.documentElement.scrollHeight-innerHeight-60)'); g.wait_for_timeout(150); y = g.evaluate('scrollY'); g.click('.dobud'); g.wait_for_selector('#bud')
+    ok(g.locator('.dobud').count() == 0 and g.get_attribute('.marka', 'href') == '../', 'przejście do QUOZ wyłączone: bez przycisku, znak QUOZ jak dotąd')
+    g.evaluate('location.hash="budynek"'); g.wait_for_timeout(200); ok(g.locator('#bud').count() == 0 and g.locator('.k').count() > 0, 'przejście wyłączone: adres budynku pokazuje karty')
+    g.context.add_init_script('window.QUOZ_GMACH=1'); g.evaluate('location.hash="karty"'); g.reload(); g.wait_for_selector('.dobud')   # dalej przejście włączone
+    ok(g.get_attribute('.marka', 'href') == '#budynek', 'znak QUOZ uczestnika pokazuje budynek'); g.evaluate('document.querySelector(".dobud").addEventListener("click",()=>window.YK=scrollY)'); g.evaluate('scrollTo(0,document.documentElement.scrollHeight-innerHeight-60)'); g.wait_for_timeout(150); g.click('.dobud'); g.wait_for_selector('#bud'); y = g.evaluate('YK')   # przewinięcie z chwili dotknięcia
     if SHOTS:
         for i in range(4): g.screenshot(path=f'{SHOTS}/budynek-ruch{i}.png'); g.wait_for_timeout(300)
     cisza(g); zrzut(g, 'budynek'); adr = g.eval_on_selector_all('.pok a', 'e=>e.map(a=>a.href)')
@@ -152,7 +155,7 @@ with sync_playwright() as p:
     g.click('#n a >> nth=0'); g.wait_for_selector('.k'); zrzut(g, 'mozaika-jasna'); g.click('#ws'); g.wait_for_selector('#od'); ok(g.locator('#cf').count() == 0, 'bez oceny pewności, gdy jest wyłączona'); g.click('#ex')
     g.click('#n a >> nth=2'); g.click('#lo'); g.wait_for_selector('#lf'); ok(g.evaluate('!localStorage.qf_pin'), 'wylogowanie usuwa PIN z urządzenia')
     g.fill('#nm', 'Ola'); g.fill('#pn', '9999'); g.click('#lb'); g.wait_for_function("document.getElementById('le').textContent.length>0"); ok('PIN jest błędny' in g.inner_text('#le'), 'zły PIN odrzucony')
-    d = strona(1280, 860); d.fill('#nm', 'Ola'); d.fill('#pn', '1234'); d.click('#lb'); d.wait_for_selector('.k'); zrzut(d, 'komputer'); d.click('.marka'); d.wait_for_selector('#bud'); cisza(d); zrzut(d, 'komputer-budynek'); d.click('#wit'); d.wait_for_selector('.dobud'); cisza(d)
+    d = strona(1280, 860, gmach=True); d.fill('#nm', 'Ola'); d.fill('#pn', '1234'); d.click('#lb'); d.wait_for_selector('.k'); zrzut(d, 'komputer'); d.click('.marka'); d.wait_for_selector('#bud'); cisza(d); zrzut(d, 'komputer-budynek'); d.click('#wit'); d.wait_for_selector('.dobud'); cisza(d)
     # Prowadzący: sam PIN panelu, bez pseudonimu i bez zapisu
     ok(d.locator('#jp').count() == 0, 'uczestnik nie widzi wejścia prowadzącego'); przed = len(sheet('Postępy')), len(adm(op='access')['users'])
     h = strona(); h.wait_for_selector('#lf'); ok(h.locator('#jp').count() == 0 and h.locator('#pf').count() == 0, 'formularz logowania bez wejścia prowadzącego poza jego urządzeniem')

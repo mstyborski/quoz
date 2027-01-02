@@ -59,8 +59,6 @@ Pod adresem `nowy/fiszki/` działa nowa wersja strony uczestnika: te same konta,
 
 **Mozaika.** Każda karta przedmiotu to jeden kafelek. Barwa kafelka staje się wyraźniejsza z każdym pudełkiem, a pełna jest w pudełkach 4 i 5. Kropka oznacza powtórkę na dziś. Dotknięcie kafelka otwiera jego kartę. Kafelki, których jest więcej niż kart, świecą zawsze i dopełniają wzór. Uczestnik widzi tylko własną mozaikę, rankingu nie ma.
 
-**Budynek QUOZ.** Pod częściami przedmiotu jest przycisk „Fiszki są częścią QUOZ”. Mozaika uczestnika okazuje się witrażem w gmachu, obraz się oddala i pojawiają się pozostałe moduły. To samo robi znak QUOZ u góry ekranu. Cen ani odnośników do paneli tam nie ma. Na urządzeniu prowadzącego znak QUOZ prowadzi na stronę startową.
-
 **Linia pudełek.** Uczestnik widzi, gdzie w planie leżą jego karty: pod mozaiką i w Postępach liczbę kart w każdym pudełku, po ocenie ruch ostatniej karty (np. „Z pudełka 2 do 3”), po serii liczbę kart, które weszły do planu, przesunęły się dalej, zostały albo wróciły do pierwszego pudełka. Przed odpowiedzią numeru pudełka nie widać, bo podpowiadałby, czy karta jest łatwa. Linię przy kartach uczestnik może wyłączyć w Postępach. Przy terminie kolokwium stoi liczba kart z zakresu, które są już w planie.
 
 **Jak działa plan.** Strona ze schematem planu powtórek, otwierana odnośnikiem „Jak to działa”. Uczestnik może na niej wypróbować, jak ocena przesuwa kartę. Dzień i zakres kolokwium wpisuje prowadzący (panel → Dostęp → Terminy kolokwiów), uczestnik niczego nie ustawia.

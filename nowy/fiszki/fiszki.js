@@ -46,8 +46,8 @@ function ustawWyg(x){const r=document.documentElement;if(x==='ciemne')delete r.d
 document.addEventListener('click',e=>{if(!e.target.closest('#wyg,#tlo'))pokazWyg(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')pokazWyg(false)});
 const MARKA='<a class="marka" href="../" aria-label="QUOZ, strona główna"><svg class="wr" viewBox="6 3 11 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="6 5 52 52" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="31" cy="30" r="19" stroke="currentColor" stroke-width="7"/><path d="M42.5 42.5l9.5 9.5" stroke-width="8"/></svg><span><i>Q</i>UOZ</span></a>';
-// Uczestnikowi znak QUOZ pokazuje budynek, prowadzącego prowadzi na stronę startową
-const marka=()=>D&&!PG&&!prow()?MARKA.replace('href="../" aria-label="QUOZ, strona główna"','href="#budynek" aria-label="QUOZ, cały budynek"'):MARKA;
+// Gdy przejście do QUOZ jest włączone (budynek.js), znak QUOZ pokazuje uczestnikowi budynek; w pozostałych przypadkach prowadzi na stronę startową
+const marka=()=>Budynek.wl&&D&&!PG&&!prow()?MARKA.replace('href="../" aria-label="QUOZ, strona główna"','href="#budynek" aria-label="QUOZ, cały budynek"'):MARKA;
 const gora=(t,w)=>`<div class="top">${w?`<a class="kolko" href="#${w}" aria-label="Wróć">${ic('wroc')}</a>`:''}<div class="tyt">${w?'':marka()}<h1>${t}</h1>${PG&&!w?'<small class="mut">Podgląd prowadzącego, bez zapisu odpowiedzi</small>':''}</div><button class="kolko" id="tlo" aria-label="Wygląd" aria-expanded="false" aria-controls="wyg">${ic('tlo')}</button><div class="wyg" id="wyg" role="group" aria-label="Wygląd" hidden>${Object.keys(WYG).map(x=>`<button data-w="${x}" aria-pressed="${x===wyglad()}"><i class="w-${x}"><i></i><i></i><i></i></i>${WYG[x][0]}</button>`).join('')}</div></div>`;
 function ekran(h,nav){$('m').innerHTML=h;$('n').hidden=!nav;
  if(nav)$('n').innerHTML=Object.keys(NAW).map(x=>`<a href="#${x}"${x===nav?' aria-current="page"':''}>${ic(x)}${NAW[x]}</a>`).join('');
@@ -295,7 +295,7 @@ function trasa(){const h=location.hash.slice(1);
  if(PG?!D:!ls('name')){prow()&&!/[?&]k=/.test(location.search)?podglad():logowanie('');return}
  if(ses&&h!=='nauka')zamknij();
  if(!D){start();return}
- if(h==='budynek'){vBudynek();return}
+ if(h==='budynek'&&Budynek.wl){vBudynek();return}
  const y=Budynek.powrot();scrollTo(0,0);if(h==='nauka')vNauka();else if(/^czworki/.test(h))vCzworki(h.slice(8));else if(h==='postepy')vPostepy();else if(h==='plan')vPlan();else{vKarty();if(y)scrollTo(0,y)}}
 addEventListener('hashchange',trasa);
 // Powrót do strony następnego dnia: nowy plan powtórek z serwera
