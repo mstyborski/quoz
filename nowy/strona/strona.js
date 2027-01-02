@@ -14,7 +14,7 @@
   const ust = (e, v) => { if (e.getAttribute('src') !== v) e.setAttribute('src', v); };
   function maluj() {
     const s = H.dataset.styl, d = H.dataset.pora === 'dzien';
-    $$('[data-o]').forEach((e) => { const o = e.dataset.o; ust(e, `ob/${s}-${o}${d && s !== 'z' && (o === 'glos' || o === 'impo') ? '-d' : ''}.webp`); });
+    $$('[data-o]').forEach((e) => { const o = e.dataset.o; ust(e, `ob/${s}-${o}${d && (s === 'a' && o === 'impo' || s !== 'z' && o === 'glos') ? '-d' : ''}.webp`); });
     $$('[data-t]').forEach((e) => ust(e, `ob/${s}-${e.dataset.t}-m.${s === 'z' ? 'svg' : 'webp'}`));
     $$('[data-k]').forEach((e) => ust(e, `ob/${s}-karta${e.dataset.k}.webp`));
     $$('[data-styl]').forEach((e) => e !== H && e.setAttribute('aria-pressed', e.dataset.styl === s));
