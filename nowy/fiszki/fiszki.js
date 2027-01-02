@@ -46,7 +46,9 @@ function ustawWyg(x){const r=document.documentElement;if(x==='ciemne')delete r.d
 document.addEventListener('click',e=>{if(!e.target.closest('#wyg,#tlo'))pokazWyg(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')pokazWyg(false)});
 const MARKA='<a class="marka" href="../" aria-label="QUOZ, strona główna"><svg class="wr" viewBox="6 3 11 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="6 5 52 52" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="31" cy="30" r="19" stroke="currentColor" stroke-width="7"/><path d="M42.5 42.5l9.5 9.5" stroke-width="8"/></svg><span><i>Q</i>UOZ</span></a>';
-const gora=(t,w)=>`<div class="top">${w?`<a class="kolko" href="#${w}" aria-label="Wróć">${ic('wroc')}</a>`:''}<div class="tyt">${w?'':MARKA}<h1>${t}</h1>${PG&&!w?'<small class="mut">Podgląd prowadzącego, bez zapisu odpowiedzi</small>':''}</div><button class="kolko" id="tlo" aria-label="Wygląd" aria-expanded="false" aria-controls="wyg">${ic('tlo')}</button><div class="wyg" id="wyg" role="group" aria-label="Wygląd" hidden>${Object.keys(WYG).map(x=>`<button data-w="${x}" aria-pressed="${x===wyglad()}"><i class="w-${x}"><i></i><i></i><i></i></i>${WYG[x][0]}</button>`).join('')}</div></div>`;
+// Uczestnikowi znak QUOZ pokazuje budynek, prowadzącego prowadzi na stronę startową
+const marka=()=>D&&!PG&&!prow()?MARKA.replace('href="../" aria-label="QUOZ, strona główna"','href="#budynek" aria-label="QUOZ, cały budynek"'):MARKA;
+const gora=(t,w)=>`<div class="top">${w?`<a class="kolko" href="#${w}" aria-label="Wróć">${ic('wroc')}</a>`:''}<div class="tyt">${w?'':marka()}<h1>${t}</h1>${PG&&!w?'<small class="mut">Podgląd prowadzącego, bez zapisu odpowiedzi</small>':''}</div><button class="kolko" id="tlo" aria-label="Wygląd" aria-expanded="false" aria-controls="wyg">${ic('tlo')}</button><div class="wyg" id="wyg" role="group" aria-label="Wygląd" hidden>${Object.keys(WYG).map(x=>`<button data-w="${x}" aria-pressed="${x===wyglad()}"><i class="w-${x}"><i></i><i></i><i></i></i>${WYG[x][0]}</button>`).join('')}</div></div>`;
 function ekran(h,nav){$('m').innerHTML=h;$('n').hidden=!nav;
  if(nav)$('n').innerHTML=Object.keys(NAW).map(x=>`<a href="#${x}"${x===nav?' aria-current="page"':''}>${ic(x)}${NAW[x]}</a>`).join('');
  math($('m'));
@@ -152,7 +154,7 @@ function vKarty(){
   <p class="stan">Kropka oznacza powtórkę na dziś. Dotknij kafelka, a zobaczysz jego kartę.</p></div>
   <div class="czesci${w?' wybor':''}"><div class="wybr" role="status"><span>${wsz?`<b>Wybrane wszystkie:</b> ${S.czesci.length}`:w?`<b>Wybrane${w.size>3?' '+w.size:''}:</b> ${esc(S.czesci.filter(x=>w.has(x.k.name)).map(x=>x.cz.replace(/^.+?\s+\/\s+/,'')).join(', '))}`:'<b>Cały przedmiot</b>'}</span>${S.czesci.length>1?`<button id="caly">${wsz?'Wyczyść':'Wszystkie'}</button>`:''}</div>${GR.map(g=>{const X=S.czesci.filter(x=>grupa(x.cz)===g),cala=w&&w.size===X.length&&X.every(x=>w.has(x.k.name));
    return`<div class="gru"><h2>${esc(g||(GR.length>1?'Pozostałe':S.n))}</h2>${GR.length>1?`<button class="lnk" data-g="${esc(g)}">${cala?'wyczyść':'tylko te'}</button>`:''}</div><div class="wyk">${X.map((x,i)=>{const[m,t]=czesc(S.n,x.cz,i),og=t?undefined:i,k=K.cards.filter(c=>c.deck===x.k.name&&naDzis(c)).length;
-    return`<button data-c="${esc(x.k.name)}" aria-pressed="${!!(w&&w.has(x.k.name))}"><span class="ob">${mot(m,og)}</span><b>${esc(x.cz.replace(/^.+?\s+\/\s+/,''))}</b><small>${t}${t&&k?', ':''}${k?`<span>${k} na dziś</span>`:''}</small></button>`}).join('')}</div>`}).join('')}</div></div>`,'karty');
+    return`<button data-c="${esc(x.k.name)}" aria-pressed="${!!(w&&w.has(x.k.name))}"><span class="ob">${mot(m,og)}</span><b>${esc(x.cz.replace(/^.+?\s+\/\s+/,''))}</b><small>${t}${t&&k?', ':''}${k?`<span>${k} na dziś</span>`:''}</small></button>`}).join('')}</div>`}).join('')}${Budynek.wejscie()}</div></div>`,'karty');
  podlP();
  qa('[data-c]',b=>b.onclick=()=>{const s=new Set(w||[]);s.has(b.dataset.c)?s.delete(b.dataset.c):s.add(b.dataset.c);ustaw(S,s);vKarty()});
  if($('caly'))$('caly').onclick=()=>{ustaw(S,wsz?null:new Set(S.czesci.map(x=>x.k.name)));vKarty()};
@@ -281,14 +283,20 @@ function vPostepy(){
 
 function vPlan(){const K=Object.values(KS)[0],iv=(K&&K.ivals)||CFG.ivals||[1,2,4,8,16];ekran(`<div class="planp">${gora('Jak działa plan','karty')}${Linia.strona(iv,CFG.newMax||20)}<a class="go" href="#karty">Wróć do kart</a></div>`,'karty');Linia.podlacz(iv)}
 
+// Budynek QUOZ: w środkowym oknie jest mozaika studenta (gdy karty nie są wczytane, przykładowa)
+function vBudynek(){const S=P[cur],K=S&&KS[S.n],F=K?null:penrose(70),w=K?K.w:Math.max(...F.map(x=>Math.hypot(...x.c)))+8;
+ const moz=`<svg viewBox="${-w} ${-w} ${2*w} ${2*w}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${K?figury(K,wybrane(S)):F.map((x,i)=>`<path d="${x.p}" fill="${odcien(x.k,1+i*7%5)}" stroke="#101436" stroke-width="2"/>`).join('')}</svg>`;
+ Budynek.wyjscie();ekran(Budynek.strona(moz,SM()));Budynek.podlacz()}
+
 /* ---------- Trasa ---------- */
-const trasaKarty=()=>!/^#(czworki|postepy|nauka|plan)/.test(location.hash);
+const trasaKarty=()=>!/^#(czworki|postepy|nauka|plan|budynek)/.test(location.hash);
 function trasa(){const h=location.hash.slice(1);
  if(h==='admin'){location.replace('../../fiszki/#admin');return}
  if(PG?!D:!ls('name')){prow()&&!/[?&]k=/.test(location.search)?podglad():logowanie('');return}
  if(ses&&h!=='nauka')zamknij();
  if(!D){start();return}
- scrollTo(0,0);if(h==='nauka')vNauka();else if(/^czworki/.test(h))vCzworki(h.slice(8));else if(h==='postepy')vPostepy();else if(h==='plan')vPlan();else vKarty()}
+ if(h==='budynek'){vBudynek();return}
+ const y=Budynek.powrot();scrollTo(0,0);if(h==='nauka')vNauka();else if(/^czworki/.test(h))vCzworki(h.slice(8));else if(h==='postepy')vPostepy();else if(h==='plan')vPlan();else{vKarty();if(y)scrollTo(0,y)}}
 addEventListener('hashchange',trasa);
 // Powrót do strony następnego dnia: nowy plan powtórek z serwera
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D&&!ses&&new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Warsaw'})!==D.today){D=null;trasa()}});

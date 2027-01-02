@@ -103,3 +103,18 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 @media(min-width:800px){.kol .obraz svg{max-height:max(300px,calc(100vh - 440px))}h1{font-size:40px}.top{margin-bottom:20px}.kol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}.kol .gru:first-child,.kol h2:first-child,.wybr{margin-top:0}.wyk{grid-template-columns:repeat(4,minmax(0,1fr))}.gry{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px}.gra{grid-template-columns:170px 1fr}.gra b{font-size:24px}
 .cz button>span{font-size:21px}.cz button.tx>span{font-size:16px}.okno{height:170px}.fc{padding:28px 34px}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
+
+/* Budynek QUOZ (budynek.js): kamienica z oknami; barwy ścian zależą od skórki, rysunki w oknach od modułu */
+:root{--b-ni:var(--bg);--b-mu:#2b2e33;--b-da:#4b4e55;--b-ra:#0e110f;--b-tx:#fff;--b-dt:#fff;--b-ok:#0e110f}
+:root[data-tlo=jasne]{--b-mu:#eceef1;--b-da:#c5cad1;--b-ra:#fff;--b-tx:#101312;--b-dt:#101312;--b-ok:#4d5452}
+:root[data-tlo=morska]{--b-mu:#1b4066;--b-da:#f08a45;--b-ra:#f4f1ea;--b-tx:#f4f1ea;--b-dt:#0b2238;--b-ok:#091d30}
+:root[data-tlo^=smart]{--b-ni:#a9c3f7;--b-mu:#f9ab5c;--b-da:#c23520;--b-ra:#fbefd5;--b-tx:#12132e;--b-dt:#fff;--b-ok:#12132e}
+.dobud{display:flex;align-items:center;gap:14px;min-height:60px;margin-top:14px;padding:8px 18px 8px 12px;border-radius:22px;background:var(--pl)}.dobud svg{flex:none}.dobud b{display:block;line-height:1.2}.dobud small{display:block;font-size:14px;color:var(--mut)}
+.bud{position:fixed;inset:0;z-index:7;overflow:auto;background:var(--b-ni);color:var(--b-tx);display:flex}.bud.ruch{overflow:hidden}.bud.ruch .kam{will-change:transform}
+.kam{transform-origin:0 0;width:min(100%,max(390px,56vh));min-height:min(100%,900px);margin:auto auto 0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.dach{height:96px;flex:none;display:grid;place-items:end center;padding-bottom:10px;background:var(--b-da);color:var(--b-dt);font-size:30px;letter-spacing:.05em;clip-path:polygon(13% 26%,87% 26%,100% 100%,0 100%)}
+.okna{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:space-evenly;gap:16px 20px;padding:22px 24px 14px;background:var(--b-mu)}
+.okn{display:flex;flex-direction:column;align-items:center;gap:13px;font-weight:700;font-size:15px;line-height:1.2;text-align:center}.okn i{display:block;width:100%;aspect-ratio:.86;border-radius:90px 90px 8px 8px;overflow:hidden;background:var(--nav);box-shadow:0 0 0 5px var(--b-ra)}
+.okn i>*{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}.okn.tu i{border-radius:10px;box-shadow:0 0 0 5px var(--b-ra),0 0 0 10px var(--ac)}:root[data-tlo^=smart] .okn.tu i{box-shadow:0 0 0 5px var(--b-ra),0 0 0 10px #2d4fd0}
+.stopa{background:var(--b-mu);padding:6px 24px calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:15px}.stopa .go{margin-top:12px}:root[data-tlo^=smart] .stopa .go{background:#12132e;color:#fff}
+.bud :focus-visible{outline-color:currentColor}.duch{z-index:8;pointer-events:none;overflow:hidden}
