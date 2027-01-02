@@ -92,6 +92,17 @@ if QQ:
     rz = api({'type': 'login', 'create': 1, 'name': 'Zenon', 'pin': '5555', 'code': newc})
     lz = api({'type': 'load', 'name': 'Zenon', 'pin': '5555', 'deck': 'Inna'})
     api({'type': 'sync', 'name': 'Zenon', 'pin': '5555', 'items': [{'id': lz['cards'][0]['id'], 'r': 'ok', 'sid': 'z1'}]})
+    # nowy PIN zamiast zapomnianego: postępy zostają, stary PIN i blokada po błędnych próbach znikają
+    prz = api({'type': 'login', 'name': 'Zenon', 'pin': '5555'})['decks']
+    for _ in range(9): zl = api({'type': 'login', 'name': 'Zenon', 'pin': '0001'})
+    ok('Zbyt wiele' in zl['error'], 'nowy PIN: konto zablokowane po błędnych próbach')
+    ok('nowyPin' not in api({'type': 'admin', 'pin': '0000', 'op': 'upin', 'key': 'zenon'}), 'nowy PIN: tylko z PIN-em prowadzącego')
+    ok(api({'type': 'admin', 'pin': '1213', 'op': 'upin', 'key': 'niktaki'})['ok'] == 0, 'nowy PIN: komunikat o braku uczestnika')
+    np = api({'type': 'admin', 'pin': '1213', 'op': 'upin', 'key': 'zenon'})
+    ok(np['ok'] and len(np['nowyPin']) == 6 and np['nowyPin'].isdigit(), 'nowy PIN: sześć cyfr')
+    zn = api({'type': 'login', 'name': 'Zenon', 'pin': np['nowyPin']})
+    ok(zn['ok'] == 1 and zn['decks'] == prz and prz[0]['boxes'][1] == 1, 'nowy PIN działa od razu, postępy bez zmian')
+    ok(api({'type': 'login', 'name': 'Zenon', 'pin': '5555'})['ok'] == 0, 'stary PIN nie działa')
     U = api({'type': 'admin', 'pin': '1213', 'op': 'udel', 'key': 'zenon'})
     ok(U.get('ok') == 1 and not any(u['key'] == 'zenon' for u in U['users']) and 'Zenon' in U['msg'], 'panel: usunięcie uczestnika')
     ok(api({'type': 'login', 'name': 'Zenon', 'pin': '5555'})['ok'] == 0, 'usunięte konto nie loguje się')
@@ -282,6 +293,10 @@ with sync_playwright() as p:
     ok(pg2.locator('.qrbox canvas, .qrbox img').count() > 0, 'panel Dostęp: kod QR zaproszenia')
     if SHOTS: pg2.screenshot(path=SHOTS + '/fiszki_dostep.png', full_page=True)
     if QQ:
+        pg2.locator('tr', has=pg2.locator('b', has_text='Zenon')).locator('[data-upin]').click(); pg2.click('#qo-ok')
+        pg2.wait_for_selector('#npin'); pg2.wait_for_timeout(300); np = pg2.inner_text('#npin')
+        if SHOTS: pg2.screenshot(path=SHOTS + '/fiszki_nowy_pin.png')
+        ok(api({'type': 'login', 'name': 'Zenon', 'pin': np})['ok'] == 1, 'panel Dostęp: pokazany nowy PIN działa'); pg2.click('#qo-ok')
         n0 = pg2.locator('[data-udel]').count()
         pg2.locator('tr', has=pg2.locator('b', has_text='Zenon')).locator('[data-udel]').click(); pg2.click('#qo-ok')
         pg2.wait_for_function("document.querySelectorAll('[data-udel]').length==%d" % (n0 - 1))
@@ -381,7 +396,9 @@ with sync_playwright() as p:
         pg2.click('.gsubj[data-gsd="1|s0"] .sn'); pg2.wait_for_function("document.querySelector('div.gsubj[data-gsd=\"1|s0\"] .sc').textContent==='cały przedmiot'")
         gs = {g['name']: g['decks'] for g in api({'type': 'admin', 'pin': '1213', 'op': 'access'})['groups']}
         ok(gs['Rodzina'] == ['AM3 / *', 'Inna'], 'Dostęp: dotknięcie nazwy zwiniętego przedmiotu zaznacza cały przedmiot')
+        pg2.evaluate("document.getElementById('tnm').dataset.stare='1'")
         pg2.click('.gsubj[data-gsd="1|solo"] .sn'); pg2.wait_for_function("document.querySelector('[data-gsolall=\"1\"]').checked")
+        pg2.wait_for_function("!document.getElementById('tnm').dataset.stare")   # karta narysowana od nowa; wcześniej wpisana nazwa terminu by zniknęła
         gs = {g['name']: g['decks'] for g in api({'type': 'admin', 'pin': '1213', 'op': 'access'})['groups']}
         ok(gs['Rodzina'][0] == 'AM3 / *' and set(gs['Rodzina'][1:]) == {'Inna', 'Inne', 'RR2', 'Żagle'}, 'Dostęp: zaznaczenie wszystkich pozostałych talii jednym polem')
         # termin kolokwium z panelu: cały przedmiot AM3, za 7 dni

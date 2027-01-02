@@ -276,7 +276,9 @@ function loginPage(info,mode){
  (isNew?'<label class="lab" for="pn2">Powtórz PIN</label><input class="in" id="pn2" inputmode="numeric" pattern="[0-9]*" maxlength="8" type="password" autocomplete="new-password">'+
   (CFG.idLabel?'<div id="udw"><label class="lab" for="ud">'+esc(CFG.idLabel)+' (nieobowiązkowo, widzi tylko prowadzący)</label><input class="in" id="ud" maxlength="80"></div>':'')+
   '<label class="lab" for="kc">Kod zaproszenia</label><input class="in" id="kc" maxlength="12" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em" value="'+esc(code)+'">'+
-  '<p class="small" id="kch" style="margin-top:6px">Kod przekazuje prowadzący. Student, którego numer albumu jest na liście przedmiotu, może zostawić to pole puste.</p>':'')+
+  '<p class="small" id="kch" style="margin-top:6px">Kod przekazuje prowadzący. Student, którego numer albumu jest na liście przedmiotu, może zostawić to pole puste.</p>'+
+  '<div class="msg" id="okon" style="margin-top:14px"><p class="small" style="margin:0;line-height:1.5"><b>Zanim założysz konto.</b> Fiszki układają powtórki osobno dla każdej osoby, dlatego potrzebują konta.</p><p class="small" style="margin:8px 0 0;line-height:1.5"><b>Co zyskujesz:</b> plan powtórek i postępy czekają na Ciebie na każdym urządzeniu. Gdy zapomnisz PIN-u, prowadzący nada nowy, a postępy zostaną.</p><p class="small" style="margin:8px 0 0;line-height:1.5"><b>Co trzeba wiedzieć:</b> prowadzący widzi przy Twoim pseudonimie lub numerze albumu, kiedy korzystasz z Fiszek, jak odpowiadasz i ile kart masz opanowanych. PIN-u, który ustawisz, nie widzi. Na Twoją prośbę usunie konto i wszystkie dane.</p></div>':
+  '<p class="small" style="margin-top:6px">Nie pamiętasz PIN-u? Napisz do prowadzącego (studenci: z poczty uczelnianej). Dostaniesz nowy PIN, a postępy zostaną.</p>')+
  '<button class="btn wide" id="lb">'+(isNew?'Załóż konto':'Wejdź')+'</button><div class="err" id="le" role="alert">'+esc(info||"")+'</div></form>');
  Array.prototype.forEach.call(app.querySelectorAll("[data-lm]"),function(b){b.onclick=function(){loginPage("",b.getAttribute("data-lm"))}});
  // Numer albumu w polu pseudonimu: pole danych uczestnika jest zbędne (prowadzący widzi numer).
@@ -704,8 +706,8 @@ function adminPage(){
   h+=termsHtml(d);
   h+='<div class="acard"><h2>Uczestnicy</h2>'+(d.users.length?'<table class="utab"><tr><th>Pseudonim</th><th>'+esc(CFG.idLabel||"Dane")+'</th><th>Grupa</th><th>Dostęp</th><th>Ostatnio</th><th></th></tr>'+d.users.map(function(u,ui){
    return'<tr'+(u.on?'':' class="offr"')+'><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.uid)+'</td><td><select class="sel sm" data-ugrp="'+ui+'" aria-label="Grupa"><option value="">wszystkie talie (bez grupy)</option>'+d.groups.map(function(g){return'<option'+(g.name===u.group?' selected':'')+'>'+esc(g.name)+'</option>'}).join("")+'</select></td>'+
-    '<td><label class="row small"><input type="checkbox" data-uon="'+ui+'"'+(u.on?' checked':'')+'> dostęp</label></td><td class="n">'+esc(u.last)+'</td><td><button class="btn ghost sm" data-udel="'+ui+'">Usuń</button></td></tr>'}).join("")+'</table>':'<p class="sub">Nikt jeszcze nie założył konta.</p>')+
-   '<p class="small" style="margin-top:10px">Odznaczenie „dostęp” blokuje konto od razu, także w trwającej sesji. Konto bez grupy widzi wszystkie talie; zostaw tak tylko własne konto. „Usuń” kasuje konto razem z postępami; ta osoba może potem założyć konto od nowa z kodem grupy.</p></div>';
+    '<td><label class="row small"><input type="checkbox" data-uon="'+ui+'"'+(u.on?' checked':'')+'> dostęp</label></td><td class="n">'+esc(u.last)+'</td><td style="white-space:nowrap"><button class="btn ghost sm" data-upin="'+ui+'">Nowy PIN</button> <button class="btn ghost sm" data-udel="'+ui+'">Usuń</button></td></tr>'}).join("")+'</table>':'<p class="sub">Nikt jeszcze nie założył konta.</p>')+
+   '<p class="small" style="margin-top:10px">Odznaczenie „dostęp” blokuje konto od razu, także w trwającej sesji. Konto bez grupy widzi wszystkie talie; zostaw tak tylko własne konto. „Nowy PIN” zastępuje zapomniany PIN wylosowanym, a postępy zostają. „Usuń” kasuje konto razem z postępami; ta osoba może potem założyć konto od nowa z kodem grupy.</p></div>';
   el.innerHTML=h;
   function q(sel,f){Array.prototype.forEach.call(el.querySelectorAll(sel),f)}
   function send(o){api(o).then(drawAcc).catch(function(){toast("Brak połączenia z serwerem.",1)})}
@@ -730,6 +732,10 @@ function adminPage(){
   q("[data-galbs]",function(b){b.onclick=function(){var gi=b.getAttribute("data-galbs"),t=el.querySelector('[data-galb="'+gi+'"]');send({op:"gset",name:d.groups[+gi].name,albums:t.value})}});
   q("[data-ugrp]",function(b){b.onchange=function(){send({op:"uset",key:d.users[+b.getAttribute("data-ugrp")].key,group:b.value})}});
   q("[data-udel]",function(b){b.onclick=function(){var u=d.users[+b.getAttribute("data-udel")];QOkno.pytaj({tytul:"Usunąć konto „"+u.name+"”?",tekst:"Znikną konto i wszystkie postępy tej osoby. Tej operacji nie można cofnąć.",ok:"Usuń konto",grozne:true}).then(function(y){if(y)send({op:"udel",key:u.key})})}});
+  q("[data-upin]",function(b){b.onclick=function(){var u=d.users[+b.getAttribute("data-upin")];
+   QOkno.pytaj({tytul:"Nadać nowy PIN kontu „"+u.name+"”?",tekst:"Dotychczasowy PIN przestanie działać na wszystkich urządzeniach tej osoby. Postępy się nie zmienią.",ok:"Nadaj nowy PIN"}).then(function(y){if(!y)return;
+    api({op:"upin",key:u.key}).then(function(r){if(!r.ok){if(r.error!=="pin")toast(r.error,1);return}
+     QOkno.pytaj({tytul:"Nowy PIN: "+r.name,tekst:"Przekaż go tej osobie. Po zamknięciu okna nie da się go ponownie wyświetlić.",html:'<div class="qo-link" id="npin" style="font-size:28px;letter-spacing:.15em;text-align:center">'+esc(r.nowyPin)+'</div>',ok:"Gotowe",bezAnuluj:true})}).catch(function(){toast("Brak połączenia z serwerem.",1)})})}});
   q("[data-uon]",function(b){b.onchange=function(){send({op:"uset",key:d.users[+b.getAttribute("data-uon")].key,on:b.checked})}});
   bindTerms(d,send);
   $("ga").onsubmit=function(e){e.preventDefault();var n=$("gn").value.trim();if(n)send({op:"gadd",name:n,decks:[]})};

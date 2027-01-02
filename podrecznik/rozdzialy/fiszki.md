@@ -6,6 +6,8 @@ Nauka z fiszek z powtórkami rozłożonymi w czasie. Dostęp mają tylko osoby d
 
 Uczestnik zakłada konto w karcie „Pierwsze wejście”: pseudonim, PIN i kod zaproszenia grupy (link `fiszki/?k=KOD` i kod QR wpisują kod same). Gdy grupa ma **listę numerów albumu**, konto zakłada tylko osoba z listy, jej pseudonimem jest numer albumu, a kodu nie trzeba; osoba usunięta z listy traci dostęp. Później wchodzi się w karcie „Mam konto”.
 
+**Zapomniany PIN.** Serwer przechowuje tylko skrót PIN-u, więc nikt nie może go odczytać. W panelu → Dostęp → Uczestnicy przycisk „Nowy PIN” losuje sześć cyfr i pokazuje je raz. Stary PIN przestaje działać, a konto i postępy zostają. Przed podaniem nowego PIN-u upewnij się, że prośba pochodzi od właściciela konta, na przykład z jego poczty uczelnianej.
+
 Grupa widzi tylko swoje talie. Talie nazwane „Przedmiot / część” (np. „Analiza rzeczywista i zespolona / KP5”) tworzą u uczestnika jeden **blok przedmiotu** z wyborem części. Wpis „Przedmiot / *” w grupie daje cały przedmiot, także części dodane później.
 
 ## Sesja nauki
@@ -65,7 +67,7 @@ Pod adresem `nowy/fiszki/` działa nowa wersja strony uczestnika: te same konta,
 
 `fiszki/#admin` (PIN) ma zakładki:
 
-**Postępy**: osoby (widziane i opanowane karty, do powtórki, trafne odpowiedzi, „Na pewno” potwierdzone, ostatnia nauka, pudełka), **Najtrudniejsze karty** i **Pewność a wynik** w talii. **Aktywność**: wejścia każdej osoby (dziś, 7 i 30 dni, od początku), dni z wejściem, ostatnie wejście, wykres 30 dni, filtr grupy, numery z listy bez konta, sposób nauki i CSV. **Talie**: dodawanie, edycja, włączanie i usuwanie kart, zmiana nazwy talii. **Import z quizu**: pytania z kategorii quizu jako karty (pytanie na przód, poprawna odpowiedź i wyjaśnienie na tył; powtórzenia są pomijane). **Dostęp**: grupy z kodami, linkami i kodami QR zaproszeń, talie grupy, listy numerów albumu, terminy kolokwiów, uczestnicy (wyłączenie, usunięcie). Nowy kod unieważnia stary bez wylogowania zarejestrowanych. Usunięcie grupy przenosi uczestników do wskazanej grupy albo zostawia ich bez grupy z zablokowanym dostępem; konta i postępy zostają.
+**Postępy**: osoby (widziane i opanowane karty, do powtórki, trafne odpowiedzi, „Na pewno” potwierdzone, ostatnia nauka, pudełka), **Najtrudniejsze karty** i **Pewność a wynik** w talii. **Aktywność**: wejścia każdej osoby (dziś, 7 i 30 dni, od początku), dni z wejściem, ostatnie wejście, wykres 30 dni, filtr grupy, numery z listy bez konta, sposób nauki i CSV. **Talie**: dodawanie, edycja, włączanie i usuwanie kart, zmiana nazwy talii. **Import z quizu**: pytania z kategorii quizu jako karty (pytanie na przód, poprawna odpowiedź i wyjaśnienie na tył; powtórzenia są pomijane). **Dostęp**: grupy z kodami, linkami i kodami QR zaproszeń, talie grupy, listy numerów albumu, terminy kolokwiów, uczestnicy (wyłączenie, nowy PIN, usunięcie). Nowy kod unieważnia stary bez wylogowania zarejestrowanych. Usunięcie grupy przenosi uczestników do wskazanej grupy albo zostawia ich bez grupy z zablokowanym dostępem; konta i postępy zostają.
 
 ## Metryki
 
@@ -85,4 +87,4 @@ Najtrudniejsze karty są uporządkowane według odsetka błędów, a przy remisi
 
 ## Dane
 
-Pseudonim albo numer albumu, skrót PIN-u, postępy, dziennik odpowiedzi i wejść. Usunięcie uczestnika w panelu kasuje konto razem z postępami, dziennikiem i wejściami; osoba może potem założyć konto od nowa (tak też resetuje się zapomniany PIN). Arkusz Q Fiszek pobiera raport co 5 minut (karty Uczestnicy, Postępy i zakładki kart), a karty Sterowanie i wszystkie zakładki kart publikuje co minutę.
+Pseudonim albo numer albumu, skrót PIN-u, postępy, dziennik odpowiedzi i wejść. Usunięcie uczestnika w panelu kasuje konto razem z postępami, dziennikiem i wejściami; osoba może potem założyć konto od nowa. Arkusz Q Fiszek pobiera raport co 5 minut (karty Uczestnicy, Postępy i zakładki kart), a karty Sterowanie i wszystkie zakładki kart publikuje co minutę.

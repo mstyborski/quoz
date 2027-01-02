@@ -465,6 +465,15 @@ async function admin(sql: Sql, d: O, c: C) {
     if (!r.ok) return r;
     return { ...(await accessView(sql)), msg: r.msg };
   }
+  if (op === 'upin') {
+    // Nowy PIN zamiast zapomnianego: losuje go serwer i oddaje tylko w tej odpowiedzi, w bazie zostaje skrót. Konto i postępy się nie
+    // zmieniają, a stary PIN przestaje działać na wszystkich urządzeniach. Kasujemy też licznik błędnych prób tego konta.
+    const key = String(d.key ?? ''), nowy = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
+    const [u] = await sql`update qfiszki.uczestnicy set pin = ${await hashPin(nowy)}, zmiana = now() where klucz = ${key} returning pseudonim`;
+    if (!u) return { ok: 0, error: 'Nie ma takiego uczestnika.' };
+    await sql`delete from wspolne.limity where starts_with(klucz, ${'qf_ucz|' + djb(key) + '|'})`;
+    return { ok: 1, name: u.pseudonim, nowyPin: nowy };
+  }
   if (op === 'uset' || op === 'gadd' || op === 'gset' || op === 'gdel') {
     const r: O = await sql.begin(async (t) => {
       const tx = t as unknown as Sql;
