@@ -26,7 +26,8 @@ const pliki = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.is
 rmSync(DIST, { recursive: true, force: true }); mkdirSync(DIST);
 
 // ---- aplikacja ----
-const POMIN = ['narzedzia', 'apps_script.gs', 'README.md', join('mowione', 'README.md'), join('mowione', 'ipad')];
+const POMIN = ['narzedzia', 'apps_script.gs', 'README.md', join('mowione', 'README.md'), join('mowione', 'ipad'),
+  join('data', 'arkusze'), join('data', 'opowiesci')];     // płatne treści wydaje tylko serwer (docs/ARCHITEKTURA.md 5a)
 const M = join(REPO, 'matura');
 cpSync(M, A, { recursive: true, filter: (z) => !POMIN.includes(relative(M, z)) });
 for (const f of readdirSync(REPO)) if (/^(quoz-[\w-]+|haptyka)\.js$/.test(f)) cpSync(join(REPO, f), join(A, f));

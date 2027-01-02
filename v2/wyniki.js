@@ -7,7 +7,8 @@
   var CSS = `
 .qw{position:fixed;inset:0;overflow:hidden;background:var(--bg);--ac:var(--accent);--ac2:color-mix(in srgb,var(--accent) 65%,var(--text));--b1:color-mix(in srgb,var(--bar) 82%,var(--accent));--b2:color-mix(in srgb,var(--bar) 90%,#000);--win:#ffdf87;--sky:color-mix(in srgb,var(--bg) 86%,#4b3a7a)}
 .qw.jasna{--b1:color-mix(in srgb,var(--accent) 72%,#10141c);--b2:color-mix(in srgb,var(--accent) 52%,#10141c);--win:#ffe9a8;--sky:color-mix(in srgb,var(--bg) 84%,var(--accent))}
-.qw .st{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:linear-gradient(var(--bg),var(--sky));font-family:Inter,Arial,sans-serif;color:var(--text);line-height:1.3}
+.qw .st{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:visible;border-radius:0;background:none;clip-path:inset(0 -3000px);font-family:Inter,Arial,sans-serif;color:var(--text);line-height:1.3}
+.qw .st::before{content:'';position:absolute;inset:0 -3000px;background:linear-gradient(var(--bg),var(--sky))}
 .qw .st *{position:absolute;box-sizing:border-box}.qw .st .in,.qw .st .in *{position:static}
 .qw .e{left:80px;top:36px;font-size:28px;color:var(--muted);white-space:nowrap}
 .qw h1.big{left:80px;top:74px;margin:0;font-size:64px;line-height:76px;color:var(--ac);white-space:nowrap;overflow:hidden}
@@ -28,7 +29,7 @@
 .qw .bd{left:7%;right:7%;height:900px;top:960px;clip-path:polygon(0 60px,14% 60px,14% 32px,30% 32px,30% 0,70% 0,70% 32px,86% 32px,86% 60px,100% 60px,100% 100%,0 100%);background:linear-gradient(90deg,var(--b1),var(--b2) 70%,rgba(0,0,0,.6))}
 .qw .wn{inset:78px 10% 0;opacity:.16;transition:opacity 1.2s .9s;background:repeating-linear-gradient(0deg,var(--b2) 0 14px,transparent 14px 38px),repeating-linear-gradient(90deg,var(--b2) 0 6px,var(--win) 6px 18px)}
 .qw .lit .wn{opacity:.95}
-.qw .street{left:0;right:0;top:958px;bottom:0;background:var(--bg);border-top:4px solid var(--ac)}
+.qw .street{left:-3000px;right:-3000px;top:958px;bottom:0;background:var(--bg);border-top:4px solid var(--ac)}
 .qw .beam{bottom:0;width:360px;height:1300px;margin-left:-180px;transform-origin:50% 100%;clip-path:polygon(47% 100%,53% 100%,100% 0,0 0);background:linear-gradient(0deg,var(--ac2),transparent 92%);opacity:.17}
 .qw .b1{animation:qwa 9s ease-in-out infinite alternate}.qw .b2{animation:qwb 11s ease-in-out infinite alternate}
 @keyframes qwa{from{transform:rotate(-24deg)}to{transform:rotate(4deg)}}@keyframes qwb{from{transform:rotate(24deg)}to{transform:rotate(-6deg)}}
@@ -170,7 +171,8 @@ html.q-calm .qw :is(.cf,.bb){display:none}
     }
   };
 
-  function fit() { if (!S) return; var w = innerWidth, h = innerHeight, s = Math.min(w / 1920, h / 1080); S.el.querySelector('.st').style.transform = 'translate(' + (w - 1920 * s) / 2 + 'px,' + (h - 1080 * s) / 2 + 'px) scale(' + s + ')'; }
+  // Scena kończy się nad paskiem prowadzenia (pasek chowa się przesunięciem, więc offsetTop się nie zmienia i scena nie skacze).
+  function fit() { if (!S) return; var b = document.querySelector('.hostbar'), w = innerWidth, h = b && b.offsetTop > innerHeight / 2 ? b.offsetTop : innerHeight, s = Math.min(w / 1920, h / 1080); S.el.querySelector('.st').style.transform = 'translate(' + (w - 1920 * s) / 2 + 'px,' + (h - 1080 * s) / 2 + 'px) scale(' + s + ')'; }
   addEventListener('resize', fit);
   function light() { var m = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g) || [0, 0, 0]; return .3 * m[0] + .59 * m[1] + .11 * m[2] > 140; }
   function stop() { if (S) S.t.forEach(clearTimeout); S = null; }
@@ -200,6 +202,7 @@ html.q-calm .qw :is(.cf,.bb){display:none}
       S.wait = 1; S.rows = rows(true); w.draw(true); S.el.offsetWidth;
       later(function () { S.wait = 0; S.el.classList.remove('still'); S.rows = rows(); w.draw(false); }, 600);
     },
+    fit: fit,
     stop: stop
   };
 })();

@@ -1,16 +1,11 @@
-# QUOZ: publikacja stron na GitHub Pages z zestawu bez płatnych treści (.github/zestaw.mjs, docs/ARCHITEKTURA.md 5a).
-# PRZYGOTOWANA, NIEWŁĄCZONA. Dziś strony publikuje GitHub wprost z gałęzi main. Ręczne uruchomienie bez zaznaczonego pola tylko buduje
-# i sprawdza zestaw. Włączenie (po zgodzie właściciela): Settings → Pages → Source: „GitHub Actions”, uruchomienie z polem „publikuj”,
-# a po sprawdzeniu stron dopisanie wyzwalacza `push: { branches: [main] }` i zmiana warunku zadania `publikacja`.
+# QUOZ: publikacja stron na GitHub Pages po każdym pushu na main (od 2027-01-01), z zestawu bez płatnych treści (.github/zestaw.mjs).
+# Źródło w Settings → Pages: „GitHub Actions”. Gdy zestaw nie przejdzie kontroli, na stronach zostaje poprzednia wersja (docs/ARCHITEKTURA.md 5a).
 name: Strony – publikacja
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      publikuj:
-        description: Opublikuj zestaw (wymaga źródła „GitHub Actions” w ustawieniach Pages)
-        type: boolean
-        default: false
 
 concurrency:
   group: pages
@@ -31,7 +26,6 @@ jobs:
   publikacja:
     name: Publikacja
     needs: zestaw
-    if: inputs.publikuj
     runs-on: ubuntu-latest
     permissions:
       pages: write

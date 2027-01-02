@@ -128,7 +128,19 @@ with sync_playwright() as p:
     for w, h in [(1920, 1080), (1280, 720)]:
         tv.set_viewport_size({"width": w, "height": h}); time.sleep(.4)
         check("długie pytanie mieści się w %d×%d" % (w, h), tv.evaluate("document.querySelector('.wrap').getBoundingClientRect().height<=innerHeight+3"))
-    shot(tv, "tv-dlugie"); check("bez błędów JS " + str(errs), not errs)
+    shot(tv, "tv-dlugie")
+    # skórka Gatsby: pytanie grubszym krojem i 1,5 raza większe, długie nadal się mieści; inne skórki bez zmian
+    FQ = "(()=>{const e=document.querySelector('.qbig,.qph'),s=getComputedStyle(e);return[s.fontFamily.includes('Josefin')&&s.fontWeight==='600'&&document.fonts.check('600 30px \"Josefin Sans\"','aą'),parseFloat(s.fontSize)]})()"
+    SK = "k=>{localStorage.setItem('quoz_profil',JSON.stringify({skin:k}))}"
+    def skora(pg, k, sel): pg.evaluate(SK, k); pg.reload(); pg.wait_for_selector(sel); pg.wait_for_timeout(900); return pg.evaluate(FQ)
+    tv.set_viewport_size({"width": 1920, "height": 1080}); g = skora(tv, "gatsby", ".qbig"); shot(tv, "tv-gatsby-dlugie")
+    check("Gatsby: długie pytanie mieści się, krój Josefin Sans (%s)" % g, g[0] and g[1] >= 44 and tv.evaluate("document.querySelector('.wrap').getBoundingClientRect().height<=innerHeight+3"))
+    v[1] = "Które jezioro w Polsce jest najgłębsze?"; adm(op="qsave", row=q["row"], orig=adm(op="load")["questions"][[x["row"] for x in adm(op="load")["questions"]].index(q["row"])]["v"][1], v=v); time.sleep(1)
+    g = skora(tv, "gatsby", ".qbig"); m0 = skora(tv, "morska", ".qbig"); check("ekran dla sali: Gatsby 1,5 raza większe niż Morska (%s, %s)" % (g, m0), g[0] and not m0[0] and 1.45 < g[1] / m0[1] < 1.55)
+    host("reset"); ph.evaluate(SK, "gatsby"); ph.reload(); ph.wait_for_timeout(1500)   # po nowej grze gracz dołącza jeszcze raz
+    if ph.query_selector("#go"): ph.fill("#nm", "Ala"); ph.click("#go"); ph.wait_for_timeout(800)
+    host("start"); ph.wait_for_selector("h1.big", timeout=8000); shot(ph, "telefon-start"); g = skora(ph, "gatsby", ".qph"); shot(ph, "telefon-gatsby"); m0 = skora(ph, "morska", ".qph")
+    check("telefon: Gatsby większe i grubsze (%s, %s)" % (g, m0), g[0] and not m0[0] and 1.4 < g[1] / m0[1] < 1.55); check("bez błędów JS " + str(errs), not errs)
     br.close()
 
 bad = [n for n, ok in results if not ok]

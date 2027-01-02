@@ -89,7 +89,8 @@ with sync_playwright() as p:
 
     # klucz prośby zapamiętany tylko na urządzeniu (link z postu, bez #)
     pg = nowa(); WL['on'] = False; pg.goto(STARY + 'matura/proba/'); pg.evaluate("k=>localStorage.setItem('qm_proba_klucz',k)", K); WL['on'] = True
-    pg.goto(STARY + 'matura/proba/?x'); ok(czekaj(pg, NOWY + 'proba/?x#' + K), 'formularz: zapamiętana prośba przechodzi razem z uczniem'); pg.context.close()
+    WL['api'] = False   # klucz jest zmyślony: po odpowiedzi serwera formularz usunąłby go z adresu, zanim test zdąży sprawdzić
+    pg.goto(STARY + 'matura/proba/?x'); ok(czekaj(pg, NOWY + 'proba/?x#' + K), 'formularz: zapamiętana prośba przechodzi razem z uczniem'); pg.context.close(); WL['api'] = True
 
     # aplikacja z ikony: wiadomość, bez samoczynnego przeniesienia
     WL['on'] = False; pg = nowa("Object.defineProperty(navigator,'standalone',{get:()=>true})"); zaloguj(pg, STARY + 'matura/'); WL['on'] = True

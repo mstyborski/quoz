@@ -64,6 +64,9 @@ with sync_playwright() as p:
     check("Liczba: 29,5 przy 29±2 poprawne, punkty %d" % a[6], a[5] == 1 and 0 < a[6] < 1000)
     check("Liczba: 40 niepoprawne", b[5] == 0 and b[6] == 0)
     check("Liczba: TV rysuje rozkład na osi", tv.locator("svg.strip").count() >= 1)
+    os_ = lambda v, q: tv.evaluate("a=>{var d=document.createElement('div');d.innerHTML=stripHtml(a[0],a[1],true);return[].map.call(d.querySelectorAll('text'),function(t){return t.textContent})}", [v, q])
+    check("Liczba: przy całkowitych odpowiedziach oś ma całkowite końce", os_([12], {"val": 20, "tol": 0}) == ["11", "21"] and os_([1, 3], {"val": 5, "tol": 0}) == ["0", "6"])
+    check("Liczba: przy ułamkach końce osi zostają ułamkowe", os_([1.5, 2], {"val": 1.7, "tol": 0.1}) == ["1,47", "2,03"])
     check("Liczba: telefon pokazuje poprawną wartość", "29 (± 2)" in P["Bartek"].inner_text("body"))
     host("next"); time.sleep(1); host("reveal"); host("next")
     # --- tryb dowolny ---
