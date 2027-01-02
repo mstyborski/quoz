@@ -8,6 +8,7 @@
 #         bash tests/supabase/uruchom.sh qkolo      (Q Koło: test API i e2e ucznia, tablicy i panelu; „qkolo serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh qimpreza   (Q Impreza: test API i e2e gościa, panelu i ekranu sali; „qimpreza serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh qregaty    (Q Regaty: test API i e2e pamiętnika, mapy i wczytywania pliku; „qregaty serwer” – sam serwer)
+#         bash tests/supabase/uruchom.sh qgra       (gra dla bliskich nowy/gra/: test API i e2e z czterema telefonami i ekranem sali; „qgra serwer” – sam serwer)
 #         bash tests/supabase/uruchom.sh limity     (limity prób PIN-ów i kodów we wszystkich dziewięciu modułach, około minuty)
 #         bash tests/supabase/uruchom.sh logowanie  (Q Matura: tylko logowanie przez Google, Apple i e-mail na atrapie Supabase Auth)
 #         bash tests/supabase/uruchom.sh serwer     (tylko baza i serwer na porcie 8794, do ręcznego oglądania)
@@ -130,6 +131,17 @@ if [[ "${1:-}" == qregaty ]]; then   # Q Regaty: serwer na porcie 8802, test API
   FAIL=0
   node tests/supabase/qregaty_test.js http://localhost:8802 || FAIL=1
   python3 tests/e2e_regaty.py http://localhost:8802 ${REGATY_SHOTS:-} || FAIL=1
+  exit $FAIL
+fi
+if [[ "${1:-}" == qgra ]]; then   # Gra dla bliskich: serwer na porcie 8803, test API i test e2e
+  "$DENO" run --allow-net --allow-read --allow-env tests/supabase/serwer_qgra.ts 8803 > /tmp/quoz_qgra.log 2>&1 &
+  SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT
+  for i in $(seq 1 60); do curl -sf "http://localhost:8803/exec?action=config" >/dev/null && break; sleep 1; done
+  curl -sf "http://localhost:8803/exec?action=config" >/dev/null || { cat /tmp/quoz_qgra.log; exit 1; }
+  if [[ "${2:-}" == serwer ]]; then echo "Serwer: http://localhost:8803/nowy/gra/  (Ctrl+C kończy)"; wait $SRV; exit; fi
+  FAIL=0
+  node tests/supabase/qgra_test.js http://localhost:8803 || FAIL=1
+  python3 tests/e2e_gra.py http://localhost:8803 ${GRA_SHOTS:-} || FAIL=1
   exit $FAIL
 fi
 if [[ "${1:-}" == qtest ]]; then   # Q Test: serwer na porcie 8795, e2e_test.py i symulacja 65 osób naraz

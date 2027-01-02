@@ -17,7 +17,8 @@
     matura: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qmatura',    // Q Matura (Supabase od 2026-12-09)
     kolo: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qkolo',       // Q Koło – kółko olimpijskie (od 2026-12-11)
     impreza: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qimpreza', // Q Impreza – zaproszenie, odpowiedzi, kto co przynosi (od 2026-12-16)
-    regaty: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qregaty'    // Q Regaty – pamiętnik startów i mapa, na razie tylko dla właściciela (od 2026-12-27)
+    regaty: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qregaty',   // Q Regaty – pamiętnik startów i mapa, na razie tylko dla właściciela (od 2026-12-27)
+    gra: 'https://gdpleiaywthxlvdpnhml.supabase.co/functions/v1/qgra'         // Gra dla bliskich (nowy/gra/): krótki quiz zakładany linkiem, bez PIN-u (od 2027-01)
   };
   // Strony z opisem modułów (link „Poleć Q Maturę” w aplikacji). Po przejściu na własną domenę wystarczy zmienić adres tutaj.
   window.QUOZ_STRONY = window.QUOZ_STRONY || {

@@ -145,3 +145,13 @@ bash tests/supabase/uruchom.sh qregaty           # qregaty_test.js (API: dostęp
 REGATY_SHOTS=/tmp/zrzuty bash tests/supabase/uruchom.sh qregaty     # to samo ze zrzutami ekranu
 bash tests/supabase/uruchom.sh qregaty serwer    # tylko baza i serwer: http://localhost:8802/regaty/
 ```
+
+## Gra dla bliskich (`nowy/gra/`)
+
+Serwer `supabase/functions/qgra` na lokalnym Postgresie (port 8803, zmyślone pytania):
+
+```
+bash tests/supabase/uruchom.sh qgra             # qgra_test.js (API) i e2e_gra.py (cztery telefony i ekran sali, trzy style)
+GRA_SHOTS=/tmp/zrzuty bash tests/supabase/uruchom.sh qgra     # to samo ze zrzutami ekranu (katalog musi istnieć)
+bash tests/supabase/uruchom.sh qgra serwer      # tylko baza i serwer: http://localhost:8803/nowy/gra/
+```
