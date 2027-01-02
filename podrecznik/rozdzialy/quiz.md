@@ -62,6 +62,8 @@ Reakcje są domyślnie włączone. Wyłącza je przełącznik w zakładce Prowad
 
 Quiz jest otwarty w oknie „otwarty od–do”, a każdy rozwiązuje go sam, w dowolnej chwili. Punktacja jak na żywo. Prowadzący ustala **limit prób** i **zasadę punktów**: najlepsza próba albo tylko pierwsza. „Odblokowane pytania” udostępniają pytania stopniowo. Po grze uczestnik widzi swoje miejsce, odsetek graczy z niższym wynikiem i pierwszą dziesiątkę; ranking po grze można wyłączyć. Pseudonim jest zarezerwowany dla urządzenia, które użyło go pierwsze.
 
+**Powrót do przerwanej gry.** Po odświeżeniu albo zamknięciu strony gra wraca na tym samym urządzeniu do tego samego pytania, z zachowanym wynikiem i serią. Czas pytania biegnie także wtedy, gdy strona jest zamknięta, a na rozstrzygnięte pytanie nie można odpowiedzieć ponownie. Po powrocie pod odpowiedzią i na ekranie przerwy jest przycisk „Zakończ tę grę”: zapisuje dotychczasowy wynik jako podejście i zwalnia telefon dla kolejnej osoby. Zapis gry znika po tygodniu albo po zmianie zestawu pytań; jeśli nie ustawiono „otwarty od”, zestaw zmienia się codziennie.
+
 ## Grand Prix
 
 Cykl rund Wyzwania z sumą punktów. Rundy, ich daty i pule pytań (kategorie) wpisuje się w karcie **Terminarz GP** arkusza, a arkusz przesyła terminarz do bazy. Runda jest otwarta według dat albo ręcznego wpisu Otwarta/Zamknięta. Ustawienia: nazwa sezonu, liczba pytań w rundzie, limit prób w rundzie i zasada punktów. Klasyfikacja jest pod `v2/#gp` i w karcie Klasyfikacja GP.

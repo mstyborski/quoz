@@ -45,9 +45,13 @@ jobs:
       - name: Sprawdzenie typów serwerów
         run: deno check supabase/functions/*/index.ts
 
+  testy-gry:
+    name: Testy gry
+    uses: ./.github/workflows/testy-gry.yml
+
   wdrozenie:
     name: Wdrożenie na Supabase
-    needs: testy
+    needs: [testy, testy-gry]
     runs-on: ubuntu-latest
     environment: produkcja
     env:

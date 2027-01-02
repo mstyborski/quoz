@@ -1,0 +1,34 @@
+# Testy gry (Q Quiz): te same co „bash tests/supabase/uruchom.sh qquiz” – cała gra w przeglądarce, obciążenie 65 graczy, zabezpieczenia
+# i quizy bliskich na lokalnym Postgresie. Uruchamia je supabase.yml; bez ich zaliczenia serwer się nie wdroży.
+# Zadanie nie używa sekretów i nie łączy się z produkcyjną bazą.
+name: Testy gry
+
+on:
+  workflow_call:
+  # PRÓBA
+  push:
+    branches: [claude/project-thread-fym1pm]
+
+permissions:
+  contents: read
+
+jobs:
+  quiz:
+    name: Q Quiz – cała gra
+    runs-on: ubuntu-24.04   # ma Postgres 16
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with: { deno-version: v2.x }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Przeglądarka
+        run: |
+          pip install playwright openpyxl
+          playwright install --with-deps chromium
+      - name: Testy
+        run: bash tests/supabase/uruchom.sh qquiz
+      - name: Log serwera
+        if: failure()
+        run: cat /tmp/quoz_qquiz.log /tmp/quoz_supabase.log || true

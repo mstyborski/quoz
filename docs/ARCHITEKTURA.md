@@ -111,7 +111,8 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   `text/plain` co w Apps Script. `verify_jwt = false`, więc strony nie wysyłają żadnego klucza Supabase.
 - **Dostęp do bazy ma tylko serwer** (rola `postgres` przez `SUPABASE_DB_URL`). Wszystkie tabele mają RLS bez polityk,
   role `anon` i `authenticated` nie mają uprawnień. PIN-y są haszowane (PBKDF2), nie leżą w bazie jawnym tekstem.
-- **Wdrażanie wyłącznie przez GitHub Actions** (`.github/workflows/supabase.yml`) po pushu na `main`. Sekrety leżą
+- **Wdrażanie wyłącznie przez GitHub Actions** (`.github/workflows/supabase.yml`) po pushu na `main`, dopiero gdy przejdą
+  migracje na czystej bazie, sprawdzenie typów i testy całej gry (`testy-gry.yml`, zestaw `uruchom.sh qquiz`). Sekrety leżą
   tylko w ustawieniach repozytorium. Środowisko Claude nie łączy się z Supabase i nie widzi danych produkcyjnych.
 - **Dziennik zdarzeń ucznia** (`qmatura.zdarzenia`): próby, samoocena, pominięcia, animacje, wejścia, serie zadań, czytanie rozwiązań, wzory, zmiany puli i ustawień,
   tylko dopisywane, z unikalnym `uid` w obrębie ucznia. Stan ucznia, karta Zgłoszenia (najnowsza samoocena zadania)
