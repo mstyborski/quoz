@@ -93,4 +93,4 @@ Najtrudniejsze karty są uporządkowane według odsetka błędów, a przy remisi
 
 ## Dane
 
-Pseudonim albo numer albumu, skrót PIN-u, postępy, dziennik odpowiedzi i wejść. Usunięcie uczestnika w panelu kasuje konto razem z postępami, dziennikiem i wejściami; osoba może potem założyć konto od nowa. Arkusz Q Fiszek pobiera raport co 5 minut (karty Uczestnicy, Postępy i zakładki kart), a karty Sterowanie i wszystkie zakładki kart publikuje co minutę.
+Pseudonim albo numer albumu, skrót PIN-u, postępy, dziennik odpowiedzi i wejść. Usunięcie uczestnika w panelu kasuje konto razem z postępami, dziennikiem i wejściami; osoba może potem założyć konto od nowa. Konta studentów ARiZ i AM3 z semestru zimowego 2026/27 trzeba usunąć najpóźniej 30 września 2027 roku; tę datę student widzi przy zakładaniu konta. Arkusz Q Fiszek pobiera raport co 5 minut (karty Uczestnicy, Postępy i zakładki kart), a karty Sterowanie i wszystkie zakładki kart publikuje co minutę.

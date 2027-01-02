@@ -41,7 +41,7 @@ with sync_playwright() as p:
         if SHOTS: g.wait_for_timeout(300); g.screenshot(path=f'{SHOTS}/{n}.png', full_page=True)
     puste = lambda g: g.wait_for_function('JSON.parse(localStorage.getItem("qf_pend")||"[]").length===0')
     g = strona(kod='?k=abc234'); g.wait_for_selector('#lf'); zrzut(g, 'logowanie')
-    ok('Co zyskujesz' in g.inner_text('.okon') and 'Co trzeba wiedzieć' in g.inner_text('.okon'), 'pierwsze wejście: plusy i minusy konta')
+    ok('Co zyskujesz' in g.inner_text('.okon') and 'Co trzeba wiedzieć' in g.inner_text('.okon') and '30 września 2027' in g.inner_text('.okon'), 'pierwsze wejście: plusy i minusy konta')
     ok(g.input_value('#kc') == 'ABC234', 'kod z linku zaproszenia w formularzu')
     g.fill('#nm', 'Ola'); g.fill('#pn', '1234'); g.fill('#pn2', '1235'); g.click('#lb'); ok('różnią' in g.inner_text('#le'), 'dwa różne PIN-y zatrzymane')
     g.fill('#pn2', '1234'); g.click('#lb'); g.wait_for_selector('.k')
