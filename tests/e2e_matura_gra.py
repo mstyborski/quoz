@@ -43,7 +43,7 @@ with sync_playwright() as p:
         ok('Trafienie' in runda(G, 9), 'rewanż: trafienie'); ok('Kolejne wysokości: 16, 21, 24, 25, 24, 21, 16, 9, 0.' in runda(G, 7), 'rewanż: po pudle widać cały lot'); runda(G, 7)
         G.click('#dr'); ok(G.locator('#panel .katex').count() == 8 and G.locator('.katex-error').count() == 0 and mieści(G), 'wzór złożony w KaTeX'); zr and zrzut(pg, zr + '3_wzor'); G.click('#ok'); runda(G, 40)
         zr and zrzut(pg, zr + '4_zadanie'); G.click('#odp button >> nth=3'); ok('dalej maleje o 2' in G.inner_text('#txt'), 'zadanie: objaśnienie błędnej odpowiedzi')
-        G.click('#odp button >> nth=1'); G.click('#ok'); ok('Prawo dało przewagę' in G.inner_text('#panel') and '1,5' in G.inner_text('.por') and '0,3' in G.inner_text('.por'), 'podsumowanie: średnie odległości'); zr and zrzut(pg, zr + '5_koniec')
+        G.click('#odp button >> nth=1'); G.click('#ok'); ok('opór powietrza' in G.inner_text('#panel') and G.locator('.tor path').count() == 3 and mieści(G), 'po grze: prawdziwy tor i opór powietrza'); zr and zrzut(pg, zr + '6_tor'); G.click('#ok'); ok('Prawo dało przewagę' in G.inner_text('#panel') and '1,5' in G.inner_text('.por') and '0,3' in G.inner_text('.por'), 'podsumowanie: średnie odległości'); zr and zrzut(pg, zr + '5_koniec')
 
     # --- uczeń PP: pytanie przed tematem, cała gra, zadania ---
     pg = wejdz(K1); stan = "JSON.stringify([S.attempts,S.days,forecast(),reqStates()])"; przed = pg.evaluate(stan)
