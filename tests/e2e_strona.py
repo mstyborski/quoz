@@ -58,7 +58,7 @@ with sync_playwright() as p:
     if SHOTS: pg.screenshot(path=f'{SHOTS}/strona-kod.png')
     pg.fill('#kodp', 'AB'); pg.press('#kodp', 'Enter'); ok('cztery znaki' in pg.inner_text('#kerr'), 'za krótki kod')
     pg.fill('#kodp', 'QQQQ'); pg.press('#kodp', 'Enter'); pg.wait_for_selector('#kerr.err:has-text("Nie ma trwającej gry")'); ok(True, 'nieznany kod')
-    pg.keyboard.press('Escape'); ok(pg.locator('input').count() == 0, 'zamknięte okno nie zostawia pola')
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(100); ok(pg.locator('input').count() == 0, 'zamknięte okno nie zostawia pola')
     proba['test'] = 1
     for kod, cel in (('abcd', '/impo/?g=ABCD'), ('WXYZ', '/pytania/?s=WXYZ'), ('QQQQ', '/test/?t=ariz&k=QQQQ'), ('a1b2c', '/v2/?q=a1b2c'), ('ABCDEFGH', '/impreza/?w=ABCDEFGH')):
         pg.goto(URL); pg.click('.sce [data-a=kod]'); pg.fill('#kodp', kod)

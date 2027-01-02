@@ -100,7 +100,7 @@
     }
     pisz(siec ? 'Brak połączenia z serwerem. Spróbuj jeszcze raz.' : 'Nie ma trwającej gry z tym kodem. Sprawdź znaki na ekranie.', 1);
   }
-  $$('[data-a=kod]').forEach((b) => { b.onclick = okno; });
+  $$('[data-a=kod]').forEach((b) => { b.onclick = () => { if (window.QZrodla) QZrodla.krok('wybor'); okno(); }; });
   $$('[data-a=panel]').forEach((b) => { b.onclick = () => window.QNav && QNav.open(); });
   maluj(); rys(); ruch();
 })();

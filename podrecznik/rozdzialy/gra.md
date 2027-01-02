@@ -38,3 +38,22 @@ Gra bierze włączone pytania tekstowe A–D z kategorii „Dziadkowie kontra wn
 ## Dane
 
 Serwer zapisuje tylko imię i odpowiedzi. Gra jest dostępna przez dobę, potem serwer ją usuwa.
+
+## Skąd przychodzą goście
+
+Zestawienie jest pod adresem `nowy/zrodla/` (PIN właściciela). Źródło pochodzi z dopisku w adresie, na przykład `?z=uczelnia`. Na tej samej stronie powstaje adres i kod QR dla nowego miejsca. Bez dopisku wejście trafia do „Inne”.
+
+| Etap | Co liczy |
+|---|---|
+| otwarcia strony | otwarcia strony głównej, bez odświeżeń |
+| wybór gry | dotknięcie Quizu, Głosowania, Impostora lub Pytań albo „Dołączam do gry”, raz na otwarcie strony |
+| otwarcia quizu | otwarcia strony `nowy/gra/`, bez gości wchodzących z zaproszenia |
+| założone gry | gry założone przez osoby z tego źródła |
+| rozpoczęte | gry, w których padło pierwsze pytanie |
+| ukończone | gry, które doszły do podium, także zakończone wcześniej |
+
+To liczby zdarzeń, nie osób. Powrotów tej samej osoby nie rozpoznajemy, liczymy tylko wejścia z kodu na karcie po grze („Karta po grze”). Kod mówi, skąd pochodzi link, a nie gdzie jest człowiek. Urządzenia prowadzącego, Fiszki i Kolokwium są poza pomiarem.
+
+## Limit gier i przerwa
+
+Na tej samej stronie ustawia się limit czynnych gier (na początek 10) i przerwę, na przykład na czas kolokwium. Blokują one tylko zakładanie nowych gier, a trwające grają dalej. Czynna gra to taka, w której w ostatniej minucie był połączony co najmniej jeden telefon.

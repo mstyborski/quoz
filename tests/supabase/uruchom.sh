@@ -142,6 +142,7 @@ if [[ "${1:-}" == qgra ]]; then   # Gra dla bliskich: serwer na porcie 8803, tes
   FAIL=0
   node tests/supabase/qgra_test.js http://localhost:8803 || FAIL=1
   python3 tests/e2e_gra.py http://localhost:8803 ${GRA_SHOTS:-} || FAIL=1
+  python3 tests/e2e_zrodla.py http://localhost:8803 ${GRA_SHOTS:-} || FAIL=1
   exit $FAIL
 fi
 if [[ "${1:-}" == qtest ]]; then   # Q Test: serwer na porcie 8795, e2e_test.py i symulacja 65 osób naraz

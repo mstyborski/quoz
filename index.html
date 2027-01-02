@@ -124,6 +124,8 @@ html.qn-prow #qn-door{display:none}
  </div>
  <footer><span>QUOZ · bez logowania, z telefonu lub komputera<br>© 2026 QUOZ · MSt</span><a href="podrecznik/" id="qn-podr">Podręcznik QUOZ</a><a href="#" id="qn-door">Wejście dla prowadzących</a></footer>
 </div>
+<script src="quoz-zrodla.js?v=1" data-krok="strona"></script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.top,a.btn");if(a&&/^(v2|impo|pytania)\//.test(a.getAttribute("href")))QZrodla.krok("wybor")})</script>
 <script src="haptyka.js" defer></script>
 </body>
 </html>

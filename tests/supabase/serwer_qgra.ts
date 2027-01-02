@@ -3,6 +3,7 @@
 // /__czas?s=N przesuwa bieżące pytanie o N sekund, żeby test nie czekał; /__stare postarza wszystkie gry o dobę.
 import postgres from 'npm:postgres@3.4.5';
 import { handle } from '../../supabase/functions/qgra/app.ts';
+import { hashPin } from '../../supabase/functions/_shared/wspolne.ts';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 const PORT = Number(Deno.args[0]) || 8803;
@@ -10,7 +11,9 @@ const sql = postgres(Deno.env.get('DATABASE_URL')!, { prepare: false, max: 6, on
 
 // Zmyślone pytania: 18 w trzech podkategoriach, poprawna zawsze B; do tego wyłączone i liczbowe, których gra nie może pokazać.
 async function reset() {
-  await sql`truncate qgra.gry, qgra.gracze, qgra.odp`;
+  await sql`truncate qgra.gry, qgra.gracze, qgra.odp, qgra.wejscia`;
+  await sql`update qgra.ustawienia set limit_gier = 100, przerwa_od = null, przerwa_do = null`;
+  await sql`insert into wspolne.prowadzacy (login, rola, imie, pin_hash) values ('', 'owner', 'właściciel', ${await hashPin('1213')}) on conflict (login) do update set pin_hash = excluded.pin_hash`;
   await sql`delete from wspolne.limity where klucz like 'qgra_%' or klucz like 'ip|qgra|%'`;
   await sql`delete from qquiz.pytania where prow = ''`;
   const q = (n: number, x: Record<number, string> = {}) => { const v = ['Dziadkowie kontra wnuki', `Pytanie testowe numer ${n}: co babcia odpisze wnukowi na wiadomość?`, `Odpowiedź pierwsza ${n}`, `Odpowiedź druga ${n}`, `Odpowiedź trzecia ${n}`, `Odpowiedź czwarta ${n}`, 'B', 'TAK', 'Tekst', '', '', 'A–D', `Wyjaśnienie do pytania ${n}.`, '', '', ['Świat dziadków', 'Świat wnuków', 'Wspólne'][n % 3]]; for (const k in x) v[k] = x[k]; return v; };

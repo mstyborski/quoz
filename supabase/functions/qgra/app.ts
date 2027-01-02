@@ -1,12 +1,14 @@
 // Gra dla bliskich (nowy/gra/): krótki quiz, który zakłada i prowadzi sam zapraszający, bez konta i bez PIN-u.
 // Kontrakt jak w pozostałych modułach (docs/ARCHITEKTURA.md): POST z JSON jako text/plain, odpowiedź { ok: 1, … } albo { ok: 0, error }.
-//   type 'nowa'   { imie, styl }                 → { kod, klucz, ja }          założenie gry
+//   type 'nowa'   { imie, styl, z? }             → { kod, klucz, ja }          założenie gry
 //   type 'wejdz'  { kod, imie }                  → { klucz, ja }               dołączenie gracza
 //   type 'stan'   { kod, ja?, klucz? }           → stan gry; poprawna odpowiedź dopiero po zakończeniu pytania
 //   type 'odp'    { kod, ja, klucz, czesc, nr, o }                            odpowiedź gracza
 //   type 'prow'   { kod, ja, klucz, op, … }      op: start, dalej, koncz, karty, jeszcze, zamknij, styl, usun
+//   type 'krok'   { k, z? }                                                  pomiar źródeł wejść: jedynka do dziennej sumy (quoz-zrodla.js)
+//   type 'admin'  { pin, op, … }                 op: zrodla { dni }, ustaw { limit, od, do }   zestawienie i ochrona bazy, PIN właściciela
 // Prowadzący to gracz z losowym kluczem znanym tylko jego telefonowi; baza zna skrót. Czas i punkty liczy serwer.
-import { bump, clean, gate, ipOf, json, kodLimit, kodZly, type Sql } from '../_shared/wspolne.ts';
+import { bump, clean, gate, ipOf, json, kodLimit, kodZly, probaPin, type Sql, ZA_DUZO } from '../_shared/wspolne.ts';
 
 const M = 'qgra';
 // deno-lint-ignore no-explicit-any
@@ -117,6 +119,47 @@ export function karty(gracze: { id: number }[], odp: { nr: number; gracz: number
   return w;
 }
 
+// ---------- źródła wejść ----------
+// Etapy z przeglądarki: otwarcie strony głównej, wybór gry, otwarcie strony quizu. Pozostałe liczy serwer z przebiegu gry.
+const KROKI = ['strona', 'wybor', 'quiz'], MAX_ZRODEL = 200;
+async function zrodloOk(sql: Sql, v: unknown): Promise<string> {
+  const z = String(v ?? '').toLowerCase(); if (!/^[a-z0-9][a-z0-9-]{1,29}$/.test(z)) return 'inne';
+  // dopisek może wymyślić każdy, więc liczba różnych nazw jest ograniczona; nadmiar trafia do „inne”
+  const [r] = await sql`select exists (select 1 from qgra.wejscia where zrodlo = ${z}) as jest, (select count(distinct zrodlo) from qgra.wejscia)::int as n`;
+  return r.jest || r.n < MAX_ZRODEL ? z : 'inne';
+}
+async function licz(sql: Sql, zrodlo: string, krok: string) {
+  await sql`insert into qgra.wejscia as w (dzien, zrodlo, krok, ile) values ((now() at time zone 'Europe/Warsaw')::date, ${zrodlo}, ${krok}, 1)
+    on conflict (dzien, zrodlo, krok) do update set ile = w.ile + 1`;
+}
+
+// Nowej gry nie zakłada się w czasie przerwy ani ponad limit; gry już rozpoczęte trwają dalej.
+async function miejsce(sql: Sql): Promise<string> {
+  const [u] = await sql`select limit_gier, coalesce(now() >= przerwa_od and now() < przerwa_do, false) as przerwa, to_char(przerwa_do at time zone 'Europe/Warsaw', 'DD.MM, HH24:MI') as do_ from qgra.ustawienia`;
+  if (u.przerwa) return `Teraz mamy przerwę. Nową grę będzie można założyć od ${u.do_}.`;
+  const [c] = await sql`select count(*)::int as n from qgra.gry g where powstala > now() - interval '24 hours' and faza <> 'kon' and exists (select 1 from qgra.gracze p where p.gra = g.id and p.byl > now() - interval '1 minute')`;
+  return c.n >= u.limit_gier ? 'Wszystkie miejsca są teraz zajęte. Za chwilę któreś się zwolni, spróbuj ponownie za kilka minut.' : '';
+}
+
+async function admin(sql: Sql, d: O, ip: string): Promise<O> {
+  const [t] = await sql`select pin_hash from wspolne.prowadzacy where login = '' and rola = 'owner'`;
+  if (!t || !t.pin_hash) return { ok: 0, error: 'Nie ustawiono PIN-u właściciela (panel Q Matury).' };
+  const r = await probaPin(sql, { mod: 'qgra_pin', ip, dev: d.dev, pin: String(d.pin ?? '').trim(), konta: [{ konto: '', h: t.pin_hash }] });
+  if (r === 'limit') return { ok: 0, error: ZA_DUZO }; if (!r) return { ok: 0, error: 'pin' };
+  if (d.op === 'ustaw') {
+    const n = Number(d.limit), od = d.od ? new Date(String(d.od)) : null, do_ = d.do ? new Date(String(d.do)) : null;
+    if (d.limit === '' || d.limit == null || !Number.isInteger(n) || n < 0 || n > 1000) return { ok: 0, error: 'Limit to liczba od 0 do 1000.' };
+    if (!od !== !do_ || od && isNaN(+od) || do_ && isNaN(+do_)) return { ok: 0, error: 'Podaj początek i koniec przerwy albo zostaw oba pola puste.' };
+    if (od && do_ && od >= do_) return { ok: 0, error: 'Koniec przerwy musi być później niż początek.' };
+    await sql`update qgra.ustawienia set limit_gier = ${n}, przerwa_od = ${od}, przerwa_do = ${do_}`;
+  } else if (d.op !== 'zrodla') return { ok: 0, error: 'unknown op' };
+  const dni = [7, 30, 90, 365].includes(Number(d.dni)) ? Number(d.dni) : 30;
+  const w = await sql`select zrodlo, krok, sum(ile)::int as ile from qgra.wejscia where dzien > (now() at time zone 'Europe/Warsaw')::date - ${dni}::int group by 1, 2`;
+  const [u] = await sql`select limit_gier, przerwa_od, przerwa_do from qgra.ustawienia`;
+  const Z: Record<string, O> = {}; for (const x of w) (Z[x.zrodlo] ||= {})[x.krok] = x.ile;
+  return { ok: 1, dni, zrodla: Object.entries(Z).map(([z, k]) => ({ z, ...k })), ust: { limit: u.limit_gier, od: u.przerwa_od, do: u.przerwa_do } };
+}
+
 // ---------- stan gry ----------
 async function stan(sql: Sql, g: O, ja: O | null): Promise<O> {
   const gr = await sql`select id, imie, gosp, byl > now() - make_interval(secs => ${OBECNY}) as jest from qgra.gracze where gra = ${g.id} order by id`;
@@ -138,13 +181,15 @@ async function stan(sql: Sql, g: O, ja: O | null): Promise<O> {
   const rank = gr.map((x) => ({ id: Number(x.id), i: x.imie, p: suma.get(Number(x.id))! })).sort((a, b) => b.p - a.p || a.id - b.id);
   const zm = rank.map((x) => ({ ...x, m: 1 + rank.filter((y) => y.p > x.p).length }));
   if (g.faza === 'odp') { r.rank = zm.slice(0, 5); return r; }   // telefon gracza nie pokazuje jego miejsca przed końcem gry
-  r.rank = zm; r.zostalo = (await wybierz(sql, g.zestaw, [...g.uzyte, ...P.map((x) => x.id)].map(Number), ILE_DALEJ)).length;
+  r.rank = zm;
+  if (ja?.gosp && g.faza !== 'kon') r.zostalo = (await wybierz(sql, g.zestaw, [...g.uzyte, ...P.map((x) => x.id)].map(Number), ILE_DALEJ)).length;
   if (g.faza === 'kar' || g.faza === 'kon') r.karty = karty(rank, od as never, P.length);
   return r;
 }
 
 async function prow(sql: Sql, g: O, ja: O, d: O): Promise<O | null> {
   const teraz = (fazy: string[]) => fazy.includes(g.faza);
+  const podium = async (r: ArrayLike<unknown>) => { if (r.length && g.czesc === 1) await licz(sql, g.zrodlo, 'koniec'); };   // gra ukończona: raz, przy pierwszym podium
   switch (d.op) {
     case 'styl':
       if (!['a', 's', 'z'].includes(d.styl)) return { ok: 0, error: 'Nie ma takiego stylu.' };
@@ -158,8 +203,9 @@ async function prow(sql: Sql, g: O, ja: O, d: O): Promise<O | null> {
       if (d.op === 'start' ? !teraz(['wej']) : !teraz(['pod', 'kar'])) return null;
       const uz = [...g.uzyte, ...(g.pytania as O[]).map((x) => x.id)].map(Number), P = await wybierz(sql, g.zestaw, uz, d.op === 'start' ? ILE : ILE_DALEJ);
       if (P.length < (d.op === 'start' ? 5 : 1)) return { ok: 0, error: d.op === 'start' ? 'Ten quiz nie ma jeszcze pytań. Spróbuj później.' : 'To były już wszystkie pytania z tego quizu.' };
-      await sql`update qgra.gry set faza = 'pyt', nr = 1, czesc = czesc + ${d.op === 'start' ? 0 : 1}, pytania = ${sql.json(P as never)}, uzyte = ${uz}::bigint[],
-        od = now() + make_interval(secs => ${ODL + CZYT}), do_ = now() + make_interval(secs => ${ODL + CZYT + CZAS}) where id = ${g.id} and faza = ${g.faza} and czesc = ${g.czesc}`;
+      const zm = await sql`update qgra.gry set faza = 'pyt', nr = 1, czesc = czesc + ${d.op === 'start' ? 0 : 1}, pytania = ${sql.json(P as never)}, uzyte = ${uz}::bigint[],
+        od = now() + make_interval(secs => ${ODL + CZYT}), do_ = now() + make_interval(secs => ${ODL + CZYT + CZAS}) where id = ${g.id} and faza = ${g.faza} and czesc = ${g.czesc} returning id`;
+      if (d.op === 'start' && zm.length) await licz(sql, g.zrodlo, 'start');
       return null;
     }
     case 'dalej':   // numer z telefonu chroni przed podwójnym dotknięciem
@@ -168,10 +214,10 @@ async function prow(sql: Sql, g: O, ja: O, d: O): Promise<O | null> {
       else if (g.faza === 'odp' && g.nr < (g.pytania as O[]).length) {
         await sql`update qgra.gry set faza = 'pyt', nr = nr + 1, od = now() + make_interval(secs => ${CZYT}), do_ = now() + make_interval(secs => ${CZYT + CZAS})
           where id = ${g.id} and faza = 'odp' and nr = ${g.nr} and czesc = ${g.czesc}`;
-      } else if (g.faza === 'odp') await sql`update qgra.gry set faza = 'pod' where id = ${g.id} and faza = 'odp' and nr = ${g.nr}`;
+      } else if (g.faza === 'odp') await podium(await sql`update qgra.gry set faza = 'pod' where id = ${g.id} and faza = 'odp' and nr = ${g.nr} returning id`);
       return null;
     case 'koncz':   // wcześniejszy koniec: liczą się tylko pytania, które już padły
-      if (g.faza === 'odp') await sql`update qgra.gry set faza = 'pod', pytania = ${sql.json((g.pytania as O[]).slice(0, g.nr) as never)} where id = ${g.id} and faza = 'odp' and nr = ${g.nr} and czesc = ${g.czesc}`;
+      if (g.faza === 'odp') await podium(await sql`update qgra.gry set faza = 'pod', pytania = ${sql.json((g.pytania as O[]).slice(0, g.nr) as never)} where id = ${g.id} and faza = 'odp' and nr = ${g.nr} and czesc = ${g.czesc} returning id`);
       return null;
     case 'karty': await sql`update qgra.gry set faza = 'kar' where id = ${g.id} and faza = 'pod'`; return null;
     case 'zamknij': await sql`update qgra.gry set faza = 'kon' where id = ${g.id} and faza = 'kar'`; return null;
@@ -181,17 +227,25 @@ async function prow(sql: Sql, g: O, ja: O, d: O): Promise<O | null> {
 
 // ---------- wejście ----------
 async function obsluz(sql: Sql, d: O, ip: string): Promise<O> {
+  if (d.type === 'krok') {
+    if (!KROKI.includes(d.k)) return { ok: 0, error: 'unknown step' };
+    if (await bump(sql, `qgra_krok|ip|${ip}`, 3600) <= 600) await licz(sql, await zrodloOk(sql, d.z), d.k);   // za jednym adresem bywa cała uczelnia
+    return { ok: 1 };
+  }
+  if (d.type === 'admin') return await admin(sql, d, ip);
   if (d.type === 'nowa') {
     const imie = imieOk(d.imie), zestaw = Object.hasOwn(ZEST, String(d.zestaw ?? 'dziadkowie')) ? String(d.zestaw ?? 'dziadkowie') : '';
     if (!imie) return { ok: 0, error: 'Wpisz swoje imię.' };
     if (!zestaw) return { ok: 0, error: 'Nie ma takiego quizu.' };
     if (await bump(sql, `qgra_nowa|ip|${ip}`, 3600) > 20 || await bump(sql, 'qgra_nowa|all', 3600) > 500) return { ok: 0, error: 'Powstało już zbyt wiele gier. Spróbuj ponownie za godzinę.' };
     await cleanup(sql);
-    const klucz = losowy(32), h = await skrot(klucz), styl = ['a', 's', 'z'].includes(d.styl) ? d.styl : 's';
+    const pelno = await miejsce(sql); if (pelno) return { ok: 0, error: pelno };
+    const klucz = losowy(32), h = await skrot(klucz), styl = ['a', 's', 'z'].includes(d.styl) ? d.styl : 's', zr = await zrodloOk(sql, d.z);
     for (let i = 0; i < 5; i++) {
-      const kod = losowy(6), [g] = await sql`insert into qgra.gry (kod, zestaw, styl) values (${kod}, ${zestaw}, ${styl}) on conflict (kod) do nothing returning id`;
+      const kod = losowy(6), [g] = await sql`insert into qgra.gry (kod, zestaw, styl, zrodlo) values (${kod}, ${zestaw}, ${styl}, ${zr}) on conflict (kod) do nothing returning id`;
       if (!g) continue;
       const [p] = await sql`insert into qgra.gracze (gra, imie, klucz, gosp) values (${g.id}, ${imie}, ${h}, true) returning id`;
+      await licz(sql, zr, 'gra');
       return { ok: 1, kod, klucz, ja: Number(p.id) };
     }
     return { ok: 0, error: 'Nie udało się założyć gry. Spróbuj ponownie.' };

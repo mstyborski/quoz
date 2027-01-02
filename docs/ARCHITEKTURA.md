@@ -41,7 +41,7 @@ kontraktem i wpisania jego adresu w `quoz-config.js`.
 | kolo | `config`, `board`, `slajd` | `login`, `stan`, `odp`, `wsk`, `gotowe`, `pomoc`, `slajdy`, `admin` | `load`, `group`, `delGroup`, `settings`, `addStudents`, `setStudent`, `delStudent`, `exportStudent`, `meeting`, `delMeeting`, `task`, `delTask`, `moveTask`, `import`, `reveal`, `hide`, `live`, `postepy`, `prez`, `slajd`, `prezSet`, `delPrez`, `prezToken` |
 | impreza | `config`, `wydarzenie`, `sala`, `logo` | `gosc` (`op`: `ja`, `odpowiedz`, `wezZadanie`, `oddajZadanie`, `zapiszPytanie`, `usunPytanie`, `usunMojeDane`), `admin` | `wydarzenia`, `zestawienie`, `zapiszWydarzenie`, `zapiszLogo`, `dodajGoscia`, `edytujGoscia`, `usunGoscia`, `zapiszZadanie`, `usunZadanie`, `usunPrzydzial`, `kolejnosc`, `moderujPytanie`, `eksportCsv`, `eksportQuiz`, `trybSali`, `ogloszenie`, `usunWydarzenie` |
 | regaty | `config` | `admin` | `load`, `zapisz`, `usun`, `notatka`, `usunNotatke`, `miejsce`, `osoba`, `wczytaj` (z `proba: 1` tylko sprawdza plik) |
-| gra | `config` | `nowa`, `wejdz`, `stan`, `odp`, `prow` (bez PIN-u; gracz ma `ja` i `klucz`) | `prow`: `start`, `dalej`, `koncz`, `karty`, `jeszcze`, `zamknij`, `styl`, `usun` |
+| gra | `config` | `nowa`, `wejdz`, `stan`, `odp`, `prow` (bez PIN-u; gracz ma `ja` i `klucz`), `krok` (pomiar źródeł wejść) | `prow`: `start`, `dalej`, `koncz`, `karty`, `jeszcze`, `zamknij`, `styl`, `usun`; `admin` (PIN właściciela): `zrodla`, `ustaw` |
 | matura | `config` | `login`, `sync`, `admin`, `survey`, `meet`, `konta` | `load`, `student`, `add`, `set`, `defaults`, `discussed`, `delStudent`, `exportStudent`, `addTeacher`, `setTeacher`, `meetAdd`, `meetSet`, `stats`, `survey`, `logowanie`, `accounts` |
 
 \* `gpsubmit` i `claim` zapisują dane mimo metody GET (zgodność wsteczna). Na nowym serwerze warto przyjmować je
@@ -205,6 +205,10 @@ plik działa w Supabase i w lokalnym serwerze testowym `tests/supabase/serwer.ts
   Ciekawostki i pytania gościa to osobne wpisy (dodanie w transakcji z blokadą wiersza gościa, poprawa i usunięcie po `id`),
   najwyżej tyle, ile osób w odpowiedzi (para co najmniej 2), więc kilka osób z jednego linku nie nadpisuje sobie wpisów.
 
+- **Źródła wejść** (`quoz-zrodla.js`, tabela `qgra.wejscia`, od 2027-01). Dopisek `?z=miejsce` w adresie i etapy liczone jako dzienne sumy
+  (`dzien`, `zrodlo`, `krok`, `ile`). Bez identyfikatora osoby lub urządzenia i bez zapisu w przeglądarce, więc powrotów nie rozpoznajemy.
+  Przeglądarka zgłasza etapy `strona`, `wybor` i `quiz`, a `gra`, `start` i `koniec` liczy serwer. Zestawienie, limit czynnych gier i przerwa
+  (`qgra.ustawienia`): `nowy/zrodla/`, PIN właściciela.
 - **Gra dla bliskich** (`supabase/functions/qgra/`, schemat `qgra`, adres `…/functions/v1/qgra` w `QUOZ_API.gra`, od 2027-01). Grę zakłada
   każdy, bez PIN-u, dlatego: limit 20 gier na godzinę z adresu i 500 łącznie, 20 osób w grze, kody sześcioznakowe z `kodLimit`, klucze graczy
   w bazie jako skróty, gra niedostępna po 24 godzinach i wtedy usuwana. Czas, punkty i koniec pytania liczy serwer; poprawna odpowiedź

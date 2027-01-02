@@ -11,6 +11,7 @@ create table qgra.gry (
   id       bigint generated always as identity primary key,
   kod      text not null unique,
   zestaw   text not null,
+  zrodlo   text not null default 'inne',         -- skąd przyszła osoba zakładająca (dopisek ?z= w adresie)
   styl     text not null default 's' check (styl in ('a', 's', 'z')),
   faza     text not null default 'wej' check (faza in ('wej', 'pyt', 'odp', 'pod', 'kar', 'kon')),
   czesc    integer not null default 1,
@@ -45,6 +46,27 @@ create table qgra.odp (
   primary key (gra, czesc, nr, gracz)
 );
 
+-- Pomiar źródeł wejść: wyłącznie dzienne sumy, bez danych osób, urządzeń i adresów.
+create table qgra.wejscia (
+  dzien  date not null,
+  zrodlo text not null,
+  krok   text not null,
+  ile    integer not null default 0,
+  primary key (dzien, zrodlo, krok)
+);
+comment on table qgra.wejscia is 'Dzienne sumy etapów według źródła wejścia (?z=); bez danych osobowych';
+
+-- Ochrona wspólnej bazy: limit czynnych gier i przerwa (np. na czas kolokwium). Jeden wiersz, zmienia go właściciel na stronie nowy/zrodla/.
+create table qgra.ustawienia (
+  id        boolean primary key default true check (id),
+  limit_gier integer not null default 10 check (limit_gier between 0 and 1000),
+  przerwa_od timestamptz,
+  przerwa_do timestamptz
+);
+insert into qgra.ustawienia default values;
+
+alter table qgra.wejscia enable row level security;
+alter table qgra.ustawienia enable row level security;
 alter table qgra.gry enable row level security;
 alter table qgra.gracze enable row level security;
 alter table qgra.odp enable row level security;

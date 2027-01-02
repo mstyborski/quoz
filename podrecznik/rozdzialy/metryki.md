@@ -26,6 +26,12 @@ Zestawienie wszystkich liczb, które pokazują panele. Szczegóły i przykłady 
 | podobieństwo pytań | ≥ 2 wspólne słowa (≥ 4 litery) i ≥ połowa słów krótszego pytania |
 | autorzy (Podsumowanie) | liczba różnych urządzeń, które zadały pytanie |
 
+## Źródła wejść
+
+| Metryka | Jak liczona |
+|---|---|
+| etapy według źródła | dzienne sumy zdarzeń z dopiskiem `?z=` w adresie, bez rozpoznawania osób; definicje w rozdziale „Gra dla bliskich” |
+
 ## Q Regaty
 
 | Metryka | Definicja |
