@@ -57,6 +57,8 @@ Pod adresem `nowy/fiszki/` działa nowa wersja strony uczestnika: te same konta,
 
 **Podgląd prowadzącego.** Na urządzeniu w trybie prowadzącego nowe Fiszki proszą tylko o PIN panelu, bez pseudonimu. Prowadzący widzi wszystkie włączone karty i może wypróbować naukę. Odpowiedzi nie są zapisywane, więc podgląd nie zmienia postępów ani statystyk, a po odświeżeniu strony zaczyna się od nowa. Uczestnicy tego wejścia nie widzą.
 
+**Wybór przedmiotu lub talii.** Nad mozaiką. Do trzech krótkich nazw widać obok siebie. Gdy talii jest więcej, przycisk „Zmień” otwiera listę wszystkich: z rysunkiem, pełną nazwą, liczbą części albo kart i liczbą powtórek na dziś. Wykłady i karty pracy wybiera się niżej, w siatce kafelków.
+
 **Mozaika.** Każda karta przedmiotu to jeden kafelek. Barwa kafelka staje się wyraźniejsza z każdym pudełkiem, a pełna jest w pudełkach 4 i 5. Kropka oznacza powtórkę na dziś. Dotknięcie kafelka otwiera jego kartę. Kafelki, których jest więcej niż kart, świecą zawsze i dopełniają wzór. Uczestnik widzi tylko własną mozaikę, rankingu nie ma.
 
 **Linia pudełek.** Uczestnik widzi, gdzie w planie leżą jego karty: pod mozaiką i w Postępach liczbę kart w każdym pudełku, po ocenie ruch ostatniej karty (np. „Z pudełka 2 do 3”), po serii liczbę kart, które weszły do planu, przesunęły się dalej, zostały albo wróciły do pierwszego pudełka. Przed odpowiedzią numeru pudełka nie widać, bo podpowiadałby, czy karta jest łatwa. Linię przy kartach uczestnik może wyłączyć w Postępach. Przy terminie kolokwium stoi liczba kart z zakresu, które są już w planie.

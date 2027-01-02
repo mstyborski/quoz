@@ -49,7 +49,9 @@ const MARKA='<a class="marka" href="../" aria-label="QUOZ, strona główna"><svg
 // Gdy przejście do QUOZ jest włączone (budynek.js), znak QUOZ pokazuje uczestnikowi budynek; w pozostałych przypadkach prowadzi na stronę startową
 const marka=()=>Budynek.wl&&D&&!PG&&!prow()?MARKA.replace('href="../" aria-label="QUOZ, strona główna"','href="#budynek" aria-label="QUOZ, cały budynek"'):MARKA;
 const gora=(t,w)=>`<div class="top">${w?`<a class="kolko" href="#${w}" aria-label="Wróć">${ic('wroc')}</a>`:''}<div class="tyt">${w?'':marka()}<h1>${t}</h1>${PG&&!w?'<small class="mut">Podgląd prowadzącego, bez zapisu odpowiedzi</small>':''}</div><button class="kolko" id="tlo" aria-label="Wygląd" aria-expanded="false" aria-controls="wyg">${ic('tlo')}</button><div class="wyg" id="wyg" role="group" aria-label="Wygląd" hidden>${Object.keys(WYG).map(x=>`<button data-w="${x}" aria-pressed="${x===wyglad()}"><i class="w-${x}"><i></i><i></i><i></i></i>${WYG[x][0]}</button>`).join('')}</div></div>`;
-function ekran(h,nav){$('m').innerHTML=h;$('n').hidden=!nav;
+// Po ponownym narysowaniu tego samego ekranu klawiatura zostaje na tym samym przycisku
+function ekran(h,nav){const a=document.activeElement,zn=a&&$('m').contains(a)&&a.tagName==='BUTTON'&&(a.id?'#'+a.id:['data-c','data-g','data-p'].filter(x=>a.hasAttribute(x)).map(x=>`[${x}="${CSS.escape(a.getAttribute(x))}"]`)[0]);
+ $('m').innerHTML=h;const e=zn&&$('m').querySelector(zn);if(e)e.focus({preventScroll:true});$('n').hidden=!nav;
  if(nav)$('n').innerHTML=Object.keys(NAW).map(x=>`<a href="#${x}"${x===nav?' aria-current="page"':''}>${ic(x)}${NAW[x]}</a>`).join('');
  math($('m'));
  if($('tlo')){$('tlo').onclick=()=>pokazWyg($('wyg').hidden);document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ustawWyg(b.dataset.w))}}
@@ -165,8 +167,11 @@ function vKarty(){
  if($('mi'))$('mi').onclick=()=>zacznij(S,'mix',mixQueue(L,D.today,MIXN));
 }
 const skrot=n=>({'analiza matematyczna 3':'AM3','analiza rzeczywista i zespolona':'ARiZ'}[n.trim().toLowerCase()]||n);
-const przelacznik=()=>P.length>1?`<div class="prz">${P.map((S,i)=>`<button data-p="${i}" aria-pressed="${i===cur}">${esc(skrot(S.n))}</button>`).join('')}</div>`:'';
-const podlP=()=>qa('[data-p]',b=>b.onclick=()=>{cur=+b.dataset.p;ls('przedmiot',P[cur].n);vKarty()});
+// Pozycje do wyboru talii (talie.js); pojedyncze talie bez nazwy w CZE dostają kolejne wzory
+const pozycje=()=>P.map((S,i)=>{const c=S.czesci.length,m=czesc(S.n,S.czesci[0].cz,i),n=S.czesci.reduce((a,x)=>a+(x.k.n||0),0),due=PG?0:S.czesci.reduce((a,x)=>a+(x.k.due||0),0);
+ return{n:S.n,s:skrot(S.n),o:[c>1?`${c} ${odm(c,'część','części','części')}`:n?kart(n):'',due?due+' na dziś':''].filter(Boolean).join(', '),r:mot(m[0],m[1]?undefined:i)}});
+const przelacznik=()=>Talie.html(pozycje(),cur);
+const podlP=()=>Talie.podlacz(pozycje(),cur,i=>{cur=i;ls('przedmiot',P[cur].n);vKarty()});
 
 /* ---------- Nauka ---------- */
 const okno=c=>{const[x,y]=c.g.c;return[x-62,y-20,124,40]};

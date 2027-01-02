@@ -161,7 +161,7 @@ with sync_playwright() as p:
     h = strona(); h.wait_for_selector('#lf'); ok(h.locator('#jp').count() == 0 and h.locator('#pf').count() == 0, 'formularz logowania bez wejścia prowadzącego poza jego urządzeniem')
     h.evaluate('localStorage.quoz_prow="1"'); h.reload(); h.wait_for_selector('#pf'); ok(h.locator('#nm').count() == 0, 'urządzenie prowadzącego: pyta tylko o PIN'); zrzut(h, 'prowadzacy-pin')
     h.fill('#ap', '99999999'); h.click('#pb'); h.wait_for_function("document.getElementById('pe').textContent.length>0"); ok('Błędny PIN' in h.inner_text('#pe') and h.evaluate('!localStorage.qf_apin'), 'zły PIN odrzucony i niezapamiętany')
-    h.click('#ju'); h.wait_for_selector('#lf'); h.click('#jp'); h.fill('#ap', '1213'); h.click('#pb'); h.wait_for_selector('.k'); ok(h.get_attribute('.marka', 'href') == '../', 'znak QUOZ prowadzącego wraca na stronę startową'); ok('Podgląd prowadzącego' in h.inner_text('.tyt') and h.locator('.prz button').count() >= 2, 'podgląd wszystkich przedmiotów'); zrzut(h, 'prowadzacy-mozaika')
+    h.click('#ju'); h.wait_for_selector('#lf'); h.click('#jp'); h.fill('#ap', '1213'); h.click('#pb'); h.wait_for_selector('.k'); ok(h.get_attribute('.marka', 'href') == '../', 'znak QUOZ prowadzącego wraca na stronę startową'); ok('Podgląd prowadzącego' in h.inner_text('.tyt') and h.locator('#wtal').count() == 1, 'podgląd wszystkich przedmiotów'); zrzut(h, 'prowadzacy-mozaika')
     h.click('#uc'); h.wait_for_selector('#cf'); h.click('#cf [data-p="2"]'); h.click('[data-r=ok]'); h.wait_for_selector('#un'); h.click('#un'); h.wait_for_selector('[data-r]'); h.click('[data-r=bad]'); h.click('#ex'); h.wait_for_selector('#bk')
     ok(h.evaluate('!Object.keys(localStorage).some(k=>/^qf_(pend|name|gap|var|czw)/.test(k))'), 'podgląd nie zostawia odpowiedzi na urządzeniu'); h.click('#n a >> nth=2'); h.wait_for_selector('#ku'); zrzut(h, 'prowadzacy-postepy')
     h.reload(); h.wait_for_selector('#ku'); ok(True, 'zapamiętany PIN: podgląd bez ponownego pytania')
@@ -169,5 +169,26 @@ with sync_playwright() as p:
     h.evaluate('localStorage.removeItem("qf_name");localStorage.qf_apin="99999999"'); h.reload(); h.wait_for_selector('#pf'); ok(h.evaluate('!localStorage.qf_apin'), 'nieaktualny PIN skasowany, bez ponawiania')
     h.goto(BASE + '/nowy/fiszki/?k=abc234'); h.wait_for_selector('#kc'); ok(True, 'link zaproszenia otwiera zakładanie konta także u prowadzącego')
     ok((len(sheet('Postępy')), len(adm(op='access')['users'])) == przed, 'podgląd nie zmienia danych na serwerze')
+    # Wybór talii przy wielu przedmiotach: okno z listą, bez przewijania w bok; telefon z dotykiem, potem mysz i klawiatura
+    for w in range(11, 23): adm(op='csave', deck=f'{AM} / W{w}', f=f'Pytanie {w}?', b='Odpowiedź')
+    for t in ('Żeglarstwo', 'Rachunek prawdopodobieństwa', 'Przewodnik po najdłuższych nazwach talii / Część pierwsza', 'Algebra liniowa', 'Angielski', 'Mechanika', 'Topologia'): adm(op='csave', deck=t, f='Pytanie?', b='Odpowiedź')
+    TAL, WYB = '.tal button', lambda q: q.inner_text('#wtal b')
+    def prowadzacy(w, h, dotyk):
+        c = b.new_context(viewport={'width': w, 'height': h}, locale='pl-PL', has_touch=dotyk, is_mobile=dotyk); c.add_init_script('localStorage.quoz_prow="1"'); q = c.new_page(); q.on('pageerror', lambda e: er.append(str(e)))
+        q.goto(BASE + '/nowy/fiszki/'); q.fill('#ap', '1213'); q.click('#pb'); q.wait_for_selector('#wtal'); q.wait_for_selector('.k'); return q
+    WBOK = '[...document.querySelectorAll("main *,dialog,dialog *")].filter(e=>e.scrollWidth>e.clientWidth+1&&/auto|scroll/.test(getComputedStyle(e).overflowX)).length'
+    t = prowadzacy(320, 568, True); zrzut(t, 'talie-telefon'); t.tap('#wtal'); N = t.locator(TAL).count(); ok(N >= 9 and t.evaluate(WBOK) == 0, f'wybór talii: {N} pozycji w oknie, nic nie przewija się w bok')
+    if SHOTS: t.screenshot(path=f'{SHOTS}/talie-okno-telefon.png')
+    for n in range(N):
+        if n: t.tap('#wtal')
+        x = t.locator(TAL).nth(n); nz = x.locator('b').inner_text(); x.tap(); t.wait_for_function('!document.querySelector("dialog")') if n else t.keyboard.press('Escape'); t.wait_for_selector('.k'); ok(WYB(t) == nz, 'dotyk: wybrana talia ' + nz)
+    t.tap('#wtal'); ok(t.evaluate('(r=>r.top>=0&&r.bottom<=innerHeight)(document.querySelector(".tal [aria-pressed=true]").getBoundingClientRect())'), 'okno otwiera się na wybranej talii, także ostatniej'); t.tap('dialog .kolko'); t.wait_for_selector('dialog', state='detached'); ok(True, 'okno zamyka się krzyżykiem')
+    t.tap('#wtal'); t.locator(TAL, has_text='AM3').tap(); t.wait_for_function('document.querySelectorAll(".wyk button").length===15'); ok(t.evaluate(WBOK) == 0, 'wykłady do W22 w siatce, bez przewijania w bok'); zrzut(t, 'wyklady-telefon')
+    t = prowadzacy(1280, 800, False); t.click('#wtal'); t.locator(TAL, has_text='Topologia').click(); t.wait_for_function('!document.querySelector("dialog")'); ok(WYB(t) == 'Topologia' and t.evaluate('document.activeElement.id') == 'wtal', 'mysz: wybrana talia, fokus wraca na przycisk')
+    t.keyboard.press('Enter'); t.wait_for_selector('dialog'); ok(t.evaluate('document.activeElement.getAttribute("aria-pressed")') == 'true', 'klawiatura: okno zaczyna od wybranej talii'); t.wait_for_timeout(100)
+    if SHOTS: t.screenshot(path=f'{SHOTS}/talie-okno-komputer.png')
+    t.keyboard.press('Shift+Tab'); nz = t.evaluate('document.activeElement.querySelector("b").textContent'); t.keyboard.press('Enter'); t.wait_for_function('!document.querySelector("dialog")'); ok(WYB(t) == nz != 'Topologia', 'klawiatura: wybrana talia ' + nz)
+    t.click('#wtal'); t.locator(TAL, has_text='AM3').click(); t.wait_for_selector('.wyk button'); t.locator('.wyk button').nth(2).focus(); t.keyboard.press('Enter'); ok(t.evaluate('document.activeElement.dataset.c&&document.activeElement.getAttribute("aria-pressed")') == 'true', 'klawiatura: po wyborze wykładu fokus zostaje na nim'); nz = WYB(t)
+    t.click('#wtal'); t.mouse.click(8, 8); t.wait_for_selector('dialog', state='detached'); ok(WYB(t) == nz, 'dotknięcie obok okna niczego nie zmienia')
     ok(not er, 'bez błędów w konsoli: ' + '; '.join(er)); b.close()
 print('Nowe Fiszki: wszystkie sprawdzenia przeszły.')
