@@ -74,12 +74,20 @@ function decks(cs: Card[]) {
   cs.forEach((c) => { if (!c.on) return; if (!m[c.deck]) { m[c.deck] = { name: c.deck, n: 0 }; order.push(c.deck); } m[c.deck].n++; });
   return order.map((k) => m[k] as { name: string; n: number });
 }
-function allowed(u: U, gs: G[]): string[] | null {
-  if (!u.group) return null;
-  const g = gs.find((x) => nkey(x.name) === nkey(u.group));
-  if (!g) return [];
-  return g.decks.length ? g.decks : null;
+// Grupy uczestnika: ta, w której założono konto, i każda inna, na której liście jest jego numer albumu (student zapisany na kilka
+// przedmiotów ma jedno konto, jedne postępy i karty wszystkich swoich przedmiotów). Grupa z listą obejmuje tylko osoby z listy.
+function groupsOf(u: Pick<U, 'group' | 'name'>, gs: G[]): G[] {
+  if (!u.group) return [];
+  const home = (g: G) => nkey(g.name) === nkey(u.group);
+  return gs.filter((g) => g.albums.length ? onList(g, u.name) : home(g)).sort((a, b) => Number(home(b)) - Number(home(a)));
 }
+// Talie dostępne uczestnikowi (null = wszystkie): suma talii jego grup.
+function allowed(u: Pick<U, 'group' | 'name'>, gs: G[]): string[] | null {
+  if (!u.group) return null;
+  const mine = groupsOf(u, gs);
+  return mine.some((g) => !g.decks.length) ? null : [...new Set(mine.flatMap((g) => g.decks))];
+}
+const groupNames = (u: U, gs: G[]) => { const n = groupsOf(u, gs).map((g) => g.name); return n.length ? n : (u.group ? [u.group] : []); };
 // Wpis grupy „Przedmiot / *” obejmuje wszystkie talie „Przedmiot / …”, także dodane później.
 const subjOf = (deck: string) => { const m = String(deck).match(/^(.+?)\s+\/\s+(.+)$/); return m ? nkey(m[1]) : null; };
 const canSee = (al: string[] | null, deck: string) => al === null || al.some((x) => {
@@ -100,9 +108,9 @@ async function pinOk(pin: string, key: string, stored: string) {
 async function access(sql: Sql, u: U, out: O): Promise<O> {
   if (!u.on) return { error: 'Dostęp do fiszek został wyłączony. Skontaktuj się z prowadzącym.' };
   if (u.group) {
-    const gs = await groups(sql), g = gs.find((x) => nkey(x.name) === nkey(u.group));
-    if (!g || !g.on) return { error: 'Twoja grupa nie ma już dostępu do fiszek. Skontaktuj się z prowadzącym.' };
-    if (g.albums.length && !onList(g, u.name)) return { error: 'Twojego numeru albumu nie ma już na liście uczestników przedmiotu. Skontaktuj się z prowadzącym.' };
+    const all = await groups(sql), gs = all.filter((x) => x.on), g = gs.find((x) => nkey(x.name) === nkey(u.group)), mine = groupsOf(u, gs);
+    if (!g && !mine.length) return { error: 'Twoja grupa nie ma już dostępu do fiszek. Skontaktuj się z prowadzącym.' };
+    if (!mine.length) return { error: 'Twojego numeru albumu nie ma już na liście uczestników przedmiotu. Skontaktuj się z prowadzącym.' };
     out.al = allowed(u, gs);
   } else out.al = null;
   return out;
@@ -147,7 +155,7 @@ async function auth(sql: Sql, d: O, c: C, create: boolean): Promise<O> {
     const [again] = await sql`select * from qfiszki.uczestnicy where klucz = ${key}`;
     return again && await pinOk(pin, key, again.pin) ? await access(sql, uOf(again), { key, name: again.pseudonim }) : { error: 'Ten pseudonim jest zajęty albo PIN jest błędny.' };
   }
-  return { key, name, created: 1, al: g.decks.length ? g.decks : null };
+  return { key, name, created: 1, al: allowed({ group: g.name, name }, gs) };
 }
 
 function summary(deck: { name: string }, cs: Card[], pm: Record<string, P>, td: string) {
@@ -294,7 +302,7 @@ async function stats(sql: Sql, deck: string, c: C) {
   const gs = await groups(sql);
   const people = (await users(sql)).filter((u) => canSee(allowed(u, gs), deck) || by[u.key]).map((u) => {
     const b = by[u.key] || { seen: 0, known: 0, due: 0, n: 0, bad: 0, boxes: [0, 0, 0, 0, 0], last: null };
-    return { name: u.name, uid: u.uid, group: u.group, on: u.on, total: cs.length, seen: b.seen, known: b.known, due: b.due, fresh: cs.length - b.seen, answers: b.n,
+    return { name: u.name, uid: u.uid, group: groupNames(u, gs).join(', '), on: u.on, total: cs.length, seen: b.seen, known: b.known, due: b.due, fresh: cs.length - b.seen, answers: b.n,
       acc: b.n ? Math.round(100 * (b.n - b.bad) / b.n) : null, boxes: b.boxes, last: b.last ? fmt(b.last) : '', cal: pc[u.key] || null };
   }).sort((a, b) => b.known - a.known || b.seen - a.seen || (a.name < b.name ? -1 : 1));
   const hard = cs.map((x) => {
@@ -327,17 +335,18 @@ async function ruch(sql: Sql) {
   return { ok: 1, today: td, from: od, since: wd.od,
     groups: gs.map((g) => ({ name: g.name, albums: g.albums })),
     users: us.map((u) => { const t = tot[u.key] || {}, p = pr[u.key] || {};
-      return { key: u.key, name: u.name, uid: u.uid, group: u.group, on: u.on, created: fmt(u.created), entry: fmt(u.entry),
+      return { key: u.key, name: u.name, uid: u.uid, group: u.group, groups: groupNames(u, gs), on: u.on, created: fmt(u.created), entry: fmt(u.entry),
         n: t.n || 0, days: t.dni || 0, answers: p.odp || 0, seen: p.karty || 0, known: p.opan || 0, last: fmt(u.last),
         cal: pw[u.key] ? pw[u.key].cal : null, mix: pw[u.key] ? pw[u.key].mix : 0, wr: pw[u.key] ? pw[u.key].wr : [0, 0, 0, 0] }; }),
     days };
 }
 async function accessView(sql: Sql) {
   const gs = await groups(sql), us = await users(sql), n: O = {};
-  us.forEach((u) => { const k = nkey(u.group); n[k] = (n[k] || 0) + 1; });
+  const all: O = {};   // n: konta założone w grupie, all: razem z osobami z listy, które mają konto w innej grupie
+  us.forEach((u) => { const k = nkey(u.group); n[k] = (n[k] || 0) + 1; groupNames(u, gs).forEach((x) => { all[nkey(x)] = (all[nkey(x)] || 0) + 1; }); });
   return { ok: 1, decks: decks(await cards(sql)).map((d) => d.name), today: today(), terms: termList((await new Kv(sql, S).all()).terminy),
-    groups: gs.map((g) => ({ name: g.name, code: g.code, decks: g.decks, on: g.on, users: n[nkey(g.name)] || 0, albums: g.albums })),
-    users: us.map((u) => ({ key: u.key, name: u.name, uid: u.uid, group: u.group, on: u.on, last: fmt(u.last) })) };
+    groups: gs.map((g) => ({ name: g.name, code: g.code, decks: g.decks, on: g.on, users: n[nkey(g.name)] || 0, members: all[nkey(g.name)] || 0, albums: g.albums })),
+    users: us.map((u) => ({ key: u.key, name: u.name, uid: u.uid, group: u.group, groups: groupNames(u, gs), on: u.on, last: fmt(u.last) })) };
 }
 const gDecks = (v: unknown) => (Array.isArray(v) ? v : []).map((x) => clean(x, 60)).filter((x) => x);
 
@@ -502,17 +511,23 @@ async function admin(sql: Sql, d: O, c: C) {
       if (op === 'gdel') {
         // Uczestnicy usuwanej grupy przechodzą do innej grupy albo zostają bez grupy z zablokowanym dostępem
         // (konto bez grupy widziałoby wszystkie talie). Konta i postępy zostają.
-        const mem = await tx`select klucz from qfiszki.uczestnicy where regexp_replace(lower(trim(grupa)), '[[:space:]]+', ' ', 'g') = ${nkey(g.name)}`;
+        let zost = 0;
+        const mem = await tx`select klucz, pseudonim from qfiszki.uczestnicy where regexp_replace(lower(trim(grupa)), '[[:space:]]+', ' ', 'g') = ${nkey(g.name)}`;
         const to = clean(d.to, 40);
         const tg = to ? gs.find((x) => nkey(x.name) === nkey(to) && x.id !== g.id) : null;
         if (to && !tg) return { ok: 0, error: 'Nie ma grupy, do której mają przejść uczestnicy.' };
         if (mem.length && !tg && !d.block) return { ok: 0, error: 'Grupa ma uczestników: wskaż, co się z nimi stanie.' };
         if (mem.length) {
           if (tg) await tx`update qfiszki.uczestnicy set grupa = ${tg.name}, zmiana = now() where regexp_replace(lower(trim(grupa)), '[[:space:]]+', ' ', 'g') = ${nkey(g.name)}`;
-          else await tx`update qfiszki.uczestnicy set grupa = '', aktywny = false, zmiana = now() where regexp_replace(lower(trim(grupa)), '[[:space:]]+', ' ', 'g') = ${nkey(g.name)}`;
+          else {
+            // student, który jest też na liście innej grupy, zostaje w niej z dostępem
+            const inni = gs.filter((x) => x.id !== g.id && x.albums.length);
+            for (const r of mem) { const x = inni.find((y) => onList(y, r.pseudonim)); if (x) { await tx`update qfiszki.uczestnicy set grupa = ${x.name}, zmiana = now() where klucz = ${r.klucz}`; zost++; } }
+            await tx`update qfiszki.uczestnicy set grupa = '', aktywny = false, zmiana = now() where regexp_replace(lower(trim(grupa)), '[[:space:]]+', ' ', 'g') = ${nkey(g.name)}`;
+          }
         }
         await tx`delete from qfiszki.grupy where id = ${g.id}`;
-        return { ok: 1, msg: 'Usunięto grupę ' + g.name + '.' + (mem.length ? (tg ? ' Uczestnicy (' + mem.length + ') są teraz w grupie ' + tg.name + '.' : ' Uczestnicy (' + mem.length + ') są bez grupy, z zablokowanym dostępem.') : '') };
+        return { ok: 1, msg: 'Usunięto grupę ' + g.name + '.' + (mem.length ? (tg ? ' Uczestnicy (' + mem.length + ') są teraz w grupie ' + tg.name + '.' : (zost ? ' W innych grupach z listą zostają: ' + zost + '.' : '') + (mem.length > zost ? ' Uczestnicy (' + (mem.length - zost) + ') są bez grupy, z zablokowanym dostępem.' : '')) : '') };
       }
       if (d.newCode) await tx`update qfiszki.grupy set kod = ${newCode()}, zmiana = now() where id = ${g.id}`;
       if (Object.prototype.hasOwnProperty.call(d, 'decks')) await tx`update qfiszki.grupy set talie = ${gDecks(d.decks)}, zmiana = now() where id = ${g.id}`;

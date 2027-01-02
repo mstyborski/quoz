@@ -126,6 +126,31 @@ if QQ:
     ok(r['ok'] == 1, 'student z listy może też użyć linku z kodem')
     U = api({'type': 'admin', 'pin': '1213', 'op': 'access'})['users']
     ok([u['uid'] for u in U if u['name'] == '100102'] == ['100102'], 'numer albumu w danych uczestnika')
+    # student na listach dwóch przedmiotów: jedno konto, karty obu, postępy i terminy osobno dla przedmiotu
+    A = lambda **o: api({'type': 'admin', 'pin': '1213', **o})
+    for gn, dk in (('Przedmiot A', 'RR2'), ('Przedmiot B', 'Inna')): A(op='gadd', name=gn); A(op='gset', name=gn, decks=[dk])
+    A(op='gset', name='Przedmiot A', albums='700001\n700002')
+    S1 = {'name': '700001', 'pin': '4321'}; D1 = lambda r: [d['name'] for d in r['decks']]
+    ok(D1(api({'type': 'login', 'create': 1, **S1})) == ['RR2'], 'dwa przedmioty: przed wpisaniem na drugą listę tylko pierwszy')
+    ka = api({'type': 'load', 'deck': 'RR2', **S1})['cards'][0]['id']; api({'type': 'sync', 'items': [{'id': ka, 'r': 'ok', 'sid': 'd1'}], **S1})
+    ok('dostępna' in api({'type': 'load', 'deck': 'Inna', **S1})['error'], 'dwa przedmioty: karty cudzego przedmiotu niedostępne')
+    A(op='gset', name='Przedmiot B', albums='700001\n700003'); r = api({'type': 'login', **S1})
+    ok(D1(r) == ['RR2', 'Inna'] and r['decks'][0]['boxes'][1] == 1, 'dwa przedmioty: to samo konto widzi oba, postępy zostają')
+    ok(api({'type': 'load', 'deck': 'Inna', **S1})['ok'] == 1 and D1(api({'type': 'login', 'create': 1, 'name': '700003', 'pin': '4321'})) == ['Inna'], 'dwa przedmioty: osoba z jednej listy widzi tylko swój')
+    ok(D1(api({'type': 'login', 'create': 1, 'name': '700002', 'pin': '4321'})) == ['RR2'], 'dwa przedmioty: osoba tylko z pierwszej listy')
+    A(op='tset', terms=[{'name': 'Kol A', 'date': str(today + timedelta(5)), 'decks': ['RR2']}, {'name': 'Kol B', 'date': str(today + timedelta(9)), 'decks': ['Inna']}])
+    ok([(t['name'], t['decks']) for t in api({'type': 'login', **S1})['terms']] == [('Kol A', ['RR2']), ('Kol B', ['Inna'])], 'dwa przedmioty: osobne terminy kolokwiów')
+    ok([t['name'] for t in api({'type': 'login', 'name': '700003', 'pin': '4321'})['terms']] == ['Kol B'], 'dwa przedmioty: termin tylko ze swojego przedmiotu')
+    A(op='tset', terms=[]); V = A(op='access'); M = {g['name']: g['members'] for g in V['groups']}
+    ok(M['Przedmiot A'] == 2 and M['Przedmiot B'] == 2 and [u['groups'] for u in V['users'] if u['name'] == '700001'] == [['Przedmiot A', 'Przedmiot B']], 'dwa przedmioty: panel liczy osobę w obu grupach')
+    A(op='gset', name='Przedmiot A', on=False); ok(D1(api({'type': 'login', **S1})) == ['Inna'], 'dwa przedmioty: wyłączenie jednej grupy zostawia drugą')
+    A(op='gset', name='Przedmiot A', on=True); A(op='gset', name='Przedmiot A', albums='700002')
+    ok(D1(api({'type': 'login', **S1})) == ['Inna'], 'dwa przedmioty: skreślenie z jednej listy zostawia drugi')
+    A(op='gset', name='Przedmiot A', albums='700001\n700002'); A(op='gdel', name='Przedmiot A', block=1)
+    ok(D1(api({'type': 'login', **S1})) == ['Inna'] and api({'type': 'login', 'name': '700002', 'pin': '4321'})['ok'] == 0, 'dwa przedmioty: po usunięciu grupy zostaje tylko osoba z drugiej listy')
+    A(op='gset', name='Przedmiot B', albums='700003'); ok('liście' in api({'type': 'login', **S1})['error'], 'dwa przedmioty: osoba skreślona z obu list traci dostęp')
+    A(op='gdel', name='Przedmiot B', block=1)
+    for k in ('700001', '700002', '700003'): A(op='udel', key=k)
     # licznik wejść: pierwsze wejście liczy się od razu, ponowne w ciągu 30 minut nie
     R = api({'type': 'admin', 'pin': '1213', 'op': 'ruch'})
     r2 = [u for u in R['users'] if u['name'] == '100102'][0]

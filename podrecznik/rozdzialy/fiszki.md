@@ -4,7 +4,7 @@ Nauka z fiszek z powtórkami rozłożonymi w czasie. Dostęp mają tylko osoby d
 
 ## Konto i dostęp
 
-Uczestnik zakłada konto w karcie „Pierwsze wejście”: pseudonim, PIN i kod zaproszenia grupy (link `fiszki/?k=KOD` i kod QR wpisują kod same). Gdy grupa ma **listę numerów albumu**, konto zakłada tylko osoba z listy, jej pseudonimem jest numer albumu, a kodu nie trzeba; osoba usunięta z listy traci dostęp. Później wchodzi się w karcie „Mam konto”.
+Uczestnik zakłada konto w karcie „Pierwsze wejście”: pseudonim, PIN i kod zaproszenia grupy (link `fiszki/?k=KOD` i kod QR wpisują kod same). Gdy grupa ma **listę numerów albumu**, konto zakłada tylko osoba z listy, jej pseudonimem jest numer albumu, a kodu nie trzeba; osoba usunięta z listy traci dostęp. Numer może być na listach kilku grup: student zapisany na dwa przedmioty ma wtedy jedno konto i jeden PIN, widzi karty obu przedmiotów z osobnymi terminami kolokwiów, a w panelu jest liczony w obu grupach. Później wchodzi się w karcie „Mam konto”.
 
 **Zapomniany PIN.** Serwer przechowuje tylko skrót PIN-u, więc nikt nie może go odczytać. W panelu → Dostęp → Uczestnicy przycisk „Nowy PIN” losuje sześć cyfr i pokazuje je raz. Stary PIN przestaje działać, a konto i postępy zostają. Przed podaniem nowego PIN-u upewnij się, że prośba pochodzi od właściciela konta, na przykład z jego poczty uczelnianej.
 
