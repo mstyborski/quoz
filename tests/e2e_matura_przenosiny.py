@@ -1,7 +1,7 @@
 # Q Matura: przeprowadzka na app.qmatura.pl (matura/przenosiny.js, matura/narzedzia/domena/buduj.mjs).
 # Oba adresy podstawia przeglądarka testowa: stary z repozytorium, nowy z dist/, serwer z uruchom.sh. Nic nie łączy się z internetem.
 # Uruchomienie: bash tests/supabase/uruchom.sh  albo na działającym serwerze:  python3 tests/e2e_matura_przenosiny.py http://localhost:8794 [katalog na zrzuty]
-import base64, json, mimetypes, os, subprocess, sys, urllib.request
+import base64, json, mimetypes, os, re, subprocess, sys, urllib.request
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
@@ -32,8 +32,8 @@ def obsluga(rt):
     if f.endswith('/'): f += 'index.html'
     if not os.path.isfile(f): braki.append(u); return rt.fulfill(status=404, body='')
     b = open(f, 'rb').read()
-    if f.endswith('przenosiny.js') and WL['on']: b = b.replace(b"var NOWY = ''", b"var NOWY = '" + NOWY.encode() + b"'")
-    if f.endswith('konfiguracja.js') and WL['on']: b = b.replace(b"nowyAdres: ''", b"nowyAdres: '" + STRONA.encode() + b"'")
+    if f.endswith('przenosiny.js'): b = re.sub(rb"var NOWY = '[^']*'", b"var NOWY = '" + (NOWY.encode() if WL['on'] else b'') + b"'", b)
+    if f.endswith('konfiguracja.js'): b = re.sub(rb"nowyAdres: '[^']*'", b"nowyAdres: '" + (STRONA.encode() if WL['on'] else b'') + b"'", b)
     rt.fulfill(status=200, body=b, headers={'Content-Type': mimetypes.guess_type(f)[0] or 'application/octet-stream'})
 
 with sync_playwright() as p:
