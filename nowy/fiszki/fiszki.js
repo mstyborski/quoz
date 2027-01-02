@@ -124,10 +124,11 @@ function start(){ekran(gora('Fiszki')+'<p class="mut">Wczytywanie kart…</p>');
 
 /* ---------- Karty: mozaika i części przedmiotu ---------- */
 const grupa=c=>{const m=String(c).match(/^(.+?)\s+\/\s+/);return m?m[1]:/^KP\s*\d/i.test(c)?'Karty pracy':/^W\s*\d/i.test(c)?'Wykłady':''};
-// Wybrane części zapisuje ten sam klucz co dawna strona: lista części wyłączonych. Pusta lista oznacza cały przedmiot.
+// Wybrane części zapisuje ten sam klucz co dawna strona: lista części wyłączonych. Pusta lista oznacza cały przedmiot;
+// qf_all|… pamięta, że wszystkie części zaznaczono wprost, więc wszystkie mają ramkę i ✓.
 function wybrane(S){let off=[];try{off=JSON.parse(ls('off|'+S.n)||'[]')}catch(e){}
- const w=S.czesci.filter(x=>!off.includes(x.cz));return w.length&&w.length<S.czesci.length?new Set(w.map(x=>x.k.name)):null}
-const ustaw=(S,w)=>{const n=w?w.size:0;ls('off|'+S.n,JSON.stringify(n&&n<S.czesci.length?S.czesci.filter(x=>!w.has(x.k.name)).map(x=>x.cz):[]))};
+ const w=S.czesci.filter(x=>!off.includes(x.cz));return w.length&&(w.length<S.czesci.length||ls('all|'+S.n))?new Set(w.map(x=>x.k.name)):null}
+const ustaw=(S,w)=>{const n=w?w.size:0;ls('all|'+S.n,n===S.czesci.length?'1':null);ls('off|'+S.n,JSON.stringify(n&&n<S.czesci.length?S.czesci.filter(x=>!w.has(x.k.name)).map(x=>x.cz):[]))};
 function wczytaj(S){return KS[S.n]?Promise.resolve(KS[S.n]):(PG?Promise.resolve({ok:1,cards:PG.filter(c=>S.czesci.some(x=>x.k.name===c.deck)),extra:PG,ivals:CFG.ivals,newMax:CFG.newMax}):post({type:'load',name:ls('name'),pin:ls('pin'),deck:S.czesci[0].k.name,decks:S.czesci.map(x=>x.k.name)})).then(d=>{
  if(!d.ok){if(d.relogin)wyloguj(d.error);throw new Error(d.error||'Błąd')}
  const cz={};S.czesci.forEach(x=>cz[x.k.name]=x.cz);d.cards.forEach(c=>c.cz=cz[c.deck]);
@@ -138,23 +139,23 @@ function terminy(S,K){return(D.terms||[]).map(t=>{const h=S.czesci.filter(x=>t.d
  return`<p class="term"><b>${esc(t.name)}</b>, ${fmtDay(t.date)}, ${n===0?'dziś':n===1?'jutro':'za '+n+' dni'}${h.length<S.czesci.length?'. Zakres: '+h.map(x=>esc(x.cz)).join(', '):''}. W planie jest już ${pl} z ${Z.length} kart.</p>`}).join('')}
 function vKarty(){
  if(!P.length){ekran(gora('Fiszki')+'<p>Prowadzący nie dodał jeszcze żadnej talii.</p>','karty');return}
- const S=P[cur],K=KS[S.n];
+ const S=P[cur],K=KS[S.n],wsz=(x=>!!x&&x.size===S.czesci.length)(wybrane(S));
  if(!K){ekran(gora('Fiszki')+przelacznik()+'<p class="mut">Wczytywanie kart…</p>','karty');podlP();
   wczytaj(S).then(()=>{if(trasaKarty()&&P[cur]===S)vKarty()}).catch(e=>{if(!D)return;ekran(gora('Fiszki')+przelacznik()+`<p>${e instanceof TypeError||/^HTTP/.test(e.message)?'Brak połączenia z serwerem.':esc(e.message)}</p><button class="go" id="zn">Spróbuj ponownie</button>`,'karty');podlP();$('zn').onclick=vKarty});return}
  const w=wybrane(S),L=K.cards.filter(c=>!w||w.has(c.deck)),pelne=L.filter(c=>c.box>3).length,q=L.filter(naDzis).length,nw=Math.min(K.newMax,L.filter(c=>!c.box).length),n=q+nw;
  const nast=L.map(c=>c.next).filter(x=>x&&x>D.today).sort()[0],GR=[...new Set(S.czesci.map(x=>grupa(x.cz)))];
  ekran(gora('Fiszki')+`<div class="kol"><div>${przelacznik()}${plotno(K,figury(K,w,1),`${K.obraz}: ${pelne} z ${L.length} kafelków w pełnej barwie`)}
-  <p class="stan">${w?esc([...w].map(d=>S.czesci.find(x=>x.k.name===d).cz).join(', ')):K.obraz}: ${pelne} z ${L.length} w pełnej barwie</p>
+  <p class="stan">${w&&!wsz?esc([...w].map(d=>S.czesci.find(x=>x.k.name===d).cz).join(', ')):K.obraz}: ${pelne} z ${L.length} w pełnej barwie</p>
   <button class="go" id="uc"${n?'':' disabled'}>${n?`Ucz się: ${kart(n)}`:'Na dziś zrobione'}</button>
   <p class="stan">${n?[q?`${q} do powtórki`:'',nw?`${nw} ${odm(nw,'nowa','nowe','nowych')}`:''].filter(Boolean).join(', '):nast?`Następna powtórka ${fmtDay(nast)}.`:''}</p>
   <div class="dwa">${(w?w.size:S.czesci.length)>1?'<button class="go d" id="mi">Przeplatane</button>':''}<button class="go d" id="ws">Wszystkie karty</button></div>${terminy(S,K)}${LINIA()?`<div class="lin"><div class="ngl"><h2>Linia pudełek</h2><a class="lnk" href="#plan">Jak to działa</a></div>${Linia.schody(Linia.rozklad(L),K.ivals)}<p class="stan">Liczba kart w każdym pudełku i przerwa do powtórki.</p></div>`:'<p class="stan"><a class="lnk" href="#plan">Jak działa plan powtórek</a></p>'}
   <p class="stan">Kropka oznacza powtórkę na dziś. Dotknij kafelka, a zobaczysz jego kartę.</p></div>
-  <div class="czesci${w?' wybor':''}"><div class="wybr" role="status"><span>${w?`<b>Wybrane${w.size>3?' '+w.size:''}:</b> ${esc(S.czesci.filter(x=>w.has(x.k.name)).map(x=>x.cz.replace(/^.+?\s+\/\s+/,'')).join(', '))}`:'<b>Cały przedmiot.</b> Dotknij części, żeby ją wybrać.'}</span>${w?'<button id="caly">Cały przedmiot</button>':''}</div>${GR.map(g=>{const X=S.czesci.filter(x=>grupa(x.cz)===g),cala=w&&w.size===X.length&&X.every(x=>w.has(x.k.name));
-   return`<div class="gru"><h2>${esc(g||(GR.length>1?'Pozostałe':S.n))}</h2>${GR.length>1?`<button class="lnk" data-g="${esc(g)}">${cala?'wszystkie części':'tylko te'}</button>`:''}</div><div class="wyk">${X.map((x,i)=>{const[m,t]=czesc(S.n,x.cz,i),og=t?undefined:i,k=K.cards.filter(c=>c.deck===x.k.name&&naDzis(c)).length;
+  <div class="czesci${w?' wybor':''}"><div class="wybr" role="status"><span>${wsz?`<b>Wybrane wszystkie:</b> ${S.czesci.length}`:w?`<b>Wybrane${w.size>3?' '+w.size:''}:</b> ${esc(S.czesci.filter(x=>w.has(x.k.name)).map(x=>x.cz.replace(/^.+?\s+\/\s+/,'')).join(', '))}`:'<b>Cały przedmiot.</b> Dotknij części, żeby ją wybrać.'}</span>${S.czesci.length>1?`<button id="caly">${wsz?'Wyczyść':'Wszystkie'}</button>`:''}</div>${GR.map(g=>{const X=S.czesci.filter(x=>grupa(x.cz)===g),cala=w&&w.size===X.length&&X.every(x=>w.has(x.k.name));
+   return`<div class="gru"><h2>${esc(g||(GR.length>1?'Pozostałe':S.n))}</h2>${GR.length>1?`<button class="lnk" data-g="${esc(g)}">${cala?'wyczyść':'tylko te'}</button>`:''}</div><div class="wyk">${X.map((x,i)=>{const[m,t]=czesc(S.n,x.cz,i),og=t?undefined:i,k=K.cards.filter(c=>c.deck===x.k.name&&naDzis(c)).length;
     return`<button data-c="${esc(x.k.name)}" aria-pressed="${!!(w&&w.has(x.k.name))}"><span class="ob">${mot(m,og)}</span><b>${esc(x.cz.replace(/^.+?\s+\/\s+/,''))}</b><small>${t}${t&&k?', ':''}${k?`<span>${k} na dziś</span>`:''}</small></button>`}).join('')}</div>`}).join('')}</div></div>`,'karty');
  podlP();
  qa('[data-c]',b=>b.onclick=()=>{const s=new Set(w||[]);s.has(b.dataset.c)?s.delete(b.dataset.c):s.add(b.dataset.c);ustaw(S,s);vKarty()});
- if($('caly'))$('caly').onclick=()=>{ustaw(S,null);vKarty()};
+ if($('caly'))$('caly').onclick=()=>{ustaw(S,wsz?null:new Set(S.czesci.map(x=>x.k.name)));vKarty()};
  qa('button[data-g]',b=>b.onclick=()=>{const X=S.czesci.filter(x=>grupa(x.cz)===b.dataset.g),cala=w&&w.size===X.length&&X.every(x=>w.has(x.k.name));ustaw(S,cala?null:new Set(X.map(x=>x.k.name)));vKarty()});
  qa('.k:not(.cicho)',p=>{p.onclick=()=>zacznij(S,'one',[K.cards[+p.dataset.k]]);p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();p.onclick()}}});
  $('uc').onclick=()=>zacznij(S,'due',shuffle(L.filter(naDzis).concat(shuffle(L.filter(c=>!c.box)).slice(0,K.newMax))));

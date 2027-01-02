@@ -65,7 +65,7 @@ Pod adresem `nowy/fiszki/` działa nowa wersja strony uczestnika: te same konta,
 
 **Wygląd.** Okrągły przycisk w prawym górnym rogu otwiera wybór: Smart (domyślna), Smart jasna, Galeria, Galeria jasna i Morska. Wybór zostaje na urządzeniu. W skórce Smart kafelek w pełnej barwie (pudełko 4–5) ma w środku mniejszą figurę.
 
-**Wybór części.** Wybrane części mają grubą ramkę i znak ✓, pozostałe są przygaszone. Pasek nad częściami wymienia wybrane, a przycisk „Cały przedmiot” usuwa wybór.
+**Wybór części.** Wybrane części mają grubą ramkę i znak ✓, pozostałe są przygaszone. Pasek nad częściami wymienia wybrane. Przycisk „Wszystkie” zaznacza każdą część, a „Wyczyść” usuwa zaznaczenia; bez zaznaczeń nauka obejmuje cały przedmiot.
 
 **Czwórki.** Szesnaście kafelków trzeba podzielić na cztery grupy po cztery, na przykład według wartości całki albo promienia zbieżności. Liczba prób jest dowolna, a po znalezieniu grupy pojawia się krótkie wyjaśnienie. Zagadki nie zmieniają planu powtórek i nie trafiają do panelu. Jest ich sześć: po trzy do AM3 i do ARiZ; widzi je osoba, która ma dostęp do kart przedmiotu.
 

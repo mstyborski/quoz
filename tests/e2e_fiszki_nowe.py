@@ -51,7 +51,9 @@ with sync_playwright() as p:
     ok('3 karty' in g.inner_text('#uc'), 'limit nowych kart w serii'); zrzut(g, 'mozaika')
     LIN = lambda: g.locator('.sch .li').all_text_contents(); ok(LIN() == ['9', '0', '0', '0', '0', '0'] and '0 z 3 kart' in g.inner_text('.term'), 'linia pudełek: wszystkie karty nowe, w terminie liczba kart w planie')
     g.click(f'[data-c="{AM} / W2"]'); ok(g.locator('.k.cicho').count() == 6, 'wybór W2: pozostałe kafelki przygaszone'); ok('Wybrane: W2' in g.inner_text('.wybr') and g.locator('.wybor [aria-pressed=false]').count() == 2, 'wybrana część nazwana na pasku, pozostałe przygaszone')
-    g.click('#caly'); ok(g.locator('.k.cicho').count() == 0 and g.locator('#caly').count() == 0, '„Cały przedmiot” usuwa wybór'); g.click(f'[data-c="{AM} / W2"]')
+    g.click('#caly'); ok(g.locator('.wyk [aria-pressed=true]').count() == 3 and g.locator('.k.cicho').count() == 0 and 'Wybrane wszystkie: 3' in g.inner_text('.wybr'), '„Wszystkie” zaznacza każdą część')
+    g.reload(); g.wait_for_selector('.k'); ok(g.locator('.wyk [aria-pressed=true]').count() == 3, 'zaznaczenie wszystkich zapamiętane'); g.click(f'[data-c="{AM} / W2"]'); ok(g.locator('.wyk [aria-pressed=true]').count() == 2, 'dotknięcie odznacza jedną część'); g.click(f'[data-c="{AM} / W2"]')
+    ok(g.locator('.wyk [aria-pressed=true]').count() == 3, 'zaznaczanie po jednej aż do wszystkich: wszystkie mają ramkę'); g.click('#caly'); ok(g.locator('.wyk [aria-pressed=true]').count() == 0 and 'Cały przedmiot' in g.inner_text('.wybr'), '„Wyczyść” wraca do całego przedmiotu bez zaznaczeń'); g.click(f'[data-c="{AM} / W2"]')
     ok(json.loads(g.evaluate(f'localStorage.getItem("qf_off|{AM}")')) == ['W1', 'W10'], 'wybór części zapisany tak jak w dawnych Fiszkach')
     # nauka z W2: wiem, zgaduję i wiem, nie wiem
     g.click('#uc'); g.wait_for_selector('#cf'); ok(g.inner_text('#czk') == 'W2' and g.inner_text('#lic') == '1 z 3', 'seria z wybranej części'); zrzut(g, 'pytanie')

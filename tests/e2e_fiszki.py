@@ -513,7 +513,7 @@ with sync_playwright() as p:
         cx.set_offline(True)
         for k in (k1, k2): k.bring_to_front(); flip(k, 1); k.click('[data-r="ok"]'); k.click('#ex'); k.wait_for_selector('.sum')
         cz = json.loads(k1.evaluate('localStorage.getItem("qf_pend")')); ok(len(cz) == 2 and len({c['sid'] for c in cz}) == 2, 'dwie karty przeglądarki bez sieci: obie odpowiedzi czekają')
-        cx.set_offline(False); k2.close(); k1.reload(); k1.wait_for_function('JSON.parse(localStorage.getItem("qf_pend")||"[]").length===0')
+        k2.close(); cx.set_offline(False); k1.wait_for_function('JSON.parse(localStorage.getItem("qf_pend")||"[]").length===0')
         ok(odp() == przed + 2, 'dwie karty przeglądarki: obie odpowiedzi zapisane na serwerze'); cx.close()
     ok(not errs, 'brak błędów JS: ' + '; '.join(errs))
     b.close()
