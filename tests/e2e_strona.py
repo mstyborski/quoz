@@ -1,4 +1,4 @@
-# Nowa strona główna (nowy/strona/): style, dzień i noc, kod, tryb prowadzącego, ukrywanie Kolokwium. Bez serwera: odpowiedzi API są podstawione.
+# Nowa strona główna (nowy/strona/): nieruchoma scena, znak z piłeczką, style, dzień i noc, kod, tryb prowadzącego, ukrywanie Kolokwium. Bez serwera: odpowiedzi API są podstawione.
 # Użycie: python3 tests/e2e_strona.py [katalog na zrzuty]
 import functools, http.server, os, re, sys, threading
 from playwright.sync_api import sync_playwright
@@ -37,9 +37,9 @@ with sync_playwright() as p:
         for s in 'saz':
             pg = strona(w, h, f"localStorage.quoz_styl='{s}';sessionStorage.quoz_pora='{'noc' if s != 'z' else 'dzien'}'")
             przewin(pg); zle = pg.evaluate('[...document.images].filter(i=>i.src&&!i.naturalWidth).map(i=>i.src)')
-            box = pg.evaluate("(()=>{const r=q=>document.querySelector(q).getBoundingClientRect();return [r('.sct').top>=r('.sce').top, r('.scn').bottom<=innerHeight+1]})()")
-            ok(sz(pg) <= 0 and not zle and box[0], f'{w}px, styl {s}: bez przewijania w bok, obrazy wczytane, napis mieści się w sliderze {zle or ""}')
-            if h > 600: ok(box[1], f'{w}px, styl {s}: początek strony mieści się na ekranie')
+            box = pg.evaluate("(()=>{const r=q=>document.querySelector(q).getBoundingClientRect();return [r('.sct').top>=r('.sce').top, r('.sce .wys.gosc').bottom<=innerHeight+1 && r('.sck').top<innerHeight]})()")
+            ok(sz(pg) <= 0 and not zle and box[0], f'{w}px, styl {s}: bez przewijania w bok, obrazy wczytane, napis mieści się w scenie {zle or ""}')
+            if h > 600: ok(box[1], f'{w}px, styl {s}: główny przycisk i kafelki widać od razu')
             if SHOTS and w in (390, 1440): pg.screenshot(path=f'{SHOTS}/strona-{w}-{s}.png', full_page=True)
             pg.context.close()
 
@@ -77,7 +77,21 @@ with sync_playwright() as p:
     pg = strona(1440, 900, ust=('kolokwium: false', 'kolokwium: true')); ok(pg.locator('[data-l=test]').is_visible(), 'jedno ustawienie pokazuje Kolokwium')
     if SHOTS: pg.locator('#nauka').screenshot(path=f'{SHOTS}/strona-kolokwium.png')
     pg.context.close()
-    pg = strona(1440, 900, spokoj=False); pg.wait_for_function("document.querySelectorAll('.scz img')[1].classList.contains('on')"); pg.click('[data-sc="3"]')
-    ok(pg.locator('.scz .on').get_attribute('class').startswith('s-bar') and pg.get_attribute('.scu', 'aria-label') == 'Włącz zmianę zdjęć', 'slider zmienia się sam, a dotknięcie sceny go zatrzymuje'); pg.context.close()
+    # scena: zdjęcie zmienia wyłącznie dotknięcie kafelka, a przycisk i kafelki nie zmieniają położenia
+    for w, h in ((390, 844), (1440, 900)):
+        pg = strona(w, h, spokoj=False); foto = lambda: pg.evaluate("document.querySelector('.scz .on').currentSrc.split('/').pop().split('-')[0]")
+        y = lambda: pg.evaluate("[...document.querySelectorAll('.sce .wys.gosc,[data-sc]')].map(e=>Math.round(e.getBoundingClientRect().top+scrollY))")
+        pg.wait_for_selector('.scz .on'); f0, y0 = foto(), y(); pg.wait_for_timeout(6500); ok(foto() == f0, f'{w}px: zdjęcie samo się nie zmienia')
+        pg.click('[data-sc=bar]'); pg.wait_for_timeout(1300)
+        ok(foto() == 'bar' and pg.locator('.scz img').count() == 1 and y() == y0 and pg.get_attribute('[data-sc=bar]', 'aria-pressed') == 'true', f'{w}px: kafelek zmienia scenę, a przycisk zostaje na miejscu')
+        # znak: piłeczka odbija się po literach, a przycisk zmienia się w kropkę i wskakuje w krąg
+        pg.evaluate('scrollTo(0,0)'); pg.reload(); pg.wait_for_function("document.querySelector('#logo circle').getAnimations().length"); pg.wait_for_timeout(4200)
+        ok(pg.evaluate("document.querySelector('#logo circle').getAnimations().length") == 0, f'{w}px: piłeczka w nagłówku siada na miejscu')
+        pg.click('.sce [data-a=kod]'); ok(pg.evaluate('document.activeElement.id') == 'kodp' and pg.locator('.lot').count() == 1, f'{w}px: okno i kursor nie czekają na ruch kropki')
+        pg.wait_for_function("!document.querySelector('.lot')"); ok(pg.evaluate("getComputedStyle(document.querySelector('.znak circle')).opacity") == '1', f'{w}px: kropka siada w kręgu')
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(100); pg.click('.sce [data-a=kod]'); pg.wait_for_timeout(350); pg.keyboard.press('Escape'); pg.wait_for_timeout(1500)
+        ok(pg.locator('.sce [data-a=kod]').is_visible() and pg.locator('.lot').count() == 0, f'{w}px: zamknięcie okna w trakcie ruchu przywraca przycisk'); pg.context.close()
+    pg = strona(390, 844); pg.wait_for_timeout(900); ruch = pg.evaluate("document.querySelector('#logo circle').getAnimations().length"); pg.click('.sce [data-a=kod]')
+    ok(not ruch and pg.locator('.lot').count() == 0, 'ograniczenie animacji w systemie wyłącza ruch kropki'); pg.context.close()
     ok(not errs, f'bez błędów strony {errs[:3] or ""}'); br.close()
 print('RAZEM:', 'OK' if not bad else f'{bad} błędów'); sys.exit(1 if bad else 0)
