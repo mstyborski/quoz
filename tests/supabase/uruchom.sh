@@ -176,3 +176,5 @@ python3 tests/e2e_matura_kalendarz.py http://localhost:$PORT
 python3 tests/e2e_matura_przenosiny.py http://localhost:$PORT
 python3 tests/e2e_matura_statystyki.py http://localhost:$PORT
 python3 tests/e2e_matura_przeszlosc.py http://localhost:$PORT
+node tests/gra_spadnie_test.js
+python3 tests/e2e_matura_gra.py http://localhost:$PORT

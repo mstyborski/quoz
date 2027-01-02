@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<script src="przenosiny.js?v=2"></script><script src="../haptyka.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css"><script src="../vendor/katex/katex.min.js"></script>
+<title>Q Matura · Gdzie spadnie?</title>
+<style>
+/* kolory --bg … --hero przychodzą ze skórki ucznia (gra.js), poniżej wartości dla strony otwartej osobno */
+:root{--bg:#f3f6f6;--card:#fff;--ink:#1c2526;--mut:#5d6b6d;--acc:#0072b2;--acc2:#e6f1f8;--line:#d6e2e4;--ok:#0072b2;--okb:#e6f1f8;--no:#d55e00;--nob:#fcefe6;--na:#fff}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+p{margin:0;text-wrap:pretty}button{font:inherit;font-weight:700;min-height:48px;border:0;border-radius:14px;padding:0 16px;background:var(--acc);color:var(--na);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+main{height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column}
+#gora{display:flex;gap:8px;padding:10px 18px 8px}#gora b{flex:1;font-size:1.1em}#runda{color:var(--mut)}
+#pole{flex:1;min-height:0;position:relative;display:grid;place-items:center;padding:0 12px}#c{display:block;border-radius:18px;touch-action:none;cursor:pointer}
+#panel{position:absolute;inset:0 12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:12px}
+#pole:has(#panel:not([hidden])) #c{visibility:hidden}#panel h2{margin:0;font-size:1.3em;line-height:1.2}.wz{text-align:center;font-size:1.12em}.katex{white-space:nowrap}
+.sch{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));text-align:center;font-weight:700;font-size:17px;row-gap:6px;font-variant-numeric:tabular-nums}.sch span{grid-column-end:span 2;padding:3px 0}
+.sch .n{font-size:13px;font-weight:400;color:var(--mut);padding:0}.sch i{font-style:normal;display:block;margin:0 1px;border-radius:9px;padding:2px 0}
+.w0 i,.leg .w0{box-shadow:inset 0 0 0 2px var(--ink)}.w1 i,.leg .w1{background:#2d4fd0;color:#fff}.w2 i,.leg .w2{background:#c4320f;color:#fff}.pu{color:var(--mut)}
+.leg{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:.9em}.leg i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.por div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center;margin:7px 0;font-weight:600}.por span{display:flex;align-items:center;gap:10px}.por u{height:30px;border-radius:9px;min-width:6px;background:#c4320f}.por div+div u{background:#2d4fd0}
+#dol{padding:10px 18px max(12px,env(safe-area-inset-bottom));display:grid;gap:9px}#txt{min-height:4.4em}.sec{background:var(--acc2);color:var(--ink);border:1.5px solid var(--acc)}
+#ster{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:12px;align-items:center}#ster button{padding:0;font-size:22px}#r{width:100%;height:44px;margin:0;accent-color:var(--acc)}
+#odp{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}#odp button{padding:0}#odp .nie{background:var(--nob);color:var(--ink);border-color:var(--no);opacity:1;text-decoration:line-through}
+@media(max-height:600px){body{font-size:15px}#txt{min-height:2.9em}#dol{gap:6px;padding-top:6px}#gora{padding:5px 18px}button{min-height:44px}#panel{padding:10px 12px;gap:8px}}
+</style></head><body>
+<main><div id="gora"><b id="tyt"></b><span id="runda"></span></div>
+<div id="pole"><canvas id="c" aria-hidden="true"></canvas><div id="panel" hidden></div></div>
+<div id="dol"><p id="txt" aria-live="polite"></p>
+<div id="ster"><button id="mn" class="sec" aria-label="Przesuń w lewo">−</button><input id="r" type="range" aria-label="Miejsce upadku: numer zdjęcia"><button id="pl" class="sec" aria-label="Przesuń w prawo">+</button></div>
+<div id="odp" hidden></div><button id="dr" class="sec" hidden></button><button id="ok"></button></div></main>
+<script src="gra.js?v=1"></script></body></html>
