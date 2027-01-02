@@ -243,16 +243,21 @@ function calHtml(c){var h="";for(var p=2;p>=0;p--){var n=calN(c,p);if(!n)continu
 function boxesHtml(b,n,cls){var h='<div class="'+(cls||"boxes")+'">';for(var i=0;i<5;i++)if(b[i])h+='<i class="b'+(i+1)+'" style="width:'+(100*b[i]/Math.max(1,n))+'%"></i>';return h+'</div>'}
 
 /* ---------- Kolejka zapisu (przetrwa zamknięcie karty i brak zasięgu) ---------- */
-var pend=[],sending=false,hold=0;   // hold: ostatnia ocena czeka, dopóki można ją cofnąć
-try{pend=JSON.parse(ls("pend")||"[]")}catch(e){pend=[]}
-function savePend(){ls("pend",JSON.stringify(pend))}
+// Kolejkę trzyma pamięć urządzenia: przed każdą zmianą czytamy ją od nowa, żeby druga otwarta karta przeglądarki nie nadpisała
+// cudzych odpowiedzi. Zmienna pend wystarcza, gdy przeglądarka nie pozwala zapisywać. Ta sama zasada: nowy/fiszki/fiszki.js.
+var pend=[],sending=false,hold=null;   // hold: ostatnia ocena czeka, dopóki można ją cofnąć
+function samePend(a,b){return!!a&&!!b&&a.id===b.id&&a.sid===b.sid}
+function readPend(){try{var x=JSON.parse(ls("pend")||"null");if(Array.isArray(x))pend=x}catch(e){}return pend}
+function setPend(f){pend=f(readPend());ls("pend",JSON.stringify(pend))}
+function toSend(){return readPend().filter(function(x){return!samePend(x,hold)})}
+readPend();
 function flush(){
- var n=Math.min(100,pend.length-hold);
- if(sending||n<=0||!ls("name"))return Promise.resolve();
- sending=true;var batch=pend.slice(0,n);
+ if(sending||!ls("name"))return Promise.resolve();
+ var batch=toSend().slice(0,100);if(!batch.length)return Promise.resolve();
+ sending=true;
  return postJ({type:"sync",name:ls("name"),pin:ls("pin"),items:batch}).then(function(d){
   sending=false;
-  if(d.ok){pend=pend.slice(batch.length);savePend();if(pend.length-hold>0)return flush()}
+  if(d.ok){setPend(function(p){return p.filter(function(x){return!batch.some(function(y){return samePend(x,y)})})});if(toSend().length)return flush()}
   else if(d.relogin){logout("Zaloguj się ponownie, żeby zapisać postępy.")}
  }).catch(function(){sending=false});
 }
@@ -320,7 +325,7 @@ function home(d){
  if(d.cal&&calN(d.cal,0)+calN(d.cal,1)+calN(d.cal,2)>=10)h+='<div class="msg"><b>Pewność a wynik w ostatnich 30 dniach</b>'+calHtml(d.cal)+'<p class="small" style="margin:10px 0 0;line-height:1.5">Przy każdej pewności pasek pokazuje, jak potem wypadła odpowiedź: wiem (zielony), prawie (żółty), nie wiem (czerwony). Czerwień przy „Wiem na pewno” wskazuje karty, które warto powtórzyć, choć wydają się znane.</p></div>';
  if(d.decks.length)h+='<label class="optl"><input type="checkbox" id="pwo"'+(CONF()?' checked':'')+'> <span>Przed odsłonięciem odpowiedzi oceniam, jak dobrze ją znam (zgaduję, chyba wiem, wiem na pewno). Na koniec sesji widać, czy ta ocena się potwierdziła.</span></label>'+
   '<label class="optl"><input type="checkbox" id="wpo"'+(WRITE()?' checked':'')+'> <span>Przy kartach rachunkowych wpisuję wynik przed odsłonięciem. Po odsłonięciu widać go obok odpowiedzi z karty.</span></label>';
- if(pend.length)h+='<p class="small" style="margin-top:8px">Odpowiedzi czekające na zapis: '+pend.length+'</p>';
+ if(readPend().length)h+='<p class="small" style="margin-top:8px">Odpowiedzi czekające na zapis: '+pend.length+'</p>';
  show(h);
  $("lo").onclick=function(){flush();logout()};
  if($("pwo"))$("pwo").onchange=function(){ls("pw",this.checked?null:"0")};
@@ -460,9 +465,9 @@ function run(deck,q,mode,iv,td,pool){
    if(pv!==null){it.p=pv;pc[c.id]=pv}
    if(wa.trim())it.w=1;
    if(G)it.g=G;
-   pend.push(it);savePend()}
-  undo.it=it;hold=it?1:0;
-  if(pend.length-hold>=5)flush();
+   setPend(function(p){return p.concat(it)})}
+  undo.it=it;hold=it||null;
+  if(toSend().length>=5)flush();
   // Nieznana karta wraca jeszcze w tej sesji (do 3 razy, po 3–6 innych kartach), ale do serwera trafia tylko pierwsza ocena
   if(r==="bad"&&(rep[c.id]||0)<3){rep[c.id]=(rep[c.id]||0)+1;q.splice(Math.min(i+3+Math.floor(Math.random()*4),q.length),0,c)}
   // Po błędzie: karta pojęcia, od którego ta karta zależy (najwyżej dwie, każda raz w sesji), zaraz po niej
@@ -474,8 +479,8 @@ function run(deck,q,mode,iv,td,pool){
  }
  // Cofnięcie: ostatnia ocena czeka w kolejce (hold), więc można ją wyjąć, zanim trafi na serwer
  function back(){
-  if(!undo)return;var u=undo;undo=null;hold=0;
-  if(u.it){var k=pend.indexOf(u.it);if(k<0)for(var j=pend.length-1;j>=0;j--)if(pend[j].id===u.it.id&&pend[j].sid===u.it.sid){k=j;break}if(k>=0){pend.splice(k,1);savePend()}}
+  if(!undo)return;var u=undo;undo=null;hold=null;
+  if(u.it)setPend(function(p){return p.filter(function(x){return!samePend(x,u.it)})});
   if(!u.had){delete first[u.id];delete pc[u.id];cnt[u.r]--}
   ls("gap|"+u.id,u.gl?String(u.gl):null);total=u.total;u.added.forEach(function(id){delete cardOf[id]});
   pv=u.pv;wa=u.wa||"";wn=u.wn||[];
@@ -483,7 +488,7 @@ function run(deck,q,mode,iv,td,pool){
   q=u.q;i=u.i;flipped=true;hintOn=false;draw();
  }
  function finish(){
-  document.onkeydown=null;undo=null;hold=0;flush();
+  document.onkeydown=null;undo=null;hold=null;flush();
   var ids=Object.keys(first),n=ids.length,hard=ids.filter(function(id){return first[id]!=="ok"}).map(function(id){return cardOf[id]});
   var plan="",kept=0;
   if(n&&!free){var by={};ids.forEach(function(id){var c=cardOf[id],r=first[id],dd;

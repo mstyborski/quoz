@@ -478,6 +478,18 @@ with sync_playwright() as p:
         ok(pg2.locator('#qo-gto option').count() >= 2, 'Dostęp: grupa z uczestnikami – wybór, dokąd przejdą')
         if SHOTS: pg2.screenshot(path=SHOTS + '/fiszki_usun_grupe.png')
         pg2.click('#qo-no')
+    if os.environ.get('QQ_DENO'):
+        # dwie otwarte karty przeglądarki bez sieci: żadna nie nadpisuje odpowiedzi drugiej
+        odp = lambda: sum(int(r[5]) for r in json.loads(urllib.request.urlopen(BASE + '/__sheet?n=' + urllib.parse.quote('Postępy')).read())[1:] if r[0] == 'ala')
+        cx = b.new_context(viewport={'width': 390, 'height': 844}); cx.route('https://fonts.googleapis.com/**', lambda rt: rt.abort())
+        k1 = cx.new_page(); k1.goto(BASE + '/fiszki/'); k1.wait_for_selector('#lf'); k1.fill('#nm', 'Ala'); k1.fill('#pn', '1234'); k1.click('#lb'); k1.wait_for_selector('.subj')
+        k2 = cx.new_page(); k2.goto(BASE + '/fiszki/'); k2.wait_for_selector('.subj'); przed = odp()
+        for k in (k1, k2): k.bring_to_front(); k.click('.subj [data-sm="free"]'); k.wait_for_selector('#fc')
+        cx.set_offline(True)
+        for k in (k1, k2): k.bring_to_front(); flip(k, 1); k.click('[data-r="ok"]'); k.click('#ex'); k.wait_for_selector('.sum')
+        cz = json.loads(k1.evaluate('localStorage.getItem("qf_pend")')); ok(len(cz) == 2 and len({c['sid'] for c in cz}) == 2, 'dwie karty przeglądarki bez sieci: obie odpowiedzi czekają')
+        cx.set_offline(False); k2.close(); k1.reload(); k1.wait_for_function('JSON.parse(localStorage.getItem("qf_pend")||"[]").length===0')
+        ok(odp() == przed + 2, 'dwie karty przeglądarki: obie odpowiedzi zapisane na serwerze'); cx.close()
     ok(not errs, 'brak błędów JS: ' + '; '.join(errs))
     b.close()
 print('Wszystkie testy Q Fiszki przeszły.')
