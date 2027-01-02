@@ -300,7 +300,9 @@ Panel prowadzącego: `app.qmatura.pl/panel` (przekierowanie na `/#admin`), bo po
 
 Skrypt kopiuje `matura/` do katalogu głównego domeny, dokłada wspólne pliki i `vendor/`, a adresy podmienia tylko w kopii, więc strony na GitHub Pages
 działają bez zmian. Jeżeli w źródłach zmieni się podmieniany adres albo powstanie odwołanie do pliku spoza kopii, budowanie kończy się błędem i na
-domenie zostaje poprzednia wersja. Dane przeglądarki (kod ucznia, kolejka wyników, zakreślenia, PIN) są przypisane do adresu. `matura/przenosiny.js`
+domenie zostaje poprzednia wersja. Publikacja w Cloudflare bywa nieudana także wtedy, gdy skrypt działa (5c748e2, 09453c8 i 3fb4734, za każdym
+razem oba projekty): po pushu sprawdź wynik „Workers Builds” przy commicie (`gh api repos/mstyborski/quoz/commits/<skrót>/check-runs`), a nieudaną
+publikację ponawia „Retry build” w panelu Cloudflare albo następny push na `main`. Dane przeglądarki (kod ucznia, kolejka wyników, zakreślenia, PIN) są przypisane do adresu. `matura/przenosiny.js`
 czeka, aż niewysłane wyniki trafią na serwer, sprawdza, czy nowy adres odpowiada, i przekazuje kod, ustawienia i zakreślenia we fragmencie adresu (po `#`).
 Nowy adres przyjmuje je tylko od `mstyborski.github.io` i od razu usuwa z paska. PIN-y i loginy nie są przenoszone. Aplikacja otwarta z ikony pokazuje
 wiadomość z nowym adresem i kodem ucznia.
