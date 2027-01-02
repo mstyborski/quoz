@@ -14,7 +14,7 @@ declare -A PORT=([v2]=8787 [impo]=8788 [fiszki]=8789 [pytania]=8790 [test]=8792)
 declare -A TESTS=(
   [v2]="e2e_live e2e_admin e2e_kinds e2e_open e2e_freerank e2e_teams e2e_poll e2e_hist"
   [impo]="e2e_impo e2e_impo_jeden" [fiszki]="e2e_fiszki" [pytania]="e2e_pytania"
-  [test]="e2e_test e2e_profil e2e_nav")
+  [test]="e2e_test e2e_profil e2e_nav e2e_strona")
 MODS=${*:-"v2 impo fiszki pytania matura test"}
 
 PIDS=(); trap 'kill ${PIDS[@]} 2>/dev/null' EXIT

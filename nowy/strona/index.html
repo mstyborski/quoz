@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin-when-cross-origin"><script src="../../quoz-config.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Quiz, głosowanie i Impostor dla całej ekipy. Każdy gra na swoim telefonie.">
+<link rel="icon" href="../../v2/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../v2/apple-touch-icon.png">
+<meta name="theme-color" content="#0e110f">
+<title>QUOZ – gry dla całej ekipy</title>
+<script>(function(){var s='s',d=new Date().getHours();try{s=localStorage.quoz_styl||s;d=sessionStorage.quoz_pora||(d>=7&&d<19?'dzien':'noc')}catch(e){d=d>=7&&d<19?'dzien':'noc'}var h=document.documentElement;h.dataset.styl=/^[asz]$/.test(s)?s:'s';h.dataset.pora=d})()</script>
+<link rel="stylesheet" href="../../vendor/fonts/quoz/quoz.css?v=2">
+<link rel="stylesheet" href="strona.css?v=1">
+</head>
+<body>
+<header>
+ <img id="logo" alt="QUOZ">
+ <nav aria-label="Na tej stronie"><a href="#gry">Gry</a><a href="#style">Style</a><a href="#oferta">Własna gra</a><a href="#nauka">Do nauki</a></nav>
+ <button id="pora"></button>
+ <button class="kod" data-a="kod">Mam kod</button>
+</header>
+<main>
+<section class="sce" aria-roledescription="pokaz zdjęć" aria-label="Gdzie się gra"><div class="scz"></div>
+ <div class="sct"><h1>Gry dla całej&nbsp;ekipy</h1><p class="scp"></p>
+  <button class="wys gosc" data-a="kod">Dołączam do gry</button><button class="wys prow" data-a="panel">Prowadzę grę</button>
+  <p class="scd">Bez konta i&nbsp;bez instalowania. <a href="#oferta">Własna&nbsp;gra</a></p>
+  <div class="scn"></div></div>
+</section>
+
+<section class="zap"><div><h2>Zaprasza jedna osoba</h2><p>Pokazuje kod albo wysyła link. Reszta wpisuje imię i gra na swoich telefonach, także na plaży i w drodze.</p></div><img data-o="quiz2" alt=""></section>
+
+<section id="gry"><h2>W to można już grać</h2><div class="trzy">
+ <article><img data-o="quiz1" alt="" loading="lazy"><h3>Quiz</h3><p>Cztery odpowiedzi i jeden zegar. Liczy się wiedza, refleks i trochę szczęścia.</p></article>
+ <article><img data-o="glos" alt="" loading="lazy"><h3>Głosowanie</h3><p>Czy do sałatki jarzynowej dodajemy jabłko? Tu nie ma złych odpowiedzi.</p></article>
+ <article><img data-o="impo" alt="" loading="lazy"><h3>Impostor</h3><p>Wszyscy znają hasło oprócz jednej osoby. Trzeba ją znaleźć, zanim odgadnie.</p></article>
+</div></section>
+
+<section id="style"><h2>Trzy style do wyboru</h2><p class="wst">Na razie styl zmienia tylko tę stronę. W grach pojawi się później, a wybierze go osoba, która zaprasza.</p><div class="trzy styl" role="group" aria-label="Styl strony">
+ <button data-styl="a"><img src="ob/a-quiz1.webp" alt="" loading="lazy"><b>Art</b><span>Dzieła mistrzów w nowych rolach.</span></button>
+ <button data-styl="s"><img src="ob/s-quiz1.webp" alt="" loading="lazy"><b>Smart</b><span>Figury, złudzenia i czyste kolory.</span></button>
+ <button data-styl="z"><img src="ob/z-quiz1.webp" alt="" loading="lazy"><b>Żart</b><span>Jamnik, ryby i mnóstwo humoru.</span></button>
+</div></section>
+
+<section id="tematy"><p class="plan">W przygotowaniu</p><h2>Quizy tematyczne</h2><p class="wst">Gotowe zestawy pytań, żeby nikt nie musiał ich układać przed spotkaniem.</p><div class="tem"></div></section>
+
+<section class="dwa"><div><p class="plan">W przygotowaniu</p><h2>Po grze każdy dostaje kartę</h2><p>Każdy ma inny tytuł, dobrany do tego, jak grał. Kartę będzie można pokazać innym.</p></div><div class="kar"></div></section>
+
+<section id="oferta" class="ofe"><p class="plan">Sprzedaż jeszcze się nie zaczęła</p><h2>Płaci jedna osoba, grają wszyscy</h2><p>Kto dołącza do gry, nigdy nie płaci. Przygotowujemy możliwość kupienia własnej gry na jedno spotkanie, dla całej grupy i bez abonamentu. Ceny podamy w dniu rozpoczęcia sprzedaży.</p></section>
+
+<section class="wes"><i></i><div><p class="plan">W przygotowaniu</p><h2>Wesele, jubileusz, duża uroczystość</h2><p>Gra o Państwa rodzinie albo firmie, w barwach Państwa sali. Zaczniemy od rozmowy o tym, czego Państwo oczekują.</p></div></section>
+
+<section id="nauka"><h2>Do nauki i na zajęcia</h2><div class="mod">
+ <a data-l="fiszki" href="../fiszki/"><img src="ob/m-fisz.webp" alt="" loading="lazy"><b>Fiszki</b><span>Powtórki wtedy, gdy są potrzebne. Dla osób zaproszonych przez prowadzącego.</span></a>
+ <a href="../../pytania/"><img src="ob/m-pyt.webp" alt="" loading="lazy"><b>Pytania z sali</b><span>Każdy może zapytać, także po cichu.</span></a>
+ <a data-l="test" href="../../test/" hidden><img src="ob/m-test.webp" alt="" loading="lazy"><b>Kolokwium</b><span>Sprawdzian na telefonie, na zajęciach.</span></a>
+</div>
+<a class="mat" data-l="matura" href="https://qmatura.pl/"><img src="ob/m-mat.webp" alt="" loading="lazy"><span><b>Q Matura</b>Matematyka przed maturą. To osobny kurs z własną stroną.</span><em>qmatura.pl</em></a></section>
+</main>
+<footer><button id="qn-door" class="gosc">Wejście dla prowadzących</button><button class="prow" data-a="panel">Menu prowadzącego</button><a class="prow" href="../../podrecznik/">Podręcznik QUOZ</a><p>© 2026 QUOZ · MSt</p></footer>
+<dialog id="dk" aria-labelledby="dkt"></dialog>
+<script src="ustawienia.js?v=1"></script>
+<script src="../../quoz-nav.js"></script>
+<script src="strona.js?v=1"></script>
+</body>
+</html>
