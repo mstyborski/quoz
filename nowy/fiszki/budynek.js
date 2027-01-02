@@ -5,7 +5,7 @@ const Budynek=(()=>{
  // [nazwa, adres, rysunek Smart (smart.js), ilustracja Galerii (nowy/ilu/)]
  const POKOJE=[['Quiz','v2/','gwiazda','quiz'],['Impostor','impo/','hiperboloida','impo'],['Głosowanie','v2/?glosowanie','fale','glos'],['Pytania','pytania/','struny','pyt'],
   ['Impreza','impreza/','slonce','impr'],['Matura','matura/','rozeta','mat'],['Kółko','kolo/','trojkaty','kolo'],['Kolokwium','test/','kostki','test']];
- const gmach=()=>`gmach-${/jasn/.test(document.documentElement.dataset.tlo||'')?'dzien':'zmierzch'}.webp?v=1`;
+ const gmach=()=>`gmach-${/jasn/.test(document.documentElement.dataset.tlo||'')?'dzien':'zmierzch'}.webp?v=2`;
  const IKONA='<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M3 43V23h5v-5q6 0 6-7h3a5 5 0 0 1 10 0h3q0 7 6 7v5h5v20z" fill="#b0452f"/><path d="M3 23h38M8 18h28M3 39h38" stroke="#f0dcb4" stroke-width="2"/><circle cx="22" cy="28" r="8.500" fill="#12132e" stroke="#f0dcb4" stroke-width="2.500"/><path d="M22 21.500l3.700 4.500-3.700 2.500-3.700-2.500z" fill="#ffcf54"/><path d="M17.500 27.500l4 2v4.500l-4.500-2.500z" fill="#17a08f"/><path d="M26.500 27.500l-4 2v4.500l4.500-2.500z" fill="#ee553d"/></svg>';
  // Obraz wczytuje się razem z ekranem kart, żeby był gotowy, zanim zacznie się ruch
  const wejscie=()=>{new Image().src=gmach();return`<a class="dobud" href="#budynek">${IKONA}<span><b>Fiszki są częścią QUOZ</b><small>Zobacz cały budynek</small></span></a>`};

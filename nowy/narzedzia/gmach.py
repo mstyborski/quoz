@@ -3,13 +3,14 @@
 # Dwie pory: dzień (późne popołudnie, jasne skórki) i zmierzch (ciemne skórki). Okrągłe okno (środek 1000,600, promień 92) wypełnia mozaika na stronie.
 # Użycie: python3 nowy/narzedzia/gmach.py   → nowy/fiszki/gmach-dzien.webp, gmach-zmierzch.webp
 import io, math, os, random, sys
-from PIL import Image, ImageChops
+import numpy as np
+from PIL import Image, ImageChops, ImageFilter
 from playwright.sync_api import sync_playwright
 W, H, CX = 2000, 1000, 1000
 RX, RY, RR = 1000, 600, 92
-PORY = {
- 'dzien': dict(niebo=['#6fa9d8', '#b9d3e2', '#f8dcae', '#f9c48a'], cegla=['#c9583c', '#a63f2d'], pas='#f0dcb4', pas2='#cfae7c', cien='#4a1f1c', dach=['#b4512f', '#7e3324'], miedz=['#8fc9b4', '#4f927f'], szklo=['#3b5876', '#8fb4cc'], swiatlo='#ffe3a0', lampy=.16, zloto='#f4c64e', drzewa=['#5d7a4a', '#39553a'], ton='#ffb25a', tono=.20, plac=['#e8cfa2', '#cfae82'], chmury=('#fff3dc', .55)),
- 'zmierzch': dict(niebo=['#141a40', '#33336c', '#99517a', '#f2955c'], cegla=['#8f3b38', '#5f2530'], pas='#d9b58c', pas2='#a07a68', cien='#140c22', dach=['#5d2b38', '#331b2e'], miedz=['#5fa596', '#2c6167'], szklo=['#1c2347', '#3c4377'], swiatlo='#ffcf6b', lampy=.72, zloto='#ffd873', drzewa=['#23304a', '#121a33'], ton='#ff8a4a', tono=.13, plac=['#4b3550', '#241c3c'], chmury=('#ffb48a', .30)),
+PORY = {   # barwy rozwodnione, jak w akwareli (uwaga właściciela z 2027-01-02: „kolorystycznie bardziej delikatny. W stronę akwareli”)
+ 'dzien': dict(niebo=['#a9c9df', '#d3e1e4', '#f6e6cd', '#f8d9b8'], cegla=['#e6b3a0', '#d79f8e'], pas='#f8eedb', pas2='#e6d3b4', cien='#7a5a5c', dach=['#d6a596', '#bd8b85'], miedz=['#b9d8cb', '#8db9ab'], szklo=['#8ba3b8', '#c3d6de'], swiatlo='#fbe7b8', lampy=.16, zloto='#e9c46f', drzewa=['#a9bb92', '#869f83'], ton='#ffd9a0', tono=.12, plac=['#f1e2c6', '#e2cda9'], chmury=('#fffaf0', .8), ziarno=.05, papier=(255, 252, 245)),
+ 'zmierzch': dict(niebo=['#5f7496', '#93a0b8', '#dcbcb4', '#f5d2b2'], cegla=['#d3a08f', '#b5867f'], pas='#ecd5ba', pas2='#c6a695', cien='#3d3150', dach=['#a07f80', '#80697a'], miedz=['#94bdb0', '#68928f'], szklo=['#59628c', '#8087ab'], swiatlo='#fbdc9a', lampy=.72, zloto='#f3d28a', drzewa=['#7f8dab', '#687699'], ton='#ffc08e', tono=.10, plac=['#8f7d93', '#6a6383'], chmury=('#ffd9c4', .42), ziarno=.06, papier=(226, 214, 224)),
 }
 def rysuj(P):
     R = random.Random(7); o = []; a = o.append
@@ -145,14 +146,26 @@ def rysuj(P):
     for x, r in ((70, 120), (1930, 120), (250, 62), (1750, 62)): drzewo(x, 900 - r * .55, r)
     if P['lampy'] > .5: a(f'<circle cx="{RX}" cy="{RY}" r="150" fill="{P["swiatlo"]}" opacity=".16" filter="url(#mg)"/>')
     a('</svg>'); return ''.join(o)
-def zanik(w, h):   # dół i boki obrazu przenikają w tło strony, więc strona nie liczy maski w ruchu
-    gl = lambda t: max(0, min(1, t)) ** 2 * (3 - 2 * max(0, min(1, t)))
-    x = Image.new('L', (w, 1)); x.putdata([int(255 * gl(min(i, w - 1 - i) / w / .12)) for i in range(w)]); y = Image.new('L', (1, h)); y.putdata([int(255 * gl((h - 1 - i) / h / .2)) for i in range(h)])
-    return ImageChops.multiply(x.resize((w, h)), y.resize((w, h)))
+def szum(w, h, oczko, r):   # gładki szum -1…1 o zadanej wielkości plam
+    m = Image.fromarray((r.random((int(h / oczko) + 3, int(w / oczko) + 3)) * 255).astype('uint8')).resize((w, h), Image.BICUBIC); return np.asarray(m, float) / 127.5 - 1
+def akwarela(im, P):
+    # farba na papierze: nierówne krawędzie, pigment zbierający się na brzegu plam, zacieki, ziarno papieru
+    w, h = im.size; r = np.random.default_rng(5); A = np.asarray(im, float)
+    dx, dy = (2.2 * szum(w, h, 90, r) + .55 * szum(w, h, 22, r) for _ in range(2)); Y, X = np.mgrid[0:h, 0:w]
+    A = A[np.clip(Y + dy, 0, h - 1).astype(int), np.clip(X + dx, 0, w - 1).astype(int)]
+    roz = lambda M, s: np.asarray(Image.fromarray(np.clip(M, 0, 255).astype('uint8')).filter(ImageFilter.GaussianBlur(s)), float)
+    M = .55 * A + .45 * roz(A, 2.2); brzeg = np.clip(roz(M, 7).mean(2) - M.mean(2), 0, 40)[..., None]; M = M - .30 * brzeg
+    z = .5 * szum(w, h, 260, r) + .32 * szum(w, h, 90, r) + .18 * szum(w, h, 30, r); t = np.clip(.22 + .55 * z, 0, .58)[..., None]   # miejsca, w których woda rozjaśniła farbę
+    M = M * (1 - t) + (np.array(P['papier'], float) * .45 + roz(A, 26) * .55) * t; M *= 1 - .07 * np.clip(-z, 0, 1)[..., None]
+    g = .45 * szum(w, h, 5, r) + .3 * r.standard_normal((h, w)).clip(-2, 2) / 2; return Image.fromarray(np.clip(M * (1 + P['ziarno'] * g[..., None]), 0, 255).astype('uint8'))
+def zanik(w, h, n0):   # dół i boki obrazu przenikają w tło strony nierówno, jak kraniec lawowania; strona nie liczy maski w ruchu
+    r = np.random.default_rng(9); Y, X = np.mgrid[0:h, 0:w]; n = .6 * szum(w, h, 150, r) + .4 * szum(w, h, 45, r)
+    gl = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1)); a = gl(np.minimum(X, w - 1 - X) / w / .12 + n0 * n * (np.minimum(X, w - 1 - X) < w * .14)) * gl((h - 1 - Y) / h / .2 + .35 * n0 * n * (Y > h * .78))
+    a *= np.clip(np.minimum(np.minimum(X, w - 1 - X), h - 1 - Y) / 60, 0, 1); return Image.fromarray((255 * a).astype('uint8'))
 if __name__ == '__main__':
     d = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fiszki')
     with sync_playwright() as p:
         b = p.chromium.launch(); g = b.new_page(viewport={'width': W, 'height': H}, device_scale_factor=1.4)
         for n, P in PORY.items():
-            g.set_content('<style>body{margin:0}svg{display:block}</style>' + rysuj(P)); im = Image.open(io.BytesIO(g.screenshot())).convert('RGB'); im.putalpha(zanik(*im.size)); s = os.path.join(d, f'gmach-{n}.webp'); im.save(s, quality=80, method=6); print(n, im.size, os.path.getsize(s) // 1024, 'kB')
+            g.set_content('<style>body{margin:0}svg{display:block}</style>' + rysuj(P)); im = Image.open(io.BytesIO(g.screenshot())).convert('RGB'); im = akwarela(im, P); im.putalpha(zanik(*im.size, .28 if n == 'dzien' else .10)); s = os.path.join(d, f'gmach-{n}.webp'); im.save(s, quality=80, method=6); print(n, im.size, os.path.getsize(s) // 1024, 'kB')
             if len(sys.argv) > 1: im.save(f'{sys.argv[1]}/gmach-{n}.png')
