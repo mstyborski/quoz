@@ -132,8 +132,10 @@ function wczytaj(S){return KS[S.n]?Promise.resolve(KS[S.n]):(PG?Promise.resolve(
  if(!d.ok){if(d.relogin)wyloguj(d.error);throw new Error(d.error||'Błąd')}
  const cz={};S.czesci.forEach(x=>cz[x.k.name]=x.cz);d.cards.forEach(c=>c.cz=cz[c.deck]);
  return KS[S.n]=Object.assign({cards:d.cards,extra:d.extra||[],ivals:d.ivals||[1,2,4,8,16],newMax:d.newMax||20},ulozenie(S,d.cards))})}
-function terminy(S){return(D.terms||[]).map(t=>{const h=S.czesci.filter(x=>t.decks.includes(x.k.name));if(!h.length)return'';const n=dDiff(D.today,t.date);
- return`<p class="term"><b>${esc(t.name)}</b>, ${fmtDay(t.date)}, ${n===0?'dziś':n===1?'jutro':'za '+n+' dni'}${h.length<S.czesci.length?'. Zakres: '+h.map(x=>esc(x.cz)).join(', '):''}</p>`}).join('')}
+// Linia pudełek przy kartach; wyłącznik w Postępach
+const LINIA=()=>ls('lp')!=='0';
+function terminy(S,K){return(D.terms||[]).map(t=>{const h=S.czesci.filter(x=>t.decks.includes(x.k.name));if(!h.length)return'';const n=dDiff(D.today,t.date),Z=K.cards.filter(c=>t.decks.includes(c.deck)),pl=Z.filter(c=>c.box).length;
+ return`<p class="term"><b>${esc(t.name)}</b>, ${fmtDay(t.date)}, ${n===0?'dziś':n===1?'jutro':'za '+n+' dni'}${h.length<S.czesci.length?'. Zakres: '+h.map(x=>esc(x.cz)).join(', '):''}. W planie jest już ${pl} z ${Z.length} kart.</p>`}).join('')}
 function vKarty(){
  if(!P.length){ekran(gora('Fiszki')+'<p>Prowadzący nie dodał jeszcze żadnej talii.</p>','karty');return}
  const S=P[cur],K=KS[S.n];
@@ -145,7 +147,7 @@ function vKarty(){
   <p class="stan">${w?esc([...w].map(d=>S.czesci.find(x=>x.k.name===d).cz).join(', ')):K.obraz}: ${pelne} z ${L.length} w pełnej barwie</p>
   <button class="go" id="uc"${n?'':' disabled'}>${n?`Ucz się: ${kart(n)}`:'Na dziś zrobione'}</button>
   <p class="stan">${n?[q?`${q} do powtórki`:'',nw?`${nw} ${odm(nw,'nowa','nowe','nowych')}`:''].filter(Boolean).join(', '):nast?`Następna powtórka ${fmtDay(nast)}.`:''}</p>
-  <div class="dwa">${(w?w.size:S.czesci.length)>1?'<button class="go d" id="mi">Przeplatane</button>':''}<button class="go d" id="ws">Wszystkie karty</button></div>${terminy(S)}
+  <div class="dwa">${(w?w.size:S.czesci.length)>1?'<button class="go d" id="mi">Przeplatane</button>':''}<button class="go d" id="ws">Wszystkie karty</button></div>${terminy(S,K)}${LINIA()?`<div class="lin"><div class="ngl"><h2>Linia pudełek</h2><a class="lnk" href="#plan">Jak to działa</a></div>${Linia.schody(Linia.rozklad(L),K.ivals)}<p class="stan">Liczba kart w każdym pudełku i przerwa do powtórki.</p></div>`:'<p class="stan"><a class="lnk" href="#plan">Jak działa plan powtórek</a></p>'}
   <p class="stan">Kropka oznacza powtórkę na dziś. Dotknij kafelka, a zobaczysz jego kartę.</p></div>
   <div class="czesci${w?' wybor':''}"><div class="wybr" role="status"><span>${w?`<b>Wybrane${w.size>3?' '+w.size:''}:</b> ${esc(S.czesci.filter(x=>w.has(x.k.name)).map(x=>x.cz.replace(/^.+?\s+\/\s+/,'')).join(', '))}`:'<b>Cały przedmiot.</b> Dotknij części, żeby ją wybrać.'}</span>${w?'<button id="caly">Cały przedmiot</button>':''}</div>${GR.map(g=>{const X=S.czesci.filter(x=>grupa(x.cz)===g),cala=w&&w.size===X.length&&X.every(x=>w.has(x.k.name));
    return`<div class="gru"><h2>${esc(g||(GR.length>1?'Pozostałe':S.n))}</h2>${GR.length>1?`<button class="lnk" data-g="${esc(g)}">${cala?'wszystkie części':'tylko te'}</button>`:''}</div><div class="wyk">${X.map((x,i)=>{const[m,t]=czesc(S.n,x.cz,i),og=t?undefined:i,k=K.cards.filter(c=>c.deck===x.k.name&&naDzis(c)).length;
@@ -172,7 +174,7 @@ function zacznij(S,tryb,lista){
  const K=KS[S.n],pula={};K.cards.concat(K.extra).forEach(c=>pula[c.id]=c);
  // Sesja pracuje na kopiach (wariant liczbowy, znacznik pojęcia), a pudełko i termin zmienia w oryginale (o)
  const kop=c=>pickVariant(Object.assign({},c,{o:c}));
- ses={S,K,tryb,pula,kop,q:lista.map(kop),i:0,sid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),first:{},rep:{},pc:{},karty:{},zm:{},total:lista.length,flip:false,hint:false,pv:null,wa:'',wn:[],werr:false,undo:null};
+ ses={S,K,tryb,pula,kop,q:lista.map(kop),i:0,sid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),first:{},rep:{},pc:{},karty:{},zm:{},od:{},total:lista.length,flip:false,hint:false,pv:null,wa:'',wn:[],werr:false,undo:null};
  ses.q.forEach(c=>ses.karty[c.id]=c);
  if(location.hash==='#nauka')vNauka();else location.hash='nauka'}
 // Karta spoza planu na dziś: termin zmienia tylko odpowiedź „Nie wiem”
@@ -208,7 +210,7 @@ function karta(od){
   else if(wr)h+=`<div class="pole"><input class="in" id="wa" maxlength="80" autocapitalize="off" autocomplete="off" enterkeyhint="done" aria-label="Twój wynik" placeholder="Twój wynik (nieobowiązkowo)" value="${esc(s.wa)}"></div>`;
   h+=pyta?`<p class="py">Jak dobrze znasz odpowiedź?</p><div class="oc" id="cf">${['Zgaduję','Chyba wiem','Na pewno'].map((t,p)=>`<button data-p="${p}">${kopula(p)}${t}</button>`).join('')}</div>`:'<button class="go" id="od">Pokaż odpowiedź</button>';
  }else h+=`<p class="py">Jak poszło?${s.pv!==null?` <span class="mut">Wcześniej: ${PWN[s.pv].toLowerCase()}</span>`:''}</p><div class="oc">${[['bad','Nie wiem',0],['almost','Prawie',.5],['ok','Wiem',1]].map(([r,t,w],i)=>`<button data-r="${r}">${romb(w,c.o.g?c.o.g.k:C[2],i)}${t}<small>${kiedy(c,r)}</small></button>`).join('')}</div>`;
- h+=`<div class="rzad">${s.undo?'<button class="lnk" id="un">Cofnij ostatnią ocenę</button>':'<span></span>'}${!s.flip&&c.h&&!s.hint?'<button class="lnk" id="hb">Podpowiedź</button>':''}</div>${!s.flip&&s.hint?`<div class="hint"><span class="htx">${esc(c.h)}</span></div>`:''}`;
+ h+=`<div class="rzad">${s.undo?`<button class="lnk" id="un">Cofnij ostatnią ocenę</button>`:'<span></span>'}${!s.flip&&c.h&&!s.hint?'<button class="lnk" id="hb">Podpowiedź</button>':''}</div>${s.undo&&!s.flip&&LINIA()&&!s.undo.byla&&s.undo.c.o.box?Linia.ruch(s.undo.box||0,s.undo.c.o.box):''}${!s.flip&&s.hint?`<div class="hint"><span class="htx">${esc(c.h)}</span></div>`:''}`;
  $('tr').innerHTML=h;math($('tr'));
  const brak=()=>{if(!N)return false;const k=N.findIndex((_,j)=>!isFinite(numVal(s.wn[j])));if(k<0)return false;$('wnm').textContent='Wpisz liczbę w każdym polu, np. 3/8, -2,5 albo 3π/2.';$('wnm').classList.add('zle');document.querySelector(`[data-wn="${k}"]`).focus();return true};
  const pokaz=p=>{if(brak())return;s.pv=p;s.flip=true;karta()};
@@ -225,7 +227,7 @@ function ocen(r){
  if(!byla){s.first[c.id]=r;const poza=pozaPlanem(c),nx=leitner(c,r,s.pv);
   it={id:c.id,r,sid:s.sid};if(poza)it.free=1;if(c._for)it.m='k';else if(s.tryb==='mix')it.m='m';else if(s.tryb==='again')it.m='r';
   if(c._n)it.v=c._v+1;if(s.pv!==null){it.p=s.pv;s.pc[c.id]=s.pv}if(s.wa.trim())it.w=1;if(G)it.g=G;
-  zmienPend(p=>p.concat(it));s.zm[c.id]=(POZ[nx.box]||0)>(POZ[c.o.box]||0);s.next=s.next||{};s.next[c.id]=nx.next;c.o.box=nx.box;c.o.next=nx.next;zamaluj(c)}
+  zmienPend(p=>p.concat(it));s.od[c.id]=c.o.box||0;s.zm[c.id]=(POZ[nx.box]||0)>(POZ[c.o.box]||0);s.next=s.next||{};s.next[c.id]=nx.next;c.o.box=nx.box;c.o.next=nx.next;zamaluj(c)}
  s.undo.it=it;hold=it||null;if(doWyslania().length>=5)flush();
  // Nieznana karta wraca jeszcze w tej sesji (do 3 razy, po 3–6 innych), na serwer trafia tylko pierwsza ocena
  if(r==='bad'&&(s.rep[c.id]||0)<3){s.rep[c.id]=(s.rep[c.id]||0)+1;s.q.splice(Math.min(s.i+3+Math.floor(Math.random()*4),s.q.length),0,c)}
@@ -234,7 +236,7 @@ function ocen(r){
  s.i++;Object.assign(s,{flip:false,hint:false,pv:null,wa:'',wn:[]});if(window.qHaptic)qHaptic('tap');karta()}
 function cofnij(){const s=ses,u=s.undo;if(!u)return;s.undo=null;hold=null;
  if(u.it){zmienPend(p=>p.filter(x=>!ta(x,u.it)));u.c.o.box=u.box;u.c.o.next=u.next;zamaluj(u.c)}
- if(!u.byla){delete s.first[u.c.id];delete s.pc[u.c.id];delete s.zm[u.c.id];if(s.next)delete s.next[u.c.id]}
+ if(!u.byla){delete s.first[u.c.id];delete s.pc[u.c.id];delete s.zm[u.c.id];delete s.od[u.c.id];if(s.next)delete s.next[u.c.id]}
  ls('gap|'+u.c.id,u.gl?String(u.gl):null);u.dod.forEach(id=>delete s.karty[id]);if(u.rep===undefined)delete s.rep[u.c.id];else s.rep[u.c.id]=u.rep;
  Object.assign(s,{total:u.total,q:u.q,i:u.i,flip:true,hint:false,pv:u.pv,wa:u.wa,wn:u.wn});karta()}
 const calN=(c,p)=>c&&c[p]?c[p][0]+c[p][1]+c[p][2]:0;
@@ -247,12 +249,14 @@ function koniec(){
  const ile=r=>ids.filter(i=>s.first[i]===r).length,trud=ids.filter(i=>s.first[i]!=='ok').map(i=>s.karty[i]),zm=ids.filter(i=>s.zm[i]&&s.karty[i].o.g).map(i=>s.karty[i].o);
  const R={bad:0,almost:1,ok:2},cal=[[0,0,0],[0,0,0],[0,0,0]];ids.forEach(i=>{if(s.pc[i]!==undefined)cal[s.pc[i]][R[s.first[i]]]++});
  const chyb=ids.filter(i=>s.pc[i]===2&&s.first[i]!=='ok').map(i=>s.karty[i]),plan={};ids.forEach(i=>{const d=s.next&&s.next[i];if(d&&d>D.today){const k=dDiff(D.today,d);plan[k]=(plan[k]||0)+1}});
+ const ru=[0,0,0,0];ids.forEach(i=>{const a=s.od[i],b=s.karty[i].o.box;ru[a===0?0:b>a?1:b===a?2:3]++});
  ekran(`<div class="kol"><div>${gora('Koniec serii','karty')}${plotno(s.K,figury(s.K)+zm.map(c=>`<path d="${c.g.p}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`).join(''),'Mozaika po tej serii')}
  <p class="stan">${zm.length?`${zm.length} ${odm(zm.length,'kafelek nabrał','kafelki nabrały','kafelków nabrało')} barwy.`:'Kafelki zachowały swoją barwę.'}</p>
  <div class="pole3"><div><b>${ile('ok')}</b>wiem</div><div><b>${ile('almost')}</b>prawie</div><div><b>${ile('bad')}</b>nie wiem</div></div>
  <button class="go" id="bk">Wróć do mozaiki</button>${trud.length?`<button class="go d" id="ag">Powtórz teraz: ${kart(trud.length)}</button>`:''}</div>
  <div>${trud.length?`<h2>Do powtórzenia</h2>${lista(trud,s.first)}<p class="drob">Powtórka teraz nie przesuwa terminów. Zmienia je tylko odpowiedź „Nie wiem”.</p>`:''}
  ${calN(cal,0)+calN(cal,1)+calN(cal,2)?`<h2>Pewność a wynik</h2>${calHtml(cal)}${chyb.length?`<p class="mut" style="margin-top:12px">Przy ${chyb.length===1?'tej karcie':'tych kartach'} pewność była większa niż wynik:</p>${lista(chyb,s.first)}`:''}`:''}
+ ${LINIA()?`<h2>Gdzie teraz leżą te karty</h2>${Linia.schody(Linia.rozklad(ids.map(i=>s.karty[i].o)),s.K.ivals)}<p class="stan">${[['Nowe w planie',0],['Dalej',1],['Bez zmian',2],['Z powrotem w pierwszym',3]].filter(x=>ru[x[1]]).map(x=>`${x[0]}: <b>${ru[x[1]]}</b>`).join(' · ')}</p>`:''}
  <h2>Kiedy wrócą te karty</h2><div class="plan">${Object.keys(plan).map(Number).sort((a,b)=>a-b).map(k=>`<span>${days(k)}: <b>${plan[k]}</b></span>`).join('')}</div></div></div>`,'karty');
  scrollTo(0,0);$('bk').onclick=e=>{e.preventDefault();vKarty();scrollTo(0,0)};document.querySelector('.top a').onclick=$('bk').onclick;
  if($('ag'))$('ag').onclick=()=>zacznij(s.S,'again',shuffle(trud.map(c=>c.o)))}
@@ -263,24 +267,27 @@ function vCzworki(id){const Z=id&&Czworki.daj(id);
  const L=Czworki.dla(P.map(S=>S.n));
  ekran(gora('Czwórki')+(L.length?`<p class="mut" style="margin:-4px 0 18px">Szesnaście kafelków, cztery ukryte grupy po cztery. Gra nie zmienia planu powtórek.</p><div class="gry">${L.map(z=>`<a class="gra" href="#czworki-${z.id}">${mot(z.mot)}<span><b>${z.n}</b><small>${z.o}</small>${ls('czw|'+z.id)?'<em>Rozwiązana</em>':''}</span></a>`).join('')}</div>`:'<p class="mut">Do Twoich przedmiotów nie ma jeszcze zagadek.</p>'),'czworki')}
 function vPostepy(){
- const c=D.cal,ma=c&&calN(c,0)+calN(c,1)+calN(c,2)>=10,poz=(k,S)=>{const K=KS[S.n];return K?K.cards.filter(x=>x.deck===k.name&&x.box>3).length:k.known};
- ekran(gora('Postępy')+`<div class="kol"><div>${P.map(S=>`<h2>${esc(S.n)}</h2>${S.czesci.map((x,i)=>{const[m,t]=czesc(S.n,x.cz,i),z=poz(x.k,S);return`<div class="wrs">${mot(m,t?undefined:i)}<span><b>${esc(x.cz)}${t?', '+t.charAt(0).toLowerCase()+t.slice(1):''}</b><small class="mut">${z} z ${x.k.n} w pełnej barwie</small><span class="pasek"><i style="width:${100*z/x.k.n}%"></i></span></span></div>`}).join('')}`).join('')}</div>
+ const c=D.cal,ma=c&&calN(c,0)+calN(c,1)+calN(c,2)>=10,roz=(k,S)=>{const K=KS[S.n];if(K)return Linia.rozklad(K.cards.filter(x=>x.deck===k.name));const b=k.boxes||[0,0,0,0,0];return[k.n-b.reduce((a,x)=>a+x,0),...b]},iv=CFG.ivals||[1,2,4,8,16];
+ ekran(gora('Postępy')+`<div class="kol"><div>${P.map(S=>`<h2>${esc(S.n)}</h2>${Linia.schody(S.czesci.map(x=>roz(x.k,S)).reduce((a,b)=>a.map((v,i)=>v+b[i])),iv)}<p class="stan" style="margin-bottom:10px">Liczba kart w każdym pudełku. <a class="lnk" href="#plan">Jak to działa</a></p>${S.czesci.map((x,i)=>{const[m,t]=czesc(S.n,x.cz,i),n=roz(x.k,S),z=n[4]+n[5];return`<div class="wrs">${mot(m,t?undefined:i)}<span><b>${esc(x.cz)}${t?', '+t.charAt(0).toLowerCase()+t.slice(1):''}</b><small class="mut">${z} z ${x.k.n} w pełnej barwie</small>${Linia.pasek(n)}</span></div>`}).join('')}`).join('')}</div>
  <div>${ma?`<h2>Pewność a wynik w ostatnich 30 dniach</h2>${calHtml(c)}<p class="drob">Pasek pokazuje, jak wypadły odpowiedzi przy danej pewności: wiem, prawie, nie wiem.</p>`:''}
  <h2>Sposób nauki</h2><label class="opt"><input type="checkbox" id="pwo"${CONF()?' checked':''}><span>Przed odsłonięciem odpowiedzi oceniam, jak dobrze ją znam.</span></label>
  <label class="opt"><input type="checkbox" id="wpo"${WRITE()?' checked':''}><span>Przy kartach rachunkowych wpisuję wynik przed odsłonięciem.</span></label>
+ <label class="opt"><input type="checkbox" id="lpo"${LINIA()?' checked':''}><span>Przy kartach widzę linię pudełek.</span></label>
  ${PG?'<h2>Podgląd prowadzącego</h2><p>Barwy i liczby w tym podglądzie znikną po odświeżeniu strony.</p><a class="go d" href="../../fiszki/#admin">Panel Fiszek</a><button class="go d" id="ku">Zaloguj na konto uczestnika</button></div></div>':`<h2>Konto</h2><p>${esc(D.name)}</p>${odswPend().length?`<p class="drob">Odpowiedzi czekające na zapis: ${pend.length}</p>`:''}<button class="go d" id="lo">Wyloguj</button></div></div>`}`,'postepy');
- $('pwo').onchange=e=>ls('pw',e.target.checked?null:'0');$('wpo').onchange=e=>ls('wp',e.target.checked?null:'0');
+ $('pwo').onchange=e=>ls('pw',e.target.checked?null:'0');$('lpo').onchange=e=>ls('lp',e.target.checked?null:'0');$('wpo').onchange=e=>ls('wp',e.target.checked?null:'0');
  if(PG){$('ku').onclick=zPodgladu;return}
  $('lo').onclick=()=>{$('lo').disabled=true;flush().then(()=>wyloguj())}}
 
+function vPlan(){const K=Object.values(KS)[0],iv=(K&&K.ivals)||CFG.ivals||[1,2,4,8,16];ekran(`<div class="planp">${gora('Jak działa plan','karty')}${Linia.strona(iv,CFG.newMax||20)}<a class="go" href="#karty">Wróć do kart</a></div>`,'karty');Linia.podlacz(iv)}
+
 /* ---------- Trasa ---------- */
-const trasaKarty=()=>!/^#(czworki|postepy|nauka)/.test(location.hash);
+const trasaKarty=()=>!/^#(czworki|postepy|nauka|plan)/.test(location.hash);
 function trasa(){const h=location.hash.slice(1);
  if(h==='admin'){location.replace('../../fiszki/#admin');return}
  if(PG?!D:!ls('name')){prow()&&!/[?&]k=/.test(location.search)?podglad():logowanie('');return}
  if(ses&&h!=='nauka')zamknij();
  if(!D){start();return}
- scrollTo(0,0);if(h==='nauka')vNauka();else if(/^czworki/.test(h))vCzworki(h.slice(8));else if(h==='postepy')vPostepy();else vKarty()}
+ scrollTo(0,0);if(h==='nauka')vNauka();else if(/^czworki/.test(h))vCzworki(h.slice(8));else if(h==='postepy')vPostepy();else if(h==='plan')vPlan();else vKarty()}
 addEventListener('hashchange',trasa);
 // Powrót do strony następnego dnia: nowy plan powtórek z serwera
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D&&!ses&&new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Warsaw'})!==D.today){D=null;trasa()}});

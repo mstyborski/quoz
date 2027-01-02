@@ -59,6 +59,10 @@ Pod adresem `nowy/fiszki/` działa nowa wersja strony uczestnika: te same konta,
 
 **Mozaika.** Każda karta przedmiotu to jeden kafelek. Barwa kafelka staje się wyraźniejsza z każdym pudełkiem, a pełna jest w pudełkach 4 i 5. Kropka oznacza powtórkę na dziś. Dotknięcie kafelka otwiera jego kartę. Kafelki, których jest więcej niż kart, świecą zawsze i dopełniają wzór. Uczestnik widzi tylko własną mozaikę, rankingu nie ma.
 
+**Linia pudełek.** Uczestnik widzi, gdzie w planie leżą jego karty: pod mozaiką i w Postępach liczbę kart w każdym pudełku, po ocenie ruch ostatniej karty (np. „Z pudełka 2 do 3”), po serii liczbę kart, które weszły do planu, przesunęły się dalej, zostały albo wróciły do pierwszego pudełka. Przed odpowiedzią numeru pudełka nie widać, bo podpowiadałby, czy karta jest łatwa. Linię przy kartach uczestnik może wyłączyć w Postępach. Przy terminie kolokwium stoi liczba kart z zakresu, które są już w planie.
+
+**Jak działa plan.** Strona ze schematem planu powtórek, otwierana odnośnikiem „Jak to działa”. Uczestnik może na niej wypróbować, jak ocena przesuwa kartę. Dzień i zakres kolokwium wpisuje prowadzący (panel → Dostęp → Terminy kolokwiów), uczestnik niczego nie ustawia.
+
 **Wygląd.** Okrągły przycisk w prawym górnym rogu otwiera wybór: Smart (domyślna), Smart jasna, Galeria, Galeria jasna i Morska. Wybór zostaje na urządzeniu. W skórce Smart kafelek w pełnej barwie (pudełko 4–5) ma w środku mniejszą figurę.
 
 **Wybór części.** Wybrane części mają grubą ramkę i znak ✓, pozostałe są przygaszone. Pasek nad częściami wymienia wybrane, a przycisk „Cały przedmiot” usuwa wybór.
